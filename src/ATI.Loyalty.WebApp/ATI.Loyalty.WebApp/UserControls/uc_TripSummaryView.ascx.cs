@@ -41,12 +41,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Trip = "Trip";
         private const string Trips = "Trips";
         private const string Month = "Month";
+        private const string DAY = "Day";
         private const string EmptyGridCellConstant = "&nbsp;";
         private const string Hyphen = "-";
+        private const string TripRatedDays = "TripRatedDays";
 
 
         private GroupPermissionInfo groupPermission = null;
-        private readonly ICacheUtil _cacheUtil;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
         private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
@@ -75,11 +76,33 @@ namespace ATI.Loyalty.WebApp.UserControls
             set => ViewState["PlayerTripSummary"] = value;
         }
 
+        private DataTable PlayerTripSummaryDataTable
+        {
+            get => (ViewState["PlayerTripSummaryDataTable"] != null) ? (DataTable)ViewState["PlayerTripSummaryDataTable"] : new DataTable();
+            set => ViewState["PlayerTripSummaryDataTable"] = value;
+        }
+
+        private TripSummaryView PlayerTripSummaryViewConfig
+        {
+            get => (ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] != null) ? (TripSummaryView)ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] : null;
+            set => ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] = value;
+        }
+
         private string CurrencySymbol
         {
             get
             {
                 return AppConstants.TRIPS_CURRENCY_SYMBOL;
+            }
+        }
+
+        private string DateFormat
+        {
+            get
+            {
+                HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
+                if (hdnDateFormat == null) return string.Empty;
+                return hdnDateFormat.Value.Replace('D', 'd');
             }
         }
 
@@ -103,12 +126,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #endregion
 
-        #region UserControl Load
-
-        public uc_TripSummaryView()
-        {
-            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
-        }
+        #region UserControl Load        
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -120,11 +138,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (groupPermission != null && groupPermission.VIEWTRIPSUMMARY)
             {
                 if (!IsPostBack)
-                {                                        
+                {
                     BindRatingTypes();
                     BindPropertyGroup();
                     SetSelectedPropertyAndRatingType();
-                    if (IsValidSearch()) { PlayerTripSummaryViewGrid(); }                                  
+                    if (IsValidSearch()) { PlayerTripSummaryViewGrid(); }
                 }
             }
         }
@@ -183,8 +201,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || x.RatingTypeName == AppConstants.ManTableRatingType
                 || x.RatingTypeName == AppConstants.CardSpendRatingType
                 || x.RatingTypeName == AppConstants.VoidTableRatingType
-                || x.RatingTypeName == AppConstants.OtherRatingType
-                || x.RatingTypeName == AppConstants.Parimutuel);
+                || x.RatingTypeName == AppConstants.OtherRatingType);
 
                 lstRatingType.Items.Clear();
                 if (RatingTypes != null && RatingTypes.Count != 0)
@@ -207,7 +224,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 TripSummaryView tripSummaryView = GetTripSummaryViewConfiguration();
 
-                if (tripSummaryView != null && 
+                if (tripSummaryView != null &&
                     !tripSummaryView.TripConfigurationSettings.IsNullOrEmpty())
                 {
                     List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PropertySettingKey)).ToList();
@@ -254,9 +271,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             string pageName = "TripData";
             string popupHeight = "400px";
 
-            Session["TripDataPointType"] = "S";
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripDataPointType=S','','','lg','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
@@ -268,10 +284,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             string pageName = "ComparisionPeriods";
             string popupHeight = "400px";
 
-            Session["TripPrdAttributeType"] = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER;
             Session["ShowPopertyRatingPanel"] = false;
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripPrdAttributeType=S','','','lg','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
@@ -285,11 +300,23 @@ namespace ATI.Loyalty.WebApp.UserControls
             Session["IsRedirect"] = true;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                var dataPointDisplayNameArr = e.Row.Cells[0].Text.Split(new[] { Total }, StringSplitOptions.None);
-                if(dataPointDisplayNameArr != null && dataPointDisplayNameArr.Length > 0)
+                var dataSource = ((sender as GridView).DataSource) as DataTable;
+                string dataPointName = GetDataPointName(e.Row);
+                GridViewCellFormatting(e.Row, dataPointName);
+                ExpandableCollapsableTotals(dataSource, e.Row, dataPointName);
+                AlignRatingTypeRows(e.Row);
+            }
+        }
+
+        private string GetDataPointName(GridViewRow gridViewRow)
+        {
+            string dataPointName = string.Empty;
+            try
+            {
+                var dataPointDisplayNameArr = gridViewRow.Cells[1].Text.Split(new[] { Total }, StringSplitOptions.None);
+                if (dataPointDisplayNameArr != null && dataPointDisplayNameArr.Length > 0)
                 {
-                    string dataPointName = string.Empty;
-                    if(dataPointDisplayNameArr.Length >= 2)
+                    if (dataPointDisplayNameArr.Length >= 2)
                     {
                         dataPointName = dataPointDisplayNameArr[1].Replace(" ", string.Empty);
                     }
@@ -297,31 +324,31 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         dataPointName = dataPointDisplayNameArr[0].Replace(" ", string.Empty);
                     }
-                    GridViewCellFormatting(e.Row, dataPointName);
-                    ExpandableCollapsableTotals(sender, e.Row, dataPointName);                    
                 }
-                AlignRatingTypeRows(e.Row);
             }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+            return dataPointName;
         }
 
         private void AddHyperlinks(GridViewRow gridViewRow)
         {
             try
             {
-                string DataPointName = gridViewRow.Cells[0].Text.Replace(" ", string.Empty);
+                string DataPointName = gridViewRow.Cells[1].Text.Replace(" ", string.Empty);
                 if (DataPointName == NumberOfTrips)
                 {
                     for (int i = 2; i < gvTripList.Columns.Count; i++)
-                    {
-                        HyperLink hpc = new HyperLink();
-                        hpc.ForeColor = Color.Blue;
-
-                        if (gridViewRow.Cells[i].Text.Equals("0") || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
+                    {                        
+                        if (gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO) || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                         {
-                            hpc.Text = "0 " + Trip;
+                            gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + " " + Trip;                            
                         }
                         else
                         {
+                            HyperLink hpc = new HyperLink();
                             if (gridViewRow.Cells[i].Text.Equals("1"))
                             {
                                 hpc.Text = gridViewRow.Cells[i].Text + " " + Trip;
@@ -332,8 +359,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             var DateRange = GetDateRange(gvTripList.Columns[i].HeaderText, out string Value);
                             hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&" + AppConstants.IS_TRIP_SUMMARY_NAVIGATION + "=true&" + AppConstants.TRIP_DATE_RANGE + "=" + DateRange + "&" + AppConstants.TRIP_PERIOD_VALUE + "=" + Value;
-                        }
-                        gridViewRow.Cells[i].Controls.Add(hpc);
+                            gridViewRow.Cells[i].Controls.Add(hpc);
+                        }                        
                     }
                     Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
                     Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
@@ -364,12 +391,13 @@ namespace ATI.Loyalty.WebApp.UserControls
             string DateRange = string.Empty;
             try
             {
+
                 if (ComparisionPeriod.Equals(AppConstants.YTD) || ComparisionPeriod.Equals(AppConstants.MTD) ||
                     ComparisionPeriod.Equals(AppConstants.LTD) || ComparisionPeriod.Equals(AppConstants.CURRENT_TRIP))
                 {
                     DateRange = ComparisionPeriod;
                 }
-                else if (ComparisionPeriod.Contains(Trip) || ComparisionPeriod.Contains(Month) || ComparisionPeriod.Contains(Day))
+                else if (ComparisionPeriod.Contains(Trip) || ComparisionPeriod.Contains(Month) || ComparisionPeriod.Contains(DAY))
                 {
                     string[] dateRangeArry = ComparisionPeriod.Split(' ');
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
@@ -401,7 +429,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 0; i < PropertyCodesArr.Length; i++)
                     {
-                        if (i == 3)
+                        if (i == 2)
                         {
                             if (stringBuilder.Length > 0)
                             {
@@ -428,7 +456,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if (RatingTypes != null)
                 {
-                    var matches = RatingTypes.Where(p => p.RatingTypeName.Equals(gridViewRow.Cells[0].Text, StringComparison.CurrentCultureIgnoreCase));
+                    var matches = RatingTypes.Where(p => p.RatingTypeName.Equals(gridViewRow.Cells[1].Text, StringComparison.CurrentCultureIgnoreCase));
                     if (matches != null && matches.Count() > 0)
                     {
                         for (int i = 0; i < gvTripList.Columns.Count; i++)
@@ -437,7 +465,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Center;
                             }
-                            if (i == 1)
+                            if (i == 2)
                             {
                                 gridViewRow.Cells[i].Attributes.Add("class", "hiddencol");
                                 continue;
@@ -448,7 +476,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             gridViewRow.Cells[i].AddCssClass("ratingrowalign");
                         }
-                        string DataPointName = gridViewRow.Cells[1].Text.Replace("/", "");
+                        string DataPointName = gridViewRow.Cells[2].Text.Replace("/", "");
                         gridViewRow.AddCssClass("tr_" + DataPointName);
                     }
                 }
@@ -464,13 +492,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="gridViewRow"></param>
-        private void ExpandableCollapsableTotals(object sender, GridViewRow gridViewRow, string dataPointName)
+        private void ExpandableCollapsableTotals(DataTable dataSource, GridViewRow gridViewRow, string dataPointName)
         {
             try
             {
                 if (gridViewRow != null)
                 {
-                    var dataSource = ((sender as GridView).DataSource) as DataTable;
                     var newDt = dataSource.Select(string.Format(AppConstants.TYPE + " ='{0}' ", dataPointName));
                     if (newDt.Length > 0)
                     {
@@ -479,20 +506,16 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         HtmlGenericControl iTag = new HtmlGenericControl("i");
                         iTag.TagName = "i";
-                        iTag.Attributes["class"] = "fa fa-caret-down";
+                        iTag.Attributes["class"] = "fa fa-chevron-circle-down text-info";
                         gridViewRow.Cells[0].Controls.Add(iTag);
 
-                        HtmlGenericControl spanTag = new HtmlGenericControl("s");
-                        spanTag.TagName = "span";
-                        spanTag.InnerText = gridViewRow.Cells[0].Text;
-                        spanTag.Style.Add("font-weight", "900");
-                        gridViewRow.Cells[0].Controls.Add(spanTag);
 
                         string MethodName = "ToggleGridView(" + dataPointName + ");";
                         gridViewRow.Cells[0].Attributes.Add("onclick", MethodName);
+                        gridViewRow.Cells[0].AddCssClass("firstcolwidth");
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), dataPointName, MethodName, true);
                     }
-                }              
+                }
             }
             catch (Exception ex)
             {
@@ -509,20 +532,21 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
-                if(gridViewRow != null)
-                {                                        
+                if (gridViewRow != null)
+                {
                     switch (dataPointName)
                     {
                         case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
+                        case TripRatedDays:
                             for (int i = 2; i < gvTripList.Columns.Count; i++)
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
-                                    gridViewRow.Cells[i].Text = "0" + Day;
+                                    gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + Day;
                                 }
                                 else
                                 {
-                                    if (gridViewRow.Cells[i].Text.Equals("1"))
+                                    if (gridViewRow.Cells[i].Text.Equals("1") || gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO))
                                     {
                                         gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + Day;
                                     }
@@ -581,8 +605,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                                         gridViewRow.Cells[i].Text = GetTimeSpan(timeSpends);
                                     }
                                 }
-                            }                            
-                            break;                        
+                            }
+                            break;
 
                         default:
                             int precision = PrecisionValue;
@@ -601,7 +625,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                         gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
                                     }
                                 }
-                                else if(gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
+                                else if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
                                     gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
                                 }
@@ -640,6 +664,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ResetGridView();
                 dt = GenerateDataSetForGrid(isCustomSearch);
+                BoundField boundField = new BoundField() { HeaderText = string.Empty};                
+                gvTripList.Columns.Add(boundField);
                 for (int i = 0; i < dt.Columns.Count; i++)
                 {
                     if (!dt.Columns[i].ColumnName.Equals(AppConstants.TYPE))
@@ -656,6 +682,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 gvTripList.DataSource = dt;
                 gvTripList.DataBind();
+                PlayerTripSummaryDataTable = dt;
             }
             catch (Exception ex)
             {
@@ -688,7 +715,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     playerTripsDT = AddingFixedColumns(playerTripsDT);
 
                     List<TripPeriodAttributes> tripPeriodMappings = GetAllComparisionPeriod();
-                    foreach (var periodAttributes in tripSummaryViewConfiguration.PeriodAttributeValues)
+                    //Sorted PeriodAttributeValues with sort order. 
+                    var SortedPeriodAttributeValues = tripSummaryViewConfiguration.PeriodAttributeValues.OrderBy(dp => dp.SortOrder);
+                    foreach (var periodAttributes in SortedPeriodAttributeValues)
                     {
                         TripPeriodAttributes tripPeriodDetail = tripPeriodMappings
                             .Where(x => x.TripPeriodAttributeID == periodAttributes.TripPeriodAttributeID).FirstOrDefault();
@@ -713,7 +742,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
                     {
                         playerTripsDT = AddingFixedRows(playerTripsDT);
-
+                        int currentTripCount = 0;
                         List<PlayerTripDetail> periodicalTripDetail = new List<PlayerTripDetail>();
                         foreach (var periodAttributes in tripSummaryViewConfiguration.PeriodAttributeValues)
                         {
@@ -723,37 +752,55 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                             string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
 
-                            if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute)
-                            {
-                                List<PlayerTripDetail> distinctTrips = PlayerTripSummary
-                                    .DistinctBy(x => x.TripNumber)
-                                    .Take(Convert.ToInt32(periodAttributes.Value1))
-                                    .OrderBy(x => x.TripNumber)
+                            List<PlayerTripDetail> distinctTrips = PlayerTripSummary
+                                    .DistinctBy(x => x.TripNumber)                                    
+                                    .OrderByDescending(x => x.TripNumber)
                                     .ToList();
 
+                            if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute)
+                            {
+                                distinctTrips = distinctTrips.Take(Convert.ToInt32(periodAttributes.Value1)).ToList();
 
                                 if (!distinctTrips.IsNullOrEmpty())
                                 {
                                     periodicalTripDetail = PlayerTripSummary
                                         .Where(x =>
-                                        (x.TripStartDTO >= distinctTrips.First().TripStartDTO &&
-                                         x.TripEndDTO <= distinctTrips.Last().TripEndDTO))
+                                        (x.TripStartDTO >= distinctTrips.Last().TripStartDTO &&
+                                         x.TripEndDTO <= distinctTrips.First().TripEndDTO))
+                                        .OrderByDescending(x => x.TripNumber)
                                         .ToList();
                                 }
                             }
                             else
                             {
                                 periodicalTripDetail = PlayerTripSummary
-                                    .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate))
+                                    .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate)
+                                           || ( x.TripEndDTO >= fromDate && x.TripEndDTO <= toDate)
+                                           || ( x.TripStartDTO >= fromDate && x.TripStartDTO <= toDate))
+                                    .OrderByDescending(x => x.TripNumber)
                                     .ToList();
 
                                 if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP)
                                 {
-                                    periodicalTripDetail = periodicalTripDetail.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
+                                    var OpenedTrips = periodicalTripDetail.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
+                                    
+                                    if (!OpenedTrips.IsNullOrEmpty())
+                                    {
+                                        currentTripCount = OpenedTrips.Count;
+                                        periodicalTripDetail = periodicalTripDetail.Where(x =>
+                                        (x.TripStartDTO >= OpenedTrips.Last().TripStartDTO &&
+                                         x.TripEndDTO <= OpenedTrips.First().TripEndDTO))
+                                            .ToList();
+                                    }
+                                    else
+                                    {
+                                        currentTripCount = 0;
+                                        periodicalTripDetail = null;
+                                    }
                                 }
                             }
 
-                            if (!periodicalTripDetail.IsNullOrEmpty())
+                            if (!periodicalTripDetail.IsNullOrEmpty() && !distinctTrips.IsNullOrEmpty())
                             {
                                 var ratingTypeGrouped = periodicalTripDetail.GroupBy(x => x.RatingTypeName).ToList();
                                 foreach (var dataPoint in tripDataPoints)
@@ -765,12 +812,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 (string propCode, string propName) = GetProperty(periodicalTripDetail);
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
                                 propertyRow[0][columnHeader] = $"{propCode}-{propName}";
-                                DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
-                                dateRow[0][columnHeader] = $"{fromDate.ToShortDateString()}-{toDate.ToShortDateString()}";
 
-                                var distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).Count();
+                                DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
+                                dateRow[0][columnHeader] = 
+                                    tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute ?
+                                    $"{GetFormatedDateTime(distinctTrips.Last().TripStartDTO)} - {GetFormatedDateTime(distinctTrips.First().TripEndDTO)}"
+                                    : tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
+                                    $"{GetFormatedDateTime(periodicalTripDetail.First().TripStartDTO)} - {GetFormatedDateTime(periodicalTripDetail.Last().TripEndDTO)}"
+                                    : $"{GetFormatedDateTime(fromDate)} - {GetFormatedDateTime(toDate)}";
+
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTripsDisplayName}'");
-                                NumberofTripRow[0][columnHeader] = $"{distinctTrips}";
+                                NumberofTripRow[0][columnHeader] = tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ? 
+                                    $"{currentTripCount}":                                    
+                                    $"{distinctTrips.Count}";
                             }
                         }
                     }
@@ -790,17 +844,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         private TripSummaryView GetTripSummaryViewConfiguration()
         {
             TripSummaryView tripSummaryViewConfiguration;
-            var cacheTripSumaryView = _cacheUtil.GetCachedObject<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY);
-            if (cacheTripSumaryView != null)
+            if (PlayerTripSummaryViewConfig != null)
             {
-                tripSummaryViewConfiguration = cacheTripSumaryView;
+                tripSummaryViewConfiguration = PlayerTripSummaryViewConfig;
             }
             else
             {
                 tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                _cacheUtil.InsertObjectToCache<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY, tripSummaryViewConfiguration);
+                PlayerTripSummaryViewConfig = tripSummaryViewConfiguration;
             }
-
             return tripSummaryViewConfiguration;
         }
 
@@ -825,6 +877,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             return dataTable;
         }
 
+        private string GetFormatedDateTime(DateTimeOffset? dateTime)
+        {
+            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : string.Empty;
+        }
+
         private string GetColumnHeader(string columnName, string dynamicValue)
         {
             string columnHeader;
@@ -837,7 +894,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     columnHeader = $"Last {dynamicValue} Month";
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Day";
+                    columnHeader = $"Last {dynamicValue} Days";
                     break;
                 case AppConstants.MTD:
                     columnHeader = columnName;
@@ -900,6 +957,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || dataPointName == TripDataPointsConstants.BUY_IN
                 ? TripDataPointsConstants.WAGER
                 : dataPoint.TripDataPointDisplayName.Trim();
+
+            TripSummaryView tripSummaryViewConfiguration = GetTripSummaryViewConfiguration();
 
 
             string seachExpression = dataPointName == TripDataPointsConstants.NUMBER_OF_RATED_DAYS ? $"Trip {dataPointsDispName}"
@@ -1034,16 +1093,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.AvgDailyWin);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
-                        if (foundRow != null && foundRow.Length > 0)
+                        if (item.Key != null)
                         {
-                            foundRow[0][columnHeader] = (item.Select(x => x.ActualWinORLoss).Sum());
-                        }
-                        else
-                        {
-                            DataRow dataRow = RatingBasedCalculation(item, playerTripDT, dataPointName);
-                            dataRow[columnHeader] = (item.Select(x => x.AvgDailyWin).Sum());
-                            playerTripDT.Rows.Add(dataRow);
+                            foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
+                            if (foundRow != null && foundRow.Length > 0)
+                            {
+                                foundRow[0][columnHeader] = (item.Select(x => x.AvgDailyWin).Sum());
+                            }
+                            else
+                            {
+                                DataRow dataRow = RatingBasedCalculation(item, playerTripDT, dataPointName);
+                                dataRow[columnHeader] = (item.Select(x => x.AvgDailyWin).Sum());
+                                playerTripDT.Rows.Add(dataRow);
+                            }
                         }
                     }
                     AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, dataPointName, columnHeader);
@@ -1063,14 +1125,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         break;
                     }
-                    decimal? totalBuyIn = IsDataPointExist(TripDataPointsConstants.BUY_IN) ? playerTripSummaryView.Sum(x => x.BuyIn):0;
+                    decimal? totalBuyIn = tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.BUY_IN) ? playerTripSummaryView.Sum(x => x.BuyIn) : 0;
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.CoinIn) + totalBuyIn;
                     foreach (var item in ratingWisePlayerDetails)
                     {
                         if (item.Key != null)
                         {
                             foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
-                            decimal? ratedBuyIn = IsDataPointExist(TripDataPointsConstants.BUY_IN) ? item.Select(x => x.BuyIn).Sum() : 0;
+                            decimal? ratedBuyIn = tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.BUY_IN) ? item.Select(x => x.BuyIn).Sum() : 0;
                             if (foundRow != null && foundRow.Length > 0)
                             {
                                 foundRow[0][columnHeader] = item.Select(x => x.CoinIn).Sum()
@@ -1093,7 +1155,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         break;
                     }
-                    decimal? totalCoinIn = IsDataPointExist(TripDataPointsConstants.COIN_IN) ? playerTripSummaryView.Sum(x => x.CoinIn) : 0;
+                    decimal? totalCoinIn = tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.COIN_IN) ? playerTripSummaryView.Sum(x => x.CoinIn) : 0;
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.BuyIn)
                         + totalCoinIn;
                     foreach (var item in ratingWisePlayerDetails)
@@ -1101,7 +1163,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (item.Key != null)
                         {
                             foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
-                            decimal? ratedCoinIn = IsDataPointExist(TripDataPointsConstants.COIN_IN) ? item.Select(x => x.CoinIn).Sum() : 0;
+                            decimal? ratedCoinIn = tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.COIN_IN) ? item.Select(x => x.CoinIn).Sum() : 0;
                             if (foundRow != null && foundRow.Length > 0)
                             {
                                 foundRow[0][columnHeader] = item.Select(x => x.BuyIn).Sum()
@@ -1138,6 +1200,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                         }
                     }
+                    AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, TripDataPointsConstants.AVERAGE_BET, columnHeader);
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
@@ -1257,7 +1320,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 PlayerID = PlayerID,
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 FromDate = fromDate,
-                ToDate = toDate,
+                ToDate = toDate.AddDays(1),
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetSelectedProperties(),
                 TripDataPoints = GetSelectedDataPoints(),
@@ -1273,11 +1336,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                 {
                     var propertyGroup = PropertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                    selectedProperties.Add(new Property()
+
+                    if (!selectedProperties.Any(p => p.PropertyGroupId == propertyGroup.TransactionPropertyGroupID))
                     {
-                        PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
-                        PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
-                    });
+                        selectedProperties.Add(new Property()
+                        {
+                            PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
+                            PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
+                        });
+                    }
                 }
             }
             return selectedProperties;
@@ -1294,10 +1361,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (item.Selected)
                     {
-                        RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt32(item.Value), RatingTypeName=item.Text };
+                        RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt32(item.Value), RatingTypeName = item.Text };
                         selectedRatingTypes.Add(ratingIds);
                     }
-                }                
+                }
             }
             return selectedRatingTypes;
         }
@@ -1342,6 +1409,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     properties.Add(property);
                 }
             }
+            
+            //Remove universal property from property to display.
+            properties.RemoveAll( p => p.PropertyId == AppConstants.UniversalPropertyId);
+
             string propCode = string.Join(",", properties.Select(p => p.CorpProp));
             string propName = string.Join(",", properties.Select(p => p.PropertyName));
             return (propCode, propName);
@@ -1352,30 +1423,28 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             List<RatingType> selectedRatings = GetSelectedRatingTypes();
 
-            if (selectedRatings.Count > ratingWisePlayerDetails.Count)
+            List<RatingType> intersectedRatingTypes = selectedRatings
+                .Where(p => !ratingWisePlayerDetails
+                .Any(p2 => p2.Key == p.RatingTypeName))
+                .ToList();
+            DataRow[] foundRow = null;
+            foreach (var item in intersectedRatingTypes)
             {
-                List<RatingType> intersectedRatingTypes = selectedRatings
-                    .Where(p => !ratingWisePlayerDetails
-                    .Any(p2 => p2.Key == p.RatingTypeName))
-                    .ToList();
-                DataRow[] foundRow = null;
-                foreach (var item in intersectedRatingTypes)
+                item.RatingTypeName = item.RatingTypeName == AppConstants.Parimutuel ? AppConstants.RaceAndSports : item.RatingTypeName;
+                foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{tripDataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
+                if (foundRow != null && foundRow.Length > 0)
                 {
-                    foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{tripDataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
-                    if (foundRow != null && foundRow.Length > 0)
-                    {
-                        foundRow[0][columnHeader] = 0;
-                    }
-                    else
-                    {
-                        DataRow dataRow = playerTripDT.NewRow();
-                        dataRow[Localize("TRIP_DATA")] = item.RatingTypeName;
-                        dataRow[AppConstants.TYPE] = tripDataPointName;
-                        dataRow[columnHeader] = 0;
-                        playerTripDT.Rows.Add(dataRow);
-                    }
+                    foundRow[0][columnHeader] = 0;
                 }
-            }            
+                else
+                {
+                    DataRow dataRow = playerTripDT.NewRow();
+                    dataRow[Localize("TRIP_DATA")] = item.RatingTypeName;
+                    dataRow[AppConstants.TYPE] = tripDataPointName;
+                    dataRow[columnHeader] = 0;
+                    playerTripDT.Rows.Add(dataRow);
+                }
+            }
         }
 
         #endregion
@@ -1388,14 +1457,38 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 PlayerTripSummaryViewGrid(isCustomSearch: true);
             }
+            else
+            {
+                ReapplyDynamicControlsOnGrid();
+            }
             updPlayerTripSummary.UpdateMode = UpdatePanelUpdateMode.Conditional;
             updPlayerTripSummary.Update();
+        }
+
+        private void ReapplyDynamicControlsOnGrid()
+        {
+            try
+            {
+                foreach (GridViewRow row in gvTripList.Rows)
+                {
+                    string dataPointName = GetDataPointName(row);
+                    ExpandableCollapsableTotals(PlayerTripSummaryDataTable, row, dataPointName);
+                    if (dataPointName == NumberOfTrips)
+                    {
+                        AddHyperlinks(row);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
         }
 
         private bool IsValidSearch()
         {
             bool isValid = true;
-            lblMessage.Attributes.Add("class", "");
+            lblMessage.Text = string.Empty;
             var properties = GetSelectedProperties();
             var ratingTypes = GetSelectedRatingTypes();
 
@@ -1410,33 +1503,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                 lblMessage.Text = Localize("NO_PROPERTY_SELECTED_MSG");
             }
 
-            if (!isValid)
-            {
-                lblMessage.Attributes.Add("class", "error");
-            }
             return isValid;
-        }
-
-
-        private bool IsDataPointExist(string dataPoint)
-        {
-            bool isDataPointExist = false;
-            TripSummaryView tripSummaryView = GetTripSummaryViewConfiguration();
-            var dataPoints = tripSummaryView?.DataPointAttributeValues;
-            if (dataPoints.IsNullOrEmpty()) return false;
-            foreach (var item in dataPoints)
-            {
-                isDataPointExist = DataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == dataPoint);
-                if (isDataPointExist) break;
-            }
-            return isDataPointExist;
         }
 
         #endregion 
 
         #region Backend API calls.
 
-        private void GetPlayerTripSummary(DateTime fromDate, DateTime toDate,bool isCustomSearch)
+        private void GetPlayerTripSummary(DateTime fromDate, DateTime toDate, bool isCustomSearch)
         {
             CommonShared.LoggingManager.WriteInfo("Fetching player trip summary data from API");
             try
@@ -1454,7 +1528,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             CommonShared.LoggingManager.WriteInfo("Player trip summary data fetched successfully from API");
         }
 
-        #endregion               
-       
+        #endregion
+
     }
 }

@@ -551,7 +551,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else if (menuDetails.MenuName.ContainsCaseCompared("playerinfosync_popup"))
             {
-                if (_Deceased || IsMenuRestricted(menuDetails.MenuName))
+                if (_Deceased || IsMenuRestricted(menuDetails.MenuName) || Archived)
                 {
                     string message = RestrictedMessage(menuDetails.MenuName);
                     var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);

@@ -35,6 +35,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         ClientManager clientmanger = new ClientManager();
         static bool _Deceased = false;
         static bool _Archived = false;
+        static bool _TempPlayer = false;
         public uctlPlayerAssignedOffers()
         {
             InitializeComponent();
@@ -75,6 +76,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     btnScanBarcode.IsEnabled = true;
                 _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
                 _Archived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
+                _TempPlayer =  ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId);
                 ClientManager.logEvent(LogLevel.INFO, "uctlPlayerAssignedOffers.xaml loaded.");
             }
             catch (Exception ex)
@@ -401,7 +403,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                if (ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
+                if (_Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -550,17 +552,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ClientManager.Message = string.Format(OFR_REDEEM_MSG, selectedOffer.FromDate);
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
-                else if (ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId))
+                else if (_TempPlayer)
                 {
                     ClientManager.Message = TEMP_PLAYER_MSG;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
-                else if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId))
+                else if (_Deceased)
                 {
                     ClientManager.Message = Deceased_PLAYER_MSG;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
-                else if (ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
+                else if (_Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -592,6 +594,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (UIHelper.ValidatePlayerRestriction(Restrictions.ReserveOffer, this.Parent))
                 {
+                    return;
+                }
+                else if (_Deceased || _Archived || ClientManager.objPlayerSearch.IsPlayerMerged)
+                {
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     return;
                 }
                 else

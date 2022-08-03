@@ -21,6 +21,14 @@
         background-color: #ede9e9;
         font-weight: bold;
     }
+
+    .pl-rating {
+        cursor: pointer;
+    }
+
+    .pr5 {
+        padding-right: 5px;
+    }
 </style>
 
 <script type="text/javascript">
@@ -56,7 +64,7 @@
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
             <div class="col-12 col-sm-12">
-                <div class="card card-widget mb-0">
+                <div class="card card-widget mb-0" style="box-shadow: none !important;">
                     <div class="card-body">
                         <div class="row displayNone">
                             <div id="dvProgressBar" class="col col-md text-center" style="visibility: hidden; margin-top: 18px;">
@@ -64,23 +72,15 @@
                             </div>
                         </div>
 
-                        <div id="dbTripTabs" class="row form-group displayNone">
-                            <div class="col-4 col-md-4">
-                                <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" Visible="false" />
-                            </div>
-                            <div class="col-4 col-md-4">
-                                <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="<%$Resources:EXPORT%>" />
-                            </div>
-                        </div>
-
-                        <div id="divdbTripDropDown" class="row mb-4">
+                        <div id="divdbTripDropDown" class="row mb-4 mt-2">
                             <div class="col-2 col-md-2">
                                 <%= Localize("DATE_RANGE") %>
                                 <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
                                 </asp:DropDownList>
                             </div>
 
-                            <div class="col-2 col-md-2 pt-3 mt-1" id="dvTripPeriod" style="display: none" runat="server">
+                            <div class="col-1 col-md-1" id="dvTripPeriod" style="display: none" runat="server">
+                                <%= Localize("VALUE") %>
                                 <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" />
                             </div>
 
@@ -93,15 +93,11 @@
                                 <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY%>"></asp:Label>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
-                            <div class="col-1 col-md-1 pt-3 mt-1">
-                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="<%$Resources:SEARCH%>" Width="100px" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
-                            </div>
-                            <div class="col-2 col-md-2 p-3 displayNone">
-                                <div class="btn-group btn-group-sm p-1">
-                                    <button type="button" class="btn btn-secondary displayNone">
-                                        <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
-                                    </button>
-                                </div>
+
+                            <div class="col col-md col col-md mt-3 pt-1">
+                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:Button>
+                                <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info" Text="Trip Data" OnClick="BtnTripData_Click" />
+                                <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
                             </div>
                         </div>
 
@@ -112,9 +108,6 @@
                         </div>
 
                         <div id="divdbTripGraph">
-                            <div style="overflow: hidden;" id="DivHeaderRow">
-                            </div>
-
                             <div style="overflow: scroll; height: 350px" id="tdTripsTheGraph">
                                 <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
                                     <thead>
@@ -156,24 +149,26 @@
                                             {
                                                 foreach (var playerTrip in _playerTripHistoryDetail)
                                                 {%>
-                                        <tr onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')" class="pl-rating">
+                                        <tr class="pl-rating">
                                             <td scope="col" class="tblheader">
                                                 <div class="text-center">
-                                                    <i class="fa fa-caret-right"></i>
-                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)"><%: playerTrip.TripNumber %></a>
+                                                    <span class="pr5" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
+                                                        <i id="iPrimaryPoint" class="fa fa-chevron-circle-right text-info"></i>
+                                                    </span>
+                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)" onclick="goToTripRating('<%:playerTrip.TripNumber %>')"><%: playerTrip.TripNumber %></a>
                                                 </div>
                                             </td>
-                                            <td scope="col" class="tblheader">
+                                            <td scope="col" class="tblheader" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <div class="text-center">
                                                     <%: playerTrip.TripStartDTO %>
                                                 </div>
                                             </td>
-                                            <td scope="col" class="tblheader">
+                                            <td scope="col" class="tblheader" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <div class="text-center">
                                                     <%: playerTrip.TripEndDTO %>
                                                 </div>
                                             </td>
-                                            <td scope="col" class="tblheader">
+                                            <td scope="col" class="tblheader" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <div class="text-center" title="<%:playerTrip.PropertyName %>">
                                                     <%: playerTrip.PropertyCode %>
                                                 </div>
@@ -181,7 +176,7 @@
 
                                             <%foreach (var dataPoint in _configuredDataPoints)
                                                 {%>
-                                            <td scope="col">
+                                            <td scope="col" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, playerTrip)) %>
                                             </td>
 
@@ -245,10 +240,18 @@
                 </div>
             </div>
         </div>
+        <asp:HiddenField ID="hdnSelectedTripNumber" ClientIDMode="Static" runat="server" />
+        <asp:LinkButton ID="lnkBtnTripNumber" ClientIDMode="Static" runat="server" OnClick="NavigateToTripRating" CssClass="displayNone"></asp:LinkButton>
     </ContentTemplate>
 </asp:UpdatePanel>
 <script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
 <script type="text/javascript">
+
+    function SetMultiselectDropdown() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+    }
+
     $(document).ready(function () {
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
@@ -316,15 +319,15 @@
 
     $(document).ready(function () {
         RenderMultiSelectDropDownProperty();
+        SetMultiselectDropdown();
         $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
 
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
+            SetMultiselectDropdown();
             RenderMultiSelectDropDownProperty();
         });
     });
-
-
 
     function MakeStaticHeader(gridId, height, width, headerHeight, isFooter) {
         //alert(headerHeight);
@@ -382,7 +385,6 @@
         document.getElementById('DivFooterRow').scrollLeft = Scrollablediv.scrollLeft;
     }
 
-
     function ShowProgressBar() {
         document.getElementById('dvProgressBar').style.visibility = 'visible';
     }
@@ -429,16 +431,20 @@
     }
 
     function togglePlayerRatings(sender, tripNumber) {
-        var element = $(sender).find('i')[0];
-        if ($(element).hasClass('fa-caret-down')) {
-            $(element).removeClass("fa-caret-down");
-            $(element).addClass("fa-caret-right");
+        var element = $(sender).parent().find('i')[0];
+        if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
+            $(element).removeClass("fa fa-chevron-circle-down text-info");
+            $(element).addClass("fa fa-chevron-circle-right text-info");
         }
         else {
-            $(element).removeClass("fa-caret-right");
-            $(element).addClass("fa-caret-down");
+            $(element).removeClass("fa fa-chevron-circle-right text-info");
+            $(element).addClass("fa fa-chevron-circle-down text-info");
         }
         $('.plrating-' + tripNumber).toggle();
     }
 
+    function goToTripRating(tripNumber) {
+        $('#hdnSelectedTripNumber').val(tripNumber);
+        $('#lnkBtnTripNumber')[0].click();
+    }
 </script>

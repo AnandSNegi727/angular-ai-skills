@@ -1305,5 +1305,107 @@ namespace ATI.Loyalty.Test.Lite.Service
             Assert.IsTrue(ds.Tables.Count >= 0);
         }
 
+        /// <summary>
+        /// Tests the Get Enrollment Default List Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_IsPlayerCheckedIn_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerHotel_IsCheckedIN(It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+
+            //Act
+            var result = _sideCarService.IsPlayerCheckedIn(1, "ABC");
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Tests the Get Enrollment Default List Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_IsPlayerCheckedIn_WhenException_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerHotel_IsCheckedIN(It.IsAny<long>(), It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.IsPlayerCheckedIn(1, "ABC");
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result);
+        }
+
+        /// <summary>
+        /// Tests the Get Enrollment Default List Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_IsPlayerInHouse_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.IsPlayerInHouse(It.IsAny<long>(), It.IsAny<long>())).Returns(true);
+
+            //Act
+            var result = _sideCarService.IsPlayerInHouse(1, 1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Tests the Get Enrollment Default List Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_IsPlayerInHouse_WhenException_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.IsPlayerInHouse(It.IsAny<long>(), It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.IsPlayerInHouse(1, 1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result);
+        }
+
+        /// <summary>
+        /// Tests the Get wallet account info Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_WalletAccountInfo_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayer_ValidatePlayerFlagType(It.IsAny<long>(), It.IsAny<PlayerFlagType>())).Returns(true);
+
+            //Act
+            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1,PlayerFlagType.Wallet);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Tests the Get wallet account info InValid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_WalletAccountInfo_WhenException_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayer_ValidatePlayerFlagType(It.IsAny<long>(), It.IsAny<PlayerFlagType>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1, PlayerFlagType.Wallet);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result);
+        }
+
     }
 }

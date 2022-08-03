@@ -180,7 +180,7 @@ namespace ATI.Loyalty.WebApp
                     validFileTypes = new string[] { "csv" };
                     if (!ValidateFileExtension(strFileType, validFileTypes))
                     {
-                        lblError.Text =(string) GetLocalResourceObject("InvalidcsvError");
+                        lblError.Text = (string)GetLocalResourceObject("InvalidcsvError");
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), DV_BROWSEPROGRESS_HIDE, DV_BROWSEPROGRESS_HIDE_FUNCTION, true);
                         return;
                     }
@@ -386,6 +386,7 @@ namespace ATI.Loyalty.WebApp
             dtADGroups.Columns.Add("ADGroupName", typeof(string));
             dtADGroups.Columns.Add("GlobalFlag", typeof(bool));
             dtADGroups.Columns.Add("ADGroupId", typeof(long));
+            dtADGroups.Columns.Add("IsDefaultProperty", typeof(bool));
 
             Dictionary<string, long> dicProperty = new Dictionary<string, long>(StringComparer.InvariantCultureIgnoreCase);
             foreach (DataRow row in properties.Tables[0].Rows)
@@ -406,7 +407,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (dtADGroups != null && dtADGroups.Rows.Count > 0)
                 {
-                    adGroupManager.SaveADGroupPropertyList(dtADGroups, true, UserName, false);
+                    adGroupManager.SaveADGroupPropertyList(dtADGroups, true, UserName, false, false);
                 }
             }
 

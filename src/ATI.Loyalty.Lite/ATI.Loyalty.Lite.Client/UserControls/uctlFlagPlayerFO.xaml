@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlFlagPlayerFO"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
+             xmlns:userControls="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"             
+             xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls" 
+             xmlns:converter="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
+             mc:Ignorable="d" 
+              d:DesignHeight="500" d:DesignWidth="500" Loaded="UserControl_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+
+        <Border x:Name="DialogPanel" Width="400" Height="350" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0" Grid.Column="1" Margin="20,37,30,0" Grid.RowSpan="3">
+
+            <StackPanel>
+                <Grid  Height="43" >
+                    <StackPanel>
+                        <Grid Background="{DynamicResource TitleBackGroundColor}">
+                            <TextBlock x:Name="DialogTitleLabel" Margin="5,0,0,0" FontSize="14" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"><Run Text="PBT Cash Account"/></TextBlock>
+                            <Button x:Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}"/>
+                        </Grid>
+                    </StackPanel>
+                    <Canvas Margin="10,10,-10,-10">
+                        <Label Name="lblPC"  Content=" PBT Cash Account" Canvas.Left="67" Canvas.Top="29" Visibility="Collapsed" FontWeight="Bold" FontSize="14" Height="40" />
+                        <TextBlock x:Name="txtBlockOpenContactInfo" FontWeight="Bold" Canvas.Top="29" Padding="7" VerticalAlignment="Center" FontSize="16" Text="PC" Visibility="Collapsed"  Cursor="Hand"   Foreground="White"   Height="40" Width="40" RenderTransformOrigin="-0.085,2.392"  Background="#154360"  TextAlignment="Center" />
+                        
+                        <ig:XamGrid  Background="GhostWhite" 
+                                     x:Name="PropertiesxamGrid" 
+                                     Margin="0,0,0,0"  
+                                     Canvas.Top="90" 
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top" 
+                                     AutoGenerateColumns="False" 
+                                     ColumnWidth="*" 
+                                     Width="200" 
+                                     Height="200">
+                            <ig:XamGrid.Columns>
+                                <ig:TemplateColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                    <ig:TemplateColumn.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding PropertyName}"></TextBlock>
+                                        </DataTemplate>
+                                    </ig:TemplateColumn.ItemTemplate>
+                                </ig:TemplateColumn>
+                                <ig:TemplateColumn Key="PropertyBuckets" HeaderText="Bucket Details" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                    <ig:TemplateColumn.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding PropertyBuckets}"></TextBlock>
+                                        </DataTemplate>
+                                    </ig:TemplateColumn.ItemTemplate>
+                                </ig:TemplateColumn>
+                            </ig:XamGrid.Columns>
+                            <ig:XamGrid.SortingSettings>
+                                <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                            </ig:XamGrid.SortingSettings>
+                        </ig:XamGrid>
+                    </Canvas>
+                    <Canvas Background="#404040" Margin="0,262,0,-356" Height="35">
+                        <Button Content="OK" Name="btnCancel" Width="75" Canvas.Left="310" Canvas.Top="3" Style="{StaticResource OKButtonStyle}" Click="btnCancel_Click"/>
+                    </Canvas>
+                </Grid>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+</UserControl>

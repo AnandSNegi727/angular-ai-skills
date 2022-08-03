@@ -378,7 +378,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string COMMENTS = "Comments";
         private const string HOSTS = "Hosts";
         private const string MERGE_ERROR_FLAG_MESSAGE_KEY = "MergeErrorFlagMessage";
-
+        private const string TIER_SUMMARY = "Tier Summary";
+        private const string TIER_SUMMARY_PAGE_NAME = "ViewTierInformation_Popup";
+        private const string TIER_SUMMARY_POPUP_HEIGHT = "400px";
         #endregion
 
         private List<BucketViewInfo> BucketViewCollection => GetBucketViewInfo();
@@ -626,6 +628,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         btnCr.Visible = lstPlayerInfo[0].IsCredit;
                         btnLt.Visible = lstPlayerInfo[0].IsLimited;
+                        btnFO.Visible = lstPlayerInfo[0].IsFrozenOasis;
 
                         hiPropertyId.Value = lstPlayerInfo[0].EnrollmentPropertyId.ToString();
                     }
@@ -840,24 +843,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ClubInfo();
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails few UI calls end");
-                    #endregion
-
-                    #region Dominant Property
-
-                    if (DsDominantProperty.Tables.Count > 0)
-                    {
-                        if (DsDominantProperty.Tables[0].Rows.Count > 0)
-                        {
-
-                            if (Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Length > 40)
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
-                            else
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
-
-                            lblDomReasonDesc.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
-                        }
-                    }
-
                     #endregion
 
                     #region Default Property
@@ -2844,7 +2829,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             lblTheoWinTitle.Text = PieChartTitle;
-            hdnPieChartTitle.Value = PieChartTitle;
         }
 
         private void transferPage(int index)
@@ -2853,8 +2837,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if (index == 0)
                 {
-                    pnlPlayerInfo.Visible = true;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = true;                   
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = true;
@@ -2865,31 +2848,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 1)
                 {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = false;                    
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
                     lbLinkedPlayer.Visible = false;
                     pnlAchieverInfo.Visible = false;
                     pnlVoidAchiever.Visible = false;
-                }
-                else if (index == 2)
-                {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = true;
-                    tbPlayerImages.Visible = false;
-                    tbAchieverInfo.Visible = false;
-                    LblShowLinks.Visible = false;
-                    lbLinkedPlayer.Visible = false;
-                    pnlAchieverInfo.Visible = false;
-                    pnlVoidAchiever.Visible = false;
-                    ClubInfo();
-                }
+                }                
                 else if (index == 3)
                 {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = false;                    
                     tbPlayerImages.Visible = true;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
@@ -2900,8 +2869,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 4)
                 {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = false;                    
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = true;
                     LblShowLinks.Visible = false;
@@ -2968,12 +2936,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     imgTier.ImageUrl = "images/" + lstPlayerTierInfo[0].TITLE + ".png";
                     var tierID = Convert.ToInt64(lstPlayerTierInfo[0].TierId);
                     imgTier.ImageUrl = LoadTierImageData(tierID);
-                    imgTierLabel.Text = lstPlayerTierInfo[0].TITLE;
-                    if (lstPlayerTierInfo[0].DiaplayExpiration)
-                    {
-                        lblTierExpiration.Text = lstPlayerTierInfo[0].EXPIRATIONDATE == DateTime.MinValue ? string.Empty : lstPlayerTierInfo[0].EXPIRATIONDATE.ToShortDateString();
-                    }
-                    pnlExpiration.Visible = lstPlayerTierInfo[0].DiaplayExpiration;
+                    imgTierLabel.Text = lstPlayerTierInfo[0].TITLE;                    
                 }
                 if (_printStatus)
                 {
@@ -3045,16 +3008,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog("GetAchieverInfo", "PlayerDashBoardDetails", ex.Message);
             }
-        }
+        }        
 
         void ClubInfo()
         {
             try
             {
-                string retainTierPoints = string.Empty, retainTierDate = string.Empty;
-
-                int dataPrecision = 0;
-                string currency = string.Empty;
+                string retainTierPoints = string.Empty, retainTierDate = string.Empty, nextTierDate = string.Empty, currency = string.Empty;
+                int dataPrecision = 0;               
 
                 var pointBucketId = BucketViewCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketInfo.FirstOrDefault().Id ?? 0;
 
@@ -3068,7 +3029,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                 }
 
-
                 SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 DataSet DsTierProgressInfo = PlayerDAL.GetTierProgressInfo(playerID, objSessionInfo.LoginName, Convert.ToInt64(Session["DefaultProp"]), GetUserIP(), ignoreRestriction: true);
                 if (DsTierProgressInfo.Tables.Count > 0
@@ -3076,110 +3036,46 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
 
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
-                    ImgCrntTier.ImageUrl = imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
-                    lblcrntTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
-                    lblCurrentTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
+                    imgTierImage.ImageUrl = LoadTierImageData(crntTierID);                  
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
-                    lblcrnttierpoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
+                    lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
-
-                    lblCurrentTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"] != DBNull.Value)
-                        retainTierDate = lblretainTierDate.Text = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
+                        retainTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToRetainTier"].ToString(), out decimal amount);
-                    retainTierPoints = lblretainTier.Text = GetFormatedBalance(amount, dataPrecision, currency);
-
-
-                    lblretainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
-                           ? $"{retainTierPoints} by {retainTierDate}"
-                           : $"{retainTierPoints}";
-
+                    retainTierPoints = GetFormatedBalance(amount, dataPrecision, currency);
 
                     lblPointsToRetainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
                            ? $"{retainTierPoints} by {retainTierDate}"
-                           : $"{retainTierPoints}";
-
-
+                           : $"{retainTierPoints}";                                                                                                
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"] != DBNull.Value)
-                    {
-                        var nxtTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"]);
-                        ImgNextTier.ImageUrl = LoadTierImageData(nxtTierID);
-                        //ImgNextTier.ImageUrl = "images/" + Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]) + ".png";
-                        lblnextTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]);
-                        lblNextTierName.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]);
-
-                        decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"].ToString(), out decimal pointsRequiredforNextTier);
-
-                        lblPointsRequired.Text = GetFormatedBalance(pointsRequiredforNextTier, dataPrecision, currency);
-
-                        // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
-                        lblTierPointsRequired.Text = GetFormatedBalance(pointsRequiredforNextTier, dataPrecision, currency);
+                    {                                                                      
+                        // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));                        
 
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"])));
                         if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"] != DBNull.Value)
-                            lblnextTierPointsDate.Text = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
+                            nextTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
 
                         decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"].ToString(), out decimal pointsToEarnNextTier);
                         var nextTierPoints = GetFormatedBalance(pointsToEarnNextTier, dataPrecision, currency);
 
-                        lblnextTierPoints.Text = (!string.IsNullOrEmpty(lblnextTierPointsDate.Text))
-                             ? $"{nextTierPoints} Points by {lblnextTierPointsDate.Text}"
-                             : $"{nextTierPoints} Points";
-
-                        lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(lblnextTierPointsDate.Text))
-                             ? $"{nextTierPoints} by {lblnextTierPointsDate.Text}"
-                             : $"{nextTierPoints}";
-                    }
-                    //else
-                    //tbnextTier.Visible = false;
-
-                    BindNextScheduledExpirations(DsTierProgressInfo);
+                        lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(nextTierDate))
+                             ? $"{nextTierPoints} Points by {nextTierDate}"
+                             : $"{nextTierPoints} Points";                        
+                    }                    
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ClubInfo", "uc_PlayerDashBoardDetails", ex.Message);
             }
-        }
-
-
-
-        private void BindNextScheduledExpirations(DataSet dsScheduledexpirations)
-        {
-            try
-            {
-                if (dsScheduledexpirations != null)
-                {
-                    var nextTierExpDate = String.Format("{0:MM/dd/yyyy}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierExpiration"]);
-                    var nextTierExpTime = String.Format("{0:t}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierExpiration"]);
-
-                    if (!string.IsNullOrEmpty(nextTierExpDate))
-                    {
-                        lblNextTierExpiration.Text = $"{nextTierExpDate} at {nextTierExpTime}";
-                    }
-
-                    var nextTierPointExpDate = String.Format("{0:MM/dd/yyyy}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierPointExpiration"]);
-
-                    var nextTierPointExpTime = String.Format("{0:t}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierPointExpiration"]);
-
-                    if (!string.IsNullOrEmpty(nextTierPointExpDate))
-                    {
-                        lblNextTierPointsExpiration.Text = $"{nextTierPointExpDate} at {nextTierPointExpTime}";
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("BindNextScheduledExpirations", "uc_PlayerDashBoardDetails", ex.Message);
-
-            }
-        }
+        }        
 
         void GetPlayerImage()
         {
@@ -3707,6 +3603,18 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }
+        
+        protected void btnFO_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Frozen Oasis Account";
+            string pageName = "FoFlagPopUp";
+            string popupHeight = "337px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
 
         protected void btnLinkAccount_Click(object sender, EventArgs e)
         {
@@ -3835,6 +3743,35 @@ namespace ATI.Loyalty.WebApp.UserControls
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("btnAddPin_Click", "DashBoardPlayerInfo", ex.Message);
+            }
+        }
+
+        protected void lbViewTierDetails_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_Deceased)
+                {
+                    string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), GlobalConstants.FUNCTIONNOTALLOWED);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), CALL_POPUP, method, true);
+                }
+                else if (!playerID.Equals(0) && Session["str_UniversalPlayerID"] != null
+                && (Session["DisableotherFunctionsEditPatron"] == null))
+                {
+                    string popupHeaderTitle = TIER_SUMMARY;
+                    string pageName = TIER_SUMMARY_PAGE_NAME;
+                    string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
+
+                    StringBuilder jsScriptBuilder = new StringBuilder();
+                    jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("lbViewTierDetails_Click", "DashBoardPlayerInfo", ex.Message);
             }
         }
 
@@ -4653,24 +4590,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        protected void ddlTheoWinGraph_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Session["TierPointBucketViewId"] = 0;
-            Session["TierPointDataPrecision"] = 0;
-
-            // TPT
-            var tierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
-
-            var tierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
-            hdnPieChartTitle.Value = ddlTheoWinGraph.SelectedItem.Text;
-            Session["SelectedTheoWinGraphType"] = ddlTheoWinGraph.SelectedValue;
-            if (ddlTheoWinGraph.SelectedValue.Equals("TPT"))
-            {
-                Session["TierPointBucketViewId"] = tierPointBucketViewId;
-                Session["TierPointDataPrecision"] = tierPointDataPrecision;
-            }
-        }
-
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
             _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
@@ -4963,8 +4882,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog("lnkReissueCard_Click", "DashBoardPlayerInfo", ex.Message);
             }
-        }
-       
+        }                
+
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
         {
             var resultset = new List<PopupBucketBalanceInfo>();

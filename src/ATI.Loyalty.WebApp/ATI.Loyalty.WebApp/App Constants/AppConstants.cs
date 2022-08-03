@@ -39,8 +39,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string Two = "2";
         internal const string Three = "3";
         internal const int min_count = 0;
-        internal const long Seven = 7;
-        internal const long DefaultCachedTimeInSec = 900;
+        internal const long Seven = 7;        
         /// <summary>
         /// The promo award
         /// </summary>
@@ -176,28 +175,28 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 550;
         public const int MaxMonthAllowed = 18;
+        public const int UniversalPropertyId = 21;
         public const string ManTableRatingType = "Man.Table";
         public const string ManSlotRatingType = "Man.Slot";
         public const string VoidTableRatingType = "Void Table";
         public const string OtherRatingType = "Other";
         public const string CardSpendRatingType = "CardSpend";
         public const string Parimutuel = "Parimutuel";
-
-        public const int DetailViewMaxDataPointAllowed = 20;
+        public const string RaceAndSports = "Race and Sports";
+    
         public const int DetailViewMaxLastTripAllowed = 999;
         public const int DetailViewMaxLastDaysAllowed = 550;
-        public const int DetailViewMaxLastMonthAllowed = 18;
-
+        public const int DetailViewMaxLastMonthAllowed = 18;        
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
         public const string TRIP_SUMMARY_SELECTED_RATING_TYPE = "TripSummarySelectedRatingTypes";
         public const string TRIP_SUMMARY_SELECTED_PROPERTIES = "TripSummarySelectedProperties";
+        public const string PLAYER_TRIP_SUMMARY_VIEW_CONFIG = "PlayerTripSummaryViewConfig";
 
         public const string TRIP_DATE_RANGE = "TripDateRange";
         public const string TRIP_PERIOD_VALUE = "TripPeriodValue";
-        public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";
-        public const string TRIP_SUMMARY_VIEW_CACHE_KEY = "PlayerTripSummaryCacheData";
-
+        public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";      
+        public const string TRIP_DATA_POINT = "TRIP_DATA_POINT";
 
         #endregion
 

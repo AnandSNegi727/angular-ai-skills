@@ -197,7 +197,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// <param name="createdBy"> user who created it</param>
         /// <param name="isUpdate">determines if newly created or updated</param>
         /// <returns></returns>
-        public Tuple<long, string> SaveADGroupPropertyList(DataTable dtADGroup, bool isBulk, string createdBy, bool isUpdate)
+        public Tuple<long, string> SaveADGroupPropertyList(DataTable dtADGroup, bool isBulk, string createdBy, bool isUpdate, bool isGroupPropertyMapping)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -216,13 +216,14 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         database.AddInParameter(dbCommand, "Isbulk", DbType.Boolean, isBulk);
                         database.AddInParameter(dbCommand, "IsUpdate", DbType.Boolean, isUpdate);
                         database.AddInParameter(dbCommand, "CreatedBy", DbType.String, createdBy);
-                        db.AddOutParameter(dbCommand, "ADGroupId", DbType.Int16, 1);
+                        database.AddInParameter(dbCommand, "IsGroupPropertyMapping", DbType.Boolean, isGroupPropertyMapping);
+                        dbCommand.Parameters.Add(new SqlParameter { ParameterName = "@ADGroupId", Value =dtADGroup.Rows[0][3], SqlDbType = SqlDbType.BigInt, Direction = ParameterDirection.InputOutput });
 
                         ret = database.ExecuteNonQuery(dbCommand);
                         string output = database.GetParameterValue(dbCommand, "ADGroupId").ToString();
 
-                        if(!string.IsNullOrEmpty(output))
-                        identityValue = Convert.ToInt64(output);
+                        if (!string.IsNullOrEmpty(output))
+                            identityValue = Convert.ToInt64(output);
                         scope.Complete();
                     }
                 }

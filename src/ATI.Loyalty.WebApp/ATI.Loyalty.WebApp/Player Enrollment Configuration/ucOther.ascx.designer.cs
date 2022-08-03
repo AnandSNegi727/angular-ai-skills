@@ -42,6 +42,24 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
         protected global::System.Web.UI.WebControls.CheckBox chkEnablePrintCard;
 
         /// <summary>
+        /// txtMaxCards control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtMaxCards;
+
+        /// <summary>
+        /// chkNoLimit control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkNoLimit;
+
+        /// <summary>
         /// rblPrintOption1 control.
         /// </summary>
         /// <remarks>

@@ -1913,20 +1913,24 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// </summary>
         /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
         /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
-        /// <returns>list of properties related to the passed in player</returns>
-        public static List<PropertyDetail> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
+        public static List<PropertyPlayerFlags> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
         {
-            List<PropertyDetail> PropertyList = new List<PropertyDetail>();
+            var lstPropertyPlayerFlagInfo = new List<PropertyPlayerFlags>();
             try
             {
-                PropertyList = ATILoyaltyLiteService.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+                var ds = ATILoyaltyLiteService.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+                if (ds != null && ds.HasData(0))
+                {
+                    lstPropertyPlayerFlagInfo = ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(ds.Tables[0]);
+                }
                 logEvent(LogLevel.INFO, "Client Manager getPropertyList execution successful.");
             }
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager getPropertyList :: " + ex.ToString());
             }
-            return PropertyList;
+            return lstPropertyPlayerFlagInfo;
         }
 
         /// <summary>
@@ -9233,45 +9237,22 @@ namespace ATI.Loyalty.Lite.Client.Manager
         }
 
         /// <summary>
-        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// Gets the player external flags.
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        public bool GetPlayer_WalletAccountInfo(long playerID)
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>List of player flags</returns>
+        public List<string> GetPlayerExternalFlags(long playerId)
         {
-            bool result = false;
+            var playerFlags = new List<string>();
             try
             {
-                result = ATILoyaltyLiteService.GetPlayer_WalletAccountInfo(playerID);
+                playerFlags = ATILoyaltyLiteService.GetPlayerExternalFlags(playerId);
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_WalletAccountInfo :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerExternalFlags :: " + ex.ToString());
             }
-            return result;
-        }
-
-        /// <summary>
-        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
-        /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        public bool GetPlayer_PBTCashAccountInfo(long playerID)
-        {
-            bool result = false;
-            try
-            {
-                result = ATILoyaltyLiteService.GetPlayer_PBTCashAccountInfo(playerID);
-            }
-            catch (Exception ex)
-            {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_PBTCashAccountInfo :: " + ex.ToString());
-            }
-            return result;
+            return playerFlags;
         }
 
         /// <summary>
@@ -9391,12 +9372,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return dsPlayerMassUploadIns;
         }
-        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null)
         {
             bool updateStatus = false;
             try
             {
-                updateStatus = ATILoyaltyLiteService.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+                updateStatus = ATILoyaltyLiteService.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId, propertiesGamingDates);
             }
             catch (Exception ex)
             {
@@ -11253,6 +11234,11 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
         {
             return ATILoyaltyLiteService.ImageToDatabase(playerID, playerImage, IDimage);
+        }
+
+        public DataTable GetAllNonUniversePropertiesGamingDate()
+        {
+            return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
         }
     }
 

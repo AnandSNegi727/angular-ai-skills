@@ -13,8 +13,6 @@ namespace ATI.Loyalty.Rewards.DAL
         public static readonly string USP_UC_RE_SEL_VARIABLE = "flx.usp_UC_RE_SEL_Variable";
         public static readonly string USP_UC_RE_INS_RULE = "flx.usp_UC_RE_INS_Rule";
         public static readonly string USP_UC_RE_DEL_RULE = "flx.usp_UC_RE_DEL_Rule";
-        public static readonly string USP_UC_RE_COPY_RULE = "flx.usp_UC_RE_COPY_Rule";
-        public static readonly string USP_UC_RE_APP_SUBMIT_RULE = "flx.usp_UC_RE_APP_Submit_Rule";
         public static readonly string USP_UC_RE_GETEXPRESSION = "flx.usp_UC_RE_GetExpression";
         public static readonly string USP_UC_RE_SEL_DERIVEDVARIABLECATEGORY = "flx.usp_UC_RE_SEL_DerivedVariableCategory";
         public static readonly string USP_UC_RE_SEL_VARIABLESFORVALIDATION = "flx.usp_UC_RE_SEL_VariablesForValidation";

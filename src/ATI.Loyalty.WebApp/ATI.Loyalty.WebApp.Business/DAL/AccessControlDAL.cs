@@ -260,40 +260,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             return dsADGroup;
         }
-
-        /// <summary>
-        /// Creates the ad group site list.
-        /// </summary>
-        /// <param name="GroupId">The group identifier.</param>
-        /// <param name="FunctionList">The function list.</param>
-        /// <param name="updatedBy">The updated by.</param>
-        /// <param name="DefualtSiteId">The defualt site identifier.</param>
-        /// <returns></returns>
-        public bool createADGroupSiteList(long GroupId, string FunctionList, string updatedBy, int DefualtSiteId)
-        {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGroupSiteXref_ins");
-            int ret = 0;
-
-            db.AddInParameter(dbCommand, "ADGroupId", DbType.Int64, GroupId);
-            db.AddInParameter(dbCommand, "SiteIds", DbType.String, FunctionList);
-            db.AddInParameter(dbCommand, "CreatedBy", DbType.String, updatedBy);
-            if (DefualtSiteId > 0)
-            {
-                db.AddInParameter(dbCommand, "DefaultSiteId", DbType.Int32, DefualtSiteId);
-            }
-            try
-            {
-                ret = db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("createADGroupSiteList", ACCESSCONTROL_DAL, ex.Message);
-            }
-            return (ret > 0);
-        }
-
+               
         #region GET SITES FOR AD GROUP
         /// <summary>
         /// Gets the sitesfor ad group.

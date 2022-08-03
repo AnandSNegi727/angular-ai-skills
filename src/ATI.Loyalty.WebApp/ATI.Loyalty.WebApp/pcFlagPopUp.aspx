@@ -40,7 +40,6 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <%--With Dummy Data--%>
         <div class="row">
             <div class="col-12 col-md-12 col-sm-12">
                 <div class="card-body">
@@ -51,9 +50,6 @@
                                         <div class="IncompleteBox">
                                             PC
                                         </div>
-                                    </div>
-                                    <div class="col-8 col-md-8">
-                                        <span>PBT Cash Account</span>
                                     </div>
                           </div>
 

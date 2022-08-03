@@ -39,22 +39,31 @@
 
         $(document).ready(function () {
             RenderMultiSelectDropDownProperty();
+            SetMultiselectDropdown();
             $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
 
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_endRequest(function () {
                 RenderMultiSelectDropDownProperty();
+                SetMultiselectDropdown();
             });
 
             RenderMultiSelectDropDownRating();
-            $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
+            SetMultiselectDropdown();
+            $("#<%=ddlRatingType.ClientID%>").multiselect('updateButtonText');
 
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_endRequest(function () {
+                SetMultiselectDropdown();
                 RenderMultiSelectDropDownRating();
             });
 
         });
+
+        function SetMultiselectDropdown() {
+            $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+            $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+        }
 
         function RenderMultiSelectDropDownProperty() {
 
@@ -184,7 +193,7 @@
                                                 <div class="row form-group">
                                                     <div class="col-4 col-md-4">
                                                         <asp:Label ID="lblDateRange" runat="server" Text="Date Range"></asp:Label>
-                                                        <asp:DropDownList ID="ddlDateRange" OnSelectedIndexChanged="ddlDateRange_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm searchable" runat="server"></asp:DropDownList>
+                                                        <asp:DropDownList ID="ddlDateRange" OnSelectedIndexChanged="ddlDateRange_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                     </div>
                                                     <div id="dvDteRnge" runat="server" visible="false" class="col-4 col-md-4">
                                                         <asp:Label ID="lblDateRangeInpt" runat="server" Text="Date Range Input"></asp:Label>
@@ -197,10 +206,7 @@
                                                         <div class="row pt-2">
                                                             <div class="col0 col-md0 ml-2">
                                                                 <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
-                                                            </div>
-                                                            <div class="col-10 col-md-10 text-muted text-sm">
-                                                                <span style="color: cornflowerblue;font-style: italic">(Max Allowed: 20)</span>
-                                                            </div>
+                                                            </div>                                                            
                                                         </div>
 
                                                         <div class="row">

@@ -6,6 +6,7 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
@@ -196,22 +197,23 @@ namespace ATI.Loyalty.Lite.Business.Interface
         bool IsPlayerInHouse(long playerID, long propertyID);
 
         /// <summary>
-        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// Determines whether passed player contains the passed player flag type or not
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="playerID">The player identifier.</param>
+        /// <param name="flagType">The player flag type identifier.</param>
         /// <returns>
-        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        ///   <c>true</c> if player has the passed in player flag type; otherwise, <c>false</c>.
         /// </returns>
-        bool GetPlayer_WalletAccountInfo(long PlayerID);
+        bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType);
 
         /// <summary>
-        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
+        /// Retrieves the list of player flag related properties
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        bool GetPlayer_PBTCashAccountInfo(long PlayerId);
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
+        DataSet GetAllPlayerRelatedProperties(long playerId, string playerFlagTypeName);
+
         KioskUrl GetKioskUrl(string userName, string domainName);
 
         void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID);
@@ -237,7 +239,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <summary>
         /// Update the player archiving details stop status code
         /// </summary> 
-        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
+        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null);
         /// <summary>
         /// Update a player as "Not Archived".
         /// </summary>
