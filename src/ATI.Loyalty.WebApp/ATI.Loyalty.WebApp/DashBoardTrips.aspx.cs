@@ -103,6 +103,24 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+
+        public long TripNumber
+        {
+            get
+            {
+                long tripNumber = 0;
+                if (Request.QueryString["trpn"] != null
+                    && Request.QueryString["trpn"] != null
+                    && long.TryParse(Request.QueryString["trpn"].ToString(), out long trpNumber))
+                {
+                    tripNumber = trpNumber;
+                }
+
+                return tripNumber;
+            }
+        }
+
+
         #endregion
 
         #region " Page Events "
@@ -111,8 +129,7 @@ namespace ATI.Loyalty.WebApp
         {
 
             Session["PlayerDashBoard"] = null;
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
+            if (Session["UserSessionData"] == null) Response.Redirect("Login.aspx");
             if (Session["GROUPPERMISSIONS"] == null) { Response.Redirect("Login.aspx"); }
             try
             {
@@ -122,8 +139,17 @@ namespace ATI.Loyalty.WebApp
                     _tripCardDetails = null;
                     _allRatingData = null;
                     _filterRatingData = null;
-                    DefaultTripsTab();
+
+                    if (TripNumber == 0)
+                    {
+                        DefaultTripsTab();
+                    }
                     BindAllDataForTripRatings();
+                }
+
+                if (TripNumber != 0)
+                {
+                    DefaultTripsTab("btnPlayerRatings");
                 }
             }
             catch (Exception ex)
@@ -134,6 +160,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void tripHistryTab_Click(object sender, EventArgs e)
         {
+
             Session[AppConstants.TRIP_DATA_POINT] = null;
             var linkId = ((LinkButton)sender).ID;
             DefaultTripsTab(linkId);
@@ -177,7 +204,6 @@ namespace ATI.Loyalty.WebApp
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = true;
                     ucPlayerChart.LoadCharts();
-                    //(new uc_PlayerChart()).LoadCharts();
                     break;
             }
         }
