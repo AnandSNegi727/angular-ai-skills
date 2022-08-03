@@ -140,10 +140,7 @@ namespace ATI.Loyalty.WebApp
                     _allRatingData = null;
                     _filterRatingData = null;
 
-                    if (TripNumber == 0)
-                    {
-                        DefaultTripsTab();
-                    }
+                    DefaultTripsTab();
                     BindAllDataForTripRatings();
                 }
 

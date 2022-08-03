@@ -42,7 +42,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
         public int TierPointBucketViewId { get; set; }
-        
+
         public int TierPointDataPrecision { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -51,6 +51,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             propertyId = Convert.ToInt64(Session["DefaultProp"]);
             if (!Page.IsPostBack)
             {
+                _dashboardPlayerChart = null;
                 LoadData();
             }
         }
@@ -180,11 +181,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             Exception exc = Server.GetLastError();
             Response.Clear();
             ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, exc.Message + " player:" + playerID.ToString());
-        }
-
-        protected void Page_Unload(object sender, EventArgs e)
-        {
-            _dashboardPlayerChart = null;
         }
 
     }
