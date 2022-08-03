@@ -118,7 +118,7 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="BONUSING_CANNOT_PRIVATE" xml:space="preserve">
-    <value>Bonusing type Offer can't be private</value>
+    <value>Bonusing type Offer can not be private</value>
   </data>
 	<data name="CAMPAIGNOFFER" xml:space="preserve">
     <value>Campaign Offers</value>
@@ -153,7 +153,4 @@
 	<data name="VALIDTO_HEADER" xml:space="preserve">
     <value>Valid To Date</value>
   </data>
-	<data name="PRIVATE_OFFERWITHBONUSINGTYPE_VALIDATION_MESSAGE" xml:space="preserve">
-	<value>private offer {0} can not be clubbed with Bonusing Type.</value>
-	</data>
 </root>
