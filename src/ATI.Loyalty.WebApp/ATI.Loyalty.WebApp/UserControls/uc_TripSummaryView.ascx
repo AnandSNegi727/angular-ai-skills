@@ -19,10 +19,12 @@
 
 <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
 <script type="text/javascript">
+    var hidePropertyDropdown = false, hideRatingDropdown = false;      
+
     function RenderMultiSelectDropDownOnUserControl() {
 
         $('#<%=lstPropertyTrip.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
+            buttonClass: 'form-control form-control-sm text-left lstPropertyTrip-class',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
@@ -35,7 +37,7 @@
         });
 
         $('#<%=lstRatingType.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
+            buttonClass: 'form-control form-control-sm text-left lstRatingType-class',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
@@ -46,16 +48,55 @@
             allSelectedText: '<%= Localize("ALL_RATING") %>',
             selectAllText: '<%= Localize("SELECT_ALL") %>'
         });
+        
+       
+        $('.lstPropertyTrip-class').click(function (e) {
+            if (hidePropertyDropdown == false) {
+                hidePropertyDropdown=true;
+                $(this).next('.dropdown-menu').show();
+                e.stopPropagation();
+            }
+            else {
+                hidePropertyDropdown = false;
+                $(this).next('.dropdown-menu').hide();
+                e.stopPropagation();
+            }
+        })
+
+        $('.lstRatingType-class').click(function (e) {
+            if (hideRatingDropdown == false) {
+                hideRatingDropdown = true;
+                $(this).next('.dropdown-menu').show();
+                e.stopPropagation();
+            }
+            else {
+                hideRatingDropdown = false;
+                $(this).next('.dropdown-menu').hide();
+                e.stopPropagation();
+            }
+        })
 
     }
 
-    $(document).ready(function () {
-        RenderMultiSelectDropDownOnUserControl();
+    $(document).ready(function () {        
+
+        document.addEventListener('click', function (event) {
+            if (hidePropertyDropdown == true) {
+                hidePropertyDropdown = false;
+                $('.lstPropertyTrip-class').next('.dropdown-menu').hide();
+            }
+            if (hideRatingDropdown == true) {
+                hideRatingDropdown = false;
+                $('.lstRatingType-class').next('.dropdown-menu').hide();
+            }           
+        });
+
+        RenderMultiSelectDropDownOnUserControl();              
         var prm = Sys.WebForms.PageRequestManager.getInstance();
-        prm.add_endRequest(function () {
+        prm.add_endRequest(function () {            
             RenderMultiSelectDropDownOnUserControl();
         })
-    });
+    });    
 
     function ToggleGridView(sender) {
         var element = $(sender)[0].children[0];
