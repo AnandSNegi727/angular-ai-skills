@@ -69,6 +69,10 @@
             border-bottom-left-radius: .25rem;
             border-bottom-right-radius: .25rem;
         }
+
+        .modal-sm-md {
+            max-width: 300px !important;
+        }
     </style>
 
 
@@ -983,6 +987,22 @@
         </div>
     </div>
 
+    <div class="modal fade" id="lgCommonModalPopup2">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title" id="modelTitle2">Tier History</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div id="dvModalContent1" class="modalcontent">
+                    <iframe id="ifModalContent2" name="ifModalContent2" runat="server" scrolling="no" width="100%" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="progress-modal">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -1091,7 +1111,34 @@
                 else {
                     $('#lgCommonModalPopup1 div').first().removeClass("modal-lg");
                 }
+
                 loadPopupbody(url, title, popupHeight);
+            }
+            else if (type == 'warn') {
+             
+                if (title != '') {
+                    $("#warn-modal-default .modal-title").html(title);
+                }
+                $("#warn-modal-default .modal-body").html(msg);
+                $("#warn-modal-default").modal({ backdrop: 'static', keyboard: false });
+
+                var zIndex = 1050 + (10 * $('.modal:visible').length);
+                $("#warn-modal-default").css('z-index', zIndex);            
+            }
+            //hideProgressModal();
+        }
+
+        function showModelPopupCustom(title, url, type, msg, popupModalSize, popupHeight) {          
+            //showProgressModal();
+            if (type == '') {
+                if (popupModalSize == "sm-md") {
+                    $('#lgCommonModalPopup2 div').first().addClass("modal-sm-md");
+                }
+                else {
+                    $('#lgCommonModalPopup2 div').first().removeClass("modal-sm-md");
+                }
+
+                loadPopupbody1(url, title, popupHeight);
             }
             else if (type == 'warn') {
              
@@ -1126,6 +1173,7 @@
         }
         function showAuthorizationPopup(overrideTypeId) {
             parent.hideModalPopup('lgCommonModalPopup1');
+            parent.hideModalPopup('lgCommonModalPopup2');
 
             url = "Authorization_Popup.aspx?oTypeId=" + overrideTypeId;
             document.getElementById('hdnOverrideTypeID').value = overrideTypeId;
@@ -1218,6 +1266,18 @@
             $("#lgCommonModalPopup1 .modal-title").html(title);
             $("#lgCommonModalPopup1").modal({ backdrop: 'static', keyboard: false });
             var iframe = document.getElementById("ctl00_ifModalContent");
+            // iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
+            iframe.style.height = popupHeight;
+
+            //todo:
+            //refreshPopupIframe();
+        }
+
+        function loadPopupbody1(url, title, popupHeight) {
+            $('#ctl00_ifModalContent2')[0].src = url;
+            $("#lgCommonModalPopup2 .modal-title").html(title);
+            $("#lgCommonModalPopup2").modal({ backdrop: 'static', keyboard: false });
+            var iframe = document.getElementById("ctl00_ifModalContent2");
             // iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
             iframe.style.height = popupHeight;
 

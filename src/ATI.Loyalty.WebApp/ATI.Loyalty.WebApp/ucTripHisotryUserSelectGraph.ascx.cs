@@ -375,9 +375,9 @@ namespace ATI.Loyalty.WebApp
                     txtTripPeriodValue.Text = Value;
                 }
 
-                if (Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES] != null)
+                if (Session[AppConstants.TRIP_SELECTED_PROPERTIES] != null)
                 {
-                    List<long> selectedProperties = (List<long>)Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES];
+                    List<long> selectedProperties = (List<long>)Session[AppConstants.TRIP_SELECTED_PROPERTIES];
                     if (selectedProperties != null && selectedProperties.Count > 0)
                     {
                         foreach (ListItem property in ddlProperty.Items)
@@ -389,9 +389,9 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
 
-                if (Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE] != null)
+                if (Session[AppConstants.TRIP_SELECTED_RATING_TYPE] != null)
                 {
-                    List<RatingType> selectedRatings = (List<RatingType>)Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE];
+                    List<RatingType> selectedRatings = (List<RatingType>)Session[AppConstants.TRIP_SELECTED_RATING_TYPE];
                     if (selectedRatings != null && selectedRatings.Count > 0)
                     {
                         foreach (ListItem rating in ddlTripRatingType.Items)
@@ -520,12 +520,16 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        // TODO : need to put selected parameter for trip rating screen 
         protected void NavigateToTripRating(object sender, EventArgs e)
         {
-            var qParams = $"{Request.QueryString}&trpn={hdnSelectedTripNumber.Value}";
-            var url = $"DashBoardTrips.aspx?{qParams}";
-            Response.Redirect(url, false);
+            Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
+            Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
+
+            var queryStrings = System.Web.HttpUtility.ParseQueryString(Request.Url.Query);
+            queryStrings.Remove("trpn");
+
+            var qParams = $"{queryStrings}&trpn={hdnSelectedTripNumber.Value}";
+            Response.Redirect($"DashBoardTrips.aspx?{qParams}", false);
         }
 
         protected void BtnTripHistorySearch_Click(object sender, EventArgs e)
@@ -1297,25 +1301,6 @@ namespace ATI.Loyalty.WebApp
             return selectedPropertyGroups;
         }
 
-        public List<RatingIds> GetSelectedRatingTypes1()
-        {
-            List<RatingIds> selectedRatingIds = new List<RatingIds>();
-            var ratingsSelected = ddlTripRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-
-            if (ratingsSelected > 0)
-            {
-                foreach (ListItem item in ddlTripRatingType.Items)
-                {
-                    if (item.Selected)
-                    {
-                        RatingIds ratingIds = new RatingIds { RatingId = Convert.ToInt32(item.Value) };
-                        selectedRatingIds.Add(ratingIds);
-                    }
-                }
-            }
-            return selectedRatingIds;
-        }
-
         private List<RatingType> GetSelectedRatingTypes()
         {
             List<RatingType> selectedRatingTypes = new List<RatingType>();
@@ -1334,7 +1319,6 @@ namespace ATI.Loyalty.WebApp
             }
             return selectedRatingTypes;
         }
-
 
         private List<TripDataPointUserAttributeMapping> GetTripDataPointAttributes()
         {
@@ -1406,6 +1390,22 @@ namespace ATI.Loyalty.WebApp
                : "0";
             return dateRange;
         }
+
+
         #endregion
+
+        private List<long> GetSelectedPropertyGroupIds()
+        {
+            List<long> propertyGroupIds = new List<long>();
+            foreach (ListItem item in ddlProperty.Items)
+            {
+                if (item.Selected && long.TryParse(item.Value, out long pgroupId))
+                {
+                    propertyGroupIds.Add(pgroupId);
+                }
+            }
+            return propertyGroupIds;
+        }
+
     }
 }

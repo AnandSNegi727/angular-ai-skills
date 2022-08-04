@@ -190,8 +190,8 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const int DetailViewMaxLastMonthAllowed = 18;        
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
-        public const string TRIP_SUMMARY_SELECTED_RATING_TYPE = "TripSummarySelectedRatingTypes";
-        public const string TRIP_SUMMARY_SELECTED_PROPERTIES = "TripSummarySelectedProperties";
+        public const string TRIP_SELECTED_RATING_TYPE = "TripSelectedRatingTypes";
+        public const string TRIP_SELECTED_PROPERTIES = "TripSelectedProperties";
         public const string PLAYER_TRIP_SUMMARY_VIEW_CONFIG = "PlayerTripSummaryViewConfig";
 
         public const string TRIP_DATE_RANGE = "TripDateRange";
