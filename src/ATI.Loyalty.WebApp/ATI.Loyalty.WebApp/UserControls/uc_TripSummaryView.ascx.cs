@@ -45,6 +45,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Hyphen = "-";        
         private const string WHITE_SPACE_STRING = " ";
         private const char WHITE_SPACE_CHARACTER = ' ';
+        private const string ZERO_TIME_SPAN = "00:00:00";
 
 
         private GroupPermissionInfo groupPermission = null;
@@ -314,7 +315,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {                
                 if (dataPointName == NumberOfTripsDisplayName)
                 {
-                    for (int i = 3; i < gvTripList.Columns.Count; i++)
+                    for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
                     {                        
                         if (gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO) || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                         {
@@ -511,7 +512,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     switch (dataPointName)
                     {
                         case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:                        
-                            for (int i = 3; i < gvTripList.Columns.Count; i++)
+                            for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
@@ -532,7 +533,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             break;
 
                         case Trip + WHITE_SPACE_STRING + AppConstants.PropertySettingKey:
-                            for (int i = 3; i < gvTripList.Columns.Count; i++)
+                            for (int i = 4; i < gvTripList.Columns.Count; i++)  //Stating index from 4 index as initial 3 rows data are fixed.
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
@@ -551,7 +552,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             break;
 
                         case Trip + WHITE_SPACE_STRING + Dates:
-                            for (int i = 3; i < gvTripList.Columns.Count; i++)
+                            for (int i = 4; i < gvTripList.Columns.Count; i++)
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
@@ -565,11 +566,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                             break;
 
                         case TripDataPointsConstants.TIME_PLAYED:
-                            for (int i = 3; i < gvTripList.Columns.Count; i++)
+                            for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
-                                    gridViewRow.Cells[i].Text = "00:00:00";
+                                    gridViewRow.Cells[i].Text = ZERO_TIME_SPAN;
                                 }
                                 else
                                 {
@@ -583,7 +584,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         default:
                             int precision = PrecisionValue;
-                            for (int i = 3; i < gvTripList.Columns.Count; i++)
+                            for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
                             {
                                 bool isNumeric = decimal.TryParse(gridViewRow.Cells[i].Text, out decimal n);
                                 if (isNumeric)
