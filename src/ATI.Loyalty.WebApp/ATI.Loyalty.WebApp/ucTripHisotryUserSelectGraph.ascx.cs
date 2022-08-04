@@ -648,16 +648,30 @@ namespace ATI.Loyalty.WebApp
         private IEnumerable<PlayerTripHistoryDetail> GetPlayerTrips()
         {
             var resultSet = new List<PlayerTripHistoryDetail>();
+            var dateRangeFilterText = ddldbTripsDateRange.SelectedItem.Text;
+            List<PlayerTripDetail> filteredTripDetails = new List<PlayerTripDetail>();
+
             try
             {
                 var searchOptions = GetTripSearchOption();
                 _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
                 if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
 
-                _playerTripDetails = FilterTripDetails(_playerTripDetails);
-                var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
+                if (dateRangeFilterText.Equals(AppConstants.CURRENT_TRIP))
+                {
+                    _playerTripDetails = _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
+                }
 
+                var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
                 if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
+
+
+                if (dateRangeFilterText.Equals(AppConstants.LastTripPeriodAttribute)
+                    && int.TryParse(txtTripPeriodValue.Text, out int value))
+                {
+                    playerTripGroups = playerTripGroups?.OrderByDescending(t => t.Key)?.Take(value).ToList();
+                }
+
                 foreach (var tripDetail in playerTripGroups)
                 {
                     var tripHistory = new PlayerTripHistoryDetail
@@ -711,27 +725,7 @@ namespace ATI.Loyalty.WebApp
             return resultSet;
         }
 
-        private IEnumerable<PlayerTripDetail> FilterTripDetails(IEnumerable<PlayerTripDetail> playerTripDetails)
-        {
-            var dateRangeFilterText = ddldbTripsDateRange.SelectedItem.Text;
-            List<PlayerTripDetail> filteredTripDetails = new List<PlayerTripDetail>();
-            switch (dateRangeFilterText)
-            {
-                case AppConstants.CURRENT_TRIP:
-                    filteredTripDetails = playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
-                    break;
-
-                case AppConstants.LastTripPeriodAttribute:
-                    int.TryParse(txtTripPeriodValue.Text, out int value);
-                    filteredTripDetails = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.Take(value).ToList();
-                    break;
-
-                default:
-                    filteredTripDetails = _playerTripDetails.ToList();
-                    break;
-            }
-            return filteredTripDetails;
-        }
+        
 
         private string CalculateWagerAmont(List<PlayerTripDetail> tripDetail)
         {
