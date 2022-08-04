@@ -53,16 +53,30 @@
                                     </div>
                           </div>
 
-                        <div class="row" style="padding-top:10px; width: 100%;padding-left: 35px;padding-right: 35px;">
+                        <div class="row" style="padding-top:10px; width: 100%;padding-left: 25px;padding-right: 25px;">
                             <div class="col col-md" style="height: 236px; overflow-x:auto; width:auto">
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="5"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
                                     ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
+                                    
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="<%$Resources:PropertyText %>" />
+                                        <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                               <span><%=Globalize("PropertyText") %></span>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <asp:Label ID="Label1" runat="server" CssClass="bdrClrTransparent rowPadding" 
+                                                ToolTip='<%# Eval("PropertyName") %>'
+                                                Text='<%# Eval("PropertyName") %>'>
+                                            </asp:Label>
+                                        </ItemTemplate>
+                                        </asp:TemplateField>
                                     </Columns>
-                                    <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                 </asp:GridView>
                             </div>
                         </div>

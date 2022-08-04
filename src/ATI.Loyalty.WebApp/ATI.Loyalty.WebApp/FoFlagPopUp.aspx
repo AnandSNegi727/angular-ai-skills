@@ -52,15 +52,28 @@
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
                                     ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="<%$Resources:PropertyText %>" />
+                                        <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                               <span><%=Globalize("PropertyText") %></span>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <asp:Label ID="Label1" runat="server" CssClass="bdrClrTransparent rowPadding" 
+                                                ToolTip='<%# Eval("PropertyName") %>'
+                                                Text='<%# Eval("PropertyName") %>'>
+                                            </asp:Label>
+                                        </ItemTemplate>
+                                        </asp:TemplateField>
                                     </Columns>
-                                    <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                     <Columns>
                                         <asp:TemplateField>
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
-                                                               <span><%=Localize("BucketDetailsText") %></span>
+                                                               <span><%=Globalize("BucketDetailsText") %></span>
                                                             </div>
                                                         </div>
                                                     </HeaderTemplate>

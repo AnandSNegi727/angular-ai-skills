@@ -85,7 +85,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     var lstPropertyPlayerFlagInfo = ClientManager.GetAllPlayerRelatedProperties(playerID,
                                                                                PlayerFlagType.Credit.GetDescription());
                     PropertiesxamGrid.ItemsSource = lstPropertyPlayerFlagInfo;
-                    PropertiesxamGrid.Height = 29 + lstPropertyPlayerFlagInfo.Count * 26;
+                    PropertiesxamGrid.Height = UIHelper.PopUpGridHeaderHeight + lstPropertyPlayerFlagInfo.Count * UIHelper.PopUpGridRowHeight;
                 }
             }
             catch (Exception ex)
