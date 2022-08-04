@@ -33,4 +33,10 @@ namespace BUSINESS.ExtendedBucketModels
     {
         public long RatingId { get; set; }
     }
+
+    [Serializable]
+    public class PropertyGroup
+    {
+        public long PropertyGroupID { get; set; }
+    }
 }

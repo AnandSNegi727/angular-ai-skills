@@ -59,6 +59,27 @@
                 SetMultiselectDropdown();
             });
             SetMultiselectDropdown();
+
+            $("#txtRatingId").blur(function () {
+                if ($('#txtRatingId').val().length > 0) {
+                    $('#txtGamingDate').val('');
+                    $("#txtGamingDate").prop('disabled', true);
+                }
+                else {
+                    $("#txtGamingDate").prop('disabled', false);
+                }
+            });
+
+            $("#txtGamingDate").blur(function () {
+                if ($('#txtGamingDate').val().length > 0) {
+                    $('#txtRatingId').val('');
+                    $("#txtRatingId").prop('disabled', true);
+                }
+                else {
+                    $("#txtRatingId").prop('disabled', false);
+                }
+            });
+
         });
 
         function RenderMultiSelectDropDownProperty() {
@@ -170,51 +191,23 @@
                                                         {%>
                                                     <tr>
                                                         <td class="nv-link">Trip Number</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripNumber %></td>
+                                                        <td><%: _tripCardDetails.FirstOrDefault().TripNumber %></td>
                                                     </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Trip Type</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripType %></td>
-                                                    </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Trip Status</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripStatus %></td>
-                                                    </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Properties</td>
-                                                        <td>
-                                                            <table class="table table-head-fixed text-nowrap">
-                                                                <tbody class="tr-height">
-                                                                    <%  foreach (var property in _tripCardDetails.TripCardData)
-                                                                        { %>
-                                                                    <tr>
-                                                                        <td><%: property.PropertyName %></td>
-                                                                    </tr>
-                                                                    <%  } %>
-                                                                </tbody>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-
-                                                    <%  foreach (var dataPoints in _tripCardDetails.TripDataPoints)
+                                                    <%  foreach (var dataPoints in _tripCardDetails)
                                                         { %>
                                                     <tr>
                                                         <td class="nv-link"><%: dataPoints.Name %></td>
                                                         <%
                                                             if (dataPoints.Value.StartsWith("(") && dataPoints.Value.EndsWith(")"))
                                                             { %>
-
                                                         <td style="color: red;"><%: dataPoints.Value %></td>
                                                         <% }
                                                             else
                                                             { %>
-
                                                         <td><%: dataPoints.Value %></td>
-
                                                         <% }%>
                                                     </tr>
                                                     <%  } %>
-
                                                     <%}
                                                         else
                                                         { %>
