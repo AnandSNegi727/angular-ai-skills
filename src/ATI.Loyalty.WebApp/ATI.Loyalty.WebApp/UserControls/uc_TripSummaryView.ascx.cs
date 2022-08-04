@@ -36,16 +36,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Dates = "Dates";
         private const string Days = " days";
         private const string Day = " day";
-        private const string NumberOfTripsDisplayName = "Number Of Trips";
-        private const string NumberOfTrips = "NumberOfTrips";
+        private const string NumberOfTripsDisplayName = "Number Of Trips";        
         private const string Trip = "Trip";
         private const string Trips = "Trips";
         private const string Month = "Month";
         private const string DAY = "Day";
         private const string EmptyGridCellConstant = "&nbsp;";
-        private const string Hyphen = "-";
-        private const string TripRatedDays = "TripRatedDays";
+        private const string Hyphen = "-";        
         private const string WHITE_SPACE_STRING = " ";
+        private const char WHITE_SPACE_CHARACTER = ' ';
 
 
         private GroupPermissionInfo groupPermission = null;
@@ -307,56 +306,30 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ExpandableCollapsableTotals(dataSource, e.Row, dataPointName);
                 AlignRatingTypeRows(e.Row);
             }
-        }
+        }        
 
-        private string GetDataPointName(GridViewRow gridViewRow)
-        {
-            string dataPointName = string.Empty;
-            try
-            {
-                var dataPointDisplayNameArr = gridViewRow.Cells[1].Text.Split(new[] { Total }, StringSplitOptions.None);
-                if (dataPointDisplayNameArr != null && dataPointDisplayNameArr.Length > 0)
-                {
-                    if (dataPointDisplayNameArr.Length >= 2)
-                    {
-                        dataPointName = dataPointDisplayNameArr[1].Replace(" ", string.Empty);
-                    }
-                    else
-                    {
-                        dataPointName = dataPointDisplayNameArr[0].Replace(" ", string.Empty);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                CommonShared.LoggingManager.WriteError(ex.ToString());
-            }
-            return dataPointName;
-        }
-
-        private void AddHyperlinks(GridViewRow gridViewRow)
+        private void AddHyperlinks(GridViewRow gridViewRow, string dataPointName)
         {
             try
-            {
-                string DataPointName = gridViewRow.Cells[1].Text.Replace(" ", string.Empty);
-                if (DataPointName == NumberOfTrips)
+            {                
+                if (dataPointName == NumberOfTripsDisplayName)
                 {
-                    for (int i = 2; i < gvTripList.Columns.Count; i++)
+                    for (int i = 3; i < gvTripList.Columns.Count; i++)
                     {                        
                         if (gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO) || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                         {
-                            gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + " " + Trip;                            
+                            gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + WHITE_SPACE_CHARACTER + Trip;                            
                         }
                         else
                         {
                             HyperLink hpc = new HyperLink();
                             if (gridViewRow.Cells[i].Text.Equals("1"))
                             {
-                                hpc.Text = gridViewRow.Cells[i].Text + " " + Trip;
+                                hpc.Text = gridViewRow.Cells[i].Text + WHITE_SPACE_CHARACTER + Trip;
                             }
                             else
                             {
-                                hpc.Text = gridViewRow.Cells[i].Text + " " + Trips;
+                                hpc.Text = gridViewRow.Cells[i].Text + WHITE_SPACE_CHARACTER + Trips;
                             }
                             var DateRange = GetDateRange(gvTripList.Columns[i].HeaderText, out string Value);
                             hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&" + AppConstants.IS_TRIP_SUMMARY_NAVIGATION + "=true&" + AppConstants.TRIP_DATE_RANGE + "=" + DateRange + "&" + AppConstants.TRIP_PERIOD_VALUE + "=" + Value;
@@ -403,7 +376,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     string[] dateRangeArry = ComparisionPeriod.Split(' ');
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
                     {
-                        DateRange = dateRangeArry[0] + " " + dateRangeArry[2];
+                        DateRange = dateRangeArry[0] + WHITE_SPACE_CHARACTER + dateRangeArry[2];
                         Value = dateRangeArry[1];
                     }
                 }
@@ -537,8 +510,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     switch (dataPointName)
                     {
-                        case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                        case TripRatedDays:
+                        case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:                        
                             for (int i = 3; i < gvTripList.Columns.Count; i++)
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
@@ -588,8 +560,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             break;
 
-                        case NumberOfTrips:
-                            AddHyperlinks(gridViewRow);
+                        case NumberOfTripsDisplayName:
+                            AddHyperlinks(gridViewRow, dataPointName);
                             break;
 
                         case TripDataPointsConstants.TIME_PLAYED:
@@ -1484,11 +1456,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 foreach (GridViewRow row in gvTripList.Rows)
                 {
-                    string dataPointName = GetDataPointName(row);
+                    string dataPointName = row.Cells[1].Text;
                     ExpandableCollapsableTotals(PlayerTripSummaryDataTable, row, dataPointName);
-                    if (dataPointName == NumberOfTrips)
+                    if (dataPointName == NumberOfTripsDisplayName)
                     {
-                        AddHyperlinks(row);
+                        AddHyperlinks(row, dataPointName);
                     }
                 }
             }
