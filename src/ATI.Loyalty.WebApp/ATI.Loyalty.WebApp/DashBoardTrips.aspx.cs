@@ -14,9 +14,7 @@ using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO;
 using System.Dynamic;
 using ATI.Loyalty.WebApp.Entity;
-using System.Globalization;
-using System.Web;
-using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -165,8 +163,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void lnkSearch_Click(object sender, EventArgs e)
         {
-            //TODO
-            //SearchTripsAndTripRatings();
+            SearchTripsAndTripRatings();
         }
 
         #endregion
@@ -264,11 +261,8 @@ namespace ATI.Loyalty.WebApp
 
                     if (dataset.HasData(0))
                     {
-                        List<TripCard> tripCardDetails = ConversionHelper.ConvertDataTableToList<TripCard>(dataset.Tables[0]);
-                        List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[1]);
-
+                        List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[0]);
                         List<RatingDataPoints> ratingDatas = new List<RatingDataPoints>();
-
                         foreach (var dtValue in ratingDataPoints)
                         {
                             string colName;
@@ -280,15 +274,7 @@ namespace ATI.Loyalty.WebApp
                                 Value = colValue
                             });
                         }
-
-
-                        TripCardDetails cardDetails = new TripCardDetails()
-                        {
-                            TripCardData = tripCardDetails,
-                            TripDataPoints = ratingDatas.OrderBy(x => x.Name).ToList(),
-                        };
-
-                        _tripCardDetails = cardDetails;
+                        _tripCardDetails = ratingDatas.OrderBy(x => x.Name).ToList();
                     }
                 }
             }
@@ -564,11 +550,10 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<PropertyIds> GetAllSelectedPropertyIds()
+        private List<PropertyGroup> GetAllSelectedPropertyIds()
         {
-            List<PropertyIds> selectedProperties = new List<PropertyIds>();
+            List<PropertyGroup> selectedProperties = new List<PropertyGroup>();
             var selected = ddlPropertyGroup.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-
             if (selected > 0)
             {
                 foreach (ListItem item in ddlPropertyGroup.Items)
@@ -576,17 +561,16 @@ namespace ATI.Loyalty.WebApp
                     if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                     {
                         var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                        if (!selectedProperties.Any(p => p.PropertyId.Equals(propertyGroup.TransactionPropertyGroupID)))
+                        if (!selectedProperties.Any(p => p.PropertyGroupID.Equals(propertyGroup.TransactionPropertyGroupID)))
                         {
-                            selectedProperties.Add(new PropertyIds()
+                            selectedProperties.Add(new PropertyGroup()
                             {
-                                PropertyId = propertyGroup.TransactionPropertyGroupID,
+                                PropertyGroupID = propertyGroup.TransactionPropertyGroupID,
                             });
                         }
                     }
                 }
             }
-
             return selectedProperties;
         }
 
