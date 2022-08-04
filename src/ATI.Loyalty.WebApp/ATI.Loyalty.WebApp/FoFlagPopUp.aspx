@@ -61,7 +61,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                         <ItemTemplate>
-                                            <asp:Label ID="Label1" runat="server"
+                                            <asp:Label runat="server"
                                                 ToolTip='<%# Eval("PropertyName") %>'
                                                 Text='<%# Eval("PropertyName") %>'>
                                             </asp:Label>
@@ -78,7 +78,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                         <ItemTemplate>
-                                            <asp:Label ID="Label1" runat="server"
+                                            <asp:Label runat="server"
                                                 ToolTip='<%# Eval("PropertyBuckets") %>'
                                                 Text='<%# Eval("PropertyBuckets") %>'>
                                             </asp:Label>
