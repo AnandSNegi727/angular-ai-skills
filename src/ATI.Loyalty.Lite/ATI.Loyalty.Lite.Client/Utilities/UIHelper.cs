@@ -125,6 +125,13 @@ namespace ATI.Loyalty.Lite.Client.Utilities
         /// </summary>
         public const string PlayerFrozenAccount = @"Usercontrols\uctlPlayerFrozenAccount.xaml";
 
+        #region Grid Constants
+
+        public const int PopUpGridHeaderHeight = 29;
+        public const int PopUpGridRowHeight = 26;
+        
+        #endregion
+        
         public static void LoadComponent(DependencyObject dependencyObject1, string xamlElement)
         {
             try
