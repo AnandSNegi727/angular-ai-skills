@@ -59,6 +59,27 @@
                 SetMultiselectDropdown();
             });
             SetMultiselectDropdown();
+
+            $("#txtRatingId").blur(function () {
+                if ($('#txtRatingId').val().length > 0) {
+                    $('#txtGamingDate').val('');
+                    $("#txtGamingDate").prop('disabled', true);
+                }
+                else {
+                    $("#txtGamingDate").prop('disabled', false);
+                }
+            });
+
+            $("#txtGamingDate").blur(function () {
+                if ($('#txtGamingDate').val().length > 0) {
+                    $('#txtRatingId').val('');
+                    $("#txtRatingId").prop('disabled', true);
+                }
+                else {
+                    $("#txtRatingId").prop('disabled', false);
+                }
+            });
+
         });
 
         function RenderMultiSelectDropDownProperty() {

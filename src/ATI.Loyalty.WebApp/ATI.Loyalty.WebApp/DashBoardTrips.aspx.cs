@@ -67,10 +67,10 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState["PropertyGroups"] != null) ? (IEnumerable<PropertyGroups>)ViewState["PropertyGroups"] : null;
             set => ViewState["PropertyGroups"] = value;
         }
-        protected TripCardDetails _tripCardDetails
+        protected List<RatingDataPoints> _tripCardDetails
         {
             get => (ViewState["TripCardDetails"] != null)
-                    ? (TripCardDetails)ViewState["TripCardDetails"]
+                    ? (List<RatingDataPoints>)ViewState["TripCardDetails"]
                     : null;
             set => ViewState["TripCardDetails"] = value;
         }
