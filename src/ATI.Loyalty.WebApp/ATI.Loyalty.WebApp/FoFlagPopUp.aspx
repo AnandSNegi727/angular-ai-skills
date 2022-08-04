@@ -46,11 +46,11 @@
                     <div id="IncompleteProfile" visible="true" runat="server" style="height: 266px;">
                         
                         <div class="row" style="padding-top:10px; width: 100%;padding-left: 15px;padding-right: 15px;">
-                            <div class="col col-md" style="height: 236px; overflow-x: hidden; width: auto; overflow-y: scroll;">
+                            <div class="col col-md" style="height: 236px; overflow-x: hidden; width: auto; overflow-y: auto;">
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="5"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
-                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding" RowStyle-CssClass="bdrClrTransparent rowPadding">
                                     <Columns>
                                         <asp:TemplateField>
                                                     <HeaderTemplate>
@@ -61,7 +61,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                         <ItemTemplate>
-                                            <asp:Label ID="Label1" runat="server" CssClass="bdrClrTransparent rowPadding" 
+                                            <asp:Label ID="Label1" runat="server"
                                                 ToolTip='<%# Eval("PropertyName") %>'
                                                 Text='<%# Eval("PropertyName") %>'>
                                             </asp:Label>
@@ -78,7 +78,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                         <ItemTemplate>
-                                            <asp:Label ID="Label1" runat="server" CssClass="bdrClrTransparent rowPadding" 
+                                            <asp:Label ID="Label1" runat="server"
                                                 ToolTip='<%# Eval("PropertyBuckets") %>'
                                                 Text='<%# Eval("PropertyBuckets") %>'>
                                             </asp:Label>
