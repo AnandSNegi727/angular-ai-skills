@@ -1131,7 +1131,7 @@
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
 		<row><td>DestinationFolder</td><td>Next</td><td>DoAction</td><td>CreateCerticateList</td><td>1</td><td>2</td></row>
 		<row><td>DestinationFolder</td><td>Next</td><td>DoAction</td><td>GetWebsiteList2</td><td>1</td><td>1</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td/></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>3</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -4514,7 +4514,6 @@ end function</td><td/><td/></row>
 		<col def="I2">Order</col>
 		<col def="I2">ISSetupLocation</col>
 		<col def="S255">ISReleaseFlags</col>
-		<row><td>_A29164E5_9728_4DAB_ADC6_FD9E3F03414B_</td><td>Microsoft .NET Framework 4.5 Web .prq</td><td/><td/><td/></row>
 	</table>
 
 	<table name="ISStorages">
