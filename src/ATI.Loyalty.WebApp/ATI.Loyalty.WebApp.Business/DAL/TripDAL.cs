@@ -147,7 +147,7 @@ namespace ATI.Loyalty.WebApp.Business
                             command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = null });
                         else
                             command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = tripnumber, SqlDbType = SqlDbType.BigInt });
-                        command.Parameters.Add(new SqlParameter { ParameterName = "@PropertyGroupID", Value = propertyIds.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tPropertyGroupID" });
+                        command.Parameters.Add(new SqlParameter { ParameterName = "@PropertyGroupID", Value = propertyIds.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tPropertyGroupDetailView" });
                         command.Parameters.Add(new SqlParameter { ParameterName = "@UseGamingDate ", Value = useGameDate, SqlDbType = SqlDbType.Bit });
                         if (ratingId == 0)
                             command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = null });
