@@ -12,7 +12,9 @@
     }
 </style>
 
-
+<input type="hidden" runat="server" id="hdnTierPointViewId" />
+<input type="hidden" runat="server" id="hdnTierPointPrecision" />
+<input type="hidden" id="hdnChartType" />
 <div class="row">
     <div class="col col-md">
         <div class="card card-widget">
@@ -43,7 +45,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col col-md">
+                        <div class="col col-md" onclick="zoomChart('Theo Win By Property', 'theo')">
                             <igch:UltraChart ID="TheoWinUltraPieChart" runat="server"
                                 ChartType="PieChart3D" Transform3D-Perspective="100"
                                 Transform3D-Scale="95" Transform3D-XRotation="45" Transform3D-YRotation="45"
@@ -206,7 +208,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col col-md">
+                        <div class="col col-md" onclick="zoomChart('Tier Points By Type', 'tier')">
                             <igch:UltraChart ID="TierPointsUltraChart" runat="server"
                                 ChartType="PieChart3D" Transform3D-Perspective="100"
                                 Transform3D-Scale="95" Transform3D-XRotation="45" Transform3D-YRotation="45"
@@ -339,3 +341,12 @@
         </div>
     </div>
 </div>
+
+<script type="text/javascript">
+
+    function zoomChart(chartTitle, chartType) {
+        var url = "PlayerDashboardTheoWinZoomChart.aspx?tpbvid=" + $('#hdnTierPointViewId').val() + " &tpdatap=" + $('#hdnTierPointPrecision').val() + "&cType=" + chartType;
+        return parent.showModelPopup(chartTitle, url, '', '', 'lg', '365px');
+    }
+
+</script>
