@@ -4514,6 +4514,7 @@ end function</td><td/><td/></row>
 		<col def="I2">Order</col>
 		<col def="I2">ISSetupLocation</col>
 		<col def="S255">ISReleaseFlags</col>
+		<row><td>_9C8F087B_705A_4E28_9134_D7D782D38138_</td><td>Microsoft .NET Framework 4.5 Web .prq</td><td/><td/><td/></row>
 	</table>
 
 	<table name="ISStorages">
