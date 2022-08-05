@@ -58,7 +58,7 @@
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="5"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
-                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding" RowStyle-CssClass="bdrClrTransparent rowPadding">
                                     
                                     <Columns>
                                         <asp:TemplateField>
@@ -70,7 +70,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                         <ItemTemplate>
-                                            <asp:Label ID="Label1" runat="server" CssClass="bdrClrTransparent rowPadding" 
+                                            <asp:Label runat="server"
                                                 ToolTip='<%# Eval("PropertyName") %>'
                                                 Text='<%# Eval("PropertyName") %>'>
                                             </asp:Label>

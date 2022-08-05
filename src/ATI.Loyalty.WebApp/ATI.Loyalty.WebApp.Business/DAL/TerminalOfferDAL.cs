@@ -10,6 +10,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Rewards.DAL;
+using System.Reflection;
 
 namespace BUSINESS.DAL
 {
@@ -120,7 +121,7 @@ namespace BUSINESS.DAL
 
         public static long UpdateTerminal(Terminal terminal)
         {
-            long saved = 1;
+            long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Terminal_Update");
@@ -132,16 +133,12 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, terminal.UpdatedBy);
             try
             {
-                var obj = db.ExecuteScalar(dbCommand);
-
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
+                db.ExecuteScalar(dbCommand);
+                saved = terminal.TerminalID;
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdateTerminal", "TerminalOfferDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, nameof(TerminalOfferDAL), ex.ToString());
             }
             return saved;
         }
