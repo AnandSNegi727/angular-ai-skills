@@ -124,11 +124,11 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_GetTripHistory_RatingList_Returns_ValidData()
         {
             //Arrange
-            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>(), It.IsAny<List<PropertyIds>>(), It.IsAny<List<RatingIds>>())).Returns(new DataSet { });
+            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>(), It.IsAny<List<PropertyGroup>>(), It.IsAny<List<RatingIds>>())).Returns(new DataSet { });
 
             //Act
             DataSet ds = null;
-            ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(true, 0, 0, 0, DateTime.Now,true, new List<PropertyIds>(), new List<RatingIds>());
+            ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(true, 0, 0, 0, DateTime.Now,true, new List<PropertyGroup>(), new List<RatingIds>());
 
             //Assert
             Assert.AreEqual(0, ds.Tables.Count);
@@ -141,12 +141,12 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_GetTripHistory_RatingList_Throws_SystemException_Error()
         {
             //Arrange 
-            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>(), It.IsAny<List<PropertyIds>>(), It.IsAny<List<RatingIds>>())).Throws(new Exception { });
+            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>(), It.IsAny<List<PropertyGroup>>(), It.IsAny<List<RatingIds>>())).Throws(new Exception { });
             //Act
             DataSet ds = null;
             try
             {
-                ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(true, 0, 0, 0, DateTime.Now,true, new List<PropertyIds>(), new List<RatingIds>());
+                ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(true, 0, 0, 0, DateTime.Now,true, new List<PropertyGroup>(), new List<RatingIds>());
             }
             catch (Exception ex)
             {

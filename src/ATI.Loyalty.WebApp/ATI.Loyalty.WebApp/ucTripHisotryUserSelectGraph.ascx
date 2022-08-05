@@ -29,6 +29,10 @@
     .pr5 {
         padding-right: 5px;
     }
+
+    .txtTripPeriodValue {
+        padding: 0.25rem 0.25rem !important;
+    }
 </style>
 
 <script type="text/javascript">
@@ -104,7 +108,7 @@
 
                             <div class="col-1 col-md-1" id="dvTripPeriod" style="display: none" runat="server">
                                 <%= Localize("VALUE") %>
-                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" />
+                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="3" />
                             </div>
 
                             <div class="col-3 col-md-3">

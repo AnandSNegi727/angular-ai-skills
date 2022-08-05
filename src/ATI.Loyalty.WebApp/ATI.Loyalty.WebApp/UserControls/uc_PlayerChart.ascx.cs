@@ -42,7 +42,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
         public int TierPointBucketViewId { get; set; }
-        
+
         public int TierPointDataPrecision { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -51,6 +51,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             propertyId = Convert.ToInt64(Session["DefaultProp"]);
             if (!Page.IsPostBack)
             {
+                _dashboardPlayerChart = null;
                 LoadData();
             }
         }
@@ -164,13 +165,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 && dsDominantProperty.Tables[0].Rows.Count > 0)
             {
                 if (Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Length > 40)
-                    lblTheoWinDomProperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
+                    lblTheoWinDomProperty.Text = lblTierPointDomPorperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
                 else
-                    lblTheoWinDomProperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
-                lblTheoWinDomReasonDesc.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
+                    lblTheoWinDomProperty.Text = lblTierPointDomPorperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
+
+                lblTheoWinDomReasonDesc.Text = lblTierPointDomReasonDesc.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
             }
-
-
 
             #endregion
         }
@@ -180,11 +180,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             Exception exc = Server.GetLastError();
             Response.Clear();
             ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, exc.Message + " player:" + playerID.ToString());
-        }
-
-        protected void Page_Unload(object sender, EventArgs e)
-        {
-            _dashboardPlayerChart = null;
         }
 
     }

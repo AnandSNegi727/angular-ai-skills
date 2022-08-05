@@ -14,9 +14,7 @@ using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO;
 using System.Dynamic;
 using ATI.Loyalty.WebApp.Entity;
-using System.Globalization;
-using System.Web;
-using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -69,10 +67,10 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState["PropertyGroups"] != null) ? (IEnumerable<PropertyGroups>)ViewState["PropertyGroups"] : null;
             set => ViewState["PropertyGroups"] = value;
         }
-        protected TripCardDetails _tripCardDetails
+        protected List<RatingDataPoints> _tripCardDetails
         {
             get => (ViewState["TripCardDetails"] != null)
-                    ? (TripCardDetails)ViewState["TripCardDetails"]
+                    ? (List<RatingDataPoints>)ViewState["TripCardDetails"]
                     : null;
             set => ViewState["TripCardDetails"] = value;
         }
@@ -103,6 +101,24 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+
+        public long TripNumber
+        {
+            get
+            {
+                long tripNumber = 0;
+                if (Request.QueryString["trpn"] != null
+                    && Request.QueryString["trpn"] != null
+                    && long.TryParse(Request.QueryString["trpn"].ToString(), out long trpNumber))
+                {
+                    tripNumber = trpNumber;
+                }
+
+                return tripNumber;
+            }
+        }
+
+
         #endregion
 
         #region " Page Events "
@@ -111,8 +127,7 @@ namespace ATI.Loyalty.WebApp
         {
 
             Session["PlayerDashBoard"] = null;
-            if (Session["UserSessionData"] == null)
-                Response.Redirect("Login.aspx");
+            if (Session["UserSessionData"] == null) Response.Redirect("Login.aspx");
             if (Session["GROUPPERMISSIONS"] == null) { Response.Redirect("Login.aspx"); }
             try
             {
@@ -122,8 +137,14 @@ namespace ATI.Loyalty.WebApp
                     _tripCardDetails = null;
                     _allRatingData = null;
                     _filterRatingData = null;
+
                     DefaultTripsTab();
                     BindAllDataForTripRatings();
+                }
+
+                if (TripNumber != 0)
+                {
+                    DefaultTripsTab("btnPlayerRatings");
                 }
             }
             catch (Exception ex)
@@ -134,6 +155,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void tripHistryTab_Click(object sender, EventArgs e)
         {
+
             Session[AppConstants.TRIP_DATA_POINT] = null;
             var linkId = ((LinkButton)sender).ID;
             DefaultTripsTab(linkId);
@@ -141,8 +163,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void lnkSearch_Click(object sender, EventArgs e)
         {
-            //TODO
-            //SearchTripsAndTripRatings();
+            SearchTripsAndTripRatings();
         }
 
         #endregion
@@ -177,7 +198,6 @@ namespace ATI.Loyalty.WebApp
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = true;
                     ucPlayerChart.LoadCharts();
-                    //(new uc_PlayerChart()).LoadCharts();
                     break;
             }
         }
@@ -241,11 +261,8 @@ namespace ATI.Loyalty.WebApp
 
                     if (dataset.HasData(0))
                     {
-                        List<TripCard> tripCardDetails = ConversionHelper.ConvertDataTableToList<TripCard>(dataset.Tables[0]);
-                        List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[1]);
-
+                        List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[0]);
                         List<RatingDataPoints> ratingDatas = new List<RatingDataPoints>();
-
                         foreach (var dtValue in ratingDataPoints)
                         {
                             string colName;
@@ -257,15 +274,7 @@ namespace ATI.Loyalty.WebApp
                                 Value = colValue
                             });
                         }
-
-
-                        TripCardDetails cardDetails = new TripCardDetails()
-                        {
-                            TripCardData = tripCardDetails,
-                            TripDataPoints = ratingDatas.OrderBy(x => x.Name).ToList(),
-                        };
-
-                        _tripCardDetails = cardDetails;
+                        _tripCardDetails = ratingDatas.OrderBy(x => x.Name).ToList();
                     }
                 }
             }
@@ -541,11 +550,10 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<PropertyIds> GetAllSelectedPropertyIds()
+        private List<PropertyGroup> GetAllSelectedPropertyIds()
         {
-            List<PropertyIds> selectedProperties = new List<PropertyIds>();
+            List<PropertyGroup> selectedProperties = new List<PropertyGroup>();
             var selected = ddlPropertyGroup.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-
             if (selected > 0)
             {
                 foreach (ListItem item in ddlPropertyGroup.Items)
@@ -553,17 +561,16 @@ namespace ATI.Loyalty.WebApp
                     if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                     {
                         var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                        if (!selectedProperties.Any(p => p.PropertyId.Equals(propertyGroup.TransactionPropertyGroupID)))
+                        if (!selectedProperties.Any(p => p.PropertyGroupID.Equals(propertyGroup.TransactionPropertyGroupID)))
                         {
-                            selectedProperties.Add(new PropertyIds()
+                            selectedProperties.Add(new PropertyGroup()
                             {
-                                PropertyId = propertyGroup.TransactionPropertyGroupID,
+                                PropertyGroupID = propertyGroup.TransactionPropertyGroupID,
                             });
                         }
                     }
                 }
             }
-
             return selectedProperties;
         }
 
