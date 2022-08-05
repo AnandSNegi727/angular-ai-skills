@@ -135,6 +135,15 @@
   <data name="DATE_COLUMN" xml:space="preserve">
     <value>Dates</value>
   </data>
+  <data name="DAY" xml:space="preserve">
+    <value>day</value>
+  </data>
+  <data name="DAYS" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="DAY_FIRST_LETTER_CAPITAL" xml:space="preserve">
+    <value>Day</value>
+  </data>
   <data name="EXPORT_DATA" xml:space="preserve">
     <value>Export Data</value>
   </data>
@@ -146,6 +155,9 @@
   </data>
   <data name="NO_RATING_SELECTED_MSG" xml:space="preserve">
     <value>Please select at least one Rating Type.</value>
+  </data>
+  <data name="NUMBER_OF_TRIPS" xml:space="preserve">
+    <value>Number Of Trips</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
@@ -179,6 +191,12 @@
   </data>
   <data name="SELECT_RATING" xml:space="preserve">
     <value>----Select Rating----</value>
+  </data>
+  <data name="TRIP" xml:space="preserve">
+    <value>Trip</value>
+  </data>
+  <data name="TRIPS" xml:space="preserve">
+    <value>Trips</value>
   </data>
   <data name="TRIP_DATA" xml:space="preserve">
     <value>Trip Data</value>
