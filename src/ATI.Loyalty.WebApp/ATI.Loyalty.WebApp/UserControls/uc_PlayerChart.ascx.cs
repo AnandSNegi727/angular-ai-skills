@@ -73,6 +73,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 TierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
                 TierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
+                hdnTierPointViewId.Value = TierPointBucketViewId.ToString();
+                hdnTierPointPrecision.Value = TierPointDataPrecision.ToString();
             }
 
             if (_dashboardPlayerChart == null)
