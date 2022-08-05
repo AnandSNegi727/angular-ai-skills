@@ -511,23 +511,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
-                                    gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + Localize("DAY");
+                                    gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + WHITE_SPACE_STRING + Localize("DAY");
                                 }
                                 else
                                 {
                                     if (gridViewRow.Cells[i].Text.Equals("1") || gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO))
                                     {
-                                        gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + Localize("DAY");
+                                        gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + WHITE_SPACE_STRING + Localize("DAY");
                                     }
                                     else
                                     {
-                                        gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + Localize("DAYS");
+                                        gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + WHITE_SPACE_STRING + Localize("DAYS");
                                     }
                                 }
                             }
                             break;
 
-                        case Trip + WHITE_SPACE_STRING + AppConstants.PropertySettingKey:
+                        case AppConstants.PropertySettingKey:
                             for (int i = 4; i < gvTripList.Columns.Count; i++)  //Stating index from 4 index as initial 3 rows data are fixed.
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
@@ -546,7 +546,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             break;
 
-                        case Trip + WHITE_SPACE_STRING + Dates:
+                        case Dates:
                             for (int i = 4; i < gvTripList.Columns.Count; i++)
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
@@ -836,15 +836,13 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private DataTable AddingFixedRows(DataTable dataTable)
         {
-            DataRow row = dataTable.NewRow();
-            string PropertyDataPoint = $"{Localize("TRIP")} {Localize("PROPERTY")}";
-            row[Localize("TRIP_DATA")] = PropertyDataPoint;
-            row[AppConstants.DataPointName] = PropertyDataPoint;
+            DataRow row = dataTable.NewRow();            
+            row[Localize("TRIP_DATA")] = $"{Localize("TRIP")} {Localize("PROPERTY")}";
+            row[AppConstants.DataPointName] = $"{Localize("PROPERTY")}";
             dataTable.Rows.Add(row);
-            row = dataTable.NewRow();
-            string DateDataPoint = $"{Localize("TRIP")} {Localize("DATE_COLUMN")}";
-            row[Localize("TRIP_DATA")] = DateDataPoint;
-            row[AppConstants.DataPointName] = DateDataPoint;
+            row = dataTable.NewRow();            
+            row[Localize("TRIP_DATA")] = $"{Localize("TRIP")} {Localize("DATE_COLUMN")}";
+            row[AppConstants.DataPointName] = $"{Localize("DATE_COLUMN")}";
             dataTable.Rows.Add(row);
             row = dataTable.NewRow();
             row[Localize("TRIP_DATA")] = $"{Localize("NUMBER_OF_TRIPS")}";
