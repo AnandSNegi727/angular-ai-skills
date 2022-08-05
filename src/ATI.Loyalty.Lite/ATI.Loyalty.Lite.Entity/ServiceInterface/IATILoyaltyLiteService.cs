@@ -1261,7 +1261,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
         [OperationContract]
-        AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs);
+        AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission);
 
         /// <summary>
         /// Gets the offer reason.

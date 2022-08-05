@@ -583,7 +583,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -597,6 +597,7 @@ namespace ATI.Loyalty.WebApp.Business
                 db.AddInParameter(dbCommand, "@UserID", DbType.String, UserID);
                 db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, _lnPropId);
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
+                db.AddInParameter(dbCommand, "@HasPrivateOfferPermission", DbType.Boolean, hasAssignPrivateOfferPermission);
                 dsData = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
