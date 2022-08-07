@@ -73,6 +73,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 TierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
                 TierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
+                hdnTierPointViewId.Value = TierPointBucketViewId.ToString();
+                hdnTierPointPrecision.Value = TierPointDataPrecision.ToString();
             }
 
             if (_dashboardPlayerChart == null)
@@ -165,13 +167,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 && dsDominantProperty.Tables[0].Rows.Count > 0)
             {
                 if (Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Length > 40)
-                    lblTheoWinDomProperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
+                    lblTheoWinDomProperty.Text = lblTierPointDomPorperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
                 else
-                    lblTheoWinDomProperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
-                lblTheoWinDomReasonDesc.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
+                    lblTheoWinDomProperty.Text = lblTierPointDomPorperty.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
+
+                lblTheoWinDomReasonDesc.Text = lblTierPointDomReasonDesc.Text = Convert.ToString(dsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
             }
-
-
 
             #endregion
         }

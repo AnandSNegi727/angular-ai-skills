@@ -12,7 +12,9 @@
     }
 </style>
 
-
+<input type="hidden" runat="server" id="hdnTierPointViewId" />
+<input type="hidden" runat="server" id="hdnTierPointPrecision" />
+<input type="hidden" id="hdnChartType" />
 <div class="row">
     <div class="col col-md">
         <div class="card card-widget">
@@ -43,11 +45,11 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col col-md">
+                        <div class="col col-md" onclick="zoomChart('Theo Win By Property', 'theo')">
                             <igch:UltraChart ID="TheoWinUltraPieChart" runat="server"
                                 ChartType="PieChart3D" Transform3D-Perspective="100"
                                 Transform3D-Scale="95" Transform3D-XRotation="45" Transform3D-YRotation="45"
-                                Height="274px" Width="550px" Version="11.2"
+                                Height="274px" Width="580px" Version="11.2"
                                 Transform3D-EdgeSize="0" EnableScrollBar="True" BackgroundImageStyle="StretchedFit">
                                 <PieChart3D OthersCategoryPercent="0" PieThickness="11" RadiusFactor="90">
                                     <Labels Font="Arial, 7pt"></Labels>
@@ -63,7 +65,7 @@
                                 <TitleLeft Location="Left">
                                 </TitleLeft>
                                 <Legend AlphaLevel="189" BorderThickness="0"
-                                    SpanPercentage="33" Visible="True" Font="Arial, 10pt"
+                                    SpanPercentage="40" Visible="True" Font="Arial, 10pt"
                                     BackgroundColor="Gainsboro" DataAssociation="DefaultData">
                                     <Margins Bottom="0" Left="0" Right="0" Top="0" />
                                 </Legend>
@@ -206,11 +208,11 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col col-md">
+                        <div class="col col-md" onclick="zoomChart('Tier Points By Type', 'tier')">
                             <igch:UltraChart ID="TierPointsUltraChart" runat="server"
                                 ChartType="PieChart3D" Transform3D-Perspective="100"
                                 Transform3D-Scale="95" Transform3D-XRotation="45" Transform3D-YRotation="45"
-                                Height="274px" Width="550px" Version="11.2"
+                                Height="274px" Width="580px" Version="11.2"
                                 Transform3D-EdgeSize="0" EnableScrollBar="True" BackgroundImageStyle="StretchedFit">
                                 <PieChart3D OthersCategoryPercent="0" PieThickness="11" RadiusFactor="90">
                                     <Labels Font="Arial, 7pt"></Labels>
@@ -226,7 +228,7 @@
                                 <TitleLeft Location="Left">
                                 </TitleLeft>
                                 <Legend AlphaLevel="189" BorderThickness="0"
-                                    SpanPercentage="33" Visible="True" Font="Arial, 10pt"
+                                    SpanPercentage="40" Visible="True" Font="Arial, 10pt"
                                     BackgroundColor="Gainsboro" DataAssociation="DefaultData">
                                     <Margins Bottom="0" Left="0" Right="0" Top="0" />
                                 </Legend>
@@ -339,3 +341,12 @@
         </div>
     </div>
 </div>
+
+<script type="text/javascript">
+
+    function zoomChart(chartTitle, chartType) {
+        var url = "PlayerDashboardTheoWinZoomChart.aspx?tpbvid=" + $('#hdnTierPointViewId').val() + " &tpdatap=" + $('#hdnTierPointPrecision').val() + "&cType=" + chartType;
+        return parent.showModelPopup(chartTitle, url, '', '', 'lg', '365px');
+    }
+
+</script>

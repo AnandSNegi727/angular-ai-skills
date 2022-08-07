@@ -106,6 +106,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns>List of player flags</returns>
+        [OperationContract]
         List<string> GetPlayerExternalFlags(long playerId);
 
         /// <summary>

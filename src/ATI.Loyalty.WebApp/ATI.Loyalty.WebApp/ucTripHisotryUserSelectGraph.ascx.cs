@@ -3,9 +3,6 @@ using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
@@ -320,6 +317,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         ddldbTripsDateRange.SelectedValue = periodAttribute.TripPeriodAttributeID.ToString();
                         txtTripPeriodValue.Text = periodAttribute.Value1;
+                        SetDateRangeInputFieldAttributes(ddldbTripsDateRange.SelectedItem.Text);
                     }
                 }
 
@@ -499,19 +497,23 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 var userTripDetailConfiguration = CreateTripDetailData();
+                long result = 0;
+                if (IsValidSearch())
+                {
+                    result = ApiHelper.RestApiAccess.CreateUpdateTripDetail(userTripDetailConfiguration);
 
-                long result = ApiHelper.RestApiAccess.CreateUpdateTripDetail(userTripDetailConfiguration);
-                if (result == -1)
-                {
-                    lblMessage.Text = "Selected trip information settings has been saved.";
-                    lblMessage.ForeColor = System.Drawing.Color.Green;
-                    Session[AppConstants.TRIP_DATA_POINT] = null;
-                    _tripDetailedViewConfiguration = userTripDetailConfiguration;
-                }
-                else
-                {
-                    lblMessage.ForeColor = System.Drawing.Color.Red;
-                    lblMessage.Text = Localize("Error_InSaving");
+                    if (result == -1)
+                    {
+                        lblMessage.Text = "Selected trip information settings has been saved.";
+                        lblMessage.ForeColor = System.Drawing.Color.Green;
+                        Session[AppConstants.TRIP_DATA_POINT] = null;
+                        _tripDetailedViewConfiguration = userTripDetailConfiguration;
+                    }
+                    else
+                    {
+                        lblMessage.ForeColor = System.Drawing.Color.Red;
+                        lblMessage.Text = Localize("Error_InSaving");
+                    }
                 }
             }
             catch (Exception ex)
@@ -559,7 +561,9 @@ namespace ATI.Loyalty.WebApp
         protected void DdldbTripsDateRange_SelectedIndexChanged(object sender, EventArgs e)
         {
             ShowHidePeriodValueControl();
+            SetDateRangeInputFieldAttributes(ddldbTripsDateRange.SelectedItem.Text);
             txtTripPeriodValue.Text = String.Empty;
+            lblMessage.Text = String.Empty;
         }
 
         private void BuildDataPoints()
@@ -628,7 +632,6 @@ namespace ATI.Loyalty.WebApp
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                 case TripDataPointsConstants.TIME_PLAYED:
                 case TripDataPointsConstants.AVERAGE_BET:
-                case TripDataPointsConstants.JACKPOT:
                     columnName = $"{TOTAL} {tripDataPointDisplayName}";
                     break;
 
@@ -648,16 +651,28 @@ namespace ATI.Loyalty.WebApp
         private IEnumerable<PlayerTripHistoryDetail> GetPlayerTrips()
         {
             var resultSet = new List<PlayerTripHistoryDetail>();
+            var dateRangeFilterText = ddldbTripsDateRange.SelectedItem.Text;
+            List<PlayerTripDetail> filteredTripDetails = new List<PlayerTripDetail>();
+
             try
             {
                 var searchOptions = GetTripSearchOption();
                 _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
                 if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
 
-                _playerTripDetails = FilterTripDetails(_playerTripDetails);
-                var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
+                _playerTripDetails = (dateRangeFilterText.Equals(AppConstants.CURRENT_TRIP))
+                    ? _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList()
+                    : _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();
 
+                var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
                 if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
+
+                if (dateRangeFilterText.Equals(AppConstants.LastTripPeriodAttribute)
+                    && int.TryParse(txtTripPeriodValue.Text, out int value))
+                {
+                    playerTripGroups = playerTripGroups?.OrderByDescending(t => t.Key)?.Take(value).ToList();
+                }
+
                 foreach (var tripDetail in playerTripGroups)
                 {
                     var tripHistory = new PlayerTripHistoryDetail
@@ -667,10 +682,12 @@ namespace ATI.Loyalty.WebApp
                         TripEndDTO = GetFormatedDateTime(tripDetail.ElementAt(0).TripEndDTO),
                         CoinIn = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CoinIn) ?? 0, PrecisionValue),
                         ActualWinORLoss = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, PrecisionValue),
+
                         AverageBet = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AverageBet) ?? 0, PrecisionValue),
                         AvgDailySpend = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailySpend) ?? 0, PrecisionValue),
                         AvgDailyTheo = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, PrecisionValue),
                         AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailyWin) ?? 0, PrecisionValue),
+
                         Theo = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.Theo) ?? 0, PrecisionValue),
                         BucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.BucketAwardRedeemed) ?? 0, PrecisionValue),
                         BuyIn = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.BuyIn) ?? 0, PrecisionValue)
@@ -709,28 +726,6 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return resultSet;
-        }
-
-        private IEnumerable<PlayerTripDetail> FilterTripDetails(IEnumerable<PlayerTripDetail> playerTripDetails)
-        {
-            var dateRangeFilterText = ddldbTripsDateRange.SelectedItem.Text;
-            List<PlayerTripDetail> filteredTripDetails = new List<PlayerTripDetail>();
-            switch (dateRangeFilterText)
-            {
-                case AppConstants.CURRENT_TRIP:
-                    filteredTripDetails = playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
-                    break;
-
-                case AppConstants.LastTripPeriodAttribute:
-                    int.TryParse(txtTripPeriodValue.Text, out int value);
-                    filteredTripDetails = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.Take(value).ToList();
-                    break;
-
-                default:
-                    filteredTripDetails = _playerTripDetails.ToList();
-                    break;
-            }
-            return filteredTripDetails;
         }
 
         private string CalculateWagerAmont(List<PlayerTripDetail> tripDetail)
@@ -1095,7 +1090,11 @@ namespace ATI.Loyalty.WebApp
 
         private string GetFormatedDateTime(DateTimeOffset? dateTime)
         {
-            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : String.Empty;
+            string date = (dateTime != null && dateTime.HasValue)
+                 ? dateTime.Value.ToUniversalTime().ToString(DateFormat)
+                 : string.Empty;
+
+            return date;
         }
 
         private string GetContent(string currencySymbol, string amountText, bool isRatingBreakDown = false)
@@ -1189,6 +1188,7 @@ namespace ATI.Loyalty.WebApp
         {
             bool isValid = true;
             lblMessage.Attributes.Add("class", "");
+            lblMessage.ForeColor = new System.Drawing.Color();
             lblMessage.Text = String.Empty;
 
             var properties = GetPropertySelection();
@@ -1210,22 +1210,18 @@ namespace ATI.Loyalty.WebApp
                 lblMessage.Text = Localize("MSG_PROPERTY");
             }
 
-            if (!string.IsNullOrEmpty(txtTripPeriodValue.Text))
+            if ((ddldbTripsDateRange.SelectedItem.Text.IsIn(AppConstants.LastDaysPeriodAttribute, AppConstants.LastMonthPeriodAttribute, AppConstants.LastTripPeriodAttribute)))
             {
-                string dateRangeVlue = (ddldbTripsDateRange.SelectedItem.Text.IsIn(AppConstants.LastDaysPeriodAttribute, AppConstants.LastMonthPeriodAttribute, AppConstants.LastTripPeriodAttribute))
-                 ? txtTripPeriodValue.Text
-                 : "0";
-
-                int dateRangeVal = Convert.ToInt16(dateRangeVlue);
+                Int16.TryParse(txtTripPeriodValue.Text, out Int16 dateRangeVal);
                 //Last trips(Range 1 - 999), Last days(Range 1 - 550), Last months(Range 1 - 18)
                 if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastDaysPeriodAttribute)
-                    && dateRangeVal > AppConstants.DetailViewMaxLastDaysAllowed)
+                    && dateRangeVal > AppConstants.DetailViewOverrideMaxLastDaysAllowed)
                 {
                     isValid = false;
                     lblMessage.Text = Localize("MSG_DAY_RANGE");
                 }
                 else if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
-                     && dateRangeVal > AppConstants.DetailViewMaxLastMonthAllowed)
+                     && dateRangeVal > AppConstants.DetailViewOverrideMaxLastMonthAllowed)
                 {
                     isValid = false;
                     lblMessage.Text = Localize("MSG_MONTH_RANGE");
@@ -1405,6 +1401,25 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             return propertyGroupIds;
+        }
+
+        private void SetDateRangeInputFieldAttributes(string ddlSelectedItemText)
+        {
+            txtTripPeriodValue.MaxLength = 3;
+            //Last trips(Range 1 - 999), Last days(Range 1 - 1825), Last months(Range 1 - 60), MTD, YTD, LTD(60 months)
+            if (ddlSelectedItemText.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                txtTripPeriodValue.MaxLength = 4;
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-1825");
+            }
+            else if (ddlSelectedItemText.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-60");
+            }
+            else if (ddlSelectedItemText.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-999");
+            }
         }
 
     }

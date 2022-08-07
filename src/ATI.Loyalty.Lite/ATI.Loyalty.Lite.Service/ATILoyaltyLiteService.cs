@@ -8568,6 +8568,7 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns>List of player flags</returns>
+        [OperationBehavior]
         public List<string> GetPlayerExternalFlags(long playerId)
         {
             var playerFlags = new List<string>();
