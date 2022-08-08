@@ -33,15 +33,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         #region Variables, Constants and ViewState
         
         private const string Dates = "Dates";        
-        private const string NumberOfTripsDisplayName = "Number Of Trips";
+        private const string NumberOfTrips = "Number Of Trips";
         private const string Trip = "Trip";
         private const string Month = "Month";       
         private const string EmptyGridCellConstant = "&nbsp;";
-        private const string Hyphen = "-";        
-        private const string WHITE_SPACE_STRING = " ";
-        private const char WHITE_SPACE_CHARACTER = ' ';
-        private const string ZERO_TIME_SPAN = "00:00:00";
-
+        private const string Hyphen = "-";                
+        private const string ZERO_TIME_SPAN = "00:00:00";       
 
         private GroupPermissionInfo groupPermission = null;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
@@ -290,7 +287,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #region DataSet generate and grid view binding.               
 
-        #region Gridview row bound and cell formatting 
+        #region Gridview row bound and cell formatting.
+        
         protected void gvTripList_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             Session["IsRedirect"] = true;
@@ -298,34 +296,39 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 var dataSource = ((sender as GridView).DataSource) as DataTable;
                 string dataPointName = e.Row.Cells[1].Text;
-                GridViewCellFormatting(e.Row, dataPointName);
+                GridViewCellFormatting(e.Row, dataPointName);                
                 ExpandableCollapsableTotals(dataSource, e.Row, dataPointName);
-                AlignRatingTypeRows(e.Row);
+                AlignRatingTypeRows(e.Row, dataPointName);                
             }
         }        
 
+        /// <summary>
+        /// This method adds the hyper links to the Number of trip data point row.
+        /// </summary>
+        /// <param name="gridViewRow"></param>
+        /// <param name="dataPointName"></param>
         private void AddHyperlinks(GridViewRow gridViewRow, string dataPointName)
         {
             try
             {                
-                if (dataPointName.Equals(Localize("NUMBER_OF_TRIPS"), StringComparison.InvariantCultureIgnoreCase))
+                if (gridViewRow != null && dataPointName.Equals(NumberOfTrips, StringComparison.InvariantCultureIgnoreCase))
                 {
                     for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
                     {                        
                         if (gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO) || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                         {
-                            gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + WHITE_SPACE_CHARACTER + Localize("TRIP");                            
+                            gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + CommonShared.GlobalConstants.SPACE + Localize("TRIP");                            
                         }
                         else
                         {
                             HyperLink hpc = new HyperLink();
                             if (gridViewRow.Cells[i].Text.Equals("1"))
                             {
-                                hpc.Text = gridViewRow.Cells[i].Text + WHITE_SPACE_CHARACTER + Localize("TRIP");
+                                hpc.Text = gridViewRow.Cells[i].Text + CommonShared.GlobalConstants.SPACE + Localize("TRIP");
                             }
                             else
                             {
-                                hpc.Text = gridViewRow.Cells[i].Text + WHITE_SPACE_CHARACTER + Localize("TRIPS");
+                                hpc.Text = gridViewRow.Cells[i].Text + CommonShared.GlobalConstants.SPACE + Localize("TRIPS");
                             }
                             var DateRange = GetDateRange(gvTripList.Columns[i].HeaderText, out string Value);
                             hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&" + AppConstants.IS_TRIP_SUMMARY_NAVIGATION + "=true&" + AppConstants.TRIP_DATE_RANGE + "=" + DateRange + "&" + AppConstants.TRIP_PERIOD_VALUE + "=" + Value;
@@ -372,7 +375,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     string[] dateRangeArry = ComparisionPeriod.Split(' ');
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
                     {
-                        DateRange = dateRangeArry[0] + WHITE_SPACE_CHARACTER + dateRangeArry[2];
+                        DateRange = dateRangeArry[0] + CommonShared.GlobalConstants.SPACE + dateRangeArry[2];
                         Value = dateRangeArry[1];
                     }
                 }
@@ -382,51 +385,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                 CommonShared.LoggingManager.WriteError(ex.ToString());
             }
             return DateRange;
-        }
+        }       
 
         /// <summary>
-        /// Add ellipsis code to property codes.
+        /// This method applies rating rows of trip summary view center allignment for showing break down of data in total type data points.
         /// </summary>
-        /// <param name="PropertyCodes"></param>
-        /// <returns></returns>
-        private string AddEllipsisToPropertyRow(string PropertyCodes)
-        {
-            StringBuilder stringBuilder = new StringBuilder();
-            try
-            {
-                var PropertyCodesArr = PropertyCodes.Split(',');
-                if (PropertyCodesArr != null)
-                {
-                    for (int i = 0; i < PropertyCodesArr.Length; i++)
-                    {
-                        if (i == 2)
-                        {
-                            if (stringBuilder.Length > 0)
-                            {
-                                stringBuilder.Append(" ...");
-                            }
-                            break;
-                        }
-                        stringBuilder.Append(", " + PropertyCodesArr[i]);
-                    }
-                    stringBuilder = stringBuilder.Remove(0, 2);
-                    stringBuilder.Replace("\n", "").Replace("\r", "");
-                }
-            }
-            catch (Exception ex)
-            {
-                CommonShared.LoggingManager.WriteError(ex.ToString());
-            }
-            return stringBuilder.ToString();
-        }
-
-        private void AlignRatingTypeRows(GridViewRow gridViewRow)
+        /// <param name="gridViewRow"></param>
+        private void AlignRatingTypeRows(GridViewRow gridViewRow, string dataPointName)
         {
             try
             {
-                if (RatingTypes != null)
+                if (gridViewRow != null && RatingTypes != null)
                 {
-                    var matches = RatingTypes.Where(p => p.RatingTypeName.Equals(gridViewRow.Cells[1].Text, StringComparison.CurrentCultureIgnoreCase));
+                    var matches = RatingTypes.Where(p => p.RatingTypeName.Equals(dataPointName, StringComparison.CurrentCultureIgnoreCase));
                     if (matches != null && matches.Count() > 0)
                     {
                         for (int i = 0; i < gvTripList.Columns.Count; i++)
@@ -446,7 +417,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             gridViewRow.Cells[i].AddCssClass("ratingrowalign");
                         }
-                        string DataPointName = gridViewRow.Cells[3].Text.Replace("/", "");
+                        string DataPointName = gridViewRow.Cells[3].Text.Replace("/", string.Empty);
                         gridViewRow.AddCssClass("tr_" + DataPointName);
                     }
                 }
@@ -471,7 +442,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     var newDt = dataSource.Select(string.Format(AppConstants.TYPE + " ='{0}' ", dataPointName));
                     if (newDt.Length > 0)
                     {
-                        dataPointName = dataPointName.Replace("/", "");
+                        dataPointName = dataPointName.Replace("/", string.Empty);
                         gridViewRow.Cells[0].ID = dataPointName;
 
                         HtmlGenericControl iTag = new HtmlGenericControl("i");
@@ -506,44 +477,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     switch (dataPointName)
                     {
-                        case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:                        
-                            for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
-                            {
-                                if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
-                                {
-                                    gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + WHITE_SPACE_STRING + Localize("DAY");
-                                }
-                                else
-                                {
-                                    if (gridViewRow.Cells[i].Text.Equals("1") || gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO))
-                                    {
-                                        gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + WHITE_SPACE_STRING + Localize("DAY");
-                                    }
-                                    else
-                                    {
-                                        gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + WHITE_SPACE_STRING + Localize("DAYS");
-                                    }
-                                }
-                            }
+                        case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
+                            RatedDaysRowFormatting(gridViewRow);
                             break;
 
                         case AppConstants.PropertySettingKey:
-                            for (int i = 4; i < gvTripList.Columns.Count; i++)  //Stating index from 4 index as initial 3 rows data are fixed.
-                            {
-                                if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
-                                {
-                                    gridViewRow.Cells[i].Text = "-";
-                                }
-                                else
-                                {
-                                    String[] arrOfStr = gridViewRow.Cells[i].Text.Split('-');
-                                    if (arrOfStr != null && arrOfStr.Length > 1)
-                                    {
-                                        gridViewRow.Cells[i].Text = AddEllipsisToPropertyRow(arrOfStr[0]);
-                                        gridViewRow.Cells[i].ToolTip = arrOfStr[1];
-                                    }
-                                }
-                            }
+                            PropertyRowFormatting(gridViewRow);
                             break;
 
                         case Dates:
@@ -556,49 +495,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             break;
 
-                        case NumberOfTripsDisplayName:
+                        case NumberOfTrips:
                             AddHyperlinks(gridViewRow, dataPointName);
                             break;
 
                         case TripDataPointsConstants.TIME_PLAYED:
-                            for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
-                            {
-                                if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
-                                {
-                                    gridViewRow.Cells[i].Text = ZERO_TIME_SPAN;
-                                }
-                                else
-                                {
-                                    if (double.TryParse(gridViewRow.Cells[i].Text, out double timeSpends))
-                                    {
-                                        gridViewRow.Cells[i].Text = GetTimeSpan(timeSpends);
-                                    }
-                                }
-                            }
+                            TimePlayerRowFomatting(gridViewRow);
                             break;
 
                         default:
-                            int precision = PrecisionValue;
-                            for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
-                            {
-                                bool isNumeric = decimal.TryParse(gridViewRow.Cells[i].Text, out decimal n);
-                                if (isNumeric)
-                                {
-                                    if (n < 0)
-                                    {
-                                        gridViewRow.Cells[i].Text = "(" + CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, Math.Abs(n), precision) + ")";
-                                        gridViewRow.Cells[i].ForeColor = Color.Red;
-                                    }
-                                    else
-                                    {
-                                        gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
-                                    }
-                                }
-                                else if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
-                                {
-                                    gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
-                                }
-                            }
+                            DefaultFormattingOnRows(gridViewRow);
                             break;
                     }
                 }
@@ -608,6 +514,173 @@ namespace ATI.Loyalty.WebApp.UserControls
                 CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
+
+        /// <summary>
+        /// Apply formatting on property row.
+        /// </summary>
+        /// <param name="gridViewRow"></param>
+        private void PropertyRowFormatting(GridViewRow gridViewRow)
+        {
+            try
+            {
+                for (int i = 4; i < gvTripList.Columns.Count; i++)  //Stating index from 4 index as initial 3 rows data are fixed.
+                {
+                    if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
+                    {
+                        gridViewRow.Cells[i].Text = Hyphen;
+                    }
+                    else
+                    {
+                        String[] arrOfStr = gridViewRow.Cells[i].Text.Split('-');
+                        if (arrOfStr != null && arrOfStr.Length > 1)
+                        {
+                            gridViewRow.Cells[i].Text = AddEllipsisToPropertyRow(arrOfStr[0]);
+                            gridViewRow.Cells[i].ToolTip = arrOfStr[1];
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Add ellipsis code to property codes.
+        /// </summary>
+        /// <param name="PropertyCodes"></param>
+        /// <returns></returns>
+        /// 
+        private string AddEllipsisToPropertyRow(string PropertyCodes)
+        {
+            StringBuilder stringBuilder = new StringBuilder();
+            try
+            {
+                var PropertyCodesArr = PropertyCodes.Split(',');
+                if (PropertyCodesArr != null)
+                {
+                    for (int i = 0; i < PropertyCodesArr.Length; i++)
+                    {
+                        if (i == 2)
+                        {
+                            if (stringBuilder.Length > 0)
+                            {
+                                stringBuilder.Append(CommonShared.GlobalConstants.SPACE + CommonShared.GlobalConstants.READ_MORE_DOT);
+                            }
+                            break;
+                        }
+                        stringBuilder.Append(CommonShared.GlobalConstants.COMMA + PropertyCodesArr[i]);
+                    }
+                    stringBuilder = stringBuilder.Remove(0, 2);
+                    stringBuilder.Replace(CommonShared.GlobalConstants.NEW_LINE, string.Empty).Replace(CommonShared.GlobalConstants.CARRIAGE_RETURN, string.Empty);
+                }
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Apply formatting on Rated days data point row.
+        /// </summary>
+        /// <param name="gridViewRow"></param>
+        private void RatedDaysRowFormatting(GridViewRow gridViewRow)
+        {
+            try
+            {
+                for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
+                {
+                    if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
+                    {
+                        gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + CommonShared.GlobalConstants.SPACE + Localize("DAY");
+                    }
+                    else
+                    {
+                        if (gridViewRow.Cells[i].Text.Equals("1") || gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO))
+                        {
+                            gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + CommonShared.GlobalConstants.SPACE + Localize("DAY");
+                        }
+                        else
+                        {
+                            gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + CommonShared.GlobalConstants.SPACE + Localize("DAYS");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Apply default formating like showing negative number in read and applying presion on rows cell.
+        /// </summary>
+        /// <param name="gridViewRow"></param>
+        private void DefaultFormattingOnRows(GridViewRow gridViewRow)
+        {
+            try
+            {
+                int precision = PrecisionValue;
+                for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
+                {
+                    bool isNumeric = decimal.TryParse(gridViewRow.Cells[i].Text, out decimal n);
+                    if (isNumeric)
+                    {
+                        if (n < 0)
+                        {
+                            gridViewRow.Cells[i].Text = "(" + CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, Math.Abs(n), precision) + ")";
+                            gridViewRow.Cells[i].ForeColor = Color.Red;
+                        }
+                        else
+                        {
+                            gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
+                        }
+                    }
+                    else if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
+                    {
+                        gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Apply formatting on TimePlayed data Row.
+        /// </summary>
+        /// <param name="gridViewRow"></param>
+        private void TimePlayerRowFomatting(GridViewRow gridViewRow)
+        {
+            try
+            {
+                for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
+                {
+                    if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
+                    {
+                        gridViewRow.Cells[i].Text = ZERO_TIME_SPAN;
+                    }
+                    else
+                    {
+                        if (double.TryParse(gridViewRow.Cells[i].Text, out double timeSpends))
+                        {
+                            gridViewRow.Cells[i].Text = GetTimeSpan(timeSpends);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
 
         private string GetTimeSpan(double duration)
         {
@@ -791,7 +864,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     $"{GetFormatedDateTime(periodicalTripDetail.First().TripStartDTO)} - {GetFormatedDateTime(periodicalTripDetail.Last().TripEndDTO)}"
                                     : $"{GetFormatedDateTime(fromDate)} - {GetFormatedDateTime(toDate)}";
 
-                                DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("NUMBER_OF_TRIPS")}'");
+                                DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTrips}'");
                                 NumberofTripRow[0][columnHeader] = tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
                                     $"{currentTripCount}" :
                                     $"{distinctTrips.Count}";
@@ -846,7 +919,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             dataTable.Rows.Add(row);
             row = dataTable.NewRow();
             row[Localize("TRIP_DATA")] = $"{Localize("NUMBER_OF_TRIPS")}";
-            row[AppConstants.DataPointName] = Localize("NUMBER_OF_TRIPS");
+            row[AppConstants.DataPointName] = NumberOfTrips;
             dataTable.Rows.Add(row);
             return dataTable;
         }
@@ -1451,10 +1524,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     string dataPointName = row.Cells[1].Text;
                     ExpandableCollapsableTotals(PlayerTripSummaryDataTable, row, dataPointName);
-                    if (dataPointName.Equals(Localize("NUMBER_OF_TRIPS"), StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        AddHyperlinks(row, dataPointName);
-                    }
+                    AddHyperlinks(row, dataPointName);
                 }
             }
             catch (Exception ex)
