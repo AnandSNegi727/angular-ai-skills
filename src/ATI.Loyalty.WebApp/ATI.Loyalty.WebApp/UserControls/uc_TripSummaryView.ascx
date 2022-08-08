@@ -51,44 +51,58 @@
         
        
         $('.lstPropertyTrip-class').click(function (e) {
-            if (hidePropertyDropdown == false) {
-                hidePropertyDropdown=true;
-                $(this).next('.dropdown-menu').show();
+            ShowHideRatingDropdown(false);
+            if (hidePropertyDropdown == false) {       
+                ShowHidePropertyDropdown(true);
                 e.stopPropagation();
             }
-            else {
-                hidePropertyDropdown = false;
-                $(this).next('.dropdown-menu').hide();
+            else {                
+                ShowHidePropertyDropdown(false);
                 e.stopPropagation();
             }
         })
 
         $('.lstRatingType-class').click(function (e) {
+            ShowHidePropertyDropdown(false);
             if (hideRatingDropdown == false) {
-                hideRatingDropdown = true;
-                $(this).next('.dropdown-menu').show();
+                ShowHideRatingDropdown(true);
                 e.stopPropagation();
             }
             else {
-                hideRatingDropdown = false;
-                $(this).next('.dropdown-menu').hide();
+                ShowHideRatingDropdown(false);
                 e.stopPropagation();
             }
         })
 
     }
 
+    function ShowHidePropertyDropdown(show) {
+        hidePropertyDropdown = show;
+        if (show) {
+            $('.lstPropertyTrip-class').next('.dropdown-menu').show();
+        }
+        else {
+            $('.lstPropertyTrip-class').next('.dropdown-menu').hide();
+            
+        }        
+    }
+
+    function ShowHideRatingDropdown(show) {
+        hideRatingDropdown = show;
+        if (show) {
+            $('.lstRatingType-class').next('.dropdown-menu').show();
+        }
+        else {
+            $('.lstRatingType-class').next('.dropdown-menu').hide();            
+        }
+    }
+
+
     $(document).ready(function () {        
 
         document.addEventListener('click', function (event) {
-            if (hidePropertyDropdown == true) {
-                hidePropertyDropdown = false;
-                $('.lstPropertyTrip-class').next('.dropdown-menu').hide();
-            }
-            if (hideRatingDropdown == true) {
-                hideRatingDropdown = false;
-                $('.lstRatingType-class').next('.dropdown-menu').hide();
-            }           
+            ShowHidePropertyDropdown(false);
+            ShowHideRatingDropdown(false);
         });
 
         RenderMultiSelectDropDownOnUserControl();              
