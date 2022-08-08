@@ -247,9 +247,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        public DataSet AssignedOfferByBarcode(string Barcode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public DataSet AssignedOfferByBarcode(string Barcode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
-            return _dashboardOfferDAL.AssignedOfferByBarcode(Barcode, PlayerID, UserID, _lnPropId, propertyIDs);
+            return _dashboardOfferDAL.AssignedOfferByBarcode(Barcode, PlayerID, UserID, _lnPropId, propertyIDs, hasAssignPrivateOfferPermission);
         }
 
         /// <summary>

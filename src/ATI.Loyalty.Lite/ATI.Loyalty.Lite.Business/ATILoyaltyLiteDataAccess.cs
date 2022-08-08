@@ -11610,7 +11610,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// AssignedOffer.
         /// </returns>
-        public static AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public static AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -11624,6 +11624,8 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@UserID", DbType.String, UserID);
                 db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, _lnPropId);
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
+                db.AddInParameter(dbCommand, "@HasPrivateOfferPermission", DbType.Boolean, hasAssignPrivateOfferPermission);
+
                 using (var reader = db.ExecuteReader(dbCommand))
                 {
                     while (reader.Read())

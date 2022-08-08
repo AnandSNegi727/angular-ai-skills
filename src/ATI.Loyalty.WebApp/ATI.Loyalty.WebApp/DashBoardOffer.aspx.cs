@@ -2257,7 +2257,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    _ds = objOffer.AssignedOfferByBarcode(txtBarcode.Text.Trim(), Convert.ToInt64(Session["PlayerId"]), UpdatedBy, _lnPropId, propertyIDs);
+                    _ds = objOffer.AssignedOfferByBarcode(txtBarcode.Text.Trim(), Convert.ToInt64(Session["PlayerId"]), UpdatedBy, _lnPropId, propertyIDs, objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER);
                 }
                 if (Convert.ToString(_ds.Tables[0].Rows[0][RESPONSE_MESSAGE]) == ASSIGNED)
                 {

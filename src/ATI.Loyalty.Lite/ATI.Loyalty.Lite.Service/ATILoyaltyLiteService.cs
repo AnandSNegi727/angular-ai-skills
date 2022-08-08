@@ -4046,11 +4046,11 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns>AssignedOffer.</returns>
-        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
             try
             {
-                return ATILoyaltyLiteDataAccess.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs);
+                return ATILoyaltyLiteDataAccess.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs, hasAssignPrivateOfferPermission);
             }
             catch (Exception ex)
             {

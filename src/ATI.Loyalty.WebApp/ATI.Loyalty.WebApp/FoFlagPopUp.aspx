@@ -50,7 +50,8 @@
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="5"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
-                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding" RowStyle-CssClass="bdrClrTransparent rowPadding">
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding" RowStyle-CssClass="bdrClrTransparent rowPadding"
+                                    RowStyle-HorizontalAlign="Center">
                                     <Columns>
                                         <asp:TemplateField>
                                                     <HeaderTemplate>

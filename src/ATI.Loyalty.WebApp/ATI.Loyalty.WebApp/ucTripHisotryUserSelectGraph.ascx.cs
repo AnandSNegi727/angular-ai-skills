@@ -632,7 +632,6 @@ namespace ATI.Loyalty.WebApp
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                 case TripDataPointsConstants.TIME_PLAYED:
                 case TripDataPointsConstants.AVERAGE_BET:
-                case TripDataPointsConstants.JACKPOT:
                     columnName = $"{TOTAL} {tripDataPointDisplayName}";
                     break;
 
@@ -661,14 +660,12 @@ namespace ATI.Loyalty.WebApp
                 _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
                 if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
 
-                if (dateRangeFilterText.Equals(AppConstants.CURRENT_TRIP))
-                {
-                    _playerTripDetails = _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
-                }
+                _playerTripDetails = (dateRangeFilterText.Equals(AppConstants.CURRENT_TRIP))
+                    ? _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList()
+                    : _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();
 
                 var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
                 if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
-
 
                 if (dateRangeFilterText.Equals(AppConstants.LastTripPeriodAttribute)
                     && int.TryParse(txtTripPeriodValue.Text, out int value))
@@ -1093,7 +1090,11 @@ namespace ATI.Loyalty.WebApp
 
         private string GetFormatedDateTime(DateTimeOffset? dateTime)
         {
-            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : String.Empty;
+            string date = (dateTime != null && dateTime.HasValue)
+                 ? dateTime.Value.ToUniversalTime().ToString(DateFormat)
+                 : string.Empty;
+
+            return date;
         }
 
         private string GetContent(string currencySymbol, string amountText, bool isRatingBreakDown = false)
