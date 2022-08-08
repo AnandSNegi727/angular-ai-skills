@@ -289,7 +289,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (item.Value != "-1")
                         {
-                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
                             if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                             {
                                 var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
@@ -985,7 +985,7 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.ADS:
                             var avgDailySpend = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailySpend));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailySpend.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.THEO:
@@ -995,12 +995,12 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.AVERAGE_DAILY_THEO:
                             var avgDailyTheo = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailyTheo));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailyTheo.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                             var avgDailyWin = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailyWin));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailyWin.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.TIME_PLAYED:
@@ -1013,10 +1013,9 @@ namespace ATI.Loyalty.WebApp
                             stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, wager.ToString())));
                             break;
 
-
                         case TripDataPointsConstants.AVERAGE_BET:
                             var averageBet = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AverageBet));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, averageBet.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.JACKPOT:
