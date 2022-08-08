@@ -118,7 +118,7 @@
                             Visibility="Collapsed" 
                             FontSize="14" 
                             Height="74" 
-                            Width="463" 
+                            Width="142" 
                             Name="lblMessage" 
                             TextWrapping="WrapWithOverflow"/>
 
