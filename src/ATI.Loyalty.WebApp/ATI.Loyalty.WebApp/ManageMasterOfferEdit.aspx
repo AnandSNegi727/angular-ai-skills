@@ -68,7 +68,7 @@
 
     </div>
 
-    <div id="divHideBasedOnAccess" runat="server" class="row">
+    <div id="divHidePageBasedOnAccess" runat="server" class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
