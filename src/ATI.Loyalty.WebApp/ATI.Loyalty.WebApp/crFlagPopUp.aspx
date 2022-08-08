@@ -83,7 +83,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-12 col-md-12 text-center" style="overflow-wrap: break-word;">
+                            <div class="col-9 col-md-9 text-center" style="overflow-wrap: break-word;">
                                 <asp:Label ID="lblMessage" runat="server" ></asp:Label>
                             </div>
                         </div>
