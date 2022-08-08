@@ -135,7 +135,7 @@
                         </div>
 
                         <div id="divdbTripGraph">
-                            <div style="overflow: scroll; height: 350px" id="tdTripsTheGraph">
+                            <div style="overflow-y: hidden; overflow-x: scroll;" id="tdTripsTheGraph">
                                 <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
                                     <thead>
                                         <tr>
