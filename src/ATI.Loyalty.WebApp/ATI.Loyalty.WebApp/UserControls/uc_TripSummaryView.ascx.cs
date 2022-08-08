@@ -530,8 +530,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         gridViewRow.Cells[i].Text = Hyphen;
                     }
                     else
-                    {
-                        String[] arrOfStr = gridViewRow.Cells[i].Text.Split('-');
+                    {                        
+                        String[] arrOfStr = gridViewRow.Cells[i].Text.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
                         if (arrOfStr != null && arrOfStr.Length > 1)
                         {
                             gridViewRow.Cells[i].Text = AddEllipsisToPropertyRow(arrOfStr[0]);
@@ -820,6 +820,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate)
                                            || (x.TripEndDTO >= fromDate && x.TripEndDTO <= toDate)
                                            || (x.TripStartDTO >= fromDate && x.TripStartDTO <= toDate))
+                                    .DistinctBy(x => x.TripNumber)
                                     .OrderByDescending(x => x.TripNumber)
                                     .ToList();
 
@@ -854,7 +855,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                                 (string propCode, string propName) = GetProperty(periodicalTripDetail);
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
-                                propertyRow[0][columnHeader] = $"{propCode}-{propName}";
+                                propertyRow[0][columnHeader] = $"{propCode}" + Environment.NewLine + $"{propName}";
 
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
                                 dateRow[0][columnHeader] =
