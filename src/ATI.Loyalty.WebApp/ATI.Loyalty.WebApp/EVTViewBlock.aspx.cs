@@ -36,6 +36,7 @@ using BUSINESS.Manager;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1037,7 +1038,8 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.UserId = objSessionInfo.LoginName;
                 patronOffer.AuthorizerId = objSessionInfo.LoginName;
                 patronOffer.SourcePropertyId = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
-                patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
+                ITimeZoneWrapper _timeZoneWrapper = new TimeZoneWrapper();
+                patronOffer.GamingDate = _timeZoneWrapper.GetPropertyGamingDate(patronOffer.SourcePropertyId.Value, DateTimeOffset.Now);
                 patronOffer.AssignmentSource = "EventBlock";
             }
             return patronOffer;

@@ -15,6 +15,7 @@ using Entity;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+using System.Reflection;
 
 namespace BUSINESS.DAL
 {
@@ -42,9 +43,6 @@ namespace BUSINESS.DAL
             _connectionString = connectionString;
         }
         #endregion
-
-
-
 
         #region Enrollment Type
 
@@ -544,7 +542,7 @@ namespace BUSINESS.DAL
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentOtherCriteria_GET");
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_EnrollmentOtherCriteria_GET");
                 using (var reader = db.ExecuteReader(dbCommand))
                 {
                     while (reader.Read())
@@ -564,6 +562,7 @@ namespace BUSINESS.DAL
                         otherCriteria.ExceptionCount = DataParser.GetSafeInt(reader, "ExceptionCount", 0);
                         otherCriteria.POBox = DataParser.GetSafeString(reader, "POBox", string.Empty);
                         otherCriteria.DefaultOptIn = DataParser.GetSafeBool(reader, "DefaultOptIn", false);
+                        otherCriteria.MaxActiveCards = DataParser.GetSafeInt(reader, "MaxActiveCards", 0);
                     }
                 }
             }
@@ -606,36 +605,41 @@ namespace BUSINESS.DAL
 
         public static long InsertOtherCriteria(OtherCriteria OtherCriteria)
         {
-            long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentOtherCriteria_Insert");
-            db.AddInParameter(dbCommand, "@EnrollmentOtherCriteriaID", DbType.Boolean, OtherCriteria.EnrollmentOtherCriteriaID);
-            db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);
-            db.AddInParameter(dbCommand, "@EnablePrintCard", DbType.Boolean, OtherCriteria.EnablePrintCard);
-            db.AddInParameter(dbCommand, "@PromptDefault", DbType.Boolean, OtherCriteria.PromptDefault);
-            db.AddInParameter(dbCommand, "@DefaultCount", DbType.Int32, OtherCriteria.DefaultCount);
-            db.AddInParameter(dbCommand, "@PromptUserDefined", DbType.Boolean, OtherCriteria.PromptUserDefined);
-            db.AddInParameter(dbCommand, "@DisplaySSN", DbType.Boolean, OtherCriteria.DisplaySSN);
-            db.AddInParameter(dbCommand, "@EnableDuplicateCheck", DbType.Boolean, OtherCriteria.EnableDuplicateCheck);
-            db.AddInParameter(dbCommand, "@DisablePOBox", DbType.Boolean, OtherCriteria.DisablePOBoxFor);
-            db.AddInParameter(dbCommand, "@DefaultEnrollmentCountry", DbType.Int64, OtherCriteria.DefaultEnrollmentCountry);
-            db.AddInParameter(dbCommand, "@EnableTempAddress", DbType.Boolean, OtherCriteria.EnableTempAddress);
-            db.AddInParameter(dbCommand, "@MinEnrollmentAge", DbType.Int32, OtherCriteria.MinEnrollmentAge);
-            db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, OtherCriteria.CreatedBy);
-            db.AddInParameter(dbCommand, "@DefaultOptIn", DbType.Boolean, OtherCriteria.DefaultOptIn);
+            long saved = OtherCriteria.EnrollmentOtherCriteriaID; ;
             try
             {
-                var obj = db.ExecuteScalar(dbCommand);
-
-                if (obj != null)
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    saved = Convert.ToInt64(obj);
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_EnrollmentOtherCriteria_upd"))
+                    {
+                        db.AddInParameter(dbCommand, "@EnrollmentOtherCriteriaID", DbType.Boolean, OtherCriteria.EnrollmentOtherCriteriaID);
+                        db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);
+                        db.AddInParameter(dbCommand, "@EnablePrintCard", DbType.Boolean, OtherCriteria.EnablePrintCard);
+                        db.AddInParameter(dbCommand, "@PromptDefault", DbType.Boolean, OtherCriteria.PromptDefault);
+                        db.AddInParameter(dbCommand, "@DefaultCount", DbType.Int32, OtherCriteria.DefaultCount);
+                        db.AddInParameter(dbCommand, "@PromptUserDefined", DbType.Boolean, OtherCriteria.PromptUserDefined);
+                        db.AddInParameter(dbCommand, "@DisplaySSN", DbType.Boolean, OtherCriteria.DisplaySSN);
+                        db.AddInParameter(dbCommand, "@EnableDuplicateCheck", DbType.Boolean, OtherCriteria.EnableDuplicateCheck);
+                        db.AddInParameter(dbCommand, "@DisablePOBox", DbType.Boolean, OtherCriteria.DisablePOBoxFor);
+                        db.AddInParameter(dbCommand, "@DefaultEnrollmentCountry", DbType.Int64, OtherCriteria.DefaultEnrollmentCountry);
+                        db.AddInParameter(dbCommand, "@EnableTempAddress", DbType.Boolean, OtherCriteria.EnableTempAddress);
+                        db.AddInParameter(dbCommand, "@MinEnrollmentAge", DbType.Int32, OtherCriteria.MinEnrollmentAge);
+                        db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, OtherCriteria.CreatedBy);
+                        db.AddInParameter(dbCommand, "@DefaultOptIn", DbType.Boolean, OtherCriteria.DefaultOptIn);
+                        db.AddInParameter(dbCommand, "@MaxActiveCards", DbType.Int32, OtherCriteria.MaxActiveCards);
+                        db.AddInParameter(dbCommand, "@MenuID", DbType.Int64, OtherCriteria.MenuId);
+                        db.AddInParameter(dbCommand, "@UserID", DbType.Int32, OtherCriteria.UserId);
+                        db.ExecuteScalar(dbCommand);
+                        scope.Complete();
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("InsertEnrollmentType", "EnrollmentConfigurationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentConfigurationDAL", ex.ToString());
+                saved = 0;
             }
             return saved;
         }

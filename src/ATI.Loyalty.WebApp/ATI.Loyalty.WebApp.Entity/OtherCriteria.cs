@@ -24,6 +24,9 @@ namespace Entity
         public string POBox { get; set; }
         public string CreatedBy { get; set; }
         public bool DefaultOptIn { get; set; }
+        public int MaxActiveCards { get; set; }
+        public long MenuId { get; set; }
+        public int UserId { get; set; }
         public List<EnrollmentException> enrollmentException { get; set; }
     }
 

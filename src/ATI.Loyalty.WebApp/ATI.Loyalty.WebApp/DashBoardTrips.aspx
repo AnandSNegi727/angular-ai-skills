@@ -14,6 +14,7 @@
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
+<%@ Register Src="~/UserControls/uc_PlayerChart.ascx" TagName="ucPlayerChart" TagPrefix="ucPlayerChart" %>
 
 <asp:Content ID="DashboardTrips" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/dashboard-trips.css" rel="stylesheet" />
@@ -24,7 +25,6 @@
         .multiselect-container {
             width: 100% !important;
         }
-
     </style>
 
 
@@ -32,7 +32,8 @@
 
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
 
-    <script type="text/javascript">      
+    <script type="text/javascript">    
+
         function SetMultiselectDropdown() {
             $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
             $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
@@ -58,6 +59,27 @@
                 SetMultiselectDropdown();
             });
             SetMultiselectDropdown();
+
+            $("#txtRatingId").blur(function () {
+                if ($('#txtRatingId').val().length > 0) {
+                    $('#txtGamingDate').val('');
+                    $("#txtGamingDate").prop('disabled', true);
+                }
+                else {
+                    $("#txtGamingDate").prop('disabled', false);
+                }
+            });
+
+            $("#txtGamingDate").blur(function () {
+                if ($('#txtGamingDate').val().length > 0) {
+                    $('#txtRatingId').val('');
+                    $("#txtRatingId").prop('disabled', true);
+                }
+                else {
+                    $("#txtRatingId").prop('disabled', false);
+                }
+            });
+
         });
 
         function RenderMultiSelectDropDownProperty() {
@@ -95,8 +117,8 @@
     </script>
 
     <div class="card">
-        <div class="card-header" style="padding:0!important;">
-            <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom:0px !important;">
+        <div class="card-header" style="padding: 0!important;">
+            <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom: 0px !important;">
                 <li class="nav-item">
                     <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="Player Trip History" />
                 </li>
@@ -115,12 +137,12 @@
                     <div class="row form-group mt-3">
                         <div class="col col-md">
                             <span>Trip Number</span>
-                            <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
+                            <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="5" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
                             <span>Rating ID</span>
-                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
+                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
@@ -169,51 +191,23 @@
                                                         {%>
                                                     <tr>
                                                         <td class="nv-link">Trip Number</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripNumber %></td>
+                                                        <td><%: _tripCardDetails.FirstOrDefault().TripNumber %></td>
                                                     </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Trip Type</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripType %></td>
-                                                    </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Trip Status</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripStatus %></td>
-                                                    </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Properties</td>
-                                                        <td>
-                                                            <table class="table table-head-fixed text-nowrap">
-                                                                <tbody class="tr-height">
-                                                                    <%  foreach (var property in _tripCardDetails.TripCardData)
-                                                                        { %>
-                                                                    <tr>
-                                                                        <td><%: property.PropertyName %></td>
-                                                                    </tr>
-                                                                    <%  } %>
-                                                                </tbody>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-
-                                                    <%  foreach (var dataPoints in _tripCardDetails.TripDataPoints)
+                                                    <%  foreach (var dataPoints in _tripCardDetails)
                                                         { %>
                                                     <tr>
                                                         <td class="nv-link"><%: dataPoints.Name %></td>
                                                         <%
                                                             if (dataPoints.Value.StartsWith("(") && dataPoints.Value.EndsWith(")"))
                                                             { %>
-
                                                         <td style="color: red;"><%: dataPoints.Value %></td>
                                                         <% }
                                                             else
                                                             { %>
-
                                                         <td><%: dataPoints.Value %></td>
-
                                                         <% }%>
                                                     </tr>
                                                     <%  } %>
-
                                                     <%}
                                                         else
                                                         { %>
@@ -342,6 +336,10 @@
                 </div>
             </asp:Panel>
         </div>
+        <div id="divPlayerChart" class="card-body" runat="server" visible="false">
+            <ucPlayerChart:ucPlayerChart ID="ucPlayerChart" runat="server" />
+        </div>
+
     </div>
     <%--Rating type Modal Pop up--%>
 

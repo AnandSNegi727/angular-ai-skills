@@ -156,7 +156,7 @@ namespace ATI.Loyalty.WebApp.Business
         public long AssignOfferToPlayer(PatronOffer patronOffer)
         {
             long playerOfferId = 0;
-            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate?.ToString("MM/dd/yyyy"), patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
+            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate, patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
             return playerOfferId;
         }
 
@@ -247,9 +247,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        public DataSet AssignedOfferByBarcode(string Barcode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public DataSet AssignedOfferByBarcode(string Barcode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
-            return _dashboardOfferDAL.AssignedOfferByBarcode(Barcode, PlayerID, UserID, _lnPropId, propertyIDs);
+            return _dashboardOfferDAL.AssignedOfferByBarcode(Barcode, PlayerID, UserID, _lnPropId, propertyIDs, hasAssignPrivateOfferPermission);
         }
 
         /// <summary>

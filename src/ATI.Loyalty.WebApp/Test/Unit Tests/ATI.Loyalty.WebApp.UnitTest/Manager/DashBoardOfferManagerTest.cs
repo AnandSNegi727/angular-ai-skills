@@ -426,10 +426,10 @@ namespace WebApp.UnitTest.Manager
         public void Execute_AssignedOfferByBarcode_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<bool>())).Returns(new DataSet());
 
             //Act
-            var actual = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test");
+            var actual = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test",false);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -443,13 +443,13 @@ namespace WebApp.UnitTest.Manager
         public void Execute_AssignedOfferByBarcode_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<bool>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;
             try
             {
-                ds = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test");
+                ds = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test",false);
             }
             catch (Exception ex)
             {

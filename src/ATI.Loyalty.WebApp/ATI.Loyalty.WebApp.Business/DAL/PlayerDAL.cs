@@ -456,11 +456,15 @@ namespace ATI.Loyalty.WebApp.Business
                 foreach (PlayerInfo objPlayerInfo in lstObjPlayerInfo)
                 {
                     var playerFlags = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
+                    
+                    if (playerFlags.IsNullOrEmpty())
+                    {
+                        break;
+                    }
 
-                    objPlayerInfo.IsCredit = !playerFlags.IsNullOrEmpty() 
-                        && playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
-                    objPlayerInfo.IsLimited = !playerFlags.IsNullOrEmpty() 
-                        && playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsCredit = playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsLimited = playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsFrozenOasis = playerFlags.Any(x => x.Equals(PlayerFlagType.Frozen.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
@@ -1843,6 +1847,8 @@ namespace ATI.Loyalty.WebApp.Business
 
             return lstObjPhoneTypeInfo;
         }
+        
+        // TODO : below code will be removed 
         //Theowin
         /// <summary>
         /// Gets the pro play theo win.
@@ -1859,7 +1865,6 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
                 db.AddInParameter(dbCommand, "@TierBucketViewID ", DbType.Int32, tierBucketViewId);
-                db.AddInParameter(dbCommand, "@DisplayChoice ", DbType.Boolean, isTierPoint);
             }
             try
             {

@@ -20,19 +20,24 @@ namespace ATI.Loyalty.WebApp
     {
         public char TripDataPointType { get; set; }
 
-        public long SessionUserId { get; set; }
+        public long SessionUserId { get; set; }        
+
+        public List<TripDataPointUserAttributeMapping> TripDataPointUserAttributeMappings { get; set; }
 
         public bool IsDisplayMaxDataPointLabel { get; set; } = true;
-
-        public List<TripDataPointUserAttributeMapping> TripDataPointUserAttributeMappings { get; set; } 
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!Page.IsPostBack)
             {
                 BindTripDataPoints();
-            }
-            spnMaxAllowed.Visible = IsDisplayMaxDataPointLabel;
+
+                if (TripDataPointType != GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER)
+                {
+                    IsDisplayMaxDataPointLabel = false;
+                }
+                spnMaxAllowed.Visible = IsDisplayMaxDataPointLabel;
+            }            
         }
 
         protected void imgAddOne_Command(object sender, CommandEventArgs e)
@@ -40,12 +45,12 @@ namespace ATI.Loyalty.WebApp
 
             for (int i = lstDoNotDisplay.Items.Count - 1; i >= 0; i--)
             {
-                if (lstDoNotDisplay.Items[i].Selected && lstDisplay.Items.Count < AppConstants.MaxDataPointsCount)
+                if (lstDoNotDisplay.Items[i].Selected)
                 {
                     lstDisplay.Items.Add(lstDoNotDisplay.Items[i]);
                     lstDisplay.ClearSelection();
                     lstDoNotDisplay.Items.Remove(lstDoNotDisplay.Items[i]);
-                }
+                }                
             }
         }
 

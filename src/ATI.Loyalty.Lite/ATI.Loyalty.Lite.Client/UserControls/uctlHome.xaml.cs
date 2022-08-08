@@ -31,7 +31,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
 using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
-
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -2869,9 +2869,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             bdrInHouse.Visibility = Visibility.Collapsed;
                         }
-
-                        bdrWallet.Visibility = ClientManager.GetPlayer_WalletAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
-                        bdrPbtCash.Visibility = ClientManager.GetPlayer_PBTCashAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
+                        
+                        // validates and updates the ctrl visibility
+                        this.ValidateAndUpdateValidCtrlVisibility(PlayerID);
 
                         List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = ClientManager.GetPlayerBucketExceptions(PlayerID);
                         if (lstBalanceExpiration != null && lstBalanceExpiration.Any())
@@ -3060,6 +3060,28 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 ClientManager.logEvent(LogLevel.ERROR, "Error in DashBoardLoading function in uctlHome :" + ex.ToString());
             }
+        }
+
+        /// <summary>
+        ///  Validates and updates the ctrl visibility
+        /// </summary>
+        /// <param name="playerID">The player identifier</param>
+        private void ValidateAndUpdateValidCtrlVisibility(long playerID)
+        {
+            var playerFlags = ClientManager.GetPlayerExternalFlags(playerID);
+            
+            bdrWallet.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.Wallet.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
+            bdrPbtCash.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
+            bdrFO.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.Frozen.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
         }
 
         /// <summary>
@@ -3895,6 +3917,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void PC_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             Show_UserControl(UIHelper.PBTCashPopup);
+        }
+
+        /// <summary>
+        /// Handles the MouseLeftButtonUp event of the FO control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="MouseButtonEventArgs" /> instance containing the event data.</param>
+        private void FO_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.FOPopUp);
         }
     }
 }

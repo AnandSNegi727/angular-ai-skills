@@ -121,7 +121,7 @@ namespace BUSINESS
                 {
                     transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
                 }
-                if(transactionObject.TransactionTypeName.Equals("PlayerUpdate",StringComparison.InvariantCultureIgnoreCase) && !string.IsNullOrEmpty(universalPlayerId))
+                if((transactionObject.OutboundTransactionTypeID == TransactionType.PlayerUpdate.ToInteger() || transactionObject.OutboundTransactionTypeID == TransactionType.ForceUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
                 { 
                     cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
                     restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);

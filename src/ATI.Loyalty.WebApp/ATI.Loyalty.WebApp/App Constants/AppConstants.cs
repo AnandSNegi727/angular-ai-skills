@@ -171,10 +171,12 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string RatingDataField = "RatingTypeName";
         public const string RatingValueField = "RatingTypeID";
         public const string TYPE = "Type";
+        public const string DataPointName = "DataPointName";
 
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 550;
         public const int MaxMonthAllowed = 18;
+        public const int UniversalPropertyId = 21;
         public const string ManTableRatingType = "Man.Table";
         public const string ManSlotRatingType = "Man.Slot";
         public const string VoidTableRatingType = "Void Table";
@@ -182,16 +184,17 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string CardSpendRatingType = "CardSpend";
         public const string Parimutuel = "Parimutuel";
         public const string RaceAndSports = "Race and Sports";
-
-        public const int DetailViewMaxDataPointAllowed = 20;
+    
         public const int DetailViewMaxLastTripAllowed = 999;
         public const int DetailViewMaxLastDaysAllowed = 550;
         public const int DetailViewMaxLastMonthAllowed = 18;
 
+        public const int DetailViewOverrideMaxLastDaysAllowed = 1825;
+        public const int DetailViewOverrideMaxLastMonthAllowed = 60;
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
-        public const string TRIP_SUMMARY_SELECTED_RATING_TYPE = "TripSummarySelectedRatingTypes";
-        public const string TRIP_SUMMARY_SELECTED_PROPERTIES = "TripSummarySelectedProperties";
+        public const string TRIP_SELECTED_RATING_TYPE = "TripSelectedRatingTypes";
+        public const string TRIP_SELECTED_PROPERTIES = "TripSelectedProperties";
         public const string PLAYER_TRIP_SUMMARY_VIEW_CONFIG = "PlayerTripSummaryViewConfig";
 
         public const string TRIP_DATE_RANGE = "TripDateRange";

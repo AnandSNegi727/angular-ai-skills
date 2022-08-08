@@ -61,16 +61,10 @@
         }
 
         function Success() {
-            var PlayerDashBoardUrl = parent.document.URL;
-            self.parent.location = PlayerDashBoardUrl;
-        }
-
-        function Cancel() {
-            $("#ctl00_ifModalContent", window.parent.document).attr('style', 'min-height:150px!important;height:297px!important')
             parent.hideModalPopup('lgCommonModalPopup1');
-            var PlayerDashBoardUrl = parent.document.URL;
-            self.parent.location = PlayerDashBoardUrl;
+            parent.btnTripHistorySearch();
         }
+        
     </script>
 </head>
 <body>
@@ -112,7 +106,7 @@
             <div class="row">
                 <div class="col col-md text-right">
                     <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" Width="60px" OnClientClick="return parent.hideModalPopup('lgCommonModalPopup1');" />
-                    <asp:Button ID="btnSaveDataPoint" runat="server" Text="Save" CssClass="btn btn-sm btn-info" Width="60px" OnClick="BtnSaveDataPoint_Click" />
+                    <asp:Button ID="btnSaveDataPoint" runat="server" Text="Refresh Trip Data" CssClass="btn btn-sm btn-info" OnClick="BtnSaveDataPoint_Click" />
                 </div>
             </div>
         </div>

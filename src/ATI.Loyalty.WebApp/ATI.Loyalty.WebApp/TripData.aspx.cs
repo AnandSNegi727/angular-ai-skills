@@ -9,6 +9,7 @@ using ATI.Loyalty.WebApp.Business;
 using System.Reflection;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using ATI.Loyalty.WebApp.Common;
+using System.Web.UI;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -26,8 +27,7 @@ namespace ATI.Loyalty.WebApp
                 && Char.TryParse(Request.QueryString["tripDataPointType"].ToString(), out char dataPointType))
             {
                 ucTripDataPoints.TripDataPointType = dataPointType;
-                ucTripDataPoints.SessionUserId = SessionUserId;
-                ucTripDataPoints.IsDisplayMaxDataPointLabel = false;
+                ucTripDataPoints.SessionUserId = SessionUserId;                
 
                 if (Session[AppConstants.TRIP_DATA_POINT] != null
                     && Session[AppConstants.TRIP_DATA_POINT] is List<TripDataPointUserAttributeMapping>)
@@ -45,7 +45,7 @@ namespace ATI.Loyalty.WebApp
                 if (IsValidDataPoints(dataPoints))
                 {
                     Session[AppConstants.TRIP_DATA_POINT] = dataPoints;
-                    ShowMessage(SUCCESS, "Data points saved successfully.");
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Success", "Success();", true);
                 }
             }
             catch (Exception ex)

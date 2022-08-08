@@ -28,6 +28,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string PLAYER_PROPERTYDAP = "Player is Property Dapped at this property. Offer Redemption Failed";
         private const string PROCESS_DID_NOT_COMPLETE = "This process did not complete successfully, Please contact IT.";
         private const string OFFER_SUCCESSFULLY_PLAYER = "Offer {0} assigned successfully to Player {1} {2}. ";
+        private const string VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION = "SC_VIEWASSIGNPLAYERPRIVATEOFFER";
 
         public uctlOfferRedeemByBarcode()
         {
@@ -211,7 +212,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else
                 {
-                    objAssignedOffer = _clientManager.AssignedOfferByBarcode(txtBarcode.Text.Trim(), ClientManager.AccountDetails.PlayerId, UpdatedBy, _lnPropId, propertyIDs);
+                  ADGroupFunctions  function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION);
+
+                    objAssignedOffer = _clientManager.AssignedOfferByBarcode(txtBarcode.Text.Trim(), ClientManager.AccountDetails.PlayerId, UpdatedBy, _lnPropId, propertyIDs,function!=null);
                 }
                 if (objAssignedOffer != null && objAssignedOffer.ResponseMessage == ASSIGNED)
                 {

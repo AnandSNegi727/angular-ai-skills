@@ -49,8 +49,8 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     var _propertyDAL = new PropertyDAL();
-                    var propertyList = _propertyDAL.GetAllPlayerRelatedProperties(playerId, PlayerFlagType.Credit.GetDescription());
-                    grdProperties.DataSource = propertyList;
+                    var lstPropertyPlayerFlagInfo = _propertyDAL.GetAllPlayerRelatedProperties(playerId, PlayerFlagType.Credit.GetDescription());
+                    grdProperties.DataSource = lstPropertyPlayerFlagInfo;
                     grdProperties.DataBind();
                 }
             }

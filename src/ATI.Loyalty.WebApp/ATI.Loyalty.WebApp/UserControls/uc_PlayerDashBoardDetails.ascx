@@ -20,40 +20,41 @@
 
 <link href="CSS/webapp-playerDashboardDetails.css" rel="stylesheet" />
 <style type="text/css">
-        .nv-link {
-            color: black;
-            font-weight: 600;
-        }
+    .nv-link {
+        color: black;
+        font-weight: 600;
+    }
 
-        .trp-link {
-            border: none;
-            background-color: white;
-            color: #007bff;
-            cursor: pointer;
-            text-decoration-line: underline;
-        }
+    .trp-link {
+        border: none;
+        background-color: white;
+        color: #007bff;
+        cursor: pointer;
+        text-decoration-line: underline;
+    }
 
-        .scroll-hght {
-            height: 200px;
-        }
+    .scroll-hght {
+        height: 200px;
+    }
 
-        #tbl-buckets tbody {
-            line-height: 0.5 !important;
-        }
+    #tbl-buckets tbody {
+        line-height: 0.5 !important;
+    }
 
 
-        #tbl-buckets tr:hover td {
-            background-color: aliceblue
-        }
+    #tbl-buckets tr:hover td {
+        background-color: aliceblue
+    }
 
-        #grdVwRatingType tbody {
-            line-height: 0.5 !important;
-        }
+    #grdVwRatingType tbody {
+        line-height: 0.5 !important;
+    }
 
-        .multiselect-container {
-            width: 404px !important;
-        }
-    </style>
+    .multiselect-container {
+        width: 404px !important;
+    }    
+
+</style>
 <asp:UpdateProgress ID="UpdateProgress1" runat="server" AssociatedUpdatePanelID=""
     ClientIDMode="Predictable" ViewStateMode="Inherit">
     <ProgressTemplate>
@@ -95,7 +96,7 @@
                                         <div class="card card-widget">
                                             <div class="card-header">
                                                 <asp:DropDownList ID="ddlPlayerInfo" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerInfo_SelectedIndexChanged">
-                                                    <asp:ListItem Text="Player Info" Value="0"></asp:ListItem>                                                      
+                                                    <asp:ListItem Text="Player Info" Value="0"></asp:ListItem>
                                                     <asp:ListItem Text="Player Images" Value="3"></asp:ListItem>
                                                     <%--<asp:ListItem Text="Achievers" Value="4"></asp:ListItem>--%> <%--Bug 475327: PO's UI Feedback -2--%>
                                                 </asp:DropDownList>
@@ -154,7 +155,7 @@
                                                                 <p class="text-muted text-sm">
                                                                     <b><%=Localize("CURRENT_TIER") %></b>
                                                                     <asp:LinkButton ID="lbViewTierDetails" runat="server" Font-Underline="true" OnClick="lbViewTierDetails_Click" Font-Italic="true" Text="<%$ Resources: VIEW_TIER_DETAILS %>">                                                                       
-                                                                    </asp:LinkButton>                                                                                                                                                                                                               
+                                                                    </asp:LinkButton>
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
@@ -165,35 +166,42 @@
                                                             </div>
                                                         </div>
 
-                                                        
                                                         <div class="row">
-                                                            <div class="col-6 col-sm-6">
+                                                            <div class="col-6 col-sm-6 fill">
                                                                 <asp:Image ID="imgTierImage" runat="server" Height="75px" Width="145px" />
                                                             </div>
 
                                                             <div class="col-6 col-sm-6">
 
-                                                               <div class="row-6 row-sm-6">
-                                                                <p class="text-muted text-sm">
-                                                                    <b><%=Localize("POINTS_TO_RETAIN_TIER") %></b>
-                                                                    <asp:Label ID="lblPointsToRetainTier" runat="server" />
-                                                                </p>
-                                                            </div>   
+                                                                <div class="row-6 row-sm-6">
+                                                                    <p class="text-muted text-sm">
+                                                                        <b><%=Localize("POINTS_TO_RETAIN_TIER") %></b>
+                                                                        <asp:Label ID="lblPointsToRetainTier" runat="server" />
+                                                                    </p>
+                                                                </div>
 
-                                                               <div class="row-6 row-sm-6">
-                                                                <p class="text-muted text-sm">
-                                                                    <b><%=Localize("POINTS_TO_EARN_NEXT_TIER") %></b>
-                                                                    <asp:Label ID="lblPointsToEarnNextTier" runat="server" />
-                                                                </p>
-                                                            </div>
+                                                                <div class="row-6 row-sm-6">
+                                                                    <p class="text-muted text-sm">
+                                                                        <b><%=Localize("POINTS_TO_EARN_NEXT_TIER") %></b>
+                                                                        <asp:Label ID="lblPointsToEarnNextTier" runat="server" />
+                                                                    </p>
+                                                                </div>
+
+                                                                <div class="row-6 row-sm-6">
+                                                                    <p class="text-muted text-sm">
+                                                                        <b><%=Localize("OCCUPATION") %> </b>
+                                                                        <asp:Label ID="lblOccupation" runat="server" />
+                                                                    </p>
+                                                                </div>
 
                                                             </div>
-                                                        </div>
+                                                        </div>  
+                                                        
                                                     </div>
                                                     <div class="col-5 text-center">
                                                         <asp:Image ID="playerImage" runat="server" ImageUrl="~/Images/NoImageFound.png" Style="max-width: 100%; height: 230px;" CssClass="img-circle" />
                                                     </div>
-                                                </asp:Panel>                                                
+                                                </asp:Panel>
                                                 <asp:Panel ID="tbPlayerImages" runat="server" Visible="false" CssClass="row">
                                                     <div class="col-6 text-center">
                                                         <span class="text-bold">Profile Image</span>
@@ -221,58 +229,59 @@
                                                         <asp:LinkButton ID="lnkReissueCard" runat="server" OnClick="lnkReissueCard_Click" CssClass="btn btn-sm btn-info" Text="Reissue Card" />
                                                         <asp:Button ID="btnIssueComp" runat="server" CssClass="btn btn-sm btn-info" OnClick="btnIssueComp_Click" Text="Issue Comp" />
                                                     </div>
-<div class="clsflag">
+                                                    <div class="clsflag">
 
-                                                    <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" />
-                                                    <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Visible="false" Text="FZ" ToolTip="Frozen Account" />
-                                                    <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" /><%--Done--%>
-                                                    <asp:Button ID="btnPC" runat="server" OnClick="btnPC_Click" Visible="false" CssClass="btn btn-sm playerFlagPC" Text="PC" ToolTip="PBT Cash Account" /><%--Done--%>
-                                                    <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="Wallet" /><%--Done--%>
-                                                    <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" /><%--Done--%>
-                                                    <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnDap1" runat="server" CssClass="btn btn-sm playerFlagEx" OnClick="btnDap_Click" Text="EX" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnFl" runat="server" CssClass="btn btn-sm playerFlagFL" OnClick="btnFl_Click" Text="Fl" />
-                                                    <%--Done--%>                                                    
-                                                    <asp:Button ID="btnMerge1" runat="server" CssClass="btn btn-sm playerFlagME" OnClick="btnMerge_Click" Text="Me" />
-                                                    <asp:Button ID="btnAssociatedHosts" runat="server" OnClick="btnAssociatedHosts_Click" Text="Hs" CssClass="btn btn-sm playerFlagHs" Visible="false" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnCmntCount" runat="server" OnClick="btnCmntCount_Click" Text="0" CssClass="btn btn-sm playerFlagCmt" Visible="false" />
-                                                    <%--Done--%>                                                    
-                                                    <asp:Button ID="btnInt" OnClick="btnInt_Click" Text="In" CssClass="btn btn-sm playerFlagIn" Visible="false" runat="server" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnCr" Text="Cr" OnClick="btnCr_Click" Class="btn btn-sm playerFlagCr" Visible="false" runat="server" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnLt" Text="LT" OnClick="btnLt_Click" Class="btn btn-sm playerFlagLT" Visible="false" runat="server" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnHt" OnClick="btnHt_Click" Text="Ht" Class="btn btn-sm playerFlagHt" Visible="false" runat="server" /><%--Done--%>
+                                                        <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" />
+                                                        <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Visible="false" Text="FZ" ToolTip="Frozen Account" />
+                                                        <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" /><%--Done--%>
+                                                        <asp:Button ID="btnPC" runat="server" OnClick="btnPC_Click" Visible="false" CssClass="btn btn-sm playerFlagPC" Text="PC" ToolTip="PBT Cash Account" /><%--Done--%>
+                                                        <asp:Button ID="btnFO" runat="server" OnClick="btnFO_Click" Visible="false" CssClass="btn btn-sm playerFlagFO" Text="FO" ToolTip="Frozen Oasis Account" /><%--Done--%>
+                                                        <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="Wallet" /><%--Done--%>
+                                                        <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" /><%--Done--%>
+                                                        <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnDap1" runat="server" CssClass="btn btn-sm playerFlagEx" OnClick="btnDap_Click" Text="EX" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnFl" runat="server" CssClass="btn btn-sm playerFlagFL" OnClick="btnFl_Click" Text="Fl" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnMerge1" runat="server" CssClass="btn btn-sm playerFlagME" OnClick="btnMerge_Click" Text="Me" />
+                                                        <asp:Button ID="btnAssociatedHosts" runat="server" OnClick="btnAssociatedHosts_Click" Text="Hs" CssClass="btn btn-sm playerFlagHs" Visible="false" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnCmntCount" runat="server" OnClick="btnCmntCount_Click" Text="0" CssClass="btn btn-sm playerFlagCmt" Visible="false" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnInt" OnClick="btnInt_Click" Text="In" CssClass="btn btn-sm playerFlagIn" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnCr" Text="Cr" OnClick="btnCr_Click" Class="btn btn-sm playerFlagCr" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnLt" Text="LT" OnClick="btnLt_Click" Class="btn btn-sm playerFlagLT" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnHt" OnClick="btnHt_Click" Text="Ht" Class="btn btn-sm playerFlagHt" Visible="false" runat="server" /><%--Done--%>
 
-                                                    <asp:Button ID="btnLd" OnClick="btnLd_Click" Text="Ld" Class="btn btn-sm playerFlagLd" Visible="false" runat="server" />
-                                                    <%--Done--%>                                                    
-                                                    <asp:Button ID="btnBd" OnClick="btnBd_Click" Text="Bd" Class="btn btn-sm playerFlagBd" Visible="false" runat="server" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnNc" OnClick="btnNc_Click" Text="NC" Class="btn btn-sm playerFlagNC" Visible="false" runat="server" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnDe" OnClick="btnDe_Click" Text="DI" Class="btn btn-sm playerFlagDI" Visible="false" runat="server" /><%--Done--%>
-                                                    <asp:Button ID="btnTr" OnClick="btnTr_Click" Text="Tr" Class="btn btn-sm playerFlagTr" Visible="false" runat="server" />
-                                                    <%--Done--%>
+                                                        <asp:Button ID="btnLd" OnClick="btnLd_Click" Text="Ld" Class="btn btn-sm playerFlagLd" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnBd" OnClick="btnBd_Click" Text="Bd" Class="btn btn-sm playerFlagBd" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnNc" OnClick="btnNc_Click" Text="NC" Class="btn btn-sm playerFlagNC" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnDe" OnClick="btnDe_Click" Text="DI" Class="btn btn-sm playerFlagDI" Visible="false" runat="server" /><%--Done--%>
+                                                        <asp:Button ID="btnTr" OnClick="btnTr_Click" Text="Tr" Class="btn btn-sm playerFlagTr" Visible="false" runat="server" />
+                                                        <%--Done--%>
 
-                                                    <asp:Button ID="secondryAddressFlag" OnClick="btnsecondryAddressFlag_Click" Text="Sa" Class="btn btn-sm playerFlagSa" Visible="false" runat="server" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnExpiredIDflag" Text="ID" OnClick="btnExpiredIDflag_OnClick" Class="btn btn-sm playerFlagID" Visible="false" runat="server" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" />                                                                                                  
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnEp" Text="Ep" OnClick="btnEp_Click" Class="btn btn-sm playerFlagEp" Visible="true" runat="server" />
-                                                    <%--UI Design remain for page--%>
-                                                    <asp:Button ID="btnEr" Text="Er" OnClick="btnEr_Click" Class="btn btn-sm playerFlagEr" Visible="true" runat="server" />
-                                                    <%--UI Design remain for page--%>
-                                                    <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="Bad PIN" />
-                                                    <%--Done--%>
-                                                    <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="Merge Error"/>
+                                                        <asp:Button ID="secondryAddressFlag" OnClick="btnsecondryAddressFlag_Click" Text="Sa" Class="btn btn-sm playerFlagSa" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnExpiredIDflag" Text="ID" OnClick="btnExpiredIDflag_OnClick" Class="btn btn-sm playerFlagID" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnEp" Text="Ep" OnClick="btnEp_Click" Class="btn btn-sm playerFlagEp" Visible="true" runat="server" />
+                                                        <%--UI Design remain for page--%>
+                                                        <asp:Button ID="btnEr" Text="Er" OnClick="btnEr_Click" Class="btn btn-sm playerFlagEr" Visible="true" runat="server" />
+                                                        <%--UI Design remain for page--%>
+                                                        <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="Bad PIN" />
+                                                        <%--Done--%>
+                                                        <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="Merge Error" />
+                                                    </div>
                                                 </div>
-</div>
                                             </div>
                                         </div>
                                     </ContentTemplate>
@@ -333,12 +342,12 @@
                                                     <%if (_primaryPointsSubBuckets.Any())
                                                         {%>
                                                     <i id="iPrimaryPoint" class="fa fa-chevron-circle-right text-info"></i>
-                                                      <span class="ml-2">
+                                                    <span class="ml-2">
                                                         <%: PrimaryPointBucketName %>
                                                     </span>
                                                     <%}
-                                                    else
-                                                    { %>
+                                                        else
+                                                        { %>
                                                     <span class="ml-4">
                                                         <%: PrimaryPointBucketName %>
                                                     </span>
@@ -350,7 +359,7 @@
                                             <%if (_primaryPointsSubBuckets.Any())
                                                 {%>
 
-                                            <li id="liPrimaryPointSubBuckets" style="display:none;">
+                                            <li id="liPrimaryPointSubBuckets" style="display: none;">
                                                 <ul class="nav flex-column">
                                                     <% foreach (var pBucket in _primaryPointsSubBuckets)
                                                         { %>
@@ -364,7 +373,7 @@
                                             </li>
                                             <%  } %>
 
-                                            <li class="nav-item" id="liPrimaryPointToday" runat="server" >
+                                            <li class="nav-item" id="liPrimaryPointToday" runat="server">
                                                 <span href="javascript:void(0);" class="nav-link">
                                                     <span class="ml-4">
                                                         <%: PrimaryPointBucketName %> Earned Today 
@@ -402,7 +411,7 @@
 
                                             <%if (_compOnOasisSubBuckets.Any())
                                                 {%>
-                                            <li id="licompOnOasisSubBuckets" style="display:none;">
+                                            <li id="licompOnOasisSubBuckets" style="display: none;">
                                                 <ul class="nav flex-column">
                                                     <% foreach (var pBucket in _compOnOasisSubBuckets)
                                                         { %>
@@ -442,68 +451,10 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>     
-                        
-                        <div ID="dvTripSummaryView" runat="server">
-                            <uc1:ucTripSummaryView ID="UcTripSummaryView" runat="server" />
                         </div>
 
-                        <div class="row" style="display:none">
-                        <div class="col-md-6 col-6">
-                                <asp:UpdatePanel ID="updTheoWin" runat="server" UpdateMode="Conditional">
-                                    <ContentTemplate>
-                                        <div class="card card-widget">
-                                            <div class="card-header">
-                                                <h3 class="card-title"></h3>
-                                                <asp:DropDownList CssClass="form-control form-control-sm" ID="ddlTheoWinGraph" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlTheoWinGraph_SelectedIndexChanged">
-                                                    <asp:ListItem Text="Theo Win By Property" Value="THW"></asp:ListItem>
-                                                    <asp:ListItem Text="Tier Points by Type" Value="TPT"></asp:ListItem>
-                                                </asp:DropDownList>
-                                                <asp:HiddenField ID="hdnPieChartTitle" runat="server" />
-                                                <div class="card-tools">
-                                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                                        <i class="fas fa-expand"></i>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            <!-- /.card-header -->
-                                            <div class="card-body" style="display: block; height: 305px;">
-                                                <canvas id="donutChart" style="display: none;"></canvas>
-
-                                                <div class="row">
-                                                    <div class="col col-md">
-                                                        <span>Dom Property:</span>
-                                                        <asp:Label ID="lblDomProperty" runat="server"></asp:Label>
-                                                    </div>
-                                                    <div class="col col-md">
-                                                        <span>Dom Reason:</span>
-                                                        <asp:Label ID="lblDomReasonDesc" runat="server"></asp:Label>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col col-md">
-                                                        <asp:UpdatePanel runat="server" ID="upd2">
-                                                            <ContentTemplate>
-                                                                <div onclick="return launchTheoWindow();">
-                                                                    <iframe id="theiframe" src="PlayerDashboardTheoWinChart.aspx" style="width: 100%; height: 255px;"
-                                                                        frameborder="0" scrolling="no" onload="iframeclick()"></iframe>
-                                                                </div>
-                                                            </ContentTemplate>
-                                                        </asp:UpdatePanel>
-                                                    </div>
-
-                                                </div>
-
-                                            </div>
-                                            <!-- /.card-body -->
-                                        </div>
-                                    </ContentTemplate>
-
-                                    <Triggers>
-                                        <asp:AsyncPostBackTrigger ControlID="ddlTheoWinGraph" />
-                                    </Triggers>
-                                </asp:UpdatePanel>
-                            </div>
+                        <div id="dvTripSummaryView" runat="server">
+                            <uc1:ucTripSummaryView ID="UcTripSummaryView" runat="server" />
                         </div>
 
                     </div>
@@ -520,9 +471,6 @@
                                         </div>
                                     </div>
                                     <div class="card-body">
-
-
-
                                         <asp:UpdatePanel ID="updBalanceSummary" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
                                                 <div class="row">
@@ -565,7 +513,7 @@
                                                                             </thead>
                                                                             <tbody>
                                                                                 <% if (_pinnedBucketViewBalances != null
-                                                                                                   && _pinnedBucketViewBalances.Count > 0)
+                                                                                                     && _pinnedBucketViewBalances.Count > 0)
                                                                                     {
                                                                                         foreach (var bv in _pinnedBucketViewBalances)
                                                                                         {
@@ -670,7 +618,7 @@
                                                                                     <td colspan="3" class="text-center error">Pinned bucket not available.</td>
                                                                                 </tr>
                                                                                 <%} %>
-                                                                                <tr id="tr-tbl-pin-bucket" style="display:none;">
+                                                                                <tr id="tr-tbl-pin-bucket" style="display: none;">
                                                                                     <td colspan="3" class="text-center error">Pinned bucket not available.</td>
                                                                                 </tr>
                                                                             </tbody>
@@ -703,7 +651,7 @@
                                                                             </thead>
                                                                             <tbody>
                                                                                 <%
-                                                                                    if (_bucketViewBalances != null 
+                                                                                    if (_bucketViewBalances != null
                                                                                         && _bucketViewBalances.Count > 0)
                                                                                     {
                                                                                         foreach (var bucketView in _bucketViewBalances)
@@ -931,7 +879,7 @@
                                                                                     <td colspan="3" class="text-center error">No bucket awards available</td>
                                                                                 </tr>
                                                                                 <%} %>
-                                                                                
+
                                                                                 <tr id="tr-tbl-award-buckets" style="display: none;">
                                                                                     <td colspan="3" class="text-center error">No bucket awards available.</td>
                                                                                 </tr>
@@ -1045,7 +993,7 @@
                                                                                 </tr>
                                                                                 <%} %>
 
-                                                                                   
+
                                                                                 <tr id="tr-tbl-earned-today-buckets" style="display: none;">
                                                                                     <td colspan="3" class="text-center error">Bucket balances not available</td>
                                                                                 </tr>
@@ -1069,41 +1017,41 @@
 
                     <div class="tab-pane fade" id="custom-tabs-three-messages" role="tabpanel" aria-labelledby="custom-tabs-three-messages-tab">
 
-                    <%--    <asp:UpdatePanel runat="server" ID="updTripsChart" UpdateMode="Always">
+                        <%--    <asp:UpdatePanel runat="server" ID="updTripsChart" UpdateMode="Always">
                             <ContentTemplate>--%>
-                                <div class="row" id="dvTripHistoryGraphHeader" runat="server">
-                                    <div class="col-12 col-sm-12">
-                                        <div class="card card-widget">
-                                            <div class="card-header">
-                                                <h3 class="card-title">PLAYER TRIP HISTORY - Lifetime Trips for Slot Ratings at &nbsp;<asp:Label ID="lblDefaultProperty" runat="server"></asp:Label></h3>
-                                                <div class="card-tools">
-                                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                                        <i class="fas fa-expand"></i>
-                                                    </button>
-                                                </div>
-                                            </div>
+                        <div class="row" id="dvTripHistoryGraphHeader" runat="server">
+                            <div class="col-12 col-sm-12">
+                                <div class="card card-widget">
+                                    <div class="card-header">
+                                        <h3 class="card-title">PLAYER TRIP HISTORY - Lifetime Trips for Slot Ratings at &nbsp;<asp:Label ID="lblDefaultProperty" runat="server"></asp:Label></h3>
+                                        <div class="card-tools">
+                                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                                <i class="fas fa-expand"></i>
+                                            </button>
+                                        </div>
+                                    </div>
 
-                                            <div class="card-body" id="dvTripHistoryGraph" runat="server">
-                                               <%-- <div class="row" style="min-height: 245px;">--%>
-                                                    <asp:UpdatePanel ID="updTripHistoryGraph" runat="server" UpdateMode="Conditional">
-                                                        <ContentTemplate>
-                                                             <div class="row" style="min-height: 327px;">
-                                                            <div class="col-3 col-md-3 border-right">
-                                                                <div class="form-group">
-                                                                    Choose a Property
+                                    <div class="card-body" id="dvTripHistoryGraph" runat="server">
+                                        <%-- <div class="row" style="min-height: 245px;">--%>
+                                        <asp:UpdatePanel ID="updTripHistoryGraph" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="row" style="min-height: 327px;">
+                                                    <div class="col-3 col-md-3 border-right">
+                                                        <div class="form-group">
+                                                            Choose a Property
                                                                     <asp:DropDownList ID="ddlProperty" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlProperty_SelectedIndexChanged">
                                                                     </asp:DropDownList>
-                                                                </div>
+                                                        </div>
 
-                                                                <div class="form-group">
-                                                                    Choose a Pre-Set View
+                                                        <div class="form-group">
+                                                            Choose a Pre-Set View
                                                                      <asp:DropDownList ID="ddlPreSetView" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm"
                                                                          OnSelectedIndexChanged="ddlPreSetView_SelectedIndexChanged1">
                                                                      </asp:DropDownList>
-                                                                </div>
+                                                        </div>
 
-                                                                <div class="form-group">
-                                                                    Buckets
+                                                        <div class="form-group">
+                                                            Buckets
                                                                     <asp:UpdatePanel ID="updBucket" runat="server" UpdateMode="Always">
                                                                         <ContentTemplate>
                                                                             <asp:DropDownList ID="ddlBuckets" runat="server" CssClass="form-control form-control-sm searchable">
@@ -1111,22 +1059,22 @@
                                                                             </asp:DropDownList>
                                                                         </ContentTemplate>
                                                                     </asp:UpdatePanel>
-                                                                </div>
+                                                        </div>
 
-                                                                <div class="form-group">
-                                                                    <%-- <label style="font-weight: bold;">Create a custom View</label>--%>
-                                                                    <div class="row">
-                                                                        <div class="col col-md" id="dvCustomStrtDateChart" runat="server" visible="false">
-                                                                            From
+                                                        <div class="form-group">
+                                                            <%-- <label style="font-weight: bold;">Create a custom View</label>--%>
+                                                            <div class="row">
+                                                                <div class="col col-md" id="dvCustomStrtDateChart" runat="server" visible="false">
+                                                                    From
                                                                      <div class="input-group date datePicker" id="fromDate" data-target-input="nearest">
                                                                          <asp:TextBox ID="txtfrom" placeholder="From" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#fromDate" onchange="DisplayRefresh"></asp:TextBox>
                                                                          <div class="input-group-append" data-target="#fromDate" data-toggle="datetimepicker">
                                                                              <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                                          </div>
                                                                      </div>
-                                                                        </div>
-                                                                        <div class="col col-md" id="dvCustomEndDateChart" runat="server" visible="false">
-                                                                            To
+                                                                </div>
+                                                                <div class="col col-md" id="dvCustomEndDateChart" runat="server" visible="false">
+                                                                    To
                                                                      <div class="input-group date datePicker" id="toDate" data-target-input="nearest">
                                                                          <asp:TextBox ID="txtTo" placeholder="To" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#toDate" onchange="DisplayRefresh"></asp:TextBox>
                                                                          <div class="input-group-append" data-target="#toDate" data-toggle="datetimepicker">
@@ -1134,167 +1082,167 @@
                                                                          </div>
                                                                      </div>
 
-                                                                        </div>
-
-                                                                    </div>
-                                                                </div>
-
-                                                                <div class="form-group float-right">
-                                                                    <asp:Button CssClass="btn btn-sm btn-info" ID="btnLineGraph" runat="server" OnClientClick="return ValidateInputs();"
-                                                                        BorderStyle="None" OnClick="btnLineGraph_Click" Text="Refresh Chart" />
                                                                 </div>
 
                                                             </div>
-                                                            <div class="col-9 col-md-9">
+                                                        </div>
 
-                                                                <asp:UpdatePanel runat="server" ID="upd3" UpdateMode="Conditional">
-                                                                    <ContentTemplate>
-                                                                        <%--<div class="row" style="z-index: 1; overflow-y: scroll; overflow-x: hidden; height: 345px;">--%>
+                                                        <div class="form-group float-right">
+                                                            <asp:Button CssClass="btn btn-sm btn-info" ID="btnLineGraph" runat="server" OnClientClick="return ValidateInputs();"
+                                                                BorderStyle="None" OnClick="btnLineGraph_Click" Text="Refresh Chart" />
+                                                        </div>
 
-                                                                        <div id="dvMsg" style="position: absolute; width: 669px; height: 197px; background-color: white; display: none;">
-                                                                            <table>
-                                                                                <tr>
-                                                                                    <td align="center" valign="middle" style="height: 197px; width: 570px;">
-                                                                                        <h4>No Activity
-                                                                                        </h4>
-                                                                                    </td>
-                                                                                </tr>
-                                                                            </table>
-                                                                        </div>
-                                                                        <%-- <div class="table-responsive-xl">--%>
-                                                                        <%--<table class="table">
+                                                    </div>
+                                                    <div class="col-9 col-md-9">
+
+                                                        <asp:UpdatePanel runat="server" ID="upd3" UpdateMode="Conditional">
+                                                            <ContentTemplate>
+                                                                <%--<div class="row" style="z-index: 1; overflow-y: scroll; overflow-x: hidden; height: 345px;">--%>
+
+                                                                <div id="dvMsg" style="position: absolute; width: 669px; height: 197px; background-color: white; display: none;">
+                                                                    <table>
+                                                                        <tr>
+                                                                            <td align="center" valign="middle" style="height: 197px; width: 570px;">
+                                                                                <h4>No Activity
+                                                                                </h4>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </div>
+                                                                <%-- <div class="table-responsive-xl">--%>
+                                                                <%--<table class="table">
                                                                     <tbody>
                                                                         <tr>
                                                                             <td>--%>
 
-                                                                        <div class="row" style="max-width:1100px; overflow:auto;height:325px">
-                                                                           <%-- <div class="col-8 col-md-8">--%>
-                                                                                <igch:UltraChart ID="UltraChart1" runat="server" ChartType="LineChart" Version="10.3"
-                                                                                    CandleChart-HighLowVisible="True" Height="300px" Width="806px">
-                                                                                    <Legend Visible="True" BorderThickness="0">
-                                                                                        <Margins Left="50" Bottom="0" Right="0" Top="0" />
-                                                                                    </Legend>
-                                                                                    <ColorModel AlphaLevel="150">
-                                                                                    </ColorModel>
-                                                                                    <LineChart StartStyle="Square">
-                                                                                        <LineAppearances>
-                                                                                            <igchartprop:LineAppearance>
-                                                                                                <LineStyle MidPointAnchors="True" />
-                                                                                                <IconAppearance>
-                                                                                                    <PE ElementType="None" />
-                                                                                                </IconAppearance>
-                                                                                            </igchartprop:LineAppearance>
-                                                                                        </LineAppearances>
-                                                                                    </LineChart>
-                                                                                    <Axis>
-                                                                                        <PE ElementType="None" Fill="Cornsilk" StrokeOpacity="225" />
-                                                                                        <X LineThickness="1" TickmarkInterval="0" Visible="True" Extent="20">
-                                                                                            <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="True" />
-                                                                                            <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="False" />
-                                                                                            <Labels Font="Verdana, 7pt" HorizontalAlign="Near" ItemFormatString="&lt;ITEM_LABEL&gt;"
-                                                                                                Orientation="Horizontal" VerticalAlign="Center">
-                                                                                                <SeriesLabels Font="Verdana, 7pt" HorizontalAlign="Center" Orientation="Horizontal"
-                                                                                                    VerticalAlign="Center">
-                                                                                                </SeriesLabels>
-                                                                                            </Labels>
-                                                                                        </X>
-                                                                                        <Y Extent="10" LineThickness="1" TickmarkInterval="20" TickmarkStyle="Smart" Visible="True">
-                                                                                            <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="True" />
-                                                                                            <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="False" />
-                                                                                            <Labels Font="Verdana, 7pt" HorizontalAlign="Far" ItemFormatString="&lt;DATA_VALUE:00.##&gt;"
-                                                                                                Orientation="Horizontal" VerticalAlign="Center">
-                                                                                                <SeriesLabels HorizontalAlign="Center" Orientation="VerticalLeftFacing" VerticalAlign="Center">
-                                                                                                </SeriesLabels>
-                                                                                            </Labels>
-                                                                                        </Y>
-                                                                                        <Y2 TickmarkInterval="0" Visible="False">
-                                                                                            <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="True" />
-                                                                                            <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="False" />
-                                                                                            <Labels HorizontalAlign="Near" ItemFormatString="&lt;DATA_VALUE:00.##&gt;" Orientation="Horizontal"
-                                                                                                VerticalAlign="Center">
-                                                                                                <SeriesLabels HorizontalAlign="Near" Orientation="VerticalLeftFacing" VerticalAlign="Center">
-                                                                                                </SeriesLabels>
-                                                                                            </Labels>
-                                                                                        </Y2>
-                                                                                        <X2 TickmarkInterval="0" Visible="False">
-                                                                                            <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="True" />
-                                                                                            <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="False" />
-                                                                                            <Labels HorizontalAlign="Near" ItemFormatString="&lt;ITEM_LABEL&gt;" Orientation="VerticalLeftFacing"
-                                                                                                VerticalAlign="Center">
-                                                                                                <SeriesLabels HorizontalAlign="Near" Orientation="Horizontal" VerticalAlign="Center">
-                                                                                                </SeriesLabels>
-                                                                                            </Labels>
-                                                                                        </X2>
-                                                                                        <Z TickmarkInterval="0" Visible="True">
-                                                                                            <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="True" />
-                                                                                            <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="False" />
-                                                                                            <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
-                                                                                                <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
-                                                                                                </SeriesLabels>
-                                                                                            </Labels>
-                                                                                        </Z>
-                                                                                        <Z2 TickmarkInterval="0" Visible="True">
-                                                                                            <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="True" />
-                                                                                            <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                                                Visible="False" />
-                                                                                            <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
-                                                                                                <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
-                                                                                                </SeriesLabels>
-                                                                                            </Labels>
-                                                                                        </Z2>
-                                                                                    </Axis>
-                                                                                    <TitleBottom ClipText="False" HorizontalAlign="Far" Location="Bottom">
-                                                                                    </TitleBottom>
-                                                                                    <Border Color="206, 207, 206" />
-                                                                                    <Tooltips EnableFadingEffect="True" />
-                                                                                </igch:UltraChart>
-                                                                           <%-- </div>--%>
-                                                                            <%-- </td>
+                                                                <div class="row" style="max-width: 1100px; overflow: auto; height: 325px">
+                                                                    <%-- <div class="col-8 col-md-8">--%>
+                                                                    <igch:UltraChart ID="UltraChart1" runat="server" ChartType="LineChart" Version="10.3"
+                                                                        CandleChart-HighLowVisible="True" Height="300px" Width="806px">
+                                                                        <Legend Visible="True" BorderThickness="0">
+                                                                            <Margins Left="50" Bottom="0" Right="0" Top="0" />
+                                                                        </Legend>
+                                                                        <ColorModel AlphaLevel="150">
+                                                                        </ColorModel>
+                                                                        <LineChart StartStyle="Square">
+                                                                            <LineAppearances>
+                                                                                <igchartprop:LineAppearance>
+                                                                                    <LineStyle MidPointAnchors="True" />
+                                                                                    <IconAppearance>
+                                                                                        <PE ElementType="None" />
+                                                                                    </IconAppearance>
+                                                                                </igchartprop:LineAppearance>
+                                                                            </LineAppearances>
+                                                                        </LineChart>
+                                                                        <Axis>
+                                                                            <PE ElementType="None" Fill="Cornsilk" StrokeOpacity="225" />
+                                                                            <X LineThickness="1" TickmarkInterval="0" Visible="True" Extent="20">
+                                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="True" />
+                                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="False" />
+                                                                                <Labels Font="Verdana, 7pt" HorizontalAlign="Near" ItemFormatString="&lt;ITEM_LABEL&gt;"
+                                                                                    Orientation="Horizontal" VerticalAlign="Center">
+                                                                                    <SeriesLabels Font="Verdana, 7pt" HorizontalAlign="Center" Orientation="Horizontal"
+                                                                                        VerticalAlign="Center">
+                                                                                    </SeriesLabels>
+                                                                                </Labels>
+                                                                            </X>
+                                                                            <Y Extent="10" LineThickness="1" TickmarkInterval="20" TickmarkStyle="Smart" Visible="True">
+                                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="True" />
+                                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="False" />
+                                                                                <Labels Font="Verdana, 7pt" HorizontalAlign="Far" ItemFormatString="&lt;DATA_VALUE:00.##&gt;"
+                                                                                    Orientation="Horizontal" VerticalAlign="Center">
+                                                                                    <SeriesLabels HorizontalAlign="Center" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                                                                    </SeriesLabels>
+                                                                                </Labels>
+                                                                            </Y>
+                                                                            <Y2 TickmarkInterval="0" Visible="False">
+                                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="True" />
+                                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="False" />
+                                                                                <Labels HorizontalAlign="Near" ItemFormatString="&lt;DATA_VALUE:00.##&gt;" Orientation="Horizontal"
+                                                                                    VerticalAlign="Center">
+                                                                                    <SeriesLabels HorizontalAlign="Near" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                                                                    </SeriesLabels>
+                                                                                </Labels>
+                                                                            </Y2>
+                                                                            <X2 TickmarkInterval="0" Visible="False">
+                                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="True" />
+                                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="False" />
+                                                                                <Labels HorizontalAlign="Near" ItemFormatString="&lt;ITEM_LABEL&gt;" Orientation="VerticalLeftFacing"
+                                                                                    VerticalAlign="Center">
+                                                                                    <SeriesLabels HorizontalAlign="Near" Orientation="Horizontal" VerticalAlign="Center">
+                                                                                    </SeriesLabels>
+                                                                                </Labels>
+                                                                            </X2>
+                                                                            <Z TickmarkInterval="0" Visible="True">
+                                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="True" />
+                                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="False" />
+                                                                                <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
+                                                                                    <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
+                                                                                    </SeriesLabels>
+                                                                                </Labels>
+                                                                            </Z>
+                                                                            <Z2 TickmarkInterval="0" Visible="True">
+                                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="True" />
+                                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
+                                                                                    Visible="False" />
+                                                                                <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
+                                                                                    <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
+                                                                                    </SeriesLabels>
+                                                                                </Labels>
+                                                                            </Z2>
+                                                                        </Axis>
+                                                                        <TitleBottom ClipText="False" HorizontalAlign="Far" Location="Bottom">
+                                                                        </TitleBottom>
+                                                                        <Border Color="206, 207, 206" />
+                                                                        <Tooltips EnableFadingEffect="True" />
+                                                                    </igch:UltraChart>
+                                                                    <%-- </div>--%>
+                                                                    <%-- </td>
                                                                             <td>--%>
-                                                                           <%-- <div class="col col-md">--%>
-                                                                                <asp:CheckBoxList ID="chkBoxListParameters" runat="server" AutoPostBack="True" OnSelectedIndexChanged="chkBoxListParameters_SelectedIndexChanged"
-                                                                                    RepeatColumns="1" RepeatDirection="Horizontal" CellPadding="1" CellSpacing="5" />
-                                                                           <%-- </div>--%>
-                                                                            <%-- </td>--%>
-                                                                            <%--                                                                        </tr>
+                                                                    <%-- <div class="col col-md">--%>
+                                                                    <asp:CheckBoxList ID="chkBoxListParameters" runat="server" AutoPostBack="True" OnSelectedIndexChanged="chkBoxListParameters_SelectedIndexChanged"
+                                                                        RepeatColumns="1" RepeatDirection="Horizontal" CellPadding="1" CellSpacing="5" />
+                                                                    <%-- </div>--%>
+                                                                    <%-- </td>--%>
+                                                                    <%--                                                                        </tr>
                                                                     </tbody>
                                                                 </table>--%>
-                                                                        </div>
-                                                                        </div>
-                                                                    </ContentTemplate>
-                                                                </asp:UpdatePanel>
-                                                            </div>
-                                                             </div>
-                                                        </ContentTemplate>
-                                                    </asp:UpdatePanel>
+                                                                </div>
+                                                                </div>
+                                                            </ContentTemplate>
+                                                        </asp:UpdatePanel>
+                                                    </div>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
 
-                                                <%--</div>--%>
-                                                <table style="width: 100%">
-                                                    <tr id="trtrip1" runat="server">
-                                                        <td valign="top" colspan="4">
-                                                            <table cellspacing="0" cellpadding="0" style="height: 100%; width: 100%; border-width: 0; background-color: #D6D5D4;">
-                                                                <tr valign="top" id="trTripHistoryGraph1" runat="server">
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </div>
-                                        </div>
+                                        <%--</div>--%>
+                                        <table style="width: 100%">
+                                            <tr id="trtrip1" runat="server">
+                                                <td valign="top" colspan="4">
+                                                    <table cellspacing="0" cellpadding="0" style="height: 100%; width: 100%; border-width: 0; background-color: #D6D5D4;">
+                                                        <tr valign="top" id="trTripHistoryGraph1" runat="server">
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
                                     </div>
                                 </div>
-                           <%-- </ContentTemplate>
+                            </div>
+                        </div>
+                        <%-- </ContentTemplate>
                             <Triggers>
                                 <asp:AsyncPostBackTrigger ControlID="btnLineGraph" />
                             </Triggers>
@@ -1413,7 +1361,7 @@
 
 <%--player verification pop up--%>
 <div id="dvVerificationPopUp" class="modal fade">
-     <div class="modal-dialog">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header bg-info">
                 <h4 class="modal-title"></h4>
@@ -1428,10 +1376,10 @@
                         </div>
                         <div id="dvaddress" class="form-group row text-left" style="margin-top: 4%" runat="server">
                             <div class="col-3">
-                                <asp:Label ID="lblAddress" Text="Address:"  runat="server"></asp:Label>                                                
+                                <asp:Label ID="lblAddress" Text="Address:" runat="server"></asp:Label>
                             </div>
                             <div class="col-6">
-                                <asp:TextBox ID="txtAddress" TextMode="MultiLine" Rows="1" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server" style="resize: both !important; max-width: 371.92px;"></asp:TextBox>
+                                <asp:TextBox ID="txtAddress" TextMode="MultiLine" Rows="1" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server" Style="resize: both !important; max-width: 371.92px;"></asp:TextBox>
                             </div>
                         </div>
                         <div id="dvid" class="form-group row text-left" style="margin-top: 4%" runat="server">
@@ -1439,20 +1387,20 @@
                                 <asp:Label ID="lblID" runat="server" Text="ID:"></asp:Label>
                             </div>
                             <div class="col-6">
-                                <asp:TextBox ID="txtID" CssClass="form-control form-control-sm" width="135%" ReadOnly="true" runat="server" ></asp:TextBox>
+                                <asp:TextBox ID="txtID" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server"></asp:TextBox>
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <asp:Button ID="btnEdit" runat="server" Text="Edit" CssClass="btn btn-sm btn-info" OnClick="btnEditSuccess_Click"/>
-                            <asp:Button ID="btnConfirm" runat="server" Text="Confirm" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click"/>
-                            <asp:Button ID="btnSkip" runat="server" Text="Skip" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click"/>
+                            <asp:Button ID="btnEdit" runat="server" Text="Edit" CssClass="btn btn-sm btn-info" OnClick="btnEditSuccess_Click" />
+                            <asp:Button ID="btnConfirm" runat="server" Text="Confirm" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click" />
+                            <asp:Button ID="btnSkip" runat="server" Text="Skip" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click" />
                         </div>
                     </div>
                 </ContentTemplate>
             </asp:UpdatePanel>
         </div>
-     </div>
-</div>    
+    </div>
+</div>
 
 <%-- Balance expiration model --%>
 <div id="divbalanceExpModalPopup" class="modal fade">
@@ -1497,7 +1445,7 @@
     <div class="modal-dialog  modal-dialog-centered">
         <div class="col-8 col-md-8">
             <div class="modal-content">
-                <div class="modal-header bg-info" style="height:29px;">
+                <div class="modal-header bg-info" style="height: 29px;">
                     <h4 class="modal-title"></h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -1646,9 +1594,7 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td valign="top" align="left" style="border-width: 0; height: 15px;">
-                                                            
-                                                        </td>
+                                                        <td valign="top" align="left" style="border-width: 0; height: 15px;"></td>
                                                     </tr>
                                                     <tr>
                                                         <td valign="top" align="left" style="border-width: 0; height: 15px;">
@@ -2058,7 +2004,7 @@
             $('#' + btn.childNodes[1].childNodes[1].id).addClass('fa fa-chevron-circle-right text-info')
         }
         return false;
-    }    
+    }
 
     function pinBucket(bucketId) {
         setBucketToCookie(bucketId, false, '');
