@@ -52,10 +52,10 @@
                                         </DataTemplate>
                                     </ig:TemplateColumn.ItemTemplate>
                                 </ig:TemplateColumn>
-                                <ig:TemplateColumn Key="PropertyBuckets" HeaderText="Bucket Details" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                <ig:TemplateColumn Key="PropertyBuckets" HeaderText="Bucket Details" IsReadOnly="True" HeaderTextHorizontalAlignment="Center" HorizontalContentAlignment="Center">
                                     <ig:TemplateColumn.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding PropertyBuckets}" ToolTip="{Binding PropertyBuckets}" HorizontalAlignment="Left"></TextBlock>
+                                            <TextBlock Text="{Binding PropertyBuckets}" ToolTip="{Binding PropertyBuckets}" HorizontalAlignment="Center"></TextBlock>
                                         </DataTemplate>
                                     </ig:TemplateColumn.ItemTemplate>
                                 </ig:TemplateColumn>
