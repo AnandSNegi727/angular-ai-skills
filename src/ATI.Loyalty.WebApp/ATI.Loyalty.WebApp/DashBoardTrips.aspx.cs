@@ -271,7 +271,8 @@ namespace ATI.Loyalty.WebApp
                             ratingDatas.Add(new RatingDataPoints()
                             {
                                 Name = colName,
-                                Value = colValue
+                                Value = colValue,
+                                TripNumber=dtValue.TripNumber,
                             });
                         }
                         _tripCardDetails = ratingDatas.OrderBy(x => x.Name).ToList();
@@ -550,9 +551,9 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<PropertyGroup> GetAllSelectedPropertyIds()
+        private List<Property> GetAllSelectedPropertyIds()
         {
-            List<PropertyGroup> selectedProperties = new List<PropertyGroup>();
+            List<Property> selectedProperties = new List<Property>();
             var selected = ddlPropertyGroup.Items.Cast<ListItem>().Where(item => item.Selected).Count();
             if (selected > 0)
             {
@@ -561,11 +562,12 @@ namespace ATI.Loyalty.WebApp
                     if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                     {
                         var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                        if (!selectedProperties.Any(p => p.PropertyGroupID.Equals(propertyGroup.TransactionPropertyGroupID)))
+                        if (!selectedProperties.Any(p => p.PropertyGroupId.Equals(propertyGroup.TransactionPropertyGroupID)))
                         {
-                            selectedProperties.Add(new PropertyGroup()
+                            selectedProperties.Add(new Property()
                             {
-                                PropertyGroupID = propertyGroup.TransactionPropertyGroupID,
+                                PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
+                                PropertyId =0,
                             });
                         }
                     }
