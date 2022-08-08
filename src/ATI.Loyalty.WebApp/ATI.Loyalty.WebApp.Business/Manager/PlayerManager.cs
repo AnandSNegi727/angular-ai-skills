@@ -503,20 +503,7 @@ namespace ATI.Loyalty.WebApp.Business
         public bool GetPlayer_PBTCashAccountInfo(long PlayerID)
         {
             return PlayerDAL.IsPlayerHavingPBTCash(PlayerID);
-        }
-
-        /// <summary>
-        /// Determines whether [is player logged in hotel] [the specified player identifier].
-        /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [is player logged in hotel] [the specified player identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        public bool IsPlayerLoggedInHotel(long PlayerID, long PropertyID)
-        {
-            return _playerDal.GetPlayerHotel_IsLoggedIN(PlayerID, PropertyID);
-        }
+        }        
 
         /// <summary>
         /// Gets the player flag participant type details.

@@ -101,15 +101,7 @@ namespace BUSINESS.Interfaces
         /// <param name="propertyID">The property identifier.</param>
         /// <returns></returns>
         CorporateRewardInfo GetPlayerFlagParticipantTypeDetails(long playerId, long propertyID);
-
-        /// <summary>
-        /// Gets the player hotel is logged in.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="propertyID">The property identifier.</param>
-        /// <returns></returns>
-        bool GetPlayerHotel_IsLoggedIN(long playerID, long propertyID);
-
+       
         /// <summary>
         /// Gets the universal player identifier by card number.
         /// </summary>

@@ -627,45 +627,7 @@ namespace WebApp.UnitTest.Manager
                 //Assert
                 Assert.AreEqual(typeof(SqlException), ex.GetType());
             }
-        }
-
-        /// <summary>
-        /// Executes the is player logged in hotel success.
-        /// </summary>
-        [TestMethod]
-        public void Execute_IsPlayerLoggedInHotel_Success()
-        {
-            //Arrange
-            _dbop.Setup(fake => fake.GetPlayerHotel_IsLoggedIN(It.IsAny<long>(), It.IsAny<long>())).Returns(true);
-
-            //Act
-            bool result = _playerManager.IsPlayerLoggedInHotel(ONE, ONE);
-
-            //Assert
-            Assert.AreEqual(true, result);
-        }
-
-        /// <summary>
-        /// Executes the is player logged in hotel error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_IsPlayerLoggedInHotel_Error()
-        {
-            //Arrange
-            SqlException exception = FormatterServices.GetUninitializedObject(typeof(SqlException)) as SqlException;
-            _dbop.Setup(fake => fake.GetPlayerHotel_IsLoggedIN(It.IsAny<long>(), It.IsAny<long>())).Throws(exception);
-
-            try
-            {
-                //Act
-                _playerManager.IsPlayerLoggedInHotel(ONE, ONE);
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual(typeof(SqlException), ex.GetType());
-            }
-        }
+        }        
 
         /// <summary>
         /// Executes the get universal player identifier by card number success.
