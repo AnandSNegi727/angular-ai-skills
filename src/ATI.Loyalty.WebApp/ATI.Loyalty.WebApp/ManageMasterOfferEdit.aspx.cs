@@ -643,6 +643,12 @@ namespace ATI.Loyalty.WebApp
 					{
 						OfferID = Convert.ToInt64(Request.QueryString[OID]);
 						LoadSelectedMasterOfferData(OfferID, campaignStatus);
+						if (_objGroupPermission.MANAGEPRIVATEOFFER == false && chkIsPrivate.Checked == true)
+						{
+							divHideBasedOnAccess.Visible = false;
+							ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('User does not have permission to view this page.');window.location='home.aspx';", true);
+							return;
+						}
 						txtOfferMasterID.Text = hdnMode.Value == VIEW ? OfferID.ToString() : string.Empty;
 						if (ddlOfferType.SelectedItem.Text.ToUpper() == BONUSING)
 						{
