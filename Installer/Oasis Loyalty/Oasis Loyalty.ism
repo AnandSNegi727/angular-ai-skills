@@ -1131,7 +1131,7 @@
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
 		<row><td>DestinationFolder</td><td>Next</td><td>DoAction</td><td>CreateCerticateList</td><td>1</td><td>2</td></row>
 		<row><td>DestinationFolder</td><td>Next</td><td>DoAction</td><td>GetWebsiteList2</td><td>1</td><td>1</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td/></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>3</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -1285,7 +1285,8 @@ If objFSO.FileExists("C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml") Then
 else
 	Session.Property("FILEBEATALREADYINSTALLED") = "False"
 End If	
-</td><td/><td/></row>
+
+MsgBox Session.Property("FILEBEATALREADYINSTALLED")</td><td/><td/></row>
 		<row><td>CheckLogTypeExist</td><td>1</td><td>SetLogTypeOnUninstall3.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>CheckPreReq</td><td>38</td><td/><td>Err.Clear
 On Error Resume Next
@@ -5920,11 +5921,11 @@ end function</td><td/><td/></row>
 		<row><td>BindImage</td><td/><td>4300</td><td>BindImage</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
 		<row><td>CheckFileBeatInstalled</td><td>REMOVE="ALL"</td><td>1513</td><td/><td/></row>
-		<row><td>CheckLogTypeExist</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
+		<row><td>CheckLogTypeExist</td><td>IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>6602</td><td/><td/></row>
 		<row><td>ConfigureCertificate</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6613</td><td/><td/></row>
 		<row><td>ConfigureDestinationDirectory</td><td>UILevel&lt;&gt;5 AND NOT REMOVE</td><td>1405</td><td/><td/></row>
 		<row><td>ConfigureHTTPS</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6614</td><td/><td/></row>
-		<row><td>CopyFileBeatymlfile</td><td>(IS_ELASTICSEARCH=1 OR (FILEBEATALREADYINSTALLED="False" AND IS_ELASTICSEARCH &lt;&gt; 1) OR (IS_ELASTICSEARCH &lt;&gt; 1 AND IS_LOGTYPE_EXIST="False")) AND NOT REMOVE</td><td>6605</td><td/><td/></row>
+		<row><td>CopyFileBeatymlfile</td><td>IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>6605</td><td/><td/></row>
 		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6609</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
@@ -5932,12 +5933,12 @@ end function</td><td/><td/></row>
 		<row><td>CreateShortcuts</td><td/><td>4500</td><td>CreateShortcuts</td><td/></row>
 		<row><td>DeleteServices</td><td>VersionNT</td><td>2000</td><td>DeleteServices</td><td/></row>
 		<row><td>DuplicateFiles</td><td/><td>4210</td><td>DuplicateFiles</td><td/></row>
-		<row><td>EnableExistingLogType</td><td>NOT REMOVE</td><td>6606</td><td/><td/></row>
+		<row><td>EnableExistingLogType</td><td>NOT REMOVE AND IS_ELASTICSEARCH=1</td><td>6606</td><td/><td/></row>
 		<row><td>EnableLogType</td><td>IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>6607</td><td/><td/></row>
 		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6616</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
-		<row><td>GetProductListforEnabled</td><td>NOT REMOVE</td><td>6603</td><td/><td/></row>
+		<row><td>GetProductListforEnabled</td><td>NOT REMOVE AND IS_ELASTICSEARCH=1</td><td>6603</td><td/><td/></row>
 		<row><td>ISIISCleanup</td><td/><td>6620</td><td/><td/></row>
 		<row><td>ISIISCosting</td><td/><td>1500</td><td/><td/></row>
 		<row><td>ISIISInstall</td><td>REMOVE&lt;&gt;"ALL"</td><td>4001</td><td/><td/></row>
@@ -6013,7 +6014,7 @@ end function</td><td/><td/></row>
 		<row><td>UnregisterMIMEInfo</td><td/><td>3000</td><td>UnregisterMIMEInfo</td><td/></row>
 		<row><td>UnregisterProgIdInfo</td><td/><td>2900</td><td>UnregisterProgIdInfo</td><td/></row>
 		<row><td>UnregisterTypeLibraries</td><td/><td>2300</td><td>UnregisterTypeLibraries</td><td/></row>
-		<row><td>UpdateFileBeatsYml</td><td>NOT REMOVE</td><td>6604</td><td/><td/></row>
+		<row><td>UpdateFileBeatsYml</td><td>NOT REMOVE AND IS_ELASTICSEARCH=1</td><td>6604</td><td/><td/></row>
 		<row><td>UpdateProductNameForInstance</td><td>1=2</td><td>1525</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
 		<row><td>VerifyDBSettings</td><td>UILevel&lt;&gt;5 AND NOT REMOVE</td><td>6618</td><td/><td/></row>
@@ -6076,11 +6077,11 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>ExecuteAction</td><td/><td>1300</td><td>ExecuteAction</td><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td/><td>430</td><td>FindRelatedProducts</td><td/></row>
-		<row><td>GetLogStashHostName</td><td>FILEBEATALREADYINSTALLED="True"</td><td>102</td><td/><td/></row>
+		<row><td>GetLogStashHostName</td><td>FILEBEATALREADYINSTALLED="True" AND IS_ELASTICSEARCH=1</td><td>102</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
 		<row><td>ISSetupFilesCleanup</td><td/><td>1301</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
-		<row><td>InstallFileBeats</td><td>FILEBEATALREADYINSTALLED="False" AND NOT REMOVE</td><td>1255</td><td/><td/></row>
+		<row><td>InstallFileBeats</td><td>FILEBEATALREADYINSTALLED="False" AND NOT REMOVE AND IS_ELASTICSEARCH=1</td><td>1255</td><td/><td/></row>
 		<row><td>InstallPreReq</td><td>not Installed AND KBINSTALLED="FALSE"</td><td>1207</td><td/><td/></row>
 		<row><td>InstallURLRewriteModule</td><td>NOT REMOVE~="All"</td><td>1270</td><td/><td/></row>
 		<row><td>InstallWelcome</td><td>Not Installed AND KBINSTALLED="TRUE"</td><td>1210</td><td>InstallWelcome</td><td/></row>
@@ -6098,7 +6099,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>SetupInterrupted</td><td/><td>-2</td><td>SetupInterrupted</td><td/></row>
 		<row><td>SetupProgress</td><td/><td>1240</td><td>SetupProgress</td><td/></row>
 		<row><td>SetupResume</td><td>Installed And (RESUME Or Preselected) And Not PATCH</td><td>1220</td><td>SetupResume</td><td/></row>
-		<row><td>SplitHostname</td><td>FILEBEATALREADYINSTALLED="True"</td><td>151</td><td/><td/></row>
+		<row><td>SplitHostname</td><td>FILEBEATALREADYINSTALLED="True" AND IS_ELASTICSEARCH=1</td><td>151</td><td/><td/></row>
 		<row><td>StopProcess</td><td>1=1</td><td>200</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
 		<row><td>setAllUsersProfile2K</td><td>VersionNT &gt;= 500</td><td>980</td><td/><td/></row>
