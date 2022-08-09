@@ -1285,8 +1285,7 @@ If objFSO.FileExists("C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml") Then
 else
 	Session.Property("FILEBEATALREADYINSTALLED") = "False"
 End If	
-
-MsgBox Session.Property("FILEBEATALREADYINSTALLED")</td><td/><td/></row>
+</td><td/><td/></row>
 		<row><td>CheckLogTypeExist</td><td>1</td><td>SetLogTypeOnUninstall3.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>CheckPreReq</td><td>38</td><td/><td>Err.Clear
 On Error Resume Next
