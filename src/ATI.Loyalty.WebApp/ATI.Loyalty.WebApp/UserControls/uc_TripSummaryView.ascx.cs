@@ -530,8 +530,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         gridViewRow.Cells[i].Text = Hyphen;
                     }
                     else
-                    {
-                        String[] arrOfStr = gridViewRow.Cells[i].Text.Split('-');
+                    {                        
+                        String[] arrOfStr = gridViewRow.Cells[i].Text.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
                         if (arrOfStr != null && arrOfStr.Length > 1)
                         {
                             gridViewRow.Cells[i].Text = AddEllipsisToPropertyRow(arrOfStr[0]);
@@ -665,14 +665,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                     {
                         gridViewRow.Cells[i].Text = ZERO_TIME_SPAN;
-                    }
-                    else
-                    {
-                        if (double.TryParse(gridViewRow.Cells[i].Text, out double timeSpends))
-                        {
-                            gridViewRow.Cells[i].Text = GetTimeSpan(timeSpends);
-                        }
-                    }
+                    }                    
                 }
             }
             catch (Exception ex)
@@ -680,14 +673,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
-
-
-        private string GetTimeSpan(double duration)
-        {
-            TimeSpan t = TimeSpan.FromSeconds(duration);
-            return t.ToString("hh\\:mm\\:ss");
-        }
-
+        
         #endregion
 
         private void ResetGridView()
@@ -819,7 +805,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 periodicalTripDetail = PlayerTripSummary
                                     .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate)
                                            || (x.TripEndDTO >= fromDate && x.TripEndDTO <= toDate)
-                                           || (x.TripStartDTO >= fromDate && x.TripStartDTO <= toDate))
+                                           || (x.TripStartDTO >= fromDate && x.TripStartDTO <= toDate))                                    
                                     .OrderByDescending(x => x.TripNumber)
                                     .ToList();
 
@@ -854,7 +840,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                                 (string propCode, string propName) = GetProperty(periodicalTripDetail);
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
-                                propertyRow[0][columnHeader] = $"{propCode}-{propName}";
+                                propertyRow[0][columnHeader] = $"{propCode}" + Environment.NewLine + $"{propName}";
 
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
                                 dateRow[0][columnHeader] =
