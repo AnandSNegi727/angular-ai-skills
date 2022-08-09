@@ -97,7 +97,7 @@ namespace ATI.Loyalty.WebApp.Utils
         public static string GetTimeSpan(double duration)
         {
             TimeSpan t = TimeSpan.FromSeconds(duration);
-            return t.ToString();
+            return $"{t.Days * 24 + t.Hours}:{t.Minutes}:{t.Seconds}";
         }
 
         public static bool IsDataPointInExist(this List<TripDataPointUserAttributeMapping> configTripDataPoints, List<TripDataPoints> allDataPoints, string dataPointName)
