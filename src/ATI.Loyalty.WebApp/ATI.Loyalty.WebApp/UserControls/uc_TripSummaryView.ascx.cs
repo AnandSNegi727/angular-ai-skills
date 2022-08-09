@@ -830,12 +830,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                                         if (!distinctTrips.IsNullOrEmpty())
                                         {
-                                            periodicalTripDetail = closedTrips
-                                                .Where(x =>
-                                                (x.TripStartDTO.Date >= distinctTrips.Last().TripStartDTO.Date &&
-                                                 x.TripEndDTO.Date <= distinctTrips.First().TripEndDTO.Date))
-                                                .OrderByDescending(x => x.TripNumber)
-                                                .ToList();
+                                            foreach (var item in distinctTrips)
+                                            {
+                                                periodicalTripDetail.AddRange(PlayerTripSummary.Where(x =>
+                                                x.TripNumber.Equals(item.TripNumber))
+                                                .ToList());
+                                            }
                                         }
 
                                     }
