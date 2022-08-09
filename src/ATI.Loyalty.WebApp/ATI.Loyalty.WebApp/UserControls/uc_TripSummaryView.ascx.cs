@@ -665,14 +665,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                     {
                         gridViewRow.Cells[i].Text = ZERO_TIME_SPAN;
-                    }
-                    else
-                    {
-                        if (double.TryParse(gridViewRow.Cells[i].Text, out double timeSpends))
-                        {
-                            gridViewRow.Cells[i].Text = GetTimeSpan(timeSpends);
-                        }
-                    }
+                    }                    
                 }
             }
             catch (Exception ex)
@@ -680,14 +673,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
-
-
-        private string GetTimeSpan(double duration)
-        {
-            TimeSpan t = TimeSpan.FromSeconds(duration);
-            return t.ToString("hh\\:mm\\:ss");
-        }
-
+        
         #endregion
 
         private void ResetGridView()
@@ -819,8 +805,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 periodicalTripDetail = PlayerTripSummary
                                     .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate)
                                            || (x.TripEndDTO >= fromDate && x.TripEndDTO <= toDate)
-                                           || (x.TripStartDTO >= fromDate && x.TripStartDTO <= toDate))
-                                    .DistinctBy(x => x.TripNumber)
+                                           || (x.TripStartDTO >= fromDate && x.TripStartDTO <= toDate))                                    
                                     .OrderByDescending(x => x.TripNumber)
                                     .ToList();
 
