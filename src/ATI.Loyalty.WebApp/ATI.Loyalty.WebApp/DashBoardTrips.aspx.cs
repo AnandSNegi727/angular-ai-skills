@@ -75,18 +75,18 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["TripCardDetails"] = value;
         }
 
-        protected List<List<ExpandoObject>> _allRatingData
+        protected Dictionary<long, List<KeyValuePair>> _allRatingData
         {
             get => (Session["AllTripRatingHistory"] != null)
-                    ? (List<List<ExpandoObject>>)Session["AllTripRatingHistory"]
+                    ? (Dictionary<long, List<KeyValuePair>>)Session["AllTripRatingHistory"]
                     : null;
             set => Session["AllTripRatingHistory"] = value;
         }
 
-        protected List<List<ExpandoObject>> _filterRatingData
+        protected Dictionary<long, List<KeyValuePair>> _filterRatingData
         {
             get => (Session["FilteredTripRatingHistory"] != null)
-                    ? (List<List<ExpandoObject>>)Session["FilteredTripRatingHistory"]
+                    ? (Dictionary<long, List<KeyValuePair>>)Session["FilteredTripRatingHistory"]
                     : null;
             set => Session["FilteredTripRatingHistory"] = value;
         }
@@ -98,23 +98,6 @@ namespace ATI.Loyalty.WebApp
                 HiddenField hdnDateFormat = (HiddenField)(Page.Master as PUMA).FindControl("hdnDateFormat");
                 if (hdnDateFormat == null) return string.Empty;
                 return hdnDateFormat.Value.Replace('D', 'd');
-            }
-        }
-
-
-        public long TripNumber
-        {
-            get
-            {
-                long tripNumber = 0;
-                if (Request.QueryString["trpn"] != null
-                    && Request.QueryString["trpn"] != null
-                    && long.TryParse(Request.QueryString["trpn"].ToString(), out long trpNumber))
-                {
-                    tripNumber = trpNumber;
-                }
-
-                return tripNumber;
             }
         }
 
@@ -142,9 +125,13 @@ namespace ATI.Loyalty.WebApp
                     BindAllDataForTripRatings();
                 }
 
-                if (TripNumber != 0)
+                if (Session[AppConstants.TRIP_SELECTED_TripNumber] != null
+                && long.TryParse(Session[AppConstants.TRIP_SELECTED_TripNumber].ToString(), out long tripNumber))
                 {
                     DefaultTripsTab("btnPlayerRatings");
+                    BindControlsData();
+                    BindAllDataForTripRatings(true);
+                    Session[AppConstants.TRIP_SELECTED_TripNumber] = null;
                 }
             }
             catch (Exception ex)
@@ -155,7 +142,6 @@ namespace ATI.Loyalty.WebApp
 
         protected void tripHistryTab_Click(object sender, EventArgs e)
         {
-
             Session[AppConstants.TRIP_DATA_POINT] = null;
             var linkId = ((LinkButton)sender).ID;
             DefaultTripsTab(linkId);
@@ -164,6 +150,45 @@ namespace ATI.Loyalty.WebApp
         protected void lnkSearch_Click(object sender, EventArgs e)
         {
             SearchTripsAndTripRatings();
+        }
+
+        #endregion
+
+        #region Navigation of Trip
+
+        private void BindControlsData()
+        {
+            if (Session[AppConstants.TRIP_SELECTED_TripNumber] != null
+                && long.TryParse(Session[AppConstants.TRIP_SELECTED_TripNumber].ToString(), out long tripNumber))
+            {
+                txtTripNumber.Text = Session[AppConstants.TRIP_SELECTED_TripNumber].ToString();
+                if (Session[AppConstants.TRIP_SELECTED_PROPERTIES] != null)
+                {
+                    List<long> tripIds = (List<long>)Session[AppConstants.TRIP_SELECTED_PROPERTIES];
+                    if (!tripIds.IsNullOrEmpty())
+                    {
+                        foreach (ListItem property in ddlPropertyGroup.Items)
+                        {
+                            bool IsPropertySelected = false;
+                            IsPropertySelected = tripIds.Any(x => x == Convert.ToInt64(property.Value));
+                            property.Selected = IsPropertySelected;
+                        }
+                    }
+                }
+                if (Session[AppConstants.TRIP_SELECTED_RATING_TYPE] != null)
+                {
+                    List<RatingType> ratingTypes = (List<RatingType>)Session[AppConstants.TRIP_SELECTED_RATING_TYPE];
+                    if (!ratingTypes.IsNullOrEmpty())
+                    {
+                        foreach (ListItem rating in ddlRatingType.Items)
+                        {
+                            bool IsPropertySelected = false;
+                            IsPropertySelected = ratingTypes.Any(x => x.RatingTypeID == Convert.ToInt64(rating.Value));
+                            rating.Selected = IsPropertySelected;
+                        }
+                    }
+                }
+            }
         }
 
         #endregion
@@ -257,11 +282,11 @@ namespace ATI.Loyalty.WebApp
             {
                 if (_tripCardDetails == null || isSearch)
                 {
-                    DataSet dataset = GetTripRatingData(false);
+                    IEnumerable<RatingDataPoints> lstOfRatingDataPnts = ApiHelper.RestApiAccess.GetTripDataPointsAndDetails(GetTripRatingData());
 
-                    if (dataset.HasData(0))
+                    if (lstOfRatingDataPnts != null && lstOfRatingDataPnts.Count() > 0)
                     {
-                        List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[0]);
+                        List<RatingDataPoints> ratingDataPoints = lstOfRatingDataPnts.ToList();
                         List<RatingDataPoints> ratingDatas = new List<RatingDataPoints>();
                         foreach (var dtValue in ratingDataPoints)
                         {
@@ -272,7 +297,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 Name = colName,
                                 Value = colValue,
-                                TripNumber=dtValue.TripNumber,
+                                TripNumber = dtValue.TripNumber,
                             });
                         }
                         _tripCardDetails = ratingDatas.OrderBy(x => x.Name).ToList();
@@ -360,60 +385,76 @@ namespace ATI.Loyalty.WebApp
             {
                 if (_allRatingData == null || isSearch)
                 {
-                    DataSet dataset = GetTripRatingData(true);
+                    IEnumerable<Dictionary<string, object>> lstOfRatingData = ApiHelper.RestApiAccess.GetTripRatingData(GetTripRatingData());
 
-                    if (dataset.HasData(0))
+                    long ratingID = 0;
+                    Dictionary<long, List<KeyValuePair>> collectionOfRatings = new Dictionary<long, List<KeyValuePair>>();
+
+                    if (lstOfRatingData != null && lstOfRatingData.Count() > 0)
                     {
-                        DataView view = dataset.Tables[0].DefaultView;
-                        view.Sort = RATINGDATADESC;
-                        DataTable sortedDataTable = view.ToTable();
-
-                        List<List<ExpandoObject>> collectionOfRatings = new List<List<ExpandoObject>>();
-                        foreach (DataRow row in sortedDataTable.Rows)
+                        foreach (var dictionary in lstOfRatingData)
                         {
-                            List<ExpandoObject> listOfRating = new List<ExpandoObject>();
-                            foreach (DataColumn column in sortedDataTable.Columns)
+                            List<KeyValuePair> listOfRating = new List<KeyValuePair>();
+                            foreach (var ratingData in dictionary)
                             {
-                                if (!string.IsNullOrEmpty(row[column].ToString()))
+                                if (!string.IsNullOrEmpty(Convert.ToString(ratingData.Value)))
                                 {
-                                    dynamic ratings = new ExpandoObject();
-                                    ratings.HeaderName = column.ColumnName.Equals(GAMEDATE, StringComparison.InvariantCultureIgnoreCase) ? LabelNameGamingDte : column.ColumnName;
 
-                                    if (column.ColumnName.Equals(TimePlayed, StringComparison.InvariantCultureIgnoreCase))
+                                    KeyValuePair keyValuePair = new KeyValuePair
                                     {
-                                        ratings.HeaderName = LabelNameTimePlayed;
-                                        TimeSpan time = TimeSpan.FromSeconds(Convert.ToDouble(row[column]));
-                                        ratings.HeaderValue = time.ToString(@"hh\:mm\:ss");
+                                        Key = ratingData.Key.Equals(GAMEDATE, StringComparison.InvariantCultureIgnoreCase) ? LabelNameGamingDte : ratingData.Key
+                                    };
+
+                                    if (ratingData.Key.Equals(TimePlayed, StringComparison.InvariantCultureIgnoreCase))
+                                    {
+                                        keyValuePair.Key = LabelNameTimePlayed;
+                                        TimeSpan time = TimeSpan.FromSeconds(Convert.ToDouble(ratingData.Value));
+                                        keyValuePair.Value = time.ToString(@"hh\:mm\:ss");
                                     }
-                                    else if (column.ColumnName.IsIn(CREATEDDATE, GAMEDATE))
+                                    else if (ratingData.Key.IsIn(CREATEDDATE, GAMEDATE))
                                     {
-                                        ratings.HeaderValue = Convert.ToDateTime(row[column].ToString()).ToString(DateFormat);
+                                        keyValuePair.Value = Convert.ToDateTime(ratingData.Value.ToString()).ToString(DateFormat);
                                     }
-                                    else if (column.ColumnName.IsIn(ENDDATETIME, STARTDATETIME, TRANDATETIME))
+                                    else if (ratingData.Key.IsIn(ENDDATETIME, STARTDATETIME, TRANDATETIME))
                                     {
-                                        ratings.HeaderValue = Convert.ToDateTime(row[column].ToString()).ToString(DateFormat + " HH:mm tt");
+                                        keyValuePair.Value = Convert.ToDateTime(ratingData.Value.ToString()).ToString(DateFormat + " HH:mm tt");
                                     }
                                     else
                                     {
-                                        if (row[column].ToString().Contains("-"))
+                                        if (ratingData.Value.ToString().Contains("-"))
                                         {
-                                            string negativeVal = row[column].ToString();
+                                            string negativeVal = ratingData.Value.ToString();
                                             negativeVal = negativeVal.Replace("-", string.Empty);
-                                            ratings.HeaderValue = $"({negativeVal})";
+                                            keyValuePair.Value = $"({negativeVal})";
                                         }
                                         else
                                         {
-                                            ratings.HeaderValue = row[column].ToString();
+                                            if (ratingData.Key.Equals("Rating ID", StringComparison.InvariantCultureIgnoreCase))
+                                            {
+                                                ratingID = Convert.ToInt64(ratingData.Value);
+                                            }
+                                            keyValuePair.Value = ratingData.Value.ToString();
                                         }
                                     }
-
-                                    listOfRating.Add(ratings);
+                                    listOfRating.Add(keyValuePair);
                                 }
                             }
-                            collectionOfRatings.Add(listOfRating);
+                            collectionOfRatings.Add(ratingID, listOfRating);
                         }
-                        _allRatingData = collectionOfRatings;
+                        _allRatingData = new Dictionary<long, List<KeyValuePair>>();
+                        foreach (var item in collectionOfRatings.OrderByDescending(k => k.Key))
+                        {
+                            _allRatingData.Add(item.Key, item.Value);
+                        }
                         _filterRatingData = _allRatingData;
+                    }
+
+                    if (_allRatingData == null)
+                    {
+                        dvPaging.Visible = false;
+                    }
+                    else
+                    {
                         dvPaging.Visible = _allRatingData.Count > NOOFRATINGSPERPAGE;
                         if (dvPaging.Visible)
                         {
@@ -442,9 +483,9 @@ namespace ATI.Loyalty.WebApp
 
                 var source = new Dictionary<int, int>();
 
-                for (int i = 2; i < page; i++)
+                for (int i = 1; i <= page; i++)
                 {
-                    source.Add(i - 1, i);
+                    source.Add(i, i);
                 }
 
                 ddlPaging.DataSource = source;
@@ -454,18 +495,40 @@ namespace ATI.Loyalty.WebApp
                 ddlPaging.Items.Insert(0, "Go To Page");
             }
         }
-        private DataSet GetTripRatingData(bool isRating)
+        private TripRatingSearchOption GetTripRatingData()
         {
-            long playerId = Convert.ToInt64(Session["PlayerId"]);
-            int? tripNumber = string.IsNullOrEmpty(txtTripNumber.Text) ? 0 : Convert.ToInt32(txtTripNumber.Text);
-            int? ratingId = string.IsNullOrEmpty(txtRatingId.Text) ? 0 : Convert.ToInt32(txtRatingId.Text);
-            DateTime? gamingDate = null;
-            if (!string.IsNullOrEmpty(txtGamingDate.Text))
+            TripRatingSearchOption ratingSearchOption = new TripRatingSearchOption
             {
-                gamingDate = Convert.ToDateTime(txtGamingDate.Text);
+                PlayerID = Convert.ToInt64(Session["PlayerId"])
+            };
+            if (string.IsNullOrEmpty(txtTripNumber.Text))
+            {
+                ratingSearchOption.Tripnumber = null;
             }
-            DataSet dataset = objTripManager.USP_UC_PL_TripHistory_TripRatingList(isRating, playerId, tripNumber, ratingId, gamingDate, StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips, GetAllSelectedPropertyIds(), GetAllSelectedRatingIds());
-            return dataset;
+            else
+            {
+                ratingSearchOption.Tripnumber = Convert.ToInt64(txtTripNumber.Text);
+            }
+            if (string.IsNullOrEmpty(txtRatingId.Text))
+            {
+                ratingSearchOption.RatingId = null;
+            }
+            else
+            {
+                ratingSearchOption.RatingId = Convert.ToInt64(txtRatingId.Text);
+            }
+            if (string.IsNullOrEmpty(txtGamingDate.Text))
+            {
+                ratingSearchOption.GamingDate = null;
+            }
+            else
+            {
+                ratingSearchOption.GamingDate = Convert.ToDateTime(txtGamingDate.Text);
+            }
+            ratingSearchOption.UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
+            ratingSearchOption.Properties = GetAllSelectedPropertyIds();
+            ratingSearchOption.RatingTypes = GetAllSelectedRatingIds();
+            return ratingSearchOption;
         }
 
         private void ResetTripRatingControls(bool isSearch)
@@ -503,7 +566,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (item.Value != "-1")
                         {
-                            List<Ati.Buckets.Models.BO.TripConfiguration.Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
+                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
 
                             if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                             {
@@ -567,7 +630,7 @@ namespace ATI.Loyalty.WebApp
                             selectedProperties.Add(new Property()
                             {
                                 PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
-                                PropertyId =0,
+                                PropertyId = 0,
                             });
                         }
                     }
@@ -576,24 +639,23 @@ namespace ATI.Loyalty.WebApp
             return selectedProperties;
         }
 
-        private List<RatingIds> GetAllSelectedRatingIds()
+        private List<RatingType> GetAllSelectedRatingIds()
         {
-            List<RatingIds> selectedRatings = new List<RatingIds>();
-            var selected = ddlRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+            List<RatingType> selectedRatingTypes = new List<RatingType>();
+            var ratingsSelected = ddlRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
 
-            if (selected > 0)
+            if (ratingsSelected > 0)
             {
                 foreach (ListItem item in ddlRatingType.Items)
                 {
                     if (item.Selected)
                     {
-                        RatingIds rating = new RatingIds { RatingId = Convert.ToInt32(item.Value) };
-                        selectedRatings.Add(rating);
+                        RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt32(item.Value), RatingTypeName = item.Text };
+                        selectedRatingTypes.Add(ratingIds);
                     }
                 }
             }
-
-            return selectedRatings;
+            return selectedRatingTypes;
         }
 
         #endregion
@@ -609,9 +671,12 @@ namespace ATI.Loyalty.WebApp
 
             int pageNo = pageNumber;
             int numberOfObjectsPerPage = NOOFRATINGSPERPAGE;
-            List<List<ExpandoObject>> lstKeyValue = new List<List<ExpandoObject>>();
-            lstKeyValue = _allRatingData.Skip(numberOfObjectsPerPage * pageNo).Take(numberOfObjectsPerPage).ToList();
-            _filterRatingData = lstKeyValue;
+
+            _filterRatingData = new Dictionary<long, List<KeyValuePair>>();
+            foreach (var item in _allRatingData.Skip(numberOfObjectsPerPage * pageNo).Take(numberOfObjectsPerPage))
+            {
+                _filterRatingData.Add(item.Key, item.Value);
+            }
         }
 
         protected void btnFirstTrp_Click(object sender, EventArgs e)
@@ -626,7 +691,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnLstTrp_Click(object sender, EventArgs e)
         {
-            int lastPageNo = ddlPaging.Items.Count + 1;
+            int lastPageNo = ddlPaging.Items.Count - 1;
             GetNextRatingsFromPage(lastPageNo);
             ddlPaging.SelectedIndex = 0;
             lblLstTrp.Attributes.Remove("class");
