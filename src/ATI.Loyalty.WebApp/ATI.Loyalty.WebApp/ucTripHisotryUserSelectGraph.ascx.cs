@@ -445,11 +445,16 @@ namespace ATI.Loyalty.WebApp
                 && Session[AppConstants.TRIP_DATA_POINT] is List<TripDataPointUserAttributeMapping>)
             {
                 dataPoints = (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT];
+
+                if (_tripDetailedViewConfiguration != null)
+                {
+                    _tripDetailedViewConfiguration.DataPointAttributeValues = dataPoints;
+                }
             }
 
             if (dataPoints.IsNullOrEmpty()
                 && _tripDetailedViewConfiguration != null
-                && _tripDetailedViewConfiguration.DataPointAttributeValues != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0)
+                && !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty())
             {
                 dataPoints = _tripDetailedViewConfiguration.DataPointAttributeValues;
             }
