@@ -933,6 +933,7 @@
 		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
@@ -5944,7 +5945,7 @@ end function</td><td/><td/></row>
 		<row><td>ConfigureCertificate</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6612</td><td/><td/></row>
 		<row><td>ConfigureDestinationDirectory</td><td>UILevel&lt;&gt;5 AND NOT REMOVE</td><td>1405</td><td/><td/></row>
 		<row><td>ConfigureHTTPS</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6613</td><td/><td/></row>
-		<row><td>CopyFileBeatymlfile</td><td>(IS_ELASTICSEARCH=1 OR (FILEBEATALREADYINSTALLED="False" AND IS_ELASTICSEARCH &lt;&gt; 1) OR (IS_ELASTICSEARCH &lt;&gt; 1 AND IS_LOGTYPE_EXIST="False")) AND NOT REMOVE</td><td>6605</td><td/><td/></row>
+		<row><td>CopyFileBeatymlfile</td><td>IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>6605</td><td/><td/></row>
 		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6609</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
