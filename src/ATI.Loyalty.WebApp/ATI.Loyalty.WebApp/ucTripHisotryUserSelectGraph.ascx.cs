@@ -33,8 +33,6 @@ namespace ATI.Loyalty.WebApp
         #region Variable 
 
         private const string DATE_FORMAT = "MM/dd/yyyy";
-        private const string TOTAL = "Total";
-        private const string TRIP = "Trip";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
 
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
@@ -447,11 +445,16 @@ namespace ATI.Loyalty.WebApp
                 && Session[AppConstants.TRIP_DATA_POINT] is List<TripDataPointUserAttributeMapping>)
             {
                 dataPoints = (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT];
+
+                if (_tripDetailedViewConfiguration != null)
+                {
+                    _tripDetailedViewConfiguration.DataPointAttributeValues = dataPoints;
+                }
             }
 
             if (dataPoints.IsNullOrEmpty()
                 && _tripDetailedViewConfiguration != null
-                && _tripDetailedViewConfiguration.DataPointAttributeValues != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0)
+                && !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty())
             {
                 dataPoints = _tripDetailedViewConfiguration.DataPointAttributeValues;
             }
@@ -628,15 +631,15 @@ namespace ATI.Loyalty.WebApp
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                 case TripDataPointsConstants.TIME_PLAYED:
                 case TripDataPointsConstants.AVERAGE_BET:
-                    columnName = $"{TOTAL} {tripDataPointDisplayName}";
+                    columnName = $"{AppConstants.TOTAL} {tripDataPointDisplayName}";
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    columnName = $"{TRIP} {tripDataPointDisplayName}";
+                    columnName = $"{AppConstants.TRIP} {tripDataPointDisplayName}";
                     break;
 
                 case TripDataPointsConstants.WAGER:
-                    columnName = $"{TOTAL} {TripDataPointsConstants.WAGER}";
+                    columnName = $"{AppConstants.TOTAL} {TripDataPointsConstants.WAGER}";
                     break;
                 default:
                     break;

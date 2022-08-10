@@ -203,6 +203,10 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";      
         public const string TRIP_DATA_POINT = "TRIP_DATA_POINT";
 
+
+        public const string TOTAL = "Total";
+        public const string TRIP = "Trip";
+
         #endregion
 
         // TODO, setting default as USD, disscusion is under process 
