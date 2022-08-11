@@ -132,6 +132,9 @@
   <data name="ExpiredTierMessage" xml:space="preserve">
     <value>Survivor or Victim account has an expired Tier.</value>
   </data>
+  <data name="FrozenOasisAccountMessage" xml:space="preserve">
+    <value>{0} is having Frozen Oasis Bucket(s).</value>
+  </data>
   <data name="PBTCashAccountErrorMessage" xml:space="preserve">
     <value>Action not allowed due to Account Status - Active PBT Cash Account</value>
   </data>

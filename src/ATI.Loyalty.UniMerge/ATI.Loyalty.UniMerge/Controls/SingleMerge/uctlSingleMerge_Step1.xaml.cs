@@ -456,6 +456,15 @@ namespace QuickMerge.Controls.SingleMerge
                     return false;
                 }
                 #endregion
+
+                #region Player Has A Frozen Oasis Account
+                if (helper.HasFrozenOasisAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
             }
             else
             {
