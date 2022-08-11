@@ -45,17 +45,17 @@
                                      Width="370" 
                                      MaxHeight="200">
                             <ig:XamGrid.Columns>
-                                <ig:TemplateColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderTextHorizontalAlignment="Center" MaximumWidth="110">
+                                <ig:TemplateColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderTextHorizontalAlignment="Center" Width="110" HorizontalContentAlignment="Center">
                                     <ig:TemplateColumn.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding PropertyName}"></TextBlock>
+                                            <TextBlock Text="{Binding PropertyName}" HorizontalAlignment="Left"></TextBlock>
                                         </DataTemplate>
                                     </ig:TemplateColumn.ItemTemplate>
                                 </ig:TemplateColumn>
-                                <ig:TemplateColumn Key="PropertyBuckets" HeaderText="Bucket Details" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                <ig:TemplateColumn Key="PropertyBuckets" HeaderText="Bucket Details" IsReadOnly="True" HeaderTextHorizontalAlignment="Center" HorizontalContentAlignment="Center">
                                     <ig:TemplateColumn.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding PropertyBuckets}" ToolTip="{Binding PropertyBuckets}"></TextBlock>
+                                            <TextBlock Text="{Binding PropertyBuckets}" ToolTip="{Binding PropertyBuckets}" HorizontalAlignment="Center"></TextBlock>
                                         </DataTemplate>
                                     </ig:TemplateColumn.ItemTemplate>
                                 </ig:TemplateColumn>

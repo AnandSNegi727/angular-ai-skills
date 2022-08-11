@@ -106,6 +106,15 @@ namespace ATI.Loyalty.UniMerge.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} is having Frozen Oasis Bucket(s)..
+        /// </summary>
+        internal static string FrozenOasisAccountMessage {
+            get {
+                return ResourceManager.GetString("FrozenOasisAccountMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Action not allowed due to Account Status - Active PBT Cash Account.
         /// </summary>
         internal static string PBTCashAccountErrorMessage {

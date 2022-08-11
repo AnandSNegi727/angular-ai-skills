@@ -849,6 +849,13 @@ namespace QuickMerge.ViewModel
                                 result = false;
                             }
                             #endregion
+
+                            #region Player Has A Frozen Oasis Account
+                            else if (helper.HasFrozenOasisAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
                         }
                         else
                         {

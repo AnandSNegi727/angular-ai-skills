@@ -33,8 +33,6 @@ namespace ATI.Loyalty.WebApp
         #region Variable 
 
         private const string DATE_FORMAT = "MM/dd/yyyy";
-        private const string TOTAL = "Total";
-        private const string TRIP = "Trip";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
 
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
@@ -289,7 +287,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (item.Value != "-1")
                         {
-                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
                             if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                             {
                                 var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
@@ -447,11 +445,16 @@ namespace ATI.Loyalty.WebApp
                 && Session[AppConstants.TRIP_DATA_POINT] is List<TripDataPointUserAttributeMapping>)
             {
                 dataPoints = (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT];
+
+                if (_tripDetailedViewConfiguration != null)
+                {
+                    _tripDetailedViewConfiguration.DataPointAttributeValues = dataPoints;
+                }
             }
 
             if (dataPoints.IsNullOrEmpty()
                 && _tripDetailedViewConfiguration != null
-                && _tripDetailedViewConfiguration.DataPointAttributeValues != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0)
+                && !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty())
             {
                 dataPoints = _tripDetailedViewConfiguration.DataPointAttributeValues;
             }
@@ -526,12 +529,8 @@ namespace ATI.Loyalty.WebApp
         {
             Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
             Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
-
-            var queryStrings = System.Web.HttpUtility.ParseQueryString(Request.Url.Query);
-            queryStrings.Remove("trpn");
-
-            var qParams = $"{queryStrings}&trpn={hdnSelectedTripNumber.Value}";
-            Response.Redirect($"DashBoardTrips.aspx?{qParams}", false);
+            Session[AppConstants.TRIP_SELECTED_TripNumber] = hdnSelectedTripNumber.Value;
+            Response.Redirect($"DashBoardTrips.aspx?{Request.Url.Query}", false);
         }
 
         protected void BtnTripHistorySearch_Click(object sender, EventArgs e)
@@ -632,15 +631,15 @@ namespace ATI.Loyalty.WebApp
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                 case TripDataPointsConstants.TIME_PLAYED:
                 case TripDataPointsConstants.AVERAGE_BET:
-                    columnName = $"{TOTAL} {tripDataPointDisplayName}";
+                    columnName = $"{AppConstants.TOTAL} {tripDataPointDisplayName}";
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    columnName = $"{TRIP} {tripDataPointDisplayName}";
+                    columnName = $"{AppConstants.TRIP} {tripDataPointDisplayName}";
                     break;
 
                 case TripDataPointsConstants.WAGER:
-                    columnName = $"{TOTAL} {TripDataPointsConstants.WAGER}";
+                    columnName = $"{AppConstants.TOTAL} {TripDataPointsConstants.WAGER}";
                     break;
                 default:
                     break;
@@ -985,7 +984,7 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.ADS:
                             var avgDailySpend = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailySpend));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailySpend.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.THEO:
@@ -995,12 +994,12 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.AVERAGE_DAILY_THEO:
                             var avgDailyTheo = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailyTheo));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailyTheo.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                             var avgDailyWin = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailyWin));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailyWin.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.TIME_PLAYED:
@@ -1013,10 +1012,9 @@ namespace ATI.Loyalty.WebApp
                             stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, wager.ToString())));
                             break;
 
-
                         case TripDataPointsConstants.AVERAGE_BET:
                             var averageBet = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AverageBet));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, averageBet.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", string.Empty));
                             break;
 
                         case TripDataPointsConstants.JACKPOT:

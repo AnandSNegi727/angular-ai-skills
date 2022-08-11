@@ -4372,12 +4372,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// AssignedOffer.
         /// </returns>
-        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission)
         {
             AssignedOffer result = new AssignedOffer();
             try
             {
-                result = ATILoyaltyLiteService.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs);
+                result = ATILoyaltyLiteService.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs, hasAssignPrivateOfferPermission);
             }
             catch (Exception ex)
             {

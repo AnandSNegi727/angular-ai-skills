@@ -535,7 +535,7 @@ namespace ATI.Loyalty.Lite.Service
             {
                 if (!string.IsNullOrEmpty(PlayerId) && !string.IsNullOrEmpty(UniversalPlayerId))
                 {
-                    objActInfo = ATILoyaltyLiteDataAccess.getAccountInfo(PlayerId, UniversalPlayerId, propertyId, ignoreCorporateRewardRestriction);
+                    objActInfo = _dataAccessLayer.getAccountInfo(PlayerId, UniversalPlayerId, propertyId, ignoreCorporateRewardRestriction);
                 }
             }
             catch (Exception ex)
@@ -4046,11 +4046,11 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns>AssignedOffer.</returns>
-        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
             try
             {
-                return ATILoyaltyLiteDataAccess.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs);
+                return ATILoyaltyLiteDataAccess.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs, hasAssignPrivateOfferPermission);
             }
             catch (Exception ex)
             {
@@ -6345,7 +6345,7 @@ namespace ATI.Loyalty.Lite.Service
             var lstObjPlayerInfo = new PlayerEnrollmentInfo();
             try
             {
-                lstObjPlayerInfo = ATILoyaltyLiteDataAccess.GetPlayerInfo(playerId);
+                lstObjPlayerInfo = _dataAccessLayer.GetPlayerInfo(playerId);
             }
             catch (Exception ex)
             {
@@ -8574,7 +8574,7 @@ namespace ATI.Loyalty.Lite.Service
             var playerFlags = new List<string>();
             try
             {
-                playerFlags = ATILoyaltyLiteDataAccess.GetPlayerExternalFlags(playerId);
+                playerFlags = _dataAccessLayer.GetPlayerExternalFlags(playerId);
             }
             catch (Exception ex)
             {
@@ -8649,8 +8649,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-                ConfigurationBLL configBll = new ConfigurationBLL();
-                result = configBll.GetActivePropertiesByName(name, propList);
+                result = _configurationBLL.GetActivePropertiesByName(name, propList);
             }
             catch (Exception ex)
             {
@@ -8678,7 +8677,7 @@ namespace ATI.Loyalty.Lite.Service
             var output = new List<EarningHotelRating>();
             try
             {
-                output = ATILoyaltyLiteDataAccess.GetEarningHotelRatingById(iRatingId);
+                output = _dataAccessLayer.GetEarningHotelRatingById(iRatingId);
             }
             catch (Exception ex)
             {
@@ -8706,7 +8705,7 @@ namespace ATI.Loyalty.Lite.Service
             var output = new List<EarningParimutuelRating>();
             try
             {
-                output = ATILoyaltyLiteDataAccess.GetEarningParimutuelRatingById(iRatingId);
+                output = _dataAccessLayer.GetEarningParimutuelRatingById(iRatingId);
             }
             catch (Exception ex)
             {

@@ -194,6 +194,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
         public const string TRIP_SELECTED_RATING_TYPE = "TripSelectedRatingTypes";
+        public const string TRIP_SELECTED_TripNumber = "TripNumber";
         public const string TRIP_SELECTED_PROPERTIES = "TripSelectedProperties";
         public const string PLAYER_TRIP_SUMMARY_VIEW_CONFIG = "PlayerTripSummaryViewConfig";
 
@@ -201,6 +202,10 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string TRIP_PERIOD_VALUE = "TripPeriodValue";
         public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";      
         public const string TRIP_DATA_POINT = "TRIP_DATA_POINT";
+
+
+        public const string TOTAL = "Total";
+        public const string TRIP = "Trip";
 
         #endregion
 
