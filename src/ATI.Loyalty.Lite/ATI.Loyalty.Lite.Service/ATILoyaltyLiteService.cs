@@ -535,7 +535,7 @@ namespace ATI.Loyalty.Lite.Service
             {
                 if (!string.IsNullOrEmpty(PlayerId) && !string.IsNullOrEmpty(UniversalPlayerId))
                 {
-                    objActInfo = ATILoyaltyLiteDataAccess.getAccountInfo(PlayerId, UniversalPlayerId, propertyId, ignoreCorporateRewardRestriction);
+                    objActInfo = _dataAccessLayer.getAccountInfo(PlayerId, UniversalPlayerId, propertyId, ignoreCorporateRewardRestriction);
                 }
             }
             catch (Exception ex)
@@ -6345,7 +6345,7 @@ namespace ATI.Loyalty.Lite.Service
             var lstObjPlayerInfo = new PlayerEnrollmentInfo();
             try
             {
-                lstObjPlayerInfo = ATILoyaltyLiteDataAccess.GetPlayerInfo(playerId);
+                lstObjPlayerInfo = _dataAccessLayer.GetPlayerInfo(playerId);
             }
             catch (Exception ex)
             {
@@ -8574,7 +8574,7 @@ namespace ATI.Loyalty.Lite.Service
             var playerFlags = new List<string>();
             try
             {
-                playerFlags = ATILoyaltyLiteDataAccess.GetPlayerExternalFlags(playerId);
+                playerFlags = _dataAccessLayer.GetPlayerExternalFlags(playerId);
             }
             catch (Exception ex)
             {
@@ -8678,7 +8678,7 @@ namespace ATI.Loyalty.Lite.Service
             var output = new List<EarningHotelRating>();
             try
             {
-                output = ATILoyaltyLiteDataAccess.GetEarningHotelRatingById(iRatingId);
+                output = _dataAccessLayer.GetEarningHotelRatingById(iRatingId);
             }
             catch (Exception ex)
             {
