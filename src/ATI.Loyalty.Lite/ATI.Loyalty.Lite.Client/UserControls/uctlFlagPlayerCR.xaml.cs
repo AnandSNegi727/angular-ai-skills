@@ -66,7 +66,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 long playerID = ClientManager.AccountDetails.PlayerId;
-                txtBlockOpenContactInfo.Visibility = Visibility.Visible;
                 PropertiesxamGrid.Visibility = Visibility.Visible;
                 Editbutton.IsEnabled = true;
                 lblMessage.Visibility = Visibility.Collapsed;
