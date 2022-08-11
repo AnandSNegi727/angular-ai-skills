@@ -529,12 +529,8 @@ namespace ATI.Loyalty.WebApp
         {
             Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
             Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
-
-            var queryStrings = System.Web.HttpUtility.ParseQueryString(Request.Url.Query);
-            queryStrings.Remove("trpn");
-
-            var qParams = $"{queryStrings}&trpn={hdnSelectedTripNumber.Value}";
-            Response.Redirect($"DashBoardTrips.aspx?{qParams}", false);
+            Session[AppConstants.TRIP_SELECTED_TripNumber] = hdnSelectedTripNumber.Value;
+            Response.Redirect($"DashBoardTrips.aspx?{Request.Url.Query}", false);
         }
 
         protected void BtnTripHistorySearch_Click(object sender, EventArgs e)
