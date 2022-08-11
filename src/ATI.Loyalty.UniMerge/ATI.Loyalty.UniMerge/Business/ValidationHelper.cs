@@ -528,17 +528,17 @@ namespace QuickMerge.Business
             var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
             var survivorPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(survivorPlayerInfo.PlayerId);
             var universalPlayerID = string.Empty;
-            bool playerFrozenOasisAccountExists = victimPlayerFlagTypes.Any(p=>p.Equals(PlayerFlagType.Frozen.GetDescription(),
+            bool playerFrozenOasisAccountExists = survivorPlayerFlagTypes.Any(p=>p.Equals(PlayerFlagType.Frozen.GetDescription(),
                                                                                         StringComparison.InvariantCultureIgnoreCase));
             if (playerFrozenOasisAccountExists)
             {
-                universalPlayerID = victimPlayerInfo.UniversalPlayerId;
+                universalPlayerID = survivorPlayerInfo.UniversalPlayerId;
             }
             else
             {
-                playerFrozenOasisAccountExists = survivorPlayerFlagTypes.Any(p => p.Equals(PlayerFlagType.Frozen.GetDescription(),
+                playerFrozenOasisAccountExists = victimPlayerFlagTypes.Any(p => p.Equals(PlayerFlagType.Frozen.GetDescription(),
                                                                                         StringComparison.InvariantCultureIgnoreCase));
-                universalPlayerID = playerFrozenOasisAccountExists ? survivorPlayerInfo.UniversalPlayerId : universalPlayerID;
+                universalPlayerID = playerFrozenOasisAccountExists ? victimPlayerInfo.UniversalPlayerId : universalPlayerID;
             }
             
             errorMessage = null;
