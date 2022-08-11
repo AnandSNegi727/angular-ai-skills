@@ -525,7 +525,6 @@ namespace QuickMerge.Business
         /// </returns>
         public bool HasFrozenOasisAccount(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
         {
-            var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
             var survivorPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(survivorPlayerInfo.PlayerId);
             var universalPlayerID = string.Empty;
             bool playerFrozenOasisAccountExists = survivorPlayerFlagTypes.Any(p=>p.Equals(PlayerFlagType.Frozen.GetDescription(),
@@ -536,6 +535,7 @@ namespace QuickMerge.Business
             }
             else
             {
+                var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
                 playerFrozenOasisAccountExists = victimPlayerFlagTypes.Any(p => p.Equals(PlayerFlagType.Frozen.GetDescription(),
                                                                                         StringComparison.InvariantCultureIgnoreCase));
                 universalPlayerID = playerFrozenOasisAccountExists ? victimPlayerInfo.UniversalPlayerId : universalPlayerID;
