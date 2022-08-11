@@ -8649,8 +8649,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-                ConfigurationBLL configBll = new ConfigurationBLL();
-                result = configBll.GetActivePropertiesByName(name, propList);
+                result = _configurationBLL.GetActivePropertiesByName(name, propList);
             }
             catch (Exception ex)
             {
@@ -8706,7 +8705,7 @@ namespace ATI.Loyalty.Lite.Service
             var output = new List<EarningParimutuelRating>();
             try
             {
-                output = ATILoyaltyLiteDataAccess.GetEarningParimutuelRatingById(iRatingId);
+                output = _dataAccessLayer.GetEarningParimutuelRatingById(iRatingId);
             }
             catch (Exception ex)
             {

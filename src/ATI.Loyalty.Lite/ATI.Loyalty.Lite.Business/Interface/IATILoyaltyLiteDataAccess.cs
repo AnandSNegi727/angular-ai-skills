@@ -324,5 +324,12 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="playerId"></param>
         /// <returns></returns>
         bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser);
+
+        /// <summary>
+        /// Gets the earning parimutuel rating get by identifier.
+        /// </summary>
+        /// <param name="iRatingId">The i rating identifier.</param>
+        /// <returns></returns>
+        List<EarningParimutuelRating> GetEarningParimutuelRatingById(long iRatingId);
     }
 }
