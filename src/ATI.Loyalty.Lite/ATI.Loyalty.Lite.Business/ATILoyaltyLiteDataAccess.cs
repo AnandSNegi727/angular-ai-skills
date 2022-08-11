@@ -17388,7 +17388,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="iRatingId">The i rating identifier.</param>
         /// <returns></returns>
-        public static List<EarningParimutuelRating> GetEarningParimutuelRatingById(long iRatingId)
+        public List<EarningParimutuelRating> GetEarningParimutuelRatingById(long iRatingId)
         {
             var objList = new List<EarningParimutuelRating>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
