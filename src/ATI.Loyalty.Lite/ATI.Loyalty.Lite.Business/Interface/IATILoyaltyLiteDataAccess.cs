@@ -214,6 +214,44 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
         DataSet GetAllPlayerRelatedProperties(long playerId, string playerFlagTypeName);
 
+        /// <summary>
+        /// Method to push the data of a player to the dash board.
+        /// </summary>
+        /// <param name="PlayerId">PlayerId</param>
+        /// <param name="UniversalPlayerId">UniversalPlayerId</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="ignoreCorporateRewardRestriction">if set to <c>true</c> [ignore corporate restriction].</param>
+        /// <returns>
+        /// AccountDetailsInfo.
+        /// </returns>
+        AccountDetailsInfo getAccountInfo(string PlayerId, string UniversalPlayerId, long propertyId, bool ignoreCorporateRewardRestriction);
+
+        /// <summary>
+        /// Gets the player information.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>
+        /// PlayerEnrollmentInfo.
+        /// </returns>
+        PlayerEnrollmentInfo GetPlayerInfo(long playerId);
+
+        /// <summary>
+        /// Gets the player external flags.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <param name="flagType">Type of the flag.</param>
+        /// <returns>
+        /// DataSet.
+        /// </returns>
+        List<string> GetPlayerExternalFlags(long playerId);
+
+        /// <summary>
+        /// Gets the earning hotel rating get by identifier.
+        /// </summary>
+        /// <param name="iRatingId">The i rating identifier.</param>
+        /// <returns></returns>
+        List<EarningHotelRating> GetEarningHotelRatingById(long iRatingId);
+
         KioskUrl GetKioskUrl(string userName, string domainName);
 
         void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID);
