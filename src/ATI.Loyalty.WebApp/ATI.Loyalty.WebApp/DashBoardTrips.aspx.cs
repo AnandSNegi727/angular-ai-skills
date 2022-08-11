@@ -200,7 +200,7 @@ namespace ATI.Loyalty.WebApp
             btnPlyrTrpHstry.RemoveCssClass("active");
             btnPlayerRatings.RemoveCssClass("active");
             btnActivityCharts.RemoveCssClass("active");
-
+            ResetTripRatingControls(false);
             switch (linkId)
             {
                 case "btnPlyrTrpHstry":
