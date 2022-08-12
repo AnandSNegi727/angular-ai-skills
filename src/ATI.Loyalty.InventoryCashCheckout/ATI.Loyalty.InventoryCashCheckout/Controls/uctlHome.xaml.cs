@@ -342,6 +342,7 @@ namespace GiftPointsRedemptionClient.Controls
                             App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
                             App.objBucketBalances = BindBucketViewBalances(objPlayerInfo.PlayerId);
                             App.objBucketViews = BindEBBuckets();
+                            CARDSWIPEBUTTONENABLED = false;
                             ControlUtility.Redirect(ControlConstants.UcScanItem);
                         }
                         else
@@ -533,13 +534,14 @@ namespace GiftPointsRedemptionClient.Controls
         private void StartReadingFromCardService()
         {
             CardServiceClient client = null;
-            LoggingManager.LogEvent(LogLevel.Info, "Start reading from card reader service.");
+
+            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service start.");
             try
             {
                 client = new CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
                 //Removing existing value from config of card reader service
                 client.RemoveCardSwipe();
-                
+
                 while (CARDSWIPEBUTTONENABLED)
                 {
                     try
@@ -547,33 +549,29 @@ namespace GiftPointsRedemptionClient.Controls
                         string xmlString = client.GetCardSwipe();
 
                         if (!String.IsNullOrWhiteSpace(xmlString))
-                        {
-                            LoggingManager.LogEvent(LogLevel.Info, $"Card reader service returned data.");                            
-
-                            LoggingManager.LogEvent(LogLevel.Info, $"Removing the data from config file of card reader service.");
-
+                        {                                                                         
                             client.RemoveCardSwipe();
+
+                            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo($"Removed the data from config file of card reader service.");
 
                             this.Dispatcher.Invoke(() =>
                             {
-                                txtUniversalPlayerId.Text = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+                                txtUniversalPlayerId.Text = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString); 
                                 txtPlayerPIN.Password = string.Empty;
                                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-
-                                LoggingManager.LogEvent(LogLevel.Debug, $"Universal Id found from of card reader service---> {txtUniversalPlayerId.Text}.");
                             });
                         }
                     }
                     catch (Exception ex)
                     {
-                        LoggingManager.LogEvent(LogLevel.Error, $"Error in StartReadingFromCardService --> {ex.ToString()}");
+                        ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService --> {ex.ToString()}");
                     }
 
                 }
             }
             catch (Exception ex)
             {
-                LoggingManager.LogEvent(LogLevel.Error, $"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");
             }
             finally
             {
@@ -582,6 +580,8 @@ namespace GiftPointsRedemptionClient.Controls
                     client.Abort();
                     client = null;
                 }
+
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service end.");
             }
 
         }
