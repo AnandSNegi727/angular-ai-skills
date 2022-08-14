@@ -53,25 +53,5 @@ namespace ATI.Loyalty.WebApp.Business
             return ds;
 
         }
-
-        public static int CheckPlayPlusFlag(long PlayerID)
-        {
-            int res = 0;
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand("[HPY].[PP_PL_PayPlusFlag_GetByPlayerID]");
-                db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
-                res = Convert.ToInt32(db.ExecuteScalar(dbCommand));
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetPlayPlusDetail", "DashboardPlayPlusDAL", ex.Message);
-            }
-
-            return res;
-        }
     }
 }
