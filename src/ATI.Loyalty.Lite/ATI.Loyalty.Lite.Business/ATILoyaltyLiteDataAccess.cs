@@ -1126,6 +1126,7 @@ namespace ATI.Loyalty.Lite.Business
                     objPlSearch.MemberSince = (item["MemberSince"] is System.DBNull) ? DateTime.MinValue : Convert.ToDateTime(item["MemberSince"].ToString());
                     objPlSearch.HasPropertyDAPPlan = (item["IsPropertyDap"] is System.DBNull) ? false : Convert.ToBoolean(item["IsPropertyDap"]);
                     objPlSearch.IsInHouse = (item["IsInHousePlayer"] is System.DBNull) ? String.Empty : item["IsInHousePlayer"].ToString();
+                    objPlSearch.Archived = (item["Archived"] is System.DBNull) ? false : item["Archived"].ToString().Equals("1");
                     objPl.Add(objPlSearch);
                 }
             }
