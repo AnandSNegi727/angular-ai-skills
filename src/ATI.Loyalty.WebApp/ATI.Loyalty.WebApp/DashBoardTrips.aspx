@@ -39,10 +39,6 @@
             $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
         }
 
-        $('#txtGamingDate').bind("cut copy paste", function (e) {
-            e.preventDefault();
-        });
-
         $(document).ready(function () {
 
             RenderMultiSelectDropDownProperty();
@@ -89,24 +85,28 @@
         });
 
         function EnableDisableGaming() {
-
-            if ($('#txtRatingId').val().length > 0) {
-                $('#txtGamingDate').val('');
-                $("#txtGamingDate").prop('disabled', true);
-            }
-            else {
-                $("#txtGamingDate").prop('disabled', false);
+            if ($('#txtRatingId').length > 0) {
+                if ($('#txtRatingId').val().length > 0) {
+                    $('#txtGamingDate').val('');
+                    $("#txtGamingDate").prop('disabled', true);
+                }
+                else {
+                    $("#txtGamingDate").prop('disabled', false);
+                }
             }
         }
         function EnableDisableRating() {
-            if ($('#txtGamingDate').val().length > 0) {
-                $('#txtRatingId').val('');
-                $("#txtRatingId").prop('disabled', true);
-            }
-            else {
-                $("#txtRatingId").prop('disabled', false);
+            if ($('#txtGamingDate').length > 0) {
+                if ($('#txtGamingDate').val().length > 0) {
+                    $('#txtRatingId').val('');
+                    $("#txtRatingId").prop('disabled', true);
+                }
+                else {
+                    $("#txtRatingId").prop('disabled', false);
+                }
             }
         }
+
         function RenderMultiSelectDropDownProperty() {
 
             $('#<%=ddlPropertyGroup.ClientID%>').multiselect({
