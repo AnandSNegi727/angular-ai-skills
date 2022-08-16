@@ -1031,6 +1031,11 @@
             $("#dvSuccessCommonModalPopup .modal-body").html(msg);
             $("#dvSuccessCommonModalPopup").modal({ backdrop: 'static', keyboard: false });
         }
+        function redirectAfterDelay() {
+            setTimeout(function () {
+                window.location = 'home.aspx'
+            },5000)
+        }
 
         function Close() {
             //$("#dvDilog").addClass("displayNone");

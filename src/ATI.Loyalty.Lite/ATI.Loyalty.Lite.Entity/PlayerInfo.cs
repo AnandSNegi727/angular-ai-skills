@@ -103,8 +103,10 @@ namespace ATI.Loyalty.Lite.Entity
         [DataMember]
         public string IsInHouse { get; set; }
         [DataMember]
-        public bool IncludeArchived { get; set; } 
-       
+        public bool IncludeArchived { get; set; }
+        [DataMember]
+        public bool Archived { get; set; }
+
     }
 
     [DataContract]

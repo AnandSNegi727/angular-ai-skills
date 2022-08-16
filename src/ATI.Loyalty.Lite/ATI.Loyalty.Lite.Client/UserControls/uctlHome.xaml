@@ -1194,6 +1194,10 @@
                                                                 <Setter Property="Foreground" Value="RoyalBlue" />
                                                                 <Setter Property="FontWeight" Value="Bold"></Setter>
                                                             </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Archived}" Value="True">
+                                                                <Setter Property="Foreground" Value="#8b4513" />
+                                                                <Setter Property="FontWeight" Value="Bold"></Setter>
+                                                            </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </ig:XamGrid.Resources>

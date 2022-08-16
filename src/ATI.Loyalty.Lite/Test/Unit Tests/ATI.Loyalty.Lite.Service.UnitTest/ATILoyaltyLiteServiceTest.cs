@@ -1407,5 +1407,196 @@ namespace ATI.Loyalty.Test.Lite.Service
             Assert.IsFalse(result);
         }
 
+        /// <summary>
+        /// Tests the GetPlayerExternalFlags Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetPlayerExternalFlags_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>())).Returns(new List<string>() { PlayerFlagType.Frozen.GetDescription()});
+
+            //Act
+            var result = _sideCarService.GetPlayerExternalFlags(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+
+        /// <summary>
+        /// Tests the GetPlayerExternalFlags with InValid player ID.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetPlayerExternalFlags_WhenInvalidPlayerID_Validate()
+        {
+            //Act
+            var result = _sideCarService.GetPlayerExternalFlags(1);
+
+            //Assert
+            Assert.IsNull(result);
+        }
+
+        /// <summary>
+        /// Tests the GetPlayerExternalFlags Exception.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetPlayerExternalFlags_WhenException_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerExternalFlags(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Any());
+        }
+
+        /// <summary>
+        /// Tests the GetEarningHotelRatingById Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetEarningHotelRatingById_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetEarningHotelRatingById(It.IsAny<long>())).Returns(new List<EarningHotelRating>() { new EarningHotelRating()});
+            //Act
+            var result = _sideCarService.GetEarningHotelRatingById(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+
+        /// <summary>
+        /// Tests the GetEarningHotelRatingById InValid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetEarningHotelRatingById_WhenException_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetEarningHotelRatingById(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetEarningHotelRatingById(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Any());
+        }
+
+        /// <summary>
+        /// Tests the GetActivePropertiesByName Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetActivePropertiesByName_Validate()
+        {
+            //Arrange
+            _configurationBLL.Setup(x => x.GetActivePropertiesByName(It.IsAny<string>(), It.IsAny<string>())).Returns(new DataSet());
+
+
+
+            //Act
+            var result = _sideCarService.GetActivePropertiesByName();
+
+
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+
+
+        /// <summary>
+        /// Tests the GetActivePropertiesByName InValid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetActivePropertiesByName_WhenException_Validate()
+        {
+            //Arrange
+            _configurationBLL.Setup(x => x.GetActivePropertiesByName(It.IsAny<string>(), It.IsAny<string>())).Throws(new SystemException());
+
+
+
+            //Act
+            var result = _sideCarService.GetActivePropertiesByName();
+
+
+
+            //Assert
+            Assert.IsNull(result);
+            Assert.IsFalse(result.HasData());
+        }
+
+
+
+        /// <summary>
+        /// Tests the etEarningParimutuelRatingById InValid Id.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetEarningParimutuelRatingById_InvalidId_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetEarningParimutuelRatingById(It.IsAny<long>())).Returns(new List<EarningParimutuelRating>());
+
+
+
+            //Act
+            var result = _sideCarService.GetEarningParimutuelRatingById(1);
+
+
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Any());
+        }
+
+
+
+        /// <summary>
+        /// Tests the etEarningParimutuelRatingById Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetEarningParimutuelRatingById_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetEarningParimutuelRatingById(It.IsAny<long>())).Returns(new List<EarningParimutuelRating>() { new EarningParimutuelRating() });
+
+
+
+            //Act
+            var result = _sideCarService.GetEarningParimutuelRatingById(1);
+
+
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+
+
+
+        /// <summary>
+        /// Tests the etEarningParimutuelRatingById InValid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetEarningParimutuelRatingById_WhenException_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetEarningParimutuelRatingById(It.IsAny<long>())).Throws(new SystemException());
+
+
+
+            //Act
+            var result = _sideCarService.GetEarningParimutuelRatingById(1);
+
+
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Any());
+        }
     }
 }

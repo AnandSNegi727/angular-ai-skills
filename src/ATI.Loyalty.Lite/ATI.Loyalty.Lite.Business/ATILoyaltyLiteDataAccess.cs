@@ -1126,6 +1126,7 @@ namespace ATI.Loyalty.Lite.Business
                     objPlSearch.MemberSince = (item["MemberSince"] is System.DBNull) ? DateTime.MinValue : Convert.ToDateTime(item["MemberSince"].ToString());
                     objPlSearch.HasPropertyDAPPlan = (item["IsPropertyDap"] is System.DBNull) ? false : Convert.ToBoolean(item["IsPropertyDap"]);
                     objPlSearch.IsInHouse = (item["IsInHousePlayer"] is System.DBNull) ? String.Empty : item["IsInHousePlayer"].ToString();
+                    objPlSearch.Archived = (item["Archived"] is System.DBNull) ? false : item["Archived"].ToString().Equals("1");
                     objPl.Add(objPlSearch);
                 }
             }
@@ -2233,7 +2234,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// AccountDetailsInfo.
         /// </returns>
-        public static AccountDetailsInfo getAccountInfo(string PlayerId, string UniversalPlayerId, long propertyId, bool ignoreCorporateRewardRestriction)
+        public AccountDetailsInfo getAccountInfo(string PlayerId, string UniversalPlayerId, long propertyId, bool ignoreCorporateRewardRestriction)
         {
             AccountDetailsInfo objAcc = new AccountDetailsInfo();
             try
@@ -2288,7 +2289,7 @@ namespace ATI.Loyalty.Lite.Business
                 objAcc.EnrollmentName = objInf.EnrollmentName;
                 objAcc.EnrollmentTypeMasterID = objInf.EnrollmentTypeMasterID;
 
-                var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(PlayerId));
+                var playerFlags = this.GetPlayerExternalFlags(Convert.ToInt64(PlayerId));
                 objAcc.IsCredit = !playerFlags.IsNullOrEmpty() 
                     && playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 objAcc.IsLimited = !playerFlags.IsNullOrEmpty() 
@@ -13063,7 +13064,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// PlayerEnrollmentInfo.
         /// </returns>
-        public static PlayerEnrollmentInfo GetPlayerInfo(long playerId)
+        public PlayerEnrollmentInfo GetPlayerInfo(long playerId)
         {
             PlayerEnrollmentInfo objPlayerInfo = new PlayerEnrollmentInfo();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -13081,7 +13082,7 @@ namespace ATI.Loyalty.Lite.Business
                     objPlayerInfo = ReadPlayerEnrollmentInfo(dataReader);
                 }
 
-                var playerFlags = GetPlayerExternalFlags(objPlayerInfo.PlayerId);
+                var playerFlags = this.GetPlayerExternalFlags(objPlayerInfo.PlayerId);
                 objPlayerInfo.IsCredit = !playerFlags.IsNullOrEmpty()
                     && playerFlags.Any(f => f.Equals(PlayerFlagType.Credit.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 objPlayerInfo.IsLimited = !playerFlags.IsNullOrEmpty()
@@ -13110,7 +13111,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static List<string> GetPlayerExternalFlags(long playerId)
+        public List<string> GetPlayerExternalFlags(long playerId)
         {
             var playerFlags = new List<string>();
             try
@@ -17193,7 +17194,7 @@ namespace ATI.Loyalty.Lite.Business
             {
                 if (playerID != 0)
                 {
-                    var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
+                    var playerFlags = this.GetPlayerExternalFlags(Convert.ToInt64(playerID));
                     result = !playerFlags.IsNullOrEmpty()
                         && playerFlags.Any(x => x.Equals(flagType.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
@@ -17323,7 +17324,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="iRatingId">The i rating identifier.</param>
         /// <returns></returns>
-        public static List<EarningHotelRating> GetEarningHotelRatingById(long iRatingId)
+        public List<EarningHotelRating> GetEarningHotelRatingById(long iRatingId)
         {
             var objList = new List<EarningHotelRating>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -17388,7 +17389,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="iRatingId">The i rating identifier.</param>
         /// <returns></returns>
-        public static List<EarningParimutuelRating> GetEarningParimutuelRatingById(long iRatingId)
+        public List<EarningParimutuelRating> GetEarningParimutuelRatingById(long iRatingId)
         {
             var objList = new List<EarningParimutuelRating>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();

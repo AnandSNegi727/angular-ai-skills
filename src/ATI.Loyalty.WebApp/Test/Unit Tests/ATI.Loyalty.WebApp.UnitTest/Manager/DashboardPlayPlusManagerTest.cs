@@ -66,16 +66,5 @@ namespace WebApp.UnitTest.Manager
             Assert.IsNotNull(result);
             Assert.AreEqual(true, result.Tables.Count >= 0);
         }
-
-        [TestMethod]
-        public void Execute_UpdateCustomButtonConfig_Success()
-        {
-            //Act
-            int result = _dashboardPlayPlusManager.CheckPlayPlusFlag(1);
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(0, result);
-        }
     }
 }
