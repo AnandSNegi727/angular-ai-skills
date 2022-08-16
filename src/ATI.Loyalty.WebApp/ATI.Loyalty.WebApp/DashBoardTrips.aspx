@@ -15,6 +15,7 @@
 
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
 <%@ Register Src="~/UserControls/uc_PlayerChart.ascx" TagName="ucPlayerChart" TagPrefix="ucPlayerChart" %>
+<%@ Register Src="~/UserControls/uc_PlayerLTDTripSummary.ascx" TagName="ucPlayerLTDTripSummary" TagPrefix="ucPlayerLTDTripSummary" %>
 
 <asp:Content ID="DashboardTrips" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/dashboard-trips.css" rel="stylesheet" />
@@ -145,13 +146,17 @@
         <div class="card-header" style="padding: 0!important;">
             <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom: 0px !important;">
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="Player Trip History" />
+                    <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="<%$Resources:LINK_PLAYER_TRIP_HISTORY %>" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Player Ratings" />
+                    <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_RATING %>" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Activity Charts" />
+                    <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_ACTIVITY_CHART %>" />
+                </li>
+
+                <li class="nav-item">
+                    <asp:LinkButton ID="btnTripSummary" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_TRIP_SUMMARY %>" />
                 </li>
             </ul>
         </div>
@@ -161,12 +166,12 @@
                 <ContentTemplate>
                     <div class="row form-group mt-3">
                         <div class="col col-md">
-                            <span>Trip Number</span>
+                            <span><%= Localize("LBL_TRIP_NUMBER")%> </span>
                             <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="5" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
-                            <span>Rating ID</span>
+                            <span><%= Localize("LBL_RATING_ID") %></span>
                             <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
@@ -364,6 +369,12 @@
         <div id="divPlayerChart" class="card-body" runat="server" visible="false">
             <ucPlayerChart:ucPlayerChart ID="ucPlayerChart" runat="server" />
         </div>
+
+        <div id="divTripSummary" class="card-body" runat="server" visible="false">
+            <ucPlayerLTDTripSummary:ucPlayerLTDTripSummary ID="ucPlayerLTDTripSummary" runat="Server" />
+        </div>
+
+
 
     </div>
     <%--Rating type Modal Pop up--%>

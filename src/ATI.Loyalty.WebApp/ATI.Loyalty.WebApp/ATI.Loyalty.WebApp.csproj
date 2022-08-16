@@ -534,6 +534,7 @@
     <Content Include="AdministrationTransport.aspx" />
     <Content Include="Agreements.aspx" />
     <Content Include="App_LocalResources\BrowseFile.aspx.resx" />
+    <Content Include="App_LocalResources\DashBoardTrips.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
@@ -3217,6 +3218,7 @@
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
     <Content Include="UserControls\uc_PlayerChart.ascx" />
+    <Content Include="UserControls\uc_PlayerLTDTripSummary.ascx" />
     <Content Include="UserControls\uc_TripSummaryView.ascx" />
     <Content Include="UserControls\uc_ManageTripTabs.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
@@ -5801,6 +5803,13 @@
     </Compile>
     <Compile Include="UserControls\uc_PlayerChart.ascx.designer.cs">
       <DependentUpon>uc_PlayerChart.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_PlayerLTDTripSummary.ascx.cs">
+      <DependentUpon>uc_PlayerLTDTripSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_PlayerLTDTripSummary.ascx.designer.cs">
+      <DependentUpon>uc_PlayerLTDTripSummary.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_TripSummaryView.ascx.cs">
       <DependentUpon>uc_TripSummaryView.ascx</DependentUpon>
@@ -8527,6 +8536,10 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucOther.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\uc_PlayerChart.ascx.resx" />
+    <Content Include="App_LocalResources\uc_PlayerLTDTripSummary.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="Resources\Resource.resx">

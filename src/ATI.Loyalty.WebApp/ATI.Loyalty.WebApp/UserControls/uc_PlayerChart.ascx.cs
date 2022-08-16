@@ -65,21 +65,28 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void LoadData()
         {
-            if (_bucketInfoCollection == null)
+            try
             {
-                _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-            }
-            if (!_bucketInfoCollection.IsNullOrEmpty())
-            {
-                TierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
-                TierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
-                hdnTierPointViewId.Value = TierPointBucketViewId.ToString();
-                hdnTierPointPrecision.Value = TierPointDataPrecision.ToString();
-            }
+                if (_bucketInfoCollection == null)
+                {
+                    _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                }
+                if (!_bucketInfoCollection.IsNullOrEmpty())
+                {
+                    TierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
+                    TierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
+                    hdnTierPointViewId.Value = TierPointBucketViewId.ToString();
+                    hdnTierPointPrecision.Value = TierPointDataPrecision.ToString();
+                }
 
-            if (_dashboardPlayerChart == null)
+                if (_dashboardPlayerChart == null)
+                {
+                    _dashboardPlayerChart = ApiHelper.RestApiAccess.GetPlayerChart(playerID, TierPointBucketViewId);
+                }
+            }
+            catch (Exception ex)
             {
-                _dashboardPlayerChart = ApiHelper.RestApiAccess.GetPlayerChart(playerID, TierPointBucketViewId);
+                ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -98,7 +105,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -113,7 +120,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
