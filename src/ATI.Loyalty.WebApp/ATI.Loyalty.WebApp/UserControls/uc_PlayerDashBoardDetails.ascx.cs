@@ -1070,23 +1070,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             btnHt.Visible = false;
                     }
 
-                    #endregion
-
-                    #region Lodger
-
-                    if (playerID != 0 && _lnPropId != 0)
-                    {
-                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerLoggedInHotel start");
-                        var isLodgedIn = objPlayerManager.IsPlayerLoggedInHotel(playerID, _lnPropId);
-
-                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerLoggedInHotel end");
-                        if (isLodgedIn)
-                            btnLd.Visible = true;
-                        else
-                            btnLd.Visible = false;
-                    }
-
-                    #endregion
+                    #endregion                    
 
                     #region In House
 
@@ -2093,20 +2077,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnHt_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('HOTELRESERVATION');", true);
-        }
-        protected void btnLd_Click(object sender, EventArgs e)
-        {
-            string popupHeaderTitle = "Reservation Detail";
-            string pageName = "PlayerLodgingDetails";
-            string popupHeight = "300px";
-
-            StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
-
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
-
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "parent.launchWindow('#dialog1','PlayerLodgingDetails.aspx?Playerid=1','Reservation Detail','1');", true);
-        }
+        }        
 
         protected void btnBd_Click(object sender, EventArgs e)
         {

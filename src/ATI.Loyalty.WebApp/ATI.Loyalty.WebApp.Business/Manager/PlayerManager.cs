@@ -503,20 +503,7 @@ namespace ATI.Loyalty.WebApp.Business
         public bool GetPlayer_PBTCashAccountInfo(long PlayerID)
         {
             return PlayerDAL.IsPlayerHavingPBTCash(PlayerID);
-        }
-
-        /// <summary>
-        /// Determines whether [is player logged in hotel] [the specified player identifier].
-        /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [is player logged in hotel] [the specified player identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        public bool IsPlayerLoggedInHotel(long PlayerID, long PropertyID)
-        {
-            return _playerDal.GetPlayerHotel_IsLoggedIN(PlayerID, PropertyID);
-        }
+        }        
 
         /// <summary>
         /// Gets the player flag participant type details.
@@ -527,18 +514,7 @@ namespace ATI.Loyalty.WebApp.Business
         public CorporateRewardInfo GetPlayerFlagParticipantTypeDetails(long playerId, long propertyID)
         {
             return _playerDal.GetPlayerFlagParticipantTypeDetails(playerId, propertyID);
-        }
-
-        /// <summary>
-        /// Gets the player flag ld details.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns></returns>
-        public DataSet GetPlayerFlagLDDetails(long playerId, long PropertyID)
-        {
-            return _playerDal.GetPlayerFlagLDDetails(playerId, PropertyID);
-        }
+        }        
 
         /// <summary>
         /// Determines whether [is player in house] [the specified player identifier].
