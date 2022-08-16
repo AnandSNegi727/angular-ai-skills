@@ -364,32 +364,6 @@ namespace ATI.Loyalty.WebApp.Business
 			return discId;
 		}
 
-		public static long PlayerLanguageInsUpd(PlayerLanguage language)
-		{
-			long languageId = 0;
-   DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_ST_Language_InsUpd");
-			db.AddInParameter(dbCommand, "@ID", DbType.Int64, language.ID);
-			db.AddInParameter(dbCommand, "@State", DbType.String, language.Status);
-			db.AddInParameter(dbCommand, "@Source", DbType.String, language.Source);
-			db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, language.PlayerId);
-			db.AddInParameter(dbCommand, "@LanguageID", DbType.Int64, language.LanguageId);
-			db.AddInParameter(dbCommand, "@MultipleLanguageID", DbType.AnsiString, language.MultipleLanguageId);
-			db.AddInParameter(dbCommand, "@Active", DbType.Boolean, language.Active);
-			db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, language.CreatedBy);
-			db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, language.CreatedDate);
-			try
-			{
-				languageId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-			}
-			catch (Exception ex)
-			{
-				ErrorLoggerDAL.ErrorLog("PlayerLanguageInsUpd", "EnrollPlayerDAL", ex.Message);
-			}
-			return languageId;
-		}
-
 		public static long PlayerLinkInsUpd(PlayerLink playerLink)
 		{
 			long Id = 0;

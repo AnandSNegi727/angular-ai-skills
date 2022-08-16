@@ -62,13 +62,17 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public override void DataBind()
         {
-            DataTable dtGrid = (DataTable)DataSource;
-            if (!dtGrid.Columns.Contains("Active"))
+            if(DataSource != null && DataSource.GetType() == typeof(DataTable))
             {
-                dtGrid.Columns.AddRange(new DataColumn[] {
+                DataTable dtGrid = (DataTable)DataSource;
+                if (!dtGrid.Columns.Contains("Active"))
+                {
+                    dtGrid.Columns.AddRange(new DataColumn[] {
                                         new DataColumn("Active", typeof(bool))
                                      });
+                }
             }
+            
             uc_GridView.DataSource = DataSource;
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.DataBind();

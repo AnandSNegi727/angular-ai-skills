@@ -18,12 +18,6 @@ namespace ATI.Loyalty.WebApp.Business
        {
            return DashboardPlayPlusDAL.GetPlayPlusDetail(PlayerID);
        }
-
-       public int CheckPlayPlusFlag(long PlayerID)
-       {
-           return DashboardPlayPlusDAL.CheckPlayPlusFlag(PlayerID);
-       }
-
        #endregion
     }
 }
