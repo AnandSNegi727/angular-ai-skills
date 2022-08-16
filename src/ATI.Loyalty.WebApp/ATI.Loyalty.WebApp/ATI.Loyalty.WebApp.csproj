@@ -898,7 +898,6 @@
     <Content Include="PlayerDashboardTheoWinZoomChart.aspx" />
     <Content Include="PlayerEnrollmentConfiguration.aspx" />
     <Content Include="PlayerEventBlock.aspx" />
-    <Content Include="PlayerLodgingDetails.aspx" />
     <Content Include="PlayerTransactionLog_Popup.aspx" />
     <Content Include="PlayPlus_Popup.aspx" />
     <Content Include="PointMultiplier_Popup.aspx" />
@@ -4745,13 +4744,6 @@
     </Compile>
     <Compile Include="PlayerEventBlock.aspx.designer.cs">
       <DependentUpon>PlayerEventBlock.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="PlayerLodgingDetails.aspx.cs">
-      <DependentUpon>PlayerLodgingDetails.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PlayerLodgingDetails.aspx.designer.cs">
-      <DependentUpon>PlayerLodgingDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="PlayerTransactionLog_Popup.aspx.cs">
       <DependentUpon>PlayerTransactionLog_Popup.aspx</DependentUpon>

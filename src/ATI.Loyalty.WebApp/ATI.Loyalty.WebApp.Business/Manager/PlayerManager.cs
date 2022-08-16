@@ -514,18 +514,7 @@ namespace ATI.Loyalty.WebApp.Business
         public CorporateRewardInfo GetPlayerFlagParticipantTypeDetails(long playerId, long propertyID)
         {
             return _playerDal.GetPlayerFlagParticipantTypeDetails(playerId, propertyID);
-        }
-
-        /// <summary>
-        /// Gets the player flag ld details.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns></returns>
-        public DataSet GetPlayerFlagLDDetails(long playerId, long PropertyID)
-        {
-            return _playerDal.GetPlayerFlagLDDetails(playerId, PropertyID);
-        }
+        }        
 
         /// <summary>
         /// Determines whether [is player in house] [the specified player identifier].

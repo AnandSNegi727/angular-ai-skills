@@ -84,15 +84,7 @@ namespace BUSINESS.Interfaces
         /// <param name="playerID">The player identifier.</param>
         /// <param name="propertyID">The property identifier.</param>
         /// <returns></returns>
-        bool GetPlayerHotel_IsPlayerInHouse(long playerID, long propertyID);
-
-        /// <summary>
-        /// Gets the player flag ld details.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns></returns>
-        DataSet GetPlayerFlagLDDetails(long playerId, long PropertyID);
+        bool GetPlayerHotel_IsPlayerInHouse(long playerID, long propertyID);        
 
         /// <summary>
         /// Gets the player flag participant type details.
