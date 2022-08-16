@@ -322,6 +322,7 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CardReaderService\CardService.cs" />
     <Compile Include="Common\APIHelper.cs" />
     <Compile Include="Common\BucketApiHandler.cs" />
     <Compile Include="Common\BucketInfoHelper.cs" />
@@ -329,11 +330,6 @@
     <Compile Include="Common\Constants.cs" />
     <Compile Include="Common\ReaderExtensions.cs" />
     <Compile Include="Common\ControlUtility.cs" />
-    <Compile Include="Connected Services\CardService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Controls\uctlCartMessage.xaml.cs">
       <DependentUpon>uctlCartMessage.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -460,13 +456,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="AwardPurchases_TemporaryKey.pfx" />
-    <None Include="Connected Services\CardService\CardService.wsdl" />
-    <None Include="Connected Services\CardService\item.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\CardService\item1.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -506,24 +495,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Connected Services\CardService\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\CardService\item.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\CardService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\CardService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\CardService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

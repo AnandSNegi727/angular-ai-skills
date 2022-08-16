@@ -6,7 +6,6 @@ using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
 using ATI.Loyalty.Common.Shared.Helpers;
-using ATI.Loyalty.InventoryCashCheckout.CardService;
 using ATI.Loyalty.PlayerPin;
 using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.DAL;
@@ -16,6 +15,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -35,12 +35,16 @@ namespace GiftPointsRedemptionClient.Controls
         #region const
         private const string INVENTORY_CASH = "Inventory Cash";
         private const string ENTER_MANUAL_TEXT = "Enter Manually";
+        private const string CARDREADERSERVICE_CONFIGURATION_NAME = "BasicHttpBinding_ICardService";
         #endregion
+
         #region Card Reader
         /// <summary>
         /// The icr reader
         /// </summary>
         private ICardReader _icrReader;
+
+        private ICardService _cardServiceClient;
         /// <summary>
         /// 
         /// </summary>
@@ -72,8 +76,8 @@ namespace GiftPointsRedemptionClient.Controls
             InitializeComponent();
             Loaded += uctlHome_Loaded;
             _handleCardSwipe = HandleCardSwipe;
-
-
+            ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
+            _cardServiceClient = factory.CreateChannel();         
         }
 
         /// <summary>
@@ -532,31 +536,28 @@ namespace GiftPointsRedemptionClient.Controls
         }
 
         private void StartReadingFromCardService()
-        {
-            CardServiceClient client = null;
-
+        {         
             ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service start.");
             try
-            {
-                client = new CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
+            {                
                 //Removing existing value from config of card reader service
-                client.RemoveCardSwipe();
+                _cardServiceClient.RemoveCardSwipe();
 
                 while (CARDSWIPEBUTTONENABLED)
                 {
                     try
                     {
-                        string xmlString = client.GetCardSwipe();
+                        string xmlString = _cardServiceClient.GetCardSwipe();
 
                         if (!String.IsNullOrWhiteSpace(xmlString))
-                        {                                                                         
-                            client.RemoveCardSwipe();
+                        {
+                            _cardServiceClient.RemoveCardSwipe();
 
                             ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo($"Removed the data from config file of card reader service.");
 
                             this.Dispatcher.Invoke(() =>
                             {
-                                txtUniversalPlayerId.Text = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString); 
+                                txtUniversalPlayerId.Text = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
                                 txtPlayerPIN.Password = string.Empty;
                                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
                             });
@@ -574,13 +575,7 @@ namespace GiftPointsRedemptionClient.Controls
                 ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");
             }
             finally
-            {
-                if (client != null)
-                {
-                    client.Abort();
-                    client = null;
-                }
-
+            {              
                 ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service end.");
             }
 
