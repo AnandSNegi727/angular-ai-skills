@@ -541,6 +541,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         btnAdd.Enabled = false;
                     }
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
                     Session["ContactActiveTab"] = "lnkSocial";
                     break;
                 case "lnkSMS":
@@ -560,6 +562,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         btnAdd.Enabled = false;
                     }
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
                     Session["ContactActiveTab"] = "lnkSMS";
                     break;
             }
@@ -1125,6 +1129,56 @@ namespace ATI.Loyalty.WebApp
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
                 }
             }
+            else if (pnlSocial.Visible == true && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgSocial.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                long id = Convert.ToInt64(onekey[0].ToString());
+
+                if (IsAnyOtherPreferred(id, "Social"))
+                {
+                    SetMessage("Changes cannot be saved without any other social preferred selection.", false);
+                }
+                else
+                {
+                    EnrollmentDAL.DeleteSocial(new ContactSocial
+                    {
+                        PlayerSocialID = id,
+                        Status = false                        
+                    });
+                    SetMessage("Social deleted successfully", true);
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnEdit.Enabled = false;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);
+                }
+            }
+            else if (pnlSMS.Visible == true && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgSMS.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                long id = Convert.ToInt64(onekey[0].ToString());
+
+                if (IsAnyOtherPreferred(id, "SMS"))
+                {
+                    SetMessage("Changes cannot be saved without any other SMS preferred selection.", false);
+                }
+                else
+                {
+                    EnrollmentDAL.DeleteSms(new ContactSMS
+                    {
+                        PlayerSMSID = id,
+                        Status = false
+                    });
+                    SetMessage("SMS deleted successfully", true);
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnEdit.Enabled = false;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);
+                }
+            }
         }
 
         protected void wdgPhysicalAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
@@ -1204,6 +1258,30 @@ namespace ATI.Loyalty.WebApp
                 {
                     lstPlayerPhoneCI = lstPlayerPhoneCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
                     if (lstPlayerPhoneCI.Count == 1)
+                    {
+                        result = true;
+                    }
+                }
+            }
+            else if (inputType == "Social")
+            {
+                List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)Session["CISocialList"];
+                if (lstPlayerSocialCI.Count > 0)
+                {
+                    lstPlayerSocialCI = lstPlayerSocialCI.Where(x => x.PlayerSocialID == playerTypeID && x.Status == true && x.Preferred == true).ToList();
+                    if (lstPlayerSocialCI.Count == 1)
+                    {
+                        result = true;
+                    }
+                }
+            }
+            else if (inputType == "SMS")
+            {
+                List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)Session["CISmsList"];
+                if (lstPlayerSMSCI.Count > 0)
+                {
+                    lstPlayerSMSCI = lstPlayerSMSCI.Where(x => x.PlayerSMSID == playerTypeID && x.Status == true && x.Preferred == true).ToList();
+                    if (lstPlayerSMSCI.Count == 1)
                     {
                         result = true;
                     }
