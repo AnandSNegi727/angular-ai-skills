@@ -123,6 +123,9 @@
   <data name="CR_LT_PERMISSION_DENIED_ERR_MSG" xml:space="preserve">
     <value>User does not have permission to edit/update Patron Data or Contact information for a Credit/Credit Limited Player</value>
   </data>
+  <data name="EMAIL_PREFERRED_VALIDATION" xml:space="preserve">
+    <value>Changes cannot be saved without any other Email preferred selection.</value>
+  </data>
   <data name="ERROR_MESSAGE" xml:space="preserve">
     <value>Error while processing the request. Check logs for more detail.</value>
   </data>
@@ -192,6 +195,9 @@
   <data name="NEGATIVE_LIMIT_REACHED" xml:space="preserve">
     <value>Negative Limit for User has reached and Comp/Dcomp cannot be issued.</value>
   </data>
+  <data name="PHONE_PREFERRED_VALIDATION" xml:space="preserve">
+    <value>Changes cannot be saved without any other Phone preferred selection.</value>
+  </data>
   <data name="PLAYER_ACCOUNT_HEADER" xml:space="preserve">
     <value>Player Search</value>
   </data>
@@ -203,6 +209,12 @@
   </data>
   <data name="SECONDARY_AUTHORIZATION_MESSAGE" xml:space="preserve">
     <value>The Limit has been reached. Secondary authorized user credentials are required to proceed.</value>
+  </data>
+  <data name="SMS_PREFERRED_VALIDATION" xml:space="preserve">
+    <value>Changes cannot be saved without any other SMS preferred selection.</value>
+  </data>
+  <data name="SOCIAL_PREFERRED_VALIDATION" xml:space="preserve">
+    <value>Changes cannot be saved without any other Social preferred selection.</value>
   </data>
   <data name="SQL_MAX_DATE" xml:space="preserve">
     <value>12/31/9999 11:59:59 PM</value>
