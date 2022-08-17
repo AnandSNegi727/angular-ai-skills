@@ -19,10 +19,12 @@ using BUSINESS.DAL;
 using System.Drawing;
 using System.Web;
 using BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class DashBoardContactInformation : System.Web.UI.Page
+    public partial class DashBoardContactInformation : BasePage
     {
         #region Private Constants
         /// <summary>
@@ -32,27 +34,15 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The contact active tab
         /// </summary>
-        private const string CONTACT_ACTIVE_TAB = "ContactActiveTab";
-        /// <summary>
-        /// The playerid
-        /// </summary>
-        private const string PLAYERID = "PlayerId";
+        private const string CONTACT_ACTIVE_TAB = "ContactActiveTab";       
         /// <summary>
         /// Archived
         /// </summary>
-        private const string ARCHIVED = "ARCHIVED";
-        /// <summary>
-        /// The defaultprop
-        /// </summary>
-        private const string DEFAULT_PROP = "DefaultProp";
+        private const string ARCHIVED = "ARCHIVED";      
         /// <summary>
         /// The credit limited
         /// </summary>
-        private const string CREDIT_LIMITED = "IsCreditOrLimited";
-        /// <summary>
-        /// The deceased flag
-        /// </summary>
-        private const string DECEASED_FLAG = "Deceased";
+        private const string CREDIT_LIMITED = "IsCreditOrLimited";        
         /// <summary>
         /// The new flagtypename
         /// </summary>
@@ -74,6 +64,12 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         /// 
         private const string NotAllowedAccountStatus = "NotAllowedAccountStatus";
+        private const string CIAddressList = "CIAddressList";
+        private const string CHK_OPT = "chkOpt";
+        private const string Rbd_Preferred = "rdbPreferred";
+        private const string PHONE = "Phone";
+        private const string SOCIAL = "Social";
+        private const string SMS = "SMS";
         #endregion
 
         #region Variables & Objects
@@ -113,8 +109,8 @@ namespace ATI.Loyalty.WebApp
 
                 hdnEditContactPermission.Value = objGroupPermissionInfo.EDITCONTACTINFORMATION.ToString();
                 hdnEditInfoPermission.Value = objGroupPermissionInfo.EDITCREDITACCOUNT.ToString();
-                hdnIsCredit.Value = Convert.ToString(Session["IsCreditOrLimited"]);
-                Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session["PlayerId"]));
+                hdnIsCredit.Value = Convert.ToString(Session[CREDIT_LIMITED]);
+                Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session[GlobalConstants.PLAYERID]));
                 if (!IsPostBack)
                 {
                     if (_universalPlayerId != string.Empty)
@@ -155,7 +151,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindPlayerFlags()
         {
-            Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+            Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             string filter = "FlagTypeName = 'Deceased' OR FlagTypeName= 'Do Not Contact'";
             DataSet dsStatus = objPlayerStatusFlagsDAL.GetPlayerStatusFlagsList(playerId);
             dsStatus.Tables[0].DefaultView.RowFilter = filter;
@@ -170,10 +166,10 @@ namespace ATI.Loyalty.WebApp
                 bool isActive = Convert.ToBoolean(dtStatus.Rows[i]["Active"]);
                 chkPlayerStatus.Items[i].Selected = isActive;
 
-                if (chkPlayerStatus.Items[i].Text == DECEASED_FLAG)
+                if (chkPlayerStatus.Items[i].Text.Equals(NEW_FLAGTYPENAME, StringComparison.InvariantCultureIgnoreCase))
                 {
                     chkPlayerStatus.Items[i].Text = NEW_FLAGTYPENAME;
-                    Session["Deceased"] = isActive;
+                    Session[NEW_FLAGTYPENAME] = isActive;
                 }
             }
         }
@@ -184,23 +180,23 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                Session["CIAddressList"] = null;
-                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                Session[CIAddressList] = null;
+                Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
                 if (listPlayerAdd != null)
                 {
-                    Session["CIAddressList"] = listPlayerAdd;
+                    Session[CIAddressList] = listPlayerAdd;
                     wdgPhysicalAddress.ClearDataSource();
                     wdgPhysicalAddress.DataSource = listPlayerAdd;
                     wdgPhysicalAddress.DataBind();
 
                     foreach (GridRecord rec in wdgPhysicalAddress.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                         {
-                            var chkOptIn = (CheckBox)rec.Items[7].FindControl("chkOpt");
+                            var chkOptIn = (CheckBox)rec.Items[7].FindControl(CHK_OPT);
                             chkOptIn.Enabled = false;
-                            var chkPreferred = (RadioButton)rec.Items[8].FindControl("rdbPreferred");
+                            var chkPreferred = (RadioButton)rec.Items[8].FindControl(Rbd_Preferred);
                             chkPreferred.Enabled = false;
                             var chkBad = (CheckBox)rec.Items[9].FindControl("chkBad");
                             chkBad.Enabled = false;
@@ -221,7 +217,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -240,11 +236,11 @@ namespace ATI.Loyalty.WebApp
                     
                     foreach (GridRecord rec in WdgEmailAddress.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                         {
-                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
                             chkOptIn.Enabled = false;
-                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
                             chkPreferred.Enabled = false;
                         }
                     }
@@ -252,7 +248,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -271,11 +267,11 @@ namespace ATI.Loyalty.WebApp
 
                     foreach (GridRecord rec in wdgPhone.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                         {
-                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
                             chkOptIn.Enabled = false;
-                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
                             chkPreferred.Enabled = false;
                         }
                     }
@@ -283,7 +279,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -302,11 +298,11 @@ namespace ATI.Loyalty.WebApp
                     wdgSocial.DataBind();
                     foreach (GridRecord rec in wdgSocial.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                         {
-                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
                             chkOptIn.Enabled = false;
-                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
                             chkPreferred.Enabled = false;
                         }
                     }
@@ -314,7 +310,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -323,7 +319,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 Session["CISmsList"] = null;
-                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 List<ContactSMS> listPlayerSms = UpdateContactInformationDAL.getPlayerSMS(playerId, null);
                 if (listPlayerSms != null)
                 {
@@ -333,11 +329,11 @@ namespace ATI.Loyalty.WebApp
                     wdgSMS.DataBind();
                     foreach (GridRecord rec in wdgSMS.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                         {
-                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
                             chkOptIn.Enabled = false;
-                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
                             chkPreferred.Enabled = false;
                         }
                     }
@@ -345,7 +341,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -353,7 +349,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
                 List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
                 List<PlayerPhone> listPlayerPhone = UpdateContactInformationDAL.getPlayerPhone(_universalPlayerId);
@@ -439,7 +435,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "BindPerferedontactInfo", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -571,7 +567,7 @@ namespace ATI.Loyalty.WebApp
 
         private void ValidateCreditCrLimitedPermissions()
         {
-            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                 btnSave.Enabled = false;
                 btnEdit.Enabled = false;
@@ -586,7 +582,7 @@ namespace ATI.Loyalty.WebApp
 
                 chkPlayerStatus.Enabled = false;
 
-                lblCrLtMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
+                lblCrLtMsg.Visible = Convert.ToBoolean(Session[CREDIT_LIMITED]);
 
                 if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
                     lblCrLtMsg.Text = Resource.CrLtPermissionDeniedErrMsg;
@@ -662,19 +658,19 @@ namespace ATI.Loyalty.WebApp
                     DataSet ds = null;
                     objPlayerStatusFlags.FlagTypeID = Convert.ToInt64(li.Value);
                     objPlayerStatusFlags.Active = li.Selected;
-                    objPlayerStatusFlags.PlayerId = Convert.ToInt64(Session[PLAYERID].ToString());
+                    objPlayerStatusFlags.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
                     objPlayerStatusFlags.CreatedBy = _objSessionInfo.LoginName;
                     objPlayerStatusFlags.userId = _objSessionInfo.LoginName;
                     objPlayerStatusFlags.authorizerID = _objSessionInfo.LoginName;
-                    objPlayerStatusFlags.sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
+                    objPlayerStatusFlags.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     objPlayerStatusFlagsDAL.UpdatePlayerStatusFlags(objPlayerStatusFlags);
                     if (li.Text == NEW_FLAGTYPENAME && li.Selected && !isPlayerDeceased)
                     {
-                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), true, _objSessionInfo.LoginName);
+                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), true, _objSessionInfo.LoginName);
                     }
                     else if (li.Text == NEW_FLAGTYPENAME && !li.Selected && isPlayerDeceased)
                     {
-                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), false, _objSessionInfo.LoginName);
+                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), false, _objSessionInfo.LoginName);
                     }
                     if(ds != null && ds.Tables.Count >0 && ds.Tables[0].Rows.Count >0)
                     {
@@ -690,9 +686,9 @@ namespace ATI.Loyalty.WebApp
                     foreach (GridRecord rec in wdgPhysicalAddress.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[7].FindControl("chkOpt");
+                        var chkOpt = (CheckBox)rec.Items[7].FindControl(CHK_OPT);
                         var chkBad = (CheckBox)rec.Items[9].FindControl("chkBad");
-                        var rdbPreferred = (RadioButton)rec.Items[8].FindControl("rdbPreferred"); //
+                        var rdbPreferred = (RadioButton)rec.Items[8].FindControl(Rbd_Preferred); //
                         var isTemp = (HiddenField)rec.Items[8].FindControl("hdnIsTempAddress");
                         var objPlayerAddress = new PlayerAddress
                         {
@@ -704,9 +700,9 @@ namespace ATI.Loyalty.WebApp
                             Active = true,
                             OptIn = chkOpt.Checked,
                             GlobalPrefrence = null,
-                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
+                            PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
                             IsTempAddress = Convert.ToBoolean(isTemp.Value),
-                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
+                            sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
@@ -732,8 +728,8 @@ namespace ATI.Loyalty.WebApp
                     foreach (GridRecord rec in WdgEmailAddress.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
 
                         var objPlayerEmail = new PlayerEmail
                         {
@@ -744,8 +740,8 @@ namespace ATI.Loyalty.WebApp
                             Active = true,
                             OptIn = chkOpt.Checked,
                             GlobalPrefrence = null,
-                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
-                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
+                            PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
+                            sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
@@ -772,8 +768,8 @@ namespace ATI.Loyalty.WebApp
                     foreach (GridRecord rec in wdgPhone.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
 
                         var objPlayerPhone = new PlayerPhone
                         {
@@ -784,8 +780,8 @@ namespace ATI.Loyalty.WebApp
                             OptIn = chkOpt.Checked,
                             Active = true,
                             GlobalPrefrence = null,
-                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
-                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
+                            PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
+                            sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
@@ -812,8 +808,8 @@ namespace ATI.Loyalty.WebApp
                     foreach (GridRecord rec in wdgSocial.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
                         var objContactSocial = new ContactSocial
                         {
                             PlayerSocialID = Convert.ToInt64(value),
@@ -823,7 +819,7 @@ namespace ATI.Loyalty.WebApp
                             Status = true,
                             OptIn = chkOpt.Checked,
                             GlobalPreferences = null,
-                            PlayerID = Convert.ToInt64(Session[PLAYERID].ToString()),
+                            PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
                         };
                         if (rdbPreferred.Checked && !chkOpt.Checked)
                         {
@@ -847,8 +843,8 @@ namespace ATI.Loyalty.WebApp
                     foreach (GridRecord rec in wdgSMS.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
                         var objContactSMS = new ContactSMS
                         {
                             PlayerSMSID = Convert.ToInt64(value),
@@ -858,7 +854,7 @@ namespace ATI.Loyalty.WebApp
                             OptIn = chkOpt.Checked,
                             Status = true,
                             GlobalPreferences = null,
-                            PlayerID = Convert.ToInt64(Session[PLAYERID].ToString())
+                            PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString())
                         };
                         if (rdbPreferred.Checked && !chkOpt.Checked)
                         {
@@ -874,7 +870,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 #endregion
 
-                SyncPlayerAfterUpdate(Convert.ToInt64(Session[PLAYERID].ToString()), _universalPlayerId);
+                SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
                 
                 BindPerferedContactInfo();
                 BindPlayerFlags();
@@ -893,7 +889,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnSave_OnClick", GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -914,14 +910,14 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("SyncPlayer", "UpdateContactInformation_PopUP", ex.Message);
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                     }
                 }
                 ).Start();
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ForceUpdate", "EnrollNewPlayer", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -930,7 +926,7 @@ namespace ATI.Loyalty.WebApp
             BindPerferedContactInfo();
             BindPlayerFlags();
             pnlTabSection.Visible = false;
-            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                 optPhysicalAddress.Enabled = false;
             }
@@ -944,7 +940,7 @@ namespace ATI.Loyalty.WebApp
             bool isDeceased = false;
             foreach (ListItem li in chkPlayerStatus.Items)
             {
-                if (li.Text.ToUpper().Contains("DECEASED") && li.Selected)
+                if (li.Text.ToUpper().Contains(NEW_FLAGTYPENAME) && li.Selected)
                 {
                     isDeceased = true;
                 }
@@ -965,7 +961,7 @@ namespace ATI.Loyalty.WebApp
 
             if (result.Name == "optPhysicalAddress")
             {
-                PlayerAddress lstPlayerAddress = EnrollmentDAL.GetAddress(Convert.ToInt64(Session["PlayerId"].ToString()), Convert.ToInt64(result.ID)).FirstOrDefault(x => x.ID == Convert.ToInt64(result.ID));
+                PlayerAddress lstPlayerAddress = EnrollmentDAL.GetAddress(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), Convert.ToInt64(result.ID)).FirstOrDefault(x => x.ID == Convert.ToInt64(result.ID));
                 bool isTemporary = false;
                 if (lstPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && lstPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
                     isTemporary = true;
@@ -981,8 +977,8 @@ namespace ATI.Loyalty.WebApp
                     Active = true,
                     OptIn = lstPlayerAddress.OptIn,
                     IsTempAddress = isTemporary,
-                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
-                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                    PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                     userId = _objSessionInfo.LoginName,
                     authorizerID = null
                 };
@@ -990,7 +986,7 @@ namespace ATI.Loyalty.WebApp
             }
             else if (result.Name == "optEmailAddress")
             {
-                var emailAddress = EnrollmentDAL.GetEmail(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var emailAddress = EnrollmentDAL.GetEmail(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
                 var objPlayerEmail = new PlayerEmail
                 {
                     ID = Convert.ToInt64(result.ID),
@@ -1000,8 +996,8 @@ namespace ATI.Loyalty.WebApp
                     UpdatedDate = DateTime.Now,
                     Active = true,
                     OptIn = emailAddress.OptIn,
-                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
-                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                    PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                     userId = _objSessionInfo.LoginName,
                     authorizerID = null
                 };
@@ -1009,7 +1005,7 @@ namespace ATI.Loyalty.WebApp
             }
             else if (result.Name == "optPhone")
             {
-                var playerPhone = EnrollmentDAL.GetPhone(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var playerPhone = EnrollmentDAL.GetPhone(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
                 var objPlayerPhone = new PlayerPhone
                 {
                     ID = Convert.ToInt64(result.ID),
@@ -1019,8 +1015,8 @@ namespace ATI.Loyalty.WebApp
                     UpdatedDate = DateTime.Now,
                     Active = true,
                     OptIn = playerPhone.OptIn,
-                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
-                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                    PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                     userId = _objSessionInfo.LoginName,
                     authorizerID = null
                 };
@@ -1028,7 +1024,7 @@ namespace ATI.Loyalty.WebApp
             }
             else if (result.Name == "optSocial")
             {
-                var playerSocial = EnrollmentDAL.GetSocial(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var playerSocial = EnrollmentDAL.GetSocial(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
                 var objContactSocial = new ContactSocial
                 {
                     PlayerSocialID = Convert.ToInt64(result.ID),
@@ -1038,13 +1034,13 @@ namespace ATI.Loyalty.WebApp
                     UpdatedDate = DateTime.Now,
                     Status = true,
                     OptIn = playerSocial.OptIn,
-                    PlayerID = Convert.ToInt64(Session["PlayerId"].ToString()),
+                    PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
                 };
                 UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
             }
             else if (result.Name == "optSMS")
             {
-                var playerSms = EnrollmentDAL.GetSms(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var playerSms = EnrollmentDAL.GetSms(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
                 var objContactSms = new ContactSMS
                 {
                     PlayerSMSID = Convert.ToInt64(result.ID),
@@ -1054,13 +1050,13 @@ namespace ATI.Loyalty.WebApp
                     UpdatedDate = DateTime.Now,
                     Status = true,
                     OptIn = playerSms.OptIn,
-                    PlayerID = Convert.ToInt64(Session["PlayerId"].ToString()),
+                    PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
                 };
                 UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSms);
             }
 
-            SyncPlayerAfterUpdate(Convert.ToInt64(Session[PLAYERID].ToString()), _universalPlayerId);
-            SetMessage("Contact preference updated successfully", true);            
+            SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
+            SetMessage(Localize("CONTACT_UPDATE_MSG"), true);            
         }
 
         
@@ -1071,15 +1067,15 @@ namespace ATI.Loyalty.WebApp
             {
                 _objSessionInfoPage = (SessionInfo)Session["UserSessionData"];
             }
-            if (pnlEmailAddress.Visible == true && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            if (pnlEmailAddress.Visible && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = WdgEmailAddress.Behaviors.Selection.SelectedRows[0];
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id, "Email"))
+                if (IsAnyOtherPreferred(id,GlobalConstants.EMAIL))
                 {
-                    SetMessage("Changes cannot be saved without any other email preferred selection.", false);                    
+                    SetMessage(Localize("EMAIL_PREFERRED_VALIDATION"), false);                    
                 }
                 else
                 {
@@ -1087,28 +1083,28 @@ namespace ATI.Loyalty.WebApp
                     {
                         ID = id,
                         Active = false,
-                        sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                        sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                         userId = _objSessionInfoPage.LoginName,
                         authorizerID = null
                     });
-                    SetMessage("Email deleted successfully.", true);
+                    SetMessage(Localize("EMAIL_DEL_MSG"), true);
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
                     btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnEdit.Enabled = false;
-                    SyncPlayerAfterUpdate(Convert.ToInt64(Session["PlayerId"].ToString()), _universalPlayerId);
+                    SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
                 }
             }
-            else if (pnlPhone.Visible == true && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
+            else if (pnlPhone.Visible && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgPhone.Behaviors.Selection.SelectedRows[0];
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id, "Phone"))
+                if (IsAnyOtherPreferred(id, PHONE))
                 {
-                    SetMessage("Changes cannot be saved without any other phone preferred selection.", false);                    
+                    SetMessage( Localize("PHONE_PREFERRED_VALIDATION"), false);                    
                 }
                 else
                 {
@@ -1116,28 +1112,28 @@ namespace ATI.Loyalty.WebApp
                     {
                         ID = id,
                         Active = false,
-                        sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                        sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
                         userId = _objSessionInfoPage.LoginName,
                         authorizerID = null
                     });
-                    SetMessage("Phone deleted successfully", true);                    
+                    SetMessage(Localize("PHONE_DEL_MSG"), true);                    
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
                     btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnEdit.Enabled = false;
-                    SyncPlayerAfterUpdate(Convert.ToInt64(Session["PlayerId"].ToString()), _universalPlayerId);
+                    SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
                 }
             }
-            else if (pnlSocial.Visible == true && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
+            else if (pnlSocial.Visible && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgSocial.Behaviors.Selection.SelectedRows[0];
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id, "Social"))
+                if (IsAnyOtherPreferred(id, SOCIAL))
                 {
-                    SetMessage("Changes cannot be saved without any other social preferred selection.", false);
+                    SetMessage(Localize("SOCIAL_PREFERRED_VALIDATION"), false);
                 }
                 else
                 {
@@ -1146,7 +1142,7 @@ namespace ATI.Loyalty.WebApp
                         PlayerSocialID = id,
                         Status = false                        
                     });
-                    SetMessage("Social deleted successfully", true);
+                    SetMessage(Localize("SOCIAL_DEL_MSG"), true);
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
                     btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
@@ -1154,15 +1150,15 @@ namespace ATI.Loyalty.WebApp
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);
                 }
             }
-            else if (pnlSMS.Visible == true && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
+            else if (pnlSMS.Visible && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgSMS.Behaviors.Selection.SelectedRows[0];
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id, "SMS"))
+                if (IsAnyOtherPreferred(id, SMS))
                 {
-                    SetMessage("Changes cannot be saved without any other SMS preferred selection.", false);
+                    SetMessage(Localize("SMS_PREFERRED_VALIDATION"), false);
                 }
                 else
                 {
@@ -1171,7 +1167,7 @@ namespace ATI.Loyalty.WebApp
                         PlayerSMSID = id,
                         Status = false
                     });
-                    SetMessage("SMS deleted successfully", true);
+                    SetMessage(Localize("SMS_DEL_MSG"), true);
                     btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     btnDelete.Enabled = false;
                     btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
@@ -1183,7 +1179,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void wdgPhysicalAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
-            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                 ValidateCreditCrLimitedPermissions();
                 return;
@@ -1193,7 +1189,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void WdgEmailAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
-            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                ValidateCreditCrLimitedPermissions();
                 return;
@@ -1206,7 +1202,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void wdgPhone_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
-            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                 ValidateCreditCrLimitedPermissions();
                 return;
@@ -1218,7 +1214,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void wdgSocial_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
-            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                 ValidateCreditCrLimitedPermissions();
                 return;
@@ -1228,7 +1224,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void wdgSMS_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
-            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                 ValidateCreditCrLimitedPermissions();
                 return;
@@ -1239,7 +1235,7 @@ namespace ATI.Loyalty.WebApp
         private bool IsAnyOtherPreferred(long playerTypeID, string inputType)
         {
             bool result = false;
-            if (inputType == "Email")
+            if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)Session["CIEmailList"];
                 if (lstPlayerEmailCI.Count > 0)
@@ -1251,7 +1247,8 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
-            else if (inputType == "Phone")
+            else if (inputType.Equals(PHONE, StringComparison.InvariantCultureIgnoreCase))
+
             {
                 List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)Session["CIPhoneList"];
                 if (lstPlayerPhoneCI.Count > 0)
@@ -1263,7 +1260,7 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
-            else if (inputType == "Social")
+            else if (inputType.Equals(SOCIAL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)Session["CISocialList"];
                 if (lstPlayerSocialCI.Count > 0)
@@ -1275,7 +1272,7 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
-            else if (inputType == "SMS")
+            else if (inputType.Equals(SMS, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)Session["CISmsList"];
                 if (lstPlayerSMSCI.Count > 0)
@@ -1319,7 +1316,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("lnkEditEnroll_Click", "PlayerDashBoard", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -1333,7 +1330,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    playerID = Convert.ToInt64(Session["PlayerId"].ToString());
+                    playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
                     PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
                     DataTable dtPlayerArchivalStatus = null;
                     dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(playerID);
