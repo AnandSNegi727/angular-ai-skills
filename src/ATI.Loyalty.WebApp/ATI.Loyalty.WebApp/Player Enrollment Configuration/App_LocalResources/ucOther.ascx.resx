@@ -147,6 +147,9 @@
   <data name="MaxAndDefaultCardValidation" xml:space="preserve">
     <value>Maximum # of Active Cards can't be less than Default # of cards</value>
   </data>
+  <data name="MaxCardZeroValidation" xml:space="preserve">
+    <value>Maximum # of Active Cards can't be 0</value>
+  </data>
   <data name="MaximumActiveCards" xml:space="preserve">
     <value>Maximum # of Active Cards</value>
   </data>
