@@ -123,6 +123,12 @@
   <data name="DefaultCardsValidation" xml:space="preserve">
     <value>Please provide Default # of cards</value>
   </data>
+  <data name="DefaultCardValidation" xml:space="preserve">
+    <value>Please provide Default # of cards</value>
+  </data>
+  <data name="DefaultCardZeroValidation" xml:space="preserve">
+    <value>Default # of cards can't be 0</value>
+  </data>
   <data name="DefaultOptIn" xml:space="preserve">
     <value>Default Opt In</value>
   </data>
@@ -164,6 +170,9 @@
   </data>
   <data name="PrintCardOption2" xml:space="preserve">
     <value>Option 2: Prompt for user defined # of cards to print when Enroll &amp; Print button selected</value>
+  </data>
+  <data name="PrintCardOptionValidation" xml:space="preserve">
+    <value>Please select any option for print card</value>
   </data>
   <data name="Required" xml:space="preserve">
     <value>Required</value>
