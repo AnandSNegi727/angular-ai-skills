@@ -49,7 +49,7 @@
             selectAllText: '<%= Localize("SELECT_ALL") %>'
         });
         
-       
+        $('.lstPropertyTrip-class').unbind('click');
         $('.lstPropertyTrip-class').click(function (e) {
             ShowHideRatingDropdown(false);
             if (hidePropertyDropdown == false) {       
@@ -62,8 +62,9 @@
             }
         })
 
+        $('.lstRatingType-class').unbind('click');
         $('.lstRatingType-class').click(function (e) {
-            ShowHidePropertyDropdown(false);
+            ShowHidePropertyDropdown(false);           
             if (hideRatingDropdown == false) {
                 ShowHideRatingDropdown(true);
                 e.stopPropagation();

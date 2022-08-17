@@ -562,7 +562,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 0; i < PropertyCodesArr.Length; i++)
                     {
-                        if (i == 2)
+                        if (i == 4)
                         {
                             if (stringBuilder.Length > 0)
                             {
