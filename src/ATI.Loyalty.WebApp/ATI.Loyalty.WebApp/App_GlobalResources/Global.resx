@@ -454,7 +454,4 @@
   <data name="PropertyText" xml:space="preserve">
     <value>Property</value>
   </data>
-	<data name="NoPermissionToView" xml:space="preserve">
-		<value>User does not have permission to view this page.</value>
-	</data>
 </root>
