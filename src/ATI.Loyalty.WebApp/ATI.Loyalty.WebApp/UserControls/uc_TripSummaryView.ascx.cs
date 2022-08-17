@@ -337,11 +337,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     var PropertyGroupIds = GetSelectedPropertyGroupIds();
                     if (PropertyGroupIds.Count == 0)
-                        PropertyGroupIds = GetSelectedPropertyGroupIds(true);
+                        PropertyGroupIds = GetSelectedPropertyGroupIds(IncludeAllPropertyGroupIds : true);
 
                     var RatingTypes = GetSelectedRatingTypes();
                     if(RatingTypes.Count == 0)
-                        RatingTypes = GetSelectedRatingTypes(true);
+                        RatingTypes = GetSelectedRatingTypes(IncludeAllRatingTypes : true);
 
                     Session[AppConstants.TRIP_SELECTED_PROPERTIES] = PropertyGroupIds;
                     Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = RatingTypes;
@@ -353,12 +353,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private List<long> GetSelectedPropertyGroupIds(bool GetAllPropertyGroupIds = false)
+        private List<long> GetSelectedPropertyGroupIds(bool IncludeAllPropertyGroupIds = false)
         {
             List<long> propertyGroupIds = new List<long>();
             foreach (ListItem item in lstPropertyTrip.Items)
             {
-                if ((item.Selected || GetAllPropertyGroupIds) && long.TryParse(item.Value, out long pgroupId))
+                if ((item.Selected || IncludeAllPropertyGroupIds) && long.TryParse(item.Value, out long pgroupId))
                 {
                     propertyGroupIds.Add(pgroupId);
                 }
@@ -1375,11 +1375,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             var Properties = GetSelectedProperties();
             if (Properties.Count == 0)
-                Properties = GetSelectedProperties(GetAllProperties : true);
+                Properties = GetSelectedProperties(IncludeAllProperties : true);
 
             var RatingTypes = GetSelectedRatingTypes();
             if(RatingTypes.Count == 0)
-                RatingTypes = GetSelectedRatingTypes(GetAllRatingTypes : true);
+                RatingTypes = GetSelectedRatingTypes(IncludeAllRatingTypes : true);
 
             return new TripDataSearchOption()
             {
@@ -1394,12 +1394,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             };
         }
 
-        private List<Property> GetSelectedProperties(bool GetAllProperties = false)
+        private List<Property> GetSelectedProperties(bool IncludeAllProperties = false)
         {
             List<Property> selectedProperties = new List<Property>();            
             foreach (ListItem item in lstPropertyTrip.Items)
             {
-                if ((item.Selected || GetAllProperties) && long.TryParse(item.Value, out long pgroupId))
+                if ((item.Selected || IncludeAllProperties) && long.TryParse(item.Value, out long pgroupId))
                 {
                     var propertyGroup = PropertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
 
@@ -1416,16 +1416,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             return selectedProperties;
         }        
 
-        private List<RatingType> GetSelectedRatingTypes(bool GetAllRatingTypes = false)
+        private List<RatingType> GetSelectedRatingTypes(bool IncludeAllRatingTypes = false)
         {
             List<RatingType> selectedRatingTypes = new List<RatingType>();
-            var ratingsSelected = lstRatingType.Items.Cast<ListItem>().Where(item => item.Selected || GetAllRatingTypes).Count();
+            var ratingsSelected = lstRatingType.Items.Cast<ListItem>().Where(item => item.Selected || IncludeAllRatingTypes).Count();
 
             if (ratingsSelected > 0)
             {
                 foreach (ListItem item in lstRatingType.Items)
                 {
-                    if (item.Selected || GetAllRatingTypes)
+                    if (item.Selected || IncludeAllRatingTypes)
                     {
                         RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt32(item.Value), RatingTypeName = item.Text };
                         selectedRatingTypes.Add(ratingIds);
