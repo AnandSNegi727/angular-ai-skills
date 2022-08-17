@@ -135,7 +135,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     BindRatingTypes();
                     BindPropertyGroup();
                     SetSelectedPropertyAndRatingType();
-                    if (IsValidSearch()) { PlayerTripSummaryViewGrid(); }
+                    PlayerTripSummaryViewGrid(); 
                 }
             }
         }
@@ -335,8 +335,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                             gridViewRow.Cells[i].Controls.Add(hpc);
                         }
                     }
-                    Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
-                    Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
+                    var PropertyGroupIds = GetSelectedPropertyGroupIds();
+                    if (PropertyGroupIds.Count == 0)
+                        PropertyGroupIds = GetSelectedPropertyGroupIds(true);
+
+                    var RatingTypes = GetSelectedRatingTypes();
+                    if(RatingTypes.Count == 0)
+                        RatingTypes = GetSelectedRatingTypes(true);
+
+                    Session[AppConstants.TRIP_SELECTED_PROPERTIES] = PropertyGroupIds;
+                    Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = RatingTypes;
                 }
             }
             catch (Exception ex)
@@ -345,12 +353,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private List<long> GetSelectedPropertyGroupIds()
+        private List<long> GetSelectedPropertyGroupIds(bool GetAllPropertyGroupIds = false)
         {
             List<long> propertyGroupIds = new List<long>();
             foreach (ListItem item in lstPropertyTrip.Items)
             {
-                if (item.Selected && long.TryParse(item.Value, out long pgroupId))
+                if ((item.Selected || GetAllPropertyGroupIds) && long.TryParse(item.Value, out long pgroupId))
                 {
                     propertyGroupIds.Add(pgroupId);
                 }
@@ -1365,6 +1373,14 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private TripDataSearchOption GetTripSearchOption(DateTime fromDate, DateTime toDate)
         {
+            var Properties = GetSelectedProperties();
+            if (Properties.Count == 0)
+                Properties = GetSelectedProperties(GetAllProperties : true);
+
+            var RatingTypes = GetSelectedRatingTypes();
+            if(RatingTypes.Count == 0)
+                RatingTypes = GetSelectedRatingTypes(GetAllRatingTypes : true);
+
             return new TripDataSearchOption()
             {
                 PlayerID = PlayerID,
@@ -1372,18 +1388,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                 FromDate = fromDate,
                 ToDate = toDate.AddDays(1),
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
-                Properties = GetSelectedProperties(),
+                Properties = Properties,
                 TripDataPoints = GetSelectedDataPoints(),
-                RatingTypes = GetSelectedRatingTypes()
+                RatingTypes = RatingTypes
             };
         }
 
-        private List<Property> GetSelectedProperties()
+        private List<Property> GetSelectedProperties(bool GetAllProperties = false)
         {
-            List<Property> selectedProperties = new List<Property>();
+            List<Property> selectedProperties = new List<Property>();            
             foreach (ListItem item in lstPropertyTrip.Items)
             {
-                if (item.Selected && long.TryParse(item.Value, out long pgroupId))
+                if ((item.Selected || GetAllProperties) && long.TryParse(item.Value, out long pgroupId))
                 {
                     var propertyGroup = PropertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
 
@@ -1398,18 +1414,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
             }
             return selectedProperties;
-        }
+        }        
 
-        private List<RatingType> GetSelectedRatingTypes()
+        private List<RatingType> GetSelectedRatingTypes(bool GetAllRatingTypes = false)
         {
             List<RatingType> selectedRatingTypes = new List<RatingType>();
-            var ratingsSelected = lstRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+            var ratingsSelected = lstRatingType.Items.Cast<ListItem>().Where(item => item.Selected || GetAllRatingTypes).Count();
 
             if (ratingsSelected > 0)
             {
                 foreach (ListItem item in lstRatingType.Items)
                 {
-                    if (item.Selected)
+                    if (item.Selected || GetAllRatingTypes)
                     {
                         RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt32(item.Value), RatingTypeName = item.Text };
                         selectedRatingTypes.Add(ratingIds);
@@ -1504,55 +1520,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnTripSummarySearch_Click(object sender, EventArgs e)
         {
-            if (IsValidSearch())
-            {
-                PlayerTripSummaryViewGrid(isCustomSearch: true);
-            }
-            else
-            {
-                ReapplyDynamicControlsOnGrid();
-            }
+            PlayerTripSummaryViewGrid(isCustomSearch: true);
             updPlayerTripSummary.UpdateMode = UpdatePanelUpdateMode.Conditional;
             updPlayerTripSummary.Update();
-        }
-
-        private void ReapplyDynamicControlsOnGrid()
-        {
-            try
-            {
-                foreach (GridViewRow row in gvTripList.Rows)
-                {
-                    string dataPointName = row.Cells[1].Text;
-                    ExpandableCollapsableTotals(PlayerTripSummaryDataTable, row, dataPointName);
-                    AddHyperlinks(row, dataPointName);
-                }
-            }
-            catch (Exception ex)
-            {
-                CommonShared.LoggingManager.WriteError(ex.ToString());
-            }
-        }
-
-        private bool IsValidSearch()
-        {
-            bool isValid = true;
-            lblMessage.Text = string.Empty;
-            var properties = GetSelectedProperties();
-            var ratingTypes = GetSelectedRatingTypes();
-
-            if (ratingTypes.IsNullOrEmpty())
-            {
-                isValid = false;
-                lblMessage.Text = Localize("NO_RATING_SELECTED_MSG");
-            }
-            else if (properties.IsNullOrEmpty())
-            {
-                isValid = false;
-                lblMessage.Text = Localize("NO_PROPERTY_SELECTED_MSG");
-            }
-
-            return isValid;
-        }
+        }           
 
         #endregion 
 
