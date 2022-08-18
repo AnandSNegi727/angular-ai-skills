@@ -335,16 +335,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                             gridViewRow.Cells[i].Controls.Add(hpc);
                         }
                     }
-                    var PropertyGroupIds = GetSelectedPropertyGroupIds();
-                    if (PropertyGroupIds.Count == 0)
-                        PropertyGroupIds = GetSelectedPropertyGroupIds(IncludeAllPropertyGroupIds : true);
 
-                    var RatingTypes = GetSelectedRatingTypes();
-                    if(RatingTypes.Count == 0)
-                        RatingTypes = GetSelectedRatingTypes(IncludeAllRatingTypes : true);
+                    var selectedPropertyGroupIds = GetSelectedPropertyGroupIds();
+                    if (selectedPropertyGroupIds.Count == 0)
+                        selectedPropertyGroupIds = GetSelectedPropertyGroupIds(includeAllPropertyGroupIds : true);
 
-                    Session[AppConstants.TRIP_SELECTED_PROPERTIES] = PropertyGroupIds;
-                    Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = RatingTypes;
+                    var selectedRatingTypes = GetSelectedRatingTypes();
+                    if(selectedRatingTypes.Count == 0)
+                        selectedRatingTypes = GetSelectedRatingTypes(includeAllRatingTypes : true);
+
+                    Session[AppConstants.TRIP_SELECTED_PROPERTIES] = selectedPropertyGroupIds;
+                    Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = selectedRatingTypes;
                 }
             }
             catch (Exception ex)
@@ -353,12 +354,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private List<long> GetSelectedPropertyGroupIds(bool IncludeAllPropertyGroupIds = false)
+        private List<long> GetSelectedPropertyGroupIds(bool includeAllPropertyGroupIds = false)
         {
             List<long> propertyGroupIds = new List<long>();
             foreach (ListItem item in lstPropertyTrip.Items)
             {
-                if ((item.Selected || IncludeAllPropertyGroupIds) && long.TryParse(item.Value, out long pgroupId))
+                if ((item.Selected || includeAllPropertyGroupIds) && long.TryParse(item.Value, out long pgroupId))
                 {
                     propertyGroupIds.Add(pgroupId);
                 }
@@ -1373,13 +1374,13 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private TripDataSearchOption GetTripSearchOption(DateTime fromDate, DateTime toDate)
         {
-            var Properties = GetSelectedProperties();
-            if (Properties.Count == 0)
-                Properties = GetSelectedProperties(IncludeAllProperties : true);
+            var selectedProperties = GetSelectedProperties();
+            if (selectedProperties.Count == 0)
+                selectedProperties = GetSelectedProperties(includeAllProperties : true);
 
-            var RatingTypes = GetSelectedRatingTypes();
-            if(RatingTypes.Count == 0)
-                RatingTypes = GetSelectedRatingTypes(IncludeAllRatingTypes : true);
+            var selectedRatingTypes = GetSelectedRatingTypes();
+            if(selectedRatingTypes.Count == 0)
+                selectedRatingTypes = GetSelectedRatingTypes(includeAllRatingTypes : true);
 
             return new TripDataSearchOption()
             {
@@ -1388,18 +1389,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                 FromDate = fromDate,
                 ToDate = toDate.AddDays(1),
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
-                Properties = Properties,
+                Properties = selectedProperties,
                 TripDataPoints = GetSelectedDataPoints(),
-                RatingTypes = RatingTypes
+                RatingTypes = selectedRatingTypes
             };
         }
 
-        private List<Property> GetSelectedProperties(bool IncludeAllProperties = false)
+        private List<Property> GetSelectedProperties(bool includeAllProperties = false)
         {
             List<Property> selectedProperties = new List<Property>();            
             foreach (ListItem item in lstPropertyTrip.Items)
             {
-                if ((item.Selected || IncludeAllProperties) && long.TryParse(item.Value, out long pgroupId))
+                if ((item.Selected || includeAllProperties) && long.TryParse(item.Value, out long pgroupId))
                 {
                     var propertyGroup = PropertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
 
@@ -1416,16 +1417,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             return selectedProperties;
         }        
 
-        private List<RatingType> GetSelectedRatingTypes(bool IncludeAllRatingTypes = false)
+        private List<RatingType> GetSelectedRatingTypes(bool includeAllRatingTypes = false)
         {
             List<RatingType> selectedRatingTypes = new List<RatingType>();
-            var ratingsSelected = lstRatingType.Items.Cast<ListItem>().Where(item => item.Selected || IncludeAllRatingTypes).Count();
+            var ratingsSelected = lstRatingType.Items.Cast<ListItem>().Where(item => item.Selected || includeAllRatingTypes).Count();
 
             if (ratingsSelected > 0)
             {
                 foreach (ListItem item in lstRatingType.Items)
                 {
-                    if (item.Selected || IncludeAllRatingTypes)
+                    if (item.Selected || includeAllRatingTypes)
                     {
                         RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt32(item.Value), RatingTypeName = item.Text };
                         selectedRatingTypes.Add(ratingIds);

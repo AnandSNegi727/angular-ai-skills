@@ -414,13 +414,13 @@ namespace ATI.Loyalty.WebApp
             int.TryParse(txtTripPeriodValue.Text, out int value);
             (fromDate, toDate) = GetDateRange(ddldbTripsDateRange.SelectedItem.Text, value);
 
-            var Properties = GetPropertySelection();
-            if (Properties.Count == 0)
-                Properties = GetPropertySelection(IncludeAllProperties: true);
+            var selectedProperties = GetPropertySelection();
+            if (selectedProperties.Count == 0)
+                selectedProperties = GetPropertySelection(includeAllProperties: true);
 
-            var RatingTypes = GetTripDetailRatingTypes();
-            if (RatingTypes.Count == 0)
-                RatingTypes = GetTripDetailRatingTypes(IncludeAllRatingTypes: true);
+            var selectedRatingTypes = GetTripDetailRatingTypes();
+            if (selectedRatingTypes.Count == 0)
+                selectedRatingTypes = GetTripDetailRatingTypes(includeAllRatingTypes: true);
 
             return new TripDataSearchOption()
             {
@@ -429,18 +429,18 @@ namespace ATI.Loyalty.WebApp
                 FromDate = fromDate,
                 ToDate = toDate.AddDays(1),
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
-                Properties = Properties,
+                Properties = selectedProperties,
                 TripDataPoints = GetTripDetailDataPoints(),
-                RatingTypes = RatingTypes
+                RatingTypes = selectedRatingTypes
             };
         }
 
-        private List<RatingType> GetTripDetailRatingTypes(bool IncludeAllRatingTypes = false)
+        private List<RatingType> GetTripDetailRatingTypes(bool includeAllRatingTypes = false)
         {
             List<RatingType> ratingTypes = new List<RatingType>();
             foreach (ListItem item in ddlTripRatingType.Items)
             {
-                if ((item.Selected || IncludeAllRatingTypes) && long.TryParse(item.Value, out long raingTypeId))
+                if ((item.Selected || includeAllRatingTypes) && long.TryParse(item.Value, out long raingTypeId))
                 {
                     ratingTypes.Add(new RatingType() { RatingTypeID = raingTypeId });
                 }
@@ -466,12 +466,12 @@ namespace ATI.Loyalty.WebApp
             return dataPoints;
         }
 
-        private List<Property> GetPropertySelection(bool IncludeAllProperties = false)
+        private List<Property> GetPropertySelection(bool includeAllProperties = false)
         {
             List<Property> propertyList = new List<Property>();
             foreach (ListItem item in ddlProperty.Items)
             {
-                if ((item.Selected || IncludeAllProperties) && long.TryParse(item.Value, out long pgroupId))
+                if ((item.Selected || includeAllProperties) && long.TryParse(item.Value, out long pgroupId))
                 {
                     var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
                     if (!propertyList.Any(p => p.PropertyGroupId.Equals(propertyGroup.TransactionPropertyGroupID)))
