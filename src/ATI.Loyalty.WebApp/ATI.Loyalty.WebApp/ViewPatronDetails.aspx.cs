@@ -640,6 +640,7 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.SourcePropertyId = defaultPropertyID;
                 ITimeZoneWrapper _timeZoneWrapper = new TimeZoneWrapper();
                 patronOffer.GamingDate = _timeZoneWrapper.GetPropertyGamingDate(patronOffer.SourcePropertyId.Value, DateTimeOffset.Now);
+                patronOffer.AssignmentSource = "EventBlock";
             }
             return patronOffer;
         }

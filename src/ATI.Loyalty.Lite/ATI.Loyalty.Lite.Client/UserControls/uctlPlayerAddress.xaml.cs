@@ -279,8 +279,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bool isRequiredCheck = enrollmentTypeField != null && enrollmentTypeField.IsRequired;
                 List<ATI.Loyalty.Lite.Entity.AddressType> address = App.AddressType;
                 var addressMasterTypeId = address.FirstOrDefault(item => item.AddressTypeID == Convert.ToInt64(TypeComboBox.SelectedValue));
-                string[] poBoxMasterId = App.OtherCriteria.POBox.Split(',');
-                if (addressMasterTypeId != null)
+                string[] poBoxMasterId = App.OtherCriteria.POBox?.Split(',');
+                if (addressMasterTypeId != null && poBoxMasterId != null)
                 {
                     poBox = Array.Find(poBoxMasterId, x => x == Convert.ToString(addressMasterTypeId.AddressTypeMasterID));
                 }

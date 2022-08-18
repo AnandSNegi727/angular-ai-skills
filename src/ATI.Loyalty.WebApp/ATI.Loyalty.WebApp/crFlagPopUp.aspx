@@ -47,14 +47,6 @@
                 <div class="card-body">
                     <div id="IncompleteProfile" visible="true" runat="server" style="height: 325px;">
                         
-                        <div class="row form-group">
-                                    <div class="col-2 col-md-2">
-                                        <div class="IncompleteBox">
-                                            Cr
-                                        </div>
-                                    </div>
-                          </div>
-
                         <div class="row" style="padding-top:10px; width: 100%;padding-left: 25px;padding-right: 25px;">
                             <div class="col col-md" style="height: 236px; overflow-x:auto; width:auto">
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="3"
@@ -83,7 +75,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-12 col-md-12 text-center" style="overflow-wrap: break-word;">
+                            <div class="col-9 col-md-9 text-center" style="overflow-wrap: break-word;">
                                 <asp:Label ID="lblMessage" runat="server" ></asp:Label>
                             </div>
                         </div>

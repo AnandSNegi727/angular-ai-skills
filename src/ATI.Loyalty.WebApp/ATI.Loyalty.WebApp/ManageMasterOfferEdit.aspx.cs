@@ -643,6 +643,12 @@ namespace ATI.Loyalty.WebApp
 					{
 						OfferID = Convert.ToInt64(Request.QueryString[OID]);
 						LoadSelectedMasterOfferData(OfferID, campaignStatus);
+						if (!_objGroupPermission.MANAGEPRIVATEOFFER && chkIsPrivate.Checked)
+						{
+							divHidePageBasedOnAccess.Visible = false;
+                            ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", string.Format("SuccessMessage('{0}');redirectAfterDelay();", Globalize("NoPermissionToView")), true);
+                            return;
+						}
 						txtOfferMasterID.Text = hdnMode.Value == VIEW ? OfferID.ToString() : string.Empty;
 						if (ddlOfferType.SelectedItem.Text.ToUpper() == BONUSING)
 						{

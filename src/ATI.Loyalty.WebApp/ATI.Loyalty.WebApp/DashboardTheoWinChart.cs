@@ -122,15 +122,15 @@ namespace ATI.Loyalty.WebApp
                         {
                             restAmount += amount;
                         }
+                    }
 
-                        if (restAmount > 0)
-                        {
-                            DataRow dataRow = chartDataTable.NewRow();
-                            dataRow[0] = 0;
-                            dataRow[1] = "Others";
-                            dataRow[2] = FormatUtility.GetFormattedAmount(String.Empty, restAmount, tierPointDataPrecision);
-                            chartDataTable.Rows.Add(row);
-                        }
+                    if (restAmount > 0)
+                    {
+                        DataRow dataRow = chartDataTable.NewRow();
+                        dataRow[0] = 0;
+                        dataRow[1] = "Others";
+                        dataRow[2] = FormatUtility.GetFormattedAmount(String.Empty, restAmount, tierPointDataPrecision);
+                        chartDataTable.Rows.Add(dataRow);
                     }
                 }
             }

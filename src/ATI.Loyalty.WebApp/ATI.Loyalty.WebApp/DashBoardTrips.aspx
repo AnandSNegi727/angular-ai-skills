@@ -57,6 +57,8 @@
             prm.add_endRequest(function () {
                 RenderMultiSelectDropDownRating();
                 SetMultiselectDropdown();
+                EnableDisableGaming();
+                EnableDisableRating();
             });
             SetMultiselectDropdown();
 
@@ -81,6 +83,29 @@
             });
 
         });
+
+        function EnableDisableGaming() {
+            if ($('#txtRatingId').length > 0) {
+                if ($('#txtRatingId').val().length > 0) {
+                    $('#txtGamingDate').val('');
+                    $("#txtGamingDate").prop('disabled', true);
+                }
+                else {
+                    $("#txtGamingDate").prop('disabled', false);
+                }
+            }
+        }
+        function EnableDisableRating() {
+            if ($('#txtGamingDate').length > 0) {
+                if ($('#txtGamingDate').val().length > 0) {
+                    $('#txtRatingId').val('');
+                    $("#txtRatingId").prop('disabled', true);
+                }
+                else {
+                    $("#txtRatingId").prop('disabled', false);
+                }
+            }
+        }
 
         function RenderMultiSelectDropDownProperty() {
 
@@ -148,7 +173,7 @@
                         <div class="col col-md">
                             <span>Gaming Date</span>
                             <div class="input-group date datePicker" id="gameDate" data-target-input="nearest">
-                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
+                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
                                 <div class="input-group-append" data-target="#gameDate" data-toggle="datetimepicker">
                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                 </div>
@@ -212,7 +237,7 @@
                                                         else
                                                         { %>
                                                     <tr>
-                                                        <td class="nv-link">No Data found.</td>
+                                                        <td style="color: red;">No trip ratings data exist for the player.</td>
                                                     </tr>
                                                     <%}   %>
                                                 </tbody>
@@ -251,26 +276,26 @@
                                                         <!-- /.card-header -->
                                                         <div class="card-body">
                                                             <%
-                                                                foreach (var ratingItems in ratingList.AsEnumerable())
+                                                                foreach (var ratingItems in ratingList.Value)
                                                                 {
                                                             %>
                                                             <div class="row">
                                                                 <div class="col-6 col-md-6">
-                                                                    <span class="text-bold"><%: ratingItems.ElementAt(0).Value %></span>
+                                                                    <span class="text-bold"><%: ratingItems.Key %></span>
                                                                 </div>
                                                                 <% 
-                                                                    string _checkVal = ratingItems.ElementAt(1).Value.ToString();
+                                                                    string _checkVal = ratingItems.Value;
                                                                     if (_checkVal.StartsWith("(") && _checkVal.EndsWith(")"))
                                                                     {%>
                                                                 <div class="col-6 col-md-6" style="color: red;">
-                                                                    <span><%: ratingItems.ElementAt(1).Value %></span>
+                                                                    <span><%: ratingItems.Value %></span>
                                                                 </div>
 
                                                                 <% }
                                                                     else
                                                                     { %>
                                                                 <div class="col-6 col-md-6">
-                                                                    <span><%: ratingItems.ElementAt(1).Value %></span>
+                                                                    <span><%: ratingItems.Value %></span>
                                                                 </div>
                                                                 <% } %>
                                                             </div>
@@ -291,7 +316,7 @@
                                                 {%>
                                             <div class="row form-group">
                                                 <div class="col-12 col-md-12">
-                                                    <span class="text-bold">No Data found.</span>
+                                                    <span style="color: red;">No trip ratings data exist for the player for the selected filters.</span>
                                                 </div>
                                             </div>
                                             <%} %>

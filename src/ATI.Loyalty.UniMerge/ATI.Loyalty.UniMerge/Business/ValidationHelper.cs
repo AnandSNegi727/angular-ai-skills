@@ -9,6 +9,7 @@ using QuickMerge.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.ServiceModel;
 using System.Text;
 
@@ -522,6 +523,51 @@ namespace QuickMerge.Business
         /// <returns>
         ///   <c>true</c> if [players have PBTCashAccount ] [the specified player information]; otherwise, <c>false</c>.
         /// </returns>
+        public bool HasFrozenOasisAccount(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
+        {
+            var survivorPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(survivorPlayerInfo.PlayerId);
+            var universalPlayerID = string.Empty;
+            bool playerFrozenOasisAccountExists = survivorPlayerFlagTypes.Any(p=>p.Equals(PlayerFlagType.Frozen.GetDescription(),
+                                                                                        StringComparison.InvariantCultureIgnoreCase));
+            if (playerFrozenOasisAccountExists)
+            {
+                universalPlayerID = survivorPlayerInfo.UniversalPlayerId;
+            }
+            else
+            {
+                var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
+                playerFrozenOasisAccountExists = victimPlayerFlagTypes.Any(p => p.Equals(PlayerFlagType.Frozen.GetDescription(),
+                                                                                        StringComparison.InvariantCultureIgnoreCase));
+                universalPlayerID = playerFrozenOasisAccountExists ? victimPlayerInfo.UniversalPlayerId : universalPlayerID;
+            }
+            
+            errorMessage = null;
+            
+            if (playerFrozenOasisAccountExists)
+            {
+                errorMessage = string.Format(ATI.Loyalty.UniMerge.Properties.Resources.FrozenOasisAccountMessage, universalPlayerID);
+                _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
+                                                            survivorPlayerInfo.PlayerId,
+                                                            App.CurrentUserId,
+                                                            App.UserDefaultPropId,
+                                                            errorMessage,
+                                                            -1,
+                                                            (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Determines whether [players have PBTCashAccount] [the specified player information].
+        /// </summary>
+        /// <param name="victimPlayerInfo">The player information.</param>
+        /// <param name="survivorPlayerInfo">The survivor player information.</param>
+        /// <param name="errorMessage">The error message.</param>
+        /// <returns>
+        ///   <c>true</c> if [players have PBTCashAccount ] [the specified player information]; otherwise, <c>false</c>.
+        /// </returns>
         public bool HasActivePbtCashAccount(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
         {
             var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
@@ -536,7 +582,7 @@ namespace QuickMerge.Business
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId,
-                                                            string.Format(errorMessage, victimPlayerInfo.UniversalPlayerId),
+                                                            errorMessage,
                                                             -1,
                                                             (Int16)CoreCommonEnums.ApplicationType.UniMerge);
                 return true;

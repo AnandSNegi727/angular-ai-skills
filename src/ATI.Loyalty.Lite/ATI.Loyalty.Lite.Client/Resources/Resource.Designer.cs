@@ -19,7 +19,7 @@ namespace ATI.Loyalty.Lite.Client.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resource {
@@ -75,6 +75,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string CR_LT_PERMISSION_DENIED_ERR_MSG {
             get {
                 return ResourceManager.GetString("CR_LT_PERMISSION_DENIED_ERR_MSG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes cannot be saved without any other Email preferred selection..
+        /// </summary>
+        internal static string EMAIL_PREFERRED_VALIDATION {
+            get {
+                return ResourceManager.GetString("EMAIL_PREFERRED_VALIDATION", resourceCulture);
             }
         }
         
@@ -286,6 +295,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Changes cannot be saved without any other Phone preferred selection..
+        /// </summary>
+        internal static string PHONE_PREFERRED_VALIDATION {
+            get {
+                return ResourceManager.GetString("PHONE_PREFERRED_VALIDATION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Player Search.
         /// </summary>
         internal static string PLAYER_ACCOUNT_HEADER {
@@ -318,6 +336,24 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string SECONDARY_AUTHORIZATION_MESSAGE {
             get {
                 return ResourceManager.GetString("SECONDARY_AUTHORIZATION_MESSAGE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes cannot be saved without any other SMS preferred selection..
+        /// </summary>
+        internal static string SMS_PREFERRED_VALIDATION {
+            get {
+                return ResourceManager.GetString("SMS_PREFERRED_VALIDATION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes cannot be saved without any other Social preferred selection..
+        /// </summary>
+        internal static string SOCIAL_PREFERRED_VALIDATION {
+            get {
+                return ResourceManager.GetString("SOCIAL_PREFERRED_VALIDATION", resourceCulture);
             }
         }
         

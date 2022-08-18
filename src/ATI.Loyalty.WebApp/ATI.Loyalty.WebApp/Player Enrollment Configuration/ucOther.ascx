@@ -37,13 +37,14 @@
         var checkBox = document.getElementById("<%= chkNoLimit.ClientID %>");
         if (checkBox.checked) {
             document.getElementById("<%= txtMaxCards.ClientID %>").value = "";
-            document.getElementById("<%= txtMaxCards.ClientID %>").setAttribute("readonly", true);
+            document.getElementById("<%= txtMaxCards.ClientID %>").disabled = true;
         }
         else {
-            document.getElementById("<%= txtMaxCards.ClientID %>").removeAttribute("readonly");
+            document.getElementById("<%= txtMaxCards.ClientID %>").disabled = false;
         }
         validateCardCount();
     }
+
 
     function validateCardCount() {
         var maxCardValue = document.getElementById("<%= txtMaxCards.ClientID %>").value;
@@ -56,7 +57,12 @@
             lblError.style.color = "red";
             document.getElementById("<%= btnSave.ClientID %>").disabled = true;
         }
-        else if (maxCardValue != "" && printCardValue != "" && rbtnPrintOption1.checked && maxCardValue < printCardValue) {
+        else if (maxCardValue == "0" && !checkBox.checked) {
+            lblError.innerHTML = "<%= Localize("MaxCardZeroValidation") %>";
+            lblError.style.color = "red";
+            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+        }
+        else if (maxCardValue != "" && printCardValue != "" && rbtnPrintOption1.checked && parseInt(maxCardValue) < parseInt(printCardValue)) {
             lblError.innerHTML = "<%= Localize("MaxAndDefaultCardValidation") %>";
             lblError.style.color = "red";
             document.getElementById("<%= btnSave.ClientID %>").disabled = true;
@@ -70,132 +76,130 @@
     function validatePrintOption() {
         var rbtnPrintOption1 = document.getElementById("<%= rblPrintOption1.ClientID %>");
         var rbtnPrintOption2 = document.getElementById("<%= rblPrintOption2.ClientID %>");
-        
+
         if (rbtnPrintOption2.checked) {
             document.getElementById("<%= txtPrintOption1.ClientID %>").value = "";
-            document.getElementById("<%= txtPrintOption1.ClientID %>").setAttribute("readonly", true);
+            document.getElementById("<%= txtPrintOption1.ClientID %>").disabled = true;
         }
         else if (!rbtnPrintOption2.checked && rbtnPrintOption1.checked) {
-            document.getElementById("<%= txtPrintOption1.ClientID %>").removeAttribute("readonly");
+            document.getElementById("<%= txtPrintOption1.ClientID %>").disabled = false;
         }
-        //validateCardCount();
     }
 </script>
-   
-    <div class="card">
-        <div class="card-body" style="min-height: 500px;">
 
-            <div class="row form-group">
-                <div class="col-12 col-md-12">
-                    <asp:CheckBox runat="server" ID="chkEnableContactPreference" Text="<%$Resources:EnableContactPreference%>" />
-                </div>
-            </div>
+<div class="card">
+    <div class="card-body" style="min-height: 500px;">
 
-            <div class="row form-group">
-                <div class="col-12 col-md-12">
-                    <asp:CheckBox runat="server" ID="chkDefaultOptIn" Text="<%$Resources:DefaultOptIn%>" />
-                </div>
+        <div class="row form-group">
+            <div class="col-12 col-md-12">
+                <asp:CheckBox runat="server" ID="chkEnableContactPreference" Text="<%$Resources:EnableContactPreference%>" />
             </div>
-
-            <div class="row form-group">
-                <div class="col-12 col-md-12">
-                    <asp:CheckBox runat="server" ID="chkEnablePrintCard" Text="<%$Resources:EnablePrintCard%>" />
-                </div>
-            </div>
-
-            <div class="row form-group ml-3">
-                <div class="col-6 col-md-6">
-                    <%= Localize("MaximumActiveCards") %>
-                </div>
-                <div class="col-4 col-md-4">
-                    <asp:TextBox ID="txtMaxCards" runat="server" CssClass="form-control form-control-sm numeric" MaxLength="9" onchange="return validateCardCount();"></asp:TextBox>
-                </div>
-                <div class="col-2 col-md-2">
-                    <asp:CheckBox ID="chkNoLimit" runat="server" Text="<%$Resources:NoLimit%>" onclick="return chkNoLimitChange();" />
-                </div>
-            </div>
-
-            <div class="row form-group ml-3">
-                <div class="col-6 col-md-6">
-                    <asp:RadioButton ID="rblPrintOption1" runat="server" GroupName="EnablePrint" Text="<%$Resources:PrintCardOption1%>" onchange="return validatePrintOption();"/>
-                </div>
-                <div class="col-4 col-md-4">
-                    <asp:TextBox ID="txtPrintOption1" runat="server" CssClass="form-control form-control-sm numeric" MaxLength="9" onchange="return validateCardCount();"></asp:TextBox>
-                </div>
-            </div>
-
-            <div class="row form-group ml-3">
-                <div class="col-10 col-md-10">
-                    <asp:RadioButton ID="rblPrintOption2" runat="server" GroupName="EnablePrint" Text="<%$Resources:PrintCardOption2%>" onchange="return validatePrintOption();"/>
-                </div>
-            </div>
-
-            <div class="row form-group">
-                <div class="col-12 col-md-12">
-                    <asp:CheckBox runat="server" ID="chkDuplicateChecking" Text="<%$Resources:EnableDuplicateChecking%>" />
-                </div>
-            </div>
-
-            <div class="row form-group">
-                <div class="col-4 col-md-4">
-                    <asp:CheckBox runat="server" ID="chkPOBox" Text="<%$Resources:DisablePOBox%>" />
-                </div>
-                <div class="col-4 col-md-4">
-                    <ig:WebDropDown CssClass="form-control" ID="ddlPOBoxProperty" runat="server" ClientIDMode="Static"
-                        Style="vertical-align: middle; display: inline-block;" EnablePaging="false"
-                        ValueField="AddressTypeMasterID" TextField="AddressTypeMaster" class="form-control form-control-sm"
-                        DropDownContainerWidth="176px" DropDownContainerHeight="90px" EnableAutoCompleteFirstMatch="false"
-                        EnableClosingDropDownOnSelect="false" AutoPostBack="false" EnableMultipleSelection="true"
-                        EnableViewState="true" EnableDropDownAsChild="false" EnableAjaxViewState="true">
-                    </ig:WebDropDown>
-                </div>
-                <div class="col-4 col-md-4">
-                    <asp:Label ID="lblPOBOXError" runat="server" ForeColor="Red" Visible="false" Text="Required"></asp:Label>
-                </div>
-            </div>
-                           
-            <div class="row form-group">
-                <div class="col-12 col-md-12">
-                    <asp:CheckBox runat="server" ID="chkTemporaryAddress" Text="<%$Resources:EnableTemporaryAddress%>" />
-                </div>
-            </div>
-
-            <div class="row form-group">
-                <div class="col-4 col-md-4">
-                    <asp:Label ID="lblMinimumAge" runat="server" Text="<%$Resources:MinimumEnrollmentAge%>" />
-                </div>
-                <div class="col-4 col-md-4">
-                    <asp:TextBox runat="server" ID="txtminimumAge" CssClass="form-control form-control-sm numeric"></asp:TextBox>
-                </div>
-                <div class="col-4 col-md-4">
-                    <asp:Label ID="lblRequiredMSG" runat="server" ForeColor="Red" Visible="false" Text="<%$Resources:Required%>"></asp:Label>
-                </div>
-            </div>
-
-            <div class="row form-group">
-                <div class="col-12 col-md-12">
-                    <input type="button" class="btn btn-sm btn-primary" onclick="lnkAddException();" value="<%= Localize("AddException") %>" />
-                </div>
-            </div>
-
-            <div id="ExceptionControls">
-            </div>
-
-            <div class="row">
-                <div class="form-group col-12 col-md-12 text-center">
-                    <asp:Label ID="lblErrorException" runat="server" ForeColor="Red"></asp:Label>
-                </div>
-            </div>
-
         </div>
 
-        <div class="card-footer text-right">
-            <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-            <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global, Save %>" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+        <div class="row form-group">
+            <div class="col-12 col-md-12">
+                <asp:CheckBox runat="server" ID="chkDefaultOptIn" Text="<%$Resources:DefaultOptIn%>" />
+            </div>
         </div>
+
+        <div class="row form-group">
+            <div class="col-12 col-md-12">
+                <asp:CheckBox runat="server" ID="chkEnablePrintCard" Text="<%$Resources:EnablePrintCard%>" />
+            </div>
+        </div>
+
+        <div class="row form-group ml-3">
+            <div class="col-6 col-md-6">
+                <%= Localize("MaximumActiveCards") %>
+            </div>
+            <div class="col-4 col-md-4">
+                <asp:TextBox ID="txtMaxCards" runat="server" CssClass="form-control form-control-sm numeric" MaxLength="9" onblur="return validateCardCount();"></asp:TextBox>
+            </div>
+            <div class="col-2 col-md-2">
+                <asp:CheckBox ID="chkNoLimit" runat="server" Text="<%$Resources:NoLimit%>" onclick="return chkNoLimitChange();" />
+            </div>
+        </div>
+
+        <div class="row form-group ml-3">
+            <div class="col-6 col-md-6">
+                <asp:RadioButton ID="rblPrintOption1" runat="server" GroupName="EnablePrint" Text="<%$Resources:PrintCardOption1%>" onchange="return validatePrintOption();" />
+            </div>
+            <div class="col-4 col-md-4">
+                <asp:TextBox ID="txtPrintOption1" runat="server" CssClass="form-control form-control-sm numeric" MaxLength="9" onblur="return validateCardCount();"></asp:TextBox>
+            </div>
+        </div>
+
+        <div class="row form-group ml-3">
+            <div class="col-10 col-md-10">
+                <asp:RadioButton ID="rblPrintOption2" runat="server" GroupName="EnablePrint" Text="<%$Resources:PrintCardOption2%>" onchange="return validatePrintOption();" />
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div class="col-12 col-md-12">
+                <asp:CheckBox runat="server" ID="chkDuplicateChecking" Text="<%$Resources:EnableDuplicateChecking%>" />
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div class="col-4 col-md-4">
+                <asp:CheckBox runat="server" ID="chkPOBox" Text="<%$Resources:DisablePOBox%>" />
+            </div>
+            <div class="col-4 col-md-4">
+                <ig:WebDropDown CssClass="form-control" ID="ddlPOBoxProperty" runat="server" ClientIDMode="Static"
+                    Style="vertical-align: middle; display: inline-block;" EnablePaging="false"
+                    ValueField="AddressTypeMasterID" TextField="AddressTypeMaster" class="form-control form-control-sm"
+                    DropDownContainerWidth="176px" DropDownContainerHeight="90px" EnableAutoCompleteFirstMatch="false"
+                    EnableClosingDropDownOnSelect="false" AutoPostBack="false" EnableMultipleSelection="true"
+                    EnableViewState="true" EnableDropDownAsChild="false" EnableAjaxViewState="true">
+                </ig:WebDropDown>
+            </div>
+            <div class="col-4 col-md-4">
+                <asp:Label ID="lblPOBOXError" runat="server" ForeColor="Red" Visible="false" Text="Required"></asp:Label>
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div class="col-12 col-md-12">
+                <asp:CheckBox runat="server" ID="chkTemporaryAddress" Text="<%$Resources:EnableTemporaryAddress%>" />
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div class="col-4 col-md-4">
+                <asp:Label ID="lblMinimumAge" runat="server" Text="<%$Resources:MinimumEnrollmentAge%>" />
+            </div>
+            <div class="col-4 col-md-4">
+                <asp:TextBox runat="server" ID="txtminimumAge" CssClass="form-control form-control-sm numeric"></asp:TextBox>
+            </div>
+            <div class="col-4 col-md-4">
+                <asp:Label ID="lblRequiredMSG" runat="server" ForeColor="Red" Visible="false" Text="<%$Resources:Required%>"></asp:Label>
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div class="col-12 col-md-12">
+                <input type="button" class="btn btn-sm btn-primary" onclick="lnkAddException();" value="<%= Localize("AddException") %>" />
+            </div>
+        </div>
+
+        <div id="ExceptionControls">
+        </div>
+
+        <div class="row">
+            <div class="form-group col-12 col-md-12 text-center">
+                <asp:Label ID="lblErrorException" runat="server" ForeColor="Red"></asp:Label>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card-footer text-right">
+        <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+        <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global, Save %>" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+    </div>
 
     <asp:HiddenField ID="hdnstatus" runat="server" />
     <asp:HiddenField ID="hdnExceptionCount" runat="server" />
     <asp:HiddenField ID="hdnEnrollmentOtherCriteriaID" runat="server" />
-   </div>
-
+</div>
