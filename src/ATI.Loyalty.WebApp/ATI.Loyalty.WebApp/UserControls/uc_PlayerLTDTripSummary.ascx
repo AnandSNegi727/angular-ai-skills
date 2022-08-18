@@ -51,6 +51,11 @@
 
 </script>
 
+<style type="text/css">
+    .txtTripPeriodValue {
+        padding: 0.25rem 0.25rem !important;
+    }
+</style>
 
 
 <asp:UpdatePanel ID="updTripSummary" runat="server" UpdateMode="Conditional">
@@ -65,7 +70,7 @@
                             </div>
                         </div>
 
-                        <div id="divdbTripDropDown" class="row mb-4 mt-2">
+                        <div id="divdbTripDropDown" class="row">
                             <div class="col-2 col-md-2">
                                 <span>Date Range</span>
                                 <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
@@ -97,9 +102,65 @@
                                 <asp:Label ID="lblMessage" runat="server"></asp:Label>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
+        <div class="row">
+            <div class="col-3 col-md-3">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Trip Details</h3>
+                        <div class="card-tools displayNone">
+                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
 
+                    <div class="card-body bal-body scroll-y" style="height: 556px; overflow-x: hidden;">
+                        <div class="row">
+                            <div class="col col-md">
+                                <table class="table table-head-fixed text-nowrap" id="tbl-buckets">
+                                  
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            <div class="col-9 col-md-9">
+                <div class="row form-group">
+                    <div class="col-12 col-md-12">
+                        <div class="card card-info">
+                            <div class="card-header">
+                                <h3 class="card-title"> Trip Ratings</h3>
+                                <div class="card-tools displayNone">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body balinfo">
+                             
+                            </div>
+                            <div class="card-footer text-right">
+                                <div id="dvPaging" runat="server" visible="false" class="btn-group btn-group-toggle" data-toggle="buttons">
+                                    <label id="lblFrstTrp" runat="server" class="btn paging-active paging-btn">
+                                        <%--<asp:LinkButton ID="btnFirstTrp" runat="server" AutoPostBack="true" OnClick="btnFirstTrp_Click">First</asp:LinkButton>--%>
+                                    </label>
+                                    <label id="lblNxtTrp" runat="server" class="btn paging-bg">
+                                       <%-- <asp:DropDownList runat="server" ID="ddlPaging" Style="width: 120px!important" AutoPostBack="true" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlPaging_SelectedIndexChanged">
+                                        </asp:DropDownList>--%>
+                                    </label>
+                                    <label id="lblLstTrp" runat="server" class="btn paging-bg paging-btn">
+                                        <%--<asp:LinkButton ID="btnLstTrp" runat="server" AutoPostBack="true" OnClick="btnLstTrp_Click">Last</asp:LinkButton>--%>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

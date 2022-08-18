@@ -201,6 +201,7 @@ namespace ATI.Loyalty.WebApp
             btnPlyrTrpHstry.RemoveCssClass("active");
             btnPlayerRatings.RemoveCssClass("active");
             btnActivityCharts.RemoveCssClass("active");
+            btnTripSummary.RemoveCssClass("active");
             ResetTripRatingControls(false);
             switch (linkId)
             {
@@ -237,6 +238,7 @@ namespace ATI.Loyalty.WebApp
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = false;
                     divTripSummary.Visible = true;
+                    ucPlayerLTDTripSummary.LoadLTDGrid();
                     break;
             }
         }
