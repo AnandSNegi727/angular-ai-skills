@@ -317,7 +317,7 @@
                 <div class="row form-group" id="dvchkTemporaryAddress" runat="server">
                     <div class="col col-md mt-3">
                         <div class="form-check">
-                            <asp:CheckBox ID="chkTemporaryAddress" AutoPostBack="true" OnCheckedChanged="chkTemporaryAddress_CheckedChanged" runat="server" Text="This is a temporary address" />
+                            <asp:CheckBox ID="chkTemporaryAddress" AutoPostBack="true" OnCheckedChanged="chkTemporaryAddress_CheckedChanged" runat="server" Text="This is a seasonal address" />
                         </div>
                     </div>
                     <div class="col-7 col-md-7">

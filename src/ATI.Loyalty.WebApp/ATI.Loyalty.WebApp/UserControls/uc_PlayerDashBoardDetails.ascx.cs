@@ -108,8 +108,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// <summary>
         /// The login page
         /// </summary>
-        private const string LOGIN_PAGE = "Login.aspx";        
-        
+        private const string LOGIN_PAGE = "Login.aspx";                
         /// <summary>
         /// The enroll command
         /// </summary>
