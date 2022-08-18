@@ -71,7 +71,7 @@
                             <TextBox Name="txtZip"  MaxLength="9" Height="25" Width="135" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="AlphaNumericOnly"></TextBox>
                             <TextBox Name="txtZipPlusFour" MaxLength="4" Width="85" Height="25" HorizontalAlignment="Left" VerticalAlignment="Bottom" PreviewTextInput="AlphaNumericOnly"></TextBox>
                         </StackPanel>                        
-                        <CheckBox Name="chkTempAddress" Grid.Row="9" Grid.Column="1" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="This is a temporary address " ></CheckBox>
+                        <CheckBox Name="chkTempAddress" Grid.Row="9" Grid.Column="1" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="This is a seasonal address " ></CheckBox>
                         <StackPanel Orientation="Horizontal" Name="stkTempAdd" Grid.Row="10" Grid.Column="1">
                             <Label Name="labelDateFrom"  Content="From" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
                             <DatePicker x:Name="txtDOBDate"   Height="25" Width="80" Margin="5 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
