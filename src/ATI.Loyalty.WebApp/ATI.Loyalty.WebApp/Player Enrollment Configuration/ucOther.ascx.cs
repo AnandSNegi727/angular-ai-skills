@@ -240,13 +240,19 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
             {
                 if (!rblPrintOption1.Checked && !rblPrintOption2.Checked)
                 {
-                    lblErrorException.Text = "Please select any option for print card";
+                    lblErrorException.Text = Localize("PrintCardOptionValidation");
                     lblErrorException.ForeColor = Color.Red;
                     return false;
                 }
                 else if (rblPrintOption1.Checked && string.IsNullOrEmpty(txtPrintOption1.Text))
                 {
-                    lblErrorException.Text = "Please provide Default # of cards";
+                    lblErrorException.Text = Localize("DefaultCardValidation");
+                    lblErrorException.ForeColor = Color.Red;
+                    return false;
+                }
+                else if (rblPrintOption1.Checked && txtPrintOption1.Text== "0")
+                {
+                    lblErrorException.Text = Localize("DefaultCardZeroValidation"); 
                     lblErrorException.ForeColor = Color.Red;
                     return false;
                 }

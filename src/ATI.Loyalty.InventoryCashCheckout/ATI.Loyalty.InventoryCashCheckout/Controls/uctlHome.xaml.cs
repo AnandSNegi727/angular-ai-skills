@@ -1,21 +1,22 @@
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Transactions;
-using GiftPointsRedemptionClient.Common;
-using GiftPointsRedemptionClient.DAL;
-using GiftPointsRedemptionClient.Entities;
-using GiftPointsRedemptionClient.Enum;
-using GiftPointsRedemptionClient.Logging;
 using ATI.Loyalty.Common.CardReader;
 using ATI.Loyalty.Common.CardReader.Factory;
 using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
+using ATI.Loyalty.Common.Shared.Helpers;
 using ATI.Loyalty.PlayerPin;
+using GiftPointsRedemptionClient.Common;
+using GiftPointsRedemptionClient.DAL;
+using GiftPointsRedemptionClient.Entities;
+using GiftPointsRedemptionClient.Logging;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.Linq;
+using System.ServiceModel;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -33,12 +34,17 @@ namespace GiftPointsRedemptionClient.Controls
     {
         #region const
         private const string INVENTORY_CASH = "Inventory Cash";
+        private const string ENTER_MANUAL_TEXT = "Enter Manually";
+        private const string CARDREADERSERVICE_CONFIGURATION_NAME = "BasicHttpBinding_ICardService";
         #endregion
+
         #region Card Reader
         /// <summary>
         /// The icr reader
         /// </summary>
         private ICardReader _icrReader;
+
+        private ICardService _cardServiceClient;
         /// <summary>
         /// 
         /// </summary>
@@ -56,6 +62,9 @@ namespace GiftPointsRedemptionClient.Controls
         /// The error flash timer counter
         /// </summary>
         private int _errFlashTimerCounter;
+
+        private bool CARDSWIPEBUTTONENABLED = false;
+
         #endregion
 
         #region Control Event
@@ -66,7 +75,9 @@ namespace GiftPointsRedemptionClient.Controls
         {
             InitializeComponent();
             Loaded += uctlHome_Loaded;
-            _handleCardSwipe = HandleCardSwipe;           
+            _handleCardSwipe = HandleCardSwipe;
+            ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
+            _cardServiceClient = factory.CreateChannel();         
         }
 
         /// <summary>
@@ -109,16 +120,21 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 _icrReader = null;
             }
-            #endregion
-
-            //App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgUseKeyBoard;
-
-            //txtUniversalPlayerId.Text = "A2002471637";
-            //txtPlayerPIN.Password = "1245";
+            #endregion       
 
             _errFlashTimer.Tick += errFlashTimer_Tick;
             _errFlashTimer.Interval = new TimeSpan(0, 0, 0, 0, 500);
+
+            #region M500 Scanner Card Reader
+
+            CARDSWIPEBUTTONENABLED = btnEnterManually.Content.ToString().Equals(ENTER_MANUAL_TEXT, StringComparison.InvariantCultureIgnoreCase);
+
+            ReadDataFromM500Scanner();
+
+            #endregion
         }
+
+
         #endregion
 
         #region Error Flasher
@@ -159,6 +175,7 @@ namespace GiftPointsRedemptionClient.Controls
         private void HandleCardSwipe(CardTrackParsedEventArgs e)
         {
             DisableErrFlashTimer();
+            CARDSWIPEBUTTONENABLED = false;
             if (CardSwipeConfig.TrackNumber == 1)
             {
                 if (e.CardTrack == ATI.Loyalty.Common.CardReader.CardTrack.TrackOne)
@@ -297,7 +314,7 @@ namespace GiftPointsRedemptionClient.Controls
                     objPlayerPin.GetPin();
                     if (objPlayerPin.Pin == txtPlayerPIN.Password && objPlayerPin.LastLockedDateTime == null)
                     {
-                        if(objPlayerPin.BadPinCount > 0)
+                        if (objPlayerPin.BadPinCount > 0)
                         {
                             PlayerPinDAL.UpdateBadPinCount(objPlayerPin.PinID, objPlayerInfo.UniversalPlayerId, INVENTORY_CASH, 0, lstUniverseProp[0].ln_Value, INVENTORY_CASH, INVENTORY_CASH);
                         }
@@ -327,8 +344,9 @@ namespace GiftPointsRedemptionClient.Controls
                                     : Visibility.Collapsed;
                             App.ObjAwardPurchasesDetail.ShippingAddressList = AddressDal.Get(App.ObjAwardPurchasesDetail.PlayerInformation.PlayerId);
                             App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-                            App.objBucketBalances = BindBucketViewBalances(objPlayerInfo.PlayerId);                            
-                            App.objBucketViews = BindEBBuckets();                         
+                            App.objBucketBalances = BindBucketViewBalances(objPlayerInfo.PlayerId);
+                            App.objBucketViews = BindEBBuckets();
+                            CARDSWIPEBUTTONENABLED = false;
                             ControlUtility.Redirect(ControlConstants.UcScanItem);
                         }
                         else
@@ -339,20 +357,20 @@ namespace GiftPointsRedemptionClient.Controls
                     }
                     else if (objPlayerPin.LastLockedDateTime != null)
                     {
-                        LoggingManager.LogEvent(LogLevel.Info,MessageConstants.MsgErrPlayerPinLocked);
+                        LoggingManager.LogEvent(LogLevel.Info, MessageConstants.MsgErrPlayerPinLocked);
                         App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgErrPlayerPinLocked;
                     }
                     else
                     {
                         objPlayerPin.BadPinCount++;
                         List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
-                     
-                        PlayerPinDAL.UpdateBadPinCount(objPlayerPin.PinID, objPlayerInfo.UniversalPlayerId, INVENTORY_CASH, objPlayerPin.BadPinCount, lstUniverseProp[0].ln_Value,INVENTORY_CASH,INVENTORY_CASH);
+
+                        PlayerPinDAL.UpdateBadPinCount(objPlayerPin.PinID, objPlayerInfo.UniversalPlayerId, INVENTORY_CASH, objPlayerPin.BadPinCount, lstUniverseProp[0].ln_Value, INVENTORY_CASH, INVENTORY_CASH);
                         if (objPlayerPin.BadPinCount >= App.BadPinLimit)
                         {
                             DataSet dsTransaction = null;
                             int playerMod = (int)objPlayerInfo.PlayerId % Convert.ToInt32(ConfigDal.Get("LAWS_ENGINE_TOTAL_PLAYERMOD").ConfigValue1);
-                            
+
 
                             if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)
                             {
@@ -363,7 +381,7 @@ namespace GiftPointsRedemptionClient.Controls
 
                                 }
                             }
-                            LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPinNotMatch, txtUniversalPlayerId.Text));                           
+                            LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPinNotMatch, txtUniversalPlayerId.Text));
                         }
                         App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgPinNotVerified;
                     }
@@ -407,7 +425,7 @@ namespace GiftPointsRedemptionClient.Controls
             txtUniversalPlayerId.Text = string.Empty;
             txtPlayerPIN.Password = string.Empty;
             DisableErrFlashTimer();
-            if ( _icrReader != null && _icrReader.Enabled)
+            if (_icrReader != null && _icrReader.Enabled)
             {
                 txtUniversalPlayerId.IsTabStop = true;
                 txtPlayerPIN.IsTabStop = true;
@@ -424,6 +442,7 @@ namespace GiftPointsRedemptionClient.Controls
                 }
                 App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgEnterPlayerId;
                 btnEnterManually.Content = "Swipe Card";
+                CARDSWIPEBUTTONENABLED = false;
             }
             else
             {
@@ -437,7 +456,9 @@ namespace GiftPointsRedemptionClient.Controls
                 txtPlayerPIN.IsTabStop = false;
                 txtHiddnPlayerId.Focus();
                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-                btnEnterManually.Content = "Enter Manually";
+                btnEnterManually.Content = ENTER_MANUAL_TEXT;
+                CARDSWIPEBUTTONENABLED = true;
+                ReadDataFromM500Scanner();
             }
         }
 
@@ -466,12 +487,12 @@ namespace GiftPointsRedemptionClient.Controls
                       (e.Key >= Key.NumPad0 && e.Key <= Key.NumPad9)))
             {
                 e.Handled = false;
-               
+
             }
             else if (e.Key != Key.Delete && e.Key != Key.Back && e.Key != Key.Left && e.Key != Key.Right)
             {
                 e.Handled = true;
-            }          
+            }
         }
 
         /// <summary>
@@ -495,7 +516,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 e.Handled = true;
             }
-        }        
+        }
 
         private List<BucketViewPropertyBucketBalance> BindBucketViewBalances(long playerId)
         {
@@ -508,6 +529,58 @@ namespace GiftPointsRedemptionClient.Controls
             APIHelper aPIHelper = new APIHelper();
             return aPIHelper.ValidateBucketViewsWithActiveBucketsOnly();
         }
-    } 
+
+        private void ReadDataFromM500Scanner()
+        {
+            Task.Factory.StartNew(() => StartReadingFromCardService());
+        }
+
+        private void StartReadingFromCardService()
+        {         
+            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service start.");
+            try
+            {                
+                //Removing existing value from config of card reader service
+                _cardServiceClient.RemoveCardSwipe();
+
+                while (CARDSWIPEBUTTONENABLED)
+                {
+                    try
+                    {
+                        string xmlString = _cardServiceClient.GetCardSwipe();
+
+                        if (!String.IsNullOrWhiteSpace(xmlString))
+                        {
+                            _cardServiceClient.RemoveCardSwipe();
+
+                            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo($"Removed the data from config file of card reader service.");
+
+                            this.Dispatcher.Invoke(() =>
+                            {
+                                txtUniversalPlayerId.Text = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+                                txtPlayerPIN.Password = string.Empty;
+                                App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
+                            });
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService --> {ex.ToString()}");
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");
+            }
+            finally
+            {              
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service end.");
+            }
+
+        }
+
+    }
 }
 

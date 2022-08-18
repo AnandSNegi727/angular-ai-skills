@@ -65,7 +65,7 @@
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-74-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-30-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-31-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>

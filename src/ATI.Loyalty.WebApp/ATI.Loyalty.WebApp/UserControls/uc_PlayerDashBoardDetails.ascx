@@ -256,8 +256,7 @@
                                                         <asp:Button ID="btnLt" Text="LT" OnClick="btnLt_Click" Class="btn btn-sm playerFlagLT" Visible="false" runat="server" />
                                                         <%--Done--%>
                                                         <asp:Button ID="btnHt" OnClick="btnHt_Click" Text="Ht" Class="btn btn-sm playerFlagHt" Visible="false" runat="server" /><%--Done--%>
-
-                                                        <asp:Button ID="btnLd" OnClick="btnLd_Click" Text="Ld" Class="btn btn-sm playerFlagLd" Visible="false" runat="server" />
+                                                        
                                                         <%--Done--%>
                                                         <asp:Button ID="btnBd" OnClick="btnBd_Click" Text="Bd" Class="btn btn-sm playerFlagBd" Visible="false" runat="server" />
                                                         <%--Done--%>

@@ -1977,32 +1977,7 @@ namespace ATI.Loyalty.WebApp.Business
                 ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.ToString());
             }
             return result;
-        }
-
-        /// <summary>
-        /// Gets the player hotel is logged in.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="propertyID">The property identifier.</param>
-        /// <returns></returns>
-        public bool GetPlayerHotel_IsLoggedIN(long playerID, long propertyID)
-        {
-            bool result = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetSqlStringCommand("SELECT dbo.fn_IsPlayerLoggedIn(" + playerID + "," + propertyID + ")");
-            try
-            {
-                result = Convert.ToBoolean(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetPlayerHotel_IsLoggedIN", "PlayerDAL", ex.Message);
-            }
-
-            return result;
-
-        }
+        }        
 
         /// <summary>
         /// Gets the player hotel is advance booking available.
@@ -3583,35 +3558,7 @@ namespace ATI.Loyalty.WebApp.Business
                 ErrorLoggerDAL.ErrorLog("GetPlayerFlagUtDetails", "PlayerDAL", ex.Message);
             }
             return dt;
-        }
-        /// <summary>
-        /// Gets the player flag ld details.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns></returns>
-        public DataSet GetPlayerFlagLDDetails(long playerId, long PropertyID)
-        {
-            DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLodgingStatus");
-            if (playerId != 0)
-            {
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, PropertyID);
-            }
-            try
-            {
-                ds = db.ExecuteDataSet(dbCommand);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetPlayerFlagLDDetails", "PlayerDAL", ex.Message);
-            }
-            return ds;
-        }
+        }        
 
         /// <summary>
         /// Gets the ParticipantTypes , whether the given player is either an earner or redeemer or both.

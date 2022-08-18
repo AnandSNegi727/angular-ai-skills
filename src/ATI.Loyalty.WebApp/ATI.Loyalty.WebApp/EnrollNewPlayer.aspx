@@ -272,6 +272,20 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
         }
 
 
+        function validateCardCount() {
+            var maxCardValue = document.getElementById("<%= hdnMaxCardCount.ClientID %>").value;
+            var printCardValue = document.getElementById("<%= txtNumberOfCard.ClientID %>").value;
+            var lblError = document.getElementById("<%= lblMaxCardPrintException.ClientID %>");
+            if (parseInt(maxCardValue) > 0 && printCardValue != "" && parseInt(printCardValue) > parseInt(maxCardValue)) {
+                lblError.innerHTML = "<%= Localize("MAXCARDVALIDATION") %> " + maxCardValue;
+                lblError.style.color = "red";
+                document.getElementById("<%= btnNUmberOfCard.ClientID %>").disabled = true;
+            }
+            else {
+                lblError.innerHTML = "";
+                document.getElementById("<%= btnNUmberOfCard.ClientID %>").disabled = false;
+            }
+        }
 
     </script>
 </asp:Content>
@@ -554,11 +568,14 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         <asp:Label ID="lblNumberOfCard" runat="server" CssClass="clear" Style="font-weight: bold"
                                             Text="Enter the number of cards to print and click OK"></asp:Label><br />
                                         <br />
-                                        <asp:TextBox ID="txtNumberOfCard" runat="server" CssClass="numeric" Width="10%" MaxLength="1"
-                                            Style="text-align: center"></asp:TextBox>
+                                        <asp:TextBox ID="txtNumberOfCard" runat="server" CssClass="numeric" Width="10%" MaxLength="9"
+                                            Style="text-align: center" onblur="return validateCardCount();"></asp:TextBox>
                                         <br />
                                         <asp:Label ID="lblMaxNumberOfCard" runat="server" CssClass="clear" Text="Maximum[#]"
                                             Style="font-weight: 400"></asp:Label>
+                                        <br /><br />
+                                        <asp:Label ID="lblMaxCardPrintException" runat="server" ForeColor="Red"></asp:Label>
+                                        <asp:HiddenField ID="hdnMaxCardCount" runat="server"/> 
                                     </div>
                                 </div>
                                 <div class="text-right">

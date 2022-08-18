@@ -328,8 +328,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.Message = "No Player Social Found";
                 SocialxamGrid.Visibility = Visibility.Collapsed;
             }
-            Addbutton.IsEnabled = true;
-            Deletebutton.Visibility = Visibility.Collapsed;
+            Addbutton.IsEnabled = true;            
             ValidateAndEnableControlsBasedOnPermissions();
 
         }
@@ -347,8 +346,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.Message = "No Player SMS Found";
                 SMSxamGrid.Visibility = Visibility.Collapsed;
             }
-            Addbutton.IsEnabled = true;
-            Deletebutton.Visibility = Visibility.Collapsed;
+            Addbutton.IsEnabled = true;           
             ValidateAndEnableControlsBasedOnPermissions();
         }
 
@@ -859,13 +857,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void SocialxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            Deletebutton.Visibility = Visibility.Collapsed;
+            Deletebutton.Visibility = Visibility.Visible;
             ValidateAndEnableControlsBasedOnPermissions();
         }
 
         private void SMSxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            Deletebutton.Visibility = Visibility.Collapsed;
+            Deletebutton.Visibility = Visibility.Visible;
             ValidateAndEnableControlsBasedOnPermissions();
         }
 
@@ -1099,7 +1097,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.TransactionDate = DateTime.Now;
                         if (objPlayerEmail.Count == 1)
                         {
-                            lblMessage.Content = "Changes cannot be saved without any other Email preferred selection.";
+                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.EMAIL_PREFERRED_VALIDATION;
                             lblMessage.Foreground = new SolidColorBrush(Colors.Red);
                         }
                         else
@@ -1125,7 +1123,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.TransactionDate = DateTime.Now;
                         if (objPlayerPhone.Count == 1)
                         {
-                            lblMessage.Content = "Changes cannot be saved without any other Phone preferred selection.";
+                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.PHONE_PREFERRED_VALIDATION;
                             lblMessage.Foreground = new SolidColorBrush(Colors.Red);
                         }
                         else
@@ -1135,8 +1133,50 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                     }
                 }
+                else if (stkpnlSocial.Visibility == Visibility.Visible)
+                {
+                    ContactSocial social = (ContactSocial)this.SocialxamGrid.ActiveItem;
+                    if (social != null)
+                    {
+                        ContactSocial ide = new ContactSocial();
+                        List<ContactSocial> objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+                        ide.PlayerSocialID = social.PlayerSocialID;
+                        ide.Status = false;
+                        
+                        if (objPlayerSocial.Count == 1)
+                        {
+                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.SOCIAL_PREFERRED_VALIDATION;
+                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
+                        }
+                        else
+                        {
+                            clientmanager.DeleteSocial(ide);
+                            bindPlayerSocial();
+                        }
+                    }
+                }
+                else if (stkpnlSMS.Visibility == Visibility.Visible)
+                {
+                    ContactSMS sms = (ContactSMS)this.SMSxamGrid.ActiveItem;
+                    if (sms != null)
+                    {
+                        ContactSMS ide = new ContactSMS();
+                        List<ContactSMS> objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+                        ide.PlayerSMSID = sms.PlayerSMSID;
+                        ide.Status = false;
 
-                clientmanager.SyncPlayerAfterUpdate(ClientManager.AccountDetails.PlayerId, ClientManager.AccountDetails.UniversalId, "", App.UserName, 0, true, true, true, true, false, true, true);
+                        if (objPlayerSMS.Count == 1)
+                        {
+                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.SMS_PREFERRED_VALIDATION;
+                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
+                        }
+                        else
+                        {
+                            clientmanager.DeleteSms(ide);
+                            bindplayerSMS();
+                        }
+                    }
+                }
                 Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
             }
             catch (Exception)

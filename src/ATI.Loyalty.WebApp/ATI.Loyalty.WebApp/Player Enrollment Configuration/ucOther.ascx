@@ -57,6 +57,11 @@
             lblError.style.color = "red";
             document.getElementById("<%= btnSave.ClientID %>").disabled = true;
         }
+        else if (maxCardValue == "0" && !checkBox.checked) {
+            lblError.innerHTML = "<%= Localize("MaxCardZeroValidation") %>";
+            lblError.style.color = "red";
+            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+        }
         else if (maxCardValue != "" && printCardValue != "" && rbtnPrintOption1.checked && parseInt(maxCardValue) < parseInt(printCardValue)) {
             lblError.innerHTML = "<%= Localize("MaxAndDefaultCardValidation") %>";
             lblError.style.color = "red";
