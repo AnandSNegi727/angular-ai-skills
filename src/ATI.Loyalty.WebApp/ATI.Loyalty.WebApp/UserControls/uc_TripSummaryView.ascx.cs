@@ -38,7 +38,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Month = "Month";       
         private const string EmptyGridCellConstant = "&nbsp;";
         private const string Hyphen = "-";                
-        private const string ZERO_TIME_SPAN = "00:00:00";       
+        private const string ZERO_TIME_SPAN = "00:00:00";
+        private const int PROPERTY_CODE_COUNT_TO_SHOW = 4;
 
         private GroupPermissionInfo groupPermission = null;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
@@ -562,7 +563,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 0; i < PropertyCodesArr.Length; i++)
                     {
-                        if (i == 2)
+                        if (i == PROPERTY_CODE_COUNT_TO_SHOW)
                         {
                             if (stringBuilder.Length > 0)
                             {
