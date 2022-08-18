@@ -27,7 +27,7 @@
                         <StackPanel Name="NotificationPanel" Visibility="Visible">
                             <StackPanel>
                                 <Grid Background="{DynamicResource TitleBackGroundColor}">
-                                    <TextBlock Name="DialogTitleLabel" Margin="5,0,0,0" FontWeight="Bold" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"  >SECONDARY ADDRESS INFORMATION</TextBlock>
+                                    <TextBlock Name="DialogTitleLabel" Margin="5,0,0,0" FontWeight="Bold" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"  >SEASONAL ADDRESS INFORMATION</TextBlock>
                                     <TextBlock Name="Close" Margin="5,0,30,0" FontWeight="Bold" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"  >CLOSE</TextBlock>
                                     <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_OnClick" Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
                                     </Button>
@@ -40,7 +40,7 @@
                                         <RowDefinition></RowDefinition>
                                     </Grid.RowDefinitions>
                                     <TextBlock Grid.Row="1" Name="lblMessage" HorizontalAlignment="Left" TextWrapping="Wrap" FontSize="12" Margin="114,49,0,-83"  FontWeight="Black" Width="232">
-                                     Secondary Address is currently in use</TextBlock>
+                                     Seasonal Address is currently in use</TextBlock>
                                 </Grid>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left"  Margin="0,0,0,25">
