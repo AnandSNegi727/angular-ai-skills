@@ -53,7 +53,7 @@
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td colspan="2" style="text-align: left; font-weight: bold" class="contenttext">Secondary Address is currently in use.
+                                    <td colspan="2" style="text-align: left; font-weight: bold" class="contenttext">Seasonal Address is currently in use.
                                     </td>
                                 </tr>
                                 <tr>
