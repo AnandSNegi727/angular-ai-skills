@@ -932,8 +932,8 @@
 		<row><td>ConfigureElasticSearch</td><td>Text1</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
-		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
-		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
@@ -6097,7 +6097,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
 		<row><td>ISSetupFilesCleanup</td><td/><td>1301</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
-		<row><td>InstallFileBeats</td><td>FILEBEATALREADYINSTALLED="False" AND NOT REMOVE</td><td>1255</td><td/><td/></row>
+		<row><td>InstallFileBeats</td><td>FILEBEATALREADYINSTALLED="False" AND IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>1255</td><td/><td/></row>
 		<row><td>InstallPreReq</td><td>not Installed AND KBINSTALLED="FALSE"</td><td>1207</td><td/><td/></row>
 		<row><td>InstallURLRewriteModule</td><td>NOT REMOVE~="All"</td><td>1270</td><td/><td/></row>
 		<row><td>InstallWelcome</td><td>Not Installed AND KBINSTALLED="TRUE"</td><td>1210</td><td>InstallWelcome</td><td/></row>

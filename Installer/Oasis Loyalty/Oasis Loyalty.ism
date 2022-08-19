@@ -933,8 +933,8 @@
 		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
-		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
-		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
@@ -6395,6 +6395,8 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>EVENT_LOG</td><td>0</td><td/></row>
 		<row><td>EVENT_SOURCE</td><td>0</td><td/></row>
 		<row><td>EXISTING_CERTIFICATE_LIST</td><td>0</td><td/></row>
+		<row><td>EXISTING_LOGSTASH_HOSTNAME</td><td/><td/></row>
+		<row><td>EXISTING_LOGSTASH_PORT</td><td/><td/></row>
 		<row><td>EXISTING_WEBSITE</td><td>1</td><td/></row>
 		<row><td>ErrorDialog</td><td>SetupError</td><td/></row>
 		<row><td>ExistingWebSite</td><td>1</td><td/></row>
