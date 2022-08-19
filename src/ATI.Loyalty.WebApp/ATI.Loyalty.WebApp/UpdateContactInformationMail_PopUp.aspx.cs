@@ -461,7 +461,7 @@ namespace ATI.Loyalty.WebApp
                 bool Tempresult = ValidateTempPlayer(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(Request.QueryString["id"]), chkTemporaryAddress.Checked);
                 if (!Tempresult)
                 {
-                    lblErrorMsg.Text = "Temporary address cannot be duplicate.";
+                    lblErrorMsg.Text = "Seasonal address cannot be duplicate.";
                     return false;
                 }
                 #endregion

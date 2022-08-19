@@ -58,31 +58,14 @@
             prm.add_endRequest(function () {
                 RenderMultiSelectDropDownRating();
                 SetMultiselectDropdown();
-                EnableDisableGaming();
-                EnableDisableRating();
             });
             SetMultiselectDropdown();
 
-            $("#txtRatingId").blur(function () {
-                if ($('#txtRatingId').val().length > 0) {
-                    $('#txtGamingDate').val('');
-                    $("#txtGamingDate").prop('disabled', true);
-                }
-                else {
-                    $("#txtGamingDate").prop('disabled', false);
-                }
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                EnableDisableGaming();
+                EnableDisableRating();
             });
-
-            $("#txtGamingDate").blur(function () {
-                if ($('#txtGamingDate').val().length > 0) {
-                    $('#txtRatingId').val('');
-                    $("#txtRatingId").prop('disabled', true);
-                }
-                else {
-                    $("#txtRatingId").prop('disabled', false);
-                }
-            });
-
         });
 
         function EnableDisableGaming() {
@@ -171,14 +154,14 @@
                         </div>
 
                         <div class="col col-md">
-                            <span><%= Localize("LBL_RATING_ID") %></span>
-                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm"></asp:TextBox>
+                           <span><%= Localize("LBL_RATING_ID") %></span>
+                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm" onblur="return EnableDisableGaming();" ></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
                             <span>Gaming Date</span>
                             <div class="input-group date datePicker" id="gameDate" data-target-input="nearest">
-                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
+                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onblur="return EnableDisableRating();" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
                                 <div class="input-group-append" data-target="#gameDate" data-toggle="datetimepicker">
                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                 </div>
@@ -373,8 +356,6 @@
         <div id="divTripSummary" class="card-body" runat="server" visible="false">
             <ucPlayerLTDTripSummary:ucPlayerLTDTripSummary ID="ucPlayerLTDTripSummary" runat="Server" />
         </div>
-
-
 
     </div>
     <%--Rating type Modal Pop up--%>

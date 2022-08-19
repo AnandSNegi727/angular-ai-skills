@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Alert" xml:space="preserve">
+    <value>Alert</value>
+  </data>
+  <data name="CAMPARISON_PERIOD" xml:space="preserve">
+    <value>Comparison Period</value>
+  </data>
   <data name="CURRENT_TIER" xml:space="preserve">
     <value>Current Tier: </value>
   </data>
@@ -135,8 +141,14 @@
   <data name="POINTS_TO_RETAIN_TIER" xml:space="preserve">
     <value>Points to Retain Tier: </value>
   </data>
+  <data name="SEASONAL_ADDRESS" xml:space="preserve">
+    <value>SEASONAL ADDRESS INFORMATION</value>
+  </data>
   <data name="TIER_POINTS" xml:space="preserve">
     <value>Tier Points: </value>
+  </data>
+  <data name="TRANSPORTATION_GROUP" xml:space="preserve">
+    <value>TRANSPORTATION GROUP</value>
   </data>
   <data name="VIEW_TIER_DETAILS" xml:space="preserve">
     <value>View Tier Details</value>
