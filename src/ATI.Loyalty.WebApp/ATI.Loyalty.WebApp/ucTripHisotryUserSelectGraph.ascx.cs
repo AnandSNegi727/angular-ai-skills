@@ -206,7 +206,7 @@ namespace ATI.Loyalty.WebApp
                     BindTripSummarySelectedPoints();
                 }
                 BuildDataPoints();
-                GetPlayerTrips();
+                if (IsValidSearch(validatePropertyRating : false)) { GetPlayerTrips(); }
 
             }
             ShowHidePeriodValueControl();
@@ -555,8 +555,7 @@ namespace ATI.Loyalty.WebApp
                     case AppConstants.LTD:
                     case AppConstants.MTD:
                     case AppConstants.YTD:
-                        BuildDataPoints(); 
-                        GetPlayerTrips();
+                        if (IsValidSearch(validatePropertyRating: false)) { BuildDataPoints(); GetPlayerTrips(); }
                         updTrips.UpdateMode = UpdatePanelUpdateMode.Conditional;
                         updTrips.Update();
                         break;
@@ -1191,7 +1190,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private bool IsValidSearch()
+        private bool IsValidSearch(bool validatePropertyRating = true)
         {
             bool isValid = true;
             lblMessage.Attributes.Add("class", "");
@@ -1206,12 +1205,12 @@ namespace ATI.Loyalty.WebApp
                 isValid = false;
                 lblMessage.Text = Localize("MSG_DATE_RANGE");
             }
-            else if (ratingTypes.IsNullOrEmpty())
+            else if (validatePropertyRating && ratingTypes.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_RAING_TYPE");
             }
-            else if (properties.IsNullOrEmpty())
+            else if (validatePropertyRating && properties.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_PROPERTY");
