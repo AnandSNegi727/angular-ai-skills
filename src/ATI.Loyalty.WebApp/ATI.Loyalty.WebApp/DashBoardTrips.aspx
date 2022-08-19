@@ -274,7 +274,7 @@
                                             <%  count++;
                                                 if (count == 1)
                                                 {%>
-                                            <div class="row form-group">
+                                            <div class="row">
                                                 <%}%>
                                                 <div class="col-3 col-md-3">
                                                     <div class="card shadow-lg scroll-y" style="height: 450px; overflow-x: hidden;">

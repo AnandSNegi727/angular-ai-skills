@@ -542,6 +542,8 @@
     <Compile Include="TripEvents.cs" />
     <Compile Include="TripInfo.cs" />
     <Compile Include="TripPropertyGroup.cs" />
+    <Compile Include="Trips\LifeToDateTripHistory.cs" />
+    <Compile Include="Trips\SingleTripHistory.cs" />
     <Compile Include="TripType.cs" />
     <Compile Include="TripViewsEntities.cs" />
     <Compile Include="TypeInfo.cs" />

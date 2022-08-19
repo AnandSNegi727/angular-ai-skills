@@ -96,6 +96,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
+        /// lnkTrpNmbr control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lnkTrpNmbr;
+
+        /// <summary>
         /// dvPaging control.
         /// </summary>
         /// <remarks>
@@ -114,6 +123,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblFrstTrp;
 
         /// <summary>
+        /// btnFirstTrp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnFirstTrp;
+
+        /// <summary>
         /// lblNxtTrp control.
         /// </summary>
         /// <remarks>
@@ -123,6 +141,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblNxtTrp;
 
         /// <summary>
+        /// ddlPaging control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlPaging;
+
+        /// <summary>
         /// lblLstTrp control.
         /// </summary>
         /// <remarks>
@@ -130,5 +157,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblLstTrp;
+
+        /// <summary>
+        /// btnLstTrp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnLstTrp;
     }
 }
