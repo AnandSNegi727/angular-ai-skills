@@ -1,6 +1,7 @@
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
@@ -56,6 +57,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         private Mock<IUserLoginDAL> _userLoginDAL = null;
         private Mock<IBucketPermissionDal> _bucketPermissionDal = null;
         private Mock<IPlayerBll> _playerBll = null;
+        private Mock<ITimeZoneWrapper> _timeZoneWrapper;
         #endregion
 
         #region Test Initialize
@@ -65,6 +67,7 @@ namespace ATI.Loyalty.Test.Lite.Service
         [TestInitialize]
         public void Initialize()
         {
+            _timeZoneWrapper = new Mock<ITimeZoneWrapper>();
             _dataAccessLayer = new Mock<IATILoyaltyLiteDataAccess>();
             _expirationDal = new Mock<IExpirationDAL>();
             _expenseRevenueDAL = new Mock<IExpenseRevenueDAL>();
@@ -75,9 +78,9 @@ namespace ATI.Loyalty.Test.Lite.Service
             _playerBll = new Mock<IPlayerBll>();
             Action<ErrorLogInfo> logAction = (x) => { };
             ATILoyaltyLiteDataAccess.LogError = logAction;
-            _userLoginDAL.Setup(x=>x.GetLoginDetails(It.IsAny<string>(), It.IsAny<string>())).Returns(new UserLoginDataStore() { UserId = 1 });
+            _userLoginDAL.Setup(x => x.GetLoginDetails(It.IsAny<string>(), It.IsAny<string>())).Returns(new UserLoginDataStore() { UserId = 1 });
 
-            _sideCarService = new ATILoyaltyLiteService(_dataAccessLayer.Object, _expirationDal.Object, _expenseRevenueDAL.Object, _exclusionManager.Object, _configurationBLL.Object, _userLoginDAL.Object, _bucketPermissionDal.Object, _playerBll.Object);
+            _sideCarService = new ATILoyaltyLiteService(_dataAccessLayer.Object, _expirationDal.Object, _expenseRevenueDAL.Object, _exclusionManager.Object, _configurationBLL.Object, _userLoginDAL.Object, _bucketPermissionDal.Object, _playerBll.Object, _timeZoneWrapper.Object);
         }
 
         #endregion
@@ -130,7 +133,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Verify(fake => fake.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
         #endregion
-      
+
         #region GetBuckets Test Cases
 
         /// <summary>
@@ -1470,133 +1473,147 @@ namespace ATI.Loyalty.Test.Lite.Service
             Assert.IsTrue(result.Any());
         }
 
-        /// <summary>
-        /// Tests the GetEarningHotelRatingById InValid.
-        /// </summary>
         [TestMethod]
-        public void Test_GetPlayer_GetEarningHotelRatingById_WhenException_Validate()
+        public void Test_AddUserPlayerTransactionLog_ValidInputs_ValidResult()
         {
-            //Arrange
-            _dataAccessLayer.Setup(x => x.GetEarningHotelRatingById(It.IsAny<long>())).Throws(new SystemException());
+            // Arrange
+            List<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail = new List<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail>()
+            {
+                new Ati.Buckets.Models.TVParameters.UserTransactionLogDetail(){ FieldName = "From", From = "0", To="1", LogDetailId = 101, PlayerId = 1 },
+                new Ati.Buckets.Models.TVParameters.UserTransactionLogDetail(){ FieldName = "From", From = "0", To="1", LogDetailId = 102, PlayerId = 1},
+            };
+            _dataAccessLayer.Setup(x => x.AddUserPlayerTransactionLog(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), userTransactionLogDetail, It.IsAny<string>())).Verifiable();
+            
+            // Act
+            _sideCarService.AddUserPlayerTransactionLog(1, 1, 1, userTransactionLogDetail, "UTTest");
 
-            //Act
-            var result = _sideCarService.GetEarningHotelRatingById(1);
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.IsFalse(result.Any());
+            // Assert
+            _dataAccessLayer.Verify(x => x.AddUserPlayerTransactionLog(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), userTransactionLogDetail, It.IsAny<string>()), Times.Once);
         }
 
-        /// <summary>
-        /// Tests the GetActivePropertiesByName Valid.
-        /// </summary>
         [TestMethod]
-        public void Test_GetPlayer_GetActivePropertiesByName_Validate()
+        public void Test_AddUserPlayerTransactionLog_ExceptionThrown_ErrorInResult()
         {
-            //Arrange
-            _configurationBLL.Setup(x => x.GetActivePropertiesByName(It.IsAny<string>(), It.IsAny<string>())).Returns(new DataSet());
+            // Arrange
+            List<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail = new List<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail>()
+            {
+                new Ati.Buckets.Models.TVParameters.UserTransactionLogDetail(){ FieldName = "From", From = "0", To="1", LogDetailId = 101, PlayerId = 1 },
+                new Ati.Buckets.Models.TVParameters.UserTransactionLogDetail(){ FieldName = "From", From = "0", To="1", LogDetailId = 102, PlayerId = 1},
+            };
+            _dataAccessLayer.Setup(x => x.AddUserPlayerTransactionLog(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), userTransactionLogDetail, It.IsAny<string>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
+            // Act
+            _sideCarService.AddUserPlayerTransactionLog(1, 1, 1, userTransactionLogDetail, "UTTest");
 
-
-            //Act
-            var result = _sideCarService.GetActivePropertiesByName();
-
-
-
-            //Assert
-            Assert.IsNotNull(result);
+            // Assert
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
 
-
-
-        /// <summary>
-        /// Tests the GetActivePropertiesByName InValid.
-        /// </summary>
         [TestMethod]
-        public void Test_GetPlayer_GetActivePropertiesByName_WhenException_Validate()
+        public void Test_GetUserTransactionLogTypeId_ValidInputs_ValidResult()
         {
-            //Arrange
-            _configurationBLL.Setup(x => x.GetActivePropertiesByName(It.IsAny<string>(), It.IsAny<string>())).Throws(new SystemException());
+            // Arrange
+            _dataAccessLayer.Setup(x => x.GetUserTransactionLogTypeId(It.IsAny<string>())).Returns(2);
 
+            // Act
+            long result = _sideCarService.GetUserTransactionLogTypeId("Redeem");
 
-
-            //Act
-            var result = _sideCarService.GetActivePropertiesByName();
-
-
-
-            //Assert
-            Assert.IsNull(result);
-            Assert.IsFalse(result.HasData());
+            // Assert
+            Assert.AreEqual(2, result);
         }
 
-
-
-        /// <summary>
-        /// Tests the etEarningParimutuelRatingById InValid Id.
-        /// </summary>
         [TestMethod]
-        public void Test_GetPlayer_GetEarningParimutuelRatingById_InvalidId_Validate()
+        public void Test_GetUserTransactionLogTypeId_ExceptionThrown_ErrorInResult()
         {
-            //Arrange
-            _dataAccessLayer.Setup(x => x.GetEarningParimutuelRatingById(It.IsAny<long>())).Returns(new List<EarningParimutuelRating>());
+            // Arrange
+            _dataAccessLayer.Setup(x => x.GetUserTransactionLogTypeId(It.IsAny<string>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
+            // Act
+            long result = _sideCarService.GetUserTransactionLogTypeId("Redeem");
 
-
-            //Act
-            var result = _sideCarService.GetEarningParimutuelRatingById(1);
-
-
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.IsFalse(result.Any());
+            // Assert
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
 
-
-
-        /// <summary>
-        /// Tests the etEarningParimutuelRatingById Valid.
-        /// </summary>
         [TestMethod]
-        public void Test_GetPlayer_GetEarningParimutuelRatingById_Validate()
+        public void Test_GetPropertyTimeZoneInfo_ValidInputs_ValidResult()
         {
-            //Arrange
-            _dataAccessLayer.Setup(x => x.GetEarningParimutuelRatingById(It.IsAny<long>())).Returns(new List<EarningParimutuelRating>() { new EarningParimutuelRating() });
+            // Arrange
+            _timeZoneWrapper.Setup(x => x.GetTimeZoneInfo(It.IsAny<long>())).Verifiable();
 
+            // Act
+            _sideCarService.GetPropertyTimeZoneInfo(1);
 
-
-            //Act
-            var result = _sideCarService.GetEarningParimutuelRatingById(1);
-
-
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.IsTrue(result.Any());
+            // Assert
+            _timeZoneWrapper.Verify(x => x.GetTimeZoneInfo(It.IsAny<long>()), Times.Once);
         }
 
-
-
-        /// <summary>
-        /// Tests the etEarningParimutuelRatingById InValid.
-        /// </summary>
         [TestMethod]
-        public void Test_GetPlayer_GetEarningParimutuelRatingById_WhenException_Validate()
+        [ExpectedException(typeof(InvalidCastException))]
+        public void Test_GetPropertyTimeZoneInfo_ExceptionThrown_ErrorInResult()
         {
-            //Arrange
-            _dataAccessLayer.Setup(x => x.GetEarningParimutuelRatingById(It.IsAny<long>())).Throws(new SystemException());
+            // Arrange
+            _timeZoneWrapper.Setup(x => x.GetTimeZoneInfo(It.IsAny<long>())).Throws(new InvalidCastException());
 
-
-
-            //Act
-            var result = _sideCarService.GetEarningParimutuelRatingById(1);
-
-
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.IsFalse(result.Any());
+            // Act
+            _sideCarService.GetPropertyTimeZoneInfo(1);
         }
+
+        [TestMethod]
+        public void Test_ProcessTierEvaluation_ValidInputs_ValidResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.ProcessTierEvaluation(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<bool>())).Verifiable();
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            _sideCarService.ProcessTierEvaluation(1, 1, 1, true);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.ProcessTierEvaluation(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<bool>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_ProcessTierEvaluation_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.ProcessTierEvaluation(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<bool>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            _sideCarService.ProcessTierEvaluation(1, 1, 1, true);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_ImageToDatabase_ValidInputs_ValidResult()
+        {
+            // Arrange
+            byte[] byteResult = new byte[] { 1, 0, 2 };
+            _dataAccessLayer.Setup(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>())).Returns(1);
+
+            // Act
+            var result = _sideCarService.ImageToDatabase(1, byteResult, byteResult);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()), Times.Once);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(InvalidCastException))]
+        public void Test_ImageToDatabase_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            byte[] byteResult = new byte[] { 1, 0, 2 };
+            _dataAccessLayer.Setup(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>())).Throws(new InvalidCastException());
+
+            // Act and Assert
+            _sideCarService.ImageToDatabase(1, byteResult, byteResult);
+        }
+
     }
 }
