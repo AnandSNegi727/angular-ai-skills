@@ -15,10 +15,11 @@ using Ati.Buckets.Models.BO;
 using System.Dynamic;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class DashBoardTrips : System.Web.UI.Page
+    public partial class DashBoardTrips : BasePage
     {
         #region " Variables, Properties "
 
@@ -200,6 +201,7 @@ namespace ATI.Loyalty.WebApp
             btnPlyrTrpHstry.RemoveCssClass("active");
             btnPlayerRatings.RemoveCssClass("active");
             btnActivityCharts.RemoveCssClass("active");
+            btnTripSummary.RemoveCssClass("active");
             ResetTripRatingControls(false);
             switch (linkId)
             {
@@ -209,20 +211,34 @@ namespace ATI.Loyalty.WebApp
                     plyrTripHstry.Visible = true;
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = false;
+                    divTripSummary.Visible = false;
                     break;
+
                 case "btnPlayerRatings":
                     btnPlayerRatings.AddCssClass("active");
                     plyrTripHstry.Visible = false;
                     dvTripPlayerRatings.Visible = true;
                     divPlayerChart.Visible = false;
+                    divTripSummary.Visible = false;
                     SearchTripsAndTripRatings();
                     break;
+
                 case "btnActivityCharts":
                     btnActivityCharts.AddCssClass("active");
                     plyrTripHstry.Visible = false;
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = true;
+                    divTripSummary.Visible = false;
                     ucPlayerChart.LoadCharts();
+                    break;
+
+                case "btnTripSummary":
+                    btnTripSummary.AddCssClass("active");
+                    plyrTripHstry.Visible = false;
+                    dvTripPlayerRatings.Visible = false;
+                    divPlayerChart.Visible = false;
+                    divTripSummary.Visible = true;
+                    ucPlayerLTDTripSummary.LoadLTDGrid();
                     break;
             }
         }
