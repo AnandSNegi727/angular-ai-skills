@@ -338,10 +338,10 @@
                                 <h3 class="card-title">Trip History</h3>
                             </div>
                             <div class="card-body balinfo scroll-y" style="height: 500px;">
-                                <% if (_filteredTripHIstory != null)
+                                <% if (_filteredTripHistory != null)
                                     {%>
                                 <%  int count = 0;
-                                    foreach (var item in _filteredTripHIstory)
+                                    foreach (var item in _filteredTripHistory)
                                     { %>
                                 <%  count++;
                                     if (count == 1)

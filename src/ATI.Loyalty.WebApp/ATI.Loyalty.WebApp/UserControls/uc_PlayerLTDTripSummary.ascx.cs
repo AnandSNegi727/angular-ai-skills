@@ -43,7 +43,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public uc_PlayerLTDTripSummary()
         {
-            _expenseRevenueDAL = new ExpenseRevenueDAL(CommonShared.GlobalConstants.PennDB);
+            _expenseRevenueDAL = new ExpenseRevenueDAL(CommonShared.GlobalConstants.LOYALTYCONNSTRING);
         }
 
         private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
@@ -94,12 +94,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             set => ViewState["SingleTripHistory"] = value;
         }
 
-        protected List<SingleTripHistory> _filteredTripHIstory
+        protected List<SingleTripHistory> _filteredTripHistory
         {
-            get => (ViewState["_filteredTripHIstory"] != null)
-                    ? (List<SingleTripHistory>)ViewState["_filteredTripHIstory"]
+            get => (ViewState["_filteredTripHistory"] != null)
+                    ? (List<SingleTripHistory>)ViewState["_filteredTripHistory"]
                     : null;
-            set => ViewState["_filteredTripHIstory"] = value;
+            set => ViewState["_filteredTripHistory"] = value;
         }
 
         protected List<BucketViewDetail> _lifeToTripBucketsHistory
@@ -181,38 +181,36 @@ namespace ATI.Loyalty.WebApp.UserControls
                         foreach (var trip in tripList)
                         {
                             var lifeToTripBucketsHistory = new List<BucketViewDetail>();
-                            if (trip != null)
+
+                            foreach (var bckt in trip)
                             {
-                                foreach (var bckt in trip)
+                                if (!lifeToTripBucketsHistory.Any(b => b.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID))
                                 {
-                                    if (!lifeToTripBucketsHistory.Any(b => b.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID))
+                                    var currencySymbol = ltdTripHistory.BucketViewDetails.FirstOrDefault(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber && !string.IsNullOrEmpty(x.CurrencySymbol))?.CurrencySymbol;
+                                    defaultPrecision = string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : (short)bckt.DataPrecision;
+
+                                    BucketViewDetail viewDetails = new BucketViewDetail
                                     {
-                                        var currencySymbol = ltdTripHistory.BucketViewDetails.FirstOrDefault(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber && !string.IsNullOrEmpty(x.CurrencySymbol))?.CurrencySymbol;
-                                        defaultPrecision = string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : (short)bckt.DataPrecision;
-
-                                        BucketViewDetail viewDetails = new BucketViewDetail
-                                        {
-                                            TripNumber = bckt.TripNumber,
-                                            ConsolidatedOrDefaultBvID = bckt.ConsolidatedOrDefaultBvID,
-                                            BucketViewDisplayName = bckt.BucketViewDisplayName,
-                                            BucketViewName = bckt.BucketViewName,
-                                            DataPrecision = bckt.DataPrecision,
-                                            CurrencySymbol = currencySymbol,
-                                            PromoAdjusted = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoAdjusted), defaultPrecision),
-                                            PromoBalanceUsed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoBalanceUsed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : (short)bckt.DataPrecision),
-                                            Earning = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning), defaultPrecision),
-                                            Adjusted = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), defaultPrecision),
-                                            TierPoints = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.TierPoints), defaultPrecision),
-                                            CompRedeemed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.CompRedeemed), defaultPrecision),
-                                            PrizeRedeemed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PrizeRedeemed), defaultPrecision),
-                                            BucketAwardsRedeemed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.BucketAwardsRedeemed), defaultPrecision),
-                                            PointEarned = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning) + ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), defaultPrecision),
-                                            BucketCategory = string.IsNullOrEmpty(bckt.BucketCategory) ? bckt.BucketCategory : bckt.BucketCategory.Trim()
-                                        };
-                                        lifeToTripBucketsHistory.Add(viewDetails);
-                                    }
-
+                                        TripNumber = bckt.TripNumber,
+                                        ConsolidatedOrDefaultBvID = bckt.ConsolidatedOrDefaultBvID,
+                                        BucketViewDisplayName = bckt.BucketViewDisplayName,
+                                        BucketViewName = bckt.BucketViewName,
+                                        DataPrecision = bckt.DataPrecision,
+                                        CurrencySymbol = currencySymbol,
+                                        PromoAdjusted = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoAdjusted), defaultPrecision),
+                                        PromoBalanceUsed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoBalanceUsed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : (short)bckt.DataPrecision),
+                                        Earning = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning), defaultPrecision),
+                                        Adjusted = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), defaultPrecision),
+                                        TierPoints = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.TierPoints), defaultPrecision),
+                                        CompRedeemed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.CompRedeemed), defaultPrecision),
+                                        PrizeRedeemed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PrizeRedeemed), defaultPrecision),
+                                        BucketAwardsRedeemed = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.BucketAwardsRedeemed), defaultPrecision),
+                                        PointEarned = GetFormattedAmount(ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning) + ltdTripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), defaultPrecision),
+                                        BucketCategory = string.IsNullOrEmpty(bckt.BucketCategory) ? bckt.BucketCategory : bckt.BucketCategory.Trim()
+                                    };
+                                    lifeToTripBucketsHistory.Add(viewDetails);
                                 }
+
                             }
 
                             _lifeToTripBucketsHistory.AddRange(lifeToTripBucketsHistory);
@@ -329,7 +327,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     });
                     _singleTripDetails = _singleTripDetails.OrderByDescending(x => x.TripNumber).ToList();
 
-                    _filteredTripHIstory = _singleTripDetails;
+                    _filteredTripHistory = _singleTripDetails;
                     #endregion
                 }
                 else
@@ -337,7 +335,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     _totalTripDetails = null;
                     _lifeToTripBucketsHistory = null;
                     _singleTripDetails = null;
-                    _filteredTripHIstory = null;
+                    _filteredTripHistory = null;
                 }
 
                 dvPaging.Visible = !_singleTripDetails.IsNullOrEmpty() && _singleTripDetails.Count > PAGE_SIZE;
@@ -409,12 +407,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (RatingTypes.IsNullOrEmpty())
                 {
                     List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                    ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
-                    || x.RatingTypeName == AppConstants.ManTableRatingType
-                    || x.RatingTypeName == AppConstants.CardSpendRatingType
-                    || x.RatingTypeName == AppConstants.VoidTableRatingType
-                    || x.RatingTypeName == AppConstants.OtherRatingType);
-
+                    ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType, AppConstants.ManTableRatingType, AppConstants.CardSpendRatingType, AppConstants.VoidTableRatingType, AppConstants.OtherRatingType));
                     RatingTypes = ratingTypes;
                 }
 
@@ -422,8 +415,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (!RatingTypes.IsNullOrEmpty())
                 {
                     ddlTripRatingType.DataSource = RatingTypes.OrderBy(p => p.RatingTypeName);
-                    ddlTripRatingType.DataTextField = "RatingTypeName";
-                    ddlTripRatingType.DataValueField = "RatingTypeID";
+                    ddlTripRatingType.DataTextField = AppConstants.RatingDataField;
+                    ddlTripRatingType.DataValueField = AppConstants.RatingValueField;
                     ddlTripRatingType.DataBind();
                 }
             }
@@ -463,8 +456,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (!propertyGroups.IsNullOrEmpty())
                 {
                     ddlProperty.DataSource = propertyGroups.OrderBy(p => p.Name);
-                    ddlProperty.DataTextField = "Name";
-                    ddlProperty.DataValueField = "ID";
+                    ddlProperty.DataTextField = CommonShared.GlobalConstants.NAME;
+                    ddlProperty.DataValueField = CommonShared.GlobalConstants.ID;
                     ddlProperty.DataBind();
 
                     foreach (ListItem item in ddlProperty.Items)
@@ -835,10 +828,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             int pageNo = pageNumber;
             int numberOfObjectsPerPage = PAGE_SIZE;
 
-            _filteredTripHIstory = new List<SingleTripHistory>();
+            _filteredTripHistory = new List<SingleTripHistory>();
             foreach (var item in _singleTripDetails.Skip(numberOfObjectsPerPage * pageNo).Take(numberOfObjectsPerPage))
             {
-                _filteredTripHIstory.Add(item);
+                _filteredTripHistory.Add(item);
             }
         }
 
