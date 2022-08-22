@@ -19,14 +19,15 @@ using System.Collections.Generic;
 using Entity;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerAddress : System.Web.UI.UserControl
-    {
-        private const string DEFAULT_PROP = "DefaultProp";
+    {        
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
+        private const string Validation_Error = "ValidationError";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
@@ -61,17 +62,17 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                 _objSessionInfo = new SessionInfo();
 
-                if (Session["UserSessionData"] != null)
+                if (Session[GlobalConstants.USERSESSIONDATA] != null)
                 {
-                    _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                    _objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
                 }
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (Session[GlobalConstants.GROUP_PERMISSION] != null)
                 {
-                    _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
                 }
-                if (Session[DEFAULT_PROP] != null)
+                if (Session[GlobalConstants.DEFAULTPROP] != null)
                 {
-                    _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
+                    _propertyId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
                 }
                 if (Session[GlobalConstants.PLAYER_ID] != null)
                 {
@@ -89,7 +90,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Page_Load", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -99,7 +100,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (!Request.QueryString.AllKeys.Contains("Mode") || hideBad)
                     chkBad.Visible = false;
-                propertyId = propertyId == 0 ? Convert.ToInt64(Session["DefaultProp"]) : propertyId;
+                propertyId = propertyId == 0 ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : propertyId;
                 DataSet ds = EnrollmentDAL.GetAddressTypeList(propertyId, null);
                 ViewState[GlobalConstants.ADDRESS_TYPE] = ds;
                 BindDropDown(ddlAddressType, ds.Tables[0], "AddressTypeID", "AddressType");
@@ -119,7 +120,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -178,7 +179,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -233,57 +234,57 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     if (FormValidator.IsDropdownSelected(ddlAddressType, lbl, "Address Type"))
                     {
-                        sb.Append(string.Format("{0}", ",Address Type"));
-                        ddlAddressType.CssClass += " ValidationError";
+                        sb.Append($",Address Type");
+                        ddlAddressType.CssClass += $" {Validation_Error}";
                     }
                     else
                     {
                         sb.Append(string.Format("{0}", string.Empty));
-                        ddlAddressType.CssClass = ddlAddressType.CssClass.Replace("ValidationError", "");
+                        ddlAddressType.CssClass = ddlAddressType.CssClass.Replace(Validation_Error, "");
                     }
 
                     if (FormValidator.IsRequired(txtAddressLine1, lbl, "Address Line1"))
                     {
-                        sb.Append(string.Format("{0}", ",Address Line1"));
-                        txtAddressLine1.CssClass += " ValidationError";
+                        sb.Append($",Address Line1");
+                        txtAddressLine1.CssClass += $" {Validation_Error}";
                     }
                     else
                     {
                         sb.Append(string.Format("{0}", string.Empty));
-                        txtAddressLine1.CssClass = txtAddressLine1.CssClass.Replace("ValidationError", "");
+                        txtAddressLine1.CssClass = txtAddressLine1.CssClass.Replace(Validation_Error, "");
                     }
 
                     if (FormValidator.IsRequired(txtCity, lbl, "City"))
                     {
                         sb.Append(string.Format("{0}", ",City"));
-                        txtCity.CssClass += " ValidationError";
+                        txtCity.CssClass += $" {Validation_Error}";
                     }
                     else
                     {
                         sb.Append(string.Format("{0}", string.Empty));
-                        txtCity.CssClass = txtCity.CssClass.Replace("ValidationError", "");
+                        txtCity.CssClass = txtCity.CssClass.Replace(Validation_Error, "");
                     }
 
                     if (FormValidator.IsDropdownSelected(ddlState, lbl, "State / Province") && reqStateProvince.Visible)
                     {
                         sb.Append(string.Format("{0}", ",State / Province"));
-                        ddlState.CssClass += " ValidationError";
+                        ddlState.CssClass += $" {Validation_Error}";
                     }
                     else
                     {
                         sb.Append(string.Format("{0}", string.Empty));
-                        ddlState.CssClass = ddlState.CssClass.Replace("ValidationError", "");
+                        ddlState.CssClass = ddlState.CssClass.Replace(Validation_Error, "");
                     }
 
                     if (FormValidator.IsDropdownSelected(ddlCountry, lbl, "Country"))
                     {
                         sb.Append(string.Format("{0}", ",Country"));
-                        ddlCountry.CssClass += " ValidationError";
+                        ddlCountry.CssClass += $" {Validation_Error}";
                     }
                     else
                     {
                         sb.Append(string.Format("{0}", string.Empty));
-                        ddlCountry.CssClass = ddlCountry.CssClass.Replace("ValidationError", "");
+                        ddlCountry.CssClass = ddlCountry.CssClass.Replace(Validation_Error, "");
                     }
                 }
                 else
@@ -312,7 +313,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         if (match.Success)
                         {
                             sb.Append(",Address Line1 PO Box not allowed");
-                            txtAddressLine1.CssClass += " ValidationError";
+                            txtAddressLine1.CssClass += $" {Validation_Error}";
                         }
                     }
                     if (!string.IsNullOrEmpty(txtAddressLine2.Text))
@@ -321,7 +322,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         if (match.Success)
                         {
                             sb.Append(",Address Line2 PO Box not allowed");
-                            txtAddressLine2.CssClass += " ValidationError";
+                            txtAddressLine2.CssClass += $" {Validation_Error}";
                         }
                     }
                 }
@@ -336,18 +337,18 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         if (result)
                         {
                             sb.Append(",Zip / Postal Code");
-                            txtZipPostalCode.CssClass += " ValidationError";
+                            txtZipPostalCode.CssClass += $" {Validation_Error}";
                         }
                         else
                         {
                             sb.Append(string.Format("{0}", string.Empty));
-                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace("ValidationError", "");
+                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
                         }
                     }
                     else
                     {
                         sb.Append(",Zip / Postal Code");
-                        txtZipPostalCode.CssClass += " ValidationError";
+                        txtZipPostalCode.CssClass += $" {Validation_Error}";
                     }
                 }
 
@@ -360,38 +361,38 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     if (FormValidator.IsRequired(txtFromDate, lbl, "From Date"))
                     {
                         sb.Append(string.Format("{0}", ",From Date"));
-                        txtFromDate.CssClass += " ValidationError";
+                        txtFromDate.CssClass += $" {Validation_Error}";
                     }
                     else
                     {
                         if (FormValidator.IsValidDateTime(txtFromDate.Text, lbl, "From Date"))
                         {
                             sb.Append(string.Format("{0}", ",From Date"));
-                            txtFromDate.CssClass += " ValidationError";
+                            txtFromDate.CssClass += $" {Validation_Error}";
                         }
                         else
                         {
                             sb.Append(string.Format("{0}", string.Empty));
-                            txtFromDate.CssClass = txtFromDate.CssClass.Replace("ValidationError", "");
+                            txtFromDate.CssClass = txtFromDate.CssClass.Replace(Validation_Error, "");
                         }
                     }
 
                     if (FormValidator.IsRequired(txtToDate, lbl, "To Date"))
                     {
                         sb.Append(string.Format("{0}", ",To Date"));
-                        txtToDate.CssClass += " ValidationError";
+                        txtToDate.CssClass += $" {Validation_Error}";
                     }
                     else
                     {
                         if (FormValidator.IsValidDateTime(txtToDate.Text, lbl, "To Date"))
                         {
                             sb.Append(string.Format("{0}", ",To Date"));
-                            txtToDate.CssClass += " ValidationError";
+                            txtToDate.CssClass += $" {Validation_Error}";
                         }
                         else
                         {
                             sb.Append(string.Format("{0}", string.Empty));
-                            txtToDate.CssClass = txtToDate.CssClass.Replace("ValidationError", "");
+                            txtToDate.CssClass = txtToDate.CssClass.Replace(Validation_Error, "");
                         }
                     }
                 }
@@ -408,23 +409,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         if (Convert.ToDateTime(txtFromDate.Text) < Convert.ToDateTime(DateTime.Now.ToShortDateString()))
                         {
                             sb.Append(" Start date should not be less than current date ");
-                            txtFromDate.CssClass += " ValidationError";
+                            txtFromDate.CssClass += $" {Validation_Error}";
                         }
                         else if (Convert.ToDateTime(txtToDate.Text) < Convert.ToDateTime(DateTime.Now.ToShortDateString()))
                         {
                             sb.Append(" End date should not be less than current date ");
-                            txtToDate.CssClass += " ValidationError";
+                            txtToDate.CssClass += $" {Validation_Error}";
                         }
                         else if (!FormValidator.ValidToFromDateValidate(txtToDate.Text, txtFromDate.Text, lbl, " To Date"))
                         {
                             sb.Append(string.Format("{0}", "," + lbl.Text + " then From Date "));
-                            txtToDate.CssClass += " ValidationError";
+                            txtToDate.CssClass += $" {Validation_Error}";
                         }
                         else
                         {
                             sb.Append(string.Format("{0}", string.Empty));
-                            txtToDate.CssClass = txtToDate.CssClass.Replace("ValidationError", "");
-                            txtFromDate.CssClass = txtToDate.CssClass.Replace("ValidationError", "");
+                            txtToDate.CssClass = txtToDate.CssClass.Replace(Validation_Error, "");
+                            txtFromDate.CssClass = txtToDate.CssClass.Replace(Validation_Error, "");
                         }
                     }
                     else
@@ -437,7 +438,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Validate", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return (_out.Length > 1 ? _out : string.Empty);
         }
@@ -455,7 +456,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -509,7 +510,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindAddress", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -555,7 +556,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     playerAddress.UpdatedBy = _objSessionInfo.LoginName;
                     playerAddress.UpdatedDate = DateTime.Now;
                     playerAddress.ID = Convert.ToInt64(hdnId.Value);
-                    playerAddress.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    playerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     playerAddress.userId = _objSessionInfo.LoginName;
 
                     result = EnrollmentDAL.UpdateAddress(playerAddress);
@@ -569,7 +570,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     playerAddress.CreatedBy = _objSessionInfo.LoginName;
                     playerAddress.CreatedDate = DateTime.Now;
-                    playerAddress.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    playerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     playerAddress.userId = _objSessionInfo.LoginName;
 
                     if (Convert.ToInt64(ddlAddressType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtAddressLine1.Text))
@@ -586,7 +587,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Save", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return result;
         }
@@ -614,7 +615,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ddlCountry_SelectedIndexChanged", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -635,7 +636,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("PlayerAddressFieldVisiblity", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -656,7 +657,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ShowDelete", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -675,7 +676,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetAddress", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return objPlayerAddress;
         }
@@ -688,7 +689,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -707,7 +708,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 string[] PoBoxMasterId = enroll.OtherCriterias.POBox.Split(',');
                 string PoBox = Array.Find(PoBoxMasterId, x => x == Convert.ToString(AddressMasterTypeId));
                 if (!string.IsNullOrEmpty(PoBox) && enroll.OtherCriterias.DisablePOBoxFor)
-                    lblPoBoxMsg.Text = "The " + ddlAddressType.SelectedItem.Text + " address cannot be a PO Box ";
+                    lblPoBoxMsg.Text = $"The {ddlAddressType.SelectedItem.Text} address cannot be a PO Box";
                 else
                     lblPoBoxMsg.Text = "";
 
@@ -715,7 +716,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ddlAddressType_SelectedIndexChanged", "ucPlayerAddress", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             finally
             {

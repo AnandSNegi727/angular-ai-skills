@@ -104,27 +104,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// <summary>
         /// The player dashboard
         /// </summary>
-        private const string PLAYER_DASHBOARD = "PlayerDashBoard";
-        /// <summary>
-        /// The user session data
-        /// </summary>
-        private const string USER_SESSION_DATA = "UserSessionData";
+        private const string PLAYER_DASHBOARD = "PlayerDashBoard";        
         /// <summary>
         /// The login page
         /// </summary>
-        private const string LOGIN_PAGE = "Login.aspx";
-        /// <summary>
-        /// The group permissions
-        /// </summary>
-        private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
-        /// <summary>
-        /// The universal player identifier
-        /// </summary>
-        private const string UNIVERSAL_PLAYER_ID = "str_UniversalPlayerID";
-        /// <summary>
-        /// The player identifier
-        /// </summary>
-        private const string PLAYER_ID = "PlayerId";
+        private const string LOGIN_PAGE = "Login.aspx";                
         /// <summary>
         /// The enroll command
         /// </summary>
@@ -172,15 +156,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// <summary>
         /// The contact information
         /// </summary>
-        private const string CONTACT_INFO = "Contact Info";
-        /// <summary>
-        /// The default property
-        /// </summary>
-        private const string DEFAULT_PROP = "DefaultProp";
-        /// <summary>
-        /// The yes
-        /// </summary>
-        private const string YES = "Y";
+        private const string CONTACT_INFO = "Contact Info";       
         /// <summary>
         /// The property identifier
         /// </summary>
@@ -219,6 +195,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string ZERO = "0";
         private const int INT_ZERO = 0;
         private const int INT_HUNDRED = 100;
+        private const string  Time_Zone = "TimeZone";
         /// <summary>
         /// The one
         /// </summary>
@@ -381,6 +358,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string TIER_SUMMARY = "Tier Summary";
         private const string TIER_SUMMARY_PAGE_NAME = "ViewTierInformation_Popup";
         private const string TIER_SUMMARY_POPUP_HEIGHT = "400px";
+        private const string POPUP_HEIGHT = "300px";
         #endregion
 
         private List<BucketViewInfo> BucketViewCollection => GetBucketViewInfo();
@@ -487,22 +465,22 @@ namespace ATI.Loyalty.WebApp.UserControls
             Session[PLAYER_DASHBOARD] = null;
             Session["UnlockPin"] = null;
             hdnIsCommentEnabled.Value = "false";
-            if (Session[USER_SESSION_DATA] == null)
+            if (Session[GlobalConstants.USERSESSIONDATA] == null)
                 Response.Redirect(LOGIN_PAGE);
 
-            if (Session[GROUP_PERMISSIONS] != null)
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
             {
-                objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
-                objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
             }
             else
             {
                 Response.Redirect(LOGIN_PAGE);
             }
 
-            str_UniversalPlayerID = Convert.ToString(Session[UNIVERSAL_PLAYER_ID]);
+            str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
             //hidEnrollID.Value = str_UniversalPlayerID.Substring(0, 2) + " " + str_UniversalPlayerID.Substring(2);
-            playerID = Convert.ToInt64(Session[PLAYER_ID]);
+            playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             propertyId = Convert.ToInt64(Session[Default_Prop]);
 
             if ((string)Session[ENROLL_COMMAND] == PRINT_COMMAND)
@@ -537,7 +515,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 dvTripHistoryGraphHeader.Visible = true;
             }
 
-            dvTripSummaryView.Visible = objGroupPermission.VIEWTRIPSUMMARY;            
+            dvTripSummaryView.Visible = objGroupPermission.VIEWTRIPSUMMARY;
 
             lnkPlayerTripHistory.Visible = false;
             if (objGroupPermission.VIEWTRIPSTAB)
@@ -546,16 +524,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             if (Session["username"] != null
-                && Session["DefaultProp"] != null
-                && Convert.ToString(Session["str_UniversalPlayerID"]) != Convert.ToString(Session["LastLoggedPlayer"]))
+                && Session[GlobalConstants.DEFAULTPROP] != null
+                && Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]) != Convert.ToString(Session["LastLoggedPlayer"]))
             {
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails InsertPlayerAccessLog started");
                 PlayerAccessLogDAL.InsertPlayerAccessLog(Convert.ToString(Session["username"]),
-                    Convert.ToInt64(Session["DefaultProp"]),
-                    Convert.ToString(Session["str_UniversalPlayerID"]));
+                    Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]),
+                    Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]));
 
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails InsertPlayerAccessLog end");
-                Session["LastLoggedPlayer"] = Session["str_UniversalPlayerID"];
+                Session["LastLoggedPlayer"] = Session[GlobalConstants.UniversalPlayerId_Str];
             }
 
             LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ExclusionManager constructor start");
@@ -574,9 +552,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     StringBuilder sbPropPlay = (StringBuilder)Session[LOGIN_PROPERTIES];
                     PropertyPlayManager ObjMgr = new PropertyPlayManager();
 
-                    SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-                    Session[MERGE_PLAYER] = false;
-
+                    SessionInfo objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
+                    Session[MERGE_PLAYER] = false;                   
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerPin start");
                     GetPlayerPin();
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerPin end");
@@ -628,6 +605,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         btnCr.Visible = lstPlayerInfo[0].IsCredit;
                         btnLt.Visible = lstPlayerInfo[0].IsLimited;
+                        btnFO.Visible = lstPlayerInfo[0].IsFrozenOasis;
 
                         hiPropertyId.Value = lstPlayerInfo[0].EnrollmentPropertyId.ToString();
                     }
@@ -635,7 +613,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     //Its intermittent issue to catch this issue using this else condition
                     else
                     {
-                        ErrorLoggerDAL.ErrorLog("Page_Load", "uc_PlayerDashBoardDetails", "lstPlayerInfo is null." + ",Universal PlayerId:" + str_UniversalPlayerID.Trim() + ",Archived:" + Archived);
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, $"lstPlayerInfo is null ,Universal PlayerId: { str_UniversalPlayerID.Trim()} ,Archived: {Archived}");
                     }
 
                     btnIssueComp.Enabled = true;
@@ -677,7 +655,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     #region # EDIT CCONTACT INFO
 
-                    if (menuDetailsInfos.Any(m => m.DisplayName.Equals("Edit Patron Data") && m.HasAccess.Equals("Y")))
+                    if (menuDetailsInfos.Any(m => m.DisplayName.Equals("Edit Patron Data") && m.HasAccess.Equals(GlobalConstants.Yes)))
                     {
                         btnEditContactInfo.Visible = true;
                     }
@@ -688,7 +666,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(REWARDS_ACTIVE_CONFIG);
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails REWARDS_ACTIVE_CONFIG get  end");
-                    if (ObjConfigInfo.REWARDSACTIVE != YES || !objGroupPermission.VIEWPATRONACHIEVER)
+                    if (ObjConfigInfo.REWARDSACTIVE != GlobalConstants.Yes || !objGroupPermission.VIEWPATRONACHIEVER)
                     {
                         ListItem one = ddlPlayerInfo.Items.FindByText(ACHIEVERS);
                         if (one != null) ddlPlayerInfo.Items.Remove(one);
@@ -716,17 +694,17 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ValidatePropertyConfig  end");
 
-                    long _intplayerID = Convert.ToInt64(Session[PLAYER_ID]);
+                    long _intplayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
 
                     string eplayerID = string.Empty;
-                    eplayerID = Session["str_UniversalPlayerID"].ToString();
+                    eplayerID = Session[GlobalConstants.UniversalPlayerId_Str].ToString();
 
                     _manager = new ExclusionManagementManager();
 
                     DateTime clientTime = DateTime.Now;
-                    if (Session["TimeZone"] != null)
+                    if (Session[ Time_Zone] != null)
                     {
-                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session[Time_Zone].ToString());
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPatronExclusionsPlanStatus  start");
@@ -783,7 +761,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DataTable res = new DataTable();
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus start");
-                    
+
                     res = GetPlayerArchivalStatus(_intplayerID);
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus end");
@@ -844,32 +822,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails few UI calls end");
                     #endregion
 
-                    #region Dominant Property
-
-                    if (DsDominantProperty.Tables.Count > 0)
-                    {
-                        if (DsDominantProperty.Tables[0].Rows.Count > 0)
-                        {
-
-                            if (Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Length > 40)
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
-                            else
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
-
-                            lblDomReasonDesc.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
-                        }
-                    }
-
-                    #endregion
-
                     #region Default Property
 
-                    if (Session[DEFAULT_PROP] != null)
+                    if (Session[GlobalConstants.DEFAULTPROP] != null)
                     {
                         PropertyDetailManager _propertyDetailManager = new PropertyDetailManager();
 
                         LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPropertyByPropIDs start");
-                        DataSet DsDefaultProperty = _propertyDetailManager.GetPropertyByPropID(Convert.ToInt64(Session[DEFAULT_PROP]));
+                        DataSet DsDefaultProperty = _propertyDetailManager.GetPropertyByPropID(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
 
                         LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPropertyByPropID end");
                         if (DsDefaultProperty.Tables.Count > 0)
@@ -1004,7 +964,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         CommentDAL dal = new CommentDAL();
 
                         LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetActive start");
-                        DataSet comments = dal.GetActive(Convert.ToInt64(Session[PLAYER_ID]), objSessionInfo.ADGroups, objSessionInfo.LoginName);
+                        DataSet comments = dal.GetActive(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), objSessionInfo.ADGroups, objSessionInfo.LoginName);
 
                         LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetActive end");
                         if (comments != null && comments.Tables.Count > 0 && comments.Tables[0].Rows.Count > 0)
@@ -1031,18 +991,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                             else if (dt.Rows.Count > 0 && (playerCommentRestricted == null || (playerCommentRestricted != null && !playerCommentRestricted.IsRestricted)))
                             {
 
-                                if (Session[POPUP_PLAYER_ID] == null || (Convert.ToInt64(Session[POPUP_PLAYER_ID]) != Convert.ToInt64(Session[PLAYER_ID])))
+                                if (Session[POPUP_PLAYER_ID] == null || (Convert.ToInt64(Session[POPUP_PLAYER_ID]) != Convert.ToInt64(Session[GlobalConstants.PLAYERID])))
                                 {
                                     //ScriptManager.RegisterStartupScript(Page, this.GetType(), SET_TIMER, SET_TIMER_SCRIPT, true);
                                     //ScriptManager.RegisterStartupScript(Page, this.GetType(), CALL_POPUP, CALL_POPUP_SCRIPT, true);
                                     Session[IS_TOP_COMMENT] = true;
-                                    Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[PLAYER_ID]);
+                                    Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                                     hdnIsCommentEnabled.Value = "true";
                                     //CallCommentPopup(Convert.ToInt64(Session[PLAYER_ID]));
                                 }
                             }
                         }
-                        Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[PLAYER_ID]);
+                        Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                     }
 
                     #endregion
@@ -1073,7 +1033,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     #region Hotel check-in
 
-                    _lnPropId = Convert.ToInt64(Session[DEFAULT_PROP]);
+                    _lnPropId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
 
                     if (playerID != 0 && _lnPropId != 0)
                     {
@@ -1087,23 +1047,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             btnHt.Visible = false;
                     }
 
-                    #endregion
-
-                    #region Lodger
-
-                    if (playerID != 0 && _lnPropId != 0)
-                    {
-                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerLoggedInHotel start");
-                        var isLodgedIn = objPlayerManager.IsPlayerLoggedInHotel(playerID, _lnPropId);
-
-                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerLoggedInHotel end");
-                        if (isLodgedIn)
-                            btnLd.Visible = true;
-                        else
-                            btnLd.Visible = false;
-                    }
-
-                    #endregion
+                    #endregion                    
 
                     #region In House
 
@@ -1351,7 +1295,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             #endregion                     
         }
-       
+
         protected DataTable GetPlayerArchivalStatus(long playerId)
         {
             PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
@@ -1472,7 +1416,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     return;
                 }
 
-                var playerId = Convert.ToInt64(Session[PLAYER_ID]);
+                var playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 BindAddress(playerId);
 
                 ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "SetTimer", "SetTimer();", true);
@@ -1613,7 +1557,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 string pageName = "PlayerArchivalStatus_Popup";
                 string popupHeaderTitle = (string)GetLocalResourceObject("PlayerArchivalStatus");
-                string popupHeight = "300px";
+                string popupHeight = POPUP_HEIGHT;
                 StringBuilder jsScriptBuilder = new StringBuilder();
                 jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
@@ -1631,7 +1575,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 string pageName = "PlayerArchivalStatus_Popup";
                 string popupHeaderTitle = (string)GetLocalResourceObject("PlayerArchivalStatus");
-                string popupHeight = "300px";
+                string popupHeight = POPUP_HEIGHT;
                 StringBuilder jsScriptBuilder = new StringBuilder();
                 jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
@@ -2110,26 +2054,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnHt_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('HOTELRESERVATION');", true);
-        }
-        protected void btnLd_Click(object sender, EventArgs e)
-        {
-            string popupHeaderTitle = "Reservation Detail";
-            string pageName = "PlayerLodgingDetails";
-            string popupHeight = "300px";
-
-            StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
-
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
-
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "parent.launchWindow('#dialog1','PlayerLodgingDetails.aspx?Playerid=1','Reservation Detail','1');", true);
-        }
+        }        
 
         protected void btnBd_Click(object sender, EventArgs e)
         {
             string popupHeaderTitle = "Bad Profile";
             string pageName = "BadProfile_PopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
@@ -2141,7 +2072,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             string popupHeaderTitle = "Do Not Contact";
             string pageName = "BadProfile_PopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={1}','','','','{popupHeight}')");
@@ -2153,7 +2084,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             string popupHeaderTitle = "Deceased Player";
             string pageName = "BadProfile_PopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={2}','','','','{popupHeight}')");
@@ -2162,9 +2093,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnTr_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "TRANSPORTATION GROUP";
+            string popupHeaderTitle = Localize("TRANSPORTATION_GROUP");
             string pageName = "TransportationGroupPopup";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?PlayerId={Session["PlayerId"]?.ToString()}','','','','{popupHeight}')");
@@ -2173,9 +2104,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnsecondryAddressFlag_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "SECONDARY ADDRESS INFORMATION";
+            string popupHeaderTitle = Localize("SEASONAL_ADDRESS"); 
             string pageName = "SecondaryInformationPopup";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
@@ -2184,9 +2115,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnTempAccountFlag_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Alert";
+            string popupHeaderTitle = Localize("Alert");
             string pageName = "TempAccount_Popup";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Playerid={1}','','','','{popupHeight}')");
@@ -2195,9 +2126,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnExpiredIDflag_OnClick(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Alert";
+            string popupHeaderTitle = Localize("Alert");
             string pageName = "IdExpiredPopup";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Playerid={1}','','','','{popupHeight}')");
@@ -2208,7 +2139,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             string popupHeaderTitle = "Reservation Detail";
             string pageName = "UtFlagPopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Playerid={1}','','','','{popupHeight}')");
@@ -2248,9 +2179,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 List<PlayerFrozenBucket> playerFrozenBuckets = new List<PlayerFrozenBucket>();
 
                 TimeZoneInfo localZone = null;
-                if (base.Session["TimeZone"] != null)
+                if (base.Session[Time_Zone] != null)
                 {
-                    localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session["TimeZone"].ToString());
+                    localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session[Time_Zone].ToString());
                 }
 
                 if (Session["FrozenBuckets"] != null)
@@ -2534,9 +2465,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 else
                 {
                     DateTime clientTime = DateTime.Now;
-                    if (Session["TimeZone"] != null)
+                    if (Session[Time_Zone] != null)
                     {
-                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session[Time_Zone].ToString());
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
                     playerID = Convert.ToInt64(Session["PlayerId"].ToString());
@@ -2579,9 +2510,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 else
                 {
                     DateTime clientTime = DateTime.Now;
-                    if (Session["TimeZone"] != null)
+                    if (Session[Time_Zone] != null)
                     {
-                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session[Time_Zone].ToString());
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
 
@@ -2846,7 +2777,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             lblTheoWinTitle.Text = PieChartTitle;
-            hdnPieChartTitle.Value = PieChartTitle;
         }
 
         private void transferPage(int index)
@@ -2855,7 +2785,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if (index == 0)
                 {
-                    pnlPlayerInfo.Visible = true;                   
+                    pnlPlayerInfo.Visible = true;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = true;
@@ -2866,17 +2796,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 1)
                 {
-                    pnlPlayerInfo.Visible = false;                    
+                    pnlPlayerInfo.Visible = false;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
                     lbLinkedPlayer.Visible = false;
                     pnlAchieverInfo.Visible = false;
                     pnlVoidAchiever.Visible = false;
-                }                
+                }
                 else if (index == 3)
                 {
-                    pnlPlayerInfo.Visible = false;                    
+                    pnlPlayerInfo.Visible = false;
                     tbPlayerImages.Visible = true;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
@@ -2887,7 +2817,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 4)
                 {
-                    pnlPlayerInfo.Visible = false;                    
+                    pnlPlayerInfo.Visible = false;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = true;
                     LblShowLinks.Visible = false;
@@ -2954,7 +2884,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     imgTier.ImageUrl = "images/" + lstPlayerTierInfo[0].TITLE + ".png";
                     var tierID = Convert.ToInt64(lstPlayerTierInfo[0].TierId);
                     imgTier.ImageUrl = LoadTierImageData(tierID);
-                    imgTierLabel.Text = lstPlayerTierInfo[0].TITLE;                    
+                    imgTierLabel.Text = lstPlayerTierInfo[0].TITLE;
                 }
                 if (_printStatus)
                 {
@@ -3026,14 +2956,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog("GetAchieverInfo", "PlayerDashBoardDetails", ex.Message);
             }
-        }        
+        }
 
         void ClubInfo()
         {
             try
             {
                 string retainTierPoints = string.Empty, retainTierDate = string.Empty, nextTierDate = string.Empty, currency = string.Empty;
-                int dataPrecision = 0;               
+                int dataPrecision = 0;
 
                 var pointBucketId = BucketViewCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketInfo.FirstOrDefault().Id ?? 0;
 
@@ -3054,7 +2984,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
 
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
-                    imgTierImage.ImageUrl = LoadTierImageData(crntTierID);                  
+                    imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
                     lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
@@ -3069,10 +2999,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     lblPointsToRetainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
                            ? $"{retainTierPoints} by {retainTierDate}"
-                           : $"{retainTierPoints}";                                                                                                
+                           : $"{retainTierPoints}";
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"] != DBNull.Value)
-                    {                                                                      
+                    {
                         // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));                        
 
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
@@ -3085,15 +3015,15 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(nextTierDate))
                              ? $"{nextTierPoints} Points by {nextTierDate}"
-                             : $"{nextTierPoints} Points";                        
-                    }                    
+                             : $"{nextTierPoints} Points";
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ClubInfo", "uc_PlayerDashBoardDetails", ex.Message);
             }
-        }        
+        }
 
         void GetPlayerImage()
         {
@@ -3599,22 +3529,34 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
-            
+
             string popupHeaderTitle = "Credit";
             string pageName = "crFlagPopUp";
             string popupHeight = "386px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','sm-md','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }
-        
+
         protected void btnPC_Click(object sender, EventArgs e)
         {
             string popupHeaderTitle = "PBT Cash Account";
             string pageName = "pcFlagPopUp";
             string popupHeight = "337px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','sm-md','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+        
+        protected void btnFO_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Frozen Oasis Account";
+            string pageName = "FoFlagPopUp";
+            string popupHeight = "274px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
@@ -3678,7 +3620,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     Session["UnlockPin"] = 1;
                     string pageName = "PinEntry_Popup";
                     string popupHeaderTitle = "RESET PIN";
-                    string popupHeight = "300px";
+                    string popupHeight = POPUP_HEIGHT;
                     StringBuilder jsScriptBuilder = new StringBuilder();
                     jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
@@ -3921,7 +3863,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (!isTierAndPromo)
                     {
-                        validatedBucketViews= validatedBucketViews?? ValidateBucketViews(extendedBucketViewList);
+                        validatedBucketViews = validatedBucketViews ?? ValidateBucketViews(extendedBucketViewList);
                         extendedBucketViewList = validatedBucketViews;
                     }
 
@@ -4455,9 +4397,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             var bucketViewIds = string.Join(",", list.Select(x => x.Id));
 
             long defaultPropertyId = 0;
-            if (Session["DefaultProp"] != null)
-                long.TryParse(Session["DefaultProp"].ToString(), out defaultPropertyId);
-            List<DcompBalance> dcompBalances = string.IsNullOrEmpty(bucketViewIds) ? new List<DcompBalance>() : BucketApiHandler.ApiAccess.GetDcompBalance(Convert.ToInt64(Session[PLAYER_ID]), defaultPropertyId.ToString(), bucketViewIds);
+            if (Session[GlobalConstants.DEFAULTPROP] != null)
+                long.TryParse(Session[GlobalConstants.DEFAULTPROP].ToString(), out defaultPropertyId);
+            List<DcompBalance> dcompBalances = string.IsNullOrEmpty(bucketViewIds) ? new List<DcompBalance>() : BucketApiHandler.ApiAccess.GetDcompBalance(Convert.ToInt64(Session[GlobalConstants.PLAYER_ID]), defaultPropertyId.ToString(), bucketViewIds);
             var balances = new List<PopupBucketViewBalance>();
             balances.AddRange(
                   (from dcompBalance in dcompBalances
@@ -4593,24 +4535,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 btnPinLock.BackColor = System.Drawing.ColorTranslator.FromHtml("#FF0000");
                 btnPinLock.Enabled = false;
-            }
-        }
-
-        protected void ddlTheoWinGraph_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Session["TierPointBucketViewId"] = 0;
-            Session["TierPointDataPrecision"] = 0;
-
-            // TPT
-            var tierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
-
-            var tierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
-            hdnPieChartTitle.Value = ddlTheoWinGraph.SelectedItem.Text;
-            Session["SelectedTheoWinGraphType"] = ddlTheoWinGraph.SelectedValue;
-            if (ddlTheoWinGraph.SelectedValue.Equals("TPT"))
-            {
-                Session["TierPointBucketViewId"] = tierPointBucketViewId;
-                Session["TierPointDataPrecision"] = tierPointDataPrecision;
             }
         }
 
@@ -4759,7 +4683,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 spnOasisCompBucketAwards.InnerText = GetFormatedBalance(awardAmount, bucketInfo.DataPrecision, bucketInfo.CurrencySymbol);
                 if (spnOasisCompBucketAwards.InnerText.Contains("-"))
                 {
-                    spnOasisCompBucketAwards.InnerText = $"({ spnOasisCompBucketAwards.InnerText.Replace("-", string.Empty)})";
+                    spnOasisCompBucketAwards.InnerText = $"({spnOasisCompBucketAwards.InnerText.Replace("-", string.Empty)})";
                     spnOasisCompBucketAwards.Attributes.Add("class", "float-right badge bg-danger");
                 }
 
@@ -4788,13 +4712,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 // getting primary point bucketview
-                if (downloadablePrimaryBucketView.PrimaryBucketViewId == null)
+                if (downloadablePrimaryBucketView != null)
                 {
-                    pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.Id);
-                }
-                else
-                {
-                    pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.PrimaryBucketViewId);
+                    if (downloadablePrimaryBucketView.PrimaryBucketViewId == null)
+                    {
+                        pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.Id);
+                    }
+                    else
+                    {
+                        pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.PrimaryBucketViewId);
+                    }
                 }
             }
 
@@ -4859,7 +4786,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             string popupHeaderTitle = "Trip Data";
             string pageName = "TripData";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
@@ -4870,9 +4797,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnComparisionPeriod_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Comparison Period";
+            string popupHeaderTitle = Localize("CAMPARISON_PERIOD");
             string pageName = "ComparisionPeriods";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
@@ -4906,7 +4833,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog("lnkReissueCard_Click", "DashBoardPlayerInfo", ex.Message);
             }
-        }                
+        }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
         {

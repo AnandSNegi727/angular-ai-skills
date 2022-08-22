@@ -1454,7 +1454,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     #endregion Set User Property Access
 
-                    ViewState[AD_GROUP_LIST] = adsgroup.ToString();
+                    Session[AD_GROUP_LIST] = adsgroup.ToString();
                     ViewState["password1"] = TxtAuthorisationPwd.Text.Trim();
                     LoginName = objUserSessionInfo.Userid;
 

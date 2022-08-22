@@ -1377,16 +1377,16 @@ namespace ATI.Loyalty.Test.Lite.Service
         }
 
         /// <summary>
-        /// Tests the Get Enrollment Default List Valid.
+        /// Tests the Get wallet account info Valid.
         /// </summary>
         [TestMethod]
         public void Test_GetPlayer_WalletAccountInfo_Validate()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.GetPlayer_WalletAccountInfo(It.IsAny<long>())).Returns(true);
+            _dataAccessLayer.Setup(x => x.GetPlayer_ValidatePlayerFlagType(It.IsAny<long>(), It.IsAny<PlayerFlagType>())).Returns(true);
 
             //Act
-            var result = _sideCarService.GetPlayer_WalletAccountInfo(1);
+            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1,PlayerFlagType.Wallet);
 
             //Assert
             Assert.IsNotNull(result);
@@ -1394,20 +1394,83 @@ namespace ATI.Loyalty.Test.Lite.Service
         }
 
         /// <summary>
-        /// Tests the Get Enrollment Default List Valid.
+        /// Tests the Get wallet account info InValid.
         /// </summary>
         [TestMethod]
         public void Test_GetPlayer_WalletAccountInfo_WhenException_Validate()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.GetPlayer_WalletAccountInfo(It.IsAny<long>())).Throws(new SystemException());
+            _dataAccessLayer.Setup(x => x.GetPlayer_ValidatePlayerFlagType(It.IsAny<long>(), It.IsAny<PlayerFlagType>())).Throws(new SystemException());
 
             //Act
-            var result = _sideCarService.GetPlayer_WalletAccountInfo(1);
+            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1, PlayerFlagType.Wallet);
 
             //Assert
             Assert.IsNotNull(result);
             Assert.IsFalse(result);
+        }
+
+        /// <summary>
+        /// Tests the GetPlayerExternalFlags Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetPlayerExternalFlags_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>())).Returns(new List<string>() { PlayerFlagType.Frozen.GetDescription()});
+
+            //Act
+            var result = _sideCarService.GetPlayerExternalFlags(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+
+        /// <summary>
+        /// Tests the GetPlayerExternalFlags with InValid player ID.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetPlayerExternalFlags_WhenInvalidPlayerID_Validate()
+        {
+            //Act
+            var result = _sideCarService.GetPlayerExternalFlags(1);
+
+            //Assert
+            Assert.IsNull(result);
+        }
+
+        /// <summary>
+        /// Tests the GetPlayerExternalFlags Exception.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetPlayerExternalFlags_WhenException_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerExternalFlags(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Any());
+        }
+
+        /// <summary>
+        /// Tests the GetEarningHotelRatingById Valid.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayer_GetEarningHotelRatingById_Validate()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetEarningHotelRatingById(It.IsAny<long>())).Returns(new List<EarningHotelRating>() { new EarningHotelRating()});
+            //Act
+            var result = _sideCarService.GetEarningHotelRatingById(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
         }
 
         [TestMethod]
@@ -1526,30 +1589,5 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
 
-        [TestMethod]
-        public void Test_ImageToDatabase_ValidInputs_ValidResult()
-        {
-            // Arrange
-            byte[] byteResult = new byte[] { 1, 0, 2 };
-            _dataAccessLayer.Setup(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>())).Returns(1);
-
-            // Act
-            var result = _sideCarService.ImageToDatabase(1, byteResult, byteResult);
-
-            // Assert
-            _dataAccessLayer.Verify(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()), Times.Once);
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(InvalidCastException))]
-        public void Test_ImageToDatabase_ExceptionThrown_ErrorInResult()
-        {
-            // Arrange
-            byte[] byteResult = new byte[] { 1, 0, 2 };
-            _dataAccessLayer.Setup(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>())).Throws(new InvalidCastException());
-
-            // Act and Assert
-            _sideCarService.ImageToDatabase(1, byteResult, byteResult);
-        }
     }
 }

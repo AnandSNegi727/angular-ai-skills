@@ -154,6 +154,10 @@ namespace ATI.Loyalty.WebApp
 		/// </summary>
 		private const string LOGIN_PAGE = "Login.aspx";
 		/// <summary>
+		/// The logout method
+		/// </summary>
+		private const string LOGOUT_METHOD = "LogoutToMain();";
+		/// <summary>
 		/// The button black disable
 		/// </summary>
 		private const string BUTTON_BLACK_DISABLE = "btn btnBlack disableButton";
@@ -643,6 +647,12 @@ namespace ATI.Loyalty.WebApp
 					{
 						OfferID = Convert.ToInt64(Request.QueryString[OID]);
 						LoadSelectedMasterOfferData(OfferID, campaignStatus);
+						if (!_objGroupPermission.MANAGEPRIVATEOFFER && chkIsPrivate.Checked)
+						{
+							divHidePageBasedOnAccess.Visible = false;
+							ScriptManager.RegisterStartupScript(Page, this.GetType(), "loginpage", LOGOUT_METHOD, true);
+							return;
+						}
 						txtOfferMasterID.Text = hdnMode.Value == VIEW ? OfferID.ToString() : string.Empty;
 						if (ddlOfferType.SelectedItem.Text.ToUpper() == BONUSING)
 						{

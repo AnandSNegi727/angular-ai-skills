@@ -332,7 +332,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="sourcePropertyID"></param>
         /// <param name="authorizerID"></param>
         /// <returns></returns>
-        public long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, string GamingDate = null, DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID = null, string authorizerID = null)
+        public long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, DateTime? GamingDate = null, DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID = null, string authorizerID = null)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -345,7 +345,7 @@ namespace ATI.Loyalty.WebApp.Business
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
                 db.AddInParameter(dbCommand, "@PlayerMod", DbType.Int32, PlayerMod);
                 db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, OutletID);
-                db.AddInParameter(dbCommand, "@GamingDate", DbType.AnsiString, GamingDate);
+                db.AddInParameter(dbCommand, "@GamingDate", DbType.Date, GamingDate);
                 db.AddInParameter(dbCommand, "@TransactionDate", DbType.DateTime, TransactionDate);
                 db.AddInParameter(dbCommand, "@Quantity", DbType.Int64, Quantity);
                 db.AddInParameter(dbCommand, "@GrossAmount", DbType.Decimal, GrossAmount);
@@ -583,7 +583,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -597,6 +597,7 @@ namespace ATI.Loyalty.WebApp.Business
                 db.AddInParameter(dbCommand, "@UserID", DbType.String, UserID);
                 db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, _lnPropId);
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
+                db.AddInParameter(dbCommand, "@HasPrivateOfferPermission", DbType.Boolean, hasAssignPrivateOfferPermission);
                 dsData = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
@@ -663,7 +664,7 @@ namespace ATI.Loyalty.WebApp.Business
                     db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, patronOffer.PlayerIds);
                     db.AddInParameter(dbCommand, "@PlayerMod", DbType.Int32, patronOffer.PlayerMode);
                     db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, patronOffer.OutletId);
-                    db.AddInParameter(dbCommand, "@GamingDate", DbType.AnsiString, patronOffer.GamingDate);
+                    db.AddInParameter(dbCommand, "@GamingDate", DbType.Date, patronOffer.GamingDate);
                     db.AddInParameter(dbCommand, "@TransactionDate", DbType.DateTime, patronOffer.TransactionDate);
                     db.AddInParameter(dbCommand, "@Quantity", DbType.Int64, patronOffer.Quantity);
                     db.AddInParameter(dbCommand, "@GrossAmount", DbType.Decimal, patronOffer.Amount);

@@ -14,6 +14,7 @@
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
+<%@ Register Src="~/UserControls/uc_PlayerChart.ascx" TagName="ucPlayerChart" TagPrefix="ucPlayerChart" %>
 
 <asp:Content ID="DashboardTrips" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/dashboard-trips.css" rel="stylesheet" />
@@ -24,7 +25,6 @@
         .multiselect-container {
             width: 100% !important;
         }
-
     </style>
 
 
@@ -59,7 +59,36 @@
                 SetMultiselectDropdown();
             });
             SetMultiselectDropdown();
+
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                EnableDisableGaming();
+                EnableDisableRating();
+            });
         });
+
+        function EnableDisableGaming() {
+            if ($('#txtRatingId').length > 0) {
+                if ($('#txtRatingId').val().length > 0) {
+                    $('#txtGamingDate').val('');
+                    $("#txtGamingDate").prop('disabled', true);
+                }
+                else {
+                    $("#txtGamingDate").prop('disabled', false);
+                }
+            }
+        }
+        function EnableDisableRating() {
+            if ($('#txtGamingDate').length > 0) {
+                if ($('#txtGamingDate').val().length > 0) {
+                    $('#txtRatingId').val('');
+                    $("#txtRatingId").prop('disabled', true);
+                }
+                else {
+                    $("#txtRatingId").prop('disabled', false);
+                }
+            }
+        }
 
         function RenderMultiSelectDropDownProperty() {
 
@@ -96,8 +125,8 @@
     </script>
 
     <div class="card">
-        <div class="card-header" style="padding:0!important;">
-            <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom:0px !important;">
+        <div class="card-header" style="padding: 0!important;">
+            <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom: 0px !important;">
                 <li class="nav-item">
                     <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="Player Trip History" />
                 </li>
@@ -121,13 +150,13 @@
 
                         <div class="col col-md">
                             <span>Rating ID</span>
-                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm"></asp:TextBox>
+                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm" onblur="return EnableDisableGaming();" ></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
                             <span>Gaming Date</span>
                             <div class="input-group date datePicker" id="gameDate" data-target-input="nearest">
-                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
+                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onblur="return EnableDisableRating();" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
                                 <div class="input-group-append" data-target="#gameDate" data-toggle="datetimepicker">
                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                 </div>
@@ -170,56 +199,28 @@
                                                         {%>
                                                     <tr>
                                                         <td class="nv-link">Trip Number</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripNumber %></td>
+                                                        <td><%: _tripCardDetails.FirstOrDefault().TripNumber %></td>
                                                     </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Trip Type</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripType %></td>
-                                                    </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Trip Status</td>
-                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripStatus %></td>
-                                                    </tr>
-                                                    <tr class="displayNone">
-                                                        <td class="nv-link">Properties</td>
-                                                        <td>
-                                                            <table class="table table-head-fixed text-nowrap">
-                                                                <tbody class="tr-height">
-                                                                    <%  foreach (var property in _tripCardDetails.TripCardData)
-                                                                        { %>
-                                                                    <tr>
-                                                                        <td><%: property.PropertyName %></td>
-                                                                    </tr>
-                                                                    <%  } %>
-                                                                </tbody>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-
-                                                    <%  foreach (var dataPoints in _tripCardDetails.TripDataPoints)
+                                                    <%  foreach (var dataPoints in _tripCardDetails)
                                                         { %>
                                                     <tr>
                                                         <td class="nv-link"><%: dataPoints.Name %></td>
                                                         <%
                                                             if (dataPoints.Value.StartsWith("(") && dataPoints.Value.EndsWith(")"))
                                                             { %>
-
                                                         <td style="color: red;"><%: dataPoints.Value %></td>
                                                         <% }
                                                             else
                                                             { %>
-
                                                         <td><%: dataPoints.Value %></td>
-
                                                         <% }%>
                                                     </tr>
                                                     <%  } %>
-
                                                     <%}
                                                         else
                                                         { %>
                                                     <tr>
-                                                        <td class="nv-link">No Data found.</td>
+                                                        <td style="color: red;">No trip ratings data exist for the player.</td>
                                                     </tr>
                                                     <%}   %>
                                                 </tbody>
@@ -258,26 +259,26 @@
                                                         <!-- /.card-header -->
                                                         <div class="card-body">
                                                             <%
-                                                                foreach (var ratingItems in ratingList.AsEnumerable())
+                                                                foreach (var ratingItems in ratingList.Value)
                                                                 {
                                                             %>
                                                             <div class="row">
                                                                 <div class="col-6 col-md-6">
-                                                                    <span class="text-bold"><%: ratingItems.ElementAt(0).Value %></span>
+                                                                    <span class="text-bold"><%: ratingItems.Key %></span>
                                                                 </div>
                                                                 <% 
-                                                                    string _checkVal = ratingItems.ElementAt(1).Value.ToString();
+                                                                    string _checkVal = ratingItems.Value;
                                                                     if (_checkVal.StartsWith("(") && _checkVal.EndsWith(")"))
                                                                     {%>
                                                                 <div class="col-6 col-md-6" style="color: red;">
-                                                                    <span><%: ratingItems.ElementAt(1).Value %></span>
+                                                                    <span><%: ratingItems.Value %></span>
                                                                 </div>
 
                                                                 <% }
                                                                     else
                                                                     { %>
                                                                 <div class="col-6 col-md-6">
-                                                                    <span><%: ratingItems.ElementAt(1).Value %></span>
+                                                                    <span><%: ratingItems.Value %></span>
                                                                 </div>
                                                                 <% } %>
                                                             </div>
@@ -298,7 +299,7 @@
                                                 {%>
                                             <div class="row form-group">
                                                 <div class="col-12 col-md-12">
-                                                    <span class="text-bold">No Data found.</span>
+                                                    <span style="color: red;">No trip ratings data exist for the player for the selected filters.</span>
                                                 </div>
                                             </div>
                                             <%} %>
@@ -343,6 +344,10 @@
                 </div>
             </asp:Panel>
         </div>
+        <div id="divPlayerChart" class="card-body" runat="server" visible="false">
+            <ucPlayerChart:ucPlayerChart ID="ucPlayerChart" runat="server" />
+        </div>
+
     </div>
     <%--Rating type Modal Pop up--%>
 

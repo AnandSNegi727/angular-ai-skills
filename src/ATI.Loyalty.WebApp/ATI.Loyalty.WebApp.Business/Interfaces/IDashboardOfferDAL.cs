@@ -82,7 +82,7 @@ namespace BUSINESS.Interfaces
         /// <param name="ValidationNumber">The validation number.</param>
         /// <param name="AuthorizerID">The authorizer identifier.</param>
         /// <returns></returns>
-        long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, string GamingDate = null, DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID = null, string authorizerID = null);
+        long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, DateTime? GamingDate=null , DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID = null, string authorizerID = null);
         /// <summary>
         /// Usps the uc pl offer remove offer from player.
         /// </summary>
@@ -136,7 +136,7 @@ namespace BUSINESS.Interfaces
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs);
+        DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission);
        
         /// <summary>
         /// update the status of the offer assigned to player

@@ -38,7 +38,7 @@
         </div>
 
         <div class="row ">
-            <div class="col col-md">
+            <div class="col col-md" id ="dvTheoWinGraph" runat="server">
                 <igch:UltraChart ID="TheoWinZoomChart" runat="server"
                     ChartType="PieChart3D" Transform3D-Perspective="100"
                     Transform3D-Scale="80" Transform3D-XRotation="45" Transform3D-YRotation="45"

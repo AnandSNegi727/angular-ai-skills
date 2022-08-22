@@ -332,7 +332,7 @@ function LaunchDeceasedPlayerWindow() {
 }
 
 function LaunchSAFlagWindow() {
-    launchWindow('#dialog1', 'SecondaryInformationPopup.aspx?Child=0', 'SECONDARY ADDRESS INFORMATION', 1);
+    launchWindow('#dialog1', 'SecondaryInformationPopup.aspx?Child=0', 'SEASONAL ADDRESS INFORMATION', 1);
 }
 
 function LaunchTransportationGroupWindow() {

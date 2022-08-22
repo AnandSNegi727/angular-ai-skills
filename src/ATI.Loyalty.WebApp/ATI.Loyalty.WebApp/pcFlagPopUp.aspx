@@ -40,33 +40,35 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <%--With Dummy Data--%>
         <div class="row">
             <div class="col-12 col-md-12 col-sm-12">
                 <div class="card-body">
                     <div id="IncompleteProfile" visible="true" runat="server" style="height: 325px;">
                         
-                        <div class="row form-group">
-                                    <div class="col-2 col-md-2">
-                                        <div class="IncompleteBox">
-                                            PC
-                                        </div>
-                                    </div>
-                                    <div class="col-8 col-md-8">
-                                        <span>PBT Cash Account</span>
-                                    </div>
-                          </div>
-
-                        <div class="row" style="padding-top:10px; width: 100%;padding-left: 35px;padding-right: 35px;">
+                        <div class="row" style="padding-top:10px; width: 100%;padding-left: 25px;padding-right: 25px;">
                             <div class="col col-md" style="height: 236px; overflow-x:auto; width:auto">
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="5"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
-                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding" RowStyle-CssClass="bdrClrTransparent rowPadding">
+                                    
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="Property" />
+                                        <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                               <span><%=Globalize("PropertyText") %></span>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <asp:Label runat="server"
+                                                ToolTip='<%# Eval("PropertyName") %>'
+                                                Text='<%# Eval("PropertyName") %>'>
+                                            </asp:Label>
+                                        </ItemTemplate>
+                                        </asp:TemplateField>
                                     </Columns>
-                                    <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                 </asp:GridView>
                             </div>
                         </div>

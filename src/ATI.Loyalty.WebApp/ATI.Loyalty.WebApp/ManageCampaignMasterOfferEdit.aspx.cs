@@ -34,6 +34,7 @@ namespace ATI.Loyalty.WebApp
 		long SegmentID = 0;
 		long OfferID = 0;
 		string Mode = string.Empty;
+		string offerTypeName = string.Empty;
 
 		/// <summary>
 		/// The pg
@@ -972,6 +973,7 @@ namespace ATI.Loyalty.WebApp
 				string functionId = Convert.ToString(grow.Items[0].Value);
 				bool isSelected = Convert.ToBoolean(grow.Items[1].Value);
 				long segmentId = Convert.ToInt64(grow.Items[9].Value);
+				offerTypeName = Convert.ToString(grow.Items[4].Value);
 				if (isSelected)
 				{
 					valid = true;
@@ -1023,6 +1025,14 @@ namespace ATI.Loyalty.WebApp
 				var off = selectedOfferIds[item];
 
 				string offerName = list.Where(x => x.OfferID == Convert.ToInt64(off.Split(',')[0])).FirstOrDefault()?.OfferName;
+
+				if ((privateCount.HasValue && ddlOfferType.SelectedItem.Text.Equals("BONUSING", StringComparison.InvariantCultureIgnoreCase)) ||
+					(ddlOfferType.SelectedIndex == 0 && offerTypeName.Equals("BONUSING", StringComparison.InvariantCultureIgnoreCase) && chkPrivate.Checked))
+				{
+					mess = string.Format(Localize("BONUSING_CANNOT_PRIVATE"));
+					return false;
+				}
+
 
 				if (privateCount.HasValue && privateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() == privateCount.Value && _objGroupPermission.MANAGEPRIVATEOFFER)
 				{
@@ -2554,7 +2564,7 @@ namespace ATI.Loyalty.WebApp
 						DateTime endDateTime = DateTime.Parse(dteEnd + ' ' + timeEnd, CultureInfo.InvariantCulture, DateTimeStyles.None);
 						objOffer.AvailableEndDateTime = endDateTime;
 					}
-					objOffer.IsPrivate = chkPrivate.Checked ? true : default(bool?);
+					objOffer.IsPrivate = chkPrivate.Checked ? true : default(bool);
 					this.UpdateWeekDaySelection(objOffer);
 					objOffer.Printable = chkPrintable.Checked ? true : default(bool?);
 					objOffer.AllowPartialRedemption = chkPartialRedemptions.Checked ? true : default(bool?);

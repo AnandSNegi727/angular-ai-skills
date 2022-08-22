@@ -2,6 +2,7 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
@@ -196,22 +197,61 @@ namespace ATI.Loyalty.Lite.Business.Interface
         bool IsPlayerInHouse(long playerID, long propertyID);
 
         /// <summary>
-        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// Determines whether passed player contains the passed player flag type or not
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="playerID">The player identifier.</param>
+        /// <param name="flagType">The player flag type identifier.</param>
         /// <returns>
-        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        ///   <c>true</c> if player has the passed in player flag type; otherwise, <c>false</c>.
         /// </returns>
-        bool GetPlayer_WalletAccountInfo(long PlayerID);
+        bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType);
 
         /// <summary>
-        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
+        /// Retrieves the list of player flag related properties
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
+        DataSet GetAllPlayerRelatedProperties(long playerId, string playerFlagTypeName);
+
+        /// <summary>
+        /// Method to push the data of a player to the dash board.
+        /// </summary>
+        /// <param name="PlayerId">PlayerId</param>
+        /// <param name="UniversalPlayerId">UniversalPlayerId</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="ignoreCorporateRewardRestriction">if set to <c>true</c> [ignore corporate restriction].</param>
         /// <returns>
-        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// AccountDetailsInfo.
         /// </returns>
-        bool GetPlayer_PBTCashAccountInfo(long PlayerId);
+        AccountDetailsInfo getAccountInfo(string PlayerId, string UniversalPlayerId, long propertyId, bool ignoreCorporateRewardRestriction);
+
+        /// <summary>
+        /// Gets the player information.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>
+        /// PlayerEnrollmentInfo.
+        /// </returns>
+        PlayerEnrollmentInfo GetPlayerInfo(long playerId);
+
+        /// <summary>
+        /// Gets the player external flags.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <param name="flagType">Type of the flag.</param>
+        /// <returns>
+        /// DataSet.
+        /// </returns>
+        List<string> GetPlayerExternalFlags(long playerId);
+
+        /// <summary>
+        /// Gets the earning hotel rating get by identifier.
+        /// </summary>
+        /// <param name="iRatingId">The i rating identifier.</param>
+        /// <returns></returns>
+        List<EarningHotelRating> GetEarningHotelRatingById(long iRatingId);
+
         KioskUrl GetKioskUrl(string userName, string domainName);
 
         void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID);
@@ -286,6 +326,13 @@ namespace ATI.Loyalty.Lite.Business.Interface
         bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser);
 
         /// <summary>
+        /// Gets the earning parimutuel rating get by identifier.
+        /// </summary>
+        /// <param name="iRatingId">The i rating identifier.</param>
+        /// <returns></returns>
+        List<EarningParimutuelRating> GetEarningParimutuelRatingById(long iRatingId);
+
+        /// <summary>
         /// ImageToDatabase
         /// </summary>
         /// <param name="playerID"></param>
@@ -302,7 +349,22 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="bucketId"></param>
         /// <param name="isDemoteOnRecalc"></param>
         void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc);
+
+        /// <summary>
+        /// GetUserTransactionLogTypeId
+        /// </summary>
+        /// <param name="userTransactionLogType"></param>
+        /// <returns></returns>
         long GetUserTransactionLogTypeId(string userTransactionLogType);
+
+        /// <summary>
+        /// AddUserPlayerTransactionLog
+        /// </summary>
+        /// <param name="userTransactionTypeId"></param>
+        /// <param name="propertyId"></param>
+        /// <param name="weekNo"></param>
+        /// <param name="userTransactionLogDetail"></param>
+        /// <param name="userId"></param>
         void AddUserPlayerTransactionLog(long userTransactionTypeId, long propertyId, int weekNo, IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail, string userId);
     }
 }

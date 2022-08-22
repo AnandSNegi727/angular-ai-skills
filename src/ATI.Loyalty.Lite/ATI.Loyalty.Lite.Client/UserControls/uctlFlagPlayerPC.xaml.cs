@@ -36,11 +36,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 long playerID = ClientManager.AccountDetails.PlayerId;
-                lblPC.Visibility = Visibility.Visible;
-                txtBlockOpenContactInfo.Visibility = Visibility.Visible;
-                var propList = ClientManager.GetAllPlayerRelatedProperties(playerID,
+                var lstPropertyPlayerFlagInfo = ClientManager.GetAllPlayerRelatedProperties(playerID,
                                                                            PlayerFlagType.PBTCash.GetDescription());
-                PropertiesxamGrid.ItemsSource = propList;
+                PropertiesxamGrid.ItemsSource = lstPropertyPlayerFlagInfo;
+                PropertiesxamGrid.Height = UIHelper.PopUpGridHeaderHeight + lstPropertyPlayerFlagInfo.Count * UIHelper.PopUpGridRowHeight;
             }
             catch (Exception ex)
             {
@@ -68,12 +67,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlafIncompleteProfilePopUp CloseButton_Click -->" + ex.Message);
             }
-        }
-
-        private void Editbutton_Click(object sender, RoutedEventArgs e)
-        {
-            ClientManager.EnrollmentMode = "edit";
-            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
         }
     }
 }

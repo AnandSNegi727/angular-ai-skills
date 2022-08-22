@@ -1,15 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
-using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
 using ConnectionString = BUSINESS.Config.ConnectionString;
 using ATI.Loyalty.Common.Shared.Helpers;
@@ -18,6 +13,8 @@ using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Data.TVPs;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
+using Ati.Buckets.Models.BO.TripConfiguration;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -132,11 +129,10 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, bool useGameDate, List<PropertyIds> propertyIds, List<RatingIds> dataPoints)
+        public DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, bool useGameDate, List<Ati.Buckets.Models.BO.TripConfiguration.Property> propertyIds, List<RatingIds> dataPoints)
         {
             DataSet dsTrip = new DataSet();
             string commandText = IsRatingCards ? "dbo.usp_UC_PL_TripHistory_TripRating" : "dbo.usp_TripDetailPlayerRatings_Sel";
-
             try
             {
                 using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
@@ -144,43 +140,38 @@ namespace ATI.Loyalty.WebApp.Business
                     using (SqlCommand command = new SqlCommand { CommandText = commandText, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
                         command.Parameters.Add(new SqlParameter { ParameterName = "@PlayerID", Value = playerID, SqlDbType = SqlDbType.BigInt });
-
                         if (tripnumber == 0)
                             command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = null });
                         else
                             command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = tripnumber, SqlDbType = SqlDbType.BigInt });
 
-                        command.Parameters.Add(new SqlParameter { ParameterName = "@Properties", Value = propertyIds.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tProperties" });
+                        DataTable dTProperty = propertyIds.ToDataTable();
+                        dTProperty.Columns.Remove("PropertyName");
+                        dTProperty.Columns.Remove("CorpProp");
+                        dTProperty.Columns["PropertyGroupId"].ColumnName = "TransactionPropertyGroupID";
+                        dTProperty.Columns["TransactionPropertyGroupID"].SetOrdinal(0);
+                        dTProperty.Columns["PropertyId"].SetOrdinal(1);
+                        dTProperty.AcceptChanges();
 
-                       
-
-                        if (IsRatingCards)
-                        {
-                            if (ratingId == 0)
-                                command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = null });
-                            else
-                                command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = ratingId, SqlDbType = SqlDbType.BigInt });
-
-                            if (string.IsNullOrEmpty(gamingDate.ToString()))
-                                command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = null });
-                            else
-                                command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = gamingDate, SqlDbType = SqlDbType.DateTime });
-
-                            //command.Parameters.Add(new SqlParameter { ParameterName = "@UseGamingDate ", Value = useGameDate, SqlDbType = SqlDbType.Bit });
-
-                            command.Parameters.Add(new SqlParameter { ParameterName = "@RatingTypeID", Value = dataPoints.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tRatingTypeID" });
-                        }
-
+                        command.Parameters.Add(new SqlParameter { ParameterName = "@PropertyGroupID", Value = dTProperty, SqlDbType = SqlDbType.Structured, TypeName = "dbo.tPropertyGroupDetailView" });
+                        command.Parameters.Add(new SqlParameter { ParameterName = "@UseGamingDate ", Value = useGameDate, SqlDbType = SqlDbType.Bit });
+                        if (ratingId == 0)
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = null });
+                        else
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = ratingId, SqlDbType = SqlDbType.BigInt });
+                        if (string.IsNullOrEmpty(gamingDate.ToString()))
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = null });
+                        else
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = gamingDate, SqlDbType = SqlDbType.DateTime });
+                        command.Parameters.Add(new SqlParameter { ParameterName = "@RatingTypeID", Value = dataPoints.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tRatingTypeID" });
                         if (command.Connection.State != ConnectionState.Open)
                         {
                             command.Connection.Open();
                         }
-
                         SqlDataAdapter da = new SqlDataAdapter
                         {
                             SelectCommand = command
                         };
-
                         da.Fill(dsTrip);
                     }
                 }
@@ -191,11 +182,8 @@ namespace ATI.Loyalty.WebApp.Business
             }
             return dsTrip;
         }
-        /// <summary>
-        /// Usps the uc x property get by key.
-        /// </summary>
-        /// <param name="propertyid">The propertyid.</param>
-        /// <returns></returns>
+
+
         public DataSet usp_UC_X_Property_GetByKey(long propertyid)
         {
             DataSet ds = new DataSet();

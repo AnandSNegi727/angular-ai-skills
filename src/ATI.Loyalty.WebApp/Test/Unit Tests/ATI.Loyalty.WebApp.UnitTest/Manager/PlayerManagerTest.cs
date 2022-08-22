@@ -519,60 +519,7 @@ namespace WebApp.UnitTest.Manager
                 //Assert
                 Assert.AreEqual(typeof(SqlException), ex.GetType());
             }
-        }
-
-        /// <summary>
-        /// Executes the get player flag ld details success.
-        /// </summary>
-        [TestMethod]
-        public void Execute_GetPlayerFlagLDDetails_Success()
-        {
-            //Arrange
-            DataTable flagDetails = new DataTable();
-            flagDetails.Columns.Add("FullName", typeof(string));
-            flagDetails.Columns.Add("Arrival", typeof(DateTime));
-            flagDetails.Columns.Add("Departure", typeof(DateTime));
-            flagDetails.Columns.Add("ReservationID", typeof(string));
-
-            flagDetails.Rows.Add("Peter Pan", DateTime.Now.AddDays(-1), DateTime.Now.AddDays(1), "121156");
-
-            DataSet playerFlagDetails = new DataSet();
-            playerFlagDetails.Tables.Add(flagDetails);
-
-            _dbop.Setup(fake => fake.GetPlayerFlagLDDetails(It.IsAny<long>(), It.IsAny<long>())).Returns(playerFlagDetails);
-
-            //Act
-            DataSet result = _playerManager.GetPlayerFlagLDDetails(ONE, ONE);
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(1, result.Tables.Count);
-            Assert.AreEqual(1, result.Tables[0].Rows.Count);
-            Assert.AreEqual("Peter Pan", result.Tables[0].Rows[0][0]);
-            Assert.AreEqual("121156", result.Tables[0].Rows[0][3]);
-        }
-
-        /// <summary>
-        /// Executes the get player flag ld details error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_GetPlayerFlagLDDetails_Error()
-        {
-            //Arrange
-            SqlException exception = FormatterServices.GetUninitializedObject(typeof(SqlException)) as SqlException;
-            _dbop.Setup(fake => fake.GetPlayerFlagLDDetails(It.IsAny<long>(), It.IsAny<long>())).Throws(exception);
-
-            try
-            {
-                //Act
-                _playerManager.GetPlayerFlagLDDetails(ONE, ONE);
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual(typeof(SqlException), ex.GetType());
-            }
-        }
+        }        
 
         /// <summary>
         /// Executes the get player flag participant type details success.
@@ -627,45 +574,7 @@ namespace WebApp.UnitTest.Manager
                 //Assert
                 Assert.AreEqual(typeof(SqlException), ex.GetType());
             }
-        }
-
-        /// <summary>
-        /// Executes the is player logged in hotel success.
-        /// </summary>
-        [TestMethod]
-        public void Execute_IsPlayerLoggedInHotel_Success()
-        {
-            //Arrange
-            _dbop.Setup(fake => fake.GetPlayerHotel_IsLoggedIN(It.IsAny<long>(), It.IsAny<long>())).Returns(true);
-
-            //Act
-            bool result = _playerManager.IsPlayerLoggedInHotel(ONE, ONE);
-
-            //Assert
-            Assert.AreEqual(true, result);
-        }
-
-        /// <summary>
-        /// Executes the is player logged in hotel error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_IsPlayerLoggedInHotel_Error()
-        {
-            //Arrange
-            SqlException exception = FormatterServices.GetUninitializedObject(typeof(SqlException)) as SqlException;
-            _dbop.Setup(fake => fake.GetPlayerHotel_IsLoggedIN(It.IsAny<long>(), It.IsAny<long>())).Throws(exception);
-
-            try
-            {
-                //Act
-                _playerManager.IsPlayerLoggedInHotel(ONE, ONE);
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual(typeof(SqlException), ex.GetType());
-            }
-        }
+        }        
 
         /// <summary>
         /// Executes the get universal player identifier by card number success.

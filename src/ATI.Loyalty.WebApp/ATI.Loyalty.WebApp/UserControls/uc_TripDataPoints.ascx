@@ -44,7 +44,10 @@
             <div class="row pt-2">
                 <div class="col0 col-md0 ml-2">
                     <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
-                </div>                
+                </div>  
+                <div class="col-10 col-md-10 text-muted text-sm"  >
+                    <span runat="server" id="spnMaxAllowed" style="color: cornflowerblue; font-style:italic">(Max Allowed: 12)</span>
+                </div>
             </div>
             <div class="row">
                 <div class="col-4 col-md-4">

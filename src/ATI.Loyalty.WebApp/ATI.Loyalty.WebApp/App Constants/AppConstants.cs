@@ -171,10 +171,12 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string RatingDataField = "RatingTypeName";
         public const string RatingValueField = "RatingTypeID";
         public const string TYPE = "Type";
+        public const string DataPointName = "DataPointName";
 
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 550;
         public const int MaxMonthAllowed = 18;
+        public const int UniversalPropertyId = 21;
         public const string ManTableRatingType = "Man.Table";
         public const string ManSlotRatingType = "Man.Slot";
         public const string VoidTableRatingType = "Void Table";
@@ -187,10 +189,13 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const int DetailViewMaxLastDaysAllowed = 550;
         public const int DetailViewMaxLastMonthAllowed = 18;
 
+        public const int DetailViewOverrideMaxLastDaysAllowed = 1825;
+        public const int DetailViewOverrideMaxLastMonthAllowed = 60;
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
-        public const string TRIP_SUMMARY_SELECTED_RATING_TYPE = "TripSummarySelectedRatingTypes";
-        public const string TRIP_SUMMARY_SELECTED_PROPERTIES = "TripSummarySelectedProperties";
+        public const string TRIP_SELECTED_RATING_TYPE = "TripSelectedRatingTypes";
+        public const string TRIP_SELECTED_TripNumber = "TripNumber";
+        public const string TRIP_SELECTED_PROPERTIES = "TripSelectedProperties";
         public const string PLAYER_TRIP_SUMMARY_VIEW_CONFIG = "PlayerTripSummaryViewConfig";
 
         public const string TRIP_DATE_RANGE = "TripDateRange";
@@ -198,9 +203,16 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";      
         public const string TRIP_DATA_POINT = "TRIP_DATA_POINT";
 
+
+        public const string TOTAL = "Total";
+        public const string TRIP = "Trip";
+
         #endregion
 
         // TODO, setting default as USD, disscusion is under process 
         public const string TRIPS_CURRENCY_SYMBOL = "$";
+
+        public const string IS_CREATE_MODE = "IsCreateMode";
+
     }
 }

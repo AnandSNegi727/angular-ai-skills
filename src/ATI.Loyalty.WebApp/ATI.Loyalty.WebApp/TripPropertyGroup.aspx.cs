@@ -342,8 +342,8 @@ namespace ATI.Loyalty.WebApp
                     result = ApiHelper.RestApiAccess.UpdatePropertyGroup(propertyGroups.ID, propertyGroups);
                 }
                 else
-                {
-                    propertyGroups.CreatedBy = createdBy;
+                {                    
+                    propertyGroups.CreatedBy = createdBy;                    
                     result = ApiHelper.RestApiAccess.AddPropertyGroup(propertyGroups);
                 }
 
@@ -430,7 +430,7 @@ namespace ATI.Loyalty.WebApp
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
                             ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90058 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90059 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90060))
+                            if (errorModelInstance != null)
                             {
                                 errorModel = errorModelInstance;
                                 ParseSucess = true;

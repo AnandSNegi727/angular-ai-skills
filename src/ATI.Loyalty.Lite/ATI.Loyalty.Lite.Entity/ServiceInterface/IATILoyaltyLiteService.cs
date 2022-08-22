@@ -95,11 +95,19 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <summary>
         /// Retrieves the list of player flag related properties
         /// </summary>
-        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerID">Passed in player ID of which we need to retrive list of related properties</param>
         /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
-        /// <returns>list of properties related to the passed in player</returns>
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
         [OperationContract]
-        List<PropertyDetail> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName);
+        DataSet GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName);
+
+        /// <summary>
+        /// Gets the player external flags.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>List of player flags</returns>
+        [OperationContract]
+        List<string> GetPlayerExternalFlags(long playerId);
 
         /// <summary>
         /// Gets the override types.
@@ -1254,7 +1262,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
         [OperationContract]
-        AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs);
+        AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission);
 
         /// <summary>
         /// Gets the offer reason.
@@ -2666,10 +2674,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         bool IsPlayerInHouse(long playerID, long propertyID);
 
         [OperationContract]
-        bool GetPlayer_WalletAccountInfo(long playerID);
-
-        [OperationContract]
-        bool GetPlayer_PBTCashAccountInfo(long playerID);
+        bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType);
 
         /// <summary>
         /// Gets all properties.

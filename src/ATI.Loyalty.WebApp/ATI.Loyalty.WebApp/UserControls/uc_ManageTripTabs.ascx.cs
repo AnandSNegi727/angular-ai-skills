@@ -5,6 +5,7 @@ using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Web;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -202,7 +203,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        public void DoLinkActivation(string selectedLinkButtonId)
+        public void DoLinkActivation(string selectedLinkButtonId, bool isSaveRedirect = false)
         {
             btnTrip.CssClass = "nav-link";
             btnTripCriteria.CssClass = "nav-link";
@@ -224,13 +225,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripCriteria:
-                    btnTripCriteria.AddCssClass("active");
+                    btnTripCriteria.AddCssClass("active");                    
                     string selectedTripId = "0";
                     if ((this.Parent.FindControl("hdnSelectedTripId") as HiddenField) != null)
-                    {
-                        selectedTripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;
+                    {                        
+                        selectedTripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;                       
                     }
-                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab={(int)TripTabEnum.TripCriteria}&trpId={selectedTripId}", false);
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab={(int)TripTabEnum.TripCriteria}&trpId={selectedTripId}&" + AppConstants.IS_CREATE_MODE + "=" + isSaveRedirect.ToString(), false);
                     break;
 
                 case BtnTripStart:

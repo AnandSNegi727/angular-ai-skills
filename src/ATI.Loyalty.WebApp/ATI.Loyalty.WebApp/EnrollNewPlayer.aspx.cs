@@ -35,10 +35,11 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class EnrollNewPlayer : System.Web.UI.Page
+    public partial class EnrollNewPlayer : BasePage
     {
         #region Constants
         /// <summary>
@@ -172,10 +173,6 @@ namespace ATI.Loyalty.WebApp
         /// The enrollprint
         /// </summary>
         private const string ENROLLPRINT = "EnrollPrint";
-        /// <summary>
-        /// The maximum
-        /// </summary>
-        private const string MAXIMUM = "Maximum [9]";
         /// <summary>
         /// The playerdashboard
         /// </summary>
@@ -1132,7 +1129,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
                     }
-                    lblMaxNumberOfCard.Text = MAXIMUM;
+                    hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
+                    lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0)? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
                     pnlPrintcard.Visible = true;
                     btnNUmberOfCard.Enabled = true;
                     #endregion
@@ -3960,7 +3958,8 @@ namespace ATI.Loyalty.WebApp
                             {
                                 txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
                             }
-                            lblMaxNumberOfCard.Text = MAXIMUM;
+                            hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
+                            lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0) ? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
                             pnlPrintcard.Visible = true;
                             btnNUmberOfCard.Enabled = true;
 

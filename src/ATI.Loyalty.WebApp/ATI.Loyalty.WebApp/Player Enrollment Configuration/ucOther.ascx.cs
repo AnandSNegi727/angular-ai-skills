@@ -1,51 +1,51 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
-using System.Linq;
 using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
-using BUSINESS.DAL;
-using Entity;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.UserControls;
 using BUSINESS.Manager;
+using Entity;
 using Infragistics.Web.UI.ListControls;
-using System.Web.Services;
-using System.Web.Script.Services;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
-    public partial class ucOther : System.Web.UI.UserControl
+    public partial class ucOther : BaseUserControl
     {
         #region Variables, Properties & Objects
         GroupPermissionInfo _objGroupPermission;
         readonly EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
-
+        private SessionInfo objSessionInfo = null;
+        private const string MenuName = "PLAYERENROLLMENTCONFIGURATION";
         #endregion
 
         #region Page Events
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            lblErrorException.Style["display"] = "none";
             lblErrorException.Text = string.Empty;
             lblRequiredMSG.Visible = false;
             lblRequiredMSG.Text = string.Empty;
             lblPOBOXError.Visible = false;
-            lblPOBOXError.Text = string.Empty;            
+            lblPOBOXError.Text = string.Empty;
             //Set Permissions
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
 
+            if (Session[GlobalConstants.USERSESSIONDATA] != null)
+                objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
+            else
+                Response.Redirect("Login.aspx");
             btnSave.Visible = _objGroupPermission.EDITOTHERTAB;
 
             if (!Page.IsPostBack)
             {
                 ResetControl();
                 BindProperty();
-                BindAddressType();                
+                BindAddressType();
                 BindOtherCriteria();
             }
         }
@@ -64,18 +64,17 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
             txtPrintOption1.Text = string.Empty;
             chkDuplicateChecking.Checked = false;
             chkPOBox.Checked = false;
-            ClearPoBox();            
+            ClearPoBox();
             chkTemporaryAddress.Checked = false;
             txtminimumAge.Text = string.Empty;
             hdnEnrollmentOtherCriteriaID.Value = "0";
             hdnstatus.Value = "";
-            lblErrorException.Style["display"] = "none";
             lblErrorException.Text = string.Empty;
             lblRequiredMSG.Visible = false;
             lblRequiredMSG.Text = string.Empty;
             lblPOBOXError.Visible = false;
-            lblPOBOXError.Text = string.Empty;            
-            
+            lblPOBOXError.Text = string.Empty;
+
         }
 
         private void BindOtherCriteria()
@@ -93,6 +92,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                     if (rblPrintOption1.Checked)
                         txtPrintOption1.Text = otherCriteria.DefaultCount.ToString();
                 }
+                txtPrintOption1.Enabled = rblPrintOption1.Checked;
+
                 chkDefaultOptIn.Checked = otherCriteria.DefaultOptIn;
 
                 chkPOBox.Checked = otherCriteria.DisablePOBoxFor;
@@ -110,10 +111,22 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                         }
                     }
                 }
-                chkDuplicateChecking.Checked = otherCriteria.EnableDuplicateCheck;                
+                chkDuplicateChecking.Checked = otherCriteria.EnableDuplicateCheck;
                 chkTemporaryAddress.Checked = otherCriteria.EnableTempAddress;
                 txtminimumAge.Text = otherCriteria.MinEnrollmentAge.ToString();
                 hdnExceptionCount.Value = Convert.ToString(otherCriteria.ExceptionCount);
+                chkNoLimit.Checked = (otherCriteria.MaxActiveCards == 0);
+                if (otherCriteria.MaxActiveCards > 0)
+                {
+                    txtMaxCards.Text = Convert.ToString(otherCriteria.MaxActiveCards);
+                    chkNoLimit.Checked = false;
+                }
+                else
+                {
+                    txtMaxCards.Text = string.Empty;
+                    chkNoLimit.Checked = true;
+                    txtMaxCards.Enabled = false;
+                }
             }
             catch (Exception ex)
             {
@@ -158,13 +171,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
             {
                 ErrorLoggerDAL.ErrorLog("BindAddressType", "Other Configuratiion Page", ex.Message);
             }
-        }        
+        }
 
         public long InsertOtherCriteria(string userName)
         {
             long record = 0;
             try
             {
+                txtMaxCards.Enabled = !chkNoLimit.Checked;
+                txtPrintOption1.Enabled = rblPrintOption1.Checked;
                 if (ValidateOtherCriteria())
                 {
                     EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
@@ -181,11 +196,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                             otherCriteria.DefaultCount = Convert.ToInt32(txtPrintOption1.Text);
                     }
 
-                    otherCriteria.EnableDuplicateCheck = chkDuplicateChecking.Checked;                    
+                    otherCriteria.EnableDuplicateCheck = chkDuplicateChecking.Checked;
                     otherCriteria.EnableTempAddress = chkTemporaryAddress.Checked;
                     otherCriteria.MinEnrollmentAge = Convert.ToInt32(txtminimumAge.Text);
                     otherCriteria.CreatedBy = userName;
                     otherCriteria.DisablePOBoxFor = chkPOBox.Checked;
+                    otherCriteria.MaxActiveCards = chkNoLimit.Checked ? 0 : Convert.ToInt32(txtMaxCards.Text);
+                    List<MenuDetailsInfo> menuList = MenuDAL.getAccessMenu(objSessionInfo.ADGroups, false);
+                    otherCriteria.MenuId = menuList?.Find(x => x.MenuName.ToUpper() == MenuName)?.AccessMenuId ?? 0;
+                    otherCriteria.UserId = Convert.ToInt32(Session["LoginUserId"]);
                     if (chkPOBox.Checked)
                     {
                         int count = ddlPOBoxProperty.SelectedItems.Count;
@@ -203,8 +222,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                     {
                         lblRequiredMSG.Text = string.Empty; ;
                         lblRequiredMSG.Visible = false;
-                        lblErrorException.Text = "Other type successfully updated";
-                        lblErrorException.Style["display"] = "block";
+                        lblErrorException.ForeColor = Color.Green;
+                        lblErrorException.Text = "Other type updated successfully";
                     }
                 }
             }
@@ -221,24 +240,36 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
             {
                 if (!rblPrintOption1.Checked && !rblPrintOption2.Checked)
                 {
-                    lblErrorException.Text = "Please select any option for print card";
-                    lblErrorException.Style["display"] = "block";
+                    lblErrorException.Text = Localize("PrintCardOptionValidation");
+                    lblErrorException.ForeColor = Color.Red;
                     return false;
                 }
                 else if (rblPrintOption1.Checked && string.IsNullOrEmpty(txtPrintOption1.Text))
                 {
-                    lblErrorException.Text = "Please select default # of cards";
-                    lblErrorException.Style["display"] = "block";
+                    lblErrorException.Text = Localize("DefaultCardValidation");
+                    lblErrorException.ForeColor = Color.Red;
                     return false;
                 }
+                else if (rblPrintOption1.Checked && txtPrintOption1.Text== "0")
+                {
+                    lblErrorException.Text = Localize("DefaultCardZeroValidation"); 
+                    lblErrorException.ForeColor = Color.Red;
+                    return false;
+                }
+            }
+            if (!string.IsNullOrEmpty(txtMaxCards.Text) && !string.IsNullOrEmpty(txtPrintOption1.Text) && Convert.ToInt32(txtMaxCards.Text) < Convert.ToInt32(txtPrintOption1.Text))
+            {
+                lblErrorException.Text = Localize("MaxAndDefaultCardValidation");
+                lblErrorException.ForeColor = Color.Red;
+                return false;
             }
 
             if (chkPOBox.Checked && ddlPOBoxProperty.SelectedItems.Count == 0)
             {
-                lblPOBOXError.Text = " Required";
+                lblPOBOXError.Text = "Required";
                 lblPOBOXError.Visible = true;
                 return false;
-            }            
+            }
             if (string.IsNullOrEmpty(txtminimumAge.Text) || Convert.ToInt32(txtminimumAge.Text) < 1)
             {
                 lblRequiredMSG.Text = "Required";
@@ -270,11 +301,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
             BindOtherCriteria();
         }
 
-        
+
 
         #endregion
 
-        
+
 
 
     }

@@ -24,12 +24,7 @@ namespace ATI.Loyalty.WebApp
         #region Variable Declarations
         long playerId = 0;
         long _propertyID = 0;
-        GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
         GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
-        PropertyDAPPlanDAL objPropDapdal = new PropertyDAPPlanDAL();
-        DataSet dsProp86 = new DataSet();
-        IExclusionManager _exclusionManager;
-        bool isDap = false, isDeceased = false, isMergeVictim = false, isArchived = false;
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
@@ -38,8 +33,8 @@ namespace ATI.Loyalty.WebApp
             {
                 Initialize();
                 var _propertyDAL = new PropertyDAL();
-                var propertyList = _propertyDAL.GetAllPlayerRelatedProperties(playerId, PlayerFlagType.PBTCash.GetDescription());
-                grdProperties.DataSource = propertyList;
+                var lstPropertyPlayerFlagInfo = _propertyDAL.GetAllPlayerRelatedProperties(playerId, PlayerFlagType.PBTCash.GetDescription());
+                grdProperties.DataSource = lstPropertyPlayerFlagInfo;
                 grdProperties.DataBind();
             }
             catch (Exception ex)
