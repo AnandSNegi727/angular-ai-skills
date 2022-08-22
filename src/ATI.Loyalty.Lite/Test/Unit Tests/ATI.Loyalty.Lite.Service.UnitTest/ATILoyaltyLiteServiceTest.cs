@@ -1589,5 +1589,31 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
 
+        [TestMethod]
+        public void Test_ImageToDatabase_ValidInputs_ValidResult()
+        {
+            // Arrange
+            byte[] byteResult = new byte[] { 1, 0, 2 };
+            _dataAccessLayer.Setup(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>())).Returns(1);
+
+            // Act
+            var result = _sideCarService.ImageToDatabase(1, byteResult, byteResult);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()), Times.Once);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(InvalidCastException))]
+        public void Test_ImageToDatabase_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            byte[] byteResult = new byte[] { 1, 0, 2 };
+            _dataAccessLayer.Setup(x => x.ImageToDatabase(It.IsAny<long>(), It.IsAny<byte[]>(), It.IsAny<byte[]>())).Throws(new InvalidCastException());
+
+            // Act and Assert
+            _sideCarService.ImageToDatabase(1, byteResult, byteResult);
+        }
+
     }
 }
