@@ -211,5 +211,8 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         // TODO, setting default as USD, disscusion is under process 
         public const string TRIPS_CURRENCY_SYMBOL = "$";
+
+        public const string IS_CREATE_MODE = "IsCreateMode";
+
     }
 }
