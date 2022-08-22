@@ -160,6 +160,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <summary>
         /// The data access layer
         /// </summary>
+        private ITimeZoneWrapper _timeZoneWrapper;
         private IATILoyaltyLiteDataAccess _dataAccessLayer;
         private IExpirationDAL _expirationDAL = null;
         private IExpenseRevenueDAL _expenseRevenueDAL = null;
@@ -185,6 +186,7 @@ namespace ATI.Loyalty.Lite.Service
             _userLoginDAL = new UserLoginDAL(GlobalConstants.PennDB);
             _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.PennDB);
             _playerBll = new PlayerBLL(GlobalConstants.PennDB);
+            _timeZoneWrapper = new TimeZoneWrapper();
         }
 
         /// <summary>
@@ -195,7 +197,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="expirationDal">The expiration dal.</param>
         /// <param name="expenseRevenueDAL">The expense revenue dal.</param>
         /// <param name="exclusionManager">The exclusion manager.</param>
-        public ATILoyaltyLiteService(IATILoyaltyLiteDataAccess dataAccessLayer, IExpirationDAL expirationDal, IExpenseRevenueDAL expenseRevenueDAL, IExclusionManager exclusionManager, IConfigurationBLL configurationBLL, IUserLoginDAL userLoginDAL, IBucketPermissionDal bucketPermissionDal, IPlayerBll playerBll)
+        public ATILoyaltyLiteService(IATILoyaltyLiteDataAccess dataAccessLayer, IExpirationDAL expirationDal, IExpenseRevenueDAL expenseRevenueDAL, IExclusionManager exclusionManager, IConfigurationBLL configurationBLL, IUserLoginDAL userLoginDAL, IBucketPermissionDal bucketPermissionDal, IPlayerBll playerBll, ITimeZoneWrapper timeZoneWrapper)
         {
             _dataAccessLayer = dataAccessLayer;
             _expirationDAL = expirationDal;
@@ -205,6 +207,7 @@ namespace ATI.Loyalty.Lite.Service
             _userLoginDAL = userLoginDAL;
             _bucketPermissionDal = bucketPermissionDal;
             _playerBll = playerBll;
+            _timeZoneWrapper = timeZoneWrapper;
         }
 
         #endregion
@@ -1419,9 +1422,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="stopChanged">if set to <c>true</c> [stop changed].</param>
         /// <param name="phoneChanged">if set to <c>true</c> [phone changed].</param>
         /// <param name="clubChanged">if set to <c>true</c> [club changed].</param>
-        public void SyncPlayerPin(string PlayerPin, long DefaultPropId, long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged,long userId)
+        public void SyncPlayerPin(string PlayerPin, long DefaultPropId, long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged, long userId)
         {
-            PlayerInformationSyncManager.SyncPlayerPin(PlayerPin, DefaultPropId, playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged,userId);
+            PlayerInformationSyncManager.SyncPlayerPin(PlayerPin, DefaultPropId, playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged, userId);
         }
 
         /// <summary>
@@ -1439,7 +1442,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="stopChanged">if set to <c>true</c> [stop changed].</param>
         /// <param name="phoneChanged">if set to <c>true</c> [phone changed].</param>
         /// <param name="clubChanged">if set to <c>true</c> [club changed].</param>
-        public void SyncPlayerAfterUpdate(long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged,long userId)
+        public void SyncPlayerAfterUpdate(long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged, long userId)
         {
             PlayerInformationSyncManager.SyncPlayerAfterUpdate(playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged, userId);
         }
@@ -4376,7 +4379,7 @@ namespace ATI.Loyalty.Lite.Service
             {
                 return _dataAccessLayer.RecoverIdVerified(playerId);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 ErrorLogInfo error = new ErrorLogInfo()
                 {
@@ -8388,7 +8391,7 @@ namespace ATI.Loyalty.Lite.Service
             {
                 if (isPlayerDeceased)
                 {
-                   ds =  _dataAccessLayer.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                    ds = _dataAccessLayer.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
@@ -9030,13 +9033,13 @@ namespace ATI.Loyalty.Lite.Service
 
         [OperationBehavior]
         public void EnrollForeignPlayer(long playerID, string universalPlayerID, long pushEnrollmentPropertyID, long userID)
-        {          
+        {
             try
             {
-                 ATILoyaltyLiteDataAccess.EnrollForeignPlayer(playerID, universalPlayerID, pushEnrollmentPropertyID, userID);
+                ATILoyaltyLiteDataAccess.EnrollForeignPlayer(playerID, universalPlayerID, pushEnrollmentPropertyID, userID);
             }
             catch (Exception ex)
-            {               
+            {
                 ErrorLogInfo objErr = new ErrorLogInfo();
                 objErr.Active = true;
                 objErr.LogDate = DateTime.Now;
@@ -9200,7 +9203,7 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> transactionObjects,long? sessionUserId)
+        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> transactionObjects, long? sessionUserId)
         {
             bool isPublishSuccessful = true;
             try
@@ -9598,11 +9601,11 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="transEmployee">The trans employee.</param>
         /// <param name="sourceProperty">The source property.</param>
-        public void SyncPlayerAfterEnrollment(long playerID, string universalPlayerID, long propertyId,long userId, string transEmployee, long? sourceProperty = null)
+        public void SyncPlayerAfterEnrollment(long playerID, string universalPlayerID, long propertyId, long userId, string transEmployee, long? sourceProperty = null)
         {
             try
             {
-                ATILoyaltyLiteDataAccess.SyncPlayerAfterEnrollment(playerID, universalPlayerID, propertyId,userId, transEmployee, sourceProperty);
+                ATILoyaltyLiteDataAccess.SyncPlayerAfterEnrollment(playerID, universalPlayerID, propertyId, userId, transEmployee, sourceProperty);
             }
             catch (Exception ex)
             {
@@ -10207,16 +10210,13 @@ namespace ATI.Loyalty.Lite.Service
         [OperationBehavior]
         public DateTime GetPropertyGamingDate(long propertyId, DateTimeOffset dto)
         {
-            var _timeZoneWrapper = new TimeZoneWrapper();
             var gamingDate = _timeZoneWrapper.GetPropertyGamingDate(propertyId, dto);
-
             return gamingDate;
         }
 
         [OperationBehavior]
         public DateTime ConvertedPropertyDateTimeByPropertyId(DateTime dateTime, long propertyId)
         {
-            var _timeZoneWrapper = new TimeZoneWrapper();
             return _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(dateTime, propertyId);
         }
 
@@ -10546,7 +10546,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
 
             return resultSet;
@@ -10557,7 +10557,7 @@ namespace ATI.Loyalty.Lite.Service
         {
             try
             {
-                ATILoyaltyLiteDataAccess.AddUserPlayerTransactionLog(userTransactionTypeId, propertyId, weekNo, userTransactionLogDetail, userId);
+                _dataAccessLayer.AddUserPlayerTransactionLog(userTransactionTypeId, propertyId, weekNo, userTransactionLogDetail, userId);
             }
             catch (Exception ex)
             {
@@ -10569,7 +10569,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
         }
 
@@ -10579,7 +10579,7 @@ namespace ATI.Loyalty.Lite.Service
             long userTransactionLogTypeId = 0;
             try
             {
-                userTransactionLogTypeId = ATILoyaltyLiteDataAccess.GetUserTransactionLogTypeId(userTransactionLogType);
+                userTransactionLogTypeId = _dataAccessLayer.GetUserTransactionLogTypeId(userTransactionLogType);
             }
             catch (Exception ex)
             {
@@ -10591,7 +10591,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
             return userTransactionLogTypeId;
         }
@@ -10662,7 +10662,7 @@ namespace ATI.Loyalty.Lite.Service
             }
             return transactionId;
         }
-        
+
         [OperationBehavior]
         public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
         {
@@ -10678,31 +10678,31 @@ namespace ATI.Loyalty.Lite.Service
                     transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
                     transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
                     transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
-                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
                     {
                         transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
                     }
-                   
+
                     transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
                     transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
-                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
                     {
                         transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
                     }
-                   
+
                     transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
                     if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
                     {
                         transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
                     }
-                    
+
                     transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                     transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                     routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
-                    AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject,routingKey , ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                    AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 ErrorLogInfo objErr = new ErrorLogInfo();
                 objErr.Active = true;
@@ -10710,24 +10710,23 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = SOURCETYPE;
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
-            
+
         }
 
         [OperationBehavior]
         public string GetPropertyTimeZoneInfo(long propertyId)
         {
-            var _timeZoneWrapper = new TimeZoneWrapper();
             return _timeZoneWrapper.GetTimeZoneInfo(propertyId);
         }
 
         [OperationBehavior]
         public void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc)
-        {      
+        {
             try
             {
-              ATILoyaltyLiteDataAccess.ProcessTierEvaluation(playerId, propertyId, bucketId, isDemoteOnRecalc);
+                _dataAccessLayer.ProcessTierEvaluation(playerId, propertyId, bucketId, isDemoteOnRecalc);
             }
             catch (Exception ex)
             {
@@ -10737,19 +10736,19 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = LOYALTY_LITE;
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
         }
 
         [OperationBehavior]
         public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
         {
-            return ATILoyaltyLiteDataAccess.ImageToDatabase(playerID, playerImage, IDimage);
+            return _dataAccessLayer.ImageToDatabase(playerID, playerImage, IDimage);
         }
 
         [OperationBehavior]
         public DataTable GetAllNonUniversePropertiesGamingDate()
-        {            
+        {
             return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
         }
 

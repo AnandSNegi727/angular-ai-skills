@@ -19165,8 +19165,7 @@ namespace ATI.Loyalty.Lite.Business
             }
             return lstPlayerInfo;
         }
-
-        public static long GetUserTransactionLogTypeId(string userTransactionLogType)
+        public long GetUserTransactionLogTypeId(string userTransactionLogType)
         {
             long userTransactionLogTypeId = 0;
             try
@@ -19203,8 +19202,7 @@ namespace ATI.Loyalty.Lite.Business
             }
             return userTransactionLogTypeId;
         }
-
-        public static void AddUserPlayerTransactionLog(long userTransactionTypeId, long propertyId, int weekNo, IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail, string userId)
+        public void AddUserPlayerTransactionLog(long userTransactionTypeId, long propertyId, int weekNo, IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail, string userId)
         {
             try
             {
@@ -19246,7 +19244,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="propertyId"></param>
         /// <param name="bucketId"></param>
         /// <param name="isDemoteOnRecalc"></param>
-        public static void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc)
+        public void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc)
         {
         
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -19283,7 +19281,14 @@ namespace ATI.Loyalty.Lite.Business
           
         }
 
-        public static int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        /// <summary>
+        /// ImageToDatabase
+        /// </summary>
+        /// <param name="playerID"></param>
+        /// <param name="playerImage"></param>
+        /// <param name="IDimage"></param>
+        /// <returns></returns>
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
         {
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
