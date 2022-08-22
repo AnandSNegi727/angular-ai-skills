@@ -15,6 +15,7 @@ using System.Drawing;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.CommonBase;
 using Newtonsoft.Json;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -47,9 +48,11 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState[COUNTRY] != null) ? (List<Country>)ViewState[COUNTRY] : new List<Country>();
             set => ViewState[COUNTRY] = value;
-        }
+        }      
 
         public long SelectedTripId { get; set; }
+
+        private bool IsCreateMode = false;
 
         private const string COUNTRY = "Country";
         private const string COUNTRY_CODE_ID = "CountryCodeID";
@@ -80,7 +83,11 @@ namespace ATI.Loyalty.WebApp
                     && long.TryParse(Request.QueryString["trpId"], out long tripId))
                     {
                         SelectedTripId = tripId;
-                    }
+                    }   
+                    
+                    if(Request.QueryString[AppConstants.IS_CREATE_MODE] != null
+                    && bool.TryParse(Request.QueryString[AppConstants.IS_CREATE_MODE], out IsCreateMode))
+
                     SearchTrips();
                     BindCountry();                    
                     lstTrips.SelectedValue = SelectedTripId.ToString();
@@ -177,7 +184,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if(ddlcountry.Items != null)
+                if(ddlcountry.Items != null && IsCreateMode)
                 {
                     foreach (ListItem item in ddlcountry.Items)
                     {
@@ -188,7 +195,12 @@ namespace ATI.Loyalty.WebApp
                             break;
                         }
                     }
-                }                
+                }     
+                else
+                {
+                    ddlcountry.SelectedIndex = -1;
+                    ddlcountry_SelectedIndexChanged(null, null);
+                }
             }
             catch(Exception ex)
             {
@@ -260,11 +272,13 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                if(sender != null)
+                   IsCreateMode = false;
                 //Reset All the Controls
                 ResetControls();
                 SetDefaultCountry();
                 SetControlCityPanel(false);
-                UIUtility.AddTooltipOnListboxItems(lstTrips);
+                UIUtility.AddTooltipOnListboxItems(lstTrips);                
                 //Get the Selected Trip Details
                 long selectedTripID = 0;
                 if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
@@ -643,7 +657,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 tripCriteria.Cities = cityDetails; 
                 
-                if(!HasTripCriteriaChanged() && tripCriteria.Country.CountryCodeId == 0 && tripCriteria.States.Count == 0 && tripCriteria.Cities.Count == 0)
+                if(!HasTripCriteriaChanged(flag: true) && tripCriteria.Country.CountryCodeId == 0 && tripCriteria.States.Count == 0 && tripCriteria.Cities.Count == 0)
                 {
                     lblTripCriteriaErrorMessage.ForeColor = System.Drawing.Color.Red;
                     lblTripCriteriaErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
@@ -703,7 +717,7 @@ namespace ATI.Loyalty.WebApp
                 lblTripCriteriaErrorMessage.Text = Localize("PLEASE_SELECT_TRIP");
                 return false;
             }            
-            if(!HasTripCriteriaChanged())
+            if(!HasTripCriteriaChanged(flag:true))
             {
                 lblTripCriteriaErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
                 return false;
@@ -774,7 +788,7 @@ namespace ATI.Loyalty.WebApp
             return isChanged;
         }
 
-        public bool HasTripCriteriaChanged()
+        public bool HasTripCriteriaChanged(bool flag = false)
         {
             bool isChanged = false;
             try
@@ -789,7 +803,11 @@ namespace ATI.Loyalty.WebApp
                             long selectedCountryID = GetCountryCodeId(tripCriteria.Country.CountryCodeId);
                             if (selectedCountryID != Convert.ToInt64(ddlcountry.SelectedValue))
                                 isChanged = true;                                                                                  
-                        }                        
+                        }
+                        else if (flag && tripCriteria.Country == null && Convert.ToInt64(ddlcountry.SelectedValue) > 0)
+                        {
+                            isChanged = true;
+                        }
                         if (HasStatesInTripCriteriaChanged(tripCriteria.States))
                         {
                             isChanged = true;
@@ -806,8 +824,7 @@ namespace ATI.Loyalty.WebApp
                 CommonSharedRef.LoggingManager.WriteError(ex.ToString());
             }            
             return isChanged;
-        }
-
+        }        
 
         #endregion        
     }

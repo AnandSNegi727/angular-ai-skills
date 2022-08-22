@@ -531,7 +531,7 @@ namespace ATI.Loyalty.WebApp
             {
                 result = ApiHelper.RestApiAccess.CreateTripStart(tripStart);
                 hdnSelectedTripId.Value = selectedTripID.ToString();
-                uc_ManageTripTabs.DoLinkActivation("btnTripCriteria");
+                uc_ManageTripTabs.DoLinkActivation("btnTripCriteria", isSaveRedirect: true);
             }
             else if (!isCreateOnly)
             {
