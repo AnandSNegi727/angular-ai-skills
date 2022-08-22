@@ -139,7 +139,7 @@
     <value>Enable Print Card</value>
   </data>
   <data name="EnableTemporaryAddress" xml:space="preserve">
-    <value>Enable temporary address</value>
+    <value>Enable seasonal address</value>
   </data>
   <data name="MaxActiveCardValidation" xml:space="preserve">
     <value>Please provide Maximum # of Active Cards</value>
