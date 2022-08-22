@@ -312,8 +312,7 @@ namespace ATI.Loyalty.WebApp
                             ratingDatas.Add(new RatingDataPoints()
                             {
                                 Name = colName,
-                                Value = colValue,
-                                TripNumber = dtValue.TripNumber,
+                                Value = colValue
                             });
                         }
                         _tripCardDetails = ratingDatas.OrderBy(x => x.Name).ToList();
