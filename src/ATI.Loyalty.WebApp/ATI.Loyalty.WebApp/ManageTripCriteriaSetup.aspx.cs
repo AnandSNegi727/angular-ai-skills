@@ -221,7 +221,7 @@ namespace ATI.Loyalty.WebApp
                 Countries = countries;
                 if (countries != null && countries.Count > 0)
                 {
-                    UIUtility.BindDropDown(ddlcountry, countries, GlobalConstants.COUNTRY_NAME, COUNTRY_CODE_ID);                    
+                    UIUtility.BindDropDown(ddlcountry, countries, GlobalConstants.COUNTRY_NAME, COUNTRY_CODE_ID, Globalize("All"));                    
                 }
             }
             catch (Exception ex)
