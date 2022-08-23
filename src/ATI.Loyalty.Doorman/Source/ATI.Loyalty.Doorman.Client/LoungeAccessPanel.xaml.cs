@@ -14,6 +14,9 @@ using HA.HALo.Lounge.Common.Entity;
 using System.Windows.Threading;
 using System.Threading;
 using HA.HALo.Lounge.Common.Constants;
+using System.Threading.Tasks;
+using System.ServiceModel;
+using ATI.Loyalty.Common.Shared.Helpers;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -32,10 +35,14 @@ namespace HA.HALo.Lounge.Client
         private readonly HandleCardSwipeDelegate _handleCardSwipe;
         #endregion
 
+        private const string CARDREADERSERVICE_CONFIGURATION_NAME = "BasicHttpBinding_ICardService";
+        private ICardService _cardServiceClient;
+
         //public ShowMessage RaiseMsg;
         public event ShowMessage OnShowMessage;
         public event Processing OnProcesing;
         public event ShowHome OnShowHome;
+        private bool CARDSWIPEENABLED = false;
 
         public LoungeAccessPanel()
         {
@@ -43,6 +50,9 @@ namespace HA.HALo.Lounge.Client
             this.Loaded += new RoutedEventHandler(LoungeAccessPanel_Loaded);
             _handleCardSwipe = new LoungeAccessPanel.HandleCardSwipeDelegate(HandleCardSwipe);
             AddHandler(Keyboard.KeyDownEvent, (KeyEventHandler)HandleKeyDownEvent);
+
+            ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
+            _cardServiceClient = factory.CreateChannel();
         }
 
         void LoungeAccessPanel_Loaded(object sender, RoutedEventArgs e)
@@ -84,7 +94,10 @@ namespace HA.HALo.Lounge.Client
                 _icrReader = null;
                 if (OnShowMessage != null) OnShowMessage(Constants.CARD_INITIALIZATION_ERROR, false);
             }
-        }
+
+            CARDSWIPEENABLED = true;            
+            HandleCardSwipeForScanner();
+        }       
 
         private void CardSwipedDelegate(object sender, CardTrackParsedEventArgs e)
         {
@@ -139,6 +152,7 @@ namespace HA.HALo.Lounge.Client
             if (OnShowHome != null)
             {
                 this.Visibility = Visibility.Collapsed;
+                CARDSWIPEENABLED = false;
                 OnShowHome(true);
             }
             grLounge.IsEnabled = true;
@@ -351,7 +365,7 @@ namespace HA.HALo.Lounge.Client
                     {
                         PlayerId = loungeAccess.PlayerID,
                         BucketId = loungeAccess.BucketId,
-                        BucketViewId = loungeAccess.BucketViewId,                        
+                        BucketViewId = loungeAccess.BucketViewId,
                         UserId = loungeAccess.UserInfo.UserID,
                         Password = loungeAccess.UserInfo.Password,
                         Domain = loungeAccess.UserInfo.Domain
@@ -375,11 +389,12 @@ namespace HA.HALo.Lounge.Client
                         loungeAccess.UserInfo.LastLoungEntryAllowed = string.Format("{0} {1}",
                             loungeAccess.PlayerFullName, loungeAccess.UniversalPlayerID);
                         landingPage.DataContext = loungeAccess.UserInfo;
+                        CARDSWIPEENABLED = false;
                         Utility.Utility.NavigateTo(landingPage);
                     }
                     else
                     {
-                        if(response == null)
+                        if (response == null)
                         {
                             response = new RedeemResponse();
                         }
@@ -399,10 +414,12 @@ namespace HA.HALo.Lounge.Client
         }
 
         private void CtrlOverride_OnOnClose()
-        {
+        {            
             grLounge.IsEnabled = true;
             if (_icrReader != null) _icrReader.Enabled = true;
             txtCardSwipeInput.Focus();
+            CARDSWIPEENABLED = true;
+            HandleCardSwipeForScanner();
         }
 
         private void HandleKeyDownEvent(object sender, KeyEventArgs e)
@@ -448,6 +465,7 @@ namespace HA.HALo.Lounge.Client
         private void ShowHideManualEntry()
         {
             txtGuestPlayerID.Text = string.Empty;
+            CARDSWIPEENABLED = false;
             if (popCardedUser.Visibility == Visibility.Visible)
             {
                 popCardedUser.Visibility = Visibility.Collapsed;
@@ -464,6 +482,58 @@ namespace HA.HALo.Lounge.Client
             }
         }
 
+        #region Card service Reading        
 
+        /// <summary>
+        /// Handle card swipe for 
+        /// M500,M280 and M260 scanner
+        /// </summary>
+        private void HandleCardSwipeForScanner()
+        {
+            Task.Factory.StartNew(() => StartReadingFromCardService());
+        }
+
+        private void StartReadingFromCardService()
+        {
+            try
+            {
+                //Removing existing value from config of card reader service
+                _cardServiceClient.RemoveCardSwipe();
+                while (CARDSWIPEENABLED)
+                {
+                    string xmlString = _cardServiceClient.GetCardSwipe();
+
+                    if (!String.IsNullOrWhiteSpace(xmlString))
+                    {
+                        _cardServiceClient.RemoveCardSwipe();
+
+                        this.Dispatcher.Invoke(() =>
+                        {
+                            string universalID = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+
+                            if (string.IsNullOrWhiteSpace(universalID))
+                            {
+                                if (OnShowMessage != null) OnShowMessage(Constants.SWIPE_ERROR, false);
+                            }
+                            else
+                            {
+                                FindGuest(universalID);
+                            }
+                        });
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                if (OnShowMessage != null) OnShowMessage(ex.Message.ToUpper(), false);
+            }
+            finally
+            {
+                CARDSWIPEENABLED = false;
+            }
+
+        }
+        #endregion
     }
 }
