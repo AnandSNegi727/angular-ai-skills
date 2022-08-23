@@ -167,7 +167,7 @@ namespace ATI.Loyalty.WebApp
                 ddlPropertyGroup.Enabled = false;
                 ddlRatingType.Enabled = false;
             }
-            if (string.IsNullOrEmpty(txtRatingId.Text))
+            else
             {
                 txtTripNumber.Enabled = true;
                 txtFromDate.Enabled = true;
