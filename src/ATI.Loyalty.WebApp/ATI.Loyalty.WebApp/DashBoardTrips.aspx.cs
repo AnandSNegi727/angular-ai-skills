@@ -5,20 +5,19 @@ using System.Linq;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using BUSINESS.ExtendedBucketModels;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO;
-using System.Dynamic;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
+using ATI.Loyalty.WebApp.CommonBase;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class DashBoardTrips : System.Web.UI.Page
+    public partial class DashBoardTrips : BasePage
     {
         #region " Variables, Properties "
 
@@ -152,9 +151,38 @@ namespace ATI.Loyalty.WebApp
             SearchTripsAndTripRatings();
         }
 
+        protected void txtRatingId_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtRatingId.Text))
+            {
+                txtTripNumber.Text = string.Empty;
+                txtFromDate.Text = string.Empty;
+                txtToDate.Text = string.Empty;
+                ddlPropertyGroup.Items.Clear();
+                ddlRatingType.Items.Clear();
+
+                txtTripNumber.Enabled = false;
+                txtFromDate.Enabled = false;
+                txtToDate.Enabled = false;
+                ddlPropertyGroup.Enabled = false;
+                ddlRatingType.Enabled = false;
+            }
+            else
+            {
+                txtTripNumber.Enabled = true;
+                txtFromDate.Enabled = true;
+                txtToDate.Enabled = true;
+                ddlPropertyGroup.Enabled = true;
+                ddlRatingType.Enabled = true;
+
+                BindPropertyGroup();
+                BindRatingTypes();
+            }
+        }
+
         #endregion
 
-        #region Navigation of Trip
+        #region " Navigation of Trip  "
 
         private void BindControlsData()
         {
@@ -200,6 +228,7 @@ namespace ATI.Loyalty.WebApp
             btnPlyrTrpHstry.RemoveCssClass("active");
             btnPlayerRatings.RemoveCssClass("active");
             btnActivityCharts.RemoveCssClass("active");
+            btnTripSummary.RemoveCssClass("active");
             ResetTripRatingControls(false);
             switch (linkId)
             {
@@ -209,12 +238,14 @@ namespace ATI.Loyalty.WebApp
                     plyrTripHstry.Visible = true;
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = false;
+                    divTripSummary.Visible = false;
                     break;
                 case "btnPlayerRatings":
                     btnPlayerRatings.AddCssClass("active");
                     plyrTripHstry.Visible = false;
                     dvTripPlayerRatings.Visible = true;
                     divPlayerChart.Visible = false;
+                    divTripSummary.Visible = false;
                     SearchTripsAndTripRatings();
                     break;
                 case "btnActivityCharts":
@@ -222,7 +253,16 @@ namespace ATI.Loyalty.WebApp
                     plyrTripHstry.Visible = false;
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = true;
+                    divTripSummary.Visible = false;
                     ucPlayerChart.LoadCharts();
+                    break;
+                case "btnTripSummary":
+                    btnTripSummary.AddCssClass("active");
+                    plyrTripHstry.Visible = false;
+                    dvTripPlayerRatings.Visible = false;
+                    divPlayerChart.Visible = false;
+                    divTripSummary.Visible = true;
+                    ucPlayerLTDTripSummary.LoadLTDGrid();
                     break;
             }
         }
@@ -297,7 +337,10 @@ namespace ATI.Loyalty.WebApp
                             {
                                 Name = colName,
                                 Value = colValue,
-                                TripNumber = dtValue.TripNumber,
+                                TotalNoOfTrips = dtValue.TotalNoOfTrips,
+                                TotalNoOfProperties=dtValue.TotalNoOfProperties,
+                                TripStartDate= Convert.ToDateTime(dtValue.TripStartDate.ToString(DateFormat)),
+                                TripEndDate= Convert.ToDateTime(dtValue.TripEndDate.ToString(DateFormat))
                             });
                         }
                         _tripCardDetails = ratingDatas.OrderBy(x => x.Name).ToList();
@@ -517,13 +560,21 @@ namespace ATI.Loyalty.WebApp
             {
                 ratingSearchOption.RatingId = Convert.ToInt64(txtRatingId.Text);
             }
-            if (string.IsNullOrEmpty(txtGamingDate.Text))
+            if (string.IsNullOrEmpty(txtFromDate.Text))
             {
-                ratingSearchOption.GamingDate = null;
+                ratingSearchOption.FromDate = null;
             }
             else
             {
-                ratingSearchOption.GamingDate = Convert.ToDateTime(txtGamingDate.Text);
+                ratingSearchOption.FromDate = Convert.ToDateTime(txtFromDate.Text);
+            }
+            if (string.IsNullOrEmpty(txtToDate.Text))
+            {
+                ratingSearchOption.ToDate = null;
+            }
+            else
+            {
+                ratingSearchOption.ToDate = Convert.ToDateTime(txtToDate.Text);
             }
             ratingSearchOption.UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
             ratingSearchOption.Properties = GetAllSelectedPropertyIds();
@@ -537,7 +588,7 @@ namespace ATI.Loyalty.WebApp
             {
                 txtTripNumber.Text = String.Empty;
                 txtRatingId.Text = String.Empty;
-                txtGamingDate.Text = String.Empty;
+                txtFromDate.Text = String.Empty;
             }
         }
 

@@ -42,6 +42,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnActivityCharts;
 
         /// <summary>
+        /// btnTripSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnTripSummary;
+
+        /// <summary>
         /// dvTripPlayerRatings control.
         /// </summary>
         /// <remarks>
@@ -78,13 +87,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtRatingId;
 
         /// <summary>
-        /// txtGamingDate control.
+        /// txtFromDate control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGamingDate;
+        protected global::System.Web.UI.WebControls.TextBox txtFromDate;
+
+        /// <summary>
+        /// txtToDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtToDate;
 
         /// <summary>
         /// lblProperty control.
@@ -256,6 +274,24 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ATI.Loyalty.WebApp.UserControls.uc_PlayerChart ucPlayerChart;
+
+        /// <summary>
+        /// divTripSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTripSummary;
+
+        /// <summary>
+        /// ucPlayerLTDTripSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_PlayerLTDTripSummary ucPlayerLTDTripSummary;
 
         /// <summary>
         /// ucAlert control.

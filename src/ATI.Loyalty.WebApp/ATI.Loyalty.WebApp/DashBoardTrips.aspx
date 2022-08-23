@@ -15,6 +15,7 @@
 
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
 <%@ Register Src="~/UserControls/uc_PlayerChart.ascx" TagName="ucPlayerChart" TagPrefix="ucPlayerChart" %>
+<%@ Register Src="~/UserControls/uc_PlayerLTDTripSummary.ascx" TagName="ucPlayerLTDTripSummary" TagPrefix="ucPlayerLTDTripSummary" %>
 
 <asp:Content ID="DashboardTrips" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/dashboard-trips.css" rel="stylesheet" />
@@ -59,36 +60,7 @@
                 SetMultiselectDropdown();
             });
             SetMultiselectDropdown();
-
-            var prm = Sys.WebForms.PageRequestManager.getInstance();
-            prm.add_endRequest(function () {
-                EnableDisableGaming();
-                EnableDisableRating();
-            });
         });
-
-        function EnableDisableGaming() {
-            if ($('#txtRatingId').length > 0) {
-                if ($('#txtRatingId').val().length > 0) {
-                    $('#txtGamingDate').val('');
-                    $("#txtGamingDate").prop('disabled', true);
-                }
-                else {
-                    $("#txtGamingDate").prop('disabled', false);
-                }
-            }
-        }
-        function EnableDisableRating() {
-            if ($('#txtGamingDate').length > 0) {
-                if ($('#txtGamingDate').val().length > 0) {
-                    $('#txtRatingId').val('');
-                    $("#txtRatingId").prop('disabled', true);
-                }
-                else {
-                    $("#txtRatingId").prop('disabled', false);
-                }
-            }
-        }
 
         function RenderMultiSelectDropDownProperty() {
 
@@ -125,16 +97,19 @@
     </script>
 
     <div class="card">
-        <div class="card-header" style="padding: 0!important;">
+       <div class="card-header" style="padding: 0!important;">
             <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom: 0px !important;">
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="Player Trip History" />
+                    <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="<%$Resources:LINK_PLAYER_TRIP_HISTORY %>" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Player Ratings" />
+                    <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_RATING %>" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Activity Charts" />
+                    <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_ACTIVITY_CHART %>" />
+                </li>
+                <li class="nav-item">
+                    <asp:LinkButton ID="btnTripSummary" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_TRIP_SUMMARY %>" />
                 </li>
             </ul>
         </div>
@@ -144,20 +119,29 @@
                 <ContentTemplate>
                     <div class="row form-group mt-3">
                         <div class="col col-md">
-                            <span>Trip Number</span>
+                            <span><%= Localize("LBL_TRIP_NUMBER")%> </span>
                             <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="5" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
-                            <span>Rating ID</span>
-                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm" onblur="return EnableDisableGaming();" ></asp:TextBox>
+                           <span><%= Localize("LBL_RATING_ID") %></span>
+                           <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" AutoPostBack="true" OnTextChanged="txtRatingId_TextChanged" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
-                            <span>Gaming Date</span>
-                            <div class="input-group date datePicker" id="gameDate" data-target-input="nearest">
-                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onblur="return EnableDisableRating();" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
-                                <div class="input-group-append" data-target="#gameDate" data-toggle="datetimepicker">
+                            <span>From Date</span>
+                            <div class="input-group date datePicker" id="FrmDate" data-target-input="nearest">
+                                <asp:TextBox ID="txtFromDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#FrmDate" />
+                                <div class="input-group-append" data-target="#FrmDate" data-toggle="datetimepicker">
+                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col col-md">
+                            <span>To Date</span>
+                            <div class="input-group date datePicker" id="ToDate" data-target-input="nearest">
+                                <asp:TextBox ID="txtToDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#ToDate" />
+                                <div class="input-group-append" data-target="#ToDate" data-toggle="datetimepicker">
                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                 </div>
                             </div>
@@ -197,9 +181,21 @@
                                                 <tbody class="tr-height">
                                                     <% if (_tripCardDetails != null)
                                                         {%>
+                                                      <tr>
+                                                        <td class="nv-link">Total Trips</td>
+                                                        <td><%: _tripCardDetails.FirstOrDefault().TotalNoOfTrips %></td>
+                                                    </tr>
                                                     <tr>
-                                                        <td class="nv-link">Trip Number</td>
-                                                        <td><%: _tripCardDetails.FirstOrDefault().TripNumber %></td>
+                                                        <td class="nv-link">Total Properties</td>
+                                                        <td><%: _tripCardDetails.FirstOrDefault().TotalNoOfProperties %></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="nv-link">Start Date</td>
+                                                        <td><%: _tripCardDetails.FirstOrDefault().TripStartDate.ToShortDateString() %></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="nv-link">End Date</td>
+                                                        <td><%: _tripCardDetails.FirstOrDefault().TripEndDate.ToShortDateString() %></td>
                                                     </tr>
                                                     <%  foreach (var dataPoints in _tripCardDetails)
                                                         { %>
@@ -252,7 +248,7 @@
                                             <%  count++;
                                                 if (count == 1)
                                                 {%>
-                                            <div class="row form-group">
+                                            <div class="row">
                                                 <%}%>
                                                 <div class="col-3 col-md-3">
                                                     <div class="card shadow-lg scroll-y" style="height: 450px; overflow-x: hidden;">
@@ -346,6 +342,10 @@
         </div>
         <div id="divPlayerChart" class="card-body" runat="server" visible="false">
             <ucPlayerChart:ucPlayerChart ID="ucPlayerChart" runat="server" />
+        </div>
+
+        <div id="divTripSummary" class="card-body" runat="server" visible="false">
+            <ucPlayerLTDTripSummary:ucPlayerLTDTripSummary ID="ucPlayerLTDTripSummary" runat="Server" />
         </div>
 
     </div>
