@@ -27,7 +27,7 @@ using System.Runtime.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ExclusionPlan = ATI.Loyalty.Lite.Entity.ExclusionPlan;
 using RestrictionNamespace = ATI.Loyalty.Common.Shared.Entity;
-
+using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace ATI.Loyalty.Test.Lite.Service
 {
@@ -1615,5 +1615,200 @@ namespace ATI.Loyalty.Test.Lite.Service
             _sideCarService.ImageToDatabase(1, byteResult, byteResult);
         }
 
+        [TestMethod]
+        public void Test_GetRules_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<SharedEntity.Rule> rules = new List<RestrictionNamespace.Rule>() 
+            {
+                new RestrictionNamespace.Rule(){ RuleName = "Rule1", RuleID=1 },
+            };
+            _dataAccessLayer.Setup(x => x.GetRules(It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>())).Returns(rules);
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var result = _sideCarService.GetRules(true,true,true, 1, 1);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.GetRules(It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetRules_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.GetRules(It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var result = _sideCarService.GetRules(true, true, true, 1, 1);
+
+            // Assert
+            Assert.IsTrue(result.IsNullOrEmpty());
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetBucketBalancePopupProperties_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<UC_X_Property> properties = new List<UC_X_Property>() 
+            {
+                new UC_X_Property(){ PropertyName = "Prop1", PropertyID = 1, PBTPromoMethod = "U"},
+                new UC_X_Property(){ PropertyName = "Prop2", PropertyID = 2, PBTPromoMethod = "L"},
+            };
+            List<UC_X_Host> hosts = new List<UC_X_Host>()
+            {
+                new UC_X_Host(){ PropertyID = 1}
+            };
+            _configurationBLL.Setup(x => x.GetAnyProperties(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>())).Returns(properties);
+            _configurationBLL.Setup(x => x.GetAllHost(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<bool?>())).Returns(hosts);
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetBucketBalancePopupProperties();
+
+            // Assert
+            _configurationBLL.Verify(x => x.GetAnyProperties(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>()), Times.Once);
+            _configurationBLL.Verify(x => x.GetAllHost(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<bool?>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetBucketBalancePopupProperties_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _configurationBLL.Setup(x => x.GetAnyProperties(It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetBucketBalancePopupProperties();
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetAllBucketViewAdGroups_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<BucketViewAdGroup> bucketViewAdGroups = new List<BucketViewAdGroup>() { new BucketViewAdGroup() { AdGroupId = 1, BucketViewId = 1, IsActive = true } };
+            _bucketPermissionDal.Setup(x => x.GetAllBucketViewAdGroup(It.IsAny<List<long>>(), It.IsAny<bool>())).Returns(bucketViewAdGroups);
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetAllBucketViewAdGroups(new List<long>() { 1,2,3}, true);
+
+            // Assert
+            Assert.AreEqual(bucketViewAdGroups, response);
+            _bucketPermissionDal.Verify(x => x.GetAllBucketViewAdGroup(It.IsAny<List<long>>(), It.IsAny<bool>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetAllBucketViewAdGroups_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _bucketPermissionDal.Setup(x => x.GetAllBucketViewAdGroup(It.IsAny<List<long>>(), It.IsAny<bool>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetAllBucketViewAdGroups(new List<long>() { 1, 2, 3 }, true);
+
+            // Assert
+            Assert.IsTrue(response.IsNullOrEmpty());
+            _bucketPermissionDal.Verify(x => x.GetAllBucketViewAdGroup(It.IsAny<List<long>>(), It.IsAny<bool>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerEarnedTodayBalance_ValidInputs_ValidResult()
+        {
+            // Arrange
+            DataSet dsResults = new DataSet();
+            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Returns(dsResults);
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now,1,1, new List<int>() { 1,2},true);
+
+            // Assert
+            Assert.AreEqual(dsResults, response);
+            _dataAccessLayer.Verify(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerEarnedTodayBalance_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerBucketBalances_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<PlayerBucketBalanceInfo> playerBucketBalanceInfos = new List<PlayerBucketBalanceInfo>() 
+            {
+                new PlayerBucketBalanceInfo() { BucketAwardBalance = 23m, BucketBalance = 12m, BucketId=1, BucketOfferBalance = 45m, UniversalPromoAwardBalance = 44m}
+            };
+
+            _dataAccessLayer.Setup(x => x.GetPlayerBucketBalances(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Returns(playerBucketBalanceInfos);
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetPlayerBucketBalances(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.GetPlayerBucketBalances(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerBucketBalances_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerBucketBalances(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var response = _sideCarService.GetPlayerBucketBalances(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerFlagNames_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<string> flagNames = new List<string>() { "PBTCash", "Credit", "Frozen" };
+            _playerBll.Setup(x => x.GetPlayerFlagNames(It.IsAny<long>())).Returns(flagNames);
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var flags = _sideCarService.GetPlayerFlagNames(1);
+
+            // Assert
+            Assert.AreEqual(flags, flagNames);
+            _playerBll.Verify(x => x.GetPlayerFlagNames(It.IsAny<long>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerFlagNames_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _playerBll.Setup(x => x.GetPlayerFlagNames(It.IsAny<long>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
+
+            // Act
+            var flags = _sideCarService.GetPlayerFlagNames(1);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
     }
 }
