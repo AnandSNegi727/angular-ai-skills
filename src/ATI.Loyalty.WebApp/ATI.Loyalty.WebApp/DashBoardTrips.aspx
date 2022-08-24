@@ -106,10 +106,10 @@
                     <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_RATING %>" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_ACTIVITY_CHART %>" />
-                </li>
-                <li class="nav-item">
                     <asp:LinkButton ID="btnTripSummary" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_TRIP_SUMMARY %>" />
+                </li>
+                  <li class="nav-item">
+                    <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_ACTIVITY_CHART %>" />
                 </li>
             </ul>
         </div>

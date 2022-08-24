@@ -12,6 +12,7 @@ namespace ATI.Loyalty.WebApp.Entity.Trips
         public long TripNumber { get; set; }
         public long PropertyID { get; set; }
         public string Property { get; set; }
+        public string PropertyCode { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public int DaysPlayed { get; set; }
