@@ -10318,7 +10318,7 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = SOURCETYPE;
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
             return result;
         }
@@ -10342,7 +10342,7 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = SOURCETYPE;
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
             return result;
         }
@@ -10365,7 +10365,7 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = SOURCETYPE;
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
             return result;
         }
@@ -10397,7 +10397,7 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = SOURCETYPE;
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
 
             return result;
@@ -10421,7 +10421,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
 
             return result;
@@ -10445,7 +10445,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
 
             return result;
@@ -10469,7 +10469,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
 
             return result;
@@ -10493,7 +10493,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
 
             return dsResults;
@@ -10517,7 +10517,7 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = reflection.MethodBase.GetCurrentMethod().Name,
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
 
             return resultSet;
