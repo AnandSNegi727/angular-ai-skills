@@ -190,7 +190,7 @@
     <value>select</value>
   </data>
   <data name="SELECT_ALL" xml:space="preserve">
-    <value>Select all</value>
+    <value>Select All</value>
   </data>
   <data name="SELECT_PROPERTY" xml:space="preserve">
     <value>----Select Property----</value>
