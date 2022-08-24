@@ -33,15 +33,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnPlayerRatings;
 
         /// <summary>
-        /// btnActivityCharts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnActivityCharts;
-
-        /// <summary>
         /// btnTripSummary control.
         /// </summary>
         /// <remarks>
@@ -49,6 +40,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnTripSummary;
+
+        /// <summary>
+        /// btnActivityCharts control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnActivityCharts;
 
         /// <summary>
         /// dvTripPlayerRatings control.
