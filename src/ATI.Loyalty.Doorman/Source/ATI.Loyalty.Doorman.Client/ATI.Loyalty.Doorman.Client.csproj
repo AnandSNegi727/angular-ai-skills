@@ -41,7 +41,7 @@
     <ManifestCertificateThumbprint>94DA93F2E4BEB05FCD2457EA040088445603BDFE</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>HA.HALo.Lounge.Client_TemporaryKey.pfx</ManifestKeyFile>
+  <ManifestKeyFile>HA.HALo.Lounge.Client_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>false</GenerateManifests>
@@ -148,6 +148,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="CardReaderService\CardService.cs" />
     <Compile Include="ctrlTripInfo.xaml.cs">
       <DependentUpon>ctrlTripInfo.xaml</DependentUpon>
     </Compile>
