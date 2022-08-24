@@ -47,6 +47,12 @@ namespace Entity.Enums
 		[Description("Expired")]
 		Expired = 13,
 
+		[Description("ARCHIVE")]
+		Archive = 14,
+
+		[Description("UNARCHIVE")]
+		Unarchive = 15,
+
 		[Description("Slot-Edited")]
 		Slot_Edited = 20019,
 
