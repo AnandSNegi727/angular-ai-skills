@@ -22,7 +22,6 @@ using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
-using ATI.Loyalty.WebApp.Enums;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {

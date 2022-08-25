@@ -2,15 +2,13 @@ using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.Enums.Bucket;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ATI.Loyalty.WebApp.Utils
 {
