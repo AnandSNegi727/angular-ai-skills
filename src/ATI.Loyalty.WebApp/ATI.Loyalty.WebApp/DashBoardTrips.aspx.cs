@@ -14,6 +14,7 @@ using Ati.Buckets.Models.BO;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
 using ATI.Loyalty.WebApp.CommonBase;
+using System.Data.SqlTypes;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -158,8 +159,6 @@ namespace ATI.Loyalty.WebApp
                 txtTripNumber.Text = string.Empty;
                 txtFromDate.Text = string.Empty;
                 txtToDate.Text = string.Empty;
-                ddlPropertyGroup.Items.Clear();
-                ddlRatingType.Items.Clear();
 
                 txtTripNumber.Enabled = false;
                 txtFromDate.Enabled = false;
@@ -338,9 +337,9 @@ namespace ATI.Loyalty.WebApp
                                 Name = colName,
                                 Value = colValue,
                                 TotalNoOfTrips = dtValue.TotalNoOfTrips,
-                                TotalNoOfProperties=dtValue.TotalNoOfProperties,
-                                TripStartDate= Convert.ToDateTime(dtValue.TripStartDate.ToString(DateFormat)),
-                                TripEndDate= Convert.ToDateTime(dtValue.TripEndDate.ToString(DateFormat))
+                                TotalNoOfProperties = dtValue.TotalNoOfProperties,
+                                TripStartDate = Convert.ToDateTime(dtValue.TripStartDate.ToString(DateFormat)),
+                                TripEndDate = Convert.ToDateTime(dtValue.TripEndDate.ToString(DateFormat))
                             });
                         }
                         _tripCardDetails = ratingDatas.OrderBy(x => x.Name).ToList();
@@ -562,7 +561,10 @@ namespace ATI.Loyalty.WebApp
             }
             if (string.IsNullOrEmpty(txtFromDate.Text))
             {
-                ratingSearchOption.FromDate = null;
+                if (!string.IsNullOrEmpty(txtToDate.Text))
+                ratingSearchOption.FromDate = SqlDateTime.MinValue.Value;
+                else
+                    ratingSearchOption.FromDate = null;
             }
             else
             {
@@ -570,7 +572,10 @@ namespace ATI.Loyalty.WebApp
             }
             if (string.IsNullOrEmpty(txtToDate.Text))
             {
-                ratingSearchOption.ToDate = null;
+                if (!string.IsNullOrEmpty(txtFromDate.Text))
+                    ratingSearchOption.ToDate = DateTime.Now;
+                else
+                    ratingSearchOption.ToDate = null;
             }
             else
             {
@@ -589,6 +594,7 @@ namespace ATI.Loyalty.WebApp
                 txtTripNumber.Text = String.Empty;
                 txtRatingId.Text = String.Empty;
                 txtFromDate.Text = String.Empty;
+                txtToDate.Text = String.Empty;
             }
         }
 
