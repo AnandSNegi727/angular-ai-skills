@@ -22,6 +22,7 @@ using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
+using ATI.Loyalty.Models.Enums.Bucket;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -1720,9 +1721,17 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             foreach (var rating in selectedRatings)
             {
-                if (validRatingsToDisplay.Exists(x => x.RatingTypeID.Equals(rating.RatingTypeID)))
+                if (validRatingsToDisplay.Exists(x => x.RatingTypeID.Equals(
+                    rating.RatingTypeID == Convert.ToInt64(RatingTypesEnum.Parimutuel) ? Convert.ToInt64(RatingTypesEnum.Race) : rating.RatingTypeID)))
                 {
-                    filteredRatings.Add(rating);
+                    if (!filteredRatings.Exists(x => x.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race))) && rating.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Parimutuel)))
+                    {
+                        filteredRatings.Add(new RatingType { RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race), RatingTypeName = AppConstants.RaceAndSports });
+                    }
+                    else
+                    {
+                        filteredRatings.Add(rating);
+                    }
                 }
             }
 
