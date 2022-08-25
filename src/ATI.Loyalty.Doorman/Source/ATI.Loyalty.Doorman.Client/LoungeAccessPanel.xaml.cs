@@ -41,9 +41,8 @@ namespace HA.HALo.Lounge.Client
         //public ShowMessage RaiseMsg;
         public event ShowMessage OnShowMessage;
         public event Processing OnProcesing;
-        public event ShowHome OnShowHome;
-        private bool CARDSWIPEENABLED = false;
-
+        public event ShowHome OnShowHome;        
+        private CancellationTokenSource _cardSwipeEnabled;
         public LoungeAccessPanel()
         {
             InitializeComponent();
@@ -94,8 +93,7 @@ namespace HA.HALo.Lounge.Client
                 _icrReader = null;
                 if (OnShowMessage != null) OnShowMessage(Constants.CARD_INITIALIZATION_ERROR, false);
             }
-
-            CARDSWIPEENABLED = true;            
+            
             HandleCardSwipeForScanner();
         }       
 
@@ -151,8 +149,8 @@ namespace HA.HALo.Lounge.Client
         {
             if (OnShowHome != null)
             {
-                this.Visibility = Visibility.Collapsed;
-                CARDSWIPEENABLED = false;
+                this.Visibility = Visibility.Collapsed;                
+                _cardSwipeEnabled.Cancel();
                 OnShowHome(true);
             }
             grLounge.IsEnabled = true;
@@ -242,7 +240,7 @@ namespace HA.HALo.Lounge.Client
         }
 
         private void FindGuest(string GuestUPlayerID)
-        {
+        {            
             LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
 
             if (loungeAccess != null)
@@ -288,6 +286,7 @@ namespace HA.HALo.Lounge.Client
             {
                 if (loungeAccess.UserInfo.HasOverridePermission)
                 {
+                    _cardSwipeEnabled.Cancel();
                     CtrlOverride.Show("Override Required", loungeAccess.UserInfo.UserID, loungeAccess.UserInfo.Domain, loungeAccess, null, LoungeConstants.LoungeGuestExceedOverrideTypeID);
                     grLounge.IsEnabled = false;
                 }
@@ -388,8 +387,8 @@ namespace HA.HALo.Lounge.Client
                         loungeAccess.UserInfo.IsLastLoungEntryAllowed = true;
                         loungeAccess.UserInfo.LastLoungEntryAllowed = string.Format("{0} {1}",
                             loungeAccess.PlayerFullName, loungeAccess.UniversalPlayerID);
-                        landingPage.DataContext = loungeAccess.UserInfo;
-                        CARDSWIPEENABLED = false;
+                        landingPage.DataContext = loungeAccess.UserInfo;                        
+                        _cardSwipeEnabled.Cancel();
                         Utility.Utility.NavigateTo(landingPage);
                     }
                     else
@@ -399,6 +398,7 @@ namespace HA.HALo.Lounge.Client
                             response = new RedeemResponse();
                         }
                         if (OnShowMessage != null) OnShowMessage(response.ErrorDescription, false);
+                        HandleCardSwipeForScanner();
                     }
 
                     if (_icrReader != null) _icrReader.Enabled = true;
@@ -417,8 +417,7 @@ namespace HA.HALo.Lounge.Client
         {            
             grLounge.IsEnabled = true;
             if (_icrReader != null) _icrReader.Enabled = true;
-            txtCardSwipeInput.Focus();
-            CARDSWIPEENABLED = true;
+            txtCardSwipeInput.Focus();            
             HandleCardSwipeForScanner();
         }
 
@@ -464,8 +463,8 @@ namespace HA.HALo.Lounge.Client
 
         private void ShowHideManualEntry()
         {
-            txtGuestPlayerID.Text = string.Empty;
-            CARDSWIPEENABLED = false;
+            txtGuestPlayerID.Text = string.Empty;            
+            _cardSwipeEnabled.Cancel();
             if (popCardedUser.Visibility == Visibility.Visible)
             {
                 popCardedUser.Visibility = Visibility.Collapsed;
@@ -490,22 +489,28 @@ namespace HA.HALo.Lounge.Client
         /// </summary>
         private void HandleCardSwipeForScanner()
         {
-            Task.Factory.StartNew(() => StartReadingFromCardService());
+            _cardSwipeEnabled = new CancellationTokenSource();
+            CancellationToken cancelToken = _cardSwipeEnabled.Token;
+            Task.Factory.StartNew(() => StartReadingFromCardService(),cancelToken);
         }
 
         private void StartReadingFromCardService()
         {
             try
             {
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service start.");
+
                 //Removing existing value from config of card reader service
                 _cardServiceClient.RemoveCardSwipe();
-                while (CARDSWIPEENABLED)
+                while (!_cardSwipeEnabled.IsCancellationRequested)
                 {
                     string xmlString = _cardServiceClient.GetCardSwipe();
 
                     if (!String.IsNullOrWhiteSpace(xmlString))
                     {
                         _cardServiceClient.RemoveCardSwipe();
+
+                        ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo($"Removed the data from config file of card reader service.");
 
                         this.Dispatcher.Invoke(() =>
                         {
@@ -526,11 +531,12 @@ namespace HA.HALo.Lounge.Client
             }
             catch (Exception ex)
             {
-                if (OnShowMessage != null) OnShowMessage(ex.Message.ToUpper(), false);
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");                
             }
             finally
-            {
-                CARDSWIPEENABLED = false;
+            {                
+                _cardSwipeEnabled.Cancel();
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service end.");
             }
 
         }
