@@ -575,6 +575,7 @@ namespace HA.HALo.Lounge.Client
         /// </summary>
         private void HandleCardSwipeForScanner()
         {
+            ATI.Loyalty.Common.Shared.LoggingManager.AddCorrelationContext(Guid.NewGuid().ToString());            
             _cardSwipeEnabled = new CancellationTokenSource();
             CancellationToken cancelToken = _cardSwipeEnabled.Token;
             Task.Factory.StartNew(() => StartReadingFromCardService(), cancelToken);

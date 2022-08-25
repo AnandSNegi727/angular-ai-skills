@@ -1,22 +1,22 @@
-using System;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 using ATI.Loyalty.Common.CardReader;
 using ATI.Loyalty.Common.CardReader.Factory;
 using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
+using ATI.Loyalty.Common.Shared.Helpers;
 using HA.HALo.Lounge.Client.Model;
 using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Common.Entity;
-using System.Windows.Threading;
-using System.Threading;
 using HA.HALo.Lounge.Common.Constants;
-using System.Threading.Tasks;
+using HA.HALo.Lounge.Common.Entity;
+using System;
+using System.Linq;
 using System.ServiceModel;
-using ATI.Loyalty.Common.Shared.Helpers;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -489,6 +489,7 @@ namespace HA.HALo.Lounge.Client
         /// </summary>
         private void HandleCardSwipeForScanner()
         {
+            ATI.Loyalty.Common.Shared.LoggingManager.AddCorrelationContext(Guid.NewGuid().ToString());
             _cardSwipeEnabled = new CancellationTokenSource();
             CancellationToken cancelToken = _cardSwipeEnabled.Token;
             Task.Factory.StartNew(() => StartReadingFromCardService(),cancelToken);
