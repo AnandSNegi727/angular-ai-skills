@@ -1,7 +1,10 @@
+using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -111,6 +114,240 @@ namespace ATI.Loyalty.WebApp.Utils
                 if (isDataPointExists) break;
             }
             return isDataPointExists;
+        }
+
+
+        public static Dictionary<string, List<RatingType>> DataPointsAndRatingMapping()
+        {
+            Dictionary<string, List<RatingType>> dataPointsAndRatingMappings = new Dictionary<string, List<RatingType>>();
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.ACTUAL_WIN_LOSS, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Bingo),
+                    RatingTypeName = RatingTypesEnum.Bingo.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.SPEND, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Hotel),
+                    RatingTypeName = RatingTypesEnum.Hotel.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Retail),
+                    RatingTypeName = RatingTypesEnum.Retail.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.ADS, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Hotel),
+                    RatingTypeName = RatingTypesEnum.Hotel.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Retail),
+                    RatingTypeName = RatingTypesEnum.Retail.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.THEO, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.AVERAGE_DAILY_THEO, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.AVERAGE_DAILY_WIN, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Bingo),
+                    RatingTypeName = RatingTypesEnum.Bingo.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.COIN_IN, new List<RatingType>
+            {
+                 new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.BUY_IN, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Bingo),
+                    RatingTypeName = RatingTypesEnum.Bingo.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.AVERAGE_BET, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                }
+            });
+
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.EARNED_TIER_POINTS, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Bingo),
+                    RatingTypeName = RatingTypesEnum.Bingo.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Keno),
+                    RatingTypeName = RatingTypesEnum.Keno.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race),
+                    RatingTypeName = RatingTypesEnum.Race.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Poker),
+                    RatingTypeName = RatingTypesEnum.Poker.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Hotel),
+                    RatingTypeName = RatingTypesEnum.Hotel.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Retail),
+                    RatingTypeName = RatingTypesEnum.Retail.ToString()
+                }
+            });
+
+            return dataPointsAndRatingMappings;
+
         }
 
     }
