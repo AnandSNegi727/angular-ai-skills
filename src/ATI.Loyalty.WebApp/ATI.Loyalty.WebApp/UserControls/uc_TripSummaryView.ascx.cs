@@ -1728,6 +1728,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         filteredRatings.Add(new RatingType { RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race), RatingTypeName = AppConstants.RaceAndSports });
                     }
+                    else if(!filteredRatings.Exists(x => x.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race))) && rating.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race)))
+                    {
+                        filteredRatings.Add(rating);
+                    }
                     else
                     {
                         filteredRatings.Add(rating);
