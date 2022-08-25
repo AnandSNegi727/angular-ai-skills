@@ -3,15 +3,15 @@
     public enum RatingTypesEnum
     {
         Slots =1,
-        Tables,
+        Tables=2,
         Other =5,
-        Poker,
-        Parimutuel,
+        Poker =6,
+        Parimutuel =7,
         Retail =9,
-        CardSpend,
-        Hotel,
-        Keno,
-        Race,
-        Bingo
+        CardSpend =10,
+        Hotel=11,
+        Keno=12,
+        Race=13,
+        Bingo=14
     }
 }
