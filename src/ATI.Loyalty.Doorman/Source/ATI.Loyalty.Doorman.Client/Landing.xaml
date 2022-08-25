@@ -63,7 +63,7 @@
 
                             <Button IsTabStop="False" Grid.Row="0" Style="{StaticResource stlBtnCarded}" Name="btnCard" Click="btnCard_Click"  ></Button>
                             <TextBox IsTabStop="False" Name="txtCardSwipeInput" IsHitTestVisible="False" Focusable="True" BorderBrush="Transparent" Grid.Row="4" IsEnabled="False" Visibility="Collapsed" Height="40" Width="75" HorizontalAlignment="Left" Margin="20" Foreground="Transparent" Background="Transparent" CaretBrush="Transparent" BorderThickness="0"></TextBox>
-                            <Label Content="Press F12 / ENTER to enter Player ID with the keyboard" HorizontalAlignment="Center" Margin="320,128,280,0" VerticalAlignment="Center" Height="32" Width="344" FontWeight="Bold"/>
+                            <Label Content="Swipe Player Card or Press F12 / ENTER to enter Player ID with the keyboard" HorizontalAlignment="Center" Margin="230,128,280,0" VerticalAlignment="Center" Height="32" Width="440" FontWeight="Bold"/>
                         </Grid>
                     </Border>
                     <!--///////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
