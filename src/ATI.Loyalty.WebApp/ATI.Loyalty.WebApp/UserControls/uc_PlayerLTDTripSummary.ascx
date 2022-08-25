@@ -28,10 +28,10 @@
             numberDisplayed: 1,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            nonSelectedText: '----Select Rating Type----',
+            nonSelectedText: '<%=Localize("SELECT_RATING_TYPE")%>',
             nSelectedText: 'selected',
-            allSelectedText: 'All Rating Types',
-            selectAllText: 'Select all'
+            allSelectedText: '<%=Localize("ALL_RATING_TYPES")%>',
+            selectAllText: '<%=Localize("SELECT_ALL")%>'
         });
     }
 
@@ -43,11 +43,16 @@
             numberDisplayed: 1,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            nonSelectedText: '----Select Property----',
+            nonSelectedText: '<%=Localize("SELECT_PROPERTY")%>',
             nSelectedText: 'selected',
-            allSelectedText: 'All Properties',
-            selectAllText: 'Select all'
+            allSelectedText: '<%=Localize("ALL_PROPERTIES")%>',
+            selectAllText: '<%=Localize("SELECT_ALL")%>'
         });
+    }
+
+    function SetTrip(sender, tripNumber) {
+        $('#hidTripNumber').val(tripNumber);
+        $('#' + sender.id).siblings()[0].click();
     }
 
 </script>
@@ -58,6 +63,7 @@
     }
 </style>
 
+<asp:HiddenField ID="hidTripNumber" runat="server" Value="0" />
 
 <asp:UpdatePanel ID="updTripSummary" runat="server" UpdateMode="Conditional">
     <ContentTemplate>
@@ -67,34 +73,34 @@
                     <div class="card-body">
                         <div class="row displayNone">
                             <div id="dvProgressBar" class="col col-md text-center" style="visibility: hidden; margin-top: 18px;">
-                                <span style="color: black;">Loading Grid, Please Wait...</span>
+                                <span style="color: black;"><%= Localize("MSG_LOADING") %></span>
                             </div>
                         </div>
 
                         <div id="divdbTripDropDown" class="row">
                             <div class="col-2 col-md-2">
-                                <span>Date Range</span>
+                                <span><%=Localize("DATE_RANGE") %></span>
                                 <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
                                 </asp:DropDownList>
                             </div>
 
                             <div class="col-1 col-md-1" id="dvTripPeriod" runat="server">
-                                <span>Value</span>
+                                <span><%= Localize("VALUE") %> </span>
                                 <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="3" />
                             </div>
 
                             <div class="col-3 col-md-3">
-                                <span>Rating Type</span>
+                                <span><%= Localize("RATING_TYPE") %></span>
                                 <asp:ListBox ID="ddlTripRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
                             <div class="col-3 col-md-3">
-                                <span>Property</span>
+                                <span><%= Localize("PROPERTY") %></span>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
                             <div class="col col-md col col-md mt-3 pt-1">
-                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="Search" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:Button>
+                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:Button>
                             </div>
                         </div>
 
@@ -119,7 +125,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="card-body bal-body scroll-y" style="height: 500px;">
+                    <div class="card-body bal-body">
                         <div class="row">
                             <div class="col col-md">
                                 <% if (_totalTripDetails != null)
@@ -320,7 +326,7 @@
                                     {  %>
                                 <div class="row form-group">
                                     <div class="col-12 col-md-12 text-center">
-                                        <span class="error">No Trip Data exist for the Player for the Selected Filters.</span>
+                                        <span class="error"><%= Localize("NO_TRIP_DATA") %></span>
                                     </div>
                                 </div>
                                 <%} %>
@@ -337,7 +343,7 @@
                             <div class="card-header">
                                 <h3 class="card-title">Trip History</h3>
                             </div>
-                            <div class="card-body balinfo scroll-y" style="height: 500px;">
+                            <div class="card-body balinfo">
                                 <% if (_filteredTripHistory != null)
                                     {%>
                                 <%  int count = 0;
@@ -356,7 +362,7 @@
                                             <div class="card-header">
                                                 <h3 class="card-title">
                                                     <asp:LinkButton ID="lnkTrpNmbr" ClientIDMode="Static" OnClick="LnkTrpNmbr_Click" runat="server"></asp:LinkButton>
-                                                    <input type="button" class="trp-link" id="btntrp<%: item.TripNumber%>" onclick="SetTrip(this, '<%: item.TripNumber%>','<%: item.PropertyID%>')" value="Trip Number: <%: item.TripNumber %>" />
+                                                    <input type="button" class="trp-link" id="btntrp<%: item.TripNumber%>" onclick="SetTrip(this, '<%: item.TripNumber%>')" value="Trip Number: <%: item.TripNumber %>" />
                                                 </h3>
                                             </div>
                                             <!-- /.card-header -->
@@ -365,8 +371,8 @@
                                                     <div class="col-6 col-md-6">
                                                         <span class="text-bold">Property</span>
                                                     </div>
-                                                    <div class="col-6 col-md-6">
-                                                        <span><%: item.Property %></span>
+                                                    <div class="col-6 col-md-6" title="<%: item.Property %>">
+                                                        <span><%: item.PropertyCode %></span>
                                                     </div>
                                                 </div>
 
@@ -465,18 +471,21 @@
 
                                                 <%-- bucket loop starts here --%>
 
-                                                <% foreach (var buckets in _lifeToTripBucketsHistory.Where(x => x.TripNumber == item.TripNumber).ToList())
+                                                <%
+                                                    if (_lifeToTripBucketsHistory != null && _lifeToTripBucketsHistory.Count > 0)
                                                     {
-                                                        //Ignore Null Category Buckets
-                                                        if (string.IsNullOrEmpty(buckets.BucketCategory))
+                                                        foreach (var buckets in _lifeToTripBucketsHistory.Where(x => x.TripNumber == item.TripNumber).ToList())
                                                         {
-                                                            continue;
-                                                        }
-
-                                                        else if (buckets.BucketCategory.Equals("Comp", StringComparison.InvariantCultureIgnoreCase))
-                                                        {
-                                                            if (buckets.CompRedeemed != 0)
+                                                            //Ignore Null Category Buckets
+                                                            if (string.IsNullOrEmpty(buckets.BucketCategory))
                                                             {
+                                                                continue;
+                                                            }
+
+                                                            else if (buckets.BucketCategory.Equals("Comp", StringComparison.InvariantCultureIgnoreCase))
+                                                            {
+                                                                if (buckets.CompRedeemed != 0)
+                                                                {
                                                 %>
 
                                                 <% if (buckets.CompRedeemed < 0)
@@ -489,7 +498,6 @@
                                                         <span><%: GetFormatedString(buckets.CurrencySymbol, buckets.CompRedeemed) %></span>
                                                     </div>
                                                 </div>
-
                                                 <%}
                                                     else
                                                     { %>
@@ -551,7 +559,7 @@
                                                         <span title="<%: buckets.BucketViewDisplayName + " AwardRedeemed" %>" class="text-bold"><%: buckets.BucketViewDisplayName + " AwardRedeemed" %></span>
                                                     </div>
                                                     <div class="col-6 col-md-6" style="color: red;">
-                                                        <span><%: GetFormatedString(buckets.CurrencySymbol,buckets.BucketAwardsRedeemed) %></span>
+                                                        <span><%: GetFormatedString(buckets.CurrencySymbol, buckets.BucketAwardsRedeemed) %></span>
                                                     </div>
                                                 </div>
 
@@ -602,7 +610,9 @@
                                                     }
                                                 %>
 
-                                                <%}%>
+                                                <%}
+
+                                                    }%>
 
                                                 <%-- bucket loop over --%>
 
@@ -722,7 +732,7 @@
                                     {%>
                                 <div class="row form-group">
                                     <div class="col-12 col-md-12 text-center">
-                                        <span class="error">No Trip Data exist for the Player for the Selected Filters.</span>
+                                        <span class="error"><%= Localize("NO_TRIP_DATA") %></span>
                                     </div>
                                 </div>
                                 <%} %>
