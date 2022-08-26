@@ -14,6 +14,7 @@ using BUSINESS.ExtendedBucketModels;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using System.Web.UI;
 using CommonShared = ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -321,11 +322,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType 
-                || x.RatingTypeName == AppConstants.ManTableRatingType
-                || x.RatingTypeName == AppConstants.CardSpendRatingType
-                || x.RatingTypeName == AppConstants.VoidTableRatingType
-                || x.RatingTypeName == AppConstants.OtherRatingType);
+                ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType,
+                AppConstants.ManTableRatingType,
+                AppConstants.CardSpendRatingType,
+                AppConstants.VoidTableRatingType,
+                AppConstants.OtherRatingType,
+                AppConstants.Parimutuel));
 
                 ddlRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)

@@ -193,7 +193,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 AppConstants.ManTableRatingType,
                 AppConstants.CardSpendRatingType,
                 AppConstants.VoidTableRatingType,
-                AppConstants.OtherRatingType));
+                AppConstants.OtherRatingType,
+                AppConstants.Parimutuel));
 
                 lstRatingType.Items.Clear();
                 if (RatingTypes != null && RatingTypes.Count != 0)
@@ -1727,21 +1728,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             foreach (var rating in selectedRatings)
             {
-                if (validRatingsToDisplay.Exists(x => x.RatingTypeID.Equals(
-                    rating.RatingTypeID == Convert.ToInt64(RatingTypesEnum.Parimutuel) ? Convert.ToInt64(RatingTypesEnum.Race) : rating.RatingTypeID)))
+                if (validRatingsToDisplay.Exists(x => x.RatingTypeID.Equals(rating.RatingTypeID)))
                 {
-                    if (!filteredRatings.Exists(x => x.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race))) && rating.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Parimutuel)))
-                    {
-                        filteredRatings.Add(new RatingType { RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race), RatingTypeName = AppConstants.RaceAndSports });
-                    }
-                    else if(!filteredRatings.Exists(x => x.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race))) && rating.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race)))
-                    {
-                        filteredRatings.Add(rating);
-                    }
-                    else
-                    {
-                        filteredRatings.Add(rating);
-                    }
+                    filteredRatings.Add(rating);
                 }
             }
 
