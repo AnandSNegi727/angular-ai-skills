@@ -670,7 +670,7 @@ namespace BUSINESS.SyncPlayer
                     if (!string.IsNullOrEmpty(playerOCR))
                     {
                         playerCardCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom();
-                        playerCardCustom.patronCustomId = "OCR";
+                        playerCardCustom.patronCustomId = GlobalConstants.OCR;
                         playerCardCustom.patronCustomValue = playerOCR;
                         patronInfo.patronCustom[1] = playerCardCustom;
                     }
