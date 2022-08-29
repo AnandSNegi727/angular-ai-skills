@@ -734,10 +734,8 @@ namespace ATI.Loyalty.WebApp
                     int.TryParse(txtEBMaxBalance.Text, out var maxBalance);
                     int.TryParse(txtMaxNegativeBalance.Text, out var maxNegativeBalance);
                     int.TryParse(txtEBMaxEarnPerDay.Text, out var maxEarnPerDay);
-                    if (maxEarnPerDay > maxBalance)
+                    if (!this.IsValidMaxEarnBalance(maxBalance, maxEarnPerDay))
                     {
-                        lblEBucketLimitsMsg.Text = Localize("IncorrectMaxBalance");
-                        lblEBucketLimitsMsg.ForeColor = System.Drawing.Color.Red;
                         return;
                     }
                     var universalLimit = new BucketLimit
@@ -791,6 +789,17 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                 }
             }
+        }
+
+        private bool IsValidMaxEarnBalance(int maxBalance, int maxEarnPerDay)
+        {
+            if (maxEarnPerDay <= maxBalance || maxBalance == 0)
+            {
+                return true;
+            }
+            lblEBucketLimitsMsg.Text = Localize("IncorrectMaxBalance");
+            lblEBucketLimitsMsg.ForeColor = System.Drawing.Color.Red;
+            return false;
         }
 
         private long SaveCopiedBucketLimitData(long newBucketId, long existingBucketId)
@@ -880,10 +889,8 @@ namespace ATI.Loyalty.WebApp
             propLimit.PropertyName = ddlEBProperty.SelectedItem.Text;
             int.TryParse(txtEBMaxBalance.Text, out var maxBalance);
             int.TryParse(txtPropertyMaxEarnPerDay.Text, out var maxEarnPerDay);
-            if (maxEarnPerDay > maxBalance)
+            if (!this.IsValidMaxEarnBalance(maxBalance, maxEarnPerDay))
             {
-                lblEBucketLimitsMsg.Text = Localize("IncorrectMaxBalance");
-                lblEBucketLimitsMsg.ForeColor = System.Drawing.Color.Red;
                 return;
             }
             propLimit.MaxDailyEarning = maxEarnPerDay;
