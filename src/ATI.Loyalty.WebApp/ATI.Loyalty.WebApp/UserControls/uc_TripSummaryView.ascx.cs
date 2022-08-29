@@ -336,14 +336,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
                     }
 
-                    var selectedPropertyGroupIds = GetSelectedPropertyGroupIds();
-                    if (selectedPropertyGroupIds.Count == 0)
-                        selectedPropertyGroupIds = GetSelectedPropertyGroupIds(includeAllPropertyGroupIds: true);
-
-                    var selectedRatingTypes = GetSelectedRatingTypes();
-                    if (selectedRatingTypes.Count == 0)
-                        selectedRatingTypes = GetSelectedRatingTypes(includeAllRatingTypes: true);
-
+                    var selectedPropertyGroupIds = GetSelectedPropertyGroupIds();                    
+                    var selectedRatingTypes = GetSelectedRatingTypes();                    
                     Session[AppConstants.TRIP_SELECTED_PROPERTIES] = selectedPropertyGroupIds;
                     Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = selectedRatingTypes;
                 }

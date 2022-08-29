@@ -190,7 +190,7 @@
     <value>Select All</value>
   </data>
   <data name="SELECT_RATING" xml:space="preserve">
-    <value>----Select Rating----</value>
+    <value>----Select Rating Type----</value>
   </data>
   <data name="TRIP" xml:space="preserve">
     <value>Trip</value>
