@@ -536,6 +536,8 @@ namespace ATI.Loyalty.WebApp.Business
                     processTierBonusRequest.DefaultPropertyId = playerInfo.EnrollmentPropertyId;
                     processTierBonusRequest.InterfacesEnum = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb;
                     playerBLL.ProcessTierBonus(processTierBonusRequest);
+                    //Generate new OCR based on ENABLEMAXCARD configuration
+                    playerBLL.GenerateNewOCR(processTierBonusRequest.PlayerId);
                 }
                 else
                 {
