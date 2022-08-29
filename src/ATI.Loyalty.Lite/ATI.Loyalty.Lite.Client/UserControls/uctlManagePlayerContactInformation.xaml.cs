@@ -872,6 +872,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
             if (function != null && ((CreditOrLimited_Block && SC_EDITCREDITACCOUNT != null) || !CreditOrLimited_Block))
             {
+                Editbutton.Visibility = Deletebutton.Visibility = Addbutton.Visibility = Visibility.Visible;
                 Editbutton.IsEnabled = Deletebutton.IsEnabled = Addbutton.IsEnabled = true;
             }
             else
@@ -1067,6 +1068,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else if (this.IsContactInformationExcluded())
             {
+                return;
+            }
+            if(stkpnlPhone.Visibility == Visibility.Visible || stkpnlEmail.Visibility == Visibility.Visible)
+            {
+                ConfirmBox_UserConfirmed();
                 return;
             }
 

@@ -183,8 +183,7 @@
                                 </div>
                                 <div class="col col-md">
                                     Phone Number
-                                     <asp:TextBox runat="server" ID="txtTelephoneNumber" CssClass="BtnPhoneValidation form-control form-control-sm"
-                                         MaxLength="13" />
+                                     <asp:TextBox runat="server" ID="txtTelephoneNumber" CssClass="BtnPhoneValidation form-control form-control-sm"/>
                                 </div>
                             </div>
                             <div class="row form-group">
