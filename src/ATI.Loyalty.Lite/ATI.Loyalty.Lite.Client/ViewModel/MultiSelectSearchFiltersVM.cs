@@ -168,6 +168,7 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
             lstStatus.Add(TransactionType.Void.ToString());
             lstStatus.Add(TransactionType.Expired.ToString());
             lstStatus.Add(TransactionInitiatorStatusEnum.Purge.ToString());
+            lstStatus.Add(TransactionInitiatorStatusEnum.Recovered.GetDescription().ToString());
 
             lstStatus.ForEach(x =>
                 items.Add(
@@ -198,6 +199,7 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
             lstStatus.Add(TransactionInitiatorStatusEnum.Return.ToString());
             lstStatus.Add(TransactionInitiatorStatusEnum.Available.ToString());
             lstStatus.Add(TransactionInitiatorStatusEnum.Rollover.ToString());
+            lstStatus.Add(TransactionInitiatorStatusEnum.Recovered.ToString());
 
             lstStatus.ForEach(x =>
                 items.Add(
