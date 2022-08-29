@@ -295,6 +295,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             lstStatus.Add(TransactionType.Void.ToString());
             lstStatus.Add(TransactionType.Expired.ToString());
             lstStatus.Add(TransactionType.Deleted.ToString());
+            lstStatus.Add(TransactionType.Archive.GetDescription().ToString());
+            lstStatus.Add(TransactionType.Unarchive.GetDescription().ToString());
             //lstStatus = lstStatus.OrderBy(x => x).ToList();
             lstStatus.Insert(0, "-Select Transaction Type-");
 

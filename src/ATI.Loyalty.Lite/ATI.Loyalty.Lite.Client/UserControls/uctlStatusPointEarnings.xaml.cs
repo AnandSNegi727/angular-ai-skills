@@ -177,7 +177,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ? (lstTransTypes?.Where(x => x.Name.ToUpper() == "BUCKETBALANCEEXPIRATIONJOB").FirstOrDefault().TransactionTypeID).Value
                 : 0;
 
-            lstTransTypes = lstTransTypes?.Where(x => x.IsVisible || x.Name.ToUpper().IsIn(GlobalConstants.TYPEADJUSTMENT, GlobalConstants.TYPETIERBONUS)).ToList();
+            lstTransTypes = lstTransTypes?.Where(x => x.IsVisible || x.Name.ToUpper().IsIn(GlobalConstants.TYPEADJUSTMENT, GlobalConstants.TYPETIERBONUS, GlobalConstants.TYPEARCHIVE, GlobalConstants.TYPEUNARCHIVE)).ToList();
             lstTransTypes.Add(new TransactionTypes { Description = "Expired", TransactionTypeID = expiredTransactionInitiatorId });
             lstTransTypes = lstTransTypes?.OrderBy(x => x.Description).ToList();
             lstTransTypes.Insert(0, new TransactionTypes { TransactionTypeID = -1, Description = "Select Transaction Type" });

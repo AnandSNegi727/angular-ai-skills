@@ -215,6 +215,7 @@ namespace ATI.Loyalty.WebApp
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Return.ToString(), StatusValue = "10" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Available.ToString(), StatusValue = "11" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Rollover.ToString(), StatusValue = "12" });
+            lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Recovered.ToString(), StatusValue = "13" });
             lstStatusCollection.OrderBy(x => x.StatusDescription).ToList();
 
             lstStatus.DataSource = lstStatusCollection;

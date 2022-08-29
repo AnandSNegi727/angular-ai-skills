@@ -193,7 +193,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 AppConstants.ManTableRatingType,
                 AppConstants.CardSpendRatingType,
                 AppConstants.VoidTableRatingType,
-                AppConstants.OtherRatingType));
+                AppConstants.OtherRatingType,
+                AppConstants.Parimutuel));
 
                 lstRatingType.Items.Clear();
                 if (RatingTypes != null && RatingTypes.Count != 0)
@@ -911,7 +912,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     $"{GetFormatedDateTime(distinctTrips.Last().TripStartDTO)} - {GetFormatedDateTime(distinctTrips.First().TripEndDTO)}"
                                     : tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
                                     $"{GetFormatedDateTime(distinctCurrentTrips.Last().TripStartDTO)} - {GetFormatedDateTime(distinctCurrentTrips.First().TripEndDTO)}"
-                                    : $"{GetFormatedDateTime(fromDate)} - {GetFormatedDateTime(toDate)}";
+                                    : $"{GetFormatedPropertyDateTime(fromDate)} - {GetFormatedPropertyDateTime(toDate)}";
 
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTrips}'");
                                 NumberofTripRow[0][columnHeader] = tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
@@ -976,6 +977,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         private string GetFormatedDateTime(DateTimeOffset? dateTime)
         {
             return dateTime != null && dateTime.HasValue ? dateTime.Value.ToUniversalTime().ToString(DateFormat) : string.Empty;
+        }
+
+        private string GetFormatedPropertyDateTime(DateTimeOffset? dateTime)
+        {
+            return dateTime != null && dateTime.HasValue ? dateTime.Value.ToString(DateFormat) : string.Empty;
         }
 
         private string GetColumnHeader(string columnName, string dynamicValue)
@@ -1420,7 +1426,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Where(x => x.TripStatusID.Equals((int)tripStatus)).DistinctBy(x => x.TripNumber).Sum(x => x.NumberOfDays);
+                    foundRow[0][columnHeader] = playerTripSummaryView.Where(x => x.TripStatusID.Equals((int)tripStatus)
+                    && x.NumberOfDays != null).DistinctBy(x => x.TripNumber).Sum(x => x.NumberOfDays);
                     break;
 
                 case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
@@ -1721,21 +1728,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             foreach (var rating in selectedRatings)
             {
-                if (validRatingsToDisplay.Exists(x => x.RatingTypeID.Equals(
-                    rating.RatingTypeID == Convert.ToInt64(RatingTypesEnum.Parimutuel) ? Convert.ToInt64(RatingTypesEnum.Race) : rating.RatingTypeID)))
+                if (validRatingsToDisplay.Exists(x => x.RatingTypeID.Equals(rating.RatingTypeID)))
                 {
-                    if (!filteredRatings.Exists(x => x.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race))) && rating.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Parimutuel)))
-                    {
-                        filteredRatings.Add(new RatingType { RatingTypeID = Convert.ToInt64(RatingTypesEnum.Race), RatingTypeName = AppConstants.RaceAndSports });
-                    }
-                    else if(!filteredRatings.Exists(x => x.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race))) && rating.RatingTypeID.Equals(Convert.ToInt64(RatingTypesEnum.Race)))
-                    {
-                        filteredRatings.Add(rating);
-                    }
-                    else
-                    {
-                        filteredRatings.Add(rating);
-                    }
+                    filteredRatings.Add(rating);
                 }
             }
 
