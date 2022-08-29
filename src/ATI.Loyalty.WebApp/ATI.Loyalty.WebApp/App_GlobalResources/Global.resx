@@ -454,4 +454,16 @@
   <data name="PropertyText" xml:space="preserve">
     <value>Property</value>
   </data>
+  <data name="AddressType" xml:space="preserve">
+    <value>Address Type</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>Zip Code</value>
+  </data>
+  <data name="ZipCodeValidation" xml:space="preserve">
+    <value>Zip code +4 must be 4 digits</value>
+  </data>
 </root>
