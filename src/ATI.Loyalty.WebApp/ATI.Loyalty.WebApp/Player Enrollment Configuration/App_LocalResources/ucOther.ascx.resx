@@ -141,9 +141,6 @@
   <data name="EnableDuplicateChecking" xml:space="preserve">
     <value>Enable Duplicate Checking</value>
   </data>
-  <data name="EnablePrintCard" xml:space="preserve">
-    <value>Enable Print Card</value>
-  </data>
   <data name="EnableTemporaryAddress" xml:space="preserve">
     <value>Enable seasonal address</value>
   </data>
@@ -165,11 +162,14 @@
   <data name="NoLimit" xml:space="preserve">
     <value>No Limit</value>
   </data>
+  <data name="PrintCard" xml:space="preserve">
+    <value>Print Card</value>
+  </data>
   <data name="PrintCardOption1" xml:space="preserve">
-    <value>Option 1: Prompt for Default # of cards to print when Enroll &amp; Print button selected</value>
+    <value>Option 1: Prompt for Default # of cards to printed.</value>
   </data>
   <data name="PrintCardOption2" xml:space="preserve">
-    <value>Option 2: Prompt for user defined # of cards to print when Enroll &amp; Print button selected</value>
+    <value>Option 2: Prompt for user defined # of cards to printed.</value>
   </data>
   <data name="PrintCardOptionValidation" xml:space="preserve">
     <value>Please select any option for print card</value>

@@ -57,8 +57,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
         private void ResetControl()
         {
             chkDefaultOptIn.Checked = false;
-            chkEnableContactPreference.Checked = false;
-            chkEnablePrintCard.Checked = false;
+            chkEnableContactPreference.Checked = false;            
             rblPrintOption1.Checked = false;
             rblPrintOption2.Checked = false;
             txtPrintOption1.Text = string.Empty;
@@ -84,16 +83,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                 OtherCriteria otherCriteria = manager.GetOtherCriteria();
                 hdnEnrollmentOtherCriteriaID.Value = Convert.ToString(otherCriteria.EnrollmentOtherCriteriaID);
                 chkEnableContactPreference.Checked = otherCriteria.EnableContactPreference;
-                chkEnablePrintCard.Checked = otherCriteria.EnablePrintCard;
-                if (chkEnablePrintCard.Checked)
-                {
-                    rblPrintOption1.Checked = otherCriteria.PromptDefault;
-                    rblPrintOption2.Checked = otherCriteria.PromptUserDefined;
-                    if (rblPrintOption1.Checked)
-                        txtPrintOption1.Text = otherCriteria.DefaultCount.ToString();
-                }
+                rblPrintOption1.Checked = otherCriteria.PromptDefault;
+                rblPrintOption2.Checked = otherCriteria.PromptUserDefined;
+                if (rblPrintOption1.Checked)
+                    txtPrintOption1.Text = otherCriteria.DefaultCount.ToString();
+                
                 txtPrintOption1.Enabled = rblPrintOption1.Checked;
-
                 chkDefaultOptIn.Checked = otherCriteria.DefaultOptIn;
 
                 chkPOBox.Checked = otherCriteria.DisablePOBoxFor;
@@ -185,16 +180,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                     EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
                     OtherCriteria otherCriteria = new OtherCriteria();
                     otherCriteria.EnrollmentOtherCriteriaID = Convert.ToInt64(hdnEnrollmentOtherCriteriaID.Value);
-                    otherCriteria.EnableContactPreference = chkEnableContactPreference.Checked;
-                    otherCriteria.EnablePrintCard = chkEnablePrintCard.Checked;
+                    otherCriteria.EnableContactPreference = chkEnableContactPreference.Checked;                    
                     otherCriteria.DefaultOptIn = chkDefaultOptIn.Checked;
-                    if (chkEnablePrintCard.Checked)
-                    {
-                        otherCriteria.PromptDefault = rblPrintOption1.Checked;
-                        otherCriteria.PromptUserDefined = rblPrintOption2.Checked;
-                        if (rblPrintOption1.Checked)
-                            otherCriteria.DefaultCount = Convert.ToInt32(txtPrintOption1.Text);
-                    }
+                    otherCriteria.PromptDefault = rblPrintOption1.Checked;
+                    otherCriteria.PromptUserDefined = rblPrintOption2.Checked;
+                    if (rblPrintOption1.Checked)
+                        otherCriteria.DefaultCount = Convert.ToInt32(txtPrintOption1.Text);
 
                     otherCriteria.EnableDuplicateCheck = chkDuplicateChecking.Checked;
                     otherCriteria.EnableTempAddress = chkTemporaryAddress.Checked;
@@ -236,26 +227,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 
         private bool ValidateOtherCriteria()
         {
-            if (chkEnablePrintCard.Checked)
+            if (!rblPrintOption1.Checked && !rblPrintOption2.Checked)
             {
-                if (!rblPrintOption1.Checked && !rblPrintOption2.Checked)
-                {
-                    lblErrorException.Text = Localize("PrintCardOptionValidation");
-                    lblErrorException.ForeColor = Color.Red;
-                    return false;
-                }
-                else if (rblPrintOption1.Checked && string.IsNullOrEmpty(txtPrintOption1.Text))
-                {
-                    lblErrorException.Text = Localize("DefaultCardValidation");
-                    lblErrorException.ForeColor = Color.Red;
-                    return false;
-                }
-                else if (rblPrintOption1.Checked && txtPrintOption1.Text== "0")
-                {
-                    lblErrorException.Text = Localize("DefaultCardZeroValidation"); 
-                    lblErrorException.ForeColor = Color.Red;
-                    return false;
-                }
+                lblErrorException.Text = Localize("PrintCardOptionValidation");
+                lblErrorException.ForeColor = Color.Red;
+                return false;
+            }
+            else if (rblPrintOption1.Checked && string.IsNullOrEmpty(txtPrintOption1.Text))
+            {
+                lblErrorException.Text = Localize("DefaultCardValidation");
+                lblErrorException.ForeColor = Color.Red;
+                return false;
+            }
+            else if (rblPrintOption1.Checked && txtPrintOption1.Text == "0")
+            {
+                lblErrorException.Text = Localize("DefaultCardZeroValidation");
+                lblErrorException.ForeColor = Color.Red;
+                return false;
             }
             if (!string.IsNullOrEmpty(txtMaxCards.Text) && !string.IsNullOrEmpty(txtPrintOption1.Text) && Convert.ToInt32(txtMaxCards.Text) < Convert.ToInt32(txtPrintOption1.Text))
             {
