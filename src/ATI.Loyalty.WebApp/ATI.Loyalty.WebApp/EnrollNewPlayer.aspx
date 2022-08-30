@@ -47,7 +47,7 @@
         }
 
         function printcardEnroll(printQty) {
-            ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "]");
+            ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "] [" + document.getElementById('<%= hdnUserName.ClientID%>').value + "]");
             setTimeout(function () { window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value); }, 5000);
         }
 
@@ -303,6 +303,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="YPos" Value="0" runat="server" />
             <asp:HiddenField runat="server" ID="hdnCurrentElement" />
             <asp:HiddenField ID="hdnPanelEdit" Value="" runat="server"></asp:HiddenField>
+            <asp:HiddenField ID="hdnUserName" Value="" runat="server"></asp:HiddenField>
 
             <asp:HiddenField ID="duplicateFirstName" ClientIDMode="Static" Value="" runat="server" />
             <asp:HiddenField ID="duplicateLastName" ClientIDMode="Static" Value="" runat="server" />

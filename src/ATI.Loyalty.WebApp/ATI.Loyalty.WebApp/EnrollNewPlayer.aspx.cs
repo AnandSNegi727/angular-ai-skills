@@ -622,6 +622,7 @@ namespace ATI.Loyalty.WebApp
                 if (Session[USERSESSIONDATA] != null)
                 {
                     _objSessionInfoPage = (SessionInfo)Session[USERSESSIONDATA];
+                    hdnUserName.Value = _objSessionInfoPage.LoginName;
                 }
                 if (Session["PlayerID"] != null)
                 {
