@@ -135,7 +135,7 @@
                         </div>
 
                         <div id="divdbTripGraph">
-                            <div style="overflow: auto; max-height:510px;" id="tdTripsTheGraph">
+                            <div style="overflow: auto; max-height: 510px;" id="tdTripsTheGraph">
                                 <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
                                     <thead>
                                         <tr>
@@ -179,9 +179,12 @@
                                         <tr class="pl-rating">
                                             <td scope="col" class="tblheader">
                                                 <div class="text-center">
+                                                    <% if (CheckBreakDownDataPointEnabled())
+                                                        {%>
                                                     <span class="pr5" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                         <i id="iPrimaryPoint" class="fa fa-chevron-circle-right text-info"></i>
                                                     </span>
+                                                    <%} %>
                                                     <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)" onclick="goToTripRating('<%:playerTrip.TripNumber %>')"><%: playerTrip.TripNumber %></a>
                                                 </div>
                                             </td>
@@ -268,6 +271,7 @@
             </div>
         </div>
         <asp:HiddenField ID="hdnSelectedTripNumber" ClientIDMode="Static" runat="server" />
+        <asp:HiddenField ID="hdnIsBreakDownEnabled" ClientIDMode="Static" runat="server" />
         <asp:LinkButton ID="lnkBtnTripNumber" ClientIDMode="Static" runat="server" OnClick="NavigateToTripRating" CssClass="displayNone"></asp:LinkButton>
     </ContentTemplate>
 </asp:UpdatePanel>
@@ -401,7 +405,6 @@
     // Getting called after page postback
     Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
     function EndRequestHandler(sender, args) {
-
         $('#ddldbTripsDateRange').on('change', function () {
             if ($(this).val() == 10) {
                 $('#divdbTripsCustomDate').show();
@@ -409,8 +412,8 @@
             else {
                 $('#divdbTripsCustomDate').hide();
             }
-
         });
+
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
                 expandChart(true);
@@ -419,8 +422,6 @@
                 expandChart(false);
             }
         });
-
-
 
         if ($('#ddldbTripsDateRange').val() == 'custom') {
             $('#divdbTripsCustomDate').show();
@@ -431,16 +432,19 @@
     }
 
     function togglePlayerRatings(sender, tripNumber) {
-        var element = $(sender).parent().find('i')[0];
-        if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
-            $(element).removeClass("fa fa-chevron-circle-down text-info");
-            $(element).addClass("fa fa-chevron-circle-right text-info");
+        var isBreakDownEnabled = $('#hdnIsBreakDownEnabled').val() == 'True' ? true : false;
+        if (isBreakDownEnabled) {
+            var element = $(sender).parent().find('i')[0];
+            if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
+                $(element).removeClass("fa fa-chevron-circle-down text-info");
+                $(element).addClass("fa fa-chevron-circle-right text-info");
+            }
+            else {
+                $(element).removeClass("fa fa-chevron-circle-right text-info");
+                $(element).addClass("fa fa-chevron-circle-down text-info");
+            }
+            $('.plrating-' + tripNumber).toggle();
         }
-        else {
-            $(element).removeClass("fa fa-chevron-circle-right text-info");
-            $(element).addClass("fa fa-chevron-circle-down text-info");
-        }
-        $('.plrating-' + tripNumber).toggle();
     }
 
     function goToTripRating(tripNumber) {

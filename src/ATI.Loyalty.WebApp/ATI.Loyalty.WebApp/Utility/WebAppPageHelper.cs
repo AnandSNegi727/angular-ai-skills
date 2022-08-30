@@ -344,6 +344,25 @@ namespace ATI.Loyalty.WebApp.Utils
                 }
             });
 
+            dataPointsAndRatingMappings.Add(TripDataPointsConstants.TIME_PLAYED, new List<RatingType>
+            {
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Tables),
+                    RatingTypeName = RatingTypesEnum.Tables.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Slots),
+                    RatingTypeName = RatingTypesEnum.Slots.ToString()
+                },
+                new RatingType
+                {
+                    RatingTypeID = Convert.ToInt64(RatingTypesEnum.Poker),
+                    RatingTypeName = RatingTypesEnum.Poker.ToString()
+                }
+            });
+
             return dataPointsAndRatingMappings;
 
         }
