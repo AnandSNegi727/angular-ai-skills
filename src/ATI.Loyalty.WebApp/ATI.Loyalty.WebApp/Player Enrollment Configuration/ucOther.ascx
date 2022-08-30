@@ -104,7 +104,7 @@
 
         <div class="row form-group">
             <div class="col-12 col-md-12">
-                <asp:CheckBox runat="server" ID="chkEnablePrintCard" Text="<%$Resources:EnablePrintCard%>" />
+                <asp:Label  runat="server" CssClass="font-weight-bold" Text="<%$Resources:PrintCard%>" ></asp:Label>                    
             </div>
         </div>
 
