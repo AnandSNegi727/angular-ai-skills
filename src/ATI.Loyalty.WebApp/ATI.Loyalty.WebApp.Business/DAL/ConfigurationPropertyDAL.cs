@@ -445,7 +445,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                                                    Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
                                                    String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
-            bool ret = false;            
+            bool ret = true;            
             errorMessage = string.Empty;
             try
             {
