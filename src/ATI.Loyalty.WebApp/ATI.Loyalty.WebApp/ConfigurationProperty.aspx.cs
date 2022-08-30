@@ -751,29 +751,35 @@ namespace ATI.Loyalty.WebApp
             string promoMethodSelected = MapPromoMethodDisplayToValue(ddPromoMethod.SelectedValue);
             if (IsPromoMethodValid(promoMethodSelected))
             {
+                string errorMessage = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
                 ConfigurationPropertyManager configManager = new ConfigurationPropertyManager();
                 long propID = Convert.ToInt64(txtID.Text);
 
                 if (Localize(PROPERTY_ADDED).Equals(saveStatus))
-                {
-                    int result = configManager.AddConfigurationProperty(propID, txtPropertyName.Text, txtPropertyDescription.Text, ddlRegion.SelectedItem.Text,
+                {                    
+                    bool result = configManager.AddConfigurationProperty(propID, txtPropertyName.Text, txtPropertyDescription.Text, ddlRegion.SelectedItem.Text,
                                     chkCalcTierPoints.Checked, chkCalcComps.Checked, chkCalcPoints.Checked, chkIncludeFreePlay.Checked,
                                     ddlTimeZone.SelectedValue, txtTimeZoneDiff.Text,
                                     String.Empty, chkActive.Checked.ToString(), DateTime.Now, objSessionInfo.LoginName,
                                     chkDaylightSavingEnabled.Checked, chkCompOnDAP.Checked, chkCompXchEnabled.Checked, txtCompXchLevel.Text, chkCompXchContributeForeign.Checked,
                                     txtZip.Text, null, chkDiscComp.Checked, txtPropCode.Text, txtCorpProp.Text, txtCorpPropMsg.Text, null,
                                     chkChildProperty.Checked, Convert.ToInt64(dropDownListParentProperty.SelectedValue), txtboxOasisCasinoCode.Text,
-                                    promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked);
-                    if (result == 0)
+                                    promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked, out errorMessage);
+                    if (result)
                     {
                         configManager.UpdateExclusionPropertyGroup(propID, chkActive.Checked, objSessionInfo.LoginName);
+                        lblMessage.Text = Localize(PROPERTY_ADDED);
+                        lblMessage.ForeColor = System.Drawing.Color.Green;
+                        this.SearchProperty();
+                        lstProperty.SelectedValue = propID.ToString();
+                        this.DisplayProperty(propID);
+                        btnSave.Visible = objGroupPermission.EDITPROPCONFIG;                        
                     }
-                    lblMessage.Text = Localize(PROPERTY_ADDED);
-                    lblMessage.ForeColor = System.Drawing.Color.Green;
-                    this.SearchProperty();
-                    lstProperty.SelectedValue = propID.ToString();
-                    this.DisplayProperty(propID);
-                    btnSave.Visible = objGroupPermission.EDITPROPCONFIG;
+                    else
+                    {
+                        lblMessage.Text = errorMessage;
+                        lblMessage.ForeColor = System.Drawing.Color.Red;
+                    }                    
                 }
                 else
                 {
@@ -784,14 +790,19 @@ namespace ATI.Loyalty.WebApp
                             chkDaylightSavingEnabled.Checked, chkCompOnDAP.Checked, chkCompXchEnabled.Checked, txtCompXchLevel.Text, chkCompXchContributeForeign.Checked,
                             txtZip.Text, null, chkDiscComp.Checked, txtPropCode.Text, txtCorpProp.Text, txtCorpPropMsg.Text, null,
                             chkChildProperty.Checked, Convert.ToInt64(dropDownListParentProperty.SelectedValue), txtboxOasisCasinoCode.Text,
-                            promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked);
+                            promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked, out errorMessage);
                     if (result)
                     {
                         configManager.UpdateExclusionPropertyGroup(propID, chkActive.Checked, objSessionInfo.LoginName);
+                        lblMessage.Text = Localize(PROPERTY_UPDATED);
+                        lblMessage.ForeColor = System.Drawing.Color.Green;
+                        currentSavedPromoMethod = promoMethodSelected;
                     }
-                    lblMessage.Text = Localize(PROPERTY_UPDATED);
-                    lblMessage.ForeColor = System.Drawing.Color.Green;
-                    currentSavedPromoMethod = promoMethodSelected;
+                    else
+                    {
+                        lblMessage.Text = errorMessage;
+                        lblMessage.ForeColor = System.Drawing.Color.Red;                        
+                    }                    
                 }
                 lnkDeleteProperty.Visible = chkActive.Checked;
             }
