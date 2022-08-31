@@ -21,6 +21,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
     {
         string LoyaltyDBConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
+        private const int DuplicatePropertyNameErrorCode = 90067;
+
         #region New Get/Ins/Upd/Del
         /// <summary>
         /// Gets the configuration property details.
@@ -386,7 +388,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             catch (SqlException ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-                if (ex.Number.Equals(90067))
+                if (ex.Number.Equals(DuplicatePropertyNameErrorCode))
                 {
                     errorMessage = ex.Message;
                 }                
@@ -503,7 +505,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             catch (SqlException ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-                if (ex.Number.Equals(90067))
+                if (ex.Number.Equals(DuplicatePropertyNameErrorCode))
                 {
                     errorMessage = ex.Message;
                 }
