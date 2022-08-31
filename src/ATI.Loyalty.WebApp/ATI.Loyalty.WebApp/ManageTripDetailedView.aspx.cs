@@ -293,7 +293,8 @@ namespace ATI.Loyalty.WebApp
                 || x.RatingTypeName == AppConstants.ManTableRatingType
                 || x.RatingTypeName == AppConstants.CardSpendRatingType
                 || x.RatingTypeName == AppConstants.VoidTableRatingType                
-                || x.RatingTypeName == AppConstants.OtherRatingType);
+                || x.RatingTypeName == AppConstants.OtherRatingType
+                || x.RatingTypeName == AppConstants.Parimutuel);
 
                 ddlRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)
