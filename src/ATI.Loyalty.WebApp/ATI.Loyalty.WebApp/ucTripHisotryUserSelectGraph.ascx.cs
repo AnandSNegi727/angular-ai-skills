@@ -243,12 +243,12 @@ namespace ATI.Loyalty.WebApp
                 if (RatingTypes == null || RatingTypes.Count == 0)
                 {
                     List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                    ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
-                    || x.RatingTypeName == AppConstants.ManTableRatingType
-                    || x.RatingTypeName == AppConstants.CardSpendRatingType
-                    || x.RatingTypeName == AppConstants.VoidTableRatingType
-                    || x.RatingTypeName == AppConstants.OtherRatingType
-                   || x.RatingTypeName == AppConstants.Parimutuel);
+                    ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType
+                   , AppConstants.ManTableRatingType
+                   , AppConstants.CardSpendRatingType
+                   , AppConstants.VoidTableRatingType
+                   , AppConstants.OtherRatingType
+                   , AppConstants.Parimutuel));
 
                     RatingTypes = ratingTypes;
                 }
