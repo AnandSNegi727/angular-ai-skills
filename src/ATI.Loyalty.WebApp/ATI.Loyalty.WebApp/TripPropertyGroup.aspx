@@ -138,7 +138,7 @@
 
                                                         <div class="col-5 col-md-5">
                                                             <asp:TextBox ID="txtPropertyGroupsInclude" onkeyup="SearchMechanism('PropertyGroupsIncluded')" onsearch="SearchMechanism('PropertyGroupsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
-                                                                runat="server" placeholder="Search"></asp:TextBox>
+                                                                runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstPropertyGroupsInclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                     </div>

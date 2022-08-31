@@ -55,7 +55,7 @@
                                 <div class="row form-group">
 
                                     <div class="col-3" runat="server" id="divTripTypeSearch">
-                                        <asp:TextBox ID="txtTripTypeSearch" onkeyup="SearchMechanism('TripTypeSearch')" onsearch="SearchMechanism('TripTypeSearch')" TextMode="Search" runat="server" placeholder="Search"
+                                        <asp:TextBox ID="txtTripTypeSearch" onkeyup="SearchMechanism('TripTypeSearch')" onsearch="SearchMechanism('TripTypeSearch')" TextMode="Search" runat="server" placeholder="<%$Resources:SEARCH %>"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
                                         <asp:ListBox ID="lstTripTypeSearch" OnSelectedIndexChanged="lstTripTypeSearch_SelectedIndexChanged" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                             Style="height: 92%; border-top: none;"></asp:ListBox>
