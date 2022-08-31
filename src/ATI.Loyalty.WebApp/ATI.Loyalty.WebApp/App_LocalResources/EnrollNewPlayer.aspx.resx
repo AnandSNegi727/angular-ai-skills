@@ -126,4 +126,7 @@
   <data name="NOLIMIT" xml:space="preserve">
     <value>No Limit</value>
   </data>
+  <data name="NUMBER_CARDS_PRINT_HEADERMESSAGE" xml:space="preserve">
+    <value>Enter the number of cards to print and click OK</value>
+  </data>
 </root>
