@@ -176,6 +176,7 @@ namespace ATI.Loyalty.WebApp
 
                 BindPropertyGroup();
                 BindRatingTypes();
+                SelectAllRatingAndProperties();
             }
         }
 
@@ -246,6 +247,9 @@ namespace ATI.Loyalty.WebApp
                     divPlayerChart.Visible = false;
                     divTripSummary.Visible = false;
                     SearchTripsAndTripRatings();
+                    BindPropertyGroup();
+                    BindRatingTypes();
+                    SelectAllRatingAndProperties();
                     break;
                 case "btnActivityCharts":
                     btnActivityCharts.AddCssClass("active");
@@ -305,11 +309,6 @@ namespace ATI.Loyalty.WebApp
 
         private void BindAllDataForTripRatings(bool isSearch = false)
         {
-            if (!isSearch)
-            {
-                BindPropertyGroup();
-                BindRatingTypes();
-            }
             BindTripDetailCard(isSearch);
             BindTripRatingCards(isSearch);
             ResetTripRatingControls(isSearch);
@@ -562,7 +561,7 @@ namespace ATI.Loyalty.WebApp
             if (string.IsNullOrEmpty(txtFromDate.Text))
             {
                 if (!string.IsNullOrEmpty(txtToDate.Text))
-                ratingSearchOption.FromDate = SqlDateTime.MinValue.Value;
+                    ratingSearchOption.FromDate = SqlDateTime.MinValue.Value;
                 else
                     ratingSearchOption.FromDate = null;
             }
@@ -619,8 +618,6 @@ namespace ATI.Loyalty.WebApp
                     foreach (ListItem item in ddlPropertyGroup.Items)
                     {
                         //Select all property default
-                        item.Selected = true;
-
                         if (item.Value != "-1")
                         {
                             List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
@@ -645,11 +642,12 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
-                || x.RatingTypeName == AppConstants.ManTableRatingType
-                || x.RatingTypeName == AppConstants.CardSpendRatingType
-                || x.RatingTypeName == AppConstants.VoidTableRatingType
-                || x.RatingTypeName == AppConstants.OtherRatingType);
+                ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType
+                , AppConstants.Parimutuel
+                , AppConstants.ManTableRatingType
+                , AppConstants.CardSpendRatingType
+                , AppConstants.VoidTableRatingType
+                , AppConstants.OtherRatingType));
 
                 ddlRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)
@@ -658,11 +656,6 @@ namespace ATI.Loyalty.WebApp
                     ddlRatingType.DataTextField = "RatingTypeName";
                     ddlRatingType.DataValueField = "RatingTypeID";
                     ddlRatingType.DataBind();
-
-                    foreach (ListItem rating in ddlRatingType.Items)
-                    {
-                        rating.Selected = true;
-                    }
                 }
             }
             catch (Exception ex)
@@ -671,6 +664,17 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private void SelectAllRatingAndProperties()
+        {
+            foreach (ListItem property in ddlPropertyGroup.Items)
+            {
+                property.Selected = true;
+            }
+            foreach (ListItem rating in ddlRatingType.Items)
+            {
+                rating.Selected = true;
+            }
+        }
         private List<Property> GetAllSelectedPropertyIds()
         {
             List<Property> selectedProperties = new List<Property>();
