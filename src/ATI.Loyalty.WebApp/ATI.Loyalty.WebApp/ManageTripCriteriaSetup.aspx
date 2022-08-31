@@ -27,7 +27,7 @@
                                             <asp:ListItem Text="<%$Resources:Global, Active%>" Value="Active" Selected="true" ></asp:ListItem>
                                             <asp:ListItem Text="<%$Resources:Global, InActive%>" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
-                                        <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="Search"
+                                        <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="<%$Resources:SEARCH %>"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
                                         <asp:ListBox ID="lstTrips" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                             Style="height: 92%; border-top: none;" OnSelectedIndexChanged="lstTrips_SelectedIndexChanged"></asp:ListBox>
@@ -72,7 +72,7 @@
                                                     <asp:Panel ID="pnlState" runat="server" CssClass="row">
                                                         <div class="col-5 col-md-5">                                                            
                                                             <asp:TextBox ID="txtStateNotIncluded" TextMode="Search" CssClass="form-control form-control-sm"
-                                                                MaxLength="80" runat="server" onsearch="SearchMechanism('StateNotIncluded')" onkeyup="SearchMechanism('StateNotIncluded')" placeholder="Search"></asp:TextBox>
+                                                                MaxLength="80" runat="server" onsearch="SearchMechanism('StateNotIncluded')" onkeyup="SearchMechanism('StateNotIncluded')" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstStateNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" OnSelectedIndexChanged="lstStateNotIncluded_SelectedIndexChanged" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                         </div>
 
@@ -90,7 +90,7 @@
 
                                                         <div class="col-5 col-md-5">                                                            
                                                             <asp:TextBox ID="txtStateIncluded" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
-                                                                runat="server" onsearch="SearchMechanism('StateIncluded')" onkeyup="SearchMechanism('StateIncluded')" placeholder="Search"></asp:TextBox>
+                                                                runat="server" onsearch="SearchMechanism('StateIncluded')" onkeyup="SearchMechanism('StateIncluded')" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstStateIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                     </asp:Panel>
@@ -103,7 +103,7 @@
                                                     <asp:Panel ID="pnlCity" runat="server" CssClass="row">
                                                         <div class="col-5 col-md-5">                                                           
                                                             <asp:TextBox ID="txtCityNotIncluded" TextMode="Search" CssClass="form-control form-control-sm"
-                                                                MaxLength="80" onsearch="SearchMechanism('CityNotIncluded')" onkeyup="SearchMechanism('CityNotIncluded')" runat="server" placeholder="Search"></asp:TextBox>
+                                                                MaxLength="80" onsearch="SearchMechanism('CityNotIncluded')" onkeyup="SearchMechanism('CityNotIncluded')" runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstCityNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                         </div>
 
@@ -131,7 +131,7 @@
 
                                                         <div class="col-5 col-md-5">                                                           
                                                             <asp:TextBox ID="txtCityIncluded" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
-                                                                runat="server" onsearch="SearchMechanism('CityIncluded')" onkeyup="SearchMechanism('CityIncluded')" placeholder="Search"></asp:TextBox>
+                                                                runat="server" onsearch="SearchMechanism('CityIncluded')" onkeyup="SearchMechanism('CityIncluded')" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstCityIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>                                                      
 

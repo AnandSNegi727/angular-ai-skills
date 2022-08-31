@@ -44,7 +44,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Trip Definition</h3>
+                    <h3 class="card-title"><%= Localize("MANAGE_TRIP_DEFINITION") %></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -137,8 +137,8 @@
                                                         </div>
 
                                                         <div class="col-5 col-md-5">
-                                                            <asp:TextBox ID="txtPropertyGroupsInclude" onkeyup="SearchMechanism('PropertyGroupsIncluded')" onsearch="SearchMechanism('PropertyGroupsIncluded')" TextMode="<%$Resources:SEARCH %>" CssClass="form-control form-control-sm" MaxLength="80"
-                                                                runat="server" placeholder="Search"></asp:TextBox>
+                                                            <asp:TextBox ID="txtPropertyGroupsInclude" onkeyup="SearchMechanism('PropertyGroupsIncluded')" onsearch="SearchMechanism('PropertyGroupsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
+                                                                runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstPropertyGroupsInclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                     </div>
@@ -150,8 +150,8 @@
                                                 </asp:Panel>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global, Save %>" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>
                                     </div>
