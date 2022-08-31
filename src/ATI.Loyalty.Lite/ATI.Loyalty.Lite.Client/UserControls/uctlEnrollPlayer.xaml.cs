@@ -2972,17 +2972,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         case EnrollmentDefaultEnums.AccountType:
                             if (enrollmentDefault.Active)
                             {
-                                int index = 0;
-                                List<EnrollmentType> item = (List<EnrollmentType>)EnrollmentTypeComboBox.ItemsSource;
-                                foreach (var itr in item)
+                                List<EnrollmentType> enrollmentTypes = (List<EnrollmentType>)EnrollmentTypeComboBox.ItemsSource;
+                                EnrollmentType selectedValue = (from en in enrollmentTypes
+                                                                where en.AccountTypeMasterID == enrollmentDefault.EnrollmentDefaultValue && en.IsEnrollmentDefault
+                                                                select en)?.FirstOrDefault();
+
+                                if (selectedValue == null)
                                 {
-                                    if ((itr.EnrollmentTypeMasterId == enrollmentDefault.EnrollmentDefaultValue
-                                        && itr.IsEnrollmentDefault) || itr.EnrollmentTypeMasterId == enrollmentDefault.EnrollmentDefaultValue)
-                                    {
-                                        EnrollmentTypeComboBox.SelectedIndex = index;
-                                        break;
-                                    }
-                                    index++;
+                                    selectedValue = (from r in enrollmentTypes
+                                                     where r.AccountTypeMasterID == enrollmentDefault.EnrollmentDefaultValue
+                                                     select r).FirstOrDefault();
+
+                                }
+
+                                if (selectedValue != null)
+                                {
+                                    EnrollmentTypeComboBox.SelectedValue = selectedValue.EnrollmentTypeID;
+                                    EnrollmentTypeComboBox_SelectionChanged(null, null);
                                 }
                             }
                             break;
