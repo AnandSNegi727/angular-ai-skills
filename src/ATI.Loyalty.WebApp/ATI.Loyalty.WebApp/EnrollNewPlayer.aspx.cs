@@ -1124,16 +1124,17 @@ namespace ATI.Loyalty.WebApp
                     #region Show Print Card PopUp
 
                     ResetPopupPanel();
-                    wdwNotification.Header.CaptionText = NOTIFICATION;
-                    wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                     if (OtherCriterias.PromptDefault)
                     {
                         txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
                     }
                     hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
                     lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0)? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
-                    pnlPrintcard.Visible = true;
                     btnNUmberOfCard.Enabled = true;
+
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('"+ NOTIFICATION + "');", true);
+                    updPnlPrintCard.Update();
                     #endregion
                 }
             }
@@ -2327,7 +2328,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                pnlPrintcard.Visible = btnNo.Visible = btnYes.Visible = btnOk.Visible = dlMessingField.Visible = lblMissingMessage.Visible = pnlCancelNotify.Visible = pnlDuplicate.Visible = lblNotifyMessage.Visible = pnlViewPatron.Visible = false;
+                btnNo.Visible = btnYes.Visible = btnOk.Visible = dlMessingField.Visible = lblMissingMessage.Visible = pnlCancelNotify.Visible = pnlDuplicate.Visible = lblNotifyMessage.Visible = pnlViewPatron.Visible = false;
             }
             catch (Exception ex)
             {
@@ -3949,27 +3950,27 @@ namespace ATI.Loyalty.WebApp
                         hidplayer.Value = UniversalPlayerId;
                         hdnPlayer.Value = PlayerId.ToString();
 
+                        wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                         if (hdnAction.Value == ENROLLPRINT)
                         {
                             #region Show Print Card PopUp
 
                             ResetPopupPanel();
-                            wdwNotification.Header.CaptionText = NOTIFICATION;
                             if (OtherCriterias.PromptDefault)
                             {
                                 txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
                             }
                             hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
                             lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0) ? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
-                            pnlPrintcard.Visible = true;
                             btnNUmberOfCard.Enabled = true;
 
+                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('" + NOTIFICATION + "');", true);
+                            updPnlPrintCard.Update();
                             #endregion
                         }
                         else
                         {
                             string externalPlayerID = string.Empty;
-                            wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                             Response.Redirect(PLAYERDASHBOARD +
                                                    StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out externalPlayerID) + AMP_PLAYERID +
                                                    PlayerId, false);
