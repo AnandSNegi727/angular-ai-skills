@@ -159,7 +159,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Trip Definition</h3>
+                    <h3 class="card-title"><%=Localize("ManageTripDefinition")%></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -181,22 +181,22 @@
                                             <div class="card-body">
                                                 <div class="row form-group">
                                                     <div class="col-4 col-md-4">
-                                                        <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                                                        <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:Property%>'></asp:Label>
                                                         <asp:ListBox ID="ddlPropertyGroup" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                                                     </div>
                                                     <div class="col-4 col-md-4">
-                                                        <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                                                        <asp:Label ID="lblRatingType" runat="server" Text='<%$Resources:RatingType%>'></asp:Label>
                                                         <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                                                     </div>
                                                 </div>
 
                                                 <div class="row form-group">
                                                     <div class="col-4 col-md-4">
-                                                        <asp:Label ID="lblDateRange" runat="server" Text="Date Range"></asp:Label>
+                                                        <asp:Label ID="lblDateRange" runat="server" Text='<%$Resources:DateRange%>'></asp:Label>
                                                         <asp:DropDownList ID="ddlDateRange" OnSelectedIndexChanged="ddlDateRange_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                     </div>
                                                     <div id="dvDteRnge" runat="server" visible="false" class="col-4 col-md-4">
-                                                        <asp:Label ID="lblDateRangeInpt" runat="server" Text="Date Range Input"></asp:Label>
+                                                        <asp:Label ID="lblDateRangeInpt" runat="server" Text='<%$Resources:DateRangeInput%>'></asp:Label>
                                                         <asp:TextBox ID="txtDateRngInput" MaxLength="3" CssClass="numeric form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
                                                 </div>
@@ -205,18 +205,18 @@
                                                     <div class="col-12 col-md-12 col-sm-12">
                                                         <div class="row pt-2">
                                                             <div class="col0 col-md0 ml-2">
-                                                                <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
+                                                                <asp:Label ID="lblTripData" runat="server" Text='<%$Resources:TripData%>' Font-Bold="true"></asp:Label>
                                                             </div>                                                            
                                                         </div>
 
                                                         <div class="row">
                                                             <div class="col-4 col-md-4">
-                                                                <asp:Label ID="lblDoNotDisplay" runat="server" Text="Do Not Display"></asp:Label>
+                                                                <asp:Label ID="lblDoNotDisplay" runat="server" Text='<%$Resources:DoNotDisplay%>'>></asp:Label>
                                                             </div>
                                                             <div class="col-1 col-md-1">
                                                             </div>
                                                             <div class="col-5 col-md-5">
-                                                                <asp:Label ID="lblDisplay" runat="server" Text="Display"></asp:Label>
+                                                                <asp:Label ID="lblDisplay" runat="server" Text='<%$Resources:Display%>'></asp:Label>
                                                             </div>
                                                         </div>
 
@@ -275,8 +275,8 @@
                                                 </div>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                                <asp:Button ID="btnCancel" runat="server" Text='<%$Resources:Cancel%>' CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnSave" runat="server" Text='<%$Resources:Save%>' ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             </div>
                                         </div>
                                     </div>
