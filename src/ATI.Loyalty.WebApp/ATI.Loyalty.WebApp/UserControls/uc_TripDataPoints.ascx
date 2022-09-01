@@ -46,23 +46,23 @@
                     <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
                 </div>  
                 <div class="col-10 col-md-10 text-muted text-sm"  >
-                    <span runat="server" id="spnMaxAllowed" style="color: cornflowerblue; font-style:italic">(Max Allowed: 12)</span>
+                    <span runat="server" id="spnMaxAllowed" style="color: cornflowerblue; font-style:italic"> (<%=Localize("MAX_TRIP_DATA_ALLOWED")%>) </span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-4 col-md-4">
-                    <asp:Label ID="lblDoNotDisplay" runat="server" Text="Do Not Display"></asp:Label>
+                    <asp:Label ID="lblDoNotDisplay" runat="server" Text="<%$Resources:DO_NOT_DISPLAY%>"></asp:Label>
                 </div>
                 <div class="col-2 col-md-2">
                 </div>
                 <div class="col-5 col-md-5">
-                    <asp:Label ID="lblDisplay" runat="server" Text="Display"></asp:Label>
+                    <asp:Label ID="lblDisplay" runat="server" Text="<%$Resources:DISPLAY%>"></asp:Label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-4 col-md-4">
                     <asp:TextBox ID="txtDoNotDisplay" TextMode="Search" CssClass="form-control form-control-sm"
-                        MaxLength="80" runat="server" onsearch="SearchMechanism('TripViewsNotIncluded')" onkeyup="SearchMechanism('TripViewsNotIncluded')" placeholder="Search"></asp:TextBox>
+                        MaxLength="80" runat="server" onsearch="SearchMechanism('TripViewsNotIncluded')" onkeyup="SearchMechanism('TripViewsNotIncluded')" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                     <asp:ListBox ID="lstDoNotDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                 </div>
                 <div class="col-2 col-md-2 pt-4">
@@ -88,7 +88,7 @@
                 </div>
                 <div class="col-4 col-md-4">
                     <asp:TextBox ID="txtDisplay" onsearch="SearchMechanism('TripViewsIncluded')" onkeyup="SearchMechanism('TripViewsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
-                        runat="server" placeholder="Search"></asp:TextBox>
+                        runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                     <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                 </div>
                 <div class="col-2 col-md-2">

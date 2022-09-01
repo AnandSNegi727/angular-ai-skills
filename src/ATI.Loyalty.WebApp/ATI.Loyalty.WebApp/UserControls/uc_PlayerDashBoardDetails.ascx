@@ -662,7 +662,7 @@
                                                                                                 continue;
                                                                                             }
                                                                                             var bucketViewDisplay = bucketView.Name;
-                                                                                            if (bucketView.Name.Length > 70)
+                                                                                            if (bucketView.Name != null && bucketView.Name.Length > 70)
                                                                                             {
                                                                                                 bucketViewDisplay = bucketView.Name.Substring(0, 70) + "...";
                                                                                             }
