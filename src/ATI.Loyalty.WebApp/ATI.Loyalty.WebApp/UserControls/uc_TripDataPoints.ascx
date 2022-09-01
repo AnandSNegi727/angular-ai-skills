@@ -43,7 +43,7 @@
         <div>
             <div class="row pt-2">
                 <div class="col0 col-md0 ml-2">
-                    <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
+                    <asp:Label ID="lblTripData" runat="server" Text="<%$Resources:TRIP_DATA%>" Font-Bold="true"></asp:Label>
                 </div>  
                 <div class="col-10 col-md-10 text-muted text-sm"  >
                     <span runat="server" id="spnMaxAllowed" style="color: cornflowerblue; font-style:italic"> (<%=Localize("MAX_TRIP_DATA_ALLOWED")%>) </span>
