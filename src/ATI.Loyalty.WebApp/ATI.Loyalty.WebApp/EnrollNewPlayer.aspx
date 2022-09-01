@@ -766,7 +766,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             </div>
 
             <div id="divPrintCard" class="modal fade">
-                <div class="modal-dialog">
+                <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header  bg-info">
                             <h4 class="modal-title"></h4>
