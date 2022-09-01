@@ -421,7 +421,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string displayName = $"{bucketViewName} {postfix}";
             if (displayName.Length > 20)
             {
-                displayName = $"{displayName.Substring(0, 20)}...";
+                displayName = $"{displayName.Substring(0, 17)}...";
             }
             return displayName;
         }
