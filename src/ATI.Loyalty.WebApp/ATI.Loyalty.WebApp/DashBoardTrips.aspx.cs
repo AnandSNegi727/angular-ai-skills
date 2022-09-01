@@ -246,10 +246,10 @@ namespace ATI.Loyalty.WebApp
                     dvTripPlayerRatings.Visible = true;
                     divPlayerChart.Visible = false;
                     divTripSummary.Visible = false;
-                    SearchTripsAndTripRatings();
                     BindPropertyGroup();
                     BindRatingTypes();
                     SelectAllRatingAndProperties();
+                    SearchTripsAndTripRatings();
                     break;
                 case "btnActivityCharts":
                     btnActivityCharts.AddCssClass("active");
@@ -508,6 +508,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                dvPaging.Visible = false;
             }
         }
 

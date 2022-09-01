@@ -117,6 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="ErrMsg" xml:space="preserve">
+    <value>No trip ratings data exist for the player for the selected filters.</value>
+  </data>
+  <data name="ErrorMsg" xml:space="preserve">
+    <value>No trip ratings data exist for the player.</value>
+  </data>
+  <data name="FromDate" xml:space="preserve">
+    <value>From Date</value>
+  </data>
   <data name="LBL_RATING_ID" xml:space="preserve">
     <value>Rating ID</value>
   </data>
@@ -135,7 +147,31 @@
   <data name="LINK_PLAYER_TRIP_SUMMARY" xml:space="preserve">
     <value>Trip Summary</value>
   </data>
+  <data name="Property" xml:space="preserve">
+    <value>Property</value>
+  </data>
   <data name="RATING_TYPE" xml:space="preserve">
     <value>Rating Type</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="Todate" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="TotalProperties" xml:space="preserve">
+    <value>Total Properties</value>
+  </data>
+  <data name="TotalTrips" xml:space="preserve">
+    <value>Total Trips</value>
+  </data>
+  <data name="TripDetails" xml:space="preserve">
+    <value>Trip Details</value>
+  </data>
+  <data name="TripRatings" xml:space="preserve">
+    <value>Trip Ratings</value>
   </data>
 </root>

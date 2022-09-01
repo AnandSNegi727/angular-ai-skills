@@ -117,8 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
   <data name="DataPoint_IsValidMsg" xml:space="preserve">
     <value>Please select at least one data point.</value>
+  </data>
+  <data name="DateRange" xml:space="preserve">
+    <value>Date Range</value>
+  </data>
+  <data name="DateRangeInput" xml:space="preserve">
+    <value>Date Range Input</value>
   </data>
   <data name="DateRange_NotAllowZero" xml:space="preserve">
     <value>Date Range Input should be greater than 0</value>
@@ -129,8 +138,17 @@
   <data name="DayRange_IsValidMsg" xml:space="preserve">
     <value>Date Range Input allowed : 1-550.</value>
   </data>
+  <data name="Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="DoNotDisplay" xml:space="preserve">
+    <value>Do Not Display</value>
+  </data>
   <data name="Error_InSaving" xml:space="preserve">
     <value>Some error occured.Please check log for more details.</value>
+  </data>
+  <data name="ManageTripDefinition" xml:space="preserve">
+    <value>Manage Trip Definition</value>
   </data>
   <data name="MonthRange_IsValidMsg" xml:space="preserve">
     <value>Date Range Input allowed : 1-18.</value>
@@ -138,11 +156,23 @@
   <data name="NoChangeTo_Save" xml:space="preserve">
     <value>There are no changes to save.</value>
   </data>
+  <data name="Property" xml:space="preserve">
+    <value>Property</value>
+  </data>
   <data name="Property_ValidationMsg" xml:space="preserve">
     <value>Please select at least one property.</value>
   </data>
+  <data name="RatingType" xml:space="preserve">
+    <value>Rating Type</value>
+  </data>
   <data name="Rating_ValidationMsg" xml:space="preserve">
     <value>Please select at least one rating type.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="TripData" xml:space="preserve">
+    <value>Trip Data</value>
   </data>
   <data name="TripSaved" xml:space="preserve">
     <value>Trip Detailed View saved successfully.</value>
