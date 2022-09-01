@@ -416,6 +416,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             return formattedAmount;
         }
 
+        protected string GetBucketViewDisplayName(string bucketViewName, string postfix)
+        {
+            string displayName = $"{bucketViewName} {postfix}";
+            if (displayName.Length > 20)
+            {
+                displayName = $"{displayName.Substring(0, 17)}...";
+            }
+            return displayName;
+        }
+
+
         #endregion
 
         #region // Private Methods
@@ -489,10 +500,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (RatingTypes.IsNullOrEmpty())
                 {
                     List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                    ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType, 
-                                                                    AppConstants.ManTableRatingType, 
-                                                                    AppConstants.CardSpendRatingType, 
-                                                                    AppConstants.VoidTableRatingType, 
+                    ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType,
+                                                                    AppConstants.ManTableRatingType,
+                                                                    AppConstants.CardSpendRatingType,
+                                                                    AppConstants.VoidTableRatingType,
                                                                     AppConstants.OtherRatingType,
                                                                     AppConstants.Parimutuel));
                     RatingTypes = ratingTypes;
@@ -1011,7 +1022,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddlPaging.DataValueField = "Key";
                 ddlPaging.DataTextField = "Value";
                 ddlPaging.DataBind();
-                ddlPaging.Items.Insert(0, "Go To Page");
+                ddlPaging.Items.Insert(0,  Localize("GO_TO_PAGE"));
             }
         }
 
