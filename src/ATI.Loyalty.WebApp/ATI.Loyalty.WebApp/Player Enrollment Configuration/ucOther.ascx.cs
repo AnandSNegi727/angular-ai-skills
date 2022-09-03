@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Web;
 using System.Web.UI;
+using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.UserControls;
@@ -47,13 +49,20 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                 BindProperty();
                 BindAddressType();
                 BindOtherCriteria();
+                //Bind Max Card Controls
+                ConfigurationBLL configBll = new ConfigurationBLL();
+                UC_X_Config configEnableMaxCard = configBll.LoadConfigurationByName(ConfigSectionNames.ENABLEMAXCARD);
+                if (configEnableMaxCard != null && configEnableMaxCard.ConfigValue1.Equals(GlobalConstants.No, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    txtMaxCards.Visible = false;
+                    chkNoLimit.Visible = false;
+                }
             }
         }
 
         #endregion
 
         #region USer defined functions
-
         private void ResetControl()
         {
             chkDefaultOptIn.Checked = false;
