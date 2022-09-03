@@ -166,7 +166,7 @@ namespace ATI.Loyalty.WebApp
                 lblPlayerPhoneMessage.Text = PHONE_NUMBER_TOO_SHORT;
                 return;
             }
-            if (txtTelephoneNumber.Text.Length > 13)
+            if (txtTelephoneNumber.Text.Length > 14)
             {
                 lblPlayerPhoneMessage.Text = PHONE_NUMBER_TOO_LONG;
                 return;
