@@ -56,6 +56,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                 {
                     txtMaxCards.Visible = false;
                     chkNoLimit.Visible = false;
+                    lblMaxActiveCards.Visible = false;
                 }
             }
         }

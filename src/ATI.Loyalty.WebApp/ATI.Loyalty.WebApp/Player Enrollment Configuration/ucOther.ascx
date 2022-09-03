@@ -110,7 +110,7 @@
 
         <div class="row form-group ml-3">
             <div class="col-6 col-md-6">
-                <%= Localize("MaximumActiveCards") %>
+                <asp:Label  runat="server" ID="lblMaxActiveCards" Text="<%$Resources:MaximumActiveCards%>" ></asp:Label>                                    
             </div>
             <div class="col-4 col-md-4">
                 <asp:TextBox ID="txtMaxCards" runat="server" CssClass="form-control form-control-sm numeric" MaxLength="9" onblur="return validateCardCount();"></asp:TextBox>
