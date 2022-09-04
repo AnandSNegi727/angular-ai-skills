@@ -477,6 +477,7 @@ namespace ATI.Loyalty.WebApp
                         btnAdd.Enabled = false;
                     }
                     btnEdit.Enabled = false;
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     break;
                 case "lnkEmailAddress":
                 case "btnEmailAddress":
@@ -1067,7 +1068,36 @@ namespace ATI.Loyalty.WebApp
             {
                 _objSessionInfoPage = (SessionInfo)Session["UserSessionData"];
             }
-            if (pnlEmailAddress.Visible && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            if (pnlPhysical.Visible && wdgPhysicalAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgPhysicalAddress.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                long id = Convert.ToInt64(onekey[0].ToString());
+
+                if (IsAnyOtherPreferred(id,GlobalConstants.ADDRESS))
+                {
+                    SetMessage(Localize("ADDRESS_PREFERRED_VALIDATION"), false);                    
+                }
+                else
+                {
+                    EnrollmentDAL.DeleteAddress(new PlayerAddress
+                    {
+                        ID = id,
+                        Active = false,
+                        sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
+                        userId = _objSessionInfoPage.LoginName,
+                        authorizerID = null
+                    });
+                    SetMessage(Localize("ADDRESS_DEL_MSG"), true);
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnEdit.Enabled = false;
+                    SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
+                }
+            }
+            else if (pnlEmailAddress.Visible && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = WdgEmailAddress.Behaviors.Selection.SelectedRows[0];
                 var onekey = one.DataKey;
@@ -1235,7 +1265,19 @@ namespace ATI.Loyalty.WebApp
         private bool IsAnyOtherPreferred(long playerTypeID, string inputType)
         {
             bool result = false;
-            if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
+            if (inputType.Equals(GlobalConstants.ADDRESS, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
+                if (lstPlayerAddressCI.Count > 0)
+                {
+                    lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
+                    if (lstPlayerAddressCI.Count == 1)
+                    {
+                        result = true;
+                    }
+                }
+            }
+            else if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)Session["CIEmailList"];
                 if (lstPlayerEmailCI.Count > 0)
@@ -1248,7 +1290,6 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             else if (inputType.Equals(PHONE, StringComparison.InvariantCultureIgnoreCase))
-
             {
                 List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)Session["CIPhoneList"];
                 if (lstPlayerPhoneCI.Count > 0)

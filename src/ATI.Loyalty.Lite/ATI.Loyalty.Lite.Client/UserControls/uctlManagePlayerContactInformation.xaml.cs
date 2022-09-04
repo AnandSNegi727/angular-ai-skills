@@ -1081,7 +1081,33 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ConfirmBox.Visibility = Visibility.Hidden;
 
-                if (stkpnlEmail.Visibility == Visibility.Visible)
+                if (stkpnlPhysical.Visibility == Visibility.Visible)
+                {
+                    PlayerAddress Address = (PlayerAddress)this.AddressxamGrid.ActiveItem;
+                    if (Address != null)
+                    {
+                        PlayerAddress ide = new PlayerAddress();
+                        List<PlayerAddress> objPlayerAddress = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
+                        ide.ID = Address.ID;
+                        ide.Active = false;
+                        ide.Source = ClientManager.Source;
+                        ide.PropertyId = ClientManager.PropertyID;
+                        ide.UserID = ClientManager.LogedInUser;
+                        ide.AuthorizerID = null;
+                        ide.TransactionDate = DateTime.Now;
+                        if (objPlayerAddress.Count == 1)
+                        {
+                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.ADDRESS_PREFERRED_VALIDATION;
+                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
+                        }
+                        else
+                        {
+                            clientmanager.DeleteAddress(ide);
+                            bindPlayerAddress();
+                        }
+                    }
+                }
+                else if (stkpnlEmail.Visibility == Visibility.Visible)
                 {
                     PlayerEmail Email = (PlayerEmail)this.EmailxamGrid.ActiveItem;
                     if (Email != null)
