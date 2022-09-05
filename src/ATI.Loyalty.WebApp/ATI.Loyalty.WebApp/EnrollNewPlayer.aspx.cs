@@ -1119,7 +1119,7 @@ namespace ATI.Loyalty.WebApp
                 //hdnAction is used to decide on which screen to return after clicking on No button
                 // on cancel enrollment popup.
                 hdnAction.Value = ENROLLPRINT;
-                if (Enroll() && OtherCriterias.EnablePrintCard)
+                if (Enroll())
                 {
                     #region Show Print Card PopUp
 
