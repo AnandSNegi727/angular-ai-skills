@@ -47,7 +47,7 @@
         }
 
         function printcardEnroll(printQty) {
-            ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "]");
+            ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "] [" + document.getElementById('<%= hdnUserName.ClientID%>').value + "]");
             setTimeout(function () { window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value); }, 5000);
         }
 
@@ -303,6 +303,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="YPos" Value="0" runat="server" />
             <asp:HiddenField runat="server" ID="hdnCurrentElement" />
             <asp:HiddenField ID="hdnPanelEdit" Value="" runat="server"></asp:HiddenField>
+            <asp:HiddenField ID="hdnUserName" Value="" runat="server"></asp:HiddenField>
 
             <asp:HiddenField ID="duplicateFirstName" ClientIDMode="Static" Value="" runat="server" />
             <asp:HiddenField ID="duplicateLastName" ClientIDMode="Static" Value="" runat="server" />
@@ -562,27 +563,6 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         Text="Yes" OnClick="btnYes_Click" />
                                 </div>
                             </asp:Panel>
-                            <asp:Panel ID="pnlPrintcard" runat="server">
-                                <div style="margin-top: 100px; height: 230px;">
-                                    <div class="clear" style="text-align: center">
-                                        <asp:Label ID="lblNumberOfCard" runat="server" CssClass="clear" Style="font-weight: bold"
-                                            Text="Enter the number of cards to print and click OK"></asp:Label><br />
-                                        <br />
-                                        <asp:TextBox ID="txtNumberOfCard" runat="server" CssClass="numeric" Width="10%" MaxLength="9"
-                                            Style="text-align: center" onblur="return validateCardCount();"></asp:TextBox>
-                                        <br />
-                                        <asp:Label ID="lblMaxNumberOfCard" runat="server" CssClass="clear" Text="Maximum[#]"
-                                            Style="font-weight: 400"></asp:Label>
-                                        <br /><br />
-                                        <asp:Label ID="lblMaxCardPrintException" runat="server" ForeColor="Red"></asp:Label>
-                                        <asp:HiddenField ID="hdnMaxCardCount" runat="server"/> 
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <asp:Button runat="server" ID="btnNUmberOfCard" CssClass="btn btn-sm btn-info"
-                                        Style="margin-right: 10px;" Text="OK" OnClick="btnNUmberOfCard_Click" />
-                                </div>
-                            </asp:Panel>
                         </Template>
                     </ContentPane>
                     <Header CaptionText="Notification" Height="40px">
@@ -785,8 +765,59 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 </div>
             </div>
 
+            <div id="divPrintCard" class="modal fade">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header  bg-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+
+                        <asp:UpdatePanel runat="server" ID="updPnlPrintCard" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="modal-body p-2">
+                                    <div class="row form-group">
+                                        <div class="col col-md text-center">
+                                            <asp:Label ID="lblNumberOfCard" runat="server" CssClass="clear font-weight-bold" Text="<%$ Resources: NUMBER_CARDS_PRINT_HEADERMESSAGE %>"></asp:Label>
+                                        </div>
+                                    </div>
+                                    <div class="row form-group">
+                                        <div class="col col-md text-center">
+                                            <asp:TextBox ID="txtNumberOfCard" runat="server" CssClass="numeric" Width="15%" MaxLength="9" Style="text-align: center" onblur="return validateCardCount();"></asp:TextBox>
+                                        </div>
+                                    </div>
+
+                                    <div class="row form-group">
+                                        <div class="col col-md text-center">
+                                            <asp:Label ID="lblMaxNumberOfCard" runat="server" CssClass="clear " Text="" Style="font-weight: 400"></asp:Label>
+                                        </div>
+                                    </div>
+
+                                    <div class="row form-group">
+                                        <div class="col col-md text-center">
+                                            <asp:Label ID="lblMaxCardPrintException" runat="server" ForeColor="Red"></asp:Label>
+                    <asp:HiddenField ID="hdnMaxCardCount" runat="server"/> 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer text-right">
+                                    <asp:Button runat="server" ID="btnNUmberOfCard" CssClass="btn btn-sm btn-info"
+                                        Text="OK" OnClick="btnNUmberOfCard_Click" />
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </div>
 
             <script type="text/ecmascript">
+                function ShowPrintCardPopup(title) {
+                    $("#divPrintCard .modal-title").html(title);
+                    $("#divPrintCard").modal({ backdrop: 'static', keyboard: false });
+                }
+
                 //Hide Progress Bar
                 function StopProgressBar() {
                     document.getElementById('dvProgressBar').style.display = "none";

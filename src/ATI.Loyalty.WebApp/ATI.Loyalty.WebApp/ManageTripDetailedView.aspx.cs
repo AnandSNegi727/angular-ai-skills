@@ -289,11 +289,12 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
-                || x.RatingTypeName == AppConstants.ManTableRatingType
-                || x.RatingTypeName == AppConstants.CardSpendRatingType
-                || x.RatingTypeName == AppConstants.VoidTableRatingType                
-                || x.RatingTypeName == AppConstants.OtherRatingType);
+                ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType
+                , AppConstants.ManTableRatingType
+                , AppConstants.CardSpendRatingType
+                , AppConstants.VoidTableRatingType
+                , AppConstants.OtherRatingType
+                , AppConstants.Parimutuel));
 
                 ddlRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)
@@ -505,7 +506,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ClearSearchBoxAndMsg();
                 if (isAdd)// means if you add items to the right box
-                {                    
+                {
                     for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
                     {
                         if (lstDtaPntNotIncluded.Items[i].Selected)
@@ -542,7 +543,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ClearSearchBoxAndMsg();
                 if (isAddAll)// means if you add ALL items to the right box
-                {                    
+                {
                     for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
                     {
                         lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);

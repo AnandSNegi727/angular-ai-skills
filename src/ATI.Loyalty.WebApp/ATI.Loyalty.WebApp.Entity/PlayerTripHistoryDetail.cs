@@ -21,6 +21,8 @@ namespace ATI.Loyalty.WebApp.Entity
 
         public string RatingTypeName { get; set; }
 
+        public long? RatingTypeID { get; set; }
+
         public string NumberOfDays { get; set; }
 
         public string Theo { get; set; }

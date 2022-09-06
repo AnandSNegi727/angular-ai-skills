@@ -440,7 +440,9 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             catch (Exception ex)
-            { }
+            {
+                ErrorLoggerDAL.ErrorLog("TryParseHttpResponseExceptionMessage", "ManageTripDefinition", ex.Message);
+            }
             return ParseSucess;
         }
         protected void imgAddOne_Command(object sender, CommandEventArgs e)

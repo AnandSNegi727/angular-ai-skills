@@ -153,6 +153,9 @@
   <data name="INCLUDE" xml:space="preserve">
     <value>Include</value>
   </data>
+  <data name="MANAGE_TRIP_DEFINITION" xml:space="preserve">
+    <value>Manage Trip Definition</value>
+  </data>
   <data name="NO_CHANGES_TO_SAVE" xml:space="preserve">
     <value>There are no changes to save.</value>
   </data>

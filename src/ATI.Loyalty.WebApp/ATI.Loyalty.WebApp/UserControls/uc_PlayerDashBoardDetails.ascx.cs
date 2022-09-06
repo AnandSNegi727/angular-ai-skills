@@ -359,6 +359,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string TIER_SUMMARY_PAGE_NAME = "ViewTierInformation_Popup";
         private const string TIER_SUMMARY_POPUP_HEIGHT = "400px";
         private const string POPUP_HEIGHT = "300px";
+        protected const int MAX_BUCKETVIEW_NAME = 67;
+        protected const int MAX_BUCKETVIEW_NAME_LENGTH = 70;
         #endregion
 
         private List<BucketViewInfo> BucketViewCollection => GetBucketViewInfo();

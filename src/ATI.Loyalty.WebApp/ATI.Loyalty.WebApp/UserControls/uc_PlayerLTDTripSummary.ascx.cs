@@ -298,7 +298,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             TotalProperties = ltdTripHistory.TripDetails.GroupBy(l => l.PropertyID).Count(),
                             StartDate = ltdTripHistory.TripDetails.Min(x => x.StartDate).ToShortDateString(),
                             EndDate = ltdTripHistory.TripDetails.Max(x => x.EndDate).ToShortDateString(),
-                            DaysPlayed = ltdTripHistory.TripDetails.Sum(x => x.DaysPlayed),
+                            DaysPlayed = ltdTripHistory.TripDetails.GroupBy(t => t.Trip).Sum(x => x.FirstOrDefault().DaysPlayed),
                             TheoWin = FormatUtility.GetFormattedAmount(ltdTripHistory.TripDetails.Sum(x => x.TheoWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
                             ActualWin = FormatUtility.GetFormattedAmount(ltdTripHistory.TripDetails.Sum(x => x.ActualWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
                             Profitability = FormatUtility.GetFormattedAmount(profitability, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
@@ -335,7 +335,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             PropertyCode = propCode,
                             StartDate = trip.StartDate.ToShortDateString(),
                             EndDate = trip.EndDate.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : trip.EndDate.ToShortDateString(),
-                            DaysPlayed = trip.DaysPlayed,
+                            DaysPlayed = GetNumberOfDays(tripGroup.ToList()),
                             TheoWin = FormatUtility.GetFormattedAmount(tripGroup.Sum(t => t.TheoWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
                             ActualWin = FormatUtility.GetFormattedAmount(tripGroup.Sum(t => t.ActualWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
                             IsOfferRedmdNegtve = trip.OffersRedeemed < 0,
@@ -416,9 +416,27 @@ namespace ATI.Loyalty.WebApp.UserControls
             return formattedAmount;
         }
 
+        protected string GetBucketViewDisplayName(string bucketViewName, string postfix)
+        {
+            string displayName = $"{bucketViewName} {postfix}";
+            if (displayName.Length > 20)
+            {
+                displayName = $"{displayName.Substring(0, 17)}...";
+            }
+            return displayName;
+        }
+
+
         #endregion
 
         #region // Private Methods
+
+        private int GetNumberOfDays(List<PlayerLTDTripDetail> tripDetail)
+        {
+            var numberOfDays = tripDetail.FirstOrDefault(t => t.DaysPlayed != 0)?.DaysPlayed ?? 0;
+            return numberOfDays;
+        }
+
 
         private (string, string) GetProperty(List<PlayerLTDTripDetail> tripDetails)
         {
@@ -482,7 +500,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (RatingTypes.IsNullOrEmpty())
                 {
                     List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                    ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType, AppConstants.ManTableRatingType, AppConstants.CardSpendRatingType, AppConstants.VoidTableRatingType, AppConstants.OtherRatingType));
+                    ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType,
+                                                                    AppConstants.ManTableRatingType,
+                                                                    AppConstants.CardSpendRatingType,
+                                                                    AppConstants.VoidTableRatingType,
+                                                                    AppConstants.OtherRatingType,
+                                                                    AppConstants.Parimutuel));
                     RatingTypes = ratingTypes;
                 }
 
@@ -999,7 +1022,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddlPaging.DataValueField = "Key";
                 ddlPaging.DataTextField = "Value";
                 ddlPaging.DataBind();
-                ddlPaging.Items.Insert(0, "Go To Page");
+                ddlPaging.Items.Insert(0,  Localize("GO_TO_PAGE"));
             }
         }
 

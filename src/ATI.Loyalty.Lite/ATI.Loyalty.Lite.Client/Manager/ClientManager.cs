@@ -7045,6 +7045,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                         Limited = Convert.ToBoolean(row["Limited"]),
                         Temporary = Convert.ToBoolean(row["Temporary"]),
                         PropertyId = Convert.ToInt64(row["PropertyID"]),
+                        AccountTypeMasterID = Convert.ToInt64(row["AccountTypeMasterID"]),
                         IsEnrollmentDefault = Convert.ToBoolean(row[GlobalConstants.IS_ENROLLMENT_DEFAULT])
                     });
                 }

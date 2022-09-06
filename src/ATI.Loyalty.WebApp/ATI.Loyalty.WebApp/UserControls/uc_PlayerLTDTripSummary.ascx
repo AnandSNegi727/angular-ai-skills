@@ -61,6 +61,10 @@
     .txtTripPeriodValue {
         padding: 0.25rem 0.25rem !important;
     }
+    .table td, .table th {
+        padding-left: 0.1rem !important;
+        padding-right: 0.1rem !important;
+    }
 </style>
 
 <asp:HiddenField ID="hidTripNumber" runat="server" Value="0" />
@@ -118,14 +122,14 @@
             <div class="col-3 col-md-3">
                 <div class="card card-info">
                     <div class="card-header">
-                        <h3 class="card-title">Trip History Details</h3>
+                        <h3 class="card-title"><%= Localize("TRIP_HISTORY_DETAILS") %></h3>
                         <div class="card-tools displayNone">
                             <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                 <i class="fas fa-expand"></i>
                             </button>
                         </div>
                     </div>
-                    <div class="card-body bal-body">
+                    <div class="card-body bal-body" style="max-height: 530px; overflow-y: scroll;">
                         <div class="row">
                             <div class="col col-md">
                                 <% if (_totalTripDetails != null)
@@ -193,14 +197,14 @@
                                                     if (buckets.CompRedeemed < 0)
                                                     {%>
                                         <tr>
-                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"><%: buckets.BucketViewDisplayName + " Redeemed" %></td>
+                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"> <%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Redeemed")%> </td>
                                             <td style="color: red"><%: GetFormatedString(buckets.CurrencySymbol, buckets.CompRedeemed) %></td>
                                         </tr>
                                         <%}
                                             else
                                             {%>
                                         <tr>
-                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"><%: buckets.BucketViewDisplayName + " Redeemed" %></td>
+                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"><%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Redeemed")%> </td>
                                             <td><%: (buckets.CurrencySymbol + buckets.CompRedeemed).ToString() %></td>
                                         </tr>
                                         <%}
@@ -213,7 +217,7 @@
                                         <%if (buckets.PointEarned < 0)
                                             {%>
                                         <tr>
-                                            <td title="<%: buckets.BucketViewDisplayName + " Earned" %>" class="nv-link"><%: buckets.BucketViewDisplayName + " Earned" %></td>
+                                            <td title="<%: buckets.BucketViewDisplayName + " Earned" %>" class="nv-link"><%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Earned")%> </td>
                                             <td style="color: red"><%: GetFormatedString(buckets.CurrencySymbol, buckets.PointEarned) %></td>
                                         </tr>
                                         <%}
@@ -221,7 +225,7 @@
                                             {   %>
 
                                         <tr>
-                                            <td title="<%: buckets.BucketViewDisplayName + " Earned" %>" class="nv-link"><%: buckets.BucketViewDisplayName + " Earned" %></td>
+                                            <td title="<%: buckets.BucketViewDisplayName + " Earned" %>" class="nv-link"><%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Earned")%></td>
                                             <td><%: (buckets.CurrencySymbol + buckets.PointEarned).ToString() %></td>
                                         </tr>
                                         <%  }
@@ -236,7 +240,7 @@
                                             {%>
 
                                         <tr>
-                                            <td title="<%: UniPromoBucketViewName + " Adjusted" %>" class="nv-link"><%: UniPromoBucketViewName + " Adjusted" %></td>
+                                            <td title="<%: UniPromoBucketViewName + " Adjusted" %>" class="nv-link"><%: GetBucketViewDisplayName(UniPromoBucketViewName, "Adjusted")%> </td>
                                             <td style="color: red;"><%: _totalTripDetails.PromoAdjusted %></td>
                                         </tr>
 
@@ -245,7 +249,7 @@
                                             { %>
 
                                         <tr>
-                                            <td title="<%: UniPromoBucketViewName + " Adjusted" %>" class="nv-link"><%: UniPromoBucketViewName + " Adjusted" %></td>
+                                            <td title="<%: UniPromoBucketViewName + " Adjusted" %>" class="nv-link"><%: GetBucketViewDisplayName(UniPromoBucketViewName, "Adjusted")%></td>
                                             <td><%: _totalTripDetails.PromoAdjusted %></td>
                                         </tr>
                                         <%}
@@ -255,7 +259,7 @@
                                             { %>
 
                                         <tr>
-                                            <td title="<%: UniPromoBucketViewName + " Used" %>" class="nv-link"><%: UniPromoBucketViewName + " Used"%></td>
+                                            <td title="<%: UniPromoBucketViewName + " Used" %>" class="nv-link"><%: GetBucketViewDisplayName(UniPromoBucketViewName, "Used")%></td>
                                             <td style="color: red;"><%: _totalTripDetails.PromoBalanceUsed %></td>
                                         </tr>
 
@@ -264,7 +268,7 @@
                                             { %>
 
                                         <tr>
-                                            <td title="<%: UniPromoBucketViewName + " Used" %>" class="nv-link"><%: UniPromoBucketViewName + " Used"%></td>
+                                            <td title="<%: UniPromoBucketViewName + " Used" %>" class="nv-link"><%: GetBucketViewDisplayName(UniPromoBucketViewName, "Used")%> </td>
                                             <td><%: _totalTripDetails.PromoBalanceUsed %></td>
                                         </tr>
 
@@ -275,7 +279,7 @@
                                             { %>
 
                                         <tr>
-                                            <td title="<%: TierPointBucketViewName + " Earned" %>" class="nv-link"><%: TierPointBucketViewName + " Earned" %></td>
+                                            <td title="<%: TierPointBucketViewName + " Earned" %>" class="nv-link"><%: GetBucketViewDisplayName(TierPointBucketViewName, "Earned")%></td>
                                             <td style="color: red;"><%: _totalTripDetails.TierPoints %></td>
                                         </tr>
                                         <%}
@@ -283,7 +287,7 @@
                                             { %>
 
                                         <tr>
-                                            <td title="<%: TierPointBucketViewName + " Earned" %>" class="nv-link"><%: TierPointBucketViewName + " Earned" %></td>
+                                            <td title="<%: TierPointBucketViewName + " Earned" %>" class="nv-link"><%: GetBucketViewDisplayName(TierPointBucketViewName, "Earned")%></td>
                                             <td><%: _totalTripDetails.TierPoints %></td>
                                         </tr>
 
@@ -341,7 +345,7 @@
                     <div class="col-12 col-md-12">
                         <div class="card card-info">
                             <div class="card-header">
-                                <h3 class="card-title">Trip History</h3>
+                                <h3 class="card-title"><%= Localize("TRIP_HISTORY") %> </h3>
                             </div>
                             <div class="card-body balinfo">
                                 <% if (_filteredTripHistory != null)
@@ -740,14 +744,14 @@
                             <div class="card-footer text-right">
                                 <div id="dvPaging" runat="server" visible="true" class="btn-group btn-group-toggle" data-toggle="buttons">
                                     <label id="lblFrstTrp" runat="server" class="btn paging-active paging-btn">
-                                        <asp:LinkButton ID="btnFirstTrp" runat="server" AutoPostBack="true" OnClick="btnFirstTrp_Click">First</asp:LinkButton>
+                                        <asp:LinkButton ID="btnFirstTrp" runat="server" AutoPostBack="true" OnClick="btnFirstTrp_Click" Text="<%$Resources:FIRST %>"></asp:LinkButton>
                                     </label>
                                     <label id="lblNxtTrp" runat="server" class="btn paging-bg">
                                         <asp:DropDownList runat="server" ID="ddlPaging" Style="width: 120px!important" OnSelectedIndexChanged="ddlPaging_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm searchable">
                                         </asp:DropDownList>
                                     </label>
                                     <label id="lblLstTrp" runat="server" class="btn paging-bg paging-btn">
-                                        <asp:LinkButton ID="btnLstTrp" runat="server" AutoPostBack="true" OnClick="btnLstTrp_Click">Last</asp:LinkButton>
+                                        <asp:LinkButton ID="btnLstTrp" runat="server" AutoPostBack="true" OnClick="btnLstTrp_Click" Text="<%$Resources:LAST %>"></asp:LinkButton>
                                     </label>
                                 </div>
                             </div>
