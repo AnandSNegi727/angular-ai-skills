@@ -307,7 +307,7 @@ namespace ATI.Loyalty.WebApp
             return formattedAmount;
         }
 
-        private void BindAllDataForTripRatings(bool isMaxTripNumber, bool isSearch = false)
+        private void BindAllDataForTripRatings(bool isMaxTripNumber, bool isSearch)
         {
             BindTripDetailCard(isMaxTripNumber, isSearch);
             BindTripRatingCards(isMaxTripNumber, isSearch);
