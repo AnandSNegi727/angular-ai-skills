@@ -47,29 +47,33 @@
 
 
     function validateCardCount() {
-        var maxCardValue = document.getElementById("<%= txtMaxCards.ClientID %>").value;
-        var printCardValue = document.getElementById("<%= txtPrintOption1.ClientID %>").value;
-        var lblError = document.getElementById("<%= lblErrorException.ClientID %>")
-        var checkBox = document.getElementById("<%= chkNoLimit.ClientID %>");
-        var rbtnPrintOption1 = document.getElementById("<%= rblPrintOption1.ClientID %>");
-        if (maxCardValue == "" && !checkBox.checked) {
-            lblError.innerHTML = "<%= Localize("MaxActiveCardValidation") %>";
-            lblError.style.color = "red";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
-        }
-        else if (maxCardValue == "0" && !checkBox.checked) {
-            lblError.innerHTML = "<%= Localize("MaxCardZeroValidation") %>";
-            lblError.style.color = "red";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
-        }
-        else if (maxCardValue != "" && printCardValue != "" && rbtnPrintOption1.checked && parseInt(maxCardValue) < parseInt(printCardValue)) {
-            lblError.innerHTML = "<%= Localize("MaxAndDefaultCardValidation") %>";
-            lblError.style.color = "red";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
-        }
-        else {
-            lblError.innerHTML = "";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = false;
+
+        var maxCardText = document.getElementById("<%= txtMaxCards.ClientID %>");
+        if (maxCardText != null) {            
+            var maxCardValue = document.getElementById("<%= txtMaxCards.ClientID %>").value;
+            var printCardValue = document.getElementById("<%= txtPrintOption1.ClientID %>").value;
+            var lblError = document.getElementById("<%= lblErrorException.ClientID %>")
+            var checkBox = document.getElementById("<%= chkNoLimit.ClientID %>");
+            var rbtnPrintOption1 = document.getElementById("<%= rblPrintOption1.ClientID %>");
+            if (maxCardValue == "" && !checkBox.checked) {
+                lblError.innerHTML = "<%= Localize("MaxActiveCardValidation") %>";
+                lblError.style.color = "red";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+            }
+            else if (maxCardValue == "0" && !checkBox.checked) {
+                lblError.innerHTML = "<%= Localize("MaxCardZeroValidation") %>";
+                lblError.style.color = "red";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+            }
+            else if (maxCardValue != "" && printCardValue != "" && rbtnPrintOption1.checked && parseInt(maxCardValue) < parseInt(printCardValue)) {
+                lblError.innerHTML = "<%= Localize("MaxAndDefaultCardValidation") %>";
+                lblError.style.color = "red";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+            }
+            else {
+                lblError.innerHTML = "";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = false;
+            }
         }
     }
 

@@ -255,7 +255,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
                 lblErrorException.ForeColor = Color.Red;
                 return false;
             }
-            if (!string.IsNullOrEmpty(txtMaxCards.Text) && !string.IsNullOrEmpty(txtPrintOption1.Text) && Convert.ToInt32(txtMaxCards.Text) < Convert.ToInt32(txtPrintOption1.Text))
+            if (txtMaxCards.Visible && !string.IsNullOrEmpty(txtMaxCards.Text) && !string.IsNullOrEmpty(txtPrintOption1.Text) && Convert.ToInt32(txtMaxCards.Text) < Convert.ToInt32(txtPrintOption1.Text))
             {
                 lblErrorException.Text = Localize("MaxAndDefaultCardValidation");
                 lblErrorException.ForeColor = Color.Red;
