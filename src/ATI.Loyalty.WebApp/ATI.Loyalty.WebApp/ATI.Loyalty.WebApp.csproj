@@ -853,7 +853,6 @@
     <Content Include="Images\star.png" />
     <Content Include="JS\CODE39.js" />
     <Content Include="JS\JsBarcode.js" />
-    <Content Include="LimitCompsByTierOutlet.aspx" />
     <Content Include="ManageCompAccounting.aspx" />
     <Content Include="ManageEarnedExchange.aspx" />
     <Content Include="ManageExternalCampaigns.aspx" />
@@ -4439,13 +4438,6 @@
     </Compile>
     <Compile Include="IdExpiredPopup.aspx.designer.cs">
       <DependentUpon>IdExpiredPopup.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="LimitCompsByTierOutlet.aspx.cs">
-      <DependentUpon>LimitCompsByTierOutlet.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="LimitCompsByTierOutlet.aspx.designer.cs">
-      <DependentUpon>LimitCompsByTierOutlet.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageCompAccounting.aspx.cs">
       <DependentUpon>ManageCompAccounting.aspx</DependentUpon>
