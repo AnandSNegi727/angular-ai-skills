@@ -3,20 +3,19 @@ using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.UserControls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Web.UI.WebControls;
-using CommonShared = ATI.Loyalty.Common.Shared;
 
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class uc_TripDataPoints : System.Web.UI.UserControl
+    public partial class uc_TripDataPoints : BaseUserControl
     {
         public char TripDataPointType { get; set; }
 

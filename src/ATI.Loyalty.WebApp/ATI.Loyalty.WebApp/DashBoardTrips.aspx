@@ -124,12 +124,12 @@
                         </div>
 
                         <div class="col col-md">
-                           <span><%= Localize("LBL_RATING_ID") %></span>
+                           <span><%= Localize("LBL_RATING_ID")%></span>
                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" AutoPostBack="true" OnTextChanged="txtRatingId_TextChanged" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
-                            <span>From Date</span>
+                            <span><%= Localize("FromDate")%></span>
                             <div class="input-group date datePicker" id="FrmDate" data-target-input="nearest">
                                 <asp:TextBox ID="txtFromDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#FrmDate" />
                                 <div class="input-group-append" data-target="#FrmDate" data-toggle="datetimepicker">
@@ -138,7 +138,7 @@
                             </div>
                         </div>
                         <div class="col col-md">
-                            <span>To Date</span>
+                            <span><%= Localize("Todate")%></span>
                             <div class="input-group date datePicker" id="ToDate" data-target-input="nearest">
                                 <asp:TextBox ID="txtToDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#ToDate" />
                                 <div class="input-group-append" data-target="#ToDate" data-toggle="datetimepicker">
@@ -148,17 +148,17 @@
                         </div>
 
                         <div class="col col-md">
-                            <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                            <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:Property%>'></asp:Label>
                             <asp:ListBox ID="ddlPropertyGroup" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle  custom-select form-control-sm-width" Width="0%" />
                         </div>
 
                         <div class="col col-md">
-                            <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                            <asp:Label ID="lblRatingType" runat="server" Text='<%$Resources:RATING_TYPE%>'></asp:Label>
                             <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                         </div>
 
                         <div class="col-1 col-md-1 mt-3 pt-1">
-                            <asp:LinkButton runat="server" ID="lnkSearch" Text="Search" CssClass="btn btn-sm btn-info" OnClick="lnkSearch_Click"></asp:LinkButton>
+                            <asp:LinkButton runat="server" ID="lnkSearch" Text='<%$Resources:Search%>' CssClass="btn btn-sm btn-info" OnClick="lnkSearch_Click"></asp:LinkButton>
                         </div>
                     </div>
 
@@ -166,7 +166,7 @@
                         <div class="col-3 col-md-3">
                             <div class="card card-info">
                                 <div class="card-header">
-                                    <h3 class="card-title">Trip Details</h3>
+                                    <h3 class="card-title"><%= Localize("TripDetails")%></h3>
                                     <div class="card-tools displayNone">
                                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                             <i class="fas fa-expand"></i>
@@ -182,19 +182,19 @@
                                                     <% if (_tripCardDetails != null)
                                                         {%>
                                                       <tr>
-                                                        <td class="nv-link">Total Trips</td>
+                                                        <td class="nv-link"><%= Localize("TotalTrips")%></td>
                                                         <td><%: _tripCardDetails.FirstOrDefault().TotalNoOfTrips %></td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="nv-link">Total Properties</td>
+                                                        <td class="nv-link"><%= Localize("TotalProperties")%></td>
                                                         <td><%: _tripCardDetails.FirstOrDefault().TotalNoOfProperties %></td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="nv-link">Start Date</td>
+                                                        <td class="nv-link"><%= Localize("StartDate")%></td>
                                                         <td><%: _tripCardDetails.FirstOrDefault().TripStartDate.ToShortDateString() %></td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="nv-link">End Date</td>
+                                                        <td class="nv-link"><%= Localize("EndDate")%></td>
                                                         <td><%: _tripCardDetails.FirstOrDefault().TripEndDate.ToShortDateString() %></td>
                                                     </tr>
                                                     <%  foreach (var dataPoints in _tripCardDetails)
@@ -216,7 +216,7 @@
                                                         else
                                                         { %>
                                                     <tr>
-                                                        <td style="color: red;">No trip ratings data exist for the player.</td>
+                                                        <td style="color: red;"><%= Localize("ErrorMsg")%></td>
                                                     </tr>
                                                     <%}   %>
                                                 </tbody>
@@ -295,7 +295,7 @@
                                                 {%>
                                             <div class="row form-group">
                                                 <div class="col-12 col-md-12">
-                                                    <span style="color: red;">No trip ratings data exist for the player for the selected filters.</span>
+                                                    <span style="color: red;"><%= Localize("ErrMsg")%></span>
                                                 </div>
                                             </div>
                                             <%} %>

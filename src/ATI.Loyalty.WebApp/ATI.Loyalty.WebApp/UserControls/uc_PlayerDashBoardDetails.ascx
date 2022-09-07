@@ -662,9 +662,9 @@
                                                                                                 continue;
                                                                                             }
                                                                                             var bucketViewDisplay = bucketView.Name;
-                                                                                            if (bucketView.Name.Length > 70)
+                                                                                            if (!string.IsNullOrEmpty(bucketView.Name) && bucketView.Name.Length > MAX_BUCKETVIEW_NAME_LENGTH)
                                                                                             {
-                                                                                                bucketViewDisplay = bucketView.Name.Substring(0, 70) + "...";
+                                                                                                bucketViewDisplay = bucketView.Name.Substring(0, MAX_BUCKETVIEW_NAME) + "...";
                                                                                             }
                                                                                             var fontcolor = "";
                                                                                             if (bucketView.Balance.Contains("-"))

@@ -903,9 +903,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
                                 dateRow[0][columnHeader] =
                                     tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute ?
-                                    $"{GetFormatedDateTime(distinctTrips.Last().TripStartDTO)} - {GetFormatedDateTime(distinctTrips.First().TripEndDTO)}"
+                                    $"{GetFormatedDateTime(distinctTrips.Min(trip => trip.TripStartDTO))} - {GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO))}"
                                     : tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
-                                    $"{GetFormatedDateTime(distinctCurrentTrips.Last().TripStartDTO)} - {GetFormatedDateTime(distinctCurrentTrips.First().TripEndDTO)}"
+                                    $"{GetFormatedDateTime(distinctCurrentTrips.Min(trip => trip.TripStartDTO))} - {GetFormatedDateTime(distinctCurrentTrips.Max(trip => trip.TripEndDTO))}"
                                     : $"{GetFormatedPropertyDateTime(fromDate)} - {GetFormatedPropertyDateTime(toDate)}";
 
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTrips}'");

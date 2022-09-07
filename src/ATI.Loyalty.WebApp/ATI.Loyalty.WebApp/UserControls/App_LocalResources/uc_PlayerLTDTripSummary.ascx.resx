@@ -197,5 +197,14 @@
   </data>
   <data name="SELECT_RATING_TYPE" xml:space="preserve">
     <value>----Select Rating Type----</value>
+  </data> 
+	<data name="TRIP_HISTORY_DETAILS" xml:space="preserve">
+    <value>Trip History Details</value>
+  </data>	
+  <data name="TRIP_HISTORY" xml:space="preserve">
+    <value>Trip History</value>
+  </data>
+  <data name="GO_TO_PAGE" xml:space="preserve">
+    <value>Go To Page</value>
   </data>
 </root>

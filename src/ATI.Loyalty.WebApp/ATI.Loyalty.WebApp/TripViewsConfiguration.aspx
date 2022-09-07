@@ -19,7 +19,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Trip Definition</h3>
+                    <h3 class="card-title"><%=Localize("MANAGETRIPDEFINITIONS")%></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -60,8 +60,8 @@
                                                 </div>
                                             </asp:Panel>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="window.location.reload(true)"/>
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global,CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClientClick="window.location.reload(true)"/>
+                                                <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global,SAVE %>" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>
                                     </div>
