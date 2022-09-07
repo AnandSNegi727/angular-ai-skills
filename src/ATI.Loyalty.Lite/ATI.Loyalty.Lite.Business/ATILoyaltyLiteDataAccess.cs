@@ -14926,8 +14926,7 @@ namespace ATI.Loyalty.Lite.Business
                         otherCriteria.EnrollmentOtherCriteriaID = DataParser.GetSafeLong(reader,
                             "EnrollmentOtherCriteriaID", 0);
                         otherCriteria.EnableContactPreference = DataParser.GetSafeBool(reader, "EnableContactPreference",
-                            false);
-                        otherCriteria.EnablePrintCard = DataParser.GetSafeBool(reader, "EnablePrintCard", false);
+                            false);                        
                         otherCriteria.PromptDefault = DataParser.GetSafeBool(reader, "PromptDefault", false);
                         otherCriteria.DefaultCount = DataParser.GetSafeInt(reader, "DefaultCount", 0);
                         otherCriteria.PromptUserDefined = DataParser.GetSafeBool(reader, "PromptUserDefined", false);
