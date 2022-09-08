@@ -1095,16 +1095,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.UserID = ClientManager.LogedInUser;
                         ide.AuthorizerID = null;
                         ide.TransactionDate = DateTime.Now;
-                        if (objPlayerAddress.Count == 1)
-                        {
-                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.ADDRESS_PREFERRED_VALIDATION;
-                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
-                        }
-                        else
-                        {
-                            clientmanager.DeleteAddress(ide);
-                            bindPlayerAddress();
-                        }
+                        clientmanager.DeleteAddress(ide);
+                        bindPlayerAddress();
                     }
                 }
                 else if (stkpnlEmail.Visibility == Visibility.Visible)
@@ -1121,16 +1113,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.UserID = ClientManager.LogedInUser;
                         ide.AuthorizerID = null;
                         ide.TransactionDate = DateTime.Now;
-                        if (objPlayerEmail.Count == 1)
-                        {
-                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.EMAIL_PREFERRED_VALIDATION;
-                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
-                        }
-                        else
-                        {
-                            clientmanager.DeleteEmail(ide);
-                            bindPlayerEmail();
-                        }
+
+                        clientmanager.DeleteEmail(ide);
+                        bindPlayerEmail();
                     }
                 }
                 else if (stkpnlPhone.Visibility == Visibility.Visible)
@@ -1147,16 +1132,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.UserID = ClientManager.LogedInUser;
                         ide.AuthorizerId = null;
                         ide.TransactionDate = DateTime.Now;
-                        if (objPlayerPhone.Count == 1)
-                        {
-                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.PHONE_PREFERRED_VALIDATION;
-                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
-                        }
-                        else
-                        {
-                            clientmanager.DeletePhone(ide);
-                            bindPlayerPhone();
-                        }
+
+                        clientmanager.DeletePhone(ide);
+                        bindPlayerPhone();
                     }
                 }
                 else if (stkpnlSocial.Visibility == Visibility.Visible)
@@ -1168,17 +1146,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         List<ContactSocial> objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
                         ide.PlayerSocialID = social.PlayerSocialID;
                         ide.Status = false;
-                        
-                        if (objPlayerSocial.Count == 1)
-                        {
-                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.SOCIAL_PREFERRED_VALIDATION;
-                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
-                        }
-                        else
-                        {
-                            clientmanager.DeleteSocial(ide);
-                            bindPlayerSocial();
-                        }
+
+                        clientmanager.DeleteSocial(ide);
+                        bindPlayerSocial();
                     }
                 }
                 else if (stkpnlSMS.Visibility == Visibility.Visible)
@@ -1191,16 +1161,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.PlayerSMSID = sms.PlayerSMSID;
                         ide.Status = false;
 
-                        if (objPlayerSMS.Count == 1)
-                        {
-                            lblMessage.Content = ATI.Loyalty.Lite.Client.Resources.Resource.SMS_PREFERRED_VALIDATION;
-                            lblMessage.Foreground = new SolidColorBrush(Colors.Red);
-                        }
-                        else
-                        {
-                            clientmanager.DeleteSms(ide);
-                            bindplayerSMS();
-                        }
+                        clientmanager.DeleteSms(ide);
+                        bindplayerSMS();
                     }
                 }
                 Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
