@@ -11,7 +11,11 @@ namespace ATI.Loyalty.Lite.Client.Converter
         {
             var isTrue = !string.IsNullOrWhiteSpace(value?.ToString()) && (value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.NCEPOut.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase) ||
                     value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.NCEPIn.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase) ||
-                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.Void.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase));
+                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.Void.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase)||
+                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.Expired.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase)||
+                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.Deleted.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase)||
+                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.Purge.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase)||
+                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.Recovered.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase));
             return isTrue;
         }
         
