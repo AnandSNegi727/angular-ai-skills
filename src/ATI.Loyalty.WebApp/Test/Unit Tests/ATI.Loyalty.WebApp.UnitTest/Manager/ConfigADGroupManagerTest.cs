@@ -380,6 +380,87 @@ namespace WebApp.UnitTest.Manager
             }
         }
 
+        [TestMethod]
+        public void Execute_When_GetPropertyListByADGroups_ValidDataSet()
+		{
+            //Arrange 
+            _dbop.Setup(fake => fake.GetPropertyListByADGroups( It.IsAny<string>() , It.IsAny<string>())).Returns(It.IsAny<DataSet>());
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+
+            //Act
+            DataSet ds = _configADGroupManager.GetPropertyListByADGroups(string.Empty, string.Empty);            
+            
+            //Assert
+            Assert.IsNull(ds);           
+           
+        }
+
+        [TestMethod]
+        public void Execute_When_GetPropertyListByADGroups_Throws_SystemException_Error()
+        {
+            //Arrange 
+            _dbop.Setup(fake => fake.GetPropertyListByADGroups(It.IsAny<string>(), It.IsAny<string>())).Throws(new Exception { });
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+
+            //Act
+            DataSet ds = null;
+            try
+            {
+                ds = _configADGroupManager.GetPropertyListByADGroups(string.Empty, string.Empty);
+            }
+
+            catch (Exception ex)
+            {
+                Assert.AreEqual(null, ds);
+                Assert.AreEqual("Moq", ex.Source);
+                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+            }
+        }
+
+
+        [TestMethod]
+        public void Execute_When_SaveCompLimits_Throws_SystemException_OnSavingData()
+        {
+            //Arrange 
+            _dbop.Setup(fake => fake.SaveCompLimits(It.IsAny<ADGroup>())).Throws(new Exception { });
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+            //Act
+            bool result = false;
+            try
+            {
+                result = _configADGroupManager.SaveCompLimits(new ADGroup());
+            }
+            catch (Exception ex)
+            {
+                //Assert
+                Assert.AreEqual(false, result);
+                Assert.AreEqual("Moq", ex.Source);
+                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+            }
+
+        }
+
+        [TestMethod]
+        public void Execute_When_SaveCompLimits_SavesDataPerfectly()
+        {
+            //Arrange 
+            _dbop.Setup(fake => fake.SaveCompLimits(It.IsAny<ADGroup>())).Returns(It.IsAny<bool>());
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+            //Act
+            bool result = false;
+            ADGroup aDGroup = new ADGroup();
+            aDGroup.Name = "Test1";
+            aDGroup.ID = 100001;
+            aDGroup.Active = true;
+            aDGroup.AdGroupCompLimitXrefID = 100000001;
+            
+            result = _configADGroupManager.SaveCompLimits(aDGroup);
+            
+            //Assert
+            Assert.AreEqual(false, result);
+                
+        }
+
         #endregion
 
         #region Test Cleanup
