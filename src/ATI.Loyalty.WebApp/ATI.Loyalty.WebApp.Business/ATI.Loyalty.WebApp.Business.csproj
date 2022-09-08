@@ -92,7 +92,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-34-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-36-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-6-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
