@@ -231,9 +231,7 @@ namespace ATI.Loyalty.WebApp
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
                 ddldbTripsDateRange.DataSource = _tripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
-            }
-            var li = new ListItem { Text = "Select", Value = "-1" };
-            ddldbTripsDateRange.Items.Insert(0, li);
+            }            
         }
 
         private void BindRatingTypes()
