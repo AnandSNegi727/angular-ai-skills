@@ -139,13 +139,13 @@
     <value>Exclude</value>
   </data>
   <data name="GROUP_DESCRIPTION_SPECIAL_CHARACTERS" xml:space="preserve">
-    <value>Group Description cannot contain special characters.</value>
+    <value>Group Description cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
   </data>
   <data name="GROUP_NAME" xml:space="preserve">
     <value>Group Name</value>
   </data>
   <data name="GROUP_NAME_SPECIAL_CHARACTERS" xml:space="preserve">
-    <value>Group Name cannot contain special characters.</value>
+    <value>Group Name cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
   </data>
   <data name="INACTIVE" xml:space="preserve">
     <value>Inactive</value>

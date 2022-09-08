@@ -190,13 +190,13 @@
     <value>There are no changes to save.</value>
   </data>
   <data name="TRIP_TYPE_DESC_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
-    <value>Trip type desciption cannot contain special characters.</value>
+    <value>Trip type desciption cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
   </data>
   <data name="TRIP_TYPE_DESC_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
     <value>Trip type description should be less then 50 characters.</value>
   </data>
   <data name="TRIP_TYPE_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
-    <value>Trip type name cannot contain special characters.</value>
+    <value>Trip type name cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
   </data>
   <data name="TRIP_TYPE_NAME_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
     <value>Trip type name should be less then 50 characters.</value>
