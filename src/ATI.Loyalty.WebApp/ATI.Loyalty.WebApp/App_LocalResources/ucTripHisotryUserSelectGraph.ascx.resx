@@ -160,13 +160,13 @@
     <value>Save Search Settings</value>
   </data>
   <data name="MSG_DAY_RANGE" xml:space="preserve">
-    <value>Date value input allowed : 1-1825.</value>
+    <value>Value input allowed : 1-1825.</value>
   </data>
   <data name="MSG_MONTH_RANGE" xml:space="preserve">
-    <value>Date value input allowed : 1-60.</value>
+    <value>Value input allowed : 1-60.</value>
   </data>
   <data name="MSG_DATE_RANGE_ZERO_NOT_ALLOWED" xml:space="preserve">
-    <value>Date value input should be greater than 0.</value>
+    <value>Value input should be greater than 0.</value>
   </data>
   <data name="VALUE" xml:space="preserve">
     <value>Value</value>
