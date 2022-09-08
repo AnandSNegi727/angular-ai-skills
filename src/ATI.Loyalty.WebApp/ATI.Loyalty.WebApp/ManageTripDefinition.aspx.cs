@@ -386,13 +386,13 @@ namespace ATI.Loyalty.WebApp
                 return false;
             }
             if (!string.IsNullOrEmpty(txtTripName.Text)
-                && txtTripName.Text.ContainsSpecialCharacters())
+                && txtTripName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 return false;
             }
             if (!string.IsNullOrEmpty(txtTripDescription.Text)
-                && txtTripDescription.Text.ContainsSpecialCharacters())
+                && txtTripDescription.Text.ContainsSpecificSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 return false;
