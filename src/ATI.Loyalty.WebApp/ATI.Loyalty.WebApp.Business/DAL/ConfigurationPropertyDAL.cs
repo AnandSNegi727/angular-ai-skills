@@ -21,6 +21,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
     {
         string LoyaltyDBConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
+        private const int DuplicatePropertyNameErrorCode = 90067;
+
         #region New Get/Ins/Upd/Del
         /// <summary>
         /// Gets the configuration property details.
@@ -314,9 +316,10 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                                                             Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                             String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                             Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode, 
-                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
             bool ret = true;
+            errorMessage = string.Empty;
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -382,6 +385,15 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                     scope.Complete();
                 }
             }
+            catch (SqlException ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                if (ex.Number.Equals(DuplicatePropertyNameErrorCode))
+                {
+                    errorMessage = ex.Message;
+                }                
+                ret = false;
+            }
             catch (Exception ex)
             {
                 ret = false;
@@ -427,16 +439,16 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// <param name="includePromoPlayed"></param>
         /// <param name="isNonCasino"></param>
         /// <returns></returns>
-        public int AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
+        public bool AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
                                                    bool Comps, bool Points, bool Freeplay, string Timezone, string TimezoneDiff, string SysType,
                                                    string Active, DateTime CreatedDate, string CreatedBy, Boolean? DayLightSavingEnabled,
                                                    Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                    String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                    Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
-            bool ret = false;
-            int res = 0;
+            bool ret = true;            
+            errorMessage = string.Empty;
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -486,17 +498,26 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                     db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
                     db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
 
-                    res = Convert.ToInt32(db.ExecuteScalar(dbCommand));
-                    ret = res > 0;
-
+                    db.ExecuteScalar(dbCommand);                   
                     scope.Complete();
                 }
             }
-            catch (Exception ex)
+            catch (SqlException ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                if (ex.Number.Equals(DuplicatePropertyNameErrorCode))
+                {
+                    errorMessage = ex.Message;
+                }
+                ret = false;
             }
-            return res;
+            catch (Exception ex)
+            {
+                ret = false;
+                errorMessage = ex.Message;
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return ret;
         }
 
         public void UpdateExclusionPropertyGroup(long propertyID, bool active, string userName)

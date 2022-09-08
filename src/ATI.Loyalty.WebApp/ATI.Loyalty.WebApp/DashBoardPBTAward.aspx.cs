@@ -76,8 +76,8 @@ namespace ATI.Loyalty.WebApp
             lstStatus.Add(new Status { StatusDescription = TransactionType.Void.ToString() });
             lstStatus.Add(new Status { StatusDescription = TransactionType.Expired.ToString() });
             lstStatus.Add(new Status { StatusDescription = TransactionType.Deleted.ToString() });
-            lstStatus.Add(new Status { StatusDescription = TransactionType.Archive.ToString() });
-            lstStatus.Add(new Status { StatusDescription = TransactionType.Unarchive.ToString() });
+            lstStatus.Add(new Status { StatusDescription = TransactionType.Purge.ToString() });
+            lstStatus.Add(new Status { StatusDescription = TransactionType.Recovered.ToString() });
             lstStatus.OrderBy(x => x.StatusDescription).ToList();
             lstStatus.Insert(0, new Status { StatusDescription = "--Select Transaction Type--" });
             ddlStatus.DataSource = lstStatus;

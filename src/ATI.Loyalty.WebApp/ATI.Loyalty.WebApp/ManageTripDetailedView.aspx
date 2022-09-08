@@ -74,10 +74,11 @@
                 numberDisplayed: 1,
                 includeSelectAllOption: true,
                 enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-                nonSelectedText: '----Select Property----',
-                nSelectedText: 'selected',
-                allSelectedText: 'All Properties',
-                selectAllText: 'Select all'
+                filterPlaceholder:'<%=Localize("FILTERPLACEHOLDER")%>',
+                nonSelectedText: '<%=Localize("SELECT_PROPERTY")%>',
+                nSelectedText: '<%= Globalize("Selected") %>',
+                allSelectedText: '<%=Localize("ALL_PROPERTIES")%>',
+                selectAllText: '<%= Globalize("SelectAll") %>'
             });
         }
 
@@ -90,10 +91,11 @@
                 numberDisplayed: 1,
                 includeSelectAllOption: true,
                 enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-                nonSelectedText: '----Select RatingType----',
-                nSelectedText: 'selected',
-                allSelectedText: 'All Rating Types',
-                selectAllText: 'Select all'
+                filterPlaceholder:'<%=Localize("FILTERPLACEHOLDER")%>',
+                nonSelectedText: '<%=Localize("SELECT_RATING_TYPE")%>',
+                nSelectedText: '<%= Globalize("Selected") %>',
+                allSelectedText: '<%=Localize("AllRatingTypes")%>',
+                selectAllText: '<%= Globalize("Selectall") %>'
             });
         }
 
@@ -206,7 +208,7 @@
                                                         <div class="row pt-2">
                                                             <div class="col0 col-md0 ml-2">
                                                                 <asp:Label ID="lblTripData" runat="server" Text='<%$Resources:TripData%>' Font-Bold="true"></asp:Label>
-                                                            </div>                                                            
+                                                            </div>
                                                         </div>
 
                                                         <div class="row">
@@ -223,7 +225,7 @@
                                                         <div class="row">
                                                             <div class="col-4 col-md-4">
                                                                 <asp:TextBox ID="txtDtaPntNotIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('NotIncludedDataPoints')" onsearch="SearchMechanism('NotIncludedDataPoints')"
-                                                                    MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
+                                                                    MaxLength="80" runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                                 <asp:ListBox ID="lstDtaPntNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                             </div>
                                                             <div class="col-1 col-md-1 pt-4">
@@ -249,7 +251,7 @@
                                                             </div>
                                                             <div class="col-4 col-md-4">
                                                                 <asp:TextBox ID="txtDtaPntIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('IncludedDataPoints')" onsearch="SearchMechanism('IncludedDataPoints')" MaxLength="80"
-                                                                    runat="server" placeholder="Search"></asp:TextBox>
+                                                                    runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                                 <asp:ListBox ID="lstDtPntIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                             </div>
                                                             <div class="col-2 col-md-2">

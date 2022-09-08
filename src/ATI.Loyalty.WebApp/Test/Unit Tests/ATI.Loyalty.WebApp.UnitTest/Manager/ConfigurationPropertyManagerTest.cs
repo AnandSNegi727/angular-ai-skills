@@ -144,10 +144,11 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_updateConfigurationProperty_Returns_True()
         {
             //Arrange
-            _configurationPropertyDAL.Setup(fake => fake.updateConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>())).Returns(true);
+            string errorMessage = string.Empty;
+            _configurationPropertyDAL.Setup(fake => fake.updateConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>(), out errorMessage)).Returns(true);
             //Act
             bool result = false;
-            result = _configurationPropertyManager.updateConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty, string.Empty, false, false);
+            result = _configurationPropertyManager.updateConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty, string.Empty, false, false, out errorMessage);
             //Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(true, result);
@@ -160,13 +161,14 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_updateConfigurationProperty_Throws_Exception()
         {
             //Arrange
-            _configurationPropertyDAL.Setup(fake => fake.updateConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>())).Throws(new Exception { });
+            string errorMessage = string.Empty;
+            _configurationPropertyDAL.Setup(fake => fake.updateConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>(), out errorMessage)).Throws(new Exception { });
             //Arrange
             bool result = false;
             //Act
             try
             {
-                result = _configurationPropertyManager.updateConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty, string.Empty, false, false);
+                result = _configurationPropertyManager.updateConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty, string.Empty, false, false, out errorMessage);
             }
             //Assert
             catch (Exception ex)
@@ -181,16 +183,17 @@ namespace WebApp.UnitTest.Manager
         /// Executes the when add configuration property returns zero.
         /// </summary>
         [TestMethod]
-        public void Execute_When_AddConfigurationProperty_Returns_Zero()
+        public void Execute_When_AddConfigurationProperty_Returns_True()
         {
             //Arrange
-            _configurationPropertyDAL.Setup(fake => fake.AddConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>())).Returns(0);
+            string errorMessage = string.Empty;
+            _configurationPropertyDAL.Setup(fake => fake.AddConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>(), out errorMessage)).Returns(true);
             //Act
-            int result = -1;
-            result = _configurationPropertyManager.AddConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty, string.Empty, false, false);
+            bool result = false;
+            result = _configurationPropertyManager.AddConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty, string.Empty, false, false, out errorMessage);
             //Assert
             Assert.IsNotNull(result);
-            Assert.AreEqual(0, result);
+            Assert.AreEqual(true, result);
 
         }
 
@@ -198,17 +201,18 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_AddConfigurationProperty_Throws_Execption()
         {
             //Arrange
-            _configurationPropertyDAL.Setup(fake => fake.AddConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>())).Throws(new Exception { });
+            string errorMessage = string.Empty;
+            _configurationPropertyDAL.Setup(fake => fake.AddConfigurationProperty(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool?>(), out errorMessage)).Throws(new Exception { });
             //Act
-            int result = -1;
+            bool result = false;
             try
             {
-                result = _configurationPropertyManager.AddConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty,string.Empty, false, false);
+                result = _configurationPropertyManager.AddConfigurationProperty(0, string.Empty, string.Empty, string.Empty, false, false, false, false, string.Empty, string.Empty, string.Empty, string.Empty, DateTime.Now, string.Empty, null, null, null, string.Empty, null, string.Empty, string.Empty, null, string.Empty, string.Empty, string.Empty, null, false, 0, string.Empty,string.Empty, false, false, out errorMessage);
             }
             //Assert
             catch (Exception ex)
             {
-                Assert.AreEqual(-1, result);
+                Assert.AreEqual(false, result);
                 Assert.AreEqual(MOQ, ex.Source);
                 Assert.AreEqual(SYSTEM_EXCEPTION, ex.GetType().ToString());
 
