@@ -454,13 +454,13 @@ namespace ATI.Loyalty.WebApp
                 var playerPromoTransactionsGrid = (GridView)sender;
                 var playerPromoTransactions = (PlayerPromoTransactions)e.Row.DataItem;
                 string transactionTypeName = Regex.Replace(playerPromoTransactions.TransactionTypeName, @"\s", "");
-                if (transactionTypeName.ToUpper().Equals(BucketTransactionType.NCEPOut.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.NCEPIn.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Expired.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Deleted.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Purge.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Recovered.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                if (transactionTypeName.ToString().IsIn(BucketTransactionType.NCEPOut.ToString(),
+                                                        BucketTransactionType.NCEPIn.ToString(),
+                                                        BucketTransactionType.Void.ToString(),
+                                                        BucketTransactionType.Expired.ToString(),
+                                                        BucketTransactionType.Deleted.ToString(),
+                                                        BucketTransactionType.Purge.ToString(),
+                                                        BucketTransactionType.Recovered.ToString()))
                 {
                     (e.Row.FindControl("lnklblTransDateTime") as LinkButton).Visible = true;
                     (e.Row.FindControl("lblTransDateTime") as Label).Visible = false;
