@@ -458,7 +458,9 @@ namespace ATI.Loyalty.WebApp
                     transactionTypeName.Equals(BucketTransactionType.NCEPIn.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
                     transactionTypeName.Equals(BucketTransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
                     transactionTypeName.Equals(BucketTransactionType.Expired.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Deleted.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                    transactionTypeName.Equals(BucketTransactionType.Deleted.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
+                    transactionTypeName.Equals(BucketTransactionType.Purge.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
+                    transactionTypeName.Equals(BucketTransactionType.Recovered.ToString(), StringComparison.InvariantCultureIgnoreCase))
                 {
                     (e.Row.FindControl("lnklblTransDateTime") as LinkButton).Visible = true;
                     (e.Row.FindControl("lblTransDateTime") as Label).Visible = false;
