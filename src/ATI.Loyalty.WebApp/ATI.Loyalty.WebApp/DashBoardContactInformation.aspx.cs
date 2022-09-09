@@ -1074,27 +1074,24 @@ namespace ATI.Loyalty.WebApp
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id,GlobalConstants.ADDRESS))
+                EnrollmentDAL.DeleteAddress(new PlayerAddress
                 {
-                    SetMessage(Localize("ADDRESS_PREFERRED_VALIDATION"), false);                    
+                    ID = id,
+                    Active = false,
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
+                    userId = _objSessionInfoPage.LoginName,
+                    authorizerID = null
+                });
+                SetMessage(Localize("ADDRESS_DEL_MSG"), true);
+                SyncAndUpdateContactInfoAndPlayerDetails();
+
+                if (IsAnyOtherPreferred(id, GlobalConstants.ADDRESS))
+                {
+                    SetMessage(Localize("ADDRESS_PREFERRED_VALIDATION"), false);
                 }
                 else
                 {
-                    EnrollmentDAL.DeleteAddress(new PlayerAddress
-                    {
-                        ID = id,
-                        Active = false,
-                        sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
-                        userId = _objSessionInfoPage.LoginName,
-                        authorizerID = null
-                    });
-                    SetMessage(Localize("ADDRESS_DEL_MSG"), true);
-                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnDelete.Enabled = false;
-                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnEdit.Enabled = false;
-                    SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
+
                 }
             }
             else if (pnlEmailAddress.Visible && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
@@ -1118,12 +1115,6 @@ namespace ATI.Loyalty.WebApp
                         authorizerID = null
                     });
                     SetMessage(Localize("EMAIL_DEL_MSG"), true);
-                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnDelete.Enabled = false;
-                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnEdit.Enabled = false;
-                    SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
                 }
             }
             else if (pnlPhone.Visible && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
@@ -1146,13 +1137,7 @@ namespace ATI.Loyalty.WebApp
                         userId = _objSessionInfoPage.LoginName,
                         authorizerID = null
                     });
-                    SetMessage(Localize("PHONE_DEL_MSG"), true);                    
-                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnDelete.Enabled = false;
-                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnEdit.Enabled = false;
-                    SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
+                    SetMessage(Localize("PHONE_DEL_MSG"), true);
                 }
             }
             else if (pnlSocial.Visible && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
@@ -1173,11 +1158,6 @@ namespace ATI.Loyalty.WebApp
                         Status = false                        
                     });
                     SetMessage(Localize("SOCIAL_DEL_MSG"), true);
-                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnDelete.Enabled = false;
-                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnEdit.Enabled = false;
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);
                 }
             }
             else if (pnlSMS.Visible && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
@@ -1198,13 +1178,18 @@ namespace ATI.Loyalty.WebApp
                         Status = false
                     });
                     SetMessage(Localize("SMS_DEL_MSG"), true);
-                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnDelete.Enabled = false;
-                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnEdit.Enabled = false;
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);
                 }
             }
+        }
+
+        private void SyncAndUpdateContactInfoAndPlayerDetails()
+        {
+            btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnDelete.Enabled = false;
+            btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnEdit.Enabled = false;
+            SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);
         }
 
         protected void wdgPhysicalAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)

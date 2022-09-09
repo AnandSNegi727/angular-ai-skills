@@ -1087,7 +1087,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (Address != null)
                     {
                         PlayerAddress ide = new PlayerAddress();
-                        List<PlayerAddress> objPlayerAddress = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
                         ide.ID = Address.ID;
                         ide.Active = false;
                         ide.Source = ClientManager.Source;
@@ -1096,6 +1095,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.AuthorizerID = null;
                         ide.TransactionDate = DateTime.Now;
                         clientmanager.DeleteAddress(ide);
+                        if (Address.Preferred)
+                        {
+                            var objPlayerAddress = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
+                            var newPreferredInfo = objPlayerAddress.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                            if (newPreferredInfo != null)
+                            {
+                                newPreferredInfo.Preferred = true;
+                                newPreferredInfo.TransactionDate = DateTime.Now;
+                                clientmanager.UpdateAddress(newPreferredInfo);
+                            }
+                        }
                         bindPlayerAddress();
                     }
                 }
@@ -1105,7 +1115,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (Email != null)
                     {
                         PlayerEmail ide = new PlayerEmail();
-                        List<PlayerEmail> objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
                         ide.ID = Email.ID;
                         ide.Active = false;
                         ide.PropertyID = ClientManager.PropertyID;
@@ -1115,6 +1124,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.TransactionDate = DateTime.Now;
 
                         clientmanager.DeleteEmail(ide);
+                        if (Email.Preferred)
+                        {
+                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
+                            var newPreferredInfo = objPlayerEmail.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                            if (newPreferredInfo != null)
+                            {
+                                newPreferredInfo.Preferred = true;
+                                newPreferredInfo.TransactionDate = DateTime.Now;
+                                clientmanager.UpdateEmail(newPreferredInfo);
+                            }
+                        }
                         bindPlayerEmail();
                     }
                 }
@@ -1124,7 +1144,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (phone != null)
                     {
                         PlayerPhone ide = new PlayerPhone();
-                        List<PlayerPhone> objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
                         ide.ID = phone.ID;
                         ide.Active = false;
                         ide.PropertyId = ClientManager.PropertyID;
@@ -1134,6 +1153,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         ide.TransactionDate = DateTime.Now;
 
                         clientmanager.DeletePhone(ide);
+                        if (phone.Preferred)
+                        {
+                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
+                            var newPreferredInfo = objPlayerPhone.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                            if(newPreferredInfo != null)
+                            {
+                                newPreferredInfo.Preferred = true;
+                                newPreferredInfo.TransactionDate = DateTime.Now;
+                                clientmanager.UpdatePlayerPhone(newPreferredInfo);
+                            }
+                        }
                         bindPlayerPhone();
                     }
                 }
@@ -1143,11 +1173,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (social != null)
                     {
                         ContactSocial ide = new ContactSocial();
-                        List<ContactSocial> objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
                         ide.PlayerSocialID = social.PlayerSocialID;
                         ide.Status = false;
 
                         clientmanager.DeleteSocial(ide);
+                        if (social.Preferred)
+                        {
+                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+                            var newPreferredInfo = objPlayerSocial.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                            if (newPreferredInfo != null)
+                            {
+                                newPreferredInfo.Preferred = true;
+                                clientmanager.UpdateContactInfoSocial(newPreferredInfo);
+                            }
+                        }
                         bindPlayerSocial();
                     }
                 }
@@ -1157,11 +1196,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (sms != null)
                     {
                         ContactSMS ide = new ContactSMS();
-                        List<ContactSMS> objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
                         ide.PlayerSMSID = sms.PlayerSMSID;
                         ide.Status = false;
 
                         clientmanager.DeleteSms(ide);
+                        if (sms.Preferred)
+                        {
+                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+                            var newPreferredInfo = objPlayerSMS.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                            if (newPreferredInfo != null)
+                            {
+                                newPreferredInfo.Preferred = true;
+                                clientmanager.UpdateContactInfoSMS(newPreferredInfo);
+                            }
+                        }
                         bindplayerSMS();
                     }
                 }
