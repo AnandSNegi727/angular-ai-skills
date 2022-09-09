@@ -211,8 +211,6 @@ namespace ATI.Loyalty.WebApp
             }
             ShowHidePeriodValueControl();
             EnableDisableControl();
-            // SetPropertyGroupDropdownTitle(_propertyGroups);
-
             ddlProperty.SetDropdownTitle(_propertyGroups);
             CheckBreakDownDataPointEnabled();
         }
@@ -291,22 +289,6 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-            }
-        }
-
-        private void SetPropertyGroupDropdownTitle(IEnumerable<PropertyGroups> propertyGroups)
-        {
-            foreach (ListItem item in ddlProperty.Items)
-            {
-                if (item.Value != "-1")
-                {
-                    List<Property> PropertyGroupsProperties = propertyGroups?.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
-                    if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
-                    {
-                        var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
-                        item.Attributes.Add("title", str);
-                    }
-                }
             }
         }
 

@@ -15,6 +15,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
 using ATI.Loyalty.WebApp.CommonBase;
 using System.Data.SqlTypes;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -133,6 +134,7 @@ namespace ATI.Loyalty.WebApp
                     BindAllDataForTripRatings(false, true);
                     Session[AppConstants.TRIP_SELECTED_TripNumber] = null;
                 }
+                ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
             }
             catch (Exception ex)
             {
@@ -177,6 +179,7 @@ namespace ATI.Loyalty.WebApp
                 BindPropertyGroup();
                 BindRatingTypes();
                 SelectAllRatingAndProperties();
+                ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
             }
         }
 
@@ -250,6 +253,7 @@ namespace ATI.Loyalty.WebApp
                     BindRatingTypes();
                     SelectAllRatingAndProperties();
                     SearchTripsAndTripRatings(true, true);
+                    ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
                     break;
                 case "btnActivityCharts":
                     btnActivityCharts.AddCssClass("active");
@@ -420,7 +424,7 @@ namespace ATI.Loyalty.WebApp
             return (string.IsNullOrEmpty(updatedName) ? dataPointName : updatedName, dataPointValue);
         }
 
-        private void BindTripRatingCards(bool isMaxTripNumber , bool isSearch)
+        private void BindTripRatingCards(bool isMaxTripNumber, bool isSearch)
         {
             try
             {
@@ -616,21 +620,6 @@ namespace ATI.Loyalty.WebApp
                     ddlPropertyGroup.DataTextField = "Name";
                     ddlPropertyGroup.DataValueField = "ID";
                     ddlPropertyGroup.DataBind();
-
-                    foreach (ListItem item in ddlPropertyGroup.Items)
-                    {
-                        //Select all property default
-                        if (item.Value != "-1")
-                        {
-                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
-
-                            if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
-                            {
-                                var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
-                                item.Attributes.Add("title", str);
-                            }
-                        }
-                    }
                 }
             }
             catch (Exception ex)
