@@ -919,8 +919,10 @@
 		<col key="yes" def="s50">Action</col>
 		<col key="yes" def="s255">Condition</col>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Disable</td><td>IS_HTTP_PORT_DISABLED="True"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>IS_HTTP_PORT_DISABLED="False" OR TRANSPORT=1</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>IS_CERTI_VALID="False" OR TRANSPORT=1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Disable</td><td>TRANSPORT=2</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>IS_HTTP_PORT_DISABLED="False"</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>TRANSPORT=1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>IS_CERTI_VALID="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Enable</td><td>IS_CERTI_VALID="True"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Disable</td><td>SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH="&lt;Path to certificate file&gt;"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Enable</td><td>SKIPCERTI=1 OR CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;" OR CERTIFICATE_OPTION=1</td></row>
