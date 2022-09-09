@@ -96,7 +96,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                 bool resultMergePlay =  _unimergeServiceDAL.MergePlay(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 if (resultMergePlay)
                 {
-                    resultRebuildTrips = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, _data.VictimPlayerId, GlobalConstants.UniMerge);
+                    resultRebuildTrips = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, GlobalConstants.UniMerge);
                 }
 
                 success = resultMergeStopCode && resultMergePlayerInfo && resultMergePlayerEBBuckets && resultMergeTierPoints && resultMergePlayerHosts &&
