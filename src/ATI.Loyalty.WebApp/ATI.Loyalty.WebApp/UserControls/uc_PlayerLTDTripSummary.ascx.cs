@@ -132,6 +132,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 BindRatingTypes();
                 BindTripDetailSettings();
             }
+            // SetPropertyGroupDropdownTitle(PropertyGroups);
+            ddlProperty.SetDropdownTitle(PropertyGroups);
 
             ShowHidePeriodValueControl();
         }
@@ -574,24 +576,27 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlProperty.DataTextField = CommonShared.GlobalConstants.NAME;
                     ddlProperty.DataValueField = CommonShared.GlobalConstants.ID;
                     ddlProperty.DataBind();
-
-                    foreach (ListItem item in ddlProperty.Items)
-                    {
-                        if (item.Value != "-1")
-                        {
-                            List<Property> propertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
-                            if (!propertyGroupsProperties.IsNullOrEmpty())
-                            {
-                                var str = String.Join(", ", propertyGroupsProperties.Select(p => p.PropertyName));
-                                item.Attributes.Add("title", str);
-                            }
-                        }
-                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void SetPropertyGroupDropdownTitle(IEnumerable<PropertyGroups> propertyGroups)
+        {
+            foreach (ListItem item in ddlProperty.Items)
+            {
+                if (item.Value != "-1")
+                {
+                    List<Property> PropertyGroupsProperties = propertyGroups?.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
+                    if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                    {
+                        var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
+                        item.Attributes.Add("title", str);
+                    }
+                }
             }
         }
 

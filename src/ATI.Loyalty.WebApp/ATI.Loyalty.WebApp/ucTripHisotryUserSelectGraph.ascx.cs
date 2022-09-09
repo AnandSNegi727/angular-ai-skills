@@ -211,7 +211,9 @@ namespace ATI.Loyalty.WebApp
             }
             ShowHidePeriodValueControl();
             EnableDisableControl();
+            // SetPropertyGroupDropdownTitle(_propertyGroups);
 
+            ddlProperty.SetDropdownTitle(_propertyGroups);
             CheckBreakDownDataPointEnabled();
         }
 
@@ -231,7 +233,7 @@ namespace ATI.Loyalty.WebApp
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
                 ddldbTripsDateRange.DataSource = _tripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
-            }            
+            }
         }
 
         private void BindRatingTypes()
@@ -284,23 +286,27 @@ namespace ATI.Loyalty.WebApp
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
 
-                    foreach (ListItem item in ddlProperty.Items)
-                    {
-                        if (item.Value != "-1")
-                        {
-                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
-                            if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
-                            {
-                                var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
-                                item.Attributes.Add("title", str);
-                            }
-                        }
-                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void SetPropertyGroupDropdownTitle(IEnumerable<PropertyGroups> propertyGroups)
+        {
+            foreach (ListItem item in ddlProperty.Items)
+            {
+                if (item.Value != "-1")
+                {
+                    List<Property> PropertyGroupsProperties = propertyGroups?.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
+                    if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                    {
+                        var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
+                        item.Attributes.Add("title", str);
+                    }
+                }
             }
         }
 
@@ -543,7 +549,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void BtnTripHistorySearch_Click(object sender, EventArgs e)
-        {            
+        {
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
                 switch (slectedValue)
@@ -1236,7 +1242,7 @@ namespace ATI.Loyalty.WebApp
 
         private void ShowHidePeriodValueControl()
         {
-            dvTripPeriod.Attributes.CssStyle.Add("display", "none");            
+            dvTripPeriod.Attributes.CssStyle.Add("display", "none");
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
             {
@@ -1263,7 +1269,7 @@ namespace ATI.Loyalty.WebApp
 
             var properties = GetPropertySelection();
             var ratingTypes = GetTripDetailRatingTypes();
-            
+
             if (validatePropertyRating && ratingTypes.IsNullOrEmpty())
             {
                 isValid = false;
