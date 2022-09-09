@@ -750,7 +750,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 Properties = GetSelectedProperties(),
                 RatingTypes = GetSelectedRatingTypes(),
-                TripStatusID = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture) ? (int)TripStatus.Open : (int)TripStatus.Closed
+                TripStatusID = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture) ? (int)TripStatus.Open : (int)TripStatus.Closed,
+                LastTripCount = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCulture) ? Convert.ToInt16(txtTripPeriodValue.Text) : (short)0
             };
 
             return searchOption;
@@ -1022,7 +1023,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddlPaging.DataValueField = "Key";
                 ddlPaging.DataTextField = "Value";
                 ddlPaging.DataBind();
-                ddlPaging.Items.Insert(0,  Localize("GO_TO_PAGE"));
+                ddlPaging.Items.Insert(0, Localize("GO_TO_PAGE"));
             }
         }
 
