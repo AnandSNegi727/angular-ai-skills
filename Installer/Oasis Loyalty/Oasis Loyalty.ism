@@ -772,6 +772,17 @@
 		<row><td>ReadyToRemove</td><td>DlgText2</td><td>Text</td><td>21</td><td>102</td><td>330</td><td>24</td><td>3</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS__IsVerifyRemoveAllDlg_RemoveProgram##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>8388611</td><td/><td>##IDS__IsVerifyRemoveAllDlg_Remove##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>SelectTransport</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgDesc</td><td>Text</td><td>23</td><td>55</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgTitle</td><td>Text</td><td>14</td><td>15</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>SelectTransport</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>33</td><td>82</td><td>302</td><td>109</td><td>16777219</td><td>TRANSPORT</td><td/><td>Next</td><td/><td/><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_BACK##</td><td>Finish</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>CheckShowMsiLog</td><td>CheckBox</td><td>151</td><td>172</td><td>10</td><td>9</td><td>2</td><td>ISSHOWMSILOG</td><td/><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
@@ -908,8 +919,8 @@
 		<col key="yes" def="s50">Action</col>
 		<col key="yes" def="s255">Condition</col>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Disable</td><td>IS_HTTP_PORT_DISABLED="True"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>IS_HTTP_PORT_DISABLED="False"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>IS_CERTI_VALID="False"</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>IS_HTTP_PORT_DISABLED="False" OR TRANSPORT=1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>IS_CERTI_VALID="False" OR TRANSPORT=1</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Enable</td><td>IS_CERTI_VALID="True"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Disable</td><td>SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH="&lt;Path to certificate file&gt;"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Enable</td><td>SKIPCERTI=1 OR CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;" OR CERTIFICATE_OPTION=1</td></row>
@@ -1087,7 +1098,7 @@
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
-		<row><td>CertificateInstall</td><td>Back</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>1</td><td>1</td></row>
+		<row><td>CertificateInstall</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>CertificateInstall</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>DoAction</td><td>GetWebsiteList2</td><td>1</td><td>3</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>DoAction</td><td>ValidateCertificateEntry</td><td>1</td><td>1</td></row>
@@ -1214,6 +1225,10 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType1]</td><td>Uninstalling</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType2]</td><td>uninstalled</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
+		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>ApplicationConfigurationSettings</td><td>TRANSPORT=1</td><td>2</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>CertificateInstall</td><td>IS_WEBSITE_NAME_VALID = "True" AND TRANSPORT=2</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
@@ -1257,7 +1272,7 @@
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetExistingCertificateHash</td><td>IS_CERT_PRESENT = "True"</td><td>4</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetWebSiteName</td><td>IS_WEBSITE_NAME_VALID = "True"</td><td>2</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateWebSiteName</td><td>1</td><td>1</td></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>CertificateInstall</td><td>IS_WEBSITE_NAME_VALID = "True"	</td><td>6</td></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>cmbWebsiteList</td><td>ActionData</td><td>InstallWelcome</td><td> </td><td>1</td></row>
 	</table>
 
@@ -2804,6 +2819,7 @@ end function</td><td/><td/></row>
 		<row><td>PatchWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS__IsPatchDlg_PatchWizard##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Patch Panel</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToInstall</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Ready to Install</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToRemove</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>RemoveNow</td><td>RemoveNow</td><td>Cancel</td><td>Verify Remove</td><td/><td>0</td><td/></row>
+		<row><td>SelectTransport</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING40##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteError</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Finish</td><td>Finish</td><td>Finish</td><td>Fatal Error</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteSuccess</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Exit</td><td/><td>0</td><td/></row>
 		<row><td>SetupError</td><td>50</td><td>50</td><td>270</td><td>110</td><td>65543</td><td>##IDS__IsErrorDlg_InstallerInfo##</td><td>ErrorText</td><td>O</td><td>C</td><td>Error</td><td/><td>0</td><td/></row>
@@ -4674,9 +4690,9 @@ end function</td><td/><td/></row>
 		<row><td>IDS_COMPLUS_PROGRESSTEXT_COST</td><td>1033</td><td>Costing COM+ application: [1]</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_COMPLUS_PROGRESSTEXT_INSTALL</td><td>1033</td><td>Installing COM+ application: [1]</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_COMPLUS_PROGRESSTEXT_UNINSTALL</td><td>1033</td><td>Uninstalling COM+ application: [1]</td><td>0</td><td/><td>-1910336943</td></row>
-		<row><td>IDS_DIALOG_TEXT2_DESCRIPTION</td><td>1033</td><td>Please select an existing Website or Create a new Website.</td><td>0</td><td/><td>-660282193</td></row>
+		<row><td>IDS_DIALOG_TEXT2_DESCRIPTION</td><td>1033</td><td>Please select HTTP or HTTPS option</td><td>0</td><td/><td>1286211887</td></row>
 		<row><td>IDS_DIALOG_TEXT_DESCRIPTION_EXTERIOR</td><td>1033</td><td>{&amp;TahomaBold10}Dialog Bold Title</td><td>0</td><td/><td>-1910336943</td></row>
-		<row><td>IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR</td><td>1033</td><td>{&amp;MSSansBold8}Website Configuration Settings</td><td>0</td><td/><td>1889852941</td></row>
+		<row><td>IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>1286250767</td></row>
 		<row><td>IDS_DIFX_AMD64</td><td>1033</td><td>[ProductName] requires an X64 processor. Click OK to exit the wizard.</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_DIFX_IA64</td><td>1033</td><td>[ProductName] requires an IA64 processor. Click OK to exit the wizard.</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_DIFX_X86</td><td>1033</td><td>[ProductName] requires an X86 processor. Click OK to exit the wizard.</td><td>0</td><td/><td>-1910336943</td></row>
@@ -5660,6 +5676,7 @@ end function</td><td/><td/></row>
 		<row><td>ID_STRING38</td><td>1033</td><td>OASIS LOYALTY</td><td>0</td><td/><td>480887982</td></row>
 		<row><td>ID_STRING39</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>338346195</td></row>
 		<row><td>ID_STRING4</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>-970768148</td></row>
+		<row><td>ID_STRING40</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>1286213839</td></row>
 		<row><td>ID_STRING5</td><td>1033</td><td>www.aristocratgaming.com</td><td>0</td><td/><td>1495562548</td></row>
 		<row><td>ID_STRING6</td><td>1033</td><td>www.aristocratgaming.com</td><td>0</td><td/><td>1495566644</td></row>
 		<row><td>ID_STRING7</td><td>1033</td><td>www.aristocratgaming.com</td><td>0</td><td/><td>-970735028</td></row>
@@ -5686,6 +5703,8 @@ end function</td><td/><td/></row>
 		<row><td>NEW_STRING114</td><td>1033</td><td/><td>0</td><td/><td>338307443</td></row>
 		<row><td>NEW_STRING115</td><td>1033</td><td>{&amp;TahomaBold8}Note: Hostname and port can be modified manually from filebeat.yml</td><td>0</td><td/><td>338307443</td></row>
 		<row><td>NEW_STRING116</td><td>1033</td><td>{&amp;Tahoma8}Filebeat.yml path: C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml </td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING117</td><td>1033</td><td>HTTP</td><td>0</td><td/><td>1286224175</td></row>
+		<row><td>NEW_STRING118</td><td>1033</td><td>HTTPS</td><td>0</td><td/><td>1286228271</td></row>
 		<row><td>NEW_STRING12</td><td>1033</td><td>WebSite</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING13</td><td>1033</td><td>WebApplication</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING14</td><td>1033</td><td>Host Name:</td><td>0</td><td/><td>-970735508</td></row>
@@ -6557,9 +6576,10 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>SKIPCERTI</td><td/><td/></row>
 		<row><td>SQL_AUTH_PASSWORD</td><td/><td/></row>
 		<row><td>SQL_AUTH_USER_NAME</td><td/><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TEXT_WEBSITE_NAME</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>1</td><td/></row>
 		<row><td>UpgradeCode</td><td>{4E6E5C1D-A886-4020-BC0F-8AEAFBB71082}</td><td/></row>
 		<row><td>WEBSITELIST</td><td/><td/></row>
 		<row><td>WEB_ADDRESS</td><td/><td/></row>
@@ -6599,6 +6619,8 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>EXISTING_WEBSITE</td><td>2</td><td>2</td><td>8</td><td>54</td><td>98</td><td>19</td><td>##NEW_STRING66##</td><td/><td>0</td></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>30</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING117##</td><td/><td>0</td></row>
+		<row><td>TRANSPORT</td><td>2</td><td>2</td><td>30</td><td>57</td><td>172</td><td>22</td><td>##NEW_STRING118##</td><td/><td>0</td></row>
 		<row><td>_IsSetupTypeMin</td><td>1</td><td>Typical</td><td>0</td><td>0</td><td>264</td><td>14</td><td>##IDS__IsSetupTypeMinDlg_Complete##</td><td/><td/></row>
 		<row><td>_IsSetupTypeMin</td><td>2</td><td>Custom</td><td>0</td><td>60</td><td>264</td><td>14</td><td>##IDS__IsSetupTypeMinDlg_Custom##</td><td/><td/></row>
 	</table>
