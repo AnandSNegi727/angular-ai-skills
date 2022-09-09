@@ -84,7 +84,6 @@
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-86-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
-      <Private>True</Private>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Enrollment, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Enrollment.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Enrollment.dll</HintPath>
