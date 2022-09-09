@@ -136,6 +136,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     SetSelectedPropertyAndRatingType();
                     PlayerTripSummaryViewGrid();
                 }
+
+                lstPropertyTrip.SetDropdownTitle(PropertyGroups);
             }
         }
 
@@ -159,20 +161,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     lstPropertyTrip.DataTextField = CommonShared.GlobalConstants.NAME;
                     lstPropertyTrip.DataValueField = CommonShared.GlobalConstants.ID;
                     lstPropertyTrip.DataBind();
-                }
-
-                foreach (ListItem item in lstPropertyTrip.Items)
-                {
-                    if (item.Value != "-1")
-                    {
-                        List<Property> PropertyGroupsProperties = PropertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
-
-                        if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
-                        {
-                            var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
-                            item.Attributes.Add("title", str);
-                        }
-                    }
                 }
             }
             catch (Exception ex)
