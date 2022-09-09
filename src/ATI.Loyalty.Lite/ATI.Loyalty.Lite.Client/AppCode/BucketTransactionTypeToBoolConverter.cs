@@ -1,3 +1,4 @@
+using ATI.Loyalty.Common.Shared.Utilities;
 using System;
 using System.Globalization;
 using System.Windows.Data;
@@ -9,9 +10,14 @@ namespace ATI.Loyalty.Lite.Client.Converter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var isTrue = !string.IsNullOrWhiteSpace(value?.ToString()) && (value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.NCEPOut.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase) ||
-                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.NCEPIn.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase) ||
-                    value.ToString().Replace(" ", string.Empty).ToUpper().Equals(BucketTransactionType.Void.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase));
+            var isTrue = !string.IsNullOrWhiteSpace(value?.ToString()) 
+                && value.ToString().IsIn(BucketTransactionType.NCEPOut.Description(),
+                                         BucketTransactionType.NCEPIn.Description(),
+                                         BucketTransactionType.Void.ToString(),
+                                         BucketTransactionType.Expired.ToString(),
+                                         BucketTransactionType.Deleted.ToString(),
+                                         BucketTransactionType.Purge.ToString(),
+                                         BucketTransactionType.Recovered.ToString());
             return isTrue;
         }
         

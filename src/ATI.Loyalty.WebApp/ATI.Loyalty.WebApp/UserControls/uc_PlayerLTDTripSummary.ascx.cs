@@ -488,9 +488,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
                 ddldbTripsDateRange.DataSource = TripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
-            }
-            var li = new ListItem { Text = "Select", Value = "-1" };
-            ddldbTripsDateRange.Items.Insert(0, li);
+            }            
         }
 
         private void BindRatingTypes()
@@ -717,8 +715,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void ShowHidePeriodValueControl()
         {
-            dvTripPeriod.Attributes.CssStyle.Add("display", "none");
-            if (ddldbTripsDateRange.SelectedIndex == 0) return;
+            dvTripPeriod.Attributes.CssStyle.Add("display", "none");            
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
             {
@@ -899,12 +896,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var properties = GetSelectedProperties();
             var ratingTypes = GetSelectedRatingTypes();
 
-            if (ddldbTripsDateRange.SelectedIndex == 0)
-            {
-                isValid = false;
-                lblMessage.Text = Localize("MSG_DATE_RANGE");
-            }
-            else if (ratingTypes.IsNullOrEmpty())
+            if (ratingTypes.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_RAING_TYPE");
@@ -923,13 +915,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                     && dateRangeVal > AppConstants.DetailViewOverrideMaxLastDaysAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = Localize("MSG_DAY_RANGE");
+                    lblMessage.Text = string.Format(Localize("MSG_DAY_RANGE"), AppConstants.DetailViewOverrideMaxLastDaysAllowed); 
                 }
                 else if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
                      && dateRangeVal > AppConstants.DetailViewOverrideMaxLastMonthAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = Localize("MSG_MONTH_RANGE");
+                    lblMessage.Text = string.Format(Localize("MSG_MONTH_RANGE"), AppConstants.DetailViewOverrideMaxLastMonthAllowed);
                 }
                 if (dateRangeVal.Equals(0)
                     && (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
