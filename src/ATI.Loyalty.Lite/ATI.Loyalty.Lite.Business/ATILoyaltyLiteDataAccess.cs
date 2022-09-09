@@ -15810,7 +15810,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;System.String&gt;.
         /// </returns>
-        public static List<string> GetMaxLengthforPlayerFirstAndLastName()
+        public List<string> GetMaxLengthforPlayerFirstAndLastName()
         {
             List<string> result = new List<string>();
             try
@@ -15905,7 +15905,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;Tour&gt;.
         /// </returns>
-        public static List<Tour> GetScheduledToursByPlayerId(long PlayerID, bool? ActiveStatus = null)
+        public List<Tour> GetScheduledToursByPlayerId(long PlayerID, bool? ActiveStatus = null)
         {
             List<Tour> objList = new List<Tour>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15990,7 +15990,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetPropertyDapPlan(long PlayerID)
+        public DataSet GetPropertyDapPlan(long PlayerID)
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();

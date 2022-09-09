@@ -1810,5 +1810,88 @@ namespace ATI.Loyalty.Test.Lite.Service
             // Assert
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
+
+        [TestMethod]
+        public void Test_GetPropertyDapPlan_ExceptionThrown_ErrorInResult()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPropertyDapPlan(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPropertyDapPlan(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Tables.Count >= 0);
+        }
+
+        [TestMethod]
+        public void Test_GetPropertyDapPlan_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPropertyDapPlan(It.IsAny<long>())).Returns(new DataSet());
+
+            //Act
+            var result = _sideCarService.GetPropertyDapPlan(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Tables.Count >= 0);
+        }
+
+        [TestMethod]
+        public void Test_GetScheduledToursByPlayerId_ExceptionThrown_ErrorInResult()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetScheduledToursByPlayerId(It.IsAny<long>(), It.IsAny<bool>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetScheduledToursByPlayerId(1);
+
+            //Assert
+            Assert.IsNull(result);
+        }
+
+        [TestMethod]
+        public void Test_GetScheduledToursByPlayerId_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetScheduledToursByPlayerId(It.IsAny<long>(), It.IsAny<bool>())).Returns(new List<Tour>() { new Tour()});
+
+            //Act
+            var result = _sideCarService.GetScheduledToursByPlayerId(1,true);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Count >= 0);
+        }
+
+        [TestMethod]
+        public void Test_GetMaxLengthforPlayerFirstAndLastName_ExceptionThrown_ErrorInResult()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetMaxLengthforPlayerFirstAndLastName()).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetMaxLengthforPlayerFirstAndLastName();
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Count == 0);
+        }
+
+        [TestMethod]
+        public void Test_GetMaxLengthforPlayerFirstAndLastName_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetMaxLengthforPlayerFirstAndLastName()).Returns(new List<string>() { "test" });
+
+            //Act
+            var result = _sideCarService.GetMaxLengthforPlayerFirstAndLastName();
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Count >= 0);
+        }
     }
 }
