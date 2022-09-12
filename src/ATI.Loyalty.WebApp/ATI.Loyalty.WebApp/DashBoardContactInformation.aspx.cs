@@ -1248,13 +1248,13 @@ namespace ATI.Loyalty.WebApp
 
         private void ValidateAndUpdatePreferredContactInfo(long playerTypeID, string inputType)
         {
-            var isPreffered = false;
+            var isPreferred = false;
             if (inputType.Equals(GlobalConstants.ADDRESS, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
-                isPreffered = lstPlayerAddressCI != null && lstPlayerAddressCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+                isPreferred = lstPlayerAddressCI != null && lstPlayerAddressCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
 
-                if (!isPreffered)
+                if (!isPreferred)
                 {
                     return;
                 }
@@ -1269,9 +1269,9 @@ namespace ATI.Loyalty.WebApp
             else if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)Session["CIEmailList"];
-                isPreffered = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+                isPreferred = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
 
-                if (!isPreffered)
+                if (!isPreferred)
                 {
                     return;
                 }
@@ -1286,9 +1286,9 @@ namespace ATI.Loyalty.WebApp
             else if (inputType.Equals(PHONE, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)Session["CIPhoneList"];
-                isPreffered = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+                isPreferred = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
 
-                if (!isPreffered)
+                if (!isPreferred)
                 {
                     return;
                 }
@@ -1303,9 +1303,9 @@ namespace ATI.Loyalty.WebApp
             else if (inputType.Equals(SOCIAL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)Session["CISocialList"];
-                isPreffered = lstPlayerSocialCI != null && lstPlayerSocialCI.Any(x => x.PlayerSocialID == playerTypeID && x.Status == true && x.Preferred == true);
+                isPreferred = lstPlayerSocialCI != null && lstPlayerSocialCI.Any(x => x.PlayerSocialID == playerTypeID && x.Status == true && x.Preferred == true);
 
-                if (!isPreffered)
+                if (!isPreferred)
                 {
                     return;
                 }
@@ -1320,9 +1320,9 @@ namespace ATI.Loyalty.WebApp
             else if (inputType.Equals(SMS, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)Session["CISmsList"];
-                isPreffered = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == playerTypeID && x.Status == true && x.Preferred == true);
+                isPreferred = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == playerTypeID && x.Status == true && x.Preferred == true);
 
-                if (!isPreffered)
+                if (!isPreferred)
                 {
                     return;
                 }
