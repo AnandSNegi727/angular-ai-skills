@@ -7783,7 +7783,7 @@ namespace ATI.Loyalty.Lite.Service
             List<string> returnValue = new List<string>();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetMaxLengthforPlayerFirstAndLastName();
+                returnValue = _dataAccessLayer.GetMaxLengthforPlayerFirstAndLastName();
             }
             catch (Exception ex)
             {
@@ -7833,7 +7833,7 @@ namespace ATI.Loyalty.Lite.Service
             List<Tour> result = new List<Tour>();
             try
             {
-                result = ATILoyaltyLiteDataAccess.GetScheduledToursByPlayerId(PlayerID, ActiveStatus);
+                result = _dataAccessLayer.GetScheduledToursByPlayerId(PlayerID, ActiveStatus);
             }
             catch (Exception ex)
             {
@@ -7860,7 +7860,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetPropertyDapPlan(PlayerID);
+                returnValue = _dataAccessLayer.GetPropertyDapPlan(PlayerID);
             }
             catch (Exception ex)
             {

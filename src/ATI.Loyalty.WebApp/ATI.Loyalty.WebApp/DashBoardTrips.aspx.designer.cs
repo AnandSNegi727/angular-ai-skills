@@ -60,15 +60,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvTripPlayerRatings;
 
         /// <summary>
-        /// UpdPnlTripPlayerRatings control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel UpdPnlTripPlayerRatings;
-
-        /// <summary>
         /// txtTripNumber control.
         /// </summary>
         /// <remarks>
@@ -147,7 +138,7 @@ namespace ATI.Loyalty.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lnkSearch;
+        protected global::System.Web.UI.WebControls.Button lnkSearch;
 
         /// <summary>
         /// dvPaging control.
@@ -211,15 +202,6 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnLstTrp;
-
-        /// <summary>
-        /// updateProgress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdateProgress updateProgress;
 
         /// <summary>
         /// plyrTripHstry control.

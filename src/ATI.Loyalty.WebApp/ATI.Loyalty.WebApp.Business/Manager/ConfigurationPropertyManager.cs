@@ -179,13 +179,13 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                                                             Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                             String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                             Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
             bool ret = _configurationPropertyDAL.updateConfigurationProperty(PropertID, PropertyName, Description, Region, TierPoints, Comps, Points,
                                                                             Freeplay, Timezone, TimezoneDiff, SysType, Active, UpdatedDate, UpdatedBy,
                                                                             DayLightSavingEnabled, CompOnDAP, CompXchEnabled, CompXchLevel, CompXchContributeForeign,
                                                                             ZipCode, DiscMethod, DiscComp, PropCode, CorpProp, CorpPropMsg, DiscCompByTier, ChildProperty,
-                                                                            ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino);
+                                                                            ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino, out errorMessage);
             return ret;
         }
 
@@ -229,19 +229,19 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// <param name="includePromoPlayed"></param>
         /// <param name="isNonCasino"></param>
         /// <returns></returns>
-        public int AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
+        public bool AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
                                                    bool Comps, bool Points, bool Freeplay, string Timezone, string TimezoneDiff, string SysType,
                                                    string Active, DateTime CreatedDate, string CreatedBy, Boolean? DayLightSavingEnabled,
                                                    Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                    String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                    Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
-            int ret = _configurationPropertyDAL.AddConfigurationProperty(PropertID, PropertyName, Description, Region, TierPoints, Comps, Points,
+            bool ret = _configurationPropertyDAL.AddConfigurationProperty(PropertID, PropertyName, Description, Region, TierPoints, Comps, Points,
                                                                         Freeplay, Timezone, TimezoneDiff, SysType, Active, CreatedDate, CreatedBy,
                                                                         DayLightSavingEnabled, CompOnDAP, CompXchEnabled, CompXchLevel, CompXchContributeForeign,
                                                                         ZipCode, DiscMethod, DiscComp, PropCode, CorpProp, CorpPropMsg, DiscCompByTier, ChildProperty,
-                                                                        ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino);
+                                                                        ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino, out errorMessage);
             return ret;
         }
 

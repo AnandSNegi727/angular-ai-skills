@@ -97,7 +97,7 @@ namespace BUSINESS.Interfaces
                                                             Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                             String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                             Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino);
+                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage);
         /// <summary>
         /// Adds the configuration property.
         /// </summary>
@@ -134,13 +134,13 @@ namespace BUSINESS.Interfaces
         /// <param name="includePromoPlayed"></param>
         /// <param name="isNonCasino"></param>
         /// <returns></returns>
-        int AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
+        bool AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
                                                    bool Comps, bool Points, bool Freeplay, string Timezone, string TimezoneDiff, string SysType,
                                                    string Active, DateTime CreatedDate, string CreatedBy, Boolean? DayLightSavingEnabled,
                                                    Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                    String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                    Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino);
+                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage);
 
         void UpdateExclusionPropertyGroup(long propertyID, bool active, string userName);
         /// <summary>

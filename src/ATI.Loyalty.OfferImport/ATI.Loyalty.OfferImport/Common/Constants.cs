@@ -32,7 +32,7 @@ namespace ATI.Loyalty.OfferImport.Common
         public const string SelectFile = "Please select File to upload";
         public const string AccessDenied = "The process cannot access the file because it is being used by another process.";
         public const string SelectAnotherFile = "Please select another file, {0} has been used previously";
-        public const string PasswordRequired = "Please enter passowrd to begin upload process";
+        public const string PasswordRequired = "Please enter password to begin upload process";
         public const string RunIdGenerationFailure = "Error while creating Batch Id, try again later.";
 
         public const string CampaignUploadErrorGeneric = "Error occured at line {0} - Unknown reason";
