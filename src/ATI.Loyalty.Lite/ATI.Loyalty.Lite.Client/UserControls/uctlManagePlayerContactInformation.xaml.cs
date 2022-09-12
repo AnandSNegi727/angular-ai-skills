@@ -1103,6 +1103,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 newPreferredInfo.Preferred = true;
                                 newPreferredInfo.TransactionDate = DateTime.Now;
+                                newPreferredInfo.UpdatedDate = DateTime.Now;
                                 clientmanager.UpdateAddress(newPreferredInfo);
                             }
                         }
@@ -1132,6 +1133,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 newPreferredInfo.Preferred = true;
                                 newPreferredInfo.TransactionDate = DateTime.Now;
+                                newPreferredInfo.UpdatedDate = DateTime.Now;
                                 clientmanager.UpdateEmail(newPreferredInfo);
                             }
                         }
@@ -1161,6 +1163,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 newPreferredInfo.Preferred = true;
                                 newPreferredInfo.TransactionDate = DateTime.Now;
+                                newPreferredInfo.UpdatedDate = DateTime.Now;
                                 clientmanager.UpdatePlayerPhone(newPreferredInfo);
                             }
                         }
@@ -1184,6 +1187,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             if (newPreferredInfo != null)
                             {
                                 newPreferredInfo.Preferred = true;
+                                newPreferredInfo.UpdatedDate = DateTime.Now;
                                 clientmanager.UpdateContactInfoSocial(newPreferredInfo);
                             }
                         }
@@ -1207,6 +1211,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             if (newPreferredInfo != null)
                             {
                                 newPreferredInfo.Preferred = true;
+                                newPreferredInfo.UpdatedDate = DateTime.Now;
                                 clientmanager.UpdateContactInfoSMS(newPreferredInfo);
                             }
                         }

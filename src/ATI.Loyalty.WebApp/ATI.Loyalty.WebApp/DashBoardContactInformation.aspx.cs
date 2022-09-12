@@ -1082,17 +1082,11 @@ namespace ATI.Loyalty.WebApp
                     userId = _objSessionInfoPage.LoginName,
                     authorizerID = null
                 });
+
+                ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.ADDRESS);
                 SetMessage(Localize("ADDRESS_DEL_MSG"), true);
                 SyncAndUpdateContactInfoAndPlayerDetails();
 
-                if (IsAnyOtherPreferred(id, GlobalConstants.ADDRESS))
-                {
-                    SetMessage(Localize("ADDRESS_PREFERRED_VALIDATION"), false);
-                }
-                else
-                {
-
-                }
             }
             else if (pnlEmailAddress.Visible && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
             {
@@ -1100,22 +1094,18 @@ namespace ATI.Loyalty.WebApp
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id,GlobalConstants.EMAIL))
+                EnrollmentDAL.DeleteEmail(new PlayerEmail
                 {
-                    SetMessage(Localize("EMAIL_PREFERRED_VALIDATION"), false);                    
-                }
-                else
-                {
-                    EnrollmentDAL.DeleteEmail(new PlayerEmail
-                    {
-                        ID = id,
-                        Active = false,
-                        sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
-                        userId = _objSessionInfoPage.LoginName,
-                        authorizerID = null
-                    });
-                    SetMessage(Localize("EMAIL_DEL_MSG"), true);
-                }
+                    ID = id,
+                    Active = false,
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
+                    userId = _objSessionInfoPage.LoginName,
+                    authorizerID = null
+                });
+
+                ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.EMAIL);
+                SetMessage(Localize("EMAIL_DEL_MSG"), true);
+                SyncAndUpdateContactInfoAndPlayerDetails();
             }
             else if (pnlPhone.Visible && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
             {
@@ -1123,22 +1113,18 @@ namespace ATI.Loyalty.WebApp
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id, PHONE))
+                EnrollmentDAL.DeletePhone(new PlayerPhone
                 {
-                    SetMessage( Localize("PHONE_PREFERRED_VALIDATION"), false);                    
-                }
-                else
-                {
-                    EnrollmentDAL.DeletePhone(new PlayerPhone
-                    {
-                        ID = id,
-                        Active = false,
-                        sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
-                        userId = _objSessionInfoPage.LoginName,
-                        authorizerID = null
-                    });
-                    SetMessage(Localize("PHONE_DEL_MSG"), true);
-                }
+                    ID = id,
+                    Active = false,
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
+                    userId = _objSessionInfoPage.LoginName,
+                    authorizerID = null
+                });
+
+                ValidateAndUpdatePreferredContactInfo(id, PHONE);
+                SetMessage(Localize("PHONE_DEL_MSG"), true);
+                SyncAndUpdateContactInfoAndPlayerDetails();
             }
             else if (pnlSocial.Visible && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
             {
@@ -1146,39 +1132,31 @@ namespace ATI.Loyalty.WebApp
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
 
-                if (IsAnyOtherPreferred(id, SOCIAL))
+                EnrollmentDAL.DeleteSocial(new ContactSocial
                 {
-                    SetMessage(Localize("SOCIAL_PREFERRED_VALIDATION"), false);
-                }
-                else
-                {
-                    EnrollmentDAL.DeleteSocial(new ContactSocial
-                    {
-                        PlayerSocialID = id,
-                        Status = false                        
-                    });
-                    SetMessage(Localize("SOCIAL_DEL_MSG"), true);
-                }
+                    PlayerSocialID = id,
+                    Status = false
+                });
+
+                ValidateAndUpdatePreferredContactInfo(id, SOCIAL);
+                SetMessage(Localize("SOCIAL_DEL_MSG"), true);
+                SyncAndUpdateContactInfoAndPlayerDetails();
             }
             else if (pnlSMS.Visible && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgSMS.Behaviors.Selection.SelectedRows[0];
                 var onekey = one.DataKey;
                 long id = Convert.ToInt64(onekey[0].ToString());
+                
+                EnrollmentDAL.DeleteSms(new ContactSMS
+                {
+                    PlayerSMSID = id,
+                    Status = false
+                });
 
-                if (IsAnyOtherPreferred(id, SMS))
-                {
-                    SetMessage(Localize("SMS_PREFERRED_VALIDATION"), false);
-                }
-                else
-                {
-                    EnrollmentDAL.DeleteSms(new ContactSMS
-                    {
-                        PlayerSMSID = id,
-                        Status = false
-                    });
-                    SetMessage(Localize("SMS_DEL_MSG"), true);
-                }
+                ValidateAndUpdatePreferredContactInfo(id, SMS);
+                SetMessage(Localize("SMS_DEL_MSG"), true);
+                SyncAndUpdateContactInfoAndPlayerDetails();
             }
         }
 
@@ -1247,70 +1225,94 @@ namespace ATI.Loyalty.WebApp
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
-        private bool IsAnyOtherPreferred(long playerTypeID, string inputType)
+        private void ValidateAndUpdatePreferredContactInfo(long playerTypeID, string inputType)
         {
-            bool result = false;
+            var isPreffered = false;
             if (inputType.Equals(GlobalConstants.ADDRESS, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
-                if (lstPlayerAddressCI.Count > 0)
+                isPreffered = lstPlayerAddressCI != null && lstPlayerAddressCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreffered)
                 {
-                    lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
-                    if (lstPlayerAddressCI.Count == 1)
-                    {
-                        result = true;
-                    }
+                    return;
+                }
+                var newPreferredInfo = lstPlayerAddressCI.Where(x => x.ID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInformationMailDefault(newPreferredInfo);
                 }
             }
             else if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)Session["CIEmailList"];
-                if (lstPlayerEmailCI.Count > 0)
+                isPreffered = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreffered)
                 {
-                    lstPlayerEmailCI = lstPlayerEmailCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
-                    if (lstPlayerEmailCI.Count == 1)
-                    {
-                        result = true;
-                    }
+                    return;
+                }
+                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
                 }
             }
             else if (inputType.Equals(PHONE, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)Session["CIPhoneList"];
-                if (lstPlayerPhoneCI.Count > 0)
+                isPreffered = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreffered)
                 {
-                    lstPlayerPhoneCI = lstPlayerPhoneCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
-                    if (lstPlayerPhoneCI.Count == 1)
-                    {
-                        result = true;
-                    }
+                    return;
+                }
+                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdatePlayerPhone(newPreferredInfo);
                 }
             }
             else if (inputType.Equals(SOCIAL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)Session["CISocialList"];
-                if (lstPlayerSocialCI.Count > 0)
+                isPreffered = lstPlayerSocialCI != null && lstPlayerSocialCI.Any(x => x.PlayerSocialID == playerTypeID && x.Status == true && x.Preferred == true);
+
+                if (!isPreffered)
                 {
-                    lstPlayerSocialCI = lstPlayerSocialCI.Where(x => x.PlayerSocialID == playerTypeID && x.Status == true && x.Preferred == true).ToList();
-                    if (lstPlayerSocialCI.Count == 1)
-                    {
-                        result = true;
-                    }
+                    return;
+                }
+                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
                 }
             }
             else if (inputType.Equals(SMS, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)Session["CISmsList"];
-                if (lstPlayerSMSCI.Count > 0)
+                isPreffered = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == playerTypeID && x.Status == true && x.Preferred == true);
+
+                if (!isPreffered)
                 {
-                    lstPlayerSMSCI = lstPlayerSMSCI.Where(x => x.PlayerSMSID == playerTypeID && x.Status == true && x.Preferred == true).ToList();
-                    if (lstPlayerSMSCI.Count == 1)
-                    {
-                        result = true;
-                    }
+                    return;
+                }
+                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
                 }
             }
-            return result;
         }
 
         protected void Page_LoadComplete(object sender, EventArgs e)
