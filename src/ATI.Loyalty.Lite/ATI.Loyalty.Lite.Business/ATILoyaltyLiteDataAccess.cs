@@ -9809,6 +9809,8 @@ namespace ATI.Loyalty.Lite.Business
                             "ValidTo", DateTime.MinValue);
                         objPlayerAddressInfo.IsTempAddress = (DataParser.GetSafeDateTime(reader,
                             "ValidFrom", DateTime.MinValue) != DateTime.MinValue);
+                        objPlayerAddressInfo.PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0);
+                        objPlayerAddressInfo.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         if (objPlayerAddressInfo.Active)
                             lstObjPlayerAddressInfo.Add(objPlayerAddressInfo);
                     }
@@ -9863,7 +9865,9 @@ namespace ATI.Loyalty.Lite.Business
                             GlobalPrefrence = DataParser.GetSafeBool(reader, "GlobalPrefrence", false),
                             OptIn = DataParser.GetSafeBool(reader, "OptIn", false),
                             BadEmail = DataParser.GetSafeBool(reader, "BadEmail", false),
-                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0)
+                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
+                            PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
+                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
                         };
                         if (objPlayerEmailInfo.Active)
                             lstObjPlayerEmailInfo.Add(objPlayerEmailInfo);
@@ -9920,7 +9924,9 @@ namespace ATI.Loyalty.Lite.Business
                             OptIn = DataParser.GetSafeBool(reader, "OptIn", false),
                             PhoneTypeDesc = DataParser.GetSafeString(reader, "PhoneTypeDesc", string.Empty),
                             BadPhone = DataParser.GetSafeBool(reader, "BadPhone", false),
-                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0)
+                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
+                            PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
+                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
 
                         };
                         if (objPlayerAddressInfo.Active)
@@ -9964,19 +9970,21 @@ namespace ATI.Loyalty.Lite.Business
                 {
                     while (reader.Read())
                     {
-                        ContactSocial objPlayerSMS = new ContactSocial();
-                        objPlayerSMS.PlayerSocialID = DataParser.GetSafeLong(reader, "PlayerSocialID", 0);
-                        objPlayerSMS.AccountIdentifier = DataParser.GetSafeString(reader, "AccountIdentifier", string.Empty);
-                        objPlayerSMS.Preferred = DataParser.GetSafeBool(reader, "Preferred", false);
-                        objPlayerSMS.Primary = DataParser.GetSafeBool(reader, "Primary", false);
-                        objPlayerSMS.SocialTypeID = DataParser.GetSafeLong(reader, "SocialTypeID", 0);
-                        objPlayerSMS.Status = DataParser.GetSafeBool(reader, "Active", false);
-                        objPlayerSMS.Type = DataParser.GetSafeString(reader, "SocialType", string.Empty);
-                        objPlayerSMS.GlobalPreferences = DataParser.GetSafeBool(reader, "GlobalPrefrence", false);
-                        objPlayerSMS.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
-                        objPlayerSMS.BadSocial = DataParser.GetSafeBool(reader, "BadSocial", false);
-                        objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
-                        lstPlayerSocialInfo.Add(objPlayerSMS);
+                        ContactSocial objPlayerSocial = new ContactSocial();
+                        objPlayerSocial.PlayerSocialID = DataParser.GetSafeLong(reader, "PlayerSocialID", 0);
+                        objPlayerSocial.AccountIdentifier = DataParser.GetSafeString(reader, "AccountIdentifier", string.Empty);
+                        objPlayerSocial.Preferred = DataParser.GetSafeBool(reader, "Preferred", false);
+                        objPlayerSocial.Primary = DataParser.GetSafeBool(reader, "Primary", false);
+                        objPlayerSocial.SocialTypeID = DataParser.GetSafeLong(reader, "SocialTypeID", 0);
+                        objPlayerSocial.Status = DataParser.GetSafeBool(reader, "Active", false);
+                        objPlayerSocial.Type = DataParser.GetSafeString(reader, "SocialType", string.Empty);
+                        objPlayerSocial.GlobalPreferences = DataParser.GetSafeBool(reader, "GlobalPrefrence", false);
+                        objPlayerSocial.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
+                        objPlayerSocial.BadSocial = DataParser.GetSafeBool(reader, "BadSocial", false);
+                        objPlayerSocial.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
+                        objPlayerSocial.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
+                        objPlayerSocial.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
+                        lstPlayerSocialInfo.Add(objPlayerSocial);
                     }
 
                     reader.Close();
@@ -10028,6 +10036,8 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerSMS.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
                         objPlayerSMS.BadSMS = DataParser.GetSafeBool(reader, "BadSMS", false);
                         objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
+                        objPlayerSMS.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
+                        objPlayerSMS.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         lstPlayerSMSInfo.Add(objPlayerSMS);
                     }
 
