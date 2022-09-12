@@ -1078,7 +1078,7 @@ On error resume next
 If Session.Property("TRANSPORT") = "1" Then
  Session.Property("TRANSPORTSELECT") = "Http"
  
-else if Session.Property("TRANSPORT") = "2" Then
+else
  Session.Property("TRANSPORTSELECT") = "Https"
  
 End If</td><td/><td/></row>
