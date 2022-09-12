@@ -1071,8 +1071,10 @@ namespace ATI.Loyalty.WebApp
             if (pnlPhysical.Visible && wdgPhysicalAddress.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgPhysicalAddress.Behaviors.Selection.SelectedRows[0];
-                var onekey = one.DataKey;
-                long id = Convert.ToInt64(onekey[0].ToString());
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
 
                 EnrollmentDAL.DeleteAddress(new PlayerAddress
                 {
@@ -1085,14 +1087,14 @@ namespace ATI.Loyalty.WebApp
 
                 ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.ADDRESS);
                 SetMessage(Localize("ADDRESS_DEL_MSG"), true);
-                SyncAndUpdateContactInfoAndPlayerDetails();
-
             }
             else if (pnlEmailAddress.Visible && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = WdgEmailAddress.Behaviors.Selection.SelectedRows[0];
-                var onekey = one.DataKey;
-                long id = Convert.ToInt64(onekey[0].ToString());
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
 
                 EnrollmentDAL.DeleteEmail(new PlayerEmail
                 {
@@ -1105,13 +1107,14 @@ namespace ATI.Loyalty.WebApp
 
                 ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.EMAIL);
                 SetMessage(Localize("EMAIL_DEL_MSG"), true);
-                SyncAndUpdateContactInfoAndPlayerDetails();
             }
             else if (pnlPhone.Visible && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgPhone.Behaviors.Selection.SelectedRows[0];
-                var onekey = one.DataKey;
-                long id = Convert.ToInt64(onekey[0].ToString());
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
 
                 EnrollmentDAL.DeletePhone(new PlayerPhone
                 {
@@ -1124,13 +1127,14 @@ namespace ATI.Loyalty.WebApp
 
                 ValidateAndUpdatePreferredContactInfo(id, PHONE);
                 SetMessage(Localize("PHONE_DEL_MSG"), true);
-                SyncAndUpdateContactInfoAndPlayerDetails();
             }
             else if (pnlSocial.Visible && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgSocial.Behaviors.Selection.SelectedRows[0];
-                var onekey = one.DataKey;
-                long id = Convert.ToInt64(onekey[0].ToString());
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
 
                 EnrollmentDAL.DeleteSocial(new ContactSocial
                 {
@@ -1140,13 +1144,14 @@ namespace ATI.Loyalty.WebApp
 
                 ValidateAndUpdatePreferredContactInfo(id, SOCIAL);
                 SetMessage(Localize("SOCIAL_DEL_MSG"), true);
-                SyncAndUpdateContactInfoAndPlayerDetails();
             }
             else if (pnlSMS.Visible && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgSMS.Behaviors.Selection.SelectedRows[0];
-                var onekey = one.DataKey;
-                long id = Convert.ToInt64(onekey[0].ToString());
+                if(!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
                 
                 EnrollmentDAL.DeleteSms(new ContactSMS
                 {
@@ -1156,8 +1161,24 @@ namespace ATI.Loyalty.WebApp
 
                 ValidateAndUpdatePreferredContactInfo(id, SMS);
                 SetMessage(Localize("SMS_DEL_MSG"), true);
-                SyncAndUpdateContactInfoAndPlayerDetails();
             }
+            SyncAndUpdateContactInfoAndPlayerDetails();
+        }
+
+        private bool IsValidContactInfoID(GridRecord one, out long id)
+        {
+            var onekey = one?.DataKey;
+            id = 0;
+            if (onekey == null)
+            {
+                return false;
+            }
+            id = Convert.ToInt64(onekey[0].ToString());
+            if(id == 0)
+            {
+                return false;
+            }
+            return true;
         }
 
         private void SyncAndUpdateContactInfoAndPlayerDetails()
