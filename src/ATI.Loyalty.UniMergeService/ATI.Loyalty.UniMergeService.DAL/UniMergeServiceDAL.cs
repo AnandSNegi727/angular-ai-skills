@@ -261,7 +261,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         #region SP constants names
         private const string USP_UC_L_ERRORLOG_INSERT = "dbo.usp_UC_L_ErrorLog_Insert";
         private const string USP_UC_X_BUCKETDISPLAYNAME_GET = "usp_UC_X_BucketDisplayName_Get";
-        private const string USP_UC_PL_PLAYERMERGE_STOPCODE = "usp_UC_PL_PlayerMerge_StopCode";       
+        private const string USP_UC_PL_PLAYERMERGE_STOPCODE = "usp_UC_PL_PlayerMerge_StopCode";
         private const string USP_UC_PL_PLAYERMERGE_PERSONALINFO = "usp_UC_PL_PlayerMerge_PersonalInfo";
         private const string MRG_USP_UC_PL_PLAYERMERGE_BUCKETS = "dbo.usp_UC_PL_PlayerMerge_Buckets";
         private const string USP_UC_PL_PLAYERMERGE_COMPPOINTS = "usp_UC_PL_PlayerMerge_CompPoints";
@@ -355,7 +355,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="transactionId">The transaction identifier.</param>
         public void LogToDatabase(string message, MessageType messageType, long? transactionId = default(long?))
         {
-            string formatedMessage= $"Transaction Id : {transactionId}, Message : {message}";
+            string formatedMessage = $"Transaction Id : {transactionId}, Message : {message}";
             switch (messageType)
             {
                 case MessageType.Error:
@@ -371,7 +371,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                     DebugLog(UNIMERGE_MERGE_DAL, formatedMessage);
                     break;
 
-            }            
+            }
         }
 
         /// <summary>
@@ -603,7 +603,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         public bool MergePlayerEBBuckets(long mergeActionID, long mergeInquirySessionId, long survivorPlayerId, long victimPlayerId, long universalPropertyId, long transactionId, string loggedInUser, long mergeDetailID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(LOYALTY_DB); 
+            Database db = factory.Create(LOYALTY_DB);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             DataSet dsTransactions = new DataSet();
             bool result = false;
@@ -626,8 +626,8 @@ namespace OasisLoyalty.UniMergeService.DAL
                         database.AddInParameter(dbCommand, PARM_USER_ID, SqlDbType.Int, ApplicationVariables.UserId);
                         database.AddInParameter(dbCommand, PARAM_PLAYERBCUKETSAURONS, SqlDbType.Structured, dtSaltSauron);
                         db.ExecuteNonQuery(dbCommand);
-                    }                    
-                    scope.Complete();                    
+                    }
+                    scope.Complete();
                     result = true;
                 }
                 InsertUpdateMergeDetail(mergeDetailID, mergeActionID, DateTimeOffset.Now, "MergePlayerBuckets", "Success");
@@ -663,24 +663,24 @@ namespace OasisLoyalty.UniMergeService.DAL
                 decimal balance = Convert.ToDecimal(dtTransactions.Rows[i]["TotalBucketBalance"]);
                 long bucketId = Convert.ToInt32(dtTransactions.Rows[i]["BucketID"]);
                 long oldSalt = string.IsNullOrEmpty(dtTransactions.Rows[i]["OldSalt"].ToString()) ? 0 : Convert.ToInt64(dtTransactions.Rows[i]["OldSalt"]);
-                if(!string.IsNullOrEmpty(dtTransactions.Rows[i]["OldSauron"].ToString()))
-				{
+                if (!string.IsNullOrEmpty(dtTransactions.Rows[i]["OldSauron"].ToString()))
+                {
                     oldSauron = (byte[])dtTransactions.Rows[i]["OldSauron"];
-                }                
+                }
                 CreateNewCheckSUM(bucketId, playerId, balance, out salt, out sauron);
                 dr["PlayerID"] = playerId;
                 dr["BucketID"] = bucketId;
                 dr["Salt"] = salt;
                 dr["Sauron"] = sauron;
                 dr["UserID"] = DBNull.Value;
-                dr["OldSalt"] = oldSalt;                
-                dr["OldSauron"] = oldSauron; 
+                dr["OldSalt"] = oldSalt;
+                dr["OldSauron"] = oldSauron;
                 dt.Rows.Add(dr);
             }
             return dt;
 
         }
-        private void CreateNewCheckSUM(long bucketId,  long playerId, decimal balance, out long salt, out byte[] sauron)
+        private void CreateNewCheckSUM(long bucketId, long playerId, decimal balance, out long salt, out byte[] sauron)
         {
             salt = DateTime.Now.Ticks;
             sauron = ChecksumUtilHelper.CreateCheckSum(bucketId, 0, playerId, 0, salt, balance);
@@ -762,7 +762,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
                         db.AddInParameter(dbCommand, MERGE_ACTION_ID, DbType.Int64, mergeActionID);
                         db.AddInParameter(dbCommand, SurvivorPlayerID, DbType.Int64, survivorPlayerId);
-                        db.AddInParameter(dbCommand, VictimPlayerID, DbType.Int64, victimPlayerId);                        
+                        db.AddInParameter(dbCommand, VictimPlayerID, DbType.Int64, victimPlayerId);
                         db.ExecuteScalar(dbCommand);
                         result = true;
                         InsertUpdateMergeDetail(mergeDetailID, mergeActionID, DateTimeOffset.Now, "MergePlay", "Success");
@@ -902,9 +902,9 @@ namespace OasisLoyalty.UniMergeService.DAL
 
                         db.ExecuteScalar(dbCommand);
                         result = true;
+                    }
+                    scope.Complete();
                 }
-                scope.Complete();
-            }
             }
             catch (Exception ex)
             {
@@ -923,15 +923,14 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="survivorPlayerId">The survivor player identifier.</param>
         /// <param name="victimPlayerID">The victim player identifier.</param>
         /// <returns></returns>
-        public bool RebuildTrips(long mergeActionID, long mergeDetailID, long survivorPlayerId, long victimPlayerID, string user)
+        public bool RebuildTrips(long mergeActionID, long mergeDetailID, long playerId, string user)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(LOYALTY_DB);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_UTIL_TRIPHISTORY_RECALC);
             dbCommand.CommandTimeout = Properties.Settings.Default.USP_UC_PL_PLAYERMERGE_PLAY;
 
-            db.AddInParameter(dbCommand, SURVIVOR_PLAYER_ID, DbType.Int64, survivorPlayerId);
-            db.AddInParameter(dbCommand, VICTIM_PLAYER_ID, DbType.Int64, victimPlayerID);
+            db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@User", DbType.String, user);
 
             try
@@ -1544,10 +1543,10 @@ namespace OasisLoyalty.UniMergeService.DAL
                     if (ds.Tables[0].Rows.Count > 0)
                     {
                         var expDate = ds.Tables[0].Rows[0]["ExpirationDate"];
-                        if (expDate != null && (expDate == DBNull.Value || Convert.ToDateTime(expDate) >= DateTime.Now.Date))                        
+                        if (expDate != null && (expDate == DBNull.Value || Convert.ToDateTime(expDate) >= DateTime.Now.Date))
                         {
                             result = false;
-                        }                       
+                        }
                     }
                 }
             }
@@ -2408,7 +2407,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         {
             long result = -1;
             try
-            {                
+            {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(LOYALTY_DB);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_MERGEACTION_MRG);
@@ -2453,7 +2452,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="mergeActionId">The merge action identifier.</param>
         /// <param name="status">The status.</param>
         public void UpdateMergeActionStatus(long mergeActionId, string status, string reasonComment)
-        {            
+        {
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -2794,7 +2793,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             return lstMrgTransactionDetail;
         }
 
-        
+
 
         /// <summary>
         /// Inserts the merge failed for validation.
@@ -2806,7 +2805,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="reason">The reason.</param>
         /// <param name="massMergeID"></param>
         /// <param name="applicationID"></param>
-        public void InsertMergeFailedForValidation(long victimId, long survivorId, string userId, long propertyId, string reason, long massMergeID, long applicationID,string mergeAction = "", long? mergeSessionId = null)
+        public void InsertMergeFailedForValidation(long victimId, long survivorId, string userId, long propertyId, string reason, long massMergeID, long applicationID, string mergeAction = "", long? mergeSessionId = null)
         {
             try
             {
@@ -2814,7 +2813,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                 {
                     if (mergeAction != "I")
                         mergeSessionId = InsertMergeSessionValues("Failed", victimId, survivorId, userId, propertyId, DateTimeOffset.Now, massMergeID, applicationID, null);
-                    
+
                     if (mergeSessionId.HasValue && mergeSessionId.Value > 0)
                     {
                         long mergeActionId = InsertUpdateMergeAction(new MergeTransactionDetail()
@@ -2929,9 +2928,9 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <param name="mergeStatusID">The merge status identifier.</param>
         /// <param name="mergeType">Type of the merge.</param>
         /// <returns></returns>
-        public List<MergeEnquiryHistory> GetMergeSessionHistory(long? mergeEnquirySessionID, long? victimPlayerID, 
-            long? survivorPlayerID, string createdBy, DateTimeOffset? createdDateFrom, DateTimeOffset? createdDateTo, 
-            DataTable mergeStatusID, int mergeType,out long totalRecordCount, long? top = 50, long? skip = 0)
+        public List<MergeEnquiryHistory> GetMergeSessionHistory(long? mergeEnquirySessionID, long? victimPlayerID,
+            long? survivorPlayerID, string createdBy, DateTimeOffset? createdDateFrom, DateTimeOffset? createdDateTo,
+            DataTable mergeStatusID, int mergeType, out long totalRecordCount, long? top = 50, long? skip = 0)
         {
             totalRecordCount = 0;
             List<MergeEnquiryHistory> lstMergeEnquiryHistory = new List<MergeEnquiryHistory>();
@@ -3246,7 +3245,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                 ErrorLog("Unmerge_Buckets", UNIMERGE_MERGE_DAL, ex.ToString());
             }
         }
-        public bool UnMergePlayerEBBuckets(long universeMergeActionID, long mergeActionID, long survivorPlayerId, long victimPlayerId, 
+        public bool UnMergePlayerEBBuckets(long universeMergeActionID, long mergeActionID, long survivorPlayerId, long victimPlayerId,
             long universalPropertyId, long transactionId, string loggedInUser, long mergeDetailID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -3738,17 +3737,17 @@ namespace OasisLoyalty.UniMergeService.DAL
             PlayerValid player = new PlayerValid();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(LOYALTY_DB);
-            
+
             try
             {
                 using (DbCommand dbCommand = db.GetStoredProcCommand(USP_PLAYERVALID_SEL))
                 {
                     db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                    db.AddOutParameter(dbCommand, "@UniversalPlayerID", DbType.AnsiString,20);
+                    db.AddOutParameter(dbCommand, "@UniversalPlayerID", DbType.AnsiString, 20);
                     db.AddOutParameter(dbCommand, "@DAP", DbType.Boolean, 1);
-                    db.AddOutParameter(dbCommand, "@Deceased", DbType.Boolean,1);
-                    db.AddOutParameter(dbCommand, "@Merged", DbType.Boolean,1);
-                    db.AddOutParameter(dbCommand, "@Archived", DbType.Boolean,1);
+                    db.AddOutParameter(dbCommand, "@Deceased", DbType.Boolean, 1);
+                    db.AddOutParameter(dbCommand, "@Merged", DbType.Boolean, 1);
+                    db.AddOutParameter(dbCommand, "@Archived", DbType.Boolean, 1);
                     db.ExecuteNonQuery(dbCommand);
 
                     if (!(dbCommand.Parameters["@PlayerID"].Value is DBNull))
@@ -3773,7 +3772,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("GetValidPlayer", UNIMERGE_MERGE_DAL, ex.ToString());                
+                ErrorLog("GetValidPlayer", UNIMERGE_MERGE_DAL, ex.ToString());
             }
             return player;
         }
@@ -3830,7 +3829,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             DbCommand dbCommand = db.GetStoredProcCommand(USP_PLAYERWALLETFLAGVALIDATE_SEL);
 
             db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
-            var walletFlagValueParam = new SqlParameter(WALLETFLAGVALUE,DbType.Binary);
+            var walletFlagValueParam = new SqlParameter(WALLETFLAGVALUE, DbType.Binary);
 
             dbCommand.Parameters.Add(walletFlagValueParam);
             walletFlagValueParam.Direction = ParameterDirection.Output;
