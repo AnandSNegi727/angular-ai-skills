@@ -362,6 +362,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var tagvalue = ((Label)sender).Tag;
                 if (tagvalue != null)
                 {
+                    var lstObjPlayerInfo = clientManager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
                     Tag = tagvalue.ToString();
                     PlayerEmail ide = new PlayerEmail();
                     ide.ID = Convert.ToInt64(Tag);
@@ -371,7 +372,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     ide.UserID = ClientManager.LogedInUser;
                     ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
                     ide.TransactionDate = DateTime.Now;
+                    
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
+                    
                     clientManager.DeleteEmail(ide);
+                    
+                    if (isPreferred)
+                    {
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        if (newPreferredInfo != null)
+                        {
+                            newPreferredInfo.Preferred = true;
+                            newPreferredInfo.TransactionDate = DateTime.Now;
+                            newPreferredInfo.UpdatedDate = DateTime.Now;
+                            clientManager.UpdateEmail(newPreferredInfo);
+                        }
+                    }
                 }
                 if (ClientManager.EnrollmentMode == "edit")
                 {

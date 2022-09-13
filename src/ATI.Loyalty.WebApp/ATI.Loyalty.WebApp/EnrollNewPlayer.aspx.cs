@@ -4062,12 +4062,12 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 Guid controlId = new Guid(control);
+                var isPreferred = false;
                 switch (controlName)
                 {
                     case "Identification":
                         if (id != 0)
                         {
-
                             EnrollmentDAL.DeleteIdentification(new PlayerIdentification
                             {
                                 ID = id,
@@ -4092,81 +4092,62 @@ namespace ATI.Loyalty.WebApp
                     case "Address":
                         List<PlayerAddress> lstObjPlayerInfo = new List<PlayerAddress>();
                         PlayerAddress lstObjPlayerInfo1 = new PlayerAddress();
-                        lstObjPlayerInfo = EnrollmentDAL.GetAddress(PlayerId, null);
+                        lstObjPlayerInfo = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
                         if (id != 0)
                             lstObjPlayerInfo1 = lstObjPlayerInfo.FirstOrDefault(x => x.ID == id);
-                        if (lstObjPlayerInfo1.TempAddressEndDateTime == DateTime.MinValue && lstObjPlayerInfo1.TempAddressStartDateTime == DateTime.MinValue)
-                            lstObjPlayerInfo1.IsTempAddress = false;
-                        else
-                            lstObjPlayerInfo1.IsTempAddress = true;
                         lstObjPlayerInfo = lstObjPlayerInfo.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue).ToList();
-                        if ((lstObjPlayerInfo.Count > 1 || (lstObjPlayerInfo1.IsTempAddress && lstObjPlayerInfo.Count == 1) || id == 0) && (!lstObjPlayerInfo1.Preferred.GetValueOrDefault() || lstObjPlayerInfo1.Preferred == null))
+                        if (id != 0 && lstObjPlayerInfo1 != null)
                         {
-                            if (id != 0)
+                            isPreferred = lstObjPlayerInfo != null && lstObjPlayerInfo.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
+                            lstObjPlayerInfo1.IsTempAddress = !(lstObjPlayerInfo1.TempAddressEndDateTime == DateTime.MinValue && lstObjPlayerInfo1.TempAddressStartDateTime == DateTime.MinValue);
+                            EnrollmentDAL.DeleteAddress(new PlayerAddress
                             {
-                                EnrollmentDAL.DeleteAddress(new PlayerAddress
+                                ID = id,
+                                PlayerId = PlayerId,
+                                Address1 = lstObjPlayerInfo1.Address1,
+                                Address2 = lstObjPlayerInfo1.Address2,
+                                City = lstObjPlayerInfo1.City,
+                                StateCodeID = lstObjPlayerInfo1.StateCodeID,
+                                ZipCode = lstObjPlayerInfo1.ZipCode,
+                                ZipPlusFour = lstObjPlayerInfo1.ZipPlusFour,
+                                CountryCodeID = lstObjPlayerInfo1.CountryCodeID,
+                                Active = false,
+                                AddressTypeID = lstObjPlayerInfo1.AddressTypeID,
+                                IsTempAddress = lstObjPlayerInfo1.IsTempAddress,
+                                sourcePropertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null,
+                                userId = _objSessionInfoPage.LoginName,
+                                authorizerID = null
+                            });
+
+                            if (isPreferred)
+                            {
+                                var newPreferredInfo = lstObjPlayerInfo.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
                                 {
-                                    ID = id,
-                                    PlayerId = PlayerId,
-                                    Address1 = lstObjPlayerInfo1.Address1,
-                                    Address2 = lstObjPlayerInfo1.Address2,
-                                    City = lstObjPlayerInfo1.City,
-                                    StateCodeID = lstObjPlayerInfo1.StateCodeID,
-                                    ZipCode = lstObjPlayerInfo1.ZipCode,
-                                    ZipPlusFour = lstObjPlayerInfo1.ZipPlusFour,
-                                    CountryCodeID = lstObjPlayerInfo1.CountryCodeID,
-                                    Active = false,
-                                    AddressTypeID = lstObjPlayerInfo1.AddressTypeID,
-                                    IsTempAddress = lstObjPlayerInfo1.IsTempAddress,
-                                    sourcePropertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null,
-                                    userId = _objSessionInfoPage.LoginName,
-                                    authorizerID = null
-                                });
-                                SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInformationMailDefault(newPreferredInfo);
+                                }
                             }
-
-                            tempIds = AddressIds;
-                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                                tempIds.Remove(controlId);
-                            AddressIds = tempIds;
-                            tempList = AddressList;
-                            tempList.Remove(controlId);
-                            AddressList = tempList;
-
+                            SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
                         }
-                        else
-                        {
-                            string errorMessages = "";
-                            if (lstObjPlayerInfo1.Preferred == true)
-                                errorMessages = ",Address cannot be deleted without an existing Preferred address.";
-                            else
-                                errorMessages = ",Address cannot be deleted without an existing non temp address.";
-                            #region ""      Show Validation PopUp       ""
 
-                            ResetPopupPanel();
-                            pnlCancelNotify.Visible = lblMissingMessage.Visible = dlMessingField.Visible = btnOk.Visible = true;
-                            if (errorMessages.Length > 1)
-                                errorMessages = errorMessages.Substring(1, errorMessages.Length - 1);
-                            dlMessingField.DataSource = errorMessages.Split(',').ToList();
-                            dlMessingField.DataBind();
-                            lblMissingMessage.Text = ENROLLMENTERROR;
-
-                            wdwNotification.Header.CaptionText = NOTIFICATION;
-                            btnEnrollOnly.Focus();
-                            wdwNotification.InitialLocation = DialogWindowPosition.Centered;
-                            wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
-
-
-                            #endregion
-                            //System.Web.UI.ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "AlertBox", "alert('Address cannot be deleted without an existing non temp address. ');", true);
-                        }
+                        tempIds = AddressIds;
+                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                            tempIds.Remove(controlId);
+                        AddressIds = tempIds;
+                        tempList = AddressList;
+                        tempList.Remove(controlId);
+                        AddressList = tempList;
                         InitializeControls();
                         if (AddressList.Count == 0)
                             btnAdd_Click(btnAddress, null);
                         break;
                     case "Email":
+                        List<PlayerEmail> lstPlayerEmailCI = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
                         if (id != 0)
                         {
+                            isPreferred = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
                             EnrollmentDAL.DeleteEmail(new PlayerEmail
                             {
                                 ID = id,
@@ -4176,6 +4157,18 @@ namespace ATI.Loyalty.WebApp
                                 authorizerID = null
 
                             });
+
+                            if (isPreferred && lstPlayerEmailCI.Any(x => x.ID == id))
+                            {
+                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
+                                }
+                            }
+                            
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
                         }
                         tempIds = EmailIds;
@@ -4190,8 +4183,10 @@ namespace ATI.Loyalty.WebApp
                             btnAdd_Click(btnEmail, null);
                         break;
                     case "Telephone":
+                        List<PlayerPhone> lstPlayerPhoneCI = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
                         if (id != 0)
                         {
+                            isPreferred = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
                             EnrollmentDAL.DeletePhone(new PlayerPhone
                             {
                                 ID = id,
@@ -4200,6 +4195,17 @@ namespace ATI.Loyalty.WebApp
                                 userId = _objSessionInfoPage.LoginName,
                                 authorizerID = null
                             });
+                            
+                            if (isPreferred && lstPlayerPhoneCI.Any(x => x.ID == id))
+                            {
+                                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdatePlayerPhone(newPreferredInfo);
+                                }
+                            }
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
                         }
                         tempIds = TelephoneIds;
@@ -4214,9 +4220,22 @@ namespace ATI.Loyalty.WebApp
                             btnAdd_Click(btnTelephone, null);
                         break;
                     case "Social":
+                        List<ContactSocial> listPlayerSocial = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
                         if (id != 0)
                         {
+                            isPreferred = listPlayerSocial != null && listPlayerSocial.Any(x => x.PlayerSocialID == id && x.Status == true && x.Preferred == true);
                             EnrollmentDAL.DeleteSocial(new ContactSocial { PlayerSocialID = id, Status = false });
+
+                            if (isPreferred && listPlayerSocial.Any(x => x.PlayerSocialID == id))
+                            {
+                                var newPreferredInfo = listPlayerSocial.Where(x => x.PlayerSocialID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
+                                }
+                            }
                         }
                         tempIds = SocialIds;
                         if (tempIds.Keys.Any(x => x.Equals(controlId)))
@@ -4230,9 +4249,22 @@ namespace ATI.Loyalty.WebApp
                             btnAdd_Click(btnSocial, null);
                         break;
                     case "SMS":
+                        List<ContactSMS> lstPlayerSMSCI = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
                         if (id != 0)
                         {
-                            EnrollmentDAL.DeleteSms(new ContactSMS { PlayerSMSID = id, Status = false });
+                            isPreferred = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id && x.Status == true && x.Preferred == true);
+                            EnrollmentDAL.DeleteSms(new ContactSMS { PlayerSMSID = id, Status = false }); 
+
+                            if (isPreferred && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id))
+                            {
+                                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
+                                }
+                            }
                         }
                         tempIds = SmsIds;
                         if (tempIds.Keys.Any(x => x.Equals(controlId)))
