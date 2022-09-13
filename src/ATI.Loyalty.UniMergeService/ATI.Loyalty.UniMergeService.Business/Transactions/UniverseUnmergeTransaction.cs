@@ -85,16 +85,16 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                 {
                     while (dataReader.Read())
                     {
-                        mergeActionID = DataParser.GetSafeLong(dataReader, "MergeActionID", 0);                  
+                        mergeActionID = DataParser.GetSafeLong(dataReader, "MergeActionID", 0);
                     }
                     dataReader.Close();
                 }
                 resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
-                resultUnMergePlayerEBBuckets=  _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
+                resultUnMergePlayerEBBuckets = _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
                 resultUnMergeTierPointsVictim = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.VictimPlayerId, propertyId, 0);
-                resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0,true);
-                resultRebuildTripsSurvivor = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, 0, GlobalConstants.UniMerge);
-                resultRebuildTripsVictim = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, 0, GlobalConstants.UniMerge);
+                resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0, true);
+                resultRebuildTripsSurvivor = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, GlobalConstants.UniMerge);
+                resultRebuildTripsVictim = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, GlobalConstants.UniMerge);
 
                 success = resultUnMergePersonalInfo && resultUnMergePlayerEBBuckets && resultUnMergeTierPointsVictim && resultUnMergeTierPointsSurvivor
                     && resultRebuildTripsSurvivor && resultRebuildTripsVictim;

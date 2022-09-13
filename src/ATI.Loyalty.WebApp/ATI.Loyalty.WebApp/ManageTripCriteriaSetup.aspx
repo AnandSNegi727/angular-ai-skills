@@ -23,9 +23,9 @@
                                 <div class="row form-group">
                                     <div class="col-3" id="divTripsSearch" runat="server">
                                         <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                            <asp:ListItem Text="<%$Resources:Global, All%>" Value="All"></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:Global, Active%>" Value="Active" Selected="true" ></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:Global, InActive%>" Value="Inactive"></asp:ListItem>
+                                            <asp:ListItem Text="All" Value="All"></asp:ListItem>
+                                            <asp:ListItem Text="Active" Value="Active" Selected="true" ></asp:ListItem>
+                                            <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="<%$Resources:SEARCH %>"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>

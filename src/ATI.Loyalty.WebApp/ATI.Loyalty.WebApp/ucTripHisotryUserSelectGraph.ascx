@@ -47,7 +47,6 @@
         prm.add_endRequest(function () {
             RenderMultiSelectDropDownRating();
             RenderMultiSelectDropDownProperty();
-
             SetMultiselectDropdown();
         });
 
@@ -263,7 +262,6 @@
                                         <%} %>
                                     </tbody>
                                 </table>
-
                             </div>
                         </div>
                     </div>

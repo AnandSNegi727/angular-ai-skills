@@ -168,6 +168,9 @@
   <data name="EnableDaylightSavings" xml:space="preserve">
     <value>Enable Daylight Savings</value>
   </data>
+  <data name="ERROR_SEE_LOG_FOR_MORE_DETAILS" xml:space="preserve">
+    <value>Error, see log for more details.</value>
+  </data>
   <data name="ExchangeEnabled" xml:space="preserve">
     <value>{0} Exchange Enabled</value>
   </data>

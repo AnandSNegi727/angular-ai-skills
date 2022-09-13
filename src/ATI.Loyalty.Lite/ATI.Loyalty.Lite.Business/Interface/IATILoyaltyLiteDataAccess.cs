@@ -89,6 +89,29 @@ namespace ATI.Loyalty.Lite.Business.Interface
         List<PropertyDAPPlayerPlans> GetPropertyDAPbyPlayerID(long playerId);
 
         /// <summary>
+        /// Gets the property dap plan.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>DataSet.</returns>
+        DataSet GetPropertyDapPlan(long PlayerID);
+
+        /// <summary>
+        /// Gets the scheduled tours by player identifier.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="ActiveStatus">if set to <c>true</c> [active status].</param>
+        /// <returns>List&lt;Tour&gt;.</returns>
+        List<Tour> GetScheduledToursByPlayerId(long PlayerID, bool? ActiveStatus = null);
+
+        /// <summary>
+        /// Gets the maximum name of the lengthfor player first and last.
+        /// </summary>
+        /// <returns>
+        /// List&lt;System.String&gt;.
+        /// </returns>
+        List<string> GetMaxLengthforPlayerFirstAndLastName();
+
+        /// <summary>
         /// Inserts the player access log.
         /// </summary>
         /// <param name="LogDateTime">The log date time.</param>

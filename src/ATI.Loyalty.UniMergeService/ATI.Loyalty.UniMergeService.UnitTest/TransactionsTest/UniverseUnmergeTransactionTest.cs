@@ -113,10 +113,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
         public void Execute_Process_When_Process_Returns_True()
         {
             //Arrange
-            _unimergeServiceDAL.Setup(fake => fake.UnMergePersonalInfo(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(),It.IsAny<long>())).Returns(true);
+            _unimergeServiceDAL.Setup(fake => fake.UnMergePersonalInfo(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Returns(true);
             _unimergeServiceDAL.Setup(fake => fake.UnMergePlayerEBBuckets(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>())).Returns(true);
             _unimergeServiceDAL.Setup(fake => fake.MergeTierPoints(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<bool>())).Returns(true);
-            _unimergeServiceDAL.Setup(fake => fake.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+            _unimergeServiceDAL.Setup(fake => fake.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
             _unimergeServiceDAL.Setup(fake => fake.MergeErrorFlag_Mrg(It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<string>()));
             //Act
             _universeUnMergeTransaction = new UniverseUnmergeTransaction(_mergeTransactionDetail);
@@ -143,11 +143,11 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             //Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(false, result);
-        }   
-        
+        }
+
         //Achievers are not used anymore in 2.0 unmerge
-        
-            //[TestMethod]
+
+        //[TestMethod]
         //public void Execute_Process_When_UnMergeAchievers_ThrowsException()
         //{
         //    //Arrange
@@ -226,7 +226,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _unimergeServiceDAL.Setup(fake => fake.UnMergePersonalInfo(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception { Source = "Moq" });
             _unimergeServiceDAL.Setup(fake => fake.UnMergePlayerEBBuckets(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>())).Returns(true);
             _unimergeServiceDAL.Setup(fake => fake.MergeTierPoints(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<bool>())).Returns(true);
-            _unimergeServiceDAL.Setup(fake => fake.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+            _unimergeServiceDAL.Setup(fake => fake.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
             _unimergeServiceDAL.Setup(fake => fake.MergeErrorFlag_Mrg(It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<string>()));
             //Act
             _universeUnMergeTransaction = new UniverseUnmergeTransaction(_mergeTransactionDetail);

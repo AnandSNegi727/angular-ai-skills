@@ -75,10 +75,10 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-26-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-84-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-86-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-34-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-37-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-6-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -87,7 +87,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.External.DataMagine.1.0.0-1-Daily\lib\net462\ATI.Loyalty.External.DataMagine.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-41-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-44-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-1-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -853,7 +853,6 @@
     <Content Include="Images\star.png" />
     <Content Include="JS\CODE39.js" />
     <Content Include="JS\JsBarcode.js" />
-    <Content Include="LimitCompsByTierOutlet.aspx" />
     <Content Include="ManageCompAccounting.aspx" />
     <Content Include="ManageEarnedExchange.aspx" />
     <Content Include="ManageExternalCampaigns.aspx" />
@@ -4439,13 +4438,6 @@
     </Compile>
     <Compile Include="IdExpiredPopup.aspx.designer.cs">
       <DependentUpon>IdExpiredPopup.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="LimitCompsByTierOutlet.aspx.cs">
-      <DependentUpon>LimitCompsByTierOutlet.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="LimitCompsByTierOutlet.aspx.designer.cs">
-      <DependentUpon>LimitCompsByTierOutlet.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageCompAccounting.aspx.cs">
       <DependentUpon>ManageCompAccounting.aspx</DependentUpon>

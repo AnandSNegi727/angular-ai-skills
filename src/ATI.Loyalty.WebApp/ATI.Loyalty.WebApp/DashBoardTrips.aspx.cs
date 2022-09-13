@@ -15,6 +15,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
 using ATI.Loyalty.WebApp.CommonBase;
 using System.Data.SqlTypes;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -122,7 +123,7 @@ namespace ATI.Loyalty.WebApp
                     _filterRatingData = null;
 
                     DefaultTripsTab();
-                    BindAllDataForTripRatings();
+                    BindAllDataForTripRatings(true, true);
                 }
 
                 if (Session[AppConstants.TRIP_SELECTED_TripNumber] != null
@@ -130,9 +131,10 @@ namespace ATI.Loyalty.WebApp
                 {
                     DefaultTripsTab("btnPlayerRatings");
                     BindControlsData();
-                    BindAllDataForTripRatings(true);
+                    BindAllDataForTripRatings(false, true);
                     Session[AppConstants.TRIP_SELECTED_TripNumber] = null;
                 }
+                ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
             }
             catch (Exception ex)
             {
@@ -149,7 +151,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void lnkSearch_Click(object sender, EventArgs e)
         {
-            SearchTripsAndTripRatings();
+            SearchTripsAndTripRatings(false, true);
         }
 
         protected void txtRatingId_TextChanged(object sender, EventArgs e)
@@ -177,6 +179,7 @@ namespace ATI.Loyalty.WebApp
                 BindPropertyGroup();
                 BindRatingTypes();
                 SelectAllRatingAndProperties();
+                ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
             }
         }
 
@@ -249,7 +252,8 @@ namespace ATI.Loyalty.WebApp
                     BindPropertyGroup();
                     BindRatingTypes();
                     SelectAllRatingAndProperties();
-                    SearchTripsAndTripRatings();
+                    SearchTripsAndTripRatings(true, true);
+                    ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
                     break;
                 case "btnActivityCharts":
                     btnActivityCharts.AddCssClass("active");
@@ -270,12 +274,12 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void SearchTripsAndTripRatings()
+        private void SearchTripsAndTripRatings(bool isMaxTripNumber, bool isSearch = false)
         {
             _tripCardDetails = null;
             _allRatingData = null;
             _filterRatingData = null;
-            BindAllDataForTripRatings(true);
+            BindAllDataForTripRatings(isMaxTripNumber, isSearch);
         }
 
         protected decimal GetDecimalFormat(string decimalNo)
@@ -307,20 +311,20 @@ namespace ATI.Loyalty.WebApp
             return formattedAmount;
         }
 
-        private void BindAllDataForTripRatings(bool isSearch = false)
+        private void BindAllDataForTripRatings(bool isMaxTripNumber, bool isSearch)
         {
-            BindTripDetailCard(isSearch);
-            BindTripRatingCards(isSearch);
+            BindTripDetailCard(isMaxTripNumber, isSearch);
+            BindTripRatingCards(isMaxTripNumber, isSearch);
             ResetTripRatingControls(isSearch);
         }
 
-        private void BindTripDetailCard(bool isSearch)
+        private void BindTripDetailCard(bool isMaxTripNumber, bool isSearch)
         {
             try
             {
                 if (_tripCardDetails == null || isSearch)
                 {
-                    IEnumerable<RatingDataPoints> lstOfRatingDataPnts = ApiHelper.RestApiAccess.GetTripDataPointsAndDetails(GetTripRatingData());
+                    IEnumerable<RatingDataPoints> lstOfRatingDataPnts = ApiHelper.RestApiAccess.GetTripDataPointsAndDetails(GetTripRatingData(isMaxTripNumber));
 
                     if (lstOfRatingDataPnts != null && lstOfRatingDataPnts.Count() > 0)
                     {
@@ -420,13 +424,13 @@ namespace ATI.Loyalty.WebApp
             return (string.IsNullOrEmpty(updatedName) ? dataPointName : updatedName, dataPointValue);
         }
 
-        private void BindTripRatingCards(bool isSearch)
+        private void BindTripRatingCards(bool isMaxTripNumber, bool isSearch)
         {
             try
             {
                 if (_allRatingData == null || isSearch)
                 {
-                    IEnumerable<Dictionary<string, object>> lstOfRatingData = ApiHelper.RestApiAccess.GetTripRatingData(GetTripRatingData());
+                    IEnumerable<Dictionary<string, object>> lstOfRatingData = ApiHelper.RestApiAccess.GetTripRatingData(GetTripRatingData(isMaxTripNumber));
 
                     long ratingID = 0;
                     Dictionary<long, List<KeyValuePair>> collectionOfRatings = new Dictionary<long, List<KeyValuePair>>();
@@ -537,7 +541,7 @@ namespace ATI.Loyalty.WebApp
                 ddlPaging.Items.Insert(0, "Go To Page");
             }
         }
-        private TripRatingSearchOption GetTripRatingData()
+        private TripRatingSearchOption GetTripRatingData(bool isMaxNumber)
         {
             TripRatingSearchOption ratingSearchOption = new TripRatingSearchOption
             {
@@ -558,6 +562,7 @@ namespace ATI.Loyalty.WebApp
             else
             {
                 ratingSearchOption.RatingId = Convert.ToInt64(txtRatingId.Text);
+                SelectAllRatingAndProperties();
             }
             if (string.IsNullOrEmpty(txtFromDate.Text))
             {
@@ -581,7 +586,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ratingSearchOption.ToDate = Convert.ToDateTime(txtToDate.Text);
             }
-            ratingSearchOption.UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
+            ratingSearchOption.IsMaxTripNumber = isMaxNumber;
             ratingSearchOption.Properties = GetAllSelectedPropertyIds();
             ratingSearchOption.RatingTypes = GetAllSelectedRatingIds();
             return ratingSearchOption;
@@ -615,21 +620,6 @@ namespace ATI.Loyalty.WebApp
                     ddlPropertyGroup.DataTextField = "Name";
                     ddlPropertyGroup.DataValueField = "ID";
                     ddlPropertyGroup.DataBind();
-
-                    foreach (ListItem item in ddlPropertyGroup.Items)
-                    {
-                        //Select all property default
-                        if (item.Value != "-1")
-                        {
-                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
-
-                            if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
-                            {
-                                var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
-                                item.Attributes.Add("title", str);
-                            }
-                        }
-                    }
                 }
             }
             catch (Exception ex)
