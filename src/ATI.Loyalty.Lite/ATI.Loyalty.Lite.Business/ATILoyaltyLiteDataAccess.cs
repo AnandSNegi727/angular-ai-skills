@@ -12914,6 +12914,10 @@ namespace ATI.Loyalty.Lite.Business
                     processTierBonusRequest.DefaultPropertyId = playerInfo.EnrollmentPropertyId;
                     processTierBonusRequest.InterfacesEnum = Ati.Buckets.Models.Enums.InterfacesEnum.LoyaltyLite;
                     playerBLL.ProcessTierBonus(processTierBonusRequest);
+                  
+                    //Generate new OCR based on ENABLEMAXCARD configuration
+                    playerBLL.GenerateNewOCR(processTierBonusRequest.PlayerId);
+
                 }
             }
             catch (Exception ex)
