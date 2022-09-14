@@ -922,7 +922,7 @@
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>TRANSPORT=1 OR IS_HTTP_PORT_DISABLED="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>TRANSPORT=1 OR IS_CERTI_VALID="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Enable</td><td>IS_CERTI_VALID="True"</td></row>
-		<row><td>CertificateInstall</td><td>Next</td><td>Disable</td><td>SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH="&lt;Path to certificate file&gt;"</td></row>
+		<row><td>CertificateInstall</td><td>Next</td><td>Disable</td><td>CERTIFICATE_OPTION="" OR (SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH="&lt;Path to certificate file&gt;")</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Enable</td><td>SKIPCERTI=1 OR CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;" OR CERTIFICATE_OPTION=1</td></row>
 		<row><td>CertificateInstall</td><td>RadioButtonGroup1</td><td>Disable</td><td>SKIPCERTI=1</td></row>
 		<row><td>CertificateInstall</td><td>RadioButtonGroup1</td><td>Enable</td><td>SKIPCERTI&lt;&gt;1</td></row>
@@ -1273,7 +1273,7 @@
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetExistingCertificateHash</td><td>IS_CERT_PRESENT = "True"</td><td>4</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetWebSiteName</td><td>IS_WEBSITE_NAME_VALID = "True"</td><td>2</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateWebSiteName</td><td>1</td><td>1</td></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>6</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>cmbWebsiteList</td><td>ActionData</td><td>InstallWelcome</td><td> </td><td>1</td></row>
 	</table>
 
@@ -2381,9 +2381,6 @@ On error resume next
 
 IsValid = True
 
-if Session.Property("CERTIFICATE_OPTION")= "" then
-  MsgBox "Kindly select certificate"
-end if
 
 APPLICATION_NAME = Session.Property("APPLICATION_NAME")
 
