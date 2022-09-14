@@ -1102,7 +1102,7 @@
 		<row><td>CertificateInstall</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>DoAction</td><td>GetWebsiteList2</td><td>1</td><td>3</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>DoAction</td><td>ValidateCertificateEntry</td><td>1</td><td>1</td></row>
-		<row><td>CertificateInstall</td><td>Next</td><td>NewDialog</td><td>ApplicationConfigurationSettings</td><td>1</td><td>2</td></row>
+		<row><td>CertificateInstall</td><td>Next</td><td>NewDialog</td><td>ApplicationConfigurationSettings</td><td>IS_CERTI_VALID="True"</td><td>2</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>DoAction</td><td>FileBrowse</td><td>1 </td><td>4</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>[CERTIPASS]</td><td>[CERTIPASS]</td><td>1 </td><td>5</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>[CERTIPFXFILEPATH]</td><td>[IS_BROWSE_FILEBROWSED]</td><td>1</td><td>6</td></row>
@@ -1272,7 +1272,7 @@
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetExistingCertificateHash</td><td>IS_CERT_PRESENT = "True"</td><td>4</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetWebSiteName</td><td>IS_WEBSITE_NAME_VALID = "True"</td><td>2</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateWebSiteName</td><td>1</td><td>1</td></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>6</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>cmbWebsiteList</td><td>ActionData</td><td>InstallWelcome</td><td> </td><td>1</td></row>
 	</table>
 
@@ -2387,12 +2387,12 @@ If Session.Property("SKIPCERTI") &lt;&gt; "1" Then
 		certificate = Split(Session.Property("EXISTING_CERTIFICATE_LIST"), ":")
 		resString = certificate(1)  
 		If Len(resString) = 0 Then
-			'displayMessage = "Please select existing certificate or Browse to install the certificate."                            
+			displayMessage = "Please select existing certificate or Browse to install the certificate."                            
 			IsValid = False
 		End If
 	Else
 		If Session.Property("CERTIPFXFILEPATH") = "&lt;Path to certificate file&gt;" Then
-			'displayMessage = "Please select existing certificate or Browse to install the certificate."                            
+			displayMessage = "Please select existing certificate or Browse to install the certificate."                            
 			IsValid = False
 		End If
 	End If
@@ -2402,7 +2402,7 @@ If IsValid = True Then
 	Session.Property("IS_CERTI_VALID") = "True"             
 Else
 	Session.Property("IS_CERTI_VALID") = "False"  
-    'MsgBox displayMessage, 16 , APPLICATION_NAME
+    MsgBox displayMessage, 16 , APPLICATION_NAME
 End If  
 
 If Session.Property("IS_CERTI_VALID") = "False" Then
