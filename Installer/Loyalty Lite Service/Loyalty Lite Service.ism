@@ -1087,7 +1087,8 @@
 		<row><td>AppPoolConfigurationSettings</td><td>Next</td><td>DoAction</td><td>VerifyUserCredential</td><td>1</td><td>1</td></row>
 		<row><td>AppPoolConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>DatabaseConfigurationSettings</td><td>IS_USERNAME_VALID="True"</td><td>3</td></row>
 		<row><td>AppPoolConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>HaltInstallUserPassword</td><td>IS_USERNAME_VALID="False"</td><td>2</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>CertificateInstall</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>CertificateInstall</td><td>TRANSPORT=2</td><td>1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>TRANSPORT=1</td><td>2</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ConfigureDestinationDirectory</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>NullValueCheckHostName</td><td>1</td><td>3</td></row>
@@ -6605,7 +6606,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION;IS_ELASTICSEARCH1;LOGSTASH_HOSTNAME;LOGSTASH_PORT;IS_ELASTICSEARCH;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TEXT_WEBSITE_NAME</td><td/><td/></row>
-		<row><td>TRANSPORT</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{3660A597-1813-439D-AE15-76691228026E}</td><td/></row>
 		<row><td>WEBSITELIST</td><td/><td/></row>
 		<row><td>WEB_ADDRESS</td><td/><td/></row>

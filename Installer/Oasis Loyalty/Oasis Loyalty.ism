@@ -898,18 +898,18 @@
 		<row><td>SplashBitmap</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SplashBitmap</td><td>Image</td><td>Bitmap</td><td>13</td><td>12</td><td>349</td><td>211</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary5</td></row>
 		<row><td>SplashBitmap</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Edit1</td><td>Edit</td><td>136</td><td>115</td><td>181</td><td>19</td><td>7</td><td>TEXT_WEBSITE_NAME</td><td/><td>Next</td><td>##NEW_STRING78##</td><td/><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Edit1</td><td>Edit</td><td>136</td><td>115</td><td>181</td><td>19</td><td>7</td><td>TEXT_WEBSITE_NAME</td><td/><td>Cancel</td><td>##NEW_STRING78##</td><td/><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>8</td><td>61</td><td>355</td><td>100</td><td>16777219</td><td>EXISTING_WEBSITE</td><td/><td>cmbWebsiteList</td><td/><td/><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Text1</td><td>Text</td><td>18</td><td>11</td><td>292</td><td>25</td><td>65539</td><td>NewProperty51</td><td>##NEW_STRING119##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Text2</td><td>Text</td><td>18</td><td>27</td><td>292</td><td>25</td><td>65539</td><td>NewProperty52</td><td>##NEW_STRING120##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>cmbWebsiteList</td><td>ComboBox</td><td>136</td><td>73</td><td>182</td><td>50</td><td>196611</td><td>IIS_WEBSITE_LIST</td><td/><td>Edit1</td><td>##NEW_STRING77##</td><td/><td/><td/><td/></row>
 	</table>
 
@@ -2380,6 +2380,10 @@ end if
 On error resume next
 
 IsValid = True
+
+if Session.Property("CERTIFICATE_OPTION")= "" then
+  MsgBox "Kindly select certificate"
+end if
 
 APPLICATION_NAME = Session.Property("APPLICATION_NAME")
 
@@ -5706,7 +5710,9 @@ end function</td><td/><td/></row>
 		<row><td>NEW_STRING116</td><td>1033</td><td>{&amp;Tahoma8}Filebeat.yml path: C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml </td><td>0</td><td/><td>338307443</td></row>
 		<row><td>NEW_STRING117</td><td>1033</td><td>Http</td><td>0</td><td/><td>1688890674</td></row>
 		<row><td>NEW_STRING118</td><td>1033</td><td>Https</td><td>0</td><td/><td>1688898866</td></row>
+		<row><td>NEW_STRING119</td><td>1033</td><td>{&amp;MSSansBold8}Website Configuration Settings</td><td>0</td><td/><td>1823089779</td></row>
 		<row><td>NEW_STRING12</td><td>1033</td><td>WebSite</td><td>0</td><td/><td>-970735508</td></row>
+		<row><td>NEW_STRING120</td><td>1033</td><td>Please select an existing Website or Create a new Website.</td><td>0</td><td/><td>1823095923</td></row>
 		<row><td>NEW_STRING13</td><td>1033</td><td>WebApplication</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING14</td><td>1033</td><td>Host Name:</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING15</td><td>1033</td><td>Application Name:</td><td>0</td><td/><td>-299651855</td></row>
@@ -6530,6 +6536,8 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>NewProperty49</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
 		<row><td>NewProperty50</td><td>0</td><td/></row>
+		<row><td>NewProperty51</td><td>0</td><td/></row>
+		<row><td>NewProperty52</td><td>0</td><td/></row>
 		<row><td>NewProperty6</td><td>0</td><td/></row>
 		<row><td>NewProperty7</td><td>0</td><td/></row>
 		<row><td>NewProperty8</td><td>0</td><td/></row>
@@ -6580,7 +6588,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TEXT_WEBSITE_NAME</td><td/><td/></row>
-		<row><td>TRANSPORT</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{4E6E5C1D-A886-4020-BC0F-8AEAFBB71082}</td><td/></row>
 		<row><td>WEBSITELIST</td><td/><td/></row>
 		<row><td>WEB_ADDRESS</td><td/><td/></row>
