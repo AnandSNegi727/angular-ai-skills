@@ -1608,7 +1608,7 @@
                                                         <td valign="top" align="left" style="border-width: 0; height: 15px;">
                                                             <div id="divAccountType" runat="server" visible="false">
                                                                 <label>
-                                                                    Account Type:&nbsp;</label>
+                                                                    Enrollment Type:&nbsp;</label>
 
                                                             </div>
                                                         </td>
