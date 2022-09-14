@@ -324,8 +324,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
                     }
 
-                    var selectedPropertyGroupIds = GetSelectedPropertyGroupIds();                    
-                    var selectedRatingTypes = GetSelectedRatingTypes();                    
+                    var selectedPropertyGroupIds = GetSelectedPropertyGroupIds();
+                    var selectedRatingTypes = GetSelectedRatingTypes();
                     Session[AppConstants.TRIP_SELECTED_PROPERTIES] = selectedPropertyGroupIds;
                     Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = selectedRatingTypes;
                 }
@@ -460,7 +460,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// adding dot to empty value, setting precision on decimal values,etc.
         /// </summary>
         /// <param name="gridViewRow"></param>
-        private void GridViewCellFormatting(GridViewRow gridViewRow, string dataPointName,DataTable dataSource)
+        private void GridViewCellFormatting(GridViewRow gridViewRow, string dataPointName, DataTable dataSource)
         {
             try
             {
@@ -1279,11 +1279,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         break;
                     }
                     decimal? totalBuyIn = 0;
-                    if(tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.BUY_IN))
+                    if (tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.BUY_IN))
                     {
                         totalBuyIn = playerTripSummaryView.Sum(x => x.BuyIn);
                         filteredRatingsToDisp.AddRange(GetRatingsToDisplay(TripDataPointsConstants.BUY_IN));
-                        filteredRatingsToDisp =filteredRatingsToDisp.OrderBy(x => x.RatingTypeName).ToList();
+                        filteredRatingsToDisp = filteredRatingsToDisp.OrderBy(x => x.RatingTypeName).ToList();
                     }
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.CoinIn) + totalBuyIn;
 
@@ -1328,12 +1328,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                         break;
                     }
                     decimal? totalCoinIn = 0;
-                    
-                    if(tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.COIN_IN))
+
+                    if (tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.COIN_IN))
                     {
                         totalCoinIn = playerTripSummaryView.Sum(x => x.CoinIn);
                         filteredRatingsToDisp.AddRange(GetRatingsToDisplay(TripDataPointsConstants.COIN_IN));
-                        filteredRatingsToDisp =filteredRatingsToDisp.OrderBy(x => x.RatingTypeName).ToList();
+                        filteredRatingsToDisp = filteredRatingsToDisp.OrderBy(x => x.RatingTypeName).ToList();
                     }
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.BuyIn) + totalCoinIn;
 
@@ -1440,15 +1440,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case TripDataPointsConstants.OFFER_REDEEMED:
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.OfferRedeemed);
                     break;
-
-                case TripDataPointsConstants.BUCKET_AWARD_REDEEMED:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.BucketAwardRedeemed);
-                    break;
-
-                case TripDataPointsConstants.PRIZE_REDEEMED:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.PrizeRedeemed);
-                    break;
-
+               
                 case TripDataPointsConstants.POINTS_EARNED:
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.PointsEarned);
                     break;
