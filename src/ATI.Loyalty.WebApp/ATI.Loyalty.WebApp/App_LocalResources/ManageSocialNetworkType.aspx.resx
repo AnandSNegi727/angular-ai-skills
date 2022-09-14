@@ -127,7 +127,7 @@
     <value>No Social Network Type found.</value>
   </data>
   <data name="NO_PERMISSION" xml:space="preserve">
-    <value>User does not have the permission to add or edit social network types</value>
+    <value>User does not have the permission to add or edit social network types.</value>
   </data>
   <data name="SOCIAL_NETWORK_SAVE" xml:space="preserve">
     <value>Social Network Type successfully saved.</value>
