@@ -8534,6 +8534,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\UpdateContactInformationMail_PopUp.aspx.resx" />
+    <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
