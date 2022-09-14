@@ -1440,16 +1440,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case TripDataPointsConstants.OFFER_REDEEMED:
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.OfferRedeemed);
                     break;
-
-                // need to be removed 
-                //case TripDataPointsConstants.BUCKET_AWARD_REDEEMED:
-                //    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.BucketAwardRedeemed);
-                //    break;
-
-                //case TripDataPointsConstants.PRIZE_REDEEMED:
-                //    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.PrizeRedeemed);
-                //    break;
-
+               
                 case TripDataPointsConstants.POINTS_EARNED:
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.PointsEarned);
                     break;
