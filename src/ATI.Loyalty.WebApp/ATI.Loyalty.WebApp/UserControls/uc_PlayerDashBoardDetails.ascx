@@ -118,19 +118,19 @@
                                                             <asp:Label ID="lblPlayerName" runat="server" />
                                                         </b></h2>
                                                         <p class="text-muted text-sm">
-                                                            <b>Player ID: </b>
+                                                            <b><%=Localize("PlayerID")%></b>
                                                             <asp:Label ID="lblPlayerId" runat="server" />
                                                         </p>
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>DOB: </b>
+                                                                    <b><%=Localize("DOB_Text")%></b>
                                                                     <asp:Label ID="lblDOB" runat="server" />
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Member Since: </b>
+                                                                    <b><%=Localize("MemberSince")%></b>
                                                                     <asp:Label ID="lblDoj" runat="server" />
                                                                 </p>
                                                             </div>
@@ -138,13 +138,13 @@
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Enrolled At: </b>
+                                                                    <b><%=Localize("EnrolledAt")%></b>
                                                                     <asp:Label ID="lblEnrolledAt" runat="server" />
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Account Type: </b>
+                                                                    <b><%=Localize("EnrollmentType")%></b>
                                                                     <asp:Label ID="lblAccountType" runat="server" />
                                                                 </p>
                                                             </div>
