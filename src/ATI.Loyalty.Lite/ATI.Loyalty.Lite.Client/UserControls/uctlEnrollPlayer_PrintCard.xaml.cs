@@ -39,7 +39,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     txtCardPrint.Text = Convert.ToString(App.OtherCriteria.DefaultCount);
                 }
-                lblMaxNumberOfCard.Text = "Maximum [9]";
+                int maxActiveCards = App.OtherCriteria.MaxActiveCards;
+                if (maxActiveCards == 0)
+                    lblMaxNumberOfCard.Text = "No Limit.";
+                else
+                    lblMaxNumberOfCard.Text = String.Format("Maximum [{0}]", maxActiveCards);
             }
             catch (Exception ex)
             {
@@ -79,7 +83,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 proc.EnableRaisingEvents = false;
                 proc.StartInfo.CreateNoWindow = true;
                 proc.StartInfo.UseShellExecute = false;
-                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.EnrollmentnewUniversalPlayerId.Trim() + "] [] [" + count + "]";
+                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.EnrollmentnewUniversalPlayerId.Trim() + "] [] [" + count + "] [" + App.UserName + "]";
                 proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
                 if (!File.Exists(proc.StartInfo.FileName))
                 {
@@ -102,6 +106,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
+                int maxActiveCards = App.OtherCriteria.MaxActiveCards;
+                int currentVal = Convert.ToInt32( txtCardPrint.Text);
+                if (maxActiveCards  !=0 &&maxActiveCards < currentVal)
+                {
+                    MessageBox.Show(String.Format("Number of cards to be print can't be greater than {0}", maxActiveCards));
+                    return;
+                }
+
                 if (_clientManager.ValidatePropertyConfig(ClientManager.PropertyID.ToString(), ClientManager.EnrollmentnewPlayerId, "PlayerEnrollPrinting"))
                 {
 
