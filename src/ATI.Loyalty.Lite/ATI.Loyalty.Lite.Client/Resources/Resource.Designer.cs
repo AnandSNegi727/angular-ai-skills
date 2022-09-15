@@ -61,6 +61,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Changes cannot be saved without any other Address preferred selection..
+        /// </summary>
+        internal static string ADDRESS_PREFERRED_VALIDATION {
+            get {
+                return ResourceManager.GetString("ADDRESS_PREFERRED_VALIDATION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Comp Value required..
         /// </summary>
         internal static string COMP_VALUE_REQUIRED {

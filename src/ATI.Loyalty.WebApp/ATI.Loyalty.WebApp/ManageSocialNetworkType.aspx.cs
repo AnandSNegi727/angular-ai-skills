@@ -1,4 +1,6 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
@@ -12,7 +14,7 @@ using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageSocialNetworkType : System.Web.UI.Page
+    public partial class ManageSocialNetworkType : BasePage
     {
         GroupPermissionInfo objGroupPermission;
         SocialTypeManager objSocialTypeManager = new SocialTypeManager();
@@ -24,24 +26,25 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (Session["GROUPPERMISSIONS"] != null)
+                if (Session[GlobalConstants.GROUP_PERMISSION] != null)
                 {
-                    objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                    objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                    btnSave.Enabled = btnAddSocialNetwork.Enabled = objGroupPermission.MANAGESOCIALTYPES;
+                    lblMessage.Text = !objGroupPermission.MANAGESOCIALTYPES ? Localize("NO_PERMISSION") : String.Empty;
+                    lblMessage.CssClass = !objGroupPermission.MANAGESOCIALTYPES ? GlobalConstants.ERROR  : GlobalConstants.SUCCESS;
                 }
+
                 if (!IsPostBack)
-                {
-                    if (objGroupPermission.MANAGESOCIALTYPES)
-                    {
+                {                    
                         ResetSocialType();
                         hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                        BindSocialType();
-                    }                    
+                        BindSocialType();                                        
                 }
-                lblMessage.Text = string.Empty;
+                
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Page_Load", "Manage Social Type", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
         }
@@ -70,7 +73,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    lblMessage.Text = "No Social Network Type found.";
+                    lblMessage.Text = Localize("NOT_FOUND");
                     lstSocialType.Items.Clear();
                 }
             }
@@ -79,12 +82,12 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
-            btnSave.Visible = false;
+            
         }
 
         private void DisplaySocialType(long SocialTypeID)
         {
-            ResetSocialType(true);
+            ResetSocialType(objGroupPermission.MANAGESOCIALTYPES);
             List<SocialNetworkType> list = objSocialTypeManager.GetSocialTypeListData(null, null);
             SocialNetworkType socialNetwork = list.FirstOrDefault(x => x.SocialTypeID == SocialTypeID);
 
@@ -113,7 +116,7 @@ namespace ATI.Loyalty.WebApp
         protected void lstSocialType_SelectedIndexChanged(object sender, EventArgs e)
         {
             DisplaySocialType(Convert.ToInt64(lstSocialType.SelectedValue));
-            btnSave.Visible = true;
+            
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
@@ -122,7 +125,7 @@ namespace ATI.Loyalty.WebApp
             {
                 long ID = 0;
                 SessionInfo objgetSessionInfo = new SessionInfo();
-                objgetSessionInfo = (SessionInfo)Session["UserSessionData"];
+                objgetSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
                 SocialNetworkType socialType = new SocialNetworkType();
                 socialType.SocialType = txtSocialTypeName.Text.Trim();
                 socialType.Active = chkActive.Checked;
@@ -139,40 +142,50 @@ namespace ATI.Loyalty.WebApp
                     ID = objSocialTypeManager.UpdateSocialType(socialType);
                 }
                 if (ID > 0)
-                    lblMessage.Text = "Social Network Type successfully saved.";
+				{
+                    lblMessage.Text = Localize("SOCIAL_NETWORK_SAVE");
+                    lblMessage.CssClass = GlobalConstants.SUCCESS;
+                }                    
                 else
-                    lblMessage.Text = "An error has occurred and the changes could not be saved.";
+				{
+                    lblMessage.Text = Localize("SOCIAL_NETWORK_SAVE_ERROR");
+                    lblMessage.CssClass = GlobalConstants.ERROR;
+                }                   
 
                 BindSocialType();
                 ResetSocialType();
             }
+			else
+			{
+                lblMessage.CssClass = GlobalConstants.ERROR;
+			}
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             lstSocialType.SelectedIndex = -1;
             ResetSocialType();
-            btnSave.Visible = false;
+            
         }
 
         protected void btnActive_Click(object sender, EventArgs e)
         {
             hidActiveFilter.Value = ActiveFilter.Active.ToString();
-            txtSocialTypeName.Text = "";
+            txtSocialTypeName.Text = String.Empty;
             ApplyListBoxFilter();
         }
 
         protected void btnInactive_Click(object sender, EventArgs e)
         {
             hidActiveFilter.Value = ActiveFilter.Inactive.ToString();
-            txtSocialTypeName.Text = "";
+            txtSocialTypeName.Text = String.Empty;
             ApplyListBoxFilter();
         }
 
         protected void btnAll_Click(object sender, EventArgs e)
         {
             hidActiveFilter.Value = ActiveFilter.All.ToString();
-            txtSocialTypeName.Text = "";
+            txtSocialTypeName.Text = String.Empty;
             ApplyListBoxFilter();
         }
 
@@ -183,7 +196,7 @@ namespace ATI.Loyalty.WebApp
 
         private bool ValidSocialType()
         {
-            if (IsRequired(txtSocialTypeName, "Social Type Name")) return false;
+            if (IsRequired(txtSocialTypeName, Localize("SOCIAL_TYPE_NAME"))) return false;
             List<SocialNetworkType> socialNetworks = objSocialTypeManager.GetSocialTypeListData(null, null);
             
             if (lstSocialType.SelectedIndex == -1)
@@ -193,7 +206,7 @@ namespace ATI.Loyalty.WebApp
 
             if (socialNetworks.Count > 0)
             {
-                lblMessage.Text = "Social Type Name already exists!";
+                lblMessage.Text = Localize("SOCIAL_TYPE_EXISTS");
                 return false;
             }
             
@@ -206,7 +219,7 @@ namespace ATI.Loyalty.WebApp
         {
             long ID = 0;
             SessionInfo objgetSessionInfo = new SessionInfo();
-            objgetSessionInfo = (SessionInfo)Session["UserSessionData"];
+            objgetSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
             SocialNetworkType socialType = new SocialNetworkType();
             socialType.SocialType = txtSocialTypeName.Text.Trim();
             socialType.Active = true;
@@ -216,9 +229,9 @@ namespace ATI.Loyalty.WebApp
             socialType.SocialTypeID = Convert.ToInt64(hdnSocialTypeID.Value);
             ID = objSocialTypeManager.UpdateSocialType(socialType);
             if (ID > 0)
-                ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('Social Type successfully saved.');", true);
+                ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", $"SuccessMessage('{Localize("SOCIAL_NETWORK_SAVE")}');", true);
             else
-                ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('An error has occurred and the changes could not be saved.');", true);
+                ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", $"SuccessMessage('{Localize("SOCIAL_NETWORK_SAVE_ERROR")}');", true);
 
             BindSocialType();
             ResetSocialType();
@@ -238,8 +251,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddSocialNetwork_Click(object sender, EventArgs e)
         {
             lstSocialType.SelectedIndex = -1;
-            ResetSocialType(true);
-            btnSave.Visible = true;
+            ResetSocialType(true);            
         }
 
         protected void ddlSocialStatus_SelectedIndexChanged(object sender, EventArgs e)
