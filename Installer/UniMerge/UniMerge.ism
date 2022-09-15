@@ -1076,10 +1076,10 @@
 On error resume next
 
 If Session.Property("TRANSPORT") = "1" Then
- Session.Property("TRANSPORTSELECT") = "Http"
+ Session.Property("TRANSPORTSELECT") = "http"
  
 else
- Session.Property("TRANSPORTSELECT") = "Https"
+ Session.Property("TRANSPORTSELECT") = "https"
  
 End If</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
