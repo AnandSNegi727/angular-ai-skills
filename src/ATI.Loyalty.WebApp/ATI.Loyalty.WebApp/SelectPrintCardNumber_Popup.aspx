@@ -136,18 +136,18 @@
                     </div>
                     <div class="col col-md">
                         <div class="row ">
-                            <div class="col">
+                            <div class="col mt-3">
                                 <div id="divActiveCards" runat="server"><%= Localize("NumberOfActiveCards") %>: <asp:Label ID="lblActiveCards" runat="server" Font-Bold="true"></asp:Label></div>  
-                                <div class="row ">
+                                <div class="row row mt-1">
                                     <div class="col">
                                     <%= Localize("NumbersOfCardsToPrint") %>: <asp:TextBox ID="txtNumberOfCard" runat="server" CssClass="numeric" Width="35%"  Font-Bold="true" MaxLength="9" 
-                                        Style="text-align: center" onblur="return validateCardCount();"></asp:TextBox>
+                                        Style="text-align: center; height: 22px;" onblur="return validateCardCount();"></asp:TextBox>
                                     </div>
                                 </div>
 
-                                <div class="row mt-5">
+                                <div class="row mt-1">
                                     <div class="col">
-                                        <i><%= Localize("MaximumNumberOfCardsAllows") %>: <asp:Label ID="lblMaxNumberOfCard" runat="server" Font-Bold="true"></asp:Label></i> 
+                                        <%= Localize("MaximumNumberOfCardsAllows") %>: <asp:Label ID="lblMaxNumberOfCard" runat="server" Font-Bold="true"></asp:Label>
                                         <asp:HiddenField ID="hdnMaxCardCount" runat="server"/> 
                                         <asp:HiddenField ID="hdnActiveCardCount" runat="server"/> 
                                         <asp:HiddenField ID="hdnIsReIssue" runat="server"/> 
