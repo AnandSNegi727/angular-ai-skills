@@ -580,17 +580,8 @@ namespace ATI.Loyalty.WebApp
                             {
                                 UvPlayerId = objPlayerManager.ConvertFromNineDigitPlayerID(UvPlayerId.Trim());
                             }
-                            if (!string.IsNullOrEmpty(lstPlayerInfo[0].NineDigitExternalID.ToString()) && Convert.ToBoolean(Session["ViewNineDigitExternalID"]))
-                            {
-                                lbl.Text = " - " + UvPlayerId + " - " + lstPlayerInfo[0].NineDigitExternalID.ToString() + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
-
-                                playrInfo = $" - {UvPlayerId} - {lstPlayerInfo[0].NineDigitExternalID} - {CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME)}";
-                            }
-                            else
-                            {
-                                lbl.Text = " - " + UvPlayerId + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
-                                playrInfo = $" - {UvPlayerId} - {CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME)}";
-                            }
+                            lbl.Text = " - " + UvPlayerId + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
+                            playrInfo = $" - {UvPlayerId} - {CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME)}";
                             Session["PlayerInfo"] = playrInfo;
 
                             var middele = lstPlayerInfo[0].MIDDLENAME.Replace("'", "`");
