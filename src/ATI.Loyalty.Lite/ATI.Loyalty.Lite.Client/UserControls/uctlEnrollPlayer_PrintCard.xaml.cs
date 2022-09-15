@@ -18,6 +18,7 @@ using System.Windows.Threading;
 using ATI.Loyalty.Lite.Client.Utilities;
 using System.Configuration;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -107,7 +108,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 int maxActiveCards = App.OtherCriteria.MaxActiveCards;
-                int currentVal = Convert.ToInt32( txtCardPrint.Text);
+                int currentVal = SafeDataUtil.SafeInt(txtCardPrint.Text);
+                if (currentVal <= 0)
+                {
+                    MessageBox.Show("Please enter cardprint count greater than 0.");
+                    return;
+                }
                 if (maxActiveCards  !=0 &&maxActiveCards < currentVal)
                 {
                     MessageBox.Show(String.Format("Number of cards to be print can't be greater than {0}", maxActiveCards));
