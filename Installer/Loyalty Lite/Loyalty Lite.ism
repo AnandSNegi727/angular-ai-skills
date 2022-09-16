@@ -7657,7 +7657,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_MODE</td><td>2</td><td>Docked</td><td>102</td><td>2</td><td>74</td><td>12</td><td>##NEW_STRING27##</td><td/><td>0</td></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
-		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>30</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING39##</td><td/><td>0</td></row>
+		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>35</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING39##</td><td/><td>0</td></row>
 		<row><td>TRANSPORT</td><td>2</td><td>2</td><td>35</td><td>62</td><td>172</td><td>22</td><td>##NEW_STRING40##</td><td/><td>0</td></row>
 		<row><td>_IsMaintenance</td><td>1</td><td>Change</td><td>0</td><td>0</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Modify##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>2</td><td>Reinstall</td><td>0</td><td>60</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Repair##</td><td/><td/></row>
