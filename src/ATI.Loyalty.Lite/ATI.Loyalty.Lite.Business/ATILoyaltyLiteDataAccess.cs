@@ -14955,6 +14955,7 @@ namespace ATI.Loyalty.Lite.Business
                         otherCriteria.ExceptionCount = DataParser.GetSafeInt(reader, "ExceptionCount", 0);
                         otherCriteria.POBox = DataParser.GetSafeString(reader, "POBox", string.Empty);
                         otherCriteria.DefaultOptIn = DataParser.GetSafeBool(reader, "DefaultOptIn", false);
+                        otherCriteria.MaxActiveCards = DataParser.GetSafeInt(reader, "MaxActiveCards", 0);
                     }
                     reader.Close();
                 }
