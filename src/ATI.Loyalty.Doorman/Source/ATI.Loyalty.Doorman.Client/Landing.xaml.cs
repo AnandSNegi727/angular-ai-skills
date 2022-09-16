@@ -17,7 +17,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using ATI.Loyalty.Doorman.Client.Model;
 
 namespace HA.HALo.Lounge.Client
 {

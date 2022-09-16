@@ -1,6 +1,6 @@
 using ATI.Loyalty.Doorman.Client.Properties;
 
-namespace ATI.Loyalty.Doorman.Client.Model
+namespace HA.HALo.Lounge.Client.Model
 {
     public class CardSwipeConfig
     {
