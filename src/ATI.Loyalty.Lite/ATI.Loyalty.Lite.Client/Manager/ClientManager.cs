@@ -9307,7 +9307,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
             List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = null;
             try
             {
-                lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList);
+                lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList).
+                    OrderBy(d => d.StatusCode).
+                    ThenByDescending(d => d.EndDate == "NA" ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList(); 
                 if (lstExclusionPlan != null && lstExclusionPlan.Count > 0)
                 {
                     lstExclusionPlan.ForEach(x =>
