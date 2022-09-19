@@ -170,6 +170,11 @@
         }
 
         function DeleteConfirmation() {
+            var isPnlPhoneVisible = $('#<%= pnlPhone.ClientID%>').is(":visible");
+            var isPnlEmailVisible = $('#<%= pnlEmailAddress.ClientID%>').is(":visible");
+            if (isPnlPhoneVisible || isPnlEmailVisible) {
+                return true;
+            }
             if (!confirm('Are you sure you want to delete?'))
                 return false;
         }
