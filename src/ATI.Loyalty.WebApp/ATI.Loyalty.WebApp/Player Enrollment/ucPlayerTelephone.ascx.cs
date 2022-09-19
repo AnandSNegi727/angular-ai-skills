@@ -73,8 +73,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultTelephoneType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultTelephoneType();
+                }
             }
             catch (Exception ex)
             {

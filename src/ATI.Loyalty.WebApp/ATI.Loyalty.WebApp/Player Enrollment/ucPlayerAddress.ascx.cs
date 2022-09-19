@@ -115,8 +115,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     BindStateDropDown(ds, USA);
                 }
-
-                BindDefaultsAddress();
+                if (Session["PlayerID"] == null) 
+                {
+                    BindDefaultsAddress();
+                }
             }
             catch (Exception ex)
             {
