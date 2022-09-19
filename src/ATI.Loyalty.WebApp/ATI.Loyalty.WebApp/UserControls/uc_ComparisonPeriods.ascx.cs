@@ -364,7 +364,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (item.Selected)
                     {
-                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(item.Value) };
+                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt64(item.Value) };
                         selectedPropertyGroups.Add(propertyIds);
                     }
                 }
