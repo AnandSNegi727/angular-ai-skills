@@ -39,7 +39,7 @@
                             <Label Name="labelPhoneNumber" Content="Phone Number" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0"></Label>
                             <Label Name="labelStatus" Content="Status" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0"></Label>
                             <ComboBox Name="PhoneTypeComboBox" Grid.Row="0" Grid.Column="1" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center"></ComboBox>
-                            <TextBox Name="txtPhoneNumber" Grid.Row="1" Grid.Column="1" MaxLength="14" KeyUp="txtPhoneNumber_KeyUp" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="NumericOnly" LostFocus="txtPhoneNumber_LostFocus"></TextBox>
+                            <TextBox Name="txtPhoneNumber" Grid.Row="1" Grid.Column="1" MaxLength="14" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="NumericOnly" LostFocus="txtPhoneNumber_LostFocus"></TextBox>
                             <ComboBox Name="StatusComboBox" Grid.Row="2" Grid.Column="1" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" DropDownClosed="StatusComboBox_DropDownClosed"></ComboBox>
                             <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
                                 <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold" Click="chkOptin_Click"></CheckBox>

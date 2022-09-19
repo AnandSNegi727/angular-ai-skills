@@ -330,54 +330,5 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return result;
         }
-
-        private void txtPhoneNumber_KeyUp(object sender, KeyEventArgs e)
-        {
-            if (string.IsNullOrEmpty(txtPhoneNumber.Text))
-            {
-                txtPhoneNumber.Text = string.Empty;
-                return;
-            }
-
-            // Backspace and Delete keys
-            var deleteKey = e.Key == Key.Delete || e.Key == Key.Back;
-            var keyCode = (int)e.Key;
-            var isValidKey = (keyCode >= 34 && keyCode <= 69) 
-                             || (keyCode >= 74 && keyCode <= 83) 
-                             || deleteKey;
-
-            if (!isValidKey)
-            {
-                return;
-            }
-            var ph = new String(txtPhoneNumber.Text.ToCharArray().Where(char.IsDigit).Take(10).ToArray());
-            var len = ph.Length;
-            if (len < 3)
-            {
-                ph = "(" + ph;
-            }
-            else if (len == 3)
-            {
-                ph = "(" + ph + ") ";
-            }
-            else if (len < 6)
-            {
-                ph = "(" + ph.Substring(0, 3) + ") " + ph.Substring(3, len - 3);
-            }
-            else if (len == 6)
-            {
-                ph = "(" + ph.Substring(0, 3) + ") " + ph.Substring(3, len - 3) + "-";
-            }
-            else
-            {
-                ph = "(" + ph.Substring(0, 3) + ") " + ph.Substring(3, 3) + "-" + ph.Substring(6, len - 6);
-            }
-            txtPhoneNumber.Text = ph;
-            if (!deleteKey)
-            {
-                txtPhoneNumber.CaretIndex = txtPhoneNumber.Text.Length + 1;
-            }
-            return;
-        }
     }
 }

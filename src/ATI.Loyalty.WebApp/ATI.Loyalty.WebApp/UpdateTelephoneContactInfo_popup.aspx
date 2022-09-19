@@ -184,7 +184,7 @@
                                 </div>
                                 <div class="col col-md">
                                     Phone Number
-                                     <asp:TextBox runat="server" ID="txtTelephoneNumber" AutoPostBack="true" CssClass="BtnPhoneValidation form-control form-control-sm" MaxLength="14" style="letter-spacing:0.08rem;"/>
+                                     <asp:TextBox runat="server" ID="txtTelephoneNumber" CssClass="BtnPhoneValidation form-control form-control-sm" MaxLength="14" style="letter-spacing:0.08rem;"/>
                                 </div>
                             </div>
                             <div class="row form-group">
@@ -342,33 +342,5 @@
             return true;
         }
     }
-
-    $('#<%=txtTelephoneNumber.ClientID %>').keyup(function (e) {
-        var ph = this.value.replace(/\D/g, '').substring(0, 10);
-        // Backspace and Delete keys
-        var deleteKey = (e.keyCode == 8 || e.keyCode == 46);
-        var keyCode = e.keyCode;
-        var isValidKey = (keyCode >= 34 && keyCode <= 69)
-                        || (keyCode >= 74 && keyCode <= 83)
-                        || deleteKey;
-        if (!isValidKey) {
-            return;
-        }
-        var len = ph.length;
-        if (len == 0) {
-            ph = ph;
-        } else if (len < 3) {
-            ph = '(' + ph;
-        } else if (len == 3) {
-            ph = '(' + ph + (deleteKey ? '' : ') ');
-        } else if (len < 6) {
-            ph = '(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6);
-        } else if (len == 6) {
-            ph = '(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6) + (deleteKey ? '' : '-');
-        } else {
-            ph = '(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6) + '-' + ph.substring(6, 10);
-        }
-        this.value = ph;
-    });
 
 </script>
