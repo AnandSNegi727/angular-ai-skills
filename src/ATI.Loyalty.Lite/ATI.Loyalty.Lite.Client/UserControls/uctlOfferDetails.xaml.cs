@@ -69,6 +69,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             txtMemo.Text = string.IsNullOrEmpty(objOfferDetails.Memo) ? string.Empty : objOfferDetails.Memo;
             txtAvailableAmount.Text = objOfferDetails.AvailableAmount.HasValue ? objOfferDetails.AmountPresentation : string.Empty;
             txtPrivate.Text = objOfferDetails.PrivateOffer;
+            lblPrivate.Text = ATI.Loyalty.Lite.Client.Resources.Resource.PrivateOfferLabel;
             var lstProperty = new List<String>();
             string properties = string.IsNullOrEmpty(objOfferDetails.PropertyName) ? string.Empty : objOfferDetails.PropertyName;
             string[] prp = properties.Split(',').Distinct().ToArray();

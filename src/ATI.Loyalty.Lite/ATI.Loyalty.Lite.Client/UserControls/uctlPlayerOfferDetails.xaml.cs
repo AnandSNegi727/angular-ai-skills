@@ -78,6 +78,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             txtRedeemedProperty.Text = string.IsNullOrEmpty(objOfferDetails.RedeemedProperty) ? string.Empty : objOfferDetails.RedeemedProperty;
             txtLocation.Text = string.IsNullOrEmpty(objOfferDetails.Location) ? string.Empty : objOfferDetails.Location;
             txtPrivate.Text = objOfferDetails.PrivateOffer;
+            lblPrivate.Text = ATI.Loyalty.Lite.Client.Resources.Resource.PrivateOfferLabel;
             txtDisclaimer.Text = string.IsNullOrEmpty(objOfferDetails.Disclaimer) ? string.Empty : objOfferDetails.Disclaimer;
             var lstProperty = new List<String>();
             string properties = string.IsNullOrEmpty(objOfferDetails.PropertyName) ? string.Empty : objOfferDetails.PropertyName;

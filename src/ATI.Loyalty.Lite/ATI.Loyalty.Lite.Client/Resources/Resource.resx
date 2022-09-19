@@ -210,6 +210,9 @@
   <data name="PLAYER_PROPERTY_RELATION_ERROR" xml:space="preserve">
     <value>User Not Authorized Due to Player Property Relationship.</value>
   </data>
+  <data name="PrivateOfferLabel" xml:space="preserve">
+    <value>Private</value>
+  </data>
   <data name="SECONDARY_AUTHORIZATION_MESSAGE" xml:space="preserve">
     <value>The Limit has been reached. Secondary authorized user credentials are required to proceed.</value>
   </data>

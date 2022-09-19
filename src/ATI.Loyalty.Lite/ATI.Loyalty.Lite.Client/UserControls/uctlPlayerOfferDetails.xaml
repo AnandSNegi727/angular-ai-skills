@@ -126,7 +126,7 @@
                                             <ColumnDefinition/>
                                             <ColumnDefinition/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Height="20" Name="lblPrivate" Text="Private" Grid.Column="0" Width="120"/>
+                                        <TextBlock Height="20" Name="lblPrivate" Grid.Column="0" Width="120"/>
                                     </Grid>
                                     <TextBox Height="23" Name="txtPrivate" Width="165" IsReadOnly="True" />
                                 </StackPanel>
