@@ -634,22 +634,35 @@ namespace ATI.Loyalty.WebApp.UserControls
                 int precision = PrecisionValue;
                 for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
                 {
+                    var currencySymbol = gridViewRow.Cells[1].Text.IsIn(TripDataPointsConstants.POINTS_EARNED,
+                        TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED,
+                        TripDataPointsConstants.POINTS_PRIZE_REDEEMED,
+                        TripDataPointsConstants.POINTS_REDEEMED,
+                        TripDataPointsConstants.POINTS_REDEEMED_AT_EGM,
+                        TripDataPointsConstants.POINTS_TO_PROMO,
+                        TripDataPointsConstants.EARNED_TIER_POINTS,
+                        TripDataPointsConstants.TIER_POINTS_ADJUSTMENT)
+                        ? string.Empty
+                        : CurrencySymbol;
+
+                    var isTierPoints = gridViewRow.Cells[AppConstants.NumericOne].Text.Equals(TripDataPointsConstants.TIER_POINTS_ADJUSTMENT, StringComparison.InvariantCultureIgnoreCase) ? true : false;
                     bool isNumeric = decimal.TryParse(gridViewRow.Cells[i].Text, out decimal n);
                     if (isNumeric)
                     {
                         if (n < 0)
                         {
-                            gridViewRow.Cells[i].Text = "(" + CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, Math.Abs(n), precision) + ")";
+                            var amount = isTierPoints ? Math.Ceiling(n).ToString() : currencySymbol + FormatUtility.GetFormattedAmount(string.Empty, Math.Abs(n), precision);
+                            gridViewRow.Cells[i].Text = "(" + amount + ")";
                             gridViewRow.Cells[i].ForeColor = Color.Red;
                         }
                         else
                         {
-                            gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
+                            gridViewRow.Cells[i].Text = isTierPoints ? Math.Ceiling(n).ToString() : currencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
                         }
                     }
                     else if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                     {
-                        gridViewRow.Cells[i].Text = CurrencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
+                        gridViewRow.Cells[i].Text = isTierPoints ? Math.Ceiling(n).ToString() : currencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
                     }
                 }
             }
@@ -1440,7 +1453,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case TripDataPointsConstants.OFFER_REDEEMED:
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.OfferRedeemed);
                     break;
-               
+
                 case TripDataPointsConstants.POINTS_EARNED:
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.PointsEarned);
                     break;
