@@ -132,7 +132,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 BindRatingTypes();
                 BindTripDetailSettings();
             }
-
+            ddlProperty.SetDropdownTitle(PropertyGroups);
             ShowHidePeriodValueControl();
         }
 
@@ -488,9 +488,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
                 ddldbTripsDateRange.DataSource = TripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
-            }
-            var li = new ListItem { Text = "Select", Value = "-1" };
-            ddldbTripsDateRange.Items.Insert(0, li);
+            }            
         }
 
         private void BindRatingTypes()
@@ -576,19 +574,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlProperty.DataTextField = CommonShared.GlobalConstants.NAME;
                     ddlProperty.DataValueField = CommonShared.GlobalConstants.ID;
                     ddlProperty.DataBind();
-
-                    foreach (ListItem item in ddlProperty.Items)
-                    {
-                        if (item.Value != "-1")
-                        {
-                            List<Property> propertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
-                            if (!propertyGroupsProperties.IsNullOrEmpty())
-                            {
-                                var str = String.Join(", ", propertyGroupsProperties.Select(p => p.PropertyName));
-                                item.Attributes.Add("title", str);
-                            }
-                        }
-                    }
                 }
             }
             catch (Exception ex)
@@ -717,8 +702,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void ShowHidePeriodValueControl()
         {
-            dvTripPeriod.Attributes.CssStyle.Add("display", "none");
-            if (ddldbTripsDateRange.SelectedIndex == 0) return;
+            dvTripPeriod.Attributes.CssStyle.Add("display", "none");            
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
             {
@@ -750,7 +734,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 Properties = GetSelectedProperties(),
                 RatingTypes = GetSelectedRatingTypes(),
-                TripStatusID = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture) ? (int)TripStatus.Open : (int)TripStatus.Closed
+                TripStatusID = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture) ? (int)TripStatus.Open : (int)TripStatus.Closed,
+                LastTripCount = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCulture) ? Convert.ToInt16(txtTripPeriodValue.Text) : (short)0
             };
 
             return searchOption;
@@ -898,12 +883,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var properties = GetSelectedProperties();
             var ratingTypes = GetSelectedRatingTypes();
 
-            if (ddldbTripsDateRange.SelectedIndex == 0)
-            {
-                isValid = false;
-                lblMessage.Text = Localize("MSG_DATE_RANGE");
-            }
-            else if (ratingTypes.IsNullOrEmpty())
+            if (ratingTypes.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_RAING_TYPE");
@@ -922,13 +902,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                     && dateRangeVal > AppConstants.DetailViewOverrideMaxLastDaysAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = Localize("MSG_DAY_RANGE");
+                    lblMessage.Text = string.Format(Localize("MSG_DAY_RANGE"), AppConstants.DetailViewOverrideMaxLastDaysAllowed); 
                 }
                 else if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
                      && dateRangeVal > AppConstants.DetailViewOverrideMaxLastMonthAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = Localize("MSG_MONTH_RANGE");
+                    lblMessage.Text = string.Format(Localize("MSG_MONTH_RANGE"), AppConstants.DetailViewOverrideMaxLastMonthAllowed);
                 }
                 if (dateRangeVal.Equals(0)
                     && (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
@@ -1022,7 +1002,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddlPaging.DataValueField = "Key";
                 ddlPaging.DataTextField = "Value";
                 ddlPaging.DataBind();
-                ddlPaging.Items.Insert(0,  Localize("GO_TO_PAGE"));
+                ddlPaging.Items.Insert(0, Localize("GO_TO_PAGE"));
             }
         }
 

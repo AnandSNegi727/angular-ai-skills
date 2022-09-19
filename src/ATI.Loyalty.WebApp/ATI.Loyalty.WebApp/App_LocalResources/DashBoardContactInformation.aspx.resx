@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ADDRESS_DEL_MSG" xml:space="preserve">
+    <value>Address deleted successfully.</value>
+  </data>
+  <data name="ADDRESS_PREFERRED_VALIDATION" xml:space="preserve">
+    <value>Changes cannot be saved without any other address preferred selection.</value>
+  </data>
   <data name="CONTACT_UPDATE_MSG" xml:space="preserve">
     <value>Contact preference updated successfully</value>
   </data>

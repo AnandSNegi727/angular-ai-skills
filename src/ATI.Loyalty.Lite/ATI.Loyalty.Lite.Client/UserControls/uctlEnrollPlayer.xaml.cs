@@ -308,7 +308,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void btnEnrollandPrint_Click(object sender, RoutedEventArgs e)
         {
             ClientManager.EnrollPrintStatus = "EnrollPrint";
-            if (Enroll() && App.OtherCriteria.EnablePrintCard)
+            if (Enroll())
             {
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.PrintEnrollPlayerCard);
             }

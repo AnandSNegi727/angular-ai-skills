@@ -743,7 +743,9 @@ namespace ATI.Loyalty.WebApp.Business
                             "ValidTo", DateTime.MinValue);
                         objPlayerAddressInfo.IsTempAddress = (DataParser.GetSafeDateTime(dataReader,
                             "ValidFrom", DateTime.MinValue) != DateTime.MinValue);
-                        if(objPlayerAddressInfo.Active)
+                        objPlayerAddressInfo.PlayerId = DataParser.GetSafeLong(dataReader, "PlayerID", 0);
+                        objPlayerAddressInfo.UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.Now);
+                        if (objPlayerAddressInfo.Active)
                             lstPlayerAddressInfo.Add(objPlayerAddressInfo);
                     }
                 }
@@ -801,7 +803,9 @@ namespace ATI.Loyalty.WebApp.Business
                             BadEmail = DataParser.GetSafeBool(dataReader, "BadEmail", false),
                             OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0),
-                            ContactStatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty)
+                            ContactStatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty),
+                            PlayerId = DataParser.GetSafeLong(dataReader, "PlayerID", 0),
+                            UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.Now)
                         };
 
                         if(objPlayerEmailInfo.Active)
@@ -914,7 +918,9 @@ namespace ATI.Loyalty.WebApp.Business
                             BadPhone = DataParser.GetSafeBool(dataReader, "BadPhone", false),
                             PhoneTypeDesc = DataParser.GetSafeString(dataReader, "PhoneTypeDesc", string.Empty),
                             ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0),
-                            ContactStatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty)
+                            ContactStatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty),
+                            PlayerId = DataParser.GetSafeLong(dataReader, "PlayerID", 0),
+                            UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.Now)
                         };
                         if(objPlayerAddressInfo.Active)
                             lstPlayerAddressInfo.Add(objPlayerAddressInfo);
@@ -973,6 +979,8 @@ namespace ATI.Loyalty.WebApp.Business
                         objPlayerSMS.OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false);
                         objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0);
                         objPlayerSMS.ContactStatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty);
+                        objPlayerSMS.PlayerID = DataParser.GetSafeLong(dataReader, "PlayerID", 0);
+                        objPlayerSMS.UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.Now);
                         if (objPlayerSMS.Status)
                             lstPlayerSMSInfo.Add(objPlayerSMS);
                     }
@@ -1017,21 +1025,23 @@ namespace ATI.Loyalty.WebApp.Business
                 {
                     while (dataReader.Read())
                     {
-                        ContactSocial objPlayerSMS = new ContactSocial();
-                        objPlayerSMS.PlayerSocialID = DataParser.GetSafeLong(dataReader, "PlayerSocialID", 0);
-                        objPlayerSMS.AccountIdentifier = DataParser.GetSafeString(dataReader, "AccountIdentifier", string.Empty);
-                        objPlayerSMS.Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false);
-                        objPlayerSMS.Primary = DataParser.GetSafeBool(dataReader, "Primary", false);
-                        objPlayerSMS.SocialTypeID = DataParser.GetSafeLong(dataReader, "SocialTypeID", 0);
-                        objPlayerSMS.Status = DataParser.GetSafeBool(dataReader, "Active", false);
-                        objPlayerSMS.Type = DataParser.GetSafeString(dataReader, "SocialType", string.Empty);
-                        objPlayerSMS.GlobalPreferences = DataParser.GetSafeBool(dataReader, "GlobalPrefrence", false);
-                        objPlayerSMS.BadSocial = DataParser.GetSafeBool(dataReader, "BadSocial", false);
-                        objPlayerSMS.OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false);
-                        objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0);
-                        objPlayerSMS.ContactStatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty);
-                        if (objPlayerSMS.Status)
-                            lstPlayerSocialInfo.Add(objPlayerSMS);
+                        ContactSocial objPlayerSocial = new ContactSocial();
+                        objPlayerSocial.PlayerSocialID = DataParser.GetSafeLong(dataReader, "PlayerSocialID", 0);
+                        objPlayerSocial.AccountIdentifier = DataParser.GetSafeString(dataReader, "AccountIdentifier", string.Empty);
+                        objPlayerSocial.Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false);
+                        objPlayerSocial.Primary = DataParser.GetSafeBool(dataReader, "Primary", false);
+                        objPlayerSocial.SocialTypeID = DataParser.GetSafeLong(dataReader, "SocialTypeID", 0);
+                        objPlayerSocial.Status = DataParser.GetSafeBool(dataReader, "Active", false);
+                        objPlayerSocial.Type = DataParser.GetSafeString(dataReader, "SocialType", string.Empty);
+                        objPlayerSocial.GlobalPreferences = DataParser.GetSafeBool(dataReader, "GlobalPrefrence", false);
+                        objPlayerSocial.BadSocial = DataParser.GetSafeBool(dataReader, "BadSocial", false);
+                        objPlayerSocial.OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false);
+                        objPlayerSocial.ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0);
+                        objPlayerSocial.ContactStatusDesc = DataParser.GetSafeString(dataReader, "Description", string.Empty);
+                        objPlayerSocial.PlayerID = DataParser.GetSafeLong(dataReader, "PlayerID", 0);
+                        objPlayerSocial.UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.Now);
+                        if (objPlayerSocial.Status)
+                            lstPlayerSocialInfo.Add(objPlayerSocial);
                     }
                 }
             }

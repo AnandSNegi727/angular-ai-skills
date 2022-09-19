@@ -53,11 +53,11 @@ namespace ATI.Loyalty.Lite.Entity.Enums
             [Description("Expired")]
             Expired = 13,
 
-            [Description("Archive")]
-            Archive = 14,
+            [Description("Purge")]
+            Purge = 14,
 
-            [Description("Unarchive")]
-            Unarchive = 15,
+            [Description("Recovered")]
+            Recovered = 15,
 
             [Description("Slot-Edited")]
             Slot_Edited = 20019,

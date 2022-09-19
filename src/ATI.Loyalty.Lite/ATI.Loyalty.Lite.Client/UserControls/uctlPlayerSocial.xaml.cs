@@ -67,7 +67,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             BindSocialType();
             bindStatus();
-            SetDefaultSocialNetworkType();
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                SetDefaultSocialNetworkType();
+            }
             RequiredLabelAndIsOptInPerferredVisiblity();
         }
         public void ResetControl()
@@ -274,7 +277,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SocialType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SocialTypeID) > 0)
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SocialType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SocialTypeID) > 0 && !string.IsNullOrEmpty(txtAccount.Text))
                         {
                             contact.CreatedBy = App.UserName;
                             contact.CreatedDate = DateTime.Now;

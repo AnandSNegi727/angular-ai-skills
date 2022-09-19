@@ -118,7 +118,7 @@ namespace ATI.Loyalty.WebApp
                 lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (txtTripTypeMain.Text.ContainsSpecialCharacters())
+            if (txtTripTypeMain.Text.ContainsSpecificSpecialCharacters())
             {
                 lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTERS");
                 lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
@@ -136,7 +136,7 @@ namespace ATI.Loyalty.WebApp
                 lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (txtTripTypeDescriptionMain.Text.ContainsSpecialCharacters())
+            if (txtTripTypeDescriptionMain.Text.ContainsSpecificSpecialCharacters())
             {
                 lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_DESC_CANNOT_CONTAIN_SPECIAL_CHARACTERS");
                 lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;

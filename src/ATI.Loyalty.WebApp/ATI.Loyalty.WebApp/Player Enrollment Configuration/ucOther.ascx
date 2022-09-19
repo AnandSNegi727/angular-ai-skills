@@ -47,29 +47,33 @@
 
 
     function validateCardCount() {
-        var maxCardValue = document.getElementById("<%= txtMaxCards.ClientID %>").value;
-        var printCardValue = document.getElementById("<%= txtPrintOption1.ClientID %>").value;
-        var lblError = document.getElementById("<%= lblErrorException.ClientID %>")
-        var checkBox = document.getElementById("<%= chkNoLimit.ClientID %>");
-        var rbtnPrintOption1 = document.getElementById("<%= rblPrintOption1.ClientID %>");
-        if (maxCardValue == "" && !checkBox.checked) {
-            lblError.innerHTML = "<%= Localize("MaxActiveCardValidation") %>";
-            lblError.style.color = "red";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
-        }
-        else if (maxCardValue == "0" && !checkBox.checked) {
-            lblError.innerHTML = "<%= Localize("MaxCardZeroValidation") %>";
-            lblError.style.color = "red";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
-        }
-        else if (maxCardValue != "" && printCardValue != "" && rbtnPrintOption1.checked && parseInt(maxCardValue) < parseInt(printCardValue)) {
-            lblError.innerHTML = "<%= Localize("MaxAndDefaultCardValidation") %>";
-            lblError.style.color = "red";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = true;
-        }
-        else {
-            lblError.innerHTML = "";
-            document.getElementById("<%= btnSave.ClientID %>").disabled = false;
+
+        var maxCardText = document.getElementById("<%= txtMaxCards.ClientID %>");
+        if (maxCardText != null) {            
+            var maxCardValue = document.getElementById("<%= txtMaxCards.ClientID %>").value;
+            var printCardValue = document.getElementById("<%= txtPrintOption1.ClientID %>").value;
+            var lblError = document.getElementById("<%= lblErrorException.ClientID %>")
+            var checkBox = document.getElementById("<%= chkNoLimit.ClientID %>");
+            var rbtnPrintOption1 = document.getElementById("<%= rblPrintOption1.ClientID %>");
+            if (maxCardValue == "" && !checkBox.checked) {
+                lblError.innerHTML = "<%= Localize("MaxActiveCardValidation") %>";
+                lblError.style.color = "red";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+            }
+            else if (maxCardValue == "0" && !checkBox.checked) {
+                lblError.innerHTML = "<%= Localize("MaxCardZeroValidation") %>";
+                lblError.style.color = "red";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+            }
+            else if (maxCardValue != "" && printCardValue != "" && rbtnPrintOption1.checked && parseInt(maxCardValue) < parseInt(printCardValue)) {
+                lblError.innerHTML = "<%= Localize("MaxAndDefaultCardValidation") %>";
+                lblError.style.color = "red";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = true;
+            }
+            else {
+                lblError.innerHTML = "";
+                document.getElementById("<%= btnSave.ClientID %>").disabled = false;
+            }
         }
     }
 
@@ -110,7 +114,7 @@
 
         <div class="row form-group ml-3">
             <div class="col-6 col-md-6">
-                <%= Localize("MaximumActiveCards") %>
+                <asp:Label  runat="server" ID="lblMaxActiveCards" Text="<%$Resources:MaximumActiveCards%>" ></asp:Label>                                    
             </div>
             <div class="col-4 col-md-4">
                 <asp:TextBox ID="txtMaxCards" runat="server" CssClass="form-control form-control-sm numeric" MaxLength="9" onblur="return validateCardCount();"></asp:TextBox>

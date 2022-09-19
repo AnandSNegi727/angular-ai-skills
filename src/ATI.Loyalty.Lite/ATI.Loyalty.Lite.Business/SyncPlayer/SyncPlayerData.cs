@@ -22,7 +22,7 @@ using ATI.Loyalty.Lite.Business;
 using HALo.SideCar.Business;
 using ATI.Loyalty.Lite.Entity;
 using static ATI.Loyalty.Lite.Entity.Constants;
-using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;    
 
 namespace BUSINESS.SyncPlayer
 {
@@ -718,6 +718,17 @@ namespace BUSINESS.SyncPlayer
 
 
                     }
+                    //Checking MAXCARD Enable Status and existance of Player's OCR
+                    string playerOCR = string.Empty;
+                    UC_X_Config configEnableMaxCard = LoadConfigurationByName(ConfigSectionNames.ENABLEMAXCARD);
+                    if (configEnableMaxCard != null && configEnableMaxCard.ConfigValue1.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        var lstPlayerCardSeeds = db.PlayerCardSeedsGetAll(PlayerId);
+                        if (!lstPlayerCardSeeds.IsNullOrEmpty())
+                        {
+                            playerOCR = lstPlayerCardSeeds.Where(x => x.Active).FirstOrDefault()?.OCRNumber;
+                        }
+                    }
 
                     ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom playerCardCustom = null;
                     UC_PL_Card playerCard = playerBLL.GetPlayerCard(PlayerId);
@@ -730,8 +741,16 @@ namespace BUSINESS.SyncPlayer
                     if (String.IsNullOrEmpty(playerCardCustom.patronCustomValue))
                         playerCardCustom.patronCustomValue = "0";
 
-                    patronInfo.patronCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom[1];
+                    patronInfo.patronCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom[string.IsNullOrEmpty(playerOCR) ? 1 : 2];
                     patronInfo.patronCustom[0] = playerCardCustom;
+
+                    if (!string.IsNullOrEmpty(playerOCR))
+                    {
+                        playerCardCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom();
+                        playerCardCustom.patronCustomId = GlobalConstants.OCR;
+                        playerCardCustom.patronCustomValue = playerOCR;
+                        patronInfo.patronCustom[1] = playerCardCustom;
+                    }
                 }
             }
             #endregion

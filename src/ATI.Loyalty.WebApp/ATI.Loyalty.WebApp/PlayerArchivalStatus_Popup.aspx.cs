@@ -447,24 +447,12 @@ namespace ATI.Loyalty.WebApp
                                 FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerRecovery, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
                                 GetPlayerArchivalStatus(Convert.ToInt64(playerId));
                                 dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
-                                if (dtPlayerArchivalStatus.Rows.Count > 0)
-                                {
-                                    unArchived = dtPlayerArchivalStatus.Rows[0]["Archived"].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"]) : false;
-                                }
-                                if (unArchived)
-                                {
-                                    lbl_Message.Text = (string)Localize(UnarchiveErrorMsg);
-                                    lbl_Message.ForeColor = System.Drawing.Color.Red;
-                                }
-                                else
-                                {
-                                    Session[Archived] = false;
-                                    btnArchive.Visible = true;
-                                    btnArchive.Enabled = true;
-                                    btnRecover.Visible = false;
-                                    btnNotArchive.Enabled = true;
-                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RecoverDisplayStatus", "RecoverDisplayStatus();", true);
-                                }
+
+                                btnArchive.Visible = true;
+                                btnArchive.Enabled = true;
+                                btnRecover.Visible = false;
+                                btnNotArchive.Enabled = true;
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "RecoverDisplayStatus", "RecoverDisplayStatus();", true);
                             }
                             else
                             {

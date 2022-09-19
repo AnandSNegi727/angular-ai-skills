@@ -1,4 +1,5 @@
 using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -9,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp.Utils
 {
@@ -113,7 +115,6 @@ namespace ATI.Loyalty.WebApp.Utils
             }
             return isDataPointExists;
         }
-
 
         public static Dictionary<string, List<RatingType>> DataPointsAndRatingMapping()
         {
@@ -365,6 +366,22 @@ namespace ATI.Loyalty.WebApp.Utils
 
             return dataPointsAndRatingMappings;
 
+        }
+
+        public static void SetDropdownTitle(this ListBox listBox, IEnumerable<PropertyGroups> propertyGroups)
+        {
+            foreach (ListItem item in listBox.Items)
+            {
+                if (item.Value != "-1")
+                {
+                    List<Property> PropertyGroupsProperties = propertyGroups?.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
+                    if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                    {
+                        var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
+                        item.Attributes.Add("title", str);
+                    }
+                }
+            }
         }
 
     }

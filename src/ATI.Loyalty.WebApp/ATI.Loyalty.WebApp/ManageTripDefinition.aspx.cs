@@ -386,13 +386,13 @@ namespace ATI.Loyalty.WebApp
                 return false;
             }
             if (!string.IsNullOrEmpty(txtTripName.Text)
-                && txtTripName.Text.ContainsSpecialCharacters())
+                && txtTripName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 return false;
             }
             if (!string.IsNullOrEmpty(txtTripDescription.Text)
-                && txtTripDescription.Text.ContainsSpecialCharacters())
+                && txtTripDescription.Text.ContainsSpecificSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 return false;
@@ -599,7 +599,7 @@ namespace ATI.Loyalty.WebApp
             {
                 List<TripsModelsRef.PropertyGroups> propertiesIncluded = new List<PropertyGroups>();
                 List<TripsModelsRef.PropertyGroups> propertiesNotIncluded = new List<PropertyGroups>();
-                List<TripsModelsRef.PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true);
+                List<TripsModelsRef.PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(false);
 
                 propertiesNotIncluded.AddRange(propertyGroups.Where(p => p.Active));
 

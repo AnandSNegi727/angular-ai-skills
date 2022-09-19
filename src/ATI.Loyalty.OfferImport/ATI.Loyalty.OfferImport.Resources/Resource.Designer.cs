@@ -628,7 +628,7 @@ namespace ATI.Loyalty.OfferImport.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please enter passowrd to begin upload process.
+        ///   Looks up a localized string similar to Please enter password to begin upload process.
         /// </summary>
         public static string PasswordRequired {
             get {

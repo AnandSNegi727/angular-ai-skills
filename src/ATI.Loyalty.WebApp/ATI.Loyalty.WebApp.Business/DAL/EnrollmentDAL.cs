@@ -773,7 +773,8 @@ namespace ATI.Loyalty.WebApp.Business
             var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Update");
             db.AddInParameter(dbCommand, "@PlayerAddrID", DbType.Int64, address.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
+            if (address.PlayerId != 0)
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
             if (address.AddressTypeID != 0)
                 db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, address.AddressTypeID);
             db.AddInParameter(dbCommand, "@Address1", DbType.String, address.Address1);
