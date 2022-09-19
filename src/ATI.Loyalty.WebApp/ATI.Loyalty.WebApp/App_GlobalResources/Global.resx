@@ -469,4 +469,7 @@
   <data name="Print" xml:space="preserve">
     <value>Print</value>
   </data>
+  <data name="ReIssue" xml:space="preserve">
+    <value>Reissue</value>
+  </data>
 </root>

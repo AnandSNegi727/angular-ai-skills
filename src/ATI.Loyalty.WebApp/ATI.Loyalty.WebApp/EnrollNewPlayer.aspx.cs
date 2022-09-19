@@ -1131,7 +1131,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
                     lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0)? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
-                    btnNUmberOfCard.Enabled = true;
+                    btnNUmberOfCard.Enabled = OtherCriterias.DefaultCount > 0;
 
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('"+ NOTIFICATION + "');", true);
                     updPnlPrintCard.Update();
