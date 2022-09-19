@@ -1789,7 +1789,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
                     StringBuilder jsScriptBuilder = new StringBuilder();
-                    jsScriptBuilder.Append($"showModelPopup('Print Card', 'SelectPrintCardNumber_Popup.aspx?Child={0}','','','','265px')");
+                    jsScriptBuilder.Append($"showModelPopup('"+ Localize("PRINT_REISSUE_CARD") + "', 'SelectPrintCardNumber_Popup.aspx?Child={0}','','','','265px')");
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
                 }
             }

@@ -73,17 +73,14 @@
             var lblError = document.getElementById("<%= lblMaxCardPrintException.ClientID %>");
             if (printCardValue == "" || parseInt(printCardValue) == 0) {
                 lblError.innerHTML = (isReIssue == "True") ? "<%= Localize("NumberOfCardsReIssueValidation")%>" : "<%= Localize("NumberOfCardsPrintValidation")%>";
-                lblError.style.color = "red";
                 document.getElementById("<%= btnPrint.ClientID %>").disabled = true;
             }
             else if (parseInt(maxCardValue) > 0 && printCardValue != "" && parseInt(printCardValue) > parseInt(maxCardValue)) {
                 lblError.innerHTML = "<%= Localize("MaxCardValidation") %> " + maxCardValue;
-                lblError.style.color = "red";
                 document.getElementById("<%= btnPrint.ClientID %>").disabled = true;
             }
             else if (isReIssue == "False" && (parseInt(printCardValue) > (parseInt(maxCardValue) - parseInt(activeCardCount)))) {
                 lblError.innerHTML = "<%= Localize("SwitchToReissueButtonMessage") %> " + (parseInt(maxCardValue) - parseInt(activeCardCount));
-                lblError.style.color = "red";
                 document.getElementById("<%= btnPrint.ClientID %>").disabled = true;
             }
             else {
@@ -100,9 +97,24 @@
             closeModalPopup();
         }
 
+        function ReDirectToReIssue() {
+           
+           var isReIssueCardPermitted = document.getElementById("<%= hdnIsReIssueCardPermitted.ClientID %>").value;
+           if(isReIssueCardPermitted == "False"){
+             var lblError = document.getElementById("<%= lblMaxCardPrintException.ClientID %>");
+             lblError.innerHTML = "<%= Localize("MaxCardValidation") %>";
+           }
+           else{
+             window.location.href = 'SelectPrintCardNumber_Popup.aspx?Child=0&Action=ReissueCard';
+           }
+          $("#lgCommonModalPopup1 .modal-title").html("<%= Localize("ReissueCard") %>");
+        }
+
         $(document).ready(function () {
             isNumber();
          });
+
+
     </script>
 
 
@@ -151,6 +163,7 @@
                                         <asp:HiddenField ID="hdnMaxCardCount" runat="server"/> 
                                         <asp:HiddenField ID="hdnActiveCardCount" runat="server"/> 
                                         <asp:HiddenField ID="hdnIsReIssue" runat="server"/> 
+                                        <asp:HiddenField ID="hdnIsReIssueCardPermitted" runat="server"/> 
                                     </div>
                                 </div>
                             </div>
@@ -166,12 +179,11 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer text-right">
+            <div class="modal-footer">
                 <div id="btnPopUp" class="popup-button">
-                    <asp:Button ID="BtnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary"
-                        OnClientClick="Cancel();" />
+                    <asp:Button ID="BtnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClientClick="Cancel();" />
+                    <input type="button" value="<%$Resources:Global, ReIssue %>" id="btnReIssue" runat="server" class="btn btn-sm btn-info" onclick="ReDirectToReIssue();"/>
                     <asp:Button ID="btnPrint" runat="server" Text="<%$Resources:Global, Print %>" CssClass="btn btn-sm btn-info" OnClick="btnPrint_Click"/>
-
                     <asp:Literal ID="ltrPrinter" runat="server"></asp:Literal>
                 </div>
             </div>
@@ -206,10 +218,7 @@
                     </div>
                 </div>
             </div>
-
-        </div>
-
-        
+        </div>        
 
         <div id="confirmPopup" class="modal fade border-warning p-2" role="dialog">
             <div class="modal-dialog">
@@ -221,7 +230,7 @@
                         </button>
                     </div>
                             <div class="modal-body">
-                                <asp:Label ID="lblConfirmMsg" runat="server" Text="Testing"></asp:Label><%--<%$Resources:CONFIRM_TIER_UPDATE_MSG %>--%>
+                                <asp:Label ID="lblConfirmMsg" runat="server" Text="<%$Resources:DeactivatingOlderCardMessage %>"></asp:Label>
                             </div>
                             <div class="modal-footer justify-content-center">
                                 <asp:Button ID="btnConfirmCancel" runat="server" CssClass="btn btn-secondary" Text="<%$Resources:Global, Cancel %>" OnClientClick="HideConfirmPopup()" />

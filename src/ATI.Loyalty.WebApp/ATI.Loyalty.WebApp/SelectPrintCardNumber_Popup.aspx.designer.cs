@@ -114,6 +114,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnIsReIssue;
 
         /// <summary>
+        /// hdnIsReIssueCardPermitted control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnIsReIssueCardPermitted;
+
+        /// <summary>
         /// lblMaxCardPrintException control.
         /// </summary>
         /// <remarks>
@@ -130,6 +139,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button BtnCancel;
+
+        /// <summary>
+        /// btnReIssue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputButton btnReIssue;
 
         /// <summary>
         /// btnPrint control.
