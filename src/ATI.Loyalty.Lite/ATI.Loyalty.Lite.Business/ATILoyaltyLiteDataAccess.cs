@@ -9809,6 +9809,8 @@ namespace ATI.Loyalty.Lite.Business
                             "ValidTo", DateTime.MinValue);
                         objPlayerAddressInfo.IsTempAddress = (DataParser.GetSafeDateTime(reader,
                             "ValidFrom", DateTime.MinValue) != DateTime.MinValue);
+                        objPlayerAddressInfo.PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0);
+                        objPlayerAddressInfo.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         if (objPlayerAddressInfo.Active)
                             lstObjPlayerAddressInfo.Add(objPlayerAddressInfo);
                     }
@@ -9863,7 +9865,9 @@ namespace ATI.Loyalty.Lite.Business
                             GlobalPrefrence = DataParser.GetSafeBool(reader, "GlobalPrefrence", false),
                             OptIn = DataParser.GetSafeBool(reader, "OptIn", false),
                             BadEmail = DataParser.GetSafeBool(reader, "BadEmail", false),
-                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0)
+                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
+                            PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
+                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
                         };
                         if (objPlayerEmailInfo.Active)
                             lstObjPlayerEmailInfo.Add(objPlayerEmailInfo);
@@ -9920,7 +9924,9 @@ namespace ATI.Loyalty.Lite.Business
                             OptIn = DataParser.GetSafeBool(reader, "OptIn", false),
                             PhoneTypeDesc = DataParser.GetSafeString(reader, "PhoneTypeDesc", string.Empty),
                             BadPhone = DataParser.GetSafeBool(reader, "BadPhone", false),
-                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0)
+                            ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
+                            PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
+                            UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
 
                         };
                         if (objPlayerAddressInfo.Active)
@@ -9964,19 +9970,21 @@ namespace ATI.Loyalty.Lite.Business
                 {
                     while (reader.Read())
                     {
-                        ContactSocial objPlayerSMS = new ContactSocial();
-                        objPlayerSMS.PlayerSocialID = DataParser.GetSafeLong(reader, "PlayerSocialID", 0);
-                        objPlayerSMS.AccountIdentifier = DataParser.GetSafeString(reader, "AccountIdentifier", string.Empty);
-                        objPlayerSMS.Preferred = DataParser.GetSafeBool(reader, "Preferred", false);
-                        objPlayerSMS.Primary = DataParser.GetSafeBool(reader, "Primary", false);
-                        objPlayerSMS.SocialTypeID = DataParser.GetSafeLong(reader, "SocialTypeID", 0);
-                        objPlayerSMS.Status = DataParser.GetSafeBool(reader, "Active", false);
-                        objPlayerSMS.Type = DataParser.GetSafeString(reader, "SocialType", string.Empty);
-                        objPlayerSMS.GlobalPreferences = DataParser.GetSafeBool(reader, "GlobalPrefrence", false);
-                        objPlayerSMS.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
-                        objPlayerSMS.BadSocial = DataParser.GetSafeBool(reader, "BadSocial", false);
-                        objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
-                        lstPlayerSocialInfo.Add(objPlayerSMS);
+                        ContactSocial objPlayerSocial = new ContactSocial();
+                        objPlayerSocial.PlayerSocialID = DataParser.GetSafeLong(reader, "PlayerSocialID", 0);
+                        objPlayerSocial.AccountIdentifier = DataParser.GetSafeString(reader, "AccountIdentifier", string.Empty);
+                        objPlayerSocial.Preferred = DataParser.GetSafeBool(reader, "Preferred", false);
+                        objPlayerSocial.Primary = DataParser.GetSafeBool(reader, "Primary", false);
+                        objPlayerSocial.SocialTypeID = DataParser.GetSafeLong(reader, "SocialTypeID", 0);
+                        objPlayerSocial.Status = DataParser.GetSafeBool(reader, "Active", false);
+                        objPlayerSocial.Type = DataParser.GetSafeString(reader, "SocialType", string.Empty);
+                        objPlayerSocial.GlobalPreferences = DataParser.GetSafeBool(reader, "GlobalPrefrence", false);
+                        objPlayerSocial.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
+                        objPlayerSocial.BadSocial = DataParser.GetSafeBool(reader, "BadSocial", false);
+                        objPlayerSocial.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
+                        objPlayerSocial.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
+                        objPlayerSocial.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
+                        lstPlayerSocialInfo.Add(objPlayerSocial);
                     }
 
                     reader.Close();
@@ -10028,6 +10036,8 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerSMS.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
                         objPlayerSMS.BadSMS = DataParser.GetSafeBool(reader, "BadSMS", false);
                         objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
+                        objPlayerSMS.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
+                        objPlayerSMS.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         lstPlayerSMSInfo.Add(objPlayerSMS);
                     }
 
@@ -12904,6 +12914,10 @@ namespace ATI.Loyalty.Lite.Business
                     processTierBonusRequest.DefaultPropertyId = playerInfo.EnrollmentPropertyId;
                     processTierBonusRequest.InterfacesEnum = Ati.Buckets.Models.Enums.InterfacesEnum.LoyaltyLite;
                     playerBLL.ProcessTierBonus(processTierBonusRequest);
+                  
+                    //Generate new OCR based on ENABLEMAXCARD configuration
+                    playerBLL.GenerateNewOCR(processTierBonusRequest.PlayerId);
+
                 }
             }
             catch (Exception ex)
@@ -14926,8 +14940,7 @@ namespace ATI.Loyalty.Lite.Business
                         otherCriteria.EnrollmentOtherCriteriaID = DataParser.GetSafeLong(reader,
                             "EnrollmentOtherCriteriaID", 0);
                         otherCriteria.EnableContactPreference = DataParser.GetSafeBool(reader, "EnableContactPreference",
-                            false);
-                        otherCriteria.EnablePrintCard = DataParser.GetSafeBool(reader, "EnablePrintCard", false);
+                            false);                        
                         otherCriteria.PromptDefault = DataParser.GetSafeBool(reader, "PromptDefault", false);
                         otherCriteria.DefaultCount = DataParser.GetSafeInt(reader, "DefaultCount", 0);
                         otherCriteria.PromptUserDefined = DataParser.GetSafeBool(reader, "PromptUserDefined", false);
@@ -14942,6 +14955,7 @@ namespace ATI.Loyalty.Lite.Business
                         otherCriteria.ExceptionCount = DataParser.GetSafeInt(reader, "ExceptionCount", 0);
                         otherCriteria.POBox = DataParser.GetSafeString(reader, "POBox", string.Empty);
                         otherCriteria.DefaultOptIn = DataParser.GetSafeBool(reader, "DefaultOptIn", false);
+                        otherCriteria.MaxActiveCards = DataParser.GetSafeInt(reader, "MaxActiveCards", 0);
                     }
                     reader.Close();
                 }
@@ -15811,7 +15825,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;System.String&gt;.
         /// </returns>
-        public static List<string> GetMaxLengthforPlayerFirstAndLastName()
+        public List<string> GetMaxLengthforPlayerFirstAndLastName()
         {
             List<string> result = new List<string>();
             try
@@ -15906,7 +15920,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;Tour&gt;.
         /// </returns>
-        public static List<Tour> GetScheduledToursByPlayerId(long PlayerID, bool? ActiveStatus = null)
+        public List<Tour> GetScheduledToursByPlayerId(long PlayerID, bool? ActiveStatus = null)
         {
             List<Tour> objList = new List<Tour>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15991,7 +16005,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetPropertyDapPlan(long PlayerID)
+        public DataSet GetPropertyDapPlan(long PlayerID)
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -18300,7 +18314,8 @@ namespace ATI.Loyalty.Lite.Business
                                 ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
                                 ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
-                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"]),
+                                StatusCode = DBUtil.Parse<string>(row["StatusCode"], string.Empty)
                             });
                         }
                     }
@@ -19139,8 +19154,7 @@ namespace ATI.Loyalty.Lite.Business
             }
             return lstPlayerInfo;
         }
-
-        public static long GetUserTransactionLogTypeId(string userTransactionLogType)
+        public long GetUserTransactionLogTypeId(string userTransactionLogType)
         {
             long userTransactionLogTypeId = 0;
             try
@@ -19177,8 +19191,7 @@ namespace ATI.Loyalty.Lite.Business
             }
             return userTransactionLogTypeId;
         }
-
-        public static void AddUserPlayerTransactionLog(long userTransactionTypeId, long propertyId, int weekNo, IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail, string userId)
+        public void AddUserPlayerTransactionLog(long userTransactionTypeId, long propertyId, int weekNo, IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail, string userId)
         {
             try
             {
@@ -19220,7 +19233,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="propertyId"></param>
         /// <param name="bucketId"></param>
         /// <param name="isDemoteOnRecalc"></param>
-        public static void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc)
+        public void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc)
         {
         
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -19257,7 +19270,14 @@ namespace ATI.Loyalty.Lite.Business
           
         }
 
-        public static int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        /// <summary>
+        /// ImageToDatabase
+        /// </summary>
+        /// <param name="playerID"></param>
+        /// <param name="playerImage"></param>
+        /// <param name="IDimage"></param>
+        /// <returns></returns>
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
         {
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();

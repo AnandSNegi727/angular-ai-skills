@@ -117,8 +117,26 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Alert" xml:space="preserve">
+    <value>Alert</value>
+  </data>
+  <data name="CAMPARISON_PERIOD" xml:space="preserve">
+    <value>Comparison Period</value>
+  </data>
   <data name="CURRENT_TIER" xml:space="preserve">
     <value>Current Tier: </value>
+  </data>
+  <data name="DOB_Text" xml:space="preserve">
+    <value>DOB:</value>
+  </data>
+  <data name="EnrolledAt" xml:space="preserve">
+    <value>Enrolled At:</value>
+  </data>
+  <data name="EnrollmentType" xml:space="preserve">
+    <value>Enrollment Type:</value>
+  </data>
+  <data name="MemberSince" xml:space="preserve">
+    <value>Member Since:</value>
   </data>
   <data name="MergeErrorFlagMessage" xml:space="preserve">
     <value>Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.</value>
@@ -129,14 +147,26 @@
   <data name="PlayerArchivalStatus" xml:space="preserve">
     <value>Player Archival Status</value>
   </data>
+  <data name="PlayerID" xml:space="preserve">
+    <value>Player ID:</value>
+  </data>
   <data name="POINTS_TO_EARN_NEXT_TIER" xml:space="preserve">
     <value>Points to Earn Next Tier: </value>
   </data>
   <data name="POINTS_TO_RETAIN_TIER" xml:space="preserve">
     <value>Points to Retain Tier: </value>
   </data>
+  <data name="PRINT_REISSUE_CARD" xml:space="preserve">
+    <value>Print/Reissue Card</value>
+  </data>
+  <data name="SEASONAL_ADDRESS" xml:space="preserve">
+    <value>SEASONAL ADDRESS INFORMATION</value>
+  </data>
   <data name="TIER_POINTS" xml:space="preserve">
     <value>Tier Points: </value>
+  </data>
+  <data name="TRANSPORTATION_GROUP" xml:space="preserve">
+    <value>TRANSPORTATION GROUP</value>
   </data>
   <data name="VIEW_TIER_DETAILS" xml:space="preserve">
     <value>View Tier Details</value>

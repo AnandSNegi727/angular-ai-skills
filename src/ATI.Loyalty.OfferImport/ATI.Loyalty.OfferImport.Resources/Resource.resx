@@ -280,7 +280,7 @@
     <value>Please enter Password</value>
   </data>
   <data name="PasswordRequired" xml:space="preserve">
-    <value>Please enter passowrd to begin upload process</value>
+    <value>Please enter password to begin upload process</value>
   </data>
   <data name="PlayerUpload" xml:space="preserve">
     <value>Player Upload</value>

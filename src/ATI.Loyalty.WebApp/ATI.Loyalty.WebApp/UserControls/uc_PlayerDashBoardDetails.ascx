@@ -118,19 +118,19 @@
                                                             <asp:Label ID="lblPlayerName" runat="server" />
                                                         </b></h2>
                                                         <p class="text-muted text-sm">
-                                                            <b>Player ID: </b>
+                                                            <b><%=Localize("PlayerID")%></b>
                                                             <asp:Label ID="lblPlayerId" runat="server" />
                                                         </p>
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>DOB: </b>
+                                                                    <b><%=Localize("DOB_Text")%></b>
                                                                     <asp:Label ID="lblDOB" runat="server" />
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Member Since: </b>
+                                                                    <b><%=Localize("MemberSince")%></b>
                                                                     <asp:Label ID="lblDoj" runat="server" />
                                                                 </p>
                                                             </div>
@@ -138,13 +138,13 @@
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Enrolled At: </b>
+                                                                    <b><%=Localize("EnrolledAt")%></b>
                                                                     <asp:Label ID="lblEnrolledAt" runat="server" />
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Account Type: </b>
+                                                                    <b><%=Localize("EnrollmentType")%></b>
                                                                     <asp:Label ID="lblAccountType" runat="server" />
                                                                 </p>
                                                             </div>
@@ -662,9 +662,9 @@
                                                                                                 continue;
                                                                                             }
                                                                                             var bucketViewDisplay = bucketView.Name;
-                                                                                            if (bucketView.Name.Length > 70)
+                                                                                            if (!string.IsNullOrEmpty(bucketView.Name) && bucketView.Name.Length > MAX_BUCKETVIEW_NAME_LENGTH)
                                                                                             {
-                                                                                                bucketViewDisplay = bucketView.Name.Substring(0, 70) + "...";
+                                                                                                bucketViewDisplay = bucketView.Name.Substring(0, MAX_BUCKETVIEW_NAME) + "...";
                                                                                             }
                                                                                             var fontcolor = "";
                                                                                             if (bucketView.Balance.Contains("-"))
@@ -1608,7 +1608,7 @@
                                                         <td valign="top" align="left" style="border-width: 0; height: 15px;">
                                                             <div id="divAccountType" runat="server" visible="false">
                                                                 <label>
-                                                                    Account Type:&nbsp;</label>
+                                                                    Enrollment Type:&nbsp;</label>
 
                                                             </div>
                                                         </td>

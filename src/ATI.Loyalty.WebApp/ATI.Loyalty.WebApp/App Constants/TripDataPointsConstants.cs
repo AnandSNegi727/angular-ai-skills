@@ -6,7 +6,7 @@ using System.Web;
 namespace ATI.Loyalty.WebApp.App_Constants
 {
     public static class TripDataPointsConstants
-    {        
+    {
         #region Trip Data Points
 
         public const string ACTUAL_WIN_LOSS = "ActualWin/Loss";
@@ -30,14 +30,15 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string POINTS_REDEEMED = "PointsRedeemed";
         public const string UNIVERSAL_PROMO_REDEEMED = "UniversalPromoRedeemed";
         public const string OFFER_REDEEMED = "OfferRedeemed";
-        public const string BUCKET_AWARD_REDEEMED = "BucketAwardRedeemed";
-        public const string PRIZE_REDEEMED = "PrizeRedeemed";
         public const string POINTS_TO_PROMO = "PointstoPromo";
         public const string SLOT_ATT_PD_PAYOUT = "SlotAttPdPayout";
         public const string JACKPOT = "Jackpot";
         public const string POINTS_REDEEMED_AT_EGM = "PointsRedeemedAtEGM";
         public const string WAGER = "Wager";
-
+        public const string POINTS_BUCKET_AWARD_REDEEMED = "PointsBucketAwardRedeemed";
+        public const string COMPS_BUCKET_AWARD_REDEEMED = "CompsBucketAwardRedeemed";
+        public const string POINTS_PRIZE_REDEEMED = "PointsPrizeRedeemed";
+        public const string COMPS_PRIZE_REDEEMED = "CompsPrizeRedeemed";
         #endregion
 
 

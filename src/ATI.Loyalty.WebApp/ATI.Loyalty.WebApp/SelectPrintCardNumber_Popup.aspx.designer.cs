@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ATI.Loyalty.WebApp {
-    
-    
-    public partial class SelectPrintCardNumber_Popup {
-        
+namespace ATI.Loyalty.WebApp
+{
+
+
+    public partial class SelectPrintCardNumber_Popup
+    {
+
         /// <summary>
         /// form1 control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-        
+
         /// <summary>
         /// lblStatus control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblStatus;
-        
+
         /// <summary>
         /// btnStatusOk control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnStatusOk;
-        
+
         /// <summary>
         /// imgTier control.
         /// </summary>
@@ -47,43 +49,88 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgTier;
-        
+
         /// <summary>
-        /// Btn1 control.
+        /// divActiveCards control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton Btn1;
-        
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divActiveCards;
+
         /// <summary>
-        /// Btn2 control.
+        /// lblActiveCards control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton Btn2;
-        
+        protected global::System.Web.UI.WebControls.Label lblActiveCards;
+
         /// <summary>
-        /// Btn3 control.
+        /// txtNumberOfCard control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton Btn3;
-        
+        protected global::System.Web.UI.WebControls.TextBox txtNumberOfCard;
+
         /// <summary>
-        /// Btn4 control.
+        /// lblMaxNumberOfCard control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton Btn4;
-        
+        protected global::System.Web.UI.WebControls.Label lblMaxNumberOfCard;
+
+        /// <summary>
+        /// hdnMaxCardCount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnMaxCardCount;
+
+        /// <summary>
+        /// hdnActiveCardCount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnActiveCardCount;
+
+        /// <summary>
+        /// hdnIsReIssue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnIsReIssue;
+
+        /// <summary>
+        /// hdnIsReIssueCardPermitted control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnIsReIssueCardPermitted;
+
+        /// <summary>
+        /// lblMaxCardPrintException control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMaxCardPrintException;
+
         /// <summary>
         /// BtnCancel control.
         /// </summary>
@@ -92,7 +139,25 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button BtnCancel;
-        
+
+        /// <summary>
+        /// btnReIssue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputButton btnReIssue;
+
+        /// <summary>
+        /// btnPrint control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPrint;
+
         /// <summary>
         /// ltrPrinter control.
         /// </summary>
@@ -101,7 +166,7 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal ltrPrinter;
-        
+
         /// <summary>
         /// ImageButton3 control.
         /// </summary>
@@ -110,14 +175,41 @@ namespace ATI.Loyalty.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button ImageButton3;
-        
+
         /// <summary>
-        /// Button1 control.
+        /// btnCancelPrintMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button1;
+        protected global::System.Web.UI.WebControls.Button btnCancelPrintMessage;
+
+        /// <summary>
+        /// lblConfirmMsg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblConfirmMsg;
+
+        /// <summary>
+        /// btnConfirmCancel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnConfirmCancel;
+
+        /// <summary>
+        /// btnConfirmOk control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnConfirmOk;
     }
 }

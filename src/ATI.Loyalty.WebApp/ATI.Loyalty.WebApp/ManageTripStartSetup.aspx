@@ -106,7 +106,7 @@
                                                 <asp:Panel ID="pnlTripStart" runat="server">
                                                     <div class="row form-group">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblTripStartTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'>></asp:Label>
+                                                            <asp:Label ID="lblTripStartTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'></asp:Label>
                                                             <asp:TextBox ID="txtTripStartTripName" MaxLength="50" CssClass="form-control form-control-sm" Enabled="false" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-3 col-md-3">

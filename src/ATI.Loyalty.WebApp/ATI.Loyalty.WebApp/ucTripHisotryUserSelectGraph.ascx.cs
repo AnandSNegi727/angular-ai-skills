@@ -206,11 +206,13 @@ namespace ATI.Loyalty.WebApp
                     BindTripSummarySelectedPoints();
                 }
                 BuildDataPoints();
-                GetPlayerTrips();
+                if (IsValidSearch(validatePropertyRating: false)) { GetPlayerTrips(); }
 
             }
             ShowHidePeriodValueControl();
             EnableDisableControl();
+            ddlProperty.SetDropdownTitle(_propertyGroups);
+            CheckBreakDownDataPointEnabled();
         }
 
         /// <summary>
@@ -230,8 +232,6 @@ namespace ATI.Loyalty.WebApp
                 ddldbTripsDateRange.DataSource = _tripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
             }
-            var li = new ListItem { Text = "Select", Value = "-1" };
-            ddldbTripsDateRange.Items.Insert(0, li);
         }
 
         private void BindRatingTypes()
@@ -241,11 +241,12 @@ namespace ATI.Loyalty.WebApp
                 if (RatingTypes == null || RatingTypes.Count == 0)
                 {
                     List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                    ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
-                    || x.RatingTypeName == AppConstants.ManTableRatingType
-                    || x.RatingTypeName == AppConstants.CardSpendRatingType
-                    || x.RatingTypeName == AppConstants.VoidTableRatingType
-                    || x.RatingTypeName == AppConstants.OtherRatingType);
+                    ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType
+                   , AppConstants.ManTableRatingType
+                   , AppConstants.CardSpendRatingType
+                   , AppConstants.VoidTableRatingType
+                   , AppConstants.OtherRatingType
+                   , AppConstants.Parimutuel));
 
                     RatingTypes = ratingTypes;
                 }
@@ -283,18 +284,6 @@ namespace ATI.Loyalty.WebApp
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
 
-                    foreach (ListItem item in ddlProperty.Items)
-                    {
-                        if (item.Value != "-1")
-                        {
-                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
-                            if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
-                            {
-                                var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
-                                item.Attributes.Add("title", str);
-                            }
-                        }
-                    }
                 }
             }
             catch (Exception ex)
@@ -543,7 +532,6 @@ namespace ATI.Loyalty.WebApp
 
         protected void BtnTripHistorySearch_Click(object sender, EventArgs e)
         {
-            if (ddldbTripsDateRange.SelectedIndex == 0) return;
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
                 switch (slectedValue)
@@ -555,8 +543,7 @@ namespace ATI.Loyalty.WebApp
                     case AppConstants.LTD:
                     case AppConstants.MTD:
                     case AppConstants.YTD:
-                        BuildDataPoints(); 
-                        GetPlayerTrips();
+                        if (IsValidSearch(validatePropertyRating: false)) { BuildDataPoints(); GetPlayerTrips(); }
                         updTrips.UpdateMode = UpdatePanelUpdateMode.Conditional;
                         updTrips.Update();
                         break;
@@ -672,13 +659,13 @@ namespace ATI.Loyalty.WebApp
                     ? _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList()
                     : _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();
 
-                var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
+                var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripEndDTO)?.GroupBy(p => p.TripNumber);
                 if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
 
                 if (dateRangeFilterText.Equals(AppConstants.LastTripPeriodAttribute)
                     && int.TryParse(txtTripPeriodValue.Text, out int value))
                 {
-                    playerTripGroups = playerTripGroups?.OrderByDescending(t => t.Key)?.Take(value).ToList();
+                    playerTripGroups = playerTripGroups?.Take(value).ToList();
                 }
 
                 foreach (var tripDetail in playerTripGroups)
@@ -697,7 +684,6 @@ namespace ATI.Loyalty.WebApp
                         AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailyWin) ?? 0, PrecisionValue),
 
                         Theo = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.Theo) ?? 0, PrecisionValue),
-                        BucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.BucketAwardRedeemed) ?? 0, PrecisionValue),
                         BuyIn = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.BuyIn) ?? 0, PrecisionValue)
                     };
                     tripHistory.CompDollarsUsed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompDollarsUsed) ?? 0, PrecisionValue);
@@ -706,7 +692,6 @@ namespace ATI.Loyalty.WebApp
                     tripHistory.NumberOfDays = GetNumberOfDays(tripDetail.ToList());
                     tripHistory.OfferRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.OfferRedeemed) ?? 0, PrecisionValue);
                     tripHistory.PointsRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
                     tripHistory.Spend = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
                     tripHistory.TierPointsAdjustment = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
                     tripHistory.TimePlayed = (tripDetail.Sum(x => x.TimePlayed) ?? 0).ToString();
@@ -716,6 +701,11 @@ namespace ATI.Loyalty.WebApp
                     tripHistory.Wager = CalculateWagerAmont(tripDetail.ToList());
                     tripHistory.CompsEarned = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsEarned) ?? 0, PrecisionValue);
                     tripHistory.PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsRedeemedAtEGM) ?? 0, PrecisionValue);
+
+                    tripHistory.PointsBucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsBucketAwardRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.CompsBucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsBucketAwardRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.PointsPrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsPrizeRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.CompsPrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsPrizeRedeemed) ?? 0, PrecisionValue);
 
                     (string propCode, string propName) = GetProperty(tripDetail.ToList());
                     tripHistory.PropertyCode = propCode;
@@ -752,6 +742,11 @@ namespace ATI.Loyalty.WebApp
             var configuredRatingTypes = _tripDetailedViewConfiguration?.TripConfigurationSettings?.Where(x => x.SettingKey.Equals(AppConstants.RatingSettingKey));
             List<RatingType> ratingTypes = GetSelectedRatingTypes();
 
+            if (ratingTypes.IsNullOrEmpty())
+            {
+                ratingTypes = GetTripDetailRatingTypes(true);
+            }
+
             if (ratingTypes.Any(r => r.RatingTypeName == AppConstants.Parimutuel))
             {
                 var parimutuelRatingId = RatingTypes.FirstOrDefault(r => r.RatingTypeName == AppConstants.Parimutuel)?.RatingTypeID;
@@ -776,7 +771,6 @@ namespace ATI.Loyalty.WebApp
                     ratingDetail.AvgDailySpend =
                     ratingDetail.AvgDailyTheo =
                     ratingDetail.AvgDailyWin =
-                    ratingDetail.BucketAwardRedeemed =
                     ratingDetail.BuyIn =
                     ratingDetail.CoinIn =
                     ratingDetail.CompDollarsUsed =
@@ -785,13 +779,17 @@ namespace ATI.Loyalty.WebApp
                     ratingDetail.OfferRedeemed =
                     ratingDetail.PointsRedeemed =
                     ratingDetail.PointsRedeemedAtEGM =
-                    ratingDetail.PrizeRedeemed =
                     ratingDetail.Spend =
                     ratingDetail.Theo =
-                    ratingDetail.TierPointsAdjustment =
                     ratingDetail.UniversalPromoAdjusted =
                     ratingDetail.UniversalPromoRedeemed =
+                    ratingDetail.PointsBucketAwardRedeemed =
+                    ratingDetail.CompsBucketAwardRedeemed =
+                    ratingDetail.PointsPrizeRedeemed =
+                    ratingDetail.CompsPrizeRedeemed =
                     ratingDetail.Wager = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue);
+                    ratingDetail.RatingTypeID = rating.RatingTypeID;
+                    ratingDetail.TierPointsAdjustment = "0";
                     tripPlayerRatings.Add(ratingDetail);
                 }
             }
@@ -810,7 +808,6 @@ namespace ATI.Loyalty.WebApp
                             t.AvgDailySpend = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.AvgDailySpend) ?? 0, PrecisionValue);
                             t.AvgDailyTheo = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.AvgDailyTheo) ?? 0, PrecisionValue);
                             t.AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.AvgDailyWin) ?? 0, PrecisionValue);
-                            t.BucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.BucketAwardRedeemed) ?? 0, PrecisionValue);
                             t.BuyIn = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.BuyIn) ?? 0, PrecisionValue);
                             t.CoinIn = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.CoinIn) ?? 0, PrecisionValue);
                             t.CompDollarsUsed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.CompDollarsUsed) ?? 0, PrecisionValue);
@@ -818,7 +815,6 @@ namespace ATI.Loyalty.WebApp
                             t.Jackpot = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.Jackpot) ?? 0, PrecisionValue);
                             t.OfferRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.OfferRedeemed) ?? 0, PrecisionValue);
                             t.PointsRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.PointsRedeemed) ?? 0, PrecisionValue);
-                            t.PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.PrizeRedeemed) ?? 0, PrecisionValue);
                             t.Spend = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.Spend) ?? 0, PrecisionValue);
                             t.Theo = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.Theo) ?? 0, PrecisionValue);
                             t.TierPointsAdjustment = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.TierPointsAdjustment) ?? 0, PrecisionValue);
@@ -827,6 +823,7 @@ namespace ATI.Loyalty.WebApp
                             t.CompsEarned = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.CompsEarned) ?? 0, PrecisionValue);
                             t.PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.PointsRedeemedAtEGM) ?? 0, PrecisionValue);
                             t.Wager = CalculateWagerAmont(ratingGroup.ToList());
+                            t.TimePlayed = (ratingGroup.Sum(x => x.TimePlayed) ?? 0).ToString();
                         }
                     });
                 }
@@ -869,102 +866,163 @@ namespace ATI.Loyalty.WebApp
             return numberOfDays.ToString();
         }
 
-        public string GenerateCol(string dataPointName, PlayerTripHistoryDetail tripHistoryDetail, bool isRating = false)
+        public string GenerateCol(string dataPointName, PlayerTripHistoryDetail tripHistoryDetail, bool isRatingRow = false)
         {
             var result = string.Empty;
+
             switch (dataPointName)
             {
                 case TripDataPointsConstants.ACTUAL_WIN_LOSS:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.ActualWinORLoss);
+                    result = GenerateContent(tripHistoryDetail.ActualWinORLoss, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.SPEND:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.Spend);
+                    result = GenerateContent(tripHistoryDetail.Spend, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.ADS:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.AvgDailySpend);
+                    result = GenerateContent(tripHistoryDetail.AvgDailySpend, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.THEO:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.Theo);
+                    result = GenerateContent(tripHistoryDetail.Theo, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.AVERAGE_DAILY_THEO:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.AvgDailyTheo);
+                    result = GenerateContent(tripHistoryDetail.AvgDailyTheo, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.AvgDailyWin);
+                    result = GenerateContent(tripHistoryDetail.AvgDailyWin, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.TIME_PLAYED:
-                    result = isRating ? GetTimeSpendsContent("-", isRating) : GetTimeSpendsContent(tripHistoryDetail.TimePlayed, false);
+                    result = GetTimeSpendsContent(dataPointName, tripHistoryDetail.TimePlayed, isRatingRow, tripHistoryDetail.RatingTypeID);
                     break;
 
-
                 case TripDataPointsConstants.WAGER:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.Wager);
+                    result = GenerateContent(tripHistoryDetail.Wager, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID, true);
+
                     break;
 
                 case TripDataPointsConstants.AVERAGE_BET:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.AverageBet);
+                    result = GenerateContent(tripHistoryDetail.AverageBet, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
+
                     break;
 
                 case TripDataPointsConstants.JACKPOT:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.Jackpot);
+                    result = GenerateContent(tripHistoryDetail.Jackpot, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    result = isRating ? GetContent(string.Empty, "-", isRating) : GetContent(string.Empty, tripHistoryDetail.NumberOfDays);
+                    result = isRatingRow ? GetContent(string.Empty, "-", isRatingRow) : GetContent(string.Empty, tripHistoryDetail.NumberOfDays);
                     break;
 
                 case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.UniversalPromoAdjusted);
+                    result = GenerateContent(tripHistoryDetail.UniversalPromoAdjusted, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.TIER_POINTS_ADJUSTMENT:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.TierPointsAdjustment);
+                    var tierPointsAdjustment = Math.Ceiling(Convert.ToDecimal(tripHistoryDetail.TierPointsAdjustment));
+                    result = GenerateContent(tierPointsAdjustment.ToString(), isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.COMP_DOLLERS_USED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.CompDollarsUsed);
+                    result = GenerateContent(tripHistoryDetail.CompDollarsUsed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.DISCRETIONARY_COMPS:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.DiscretionaryComps);
+                    result = GenerateContent(tripHistoryDetail.DiscretionaryComps, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.POINTS_REDEEMED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.PointsRedeemed);
+                    result = GenerateContent(tripHistoryDetail.PointsRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.UNIVERSAL_PROMO_REDEEMED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.UniversalPromoRedeemed);
+                    result = GenerateContent(tripHistoryDetail.UniversalPromoRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.OFFER_REDEEMED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.OfferRedeemed);
-                    break;
-
-                case TripDataPointsConstants.BUCKET_AWARD_REDEEMED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.BucketAwardRedeemed);
-                    break;
-
-                case TripDataPointsConstants.PRIZE_REDEEMED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.PrizeRedeemed);
+                    result = GenerateContent(tripHistoryDetail.OfferRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.POINTS_REDEEMED_AT_EGM:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.PointsRedeemedAtEGM);
+                    result = GenerateContent(tripHistoryDetail.PointsRedeemedAtEGM, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 case TripDataPointsConstants.COMPS_EARNED:
-                    result = GetContent(CurrencySymbol, tripHistoryDetail.CompsEarned);
+                    result = GenerateContent(tripHistoryDetail.CompsEarned, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
+                    break;
+
+                case TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED:
+                    result = GenerateContent(tripHistoryDetail.PointsBucketAwardRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
+                    break;
+
+                case TripDataPointsConstants.COMPS_BUCKET_AWARD_REDEEMED:
+                    result = GenerateContent(tripHistoryDetail.CompsBucketAwardRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
+                    break;
+
+                case TripDataPointsConstants.POINTS_PRIZE_REDEEMED:
+                    result = GenerateContent(tripHistoryDetail.PointsPrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
+                    break;
+
+                case TripDataPointsConstants.COMPS_PRIZE_REDEEMED:
+                    result = GenerateContent(tripHistoryDetail.CompsPrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 default:
                     break;
+            }
+
+            return result;
+        }
+
+        private string GenerateContent(string contentValue, bool isRatingRow, string dataPointName, long? ratingTypeId, bool isWager = false)
+        {
+            string result;
+            var currencySymbol = (dataPointName.IsIn(TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED,
+                                        TripDataPointsConstants.TIER_POINTS_ADJUSTMENT,
+                                        TripDataPointsConstants.POINTS_PRIZE_REDEEMED,
+                                        TripDataPointsConstants.POINTS_REDEEMED,
+                                        TripDataPointsConstants.POINTS_REDEEMED_AT_EGM)) ? String.Empty : CurrencySymbol;
+            if (isRatingRow)
+            {
+                var actualDataPoint = new List<RatingType>();
+                var dataPoints = WebAppPageHelper.DataPointsAndRatingMapping();
+
+                if (isWager)
+                {
+                    #region // Check for Wager data points   
+
+                    bool isBuyInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.BUY_IN);
+                    bool isCoinInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.COIN_IN);
+                    if (isBuyInExist)
+                    {
+                        var buyInRatingTypes = dataPoints.FirstOrDefault(d => d.Key.Equals(TripDataPointsConstants.BUY_IN.ToString(), StringComparison.InvariantCulture)).Value;
+                        if (!buyInRatingTypes.IsNullOrEmpty()) actualDataPoint.AddRange(buyInRatingTypes);
+                    }
+
+                    if (isCoinInExist)
+                    {
+                        var coinInRatingTypes = dataPoints.FirstOrDefault(d => d.Key.Equals(TripDataPointsConstants.COIN_IN.ToString(), StringComparison.InvariantCulture)).Value;
+                        if (!coinInRatingTypes.IsNullOrEmpty()) actualDataPoint.AddRange(coinInRatingTypes);
+                    }
+
+                    #endregion
+                }
+                else
+                {
+                    actualDataPoint = dataPoints.FirstOrDefault(d => d.Key.Equals(dataPointName, StringComparison.InvariantCulture)).Value;
+                }
+                var isValidBreakdown = !actualDataPoint.IsNullOrEmpty() && actualDataPoint.Any(a => a.RatingTypeID.Equals(ratingTypeId));
+                result = isValidBreakdown
+                    ? GetContent(currencySymbol, contentValue)
+                    : GetEmptyContent();
+            }
+            else
+            {
+                result = GetContent(currencySymbol, contentValue);
             }
 
             return result;
@@ -1043,7 +1101,7 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.TIER_POINTS_ADJUSTMENT:
                             var tierPointsAdjustment = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.TierPointsAdjustment));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, tierPointsAdjustment.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(String.Empty, Math.Ceiling(tierPointsAdjustment).ToString())));
                             break;
 
                         case TripDataPointsConstants.COMP_DOLLERS_USED:
@@ -1058,7 +1116,7 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.POINTS_REDEEMED:
                             var pointsRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, pointsRedeemed.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(String.Empty, pointsRedeemed.ToString())));
                             break;
 
                         case TripDataPointsConstants.UNIVERSAL_PROMO_REDEEMED:
@@ -1071,20 +1129,31 @@ namespace ATI.Loyalty.WebApp
                             stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, offerRedeemed.ToString())));
                             break;
 
-                        case TripDataPointsConstants.BUCKET_AWARD_REDEEMED:
-                            var bucketAwardRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.BucketAwardRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, bucketAwardRedeemed.ToString())));
-                            break;
-
-                        case TripDataPointsConstants.PRIZE_REDEEMED:
-                            var prizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PrizeRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, prizeRedeemed.ToString())));
-                            break;
-
                         case TripDataPointsConstants.POINTS_REDEEMED_AT_EGM:
                             var pointsRedeemedAtEGM = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsRedeemedAtEGM));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, pointsRedeemedAtEGM.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(String.Empty, pointsRedeemedAtEGM.ToString())));
                             break;
+
+                        case TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED:
+                            var pointsBucketAwardRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsBucketAwardRedeemed));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(String.Empty, pointsBucketAwardRedeemed.ToString())));
+                            break;
+
+                        case TripDataPointsConstants.COMPS_BUCKET_AWARD_REDEEMED:
+                            var compsBucketAwardRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.CompsBucketAwardRedeemed));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, compsBucketAwardRedeemed.ToString())));
+                            break;
+
+                        case TripDataPointsConstants.POINTS_PRIZE_REDEEMED:
+                            var pointsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsPrizeRedeemed));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(String.Empty, pointsPrizeRedeemed.ToString())));
+                            break;
+
+                        case TripDataPointsConstants.COMPS_PRIZE_REDEEMED:
+                            var compsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.CompsPrizeRedeemed));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, compsPrizeRedeemed.ToString())));
+                            break;
+
 
                         default:
                             break;
@@ -1120,23 +1189,31 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
-        private string GetTimeSpendsContent(string duration, bool isRatingBreakDown)
+        private string GetTimeSpendsContent(string dataPointName, string duration, bool isRatingBreakDown, long? ratingTypeId)
         {
             string result = String.Empty;
-
+            double.TryParse(duration, out double timeSpends);
             if (isRatingBreakDown)
             {
-                result = $"<div class='text-center'>-</div>";
+                var dataPoints = WebAppPageHelper.DataPointsAndRatingMapping();
+                var actualDataPoint = dataPoints?.FirstOrDefault(d => d.Key.Equals(dataPointName, StringComparison.InvariantCulture)).Value;
+                var isValidBreakdown = !actualDataPoint.IsNullOrEmpty() && actualDataPoint.Any(a => a.RatingTypeID.Equals(ratingTypeId));
+
+                result = isValidBreakdown
+                   ? $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>"
+                   : $"<div class='text-center'>-</div>";
             }
             else
             {
-                if (double.TryParse(duration, out double timeSpends))
-                {
-                    result = $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
-                }
+                result = $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
             }
 
             return result;
+        }
+
+        private string GetEmptyContent()
+        {
+            return $"<div class='text-center'>-</div>";
         }
 
         private (DateTime, DateTime) GetDateRange(string periodAttribute, int dynamicValue)
@@ -1173,7 +1250,6 @@ namespace ATI.Loyalty.WebApp
         private void ShowHidePeriodValueControl()
         {
             dvTripPeriod.Attributes.CssStyle.Add("display", "none");
-            if (ddldbTripsDateRange.SelectedIndex == 0) return;
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
             {
@@ -1191,7 +1267,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private bool IsValidSearch()
+        private bool IsValidSearch(bool validatePropertyRating = true)
         {
             bool isValid = true;
             lblMessage.Attributes.Add("class", "");
@@ -1201,17 +1277,12 @@ namespace ATI.Loyalty.WebApp
             var properties = GetPropertySelection();
             var ratingTypes = GetTripDetailRatingTypes();
 
-            if (ddldbTripsDateRange.SelectedIndex == 0)
-            {
-                isValid = false;
-                lblMessage.Text = Localize("MSG_DATE_RANGE");
-            }
-            else if (ratingTypes.IsNullOrEmpty())
+            if (validatePropertyRating && ratingTypes.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_RAING_TYPE");
             }
-            else if (properties.IsNullOrEmpty())
+            else if (validatePropertyRating && properties.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_PROPERTY");
@@ -1225,13 +1296,13 @@ namespace ATI.Loyalty.WebApp
                     && dateRangeVal > AppConstants.DetailViewOverrideMaxLastDaysAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = Localize("MSG_DAY_RANGE");
+                    lblMessage.Text = string.Format(Localize("MSG_DAY_RANGE"), AppConstants.DetailViewOverrideMaxLastDaysAllowed);
                 }
                 else if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
                      && dateRangeVal > AppConstants.DetailViewOverrideMaxLastMonthAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = Localize("MSG_MONTH_RANGE");
+                    lblMessage.Text = string.Format(Localize("MSG_MONTH_RANGE"), AppConstants.DetailViewOverrideMaxLastMonthAllowed);
                 }
                 if (dateRangeVal.Equals(0)
                     && (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
@@ -1296,7 +1367,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (item.Selected)
                     {
-                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(item.Value) };
+                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt64(item.Value) };
                         selectedPropertyGroups.Add(propertyIds);
                     }
                 }
@@ -1315,7 +1386,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (item.Selected)
                     {
-                        RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt32(item.Value), RatingTypeName = item.Text };
+                        RatingType ratingIds = new RatingType { RatingTypeID = Convert.ToInt64(item.Value), RatingTypeName = item.Text };
                         selectedRatingTypes.Add(ratingIds);
                     }
                 }
@@ -1429,5 +1500,28 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected bool CheckBreakDownDataPointEnabled()
+        {
+            var isBreakDownEnabled = false;
+            var dataPoints = WebAppPageHelper.DataPointsAndRatingMapping();
+            if (!dataPoints.IsNullOrEmpty()
+                && _tripDetailedViewConfiguration != null
+                && !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty()
+                && !_allDataPoints.IsNullOrEmpty())
+            {
+                foreach (var datapointItem in _tripDetailedViewConfiguration.DataPointAttributeValues)
+                {
+                    var selectedDataPoint = _allDataPoints.FirstOrDefault(d => d.TripDataPointID.Equals(datapointItem.TripDataPointID));
+                    if (dataPoints.Any(dp => dp.Key.Equals(selectedDataPoint.TripDataPointName)))
+                    {
+                        isBreakDownEnabled = true;
+                        break;
+                    }
+                }
+            }
+
+            hdnIsBreakDownEnabled.Value = isBreakDownEnabled.ToString();
+            return isBreakDownEnabled;
+        }
     }
 }

@@ -19,7 +19,7 @@ namespace Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option or rebuild the Visual Studio project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Global {
@@ -120,6 +120,15 @@ namespace Resources {
         internal static string Address {
             get {
                 return ResourceManager.GetString("Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Address Type.
+        /// </summary>
+        internal static string AddressType {
+            get {
+                return ResourceManager.GetString("AddressType", resourceCulture);
             }
         }
         
@@ -291,6 +300,15 @@ namespace Resources {
         internal static string ContactAdminOnError {
             get {
                 return ResourceManager.GetString("ContactAdminOnError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Country.
+        /// </summary>
+        internal static string Country {
+            get {
+                return ResourceManager.GetString("Country", resourceCulture);
             }
         }
         
@@ -601,15 +619,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to User does not have permission to view this page..
-        /// </summary>
-        internal static string NoPermissionToView {
-            get {
-                return ResourceManager.GetString("NoPermissionToView", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No record available.
         /// </summary>
         internal static string NoRecordAvailable {
@@ -754,6 +763,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Print.
+        /// </summary>
+        internal static string Print {
+            get {
+                return ResourceManager.GetString("Print", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Property.
         /// </summary>
         internal static string Property {
@@ -786,6 +804,15 @@ namespace Resources {
         internal static string ReasonWithColon {
             get {
                 return ResourceManager.GetString("ReasonWithColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reissue.
+        /// </summary>
+        internal static string ReIssue {
+            get {
+                return ResourceManager.GetString("ReIssue", resourceCulture);
             }
         }
         
@@ -1074,6 +1101,24 @@ namespace Resources {
         internal static string Yes {
             get {
                 return ResourceManager.GetString("Yes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zip Code.
+        /// </summary>
+        internal static string ZipCode {
+            get {
+                return ResourceManager.GetString("ZipCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zip code +4 must be 4 digits.
+        /// </summary>
+        internal static string ZipCodeValidation {
+            get {
+                return ResourceManager.GetString("ZipCodeValidation", resourceCulture);
             }
         }
     }

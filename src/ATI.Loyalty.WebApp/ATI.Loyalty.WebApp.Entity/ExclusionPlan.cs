@@ -194,6 +194,7 @@ namespace Entity
         public string ExcludedPropertyNames { get; set; }
         public DateTime TransactionDateTime { get; set; }
         public DateTimeOffset TransactionDTO { get; set; }
+        public string StatusCode { get; set; }
     }
 
     [Serializable]

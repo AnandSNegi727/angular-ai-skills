@@ -217,13 +217,13 @@ namespace ATI.Loyalty.WebApp
                 lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (validationhelper.CheckStringForSpecialCharacters(txtPropertyGroupName.Text.Trim()))
+            if (txtPropertyGroupName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblTripPropertyGroupErrorMessage.Text = Localize("GROUP_NAME_SPECIAL_CHARACTERS");
                 lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if (validationhelper.CheckStringForSpecialCharacters(txtPropertyGroupDescription.Text.Trim()))
+            if (txtPropertyGroupDescription.Text.ContainsSpecificSpecialCharacters())
             {
                 lblTripPropertyGroupErrorMessage.Text = Localize("GROUP_DESCRIPTION_SPECIAL_CHARACTERS");
                 lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
@@ -440,7 +440,9 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             catch (Exception ex)
-            { }
+            {
+                ErrorLoggerDAL.ErrorLog("TryParseHttpResponseExceptionMessage", "ManageTripDefinition", ex.Message);
+            }
             return ParseSucess;
         }
         protected void imgAddOne_Command(object sender, CommandEventArgs e)

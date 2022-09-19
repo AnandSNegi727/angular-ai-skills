@@ -615,8 +615,7 @@ namespace BUSINESS.DAL
                     using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_EnrollmentOtherCriteria_upd"))
                     {
                         db.AddInParameter(dbCommand, "@EnrollmentOtherCriteriaID", DbType.Boolean, OtherCriteria.EnrollmentOtherCriteriaID);
-                        db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);
-                        db.AddInParameter(dbCommand, "@EnablePrintCard", DbType.Boolean, OtherCriteria.EnablePrintCard);
+                        db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);                        
                         db.AddInParameter(dbCommand, "@PromptDefault", DbType.Boolean, OtherCriteria.PromptDefault);
                         db.AddInParameter(dbCommand, "@DefaultCount", DbType.Int32, OtherCriteria.DefaultCount);
                         db.AddInParameter(dbCommand, "@PromptUserDefined", DbType.Boolean, OtherCriteria.PromptUserDefined);

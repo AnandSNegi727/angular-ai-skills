@@ -1614,6 +1614,7 @@ namespace ATI.Loyalty.WebApp
             lstStatusCollection.Add(new Status { StatusDescription = TransactionType.Void.ToString(), StatusValue = "3" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionType.Expired.ToString(), StatusValue = "4" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Purge.ToString(), StatusValue = "5" });
+            lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Recovered.ToString(), StatusValue = "6" });
             lstStatusCollection.OrderBy(x => x.StatusDescription).ToList();
             lstStatus.DataSource = lstStatusCollection;
             lstStatus.DataTextField = "StatusDescription";

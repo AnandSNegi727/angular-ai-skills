@@ -90,7 +90,7 @@
                     <asp:Label ID="reqZipPostalCode" Text="Required" runat="server" CssClass="error"></asp:Label>
                 </div>
                 <div class="col-4 col-md-4" id="dvChkTemporaryAddress" runat="server">
-                    <asp:CheckBox ID="chkTemporaryAddress" runat="server" Text="This is a temporary address" />
+                    <asp:CheckBox ID="chkTemporaryAddress" runat="server" Text="This is a seasonal address" />
                 </div>
             </div>
 

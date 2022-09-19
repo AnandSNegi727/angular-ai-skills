@@ -42,7 +42,7 @@
                                     </Grid.RowDefinitions>
                                     <TextBlock Grid.Row="0" Name="lblCardPrintMessage" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap" FontSize="14" Margin="93,25,0,10" FontWeight="Black" Width="354">
                                        Enter the number of cards to print and click OK</TextBlock>
-                                    <TextBox Grid.Row="0" Name="txtCardPrint"  HorizontalAlignment="Left" MaxLength="1" HorizontalContentAlignment="Center" PreviewTextInput="NumericOnly" TextWrapping="Wrap" FontSize="12" Margin="194,67,0,-22" FontWeight="Black" Width="77" Grid.RowSpan="3" />
+                                    <TextBox Grid.Row="0" Name="txtCardPrint"  HorizontalAlignment="Left"  MaxLength="9" HorizontalContentAlignment="Center" PreviewTextInput="NumericOnly" TextWrapping="Wrap" FontSize="12" Margin="194,67,0,-22" FontWeight="Black" Width="77" Grid.RowSpan="3" />
                                     <TextBlock Grid.Row="2" Name="lblMaxNumberOfCard" HorizontalAlignment="Center" TextWrapping="Wrap" FontSize="12" Margin="194,22,173,-62" FontWeight="Black" Width="103" Height="40" VerticalAlignment="Top"/>
                                 </Grid>
                             </StackPanel>

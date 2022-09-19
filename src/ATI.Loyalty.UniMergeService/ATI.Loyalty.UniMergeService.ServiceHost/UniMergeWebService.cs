@@ -91,7 +91,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <returns></returns>
         public DisplayNames GetBucketDisplayName()
         {
-            LoggingManager.WriteInfo($"Start {nameof(GetBucketDisplayName)}"); 
+            LoggingManager.WriteInfo($"Start {nameof(GetBucketDisplayName)}");
             DisplayNames ds = null;
             try
             {
@@ -156,7 +156,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             bool result = false;
             try
             {
-                result = _uniMergeServiceDAL.MergeTierPoints(mergeActionID, survivorPlayerId, universalPropertyId, mergeDetailID,demoteFlag);
+                result = _uniMergeServiceDAL.MergeTierPoints(mergeActionID, survivorPlayerId, universalPropertyId, mergeDetailID, demoteFlag);
             }
             catch (Exception ex)
             {
@@ -236,10 +236,10 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         {
             _logger.Info("UniMergeWebService - MergePlayerBuckets - Start");
             _logger.Log(string.Format("MergePlayerBuckets Request: MergeInquirySessionID= {0}, SurvivorPlayerID = {1}, VictimPlayerID = {2}, UniversalPropertyID= {3}, Transaction ID= {4}, LoggedInUser = {5}", mergeInquirySessionId, survivorPlayerId, victimPlayerId, universalPropertyId, transactionId, loggedInUser));
-            bool result = false;            
+            bool result = false;
             try
-            {               
-                result = _uniMergeServiceDAL.MergePlayerEBBuckets(mergeActionID, mergeInquirySessionId, survivorPlayerId, victimPlayerId, universalPropertyId, transactionId, loggedInUser, mergeDetailID); 
+            {
+                result = _uniMergeServiceDAL.MergePlayerEBBuckets(mergeActionID, mergeInquirySessionId, survivorPlayerId, victimPlayerId, universalPropertyId, transactionId, loggedInUser, mergeDetailID);
             }
             catch (Exception ex)
             {
@@ -251,7 +251,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
             return result;
         }
-       
+
         /// <summary>
         /// Merges the play.
         /// </summary>
@@ -283,7 +283,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             return result;
         }
 
-        
+
         /// <summary>
         /// Merges the achievers.
         /// </summary>
@@ -353,14 +353,14 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <param name="survivorPlayerId">The survivor player identifier.</param>
         /// <param name="victimPlayerID">The victim player identifier.</param>
         /// <returns></returns>
-        public bool RebuildTrips(long mergeActionID, long mergeDetailID, long survivorPlayerId, long victimPlayerID, string user)
+        public bool RebuildTrips(long mergeActionID, long mergeDetailID, long playerId, string user)
         {
             _logger.Info("UniMergeWebService - RebuildTrips - Start");
-            _logger.Log(string.Format("RebuildTrips Request: SurvivorPlayerID: {0}, VictimPayerID: {1}, User: {2}", survivorPlayerId, victimPlayerID, user));
+            _logger.Log(string.Format("RebuildTrips Request: SurvivorPlayerID: {0}, User: {1}", playerId,  user));
             bool result = false;
             try
             {
-                result = _uniMergeServiceDAL.RebuildTrips(mergeActionID, mergeDetailID, survivorPlayerId, victimPlayerID, user);
+                result = _uniMergeServiceDAL.RebuildTrips(mergeActionID, mergeDetailID, playerId, user);
             }
             catch (Exception ex)
             {
@@ -389,7 +389,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             _logger.Log(string.Format("MergePlayerHosts Request: MergeInquirySessionID= {0}, SurvivorPlayerID = {1}, VictimPlayerID = {2}, UniversalPropertyID= {3}, Transaction ID= {4}", mergeInquirySessionId, survivorPlayerId, victimPlayerId, universalPropertyId, transactionId));
 
             bool result = false;
-        
+
             try
             {
                 result = _uniMergeServiceDAL.MergePlayerHosts(mergeActionID, mergeInquirySessionId, survivorPlayerId, victimPlayerId, universalPropertyId, transactionId, mergeDetailID);
@@ -1442,7 +1442,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             _logger.Info("UniMergeWebService - GetMergeDetail - End");
 
             return lstMrgTransactionDetail;
-        }       
+        }
 
         /// <summary>
         /// Inserts the merge failed for validation.
@@ -1559,7 +1559,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
             try
             {
-                result = _balanceDAL.FreezePlayerPromoAccount(players, propertyId, userId, bucketType, isLinkedAllowed,ApplicationVariables.UserId, _uniMergeServiceDAL.CommandTimeout);
+                result = _balanceDAL.FreezePlayerPromoAccount(players, propertyId, userId, bucketType, isLinkedAllowed, ApplicationVariables.UserId, _uniMergeServiceDAL.CommandTimeout);
             }
             catch (Exception ex)
             {
@@ -1654,7 +1654,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             List<PlayerPromoAccount> players = new List<PlayerPromoAccount>();
             players.Add(new PlayerPromoAccount() { PlayerId = survivorPlayerID, UniversalPlayerId = survivorUniversalPID });
             players.Add(new PlayerPromoAccount() { PlayerId = victimPlayerID, UniversalPlayerId = victimUniversalPID });
-            players = _balanceDAL.FreezePlayerPromoAccount(players, propertyID, userID, ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType.Promo, false,ApplicationVariables.UserId);
+            players = _balanceDAL.FreezePlayerPromoAccount(players, propertyID, userID, ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType.Promo, false, ApplicationVariables.UserId);
 
             foreach (PlayerPromoAccount player in players)
             {
@@ -1806,7 +1806,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             List<MergeEnquiryHistory> lstMergeEnquiryHistory = new List<MergeEnquiryHistory>();
             try
             {
-                lstMergeEnquiryHistory = _uniMergeServiceDAL.GetMergeSessionHistory(mergeEnquirySessionID, victimPlayerID, survivorPlayerID, createdBy, createdDateFrom, createdDateTo, mergeStatusID, mergeType, out totalRecordCount, top,skip);
+                lstMergeEnquiryHistory = _uniMergeServiceDAL.GetMergeSessionHistory(mergeEnquirySessionID, victimPlayerID, survivorPlayerID, createdBy, createdDateFrom, createdDateTo, mergeStatusID, mergeType, out totalRecordCount, top, skip);
             }
             catch (Exception ex)
             {
@@ -2229,7 +2229,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <typeparam name="T">can be any primitive</typeparam>
         /// <param name="list">list to be serialized</param>
         /// <returns>a serialized string</returns>
-        private string ListToString<T>(IList<T> list) 
+        private string ListToString<T>(IList<T> list)
             where T : class
         {
             string _data = string.Empty;
@@ -2382,7 +2382,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         {
 
             _logger.Info("UniMergeWebService - GetValidPlayer - Start");
-            
+
             PlayerValid result = new PlayerValid();
             try
             {

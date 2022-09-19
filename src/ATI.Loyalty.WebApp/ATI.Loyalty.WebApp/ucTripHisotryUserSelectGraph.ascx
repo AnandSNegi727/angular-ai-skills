@@ -36,8 +36,13 @@
 </style>
 
 <script type="text/javascript">
-
+    var hidePropertyDropdown = false, hideRatingDropdown = false;
     $(document).ready(function () {
+
+        document.addEventListener('click', function (event) {
+            ShowHidePropertyDropdown(false);
+            ShowHideRatingDropdown(false);
+        });
         RenderMultiSelectDropDownRating();
         RenderMultiSelectDropDownProperty();
 
@@ -47,7 +52,6 @@
         prm.add_endRequest(function () {
             RenderMultiSelectDropDownRating();
             RenderMultiSelectDropDownProperty();
-
             SetMultiselectDropdown();
         });
 
@@ -57,7 +61,7 @@
 
     function RenderMultiSelectDropDownRating() {
         $('#<%=ddlTripRatingType.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
+            buttonClass: 'form-control form-control-sm text-left lstRatingType-class',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
@@ -68,12 +72,24 @@
             allSelectedText: 'All Rating Types',
             selectAllText: 'Select all'
         });
+
+        $('.lstRatingType-class').unbind('click');
+        $('.lstRatingType-class').click(function (e) {
+            ShowHidePropertyDropdown(false);
+            if (hideRatingDropdown == false) {
+                ShowHideRatingDropdown(true);
+                e.stopPropagation();
+            }
+            else {
+                ShowHideRatingDropdown(false);
+                e.stopPropagation();
+            }
+        })
     }
 
     function RenderMultiSelectDropDownProperty() {
-
         $('#<%=ddlProperty.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
+            buttonClass: 'form-control form-control-sm text-left lstPropertyTrip-class',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
@@ -84,6 +100,39 @@
             allSelectedText: 'All Properties',
             selectAllText: 'Select all'
         });
+
+        $('.lstPropertyTrip-class').unbind('click');
+        $('.lstPropertyTrip-class').click(function (e) {
+            ShowHideRatingDropdown(false);
+            if (hidePropertyDropdown == false) {
+                ShowHidePropertyDropdown(true);
+                e.stopPropagation();
+            }
+            else {
+                ShowHidePropertyDropdown(false);
+                e.stopPropagation();
+            }
+        })
+    }
+
+    function ShowHidePropertyDropdown(show) {
+        hidePropertyDropdown = show;
+        if (show) {
+            $('.lstPropertyTrip-class').next('.dropdown-menu').show();
+        }
+        else {
+            $('.lstPropertyTrip-class').next('.dropdown-menu').hide();
+        }
+    }
+
+    function ShowHideRatingDropdown(show) {
+        hideRatingDropdown = show;
+        if (show) {
+            $('.lstRatingType-class').next('.dropdown-menu').show();
+        }
+        else {
+            $('.lstRatingType-class').next('.dropdown-menu').hide();
+        }
     }
 
 </script>
@@ -135,7 +184,7 @@
                         </div>
 
                         <div id="divdbTripGraph">
-                            <div style="overflow: auto; max-height:510px;" id="tdTripsTheGraph">
+                            <div style="overflow: auto; max-height: 510px;" id="tdTripsTheGraph">
                                 <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
                                     <thead>
                                         <tr>
@@ -155,7 +204,8 @@
                                                 <div class="text-center"><%= Localize("TRIP_PROPERTY") %></div>
                                             </th>
 
-                                            <% if (_configuredDataPoints != null && _configuredDataPoints.Count != 0)
+                                            <% if (_configuredDataPoints != null 
+                                                    && _configuredDataPoints.Count != 0)
                                                 {
                                                     foreach (var item in _configuredDataPoints)
                                                     {%>
@@ -179,9 +229,12 @@
                                         <tr class="pl-rating">
                                             <td scope="col" class="tblheader">
                                                 <div class="text-center">
+                                                    <% if (CheckBreakDownDataPointEnabled())
+                                                        {%>
                                                     <span class="pr5" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                         <i id="iPrimaryPoint" class="fa fa-chevron-circle-right text-info"></i>
                                                     </span>
+                                                    <%} %>
                                                     <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)" onclick="goToTripRating('<%:playerTrip.TripNumber %>')"><%: playerTrip.TripNumber %></a>
                                                 </div>
                                             </td>
@@ -201,13 +254,18 @@
                                                 </div>
                                             </td>
 
-                                            <%foreach (var dataPoint in _configuredDataPoints)
-                                                {%>
+                                            <%
+                                                if (_configuredDataPoints != null
+                                                    && _configuredDataPoints.Count > 0)
+                                                {
+                                                    foreach (var dataPoint in _configuredDataPoints)
+                                                    {%>
                                             <td scope="col" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, playerTrip)) %>
                                             </td>
 
-                                            <%} %>
+                                            <%}
+                                                }%>
                                         </tr>
 
                                         <%-- checking for rating types  --%>
@@ -260,7 +318,6 @@
                                         <%} %>
                                     </tbody>
                                 </table>
-
                             </div>
                         </div>
                     </div>
@@ -268,6 +325,7 @@
             </div>
         </div>
         <asp:HiddenField ID="hdnSelectedTripNumber" ClientIDMode="Static" runat="server" />
+        <asp:HiddenField ID="hdnIsBreakDownEnabled" ClientIDMode="Static" runat="server" />
         <asp:LinkButton ID="lnkBtnTripNumber" ClientIDMode="Static" runat="server" OnClick="NavigateToTripRating" CssClass="displayNone"></asp:LinkButton>
     </ContentTemplate>
 </asp:UpdatePanel>
@@ -401,7 +459,6 @@
     // Getting called after page postback
     Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
     function EndRequestHandler(sender, args) {
-
         $('#ddldbTripsDateRange').on('change', function () {
             if ($(this).val() == 10) {
                 $('#divdbTripsCustomDate').show();
@@ -409,8 +466,8 @@
             else {
                 $('#divdbTripsCustomDate').hide();
             }
-
         });
+
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
                 expandChart(true);
@@ -419,8 +476,6 @@
                 expandChart(false);
             }
         });
-
-
 
         if ($('#ddldbTripsDateRange').val() == 'custom') {
             $('#divdbTripsCustomDate').show();
@@ -431,16 +486,19 @@
     }
 
     function togglePlayerRatings(sender, tripNumber) {
-        var element = $(sender).parent().find('i')[0];
-        if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
-            $(element).removeClass("fa fa-chevron-circle-down text-info");
-            $(element).addClass("fa fa-chevron-circle-right text-info");
+        var isBreakDownEnabled = $('#hdnIsBreakDownEnabled').val() == 'True' ? true : false;
+        if (isBreakDownEnabled) {
+            var element = $(sender).parent().find('i')[0];
+            if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
+                $(element).removeClass("fa fa-chevron-circle-down text-info");
+                $(element).addClass("fa fa-chevron-circle-right text-info");
+            }
+            else {
+                $(element).removeClass("fa fa-chevron-circle-right text-info");
+                $(element).addClass("fa fa-chevron-circle-down text-info");
+            }
+            $('.plrating-' + tripNumber).toggle();
         }
-        else {
-            $(element).removeClass("fa fa-chevron-circle-right text-info");
-            $(element).addClass("fa fa-chevron-circle-down text-info");
-        }
-        $('.plrating-' + tripNumber).toggle();
     }
 
     function goToTripRating(tripNumber) {

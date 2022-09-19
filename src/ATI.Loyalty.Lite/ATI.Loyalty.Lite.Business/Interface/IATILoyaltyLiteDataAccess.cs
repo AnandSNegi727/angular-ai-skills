@@ -1,13 +1,13 @@
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Data;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
@@ -15,8 +15,8 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 namespace ATI.Loyalty.Lite.Business.Interface
 {
     public interface IATILoyaltyLiteDataAccess
-    {     
-        
+    {
+
         /// <summary>
         /// Gets the buckets.
         /// </summary>
@@ -80,13 +80,36 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="TranID"></param>
         /// <returns></returns>
         ObservableCollection<PlayerTransactionLogs> getUserTransactionLog(string userID = null, string CorpPropCode = null, DateTime? fromDate = null, DateTime? toDate = null, long? TranID = null);
-        
+
         /// <summary>
         /// Get Property DAP by PlayerID
         /// </summary>
         /// <param name="playerId"></param>
         /// <returns></returns>
         List<PropertyDAPPlayerPlans> GetPropertyDAPbyPlayerID(long playerId);
+
+        /// <summary>
+        /// Gets the property dap plan.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>DataSet.</returns>
+        DataSet GetPropertyDapPlan(long PlayerID);
+
+        /// <summary>
+        /// Gets the scheduled tours by player identifier.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="ActiveStatus">if set to <c>true</c> [active status].</param>
+        /// <returns>List&lt;Tour&gt;.</returns>
+        List<Tour> GetScheduledToursByPlayerId(long PlayerID, bool? ActiveStatus = null);
+
+        /// <summary>
+        /// Gets the maximum name of the lengthfor player first and last.
+        /// </summary>
+        /// <returns>
+        /// List&lt;System.String&gt;.
+        /// </returns>
+        List<string> GetMaxLengthforPlayerFirstAndLastName();
 
         /// <summary>
         /// Inserts the player access log.
@@ -164,7 +187,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="SysSupportedName">Name of the system supported.</param>
         /// <returns></returns>
         List<long> GetOtherPlayerProperties(long? PropertyID = null, long? PlayerID = null, string SysSupportedName = null);
-        
+
         /// <summary>
         /// Gets the event block details.
         /// </summary>
@@ -331,5 +354,40 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="iRatingId">The i rating identifier.</param>
         /// <returns></returns>
         List<EarningParimutuelRating> GetEarningParimutuelRatingById(long iRatingId);
+
+        /// <summary>
+        /// ImageToDatabase
+        /// </summary>
+        /// <param name="playerID"></param>
+        /// <param name="playerImage"></param>
+        /// <param name="IDimage"></param>
+        /// <returns></returns>
+        int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage);
+
+        /// <summary>
+        /// ProcessTierEvaluation
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <param name="propertyId"></param>
+        /// <param name="bucketId"></param>
+        /// <param name="isDemoteOnRecalc"></param>
+        void ProcessTierEvaluation(long playerId, long propertyId, int bucketId, bool isDemoteOnRecalc);
+
+        /// <summary>
+        /// GetUserTransactionLogTypeId
+        /// </summary>
+        /// <param name="userTransactionLogType"></param>
+        /// <returns></returns>
+        long GetUserTransactionLogTypeId(string userTransactionLogType);
+
+        /// <summary>
+        /// AddUserPlayerTransactionLog
+        /// </summary>
+        /// <param name="userTransactionTypeId"></param>
+        /// <param name="propertyId"></param>
+        /// <param name="weekNo"></param>
+        /// <param name="userTransactionLogDetail"></param>
+        /// <param name="userId"></param>
+        void AddUserPlayerTransactionLog(long userTransactionTypeId, long propertyId, int weekNo, IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail, string userId);
     }
 }

@@ -14,10 +14,11 @@ using BUSINESS.ExtendedBucketModels;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using System.Web.UI;
 using CommonShared = ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
-    public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
+    public partial class uc_ComparisonPeriods : BaseUserControl
     {
         public char TripPrdAttributeType { get; set; }
         public bool ShowPropertyRatingPanel { get; set; } = true;
@@ -249,16 +250,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtPeriod4.Text = string.Empty;
             txtPeriod5.Text = string.Empty;
             txtPeriod6.Text = string.Empty;
-        }        
-
-        protected void btnSave_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void btnCancel_Click(object sender, EventArgs e)
-        {
-
         }
 
         private List<TripPeriodAttributes> GetTripPeriodAttributes()
@@ -266,7 +257,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             List<TripPeriodAttributes> tripPeriodAttributes = new List<TripPeriodAttributes>();
             try
             {
-                tripPeriodAttributes.Add(new TripPeriodAttributes { TripPeriodAttributeID = 0, TripPeriodAttributeDisplayName = "--Select--" });
+                tripPeriodAttributes.Add(new TripPeriodAttributes { TripPeriodAttributeID = 0, TripPeriodAttributeDisplayName = Localize("SELECT") });
                 List<TripPeriodAttributes> lstTripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(TripPrdAttributeType);
                 if(lstTripPeriodAttributes != null && lstTripPeriodAttributes.Count > 0)
                 {
@@ -291,8 +282,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (properties != null && properties.Count != 0)
                 {
                     ddlProperty.DataSource = properties.OrderBy(p => p.Name);
-                    ddlProperty.DataTextField = "Name";
-                    ddlProperty.DataValueField = "ID";
+                    ddlProperty.DataTextField = CommonShared.GlobalConstants.NAME;
+                    ddlProperty.DataValueField = CommonShared.GlobalConstants.ID;
                     ddlProperty.DataBind();
                 }
 
@@ -321,18 +312,19 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
-                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType 
-                || x.RatingTypeName == AppConstants.ManTableRatingType
-                || x.RatingTypeName == AppConstants.CardSpendRatingType
-                || x.RatingTypeName == AppConstants.VoidTableRatingType
-                || x.RatingTypeName == AppConstants.OtherRatingType);
+                ratingTypes.RemoveAll(x => x.RatingTypeName.IsIn(AppConstants.ManSlotRatingType,
+                AppConstants.ManTableRatingType,
+                AppConstants.CardSpendRatingType,
+                AppConstants.VoidTableRatingType,
+                AppConstants.OtherRatingType,
+                AppConstants.Parimutuel));
 
                 ddlRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)
                 {
                     ddlRatingType.DataSource = ratingTypes;
-                    ddlRatingType.DataTextField = "RatingTypeName";
-                    ddlRatingType.DataValueField = "RatingTypeID";
+                    ddlRatingType.DataTextField = AppConstants.RatingDataField;
+                    ddlRatingType.DataValueField = AppConstants.RatingValueField;
                     ddlRatingType.DataBind();
                 }
             }
@@ -347,16 +339,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             string placeHolderText = "";
             if(periodAttribute.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
-                placeHolderText = "Range 1-550";
+                placeHolderText = Localize("LAST_DAYS_PLACEHOLDER");
             }
             if (periodAttribute.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
-                placeHolderText = "Range 1-999";
+                placeHolderText = Localize("LAST_TRIPS_PLACEHOLDER");
             }
             if (periodAttribute.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
-                placeHolderText = "Range 1-18";
+                placeHolderText = Localize("LAST_MONTHS_PLACEHOLDER");
             }
+
             textBox.Attributes.Add("placeholder", placeHolderText);
         }
 
@@ -371,7 +364,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (item.Selected)
                     {
-                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(item.Value) };
+                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt64(item.Value) };
                         selectedPropertyGroups.Add(propertyIds);
                     }
                 }
