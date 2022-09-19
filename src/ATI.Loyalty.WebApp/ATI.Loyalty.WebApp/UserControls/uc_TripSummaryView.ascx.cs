@@ -816,7 +816,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             List<PlayerTripDetail> distinctCurrentTrips = null;
                             List<PlayerTripDetail> distinctTrips = closedTrips?
                                      .DistinctBy(x => x.TripNumber)
-                                     .OrderByDescending(x => x.TripNumber)
+                                     .OrderByDescending(x => x.TripEndDTO)
                                      .ToList();
 
                             switch (tripPeriodDetail.TripPeriodAttributeDisplayName)
