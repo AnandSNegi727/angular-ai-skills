@@ -156,6 +156,9 @@
   <data name="POINTS_TO_RETAIN_TIER" xml:space="preserve">
     <value>Points to Retain Tier: </value>
   </data>
+  <data name="PRINT_REISSUE_CARD" xml:space="preserve">
+    <value>Print/Reissue Card</value>
+  </data>
   <data name="SEASONAL_ADDRESS" xml:space="preserve">
     <value>SEASONAL ADDRESS INFORMATION</value>
   </data>

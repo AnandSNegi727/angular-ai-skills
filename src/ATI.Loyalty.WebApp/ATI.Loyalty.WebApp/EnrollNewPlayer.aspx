@@ -276,7 +276,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             var maxCardValue = document.getElementById("<%= hdnMaxCardCount.ClientID %>").value;
             var printCardValue = document.getElementById("<%= txtNumberOfCard.ClientID %>").value;
             var lblError = document.getElementById("<%= lblMaxCardPrintException.ClientID %>");
-            if (parseInt(maxCardValue) > 0 && printCardValue != "" && parseInt(printCardValue) > parseInt(maxCardValue)) {
+            if (printCardValue == "" || parseInt(printCardValue) == 0) {
+                lblError.innerHTML = "<%= Localize("BLANKANDZERO_VALIDATION")%>";
+                document.getElementById("<%= btnNUmberOfCard.ClientID %>").disabled = true;
+            }
+            else if (parseInt(maxCardValue) > 0 && printCardValue != "" && parseInt(printCardValue) > parseInt(maxCardValue)) {
                 lblError.innerHTML = "<%= Localize("MAXCARDVALIDATION") %> " + maxCardValue;
                 lblError.style.color = "red";
                 document.getElementById("<%= btnNUmberOfCard.ClientID %>").disabled = true;

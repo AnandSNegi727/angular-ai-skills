@@ -51,6 +51,7 @@
                 //$('label[title = Preference]').css("background", "#DCDCDC");
             }
         }
+
         function CancelPopup() {
             parent.FramePopUp1.src = "about:blank";
             parent.dialog1.style.display = 'None';
@@ -183,8 +184,7 @@
                                 </div>
                                 <div class="col col-md">
                                     Phone Number
-                                     <asp:TextBox runat="server" ID="txtTelephoneNumber" CssClass="BtnPhoneValidation form-control form-control-sm"
-                                         MaxLength="13" />
+                                     <asp:TextBox runat="server" ID="txtTelephoneNumber" CssClass="BtnPhoneValidation form-control form-control-sm" MaxLength="14" style="letter-spacing:0.08rem;"/>
                                 </div>
                             </div>
                             <div class="row form-group">

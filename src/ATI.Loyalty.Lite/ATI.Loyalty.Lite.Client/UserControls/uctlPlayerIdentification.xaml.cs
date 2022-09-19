@@ -89,8 +89,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             BindCountry(ClientManager.PropertyID, null);
             BindGender();
             GetNationalityList();
-            SetDefaultIntificationType();
-            if (ClientManager.EnrollmentMode == "edit")
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                SetDefaultIntificationType();
+            }
+            if (ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
             {
                 if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {

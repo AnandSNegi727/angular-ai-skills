@@ -974,6 +974,11 @@ namespace ATI.Loyalty.WebApp
                 Label lblOfferType = viewRow.FindControl("lblOfferTypeName") as Label;
                 long playerOfferId = Convert.ToInt64(lblPlayerOfferId.Value);
 
+                //Is Private Offer                
+                HiddenField hdnPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                bool.TryParse(hdnPrivate.Value, out bool isPrivate);
+                txtPlayerPrivateOffer.Text = isPrivate ? Localize("Y") : Localize("N");
+
                 DataSet dsOfferDetail = objOffer.GetOfferDetail(playerOfferId, 0, Session[ASSIGNED_PROPERTIES].ToString());
                 string ExpireOn = "";
 
@@ -1174,6 +1179,13 @@ namespace ATI.Loyalty.WebApp
                 drMasterOffer = dsOfferDetail.Tables[0].Rows[0];
                 txtIssuedAmoutnew.Text = GetFormatedBalance(lblOfferName.Text, Convert.ToDecimal(drMasterOffer[5]));
                 txtExpiration.Text = drMasterOffer[7].ToString();
+                //Is Private Offer
+                txtIsPrivateOffer.Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
+                lblIsPrivate.Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
+                HiddenField hdnPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                bool.TryParse(hdnPrivate.Value, out bool isPrivate);
+                txtIsPrivateOffer.Text = isPrivate ? Localize("Y") : Localize("N");
+                
                 string header = ViewState[OFFER_HEADER].ToString();
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "OfferDetailPopup", "ShowOfferDetailsModal2('" + header + "');", true);
                 upOfferDetail2.Update();

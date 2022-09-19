@@ -65,8 +65,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultSocialNetoworkType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultSocialNetoworkType();
+                }
             }
             catch (Exception ex)
             {
@@ -186,7 +188,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     contact.CreatedBy = _objSessionInfo.LoginName;
                     contact.CreatedDate = DateTime.Now;
-                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0)
+                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtSocialAccount.Text))
                     {
                         result = EnrollmentDAL.InsertSocial(contact);
                         if (rbtPreferred.Checked)
