@@ -529,7 +529,9 @@ namespace ATI.Loyalty.WebApp
 					localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
 					clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
 				}
-				List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(patronId, clientTime, groupList, localZone, true);
+				List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(patronId, clientTime, groupList, localZone, true).
+					OrderBy(d => d.StatusCode).
+					ThenByDescending(d => d.EndDate == String.Empty ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList();
 				ViewState[PATRON_EXCLUSION_PLAN] = exclusionPlans;
 				configuredExclusionGrid.DataSource = exclusionPlans;
 				configuredExclusionGrid.DataBind();

@@ -568,7 +568,8 @@ namespace BUSINESS.DAL
                                 ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
                                 ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
-                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"]),
+                                StatusCode = DBUtil.Parse<string>(row["StatusCode"], string.Empty)
                             });
                         }
                     }
