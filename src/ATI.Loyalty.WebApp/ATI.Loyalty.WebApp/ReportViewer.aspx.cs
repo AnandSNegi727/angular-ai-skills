@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Microsoft.Reporting.WebForms;
@@ -10,8 +9,15 @@ using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using System.Net;
 using ATI.Loyalty.Common.Authentication;
-using Infragistics.Documents.Reports.PDF;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Serializer;
+using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
+using System.Configuration;
+using ATI.Loyalty.Common.Bus;
+using ATI.Loyalty.WebApp.CommonBase;
+using iTextSharp.text.pdf.qrcode;
+using ATI.Loyalty.Models.Messages.Request;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -19,7 +25,7 @@ namespace ATI.Loyalty.WebApp
     /// Class ReportViewer.
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ReportViewer : System.Web.UI.Page
+    public partial class ReportViewer : BasePage
     {
         /// <summary>
         /// The report name
@@ -108,10 +114,28 @@ namespace ATI.Loyalty.WebApp
         private string ModificationType = string.Empty;
         private string ComporID = string.Empty;
         private string Private = string.Empty;
+        private string ShowTaxFormDetail = string.Empty;
+        private string CalYear = string.Empty;        
         /// <summary>
         /// The web application version
         /// </summary>
         private string WebAppVersion = string.Empty;
+
+        private const string FORMNAME = "FormName";
+        private const string FORMXML  = "FormXML";
+        private const string EMAILFORMNAME = "EmailTemplate";
+        private const string USERTAG = "{User}";
+        private const string REPORTDESCTAG = "{ReportName}";
+        private const string ReportUniversalPlayerId = "ReportUniversalPlayerId";
+        private const string REPORTDESC = "ReportDesc";
+        private const string SHOWTAXFORMDETAIL = "ShowTaxFormDetail";
+        private const string CALYEAR = "CalYear";
+        private const string REPORTUNIVERSALPLAYERID = "ReportUniversalPlayerId";
+        private const string EMAILDOESNOTEXIST = "E-mail ID doesn't exist for player.";
+        //private const string ANNUALACTIVITYREPORT = "/PlayerReports/UniversalAnnualActivityReport";
+        private const string ANNUALACTIVITYREPORT = "/UserReports/AccountAccessReport";
+        private const string ATTACHEDFILEPDFEXTENSION = ".pdf";
+
 
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -182,7 +206,7 @@ namespace ATI.Loyalty.WebApp
             }
             if (Request.QueryString["UniversalPlayerId"] != null)
             {
-                UniversalPlayerId = Request.QueryString["UniversalPlayerId"];
+                Session[REPORTUNIVERSALPLAYERID] =UniversalPlayerId = Request.QueryString["UniversalPlayerId"];
             }
             if (Request.QueryString["ForeignPropertyID"] != null)
             {
@@ -375,12 +399,36 @@ namespace ATI.Loyalty.WebApp
             {
                 Private = Request.QueryString["Private"].ToString();
             }
+            if (Request.QueryString[SHOWTAXFORMDETAIL] != null)
+            {
+                ShowTaxFormDetail = Request.QueryString[SHOWTAXFORMDETAIL].ToString();
+            }
+            if (Request.QueryString[CALYEAR] != null)
+            {
+                CalYear = Request.QueryString[CALYEAR].ToString();
+            }
             if (!IsPostBack)
             {
                 GetReport();
                 rptViewer.ServerReport.Refresh();
                 DisableReportExportOption(new string[] { "PowerPoint", "TIFF file", "MHTML (web archive)", "XML file with report data", "Data Feed" });
             }
+            else
+            {
+                AddEmailButton();
+            }
+
+        }
+
+        private void AddEmailButton()
+        {
+            Button emailButton = new Button();
+            emailButton.Text = "E-mail Report Data";
+            emailButton.ID = "EmailButton";
+            emailButton.ControlStyle.CssClass = "btn btn-sm btn-info float-right";
+            emailButton.Click += EmailButton_Click;
+            Control toolBarControl = rptViewer.FindControl("toolbar");
+            ((UpdatePanel)toolBarControl).ContentTemplateContainer.Controls.Add(emailButton);
         }
 
         private void DisableReportExportOption(string[] exportOptions)
@@ -398,6 +446,89 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected void EmailButton_Click(object sender, EventArgs e)
+        {
+            PlayerEmail playerEmail = new PlayerEmail();
+            playerEmail.EmailAddress = "vivek.singh2@aristocrat.com";
+
+            //var playerEmail = GetPlayerPreferredEmail();
+            //if (playerEmail is null || string.IsNullOrEmpty(playerEmail.EmailAddress))
+            //{
+            //    string header = Globalize("Alert");
+            //    string message = EMAILDOESNOTEXIST.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+            //    string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, header, message);
+            //    ScriptManager.RegisterStartupScript(Page, this.GetType(), "EmailValidationPopUp", method, true);
+            //    return;
+            //}
+
+            byte[] reportBytes = rptViewer.ServerReport.Render("PDF");
+
+            string reportText = System.Text.Encoding.UTF8.GetString(reportBytes);
+            string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+            string encryptedReportText = ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.Decrypt(reportText, encryptionKey);
+
+            EmailMessage emailMessage = GetEmailMessage(encryptedReportText, playerEmail.EmailAddress);
+
+            ATISerializer<EmailMessage> serializer = new ATISerializer<EmailMessage>();
+            var emailMessageXml=serializer.Serialize(emailMessage);
+
+
+            UC_ST_Transaction uC_ST_Transaction=new UC_ST_Transaction();
+            uC_ST_Transaction.TransactionXML = emailMessageXml;
+            uC_ST_Transaction.UniversalPlayerID = Convert.ToString(Session[ReportUniversalPlayerId]);
+            uC_ST_Transaction.TransactionType = "EXTERNALEMAIL";
+            uC_ST_Transaction.TransactionID= IdGenerator.Next();
+            //uC_ST_Transaction.PropertyID = 1;
+            uC_ST_Transaction.TransactionDateTime= DateTime.Now;
+
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString, LoggingManagerSerilog.Log, Convert.ToInt64(Session["LoginUserId"]));
+            restApiAccessLayer.PostPublisherMessage(uC_ST_Transaction, BusConstant.RoutingKey.OutboxEmail, uC_ST_Transaction.TransactionType);            
+
+        }      
+        private EmailMessage GetEmailMessage(string reportText, string playerEmailId)
+        {
+            var emailTemplate = GetEmailTemplate();
+            var emailBody = CreateEmailBody(emailTemplate);
+
+            EmailMessage emailMessage = new EmailMessage();
+            emailMessage.AttachmentFileText = reportText;
+            emailMessage.IsEncryptedAttachment = true;
+            emailMessage.EmailSubject = Convert.ToString(Session[REPORTDESC]);
+            emailMessage.EmailBody = emailBody;
+            emailMessage.EmailTo = playerEmailId;
+            emailMessage.FileNameForAttachment = emailMessage.EmailSubject+ ATTACHEDFILEPDFEXTENSION;
+
+            return emailMessage;
+        }        
+
+        private string CreateEmailBody(string emailTemplate)
+        {
+            PlayerInfo playerDetails = GetPlayerDetail();
+            return emailTemplate.Replace(USERTAG, playerDetails?.FullName).Replace(REPORTDESCTAG, Convert.ToString(Session[REPORTDESC]));
+        }
+
+        private PlayerInfo GetPlayerDetail()
+        {
+            List<PlayerInfo> playerInfo = PlayerDAL.getPlayerInfo(Convert.ToString(Session[ReportUniversalPlayerId]));
+            var playerDetails = playerInfo?.FirstOrDefault();
+            return playerDetails;
+        }
+
+        private string GetEmailTemplate()
+        {
+            DataSet dataSet= FormDAL.GetFormTemplate();
+            if (dataSet != null && dataSet.Tables.Count > 0)
+            {
+                return dataSet.Tables[0].AsEnumerable().Where(s => s.Field<string>(FORMNAME).Equals(EMAILFORMNAME, StringComparison.InvariantCultureIgnoreCase)).
+                                                        Select(x => x.Field<string>(FORMXML)).FirstOrDefault();
+            }
+            else
+            {
+                throw new ApplicationException("Email Template not found");
+            }
+        }
+
         /// <summary>
         /// Gets the report.
         /// </summary>
@@ -411,7 +542,7 @@ namespace ATI.Loyalty.WebApp
             ConfigInfo objConfigInfo = StaticGlobalInfo.objConfigInfo;
             string reportURL = "";
 
-            rptViewer.ProcessingMode = Microsoft.Reporting.WebForms.ProcessingMode.Remote;
+            rptViewer.ProcessingMode = Microsoft.Reporting.WebForms.ProcessingMode.Remote;          
             if (Convert.ToString(objConfigInfo.ReportServer).Contains("http"))
                 SUrl = objConfigInfo.ReportServer;
             else
@@ -425,8 +556,14 @@ namespace ATI.Loyalty.WebApp
                 if (dsreport.Tables.Count > 0)
                 {
                     reportURL = dsreport.Tables[0].Rows[0]["ReportURL"].ToString();
+                    Session["ReportDesc"]= dsreport.Tables[0].Rows[0]["ReportDesc"].ToString(); 
                     if (dsreport.Tables[0].Rows[0]["ReportName"].ToString() != "")
                         rptName = dsreport.Tables[0].Rows[0]["ReportName"].ToString();
+                }
+
+                if(rptName.Equals(ANNUALACTIVITYREPORT, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddEmailButton();
                 }
 
                 ConfigInfo objConfig = ConfigDetailsDAL.Get("ReportServer");
@@ -768,6 +905,16 @@ namespace ATI.Loyalty.WebApp
                     parameters[i] = new ReportParameter("IsPrivate", Private, true);
                     i += 1;
                 }
+                if (!string.IsNullOrEmpty(ShowTaxFormDetail) && rptParameterInfo[SHOWTAXFORMDETAIL] != null)
+                {
+                    parameters[i] = new ReportParameter(SHOWTAXFORMDETAIL, ShowTaxFormDetail, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(CalYear) && rptParameterInfo[CALYEAR] != null)
+                {
+                    parameters[i] = new ReportParameter(CALYEAR, CalYear, true);
+                    i += 1;
+                }
                 try
                 {
                     foreach (ReportParameter parameter in parameters)
@@ -782,7 +929,7 @@ namespace ATI.Loyalty.WebApp
                     rptViewer.ShowParameterPrompts = (reportURL.ToUpper() == "SHOWPARAMETER");
                     rptViewer.ServerReport.Refresh();
                     rptViewer.ZoomMode = ZoomMode.PageWidth;
-                    rptViewer.ServerReport.Timeout = 999999;
+                    rptViewer.ServerReport.Timeout = 999999;                    
                     //rptViewer.ZoomMode = ZoomMode.FullPage;
                     //rptViewer.ZoomMode = ZoomMode.Percent;
 
@@ -794,7 +941,7 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog("GetReport", "Report Generation", Ex.ToString());
                 }
             }
-        }
+        }  
     }
 
     /// <summary>
