@@ -7475,6 +7475,7 @@ namespace ATI.Loyalty.Lite.Business
                     objPlayerOffer.Disclaimer = DBUtil.Parse<string>(offersTable.Rows[0]["Disclaimer"]);
                     objPlayerOffer.IsDateTimeConversionRequired = DBUtil.Parse<bool>(offersTable.Rows[0]["IsDateTimeConversionRequired"]);
                     objPlayerOffer.OfferType = DBUtil.Parse<string>(offersTable.Rows[0]["OfferType"]);
+                    objPlayerOffer.PrivateOffer = DBUtil.Parse<bool>(offersTable.Rows[0]["IsPrivate"]) ? GlobalConstants.Yes : GlobalConstants.No;
                 }
             }
             catch (Exception ex)
