@@ -357,7 +357,6 @@
     <Compile Include="BalanceExpirationsDAL.cs" />
     <Compile Include="CacheHelper\CacheHelper.cs" />
     <Compile Include="Config\ConnectionString.cs" />
-    <Compile Include="DAL\ADGroupEntryAdjustmentLimitsDAL.cs" />
     <Compile Include="ApplicationEnum.cs" />
     <Compile Include="BucketDAL.cs" />
     <Compile Include="Config\Config.cs" />

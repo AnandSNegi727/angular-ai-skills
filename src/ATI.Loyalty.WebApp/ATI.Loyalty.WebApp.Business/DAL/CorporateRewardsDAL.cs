@@ -262,43 +262,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         }
 
         /// <summary>
-        /// This method inserts the CorporateReward-Property Mappings in table UC_X_PropertyCorporateRewardMapping.
-        /// </summary>
-        /// <param name="corporateRewardID">CorporateRewardID against whom the Properties are to be associated.</param>
-        /// <param name="propertyIDs">propertyIDs in string form separated by ','. For EX "1,2,3,4"</param>
-        /// <returns>once the PropertyCorporateRewardMapping is Updated it returns PropertyCorporateRewardMappingID.</returns>
-        public string USP_UC_X_PropertyCorporateRewardMapping_Insert(long corporateRewardID, string propertyIDs)
-        {
-            string result = string.Empty;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand;
-            dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyCorporateRewardMapping_Insert");
-
-            db.AddInParameter(dbCommand, "@CorporateRewardID", DbType.Int64, corporateRewardID);
-            db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
-
-            try
-            {
-
-                DataSet ds = db.ExecuteDataSet(dbCommand);
-                DataTable dt = ds.Tables[0];
-                if (dt != null && dt.Rows.Count > 0)
-                {
-                    DataRow row = dt.Rows[0];
-                    result = row["ResultReason"].ToString();
-                }
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("USP_UC_X_PropertyCorporateRewardMapping_Insert", "CorporateRewardsDAL", ex.Message);
-            }
-
-            return result;
-        }
-
-        /// <summary>
         /// Gets the CorporateReward-Property Mappings for given CorporateReward.
         /// </summary>
         /// <param name="corporateReward">CorporateReward against whom mappings has to be retrieved.</param>

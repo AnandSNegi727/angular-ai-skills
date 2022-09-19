@@ -56,10 +56,6 @@ namespace BUSINESS.Manager
         {
             return corporateRewardDAL.CorporateReward_Update(corporateReward);
         }
-        public string InsertPropertyCorporateRewardMapping(long corporateRewardID, string propertyIDs)
-        {
-            return corporateRewardDAL.USP_UC_X_PropertyCorporateRewardMapping_Insert(corporateRewardID, propertyIDs);
-        }
         public List<Property> GetPropertyCorporateRewardMapping(long corporateRewardID)
         {
             return corporateRewardDAL.USP_UC_X_PropertyCorporateRewardMapping_Get(corporateRewardID);
