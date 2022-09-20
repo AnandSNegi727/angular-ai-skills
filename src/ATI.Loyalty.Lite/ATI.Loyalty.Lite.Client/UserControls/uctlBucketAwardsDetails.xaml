@@ -41,7 +41,7 @@
                                     <RowDefinition/>
                                     <RowDefinition/>
                                     <RowDefinition/>
-
+                                    <RowDefinition/>
                                 </Grid.RowDefinitions>
                                 <StackPanel Orientation="Horizontal" Grid.Row="0" Height="30">
                                     <Grid>
@@ -104,7 +104,16 @@
                                     <TextBox Height="23" Name="txtAvailableAmount" Width="165" IsReadOnly="True" />
                                 </StackPanel>
 
-
+                                <StackPanel Orientation="Horizontal" Grid.Row="6" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblPrivate" Text="Private" Grid.Column="0" Width="120"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtPrivate" Width="165" IsReadOnly="True" />
+                                </StackPanel>                          
 
                             </Grid>
                         </StackPanel>
@@ -179,6 +188,7 @@
                                     </Grid>
                                     <TextBox Height="23" Name="txtVoidedDate" Width="165" IsReadOnly="True" />
                                 </StackPanel>
+                                
 
                             </Grid>
                         </StackPanel>
