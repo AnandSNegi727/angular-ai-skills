@@ -305,6 +305,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 BucketAward selectedAward = (BucketAward)this.playerAwardsXamlGrid.ActiveItem;
                 ClientManager.CurrentSelectedAwardId = selectedAward.ID;
+                ClientManager.CurrentSelectedPrivateAward = selectedAward.PrivateAward;
                 UIHelper.LoadComponent(this.Parent, UIHelper.BucketAwardDetail);
             }
             catch (Exception ex)
