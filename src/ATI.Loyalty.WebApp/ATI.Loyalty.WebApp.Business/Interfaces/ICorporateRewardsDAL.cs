@@ -48,14 +48,6 @@ namespace BUSINESS.Interfaces
         long USP_UC_PL_CorporateRewardAdjustment_Insert(CorporateRewardInfo corporateReward);
 
         /// <summary>
-        /// Usps the uc x property corporate reward mapping insert.
-        /// </summary>
-        /// <param name="corporateRewardID">The corporate reward identifier.</param>
-        /// <param name="propertyIDs">The property i ds.</param>
-        /// <returns></returns>
-        string USP_UC_X_PropertyCorporateRewardMapping_Insert(long corporateRewardID, string propertyIDs);
-
-        /// <summary>
         /// Gets the CorporateReward-Property Mappings for given CorporateReward.
         /// </summary>
         /// <param name="corporateReward">CorporateReward against whom mappings has to be retrieved.</param>
