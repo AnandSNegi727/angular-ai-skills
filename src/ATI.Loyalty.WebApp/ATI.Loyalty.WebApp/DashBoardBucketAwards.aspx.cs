@@ -41,7 +41,7 @@ using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
 namespace ATI.Loyalty.WebApp
 {
-	public partial class DashBoardBucketAwards : BasePage
+    public partial class DashBoardBucketAwards : BasePage
     {
         DashBoardBucketAwardManager objBucketAward = new DashBoardBucketAwardManager();
         /// <summary>
@@ -137,7 +137,7 @@ namespace ATI.Loyalty.WebApp
             set
             {
                 Session[IS_TEMP_PLAYER] = value;
-            } 
+            }
         }
         /// <summary>
         /// Gets or sets a value indicating whether this instance is merge victim.
@@ -326,7 +326,7 @@ namespace ATI.Loyalty.WebApp
         private const string ADD = "Add";
         private const string IS_MERGE_VICTIM = "IsMergeVictim";
         private const string IS_TEMP_PLAYER = "IsTempPlayer";
-        private const string INFORMATION = "INFORMATION";        
+        private const string INFORMATION = "INFORMATION";
         #endregion
 
         /// <summary>
@@ -360,7 +360,7 @@ namespace ATI.Loyalty.WebApp
                 TempPlayer = objPM.IsTempPlayer(playerId);
 
                 btnAddBucketAward.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnAddBucketAward, null) + ";");
-                
+
 
                 if (!Page.IsPostBack)
                 {
@@ -410,7 +410,7 @@ namespace ATI.Loyalty.WebApp
             this.btnExportPlayerBucketAward.Enabled = _objGroupPermission.BUCKETAWARDSTABDISPLAYEXPORT;
             this.btnExportBucketAward.Enabled = _objGroupPermission.BUCKETAWARDSTABDISPLAYEXPORT;
 
-            FillDetail();         
+            FillDetail();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
 
         }
@@ -564,9 +564,9 @@ namespace ATI.Loyalty.WebApp
                 else
                     isPrivate = false;
 
-                
 
-                if ( (ViewState["IsPrivate"] != null && ViewState["IsPrivate"] != ddlIsPrivate.SelectedValue) || BucketAwardsStore.Count < top || !BucketAwardsStore.Any() || NotAssignedStatus != status || !Enumerable.SequenceEqual(propertyIds, PropertyList)
+
+                if ((ViewState["IsPrivate"] != null && ViewState["IsPrivate"] != ddlIsPrivate.SelectedValue) || BucketAwardsStore.Count < top || !BucketAwardsStore.Any() || NotAssignedStatus != status || !Enumerable.SequenceEqual(propertyIds, PropertyList)
                     || !Enumerable.SequenceEqual(bucketViewIds, BucketList) || NotAssignedBucketAward != txtFilterAwardType.Text)
                 {
                     skip = isPageChanged ? BucketAwardsStore.Count : skip;
@@ -702,12 +702,12 @@ namespace ATI.Loyalty.WebApp
         protected void btnVoidBucketAward_Click(object sender, EventArgs e)
         {
             try
-            {              
+            {
                 PlayerRestriction playerRestriction = PlayerRestriction(playerId, _propertyId, Restrictions.VoidBucketAward, _objGroupPermission.DAPOVERRIDE);
                 if (playerRestriction.IsRestricted)
                 {
                     ShowInactivePlayerModal(playerRestriction, false, false, false);
-                }               
+                }
                 else if (wdgPlayerBucketAward.SelectedRow != null && wdgPlayerBucketAward.SelectedRow.Cells.Count > 0)
                 {
                     DoVoidBucketAward();
@@ -1285,6 +1285,7 @@ namespace ATI.Loyalty.WebApp
         {
             GridViewRow gridViewRow = null;
             DataSet ds = null;
+            HiddenField isPrivate = null;
             string bucketView = string.Empty;
 
             if (wdgPlayerBucketAward.SelectedRow != null && wdgPlayerBucketAward.SelectedRow.Cells.Count > 0)
@@ -1294,6 +1295,7 @@ namespace ATI.Loyalty.WebApp
                 bucketView = (gridViewRow.FindControl("lblPlayerAwardBucketView") as Label).Text;
                 long bucketAwardTypeId = Convert.ToInt64(wdgPlayerBucketAward.DataKeys[wdgPlayerBucketAward.SelectedIndex].Values[0]);
                 ds = objBucketAward.GetByBucketAwardID(bucketAwardTypeId, null);
+                isPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
             }
             if (wdgBucketTrans.SelectedRow != null && wdgBucketTrans.SelectedRow.Cells.Count > 0)
             {
@@ -1345,6 +1347,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 txtAreaProperty.Text = ds.Tables[0].Rows[0]["Properties"].ToString();
                 txtAreaMemo.Text = ds.Tables[0].Rows[0]["Memo"].ToString();
+                txtPrivateField.Text = isPrivate == null ? string.Empty : isPrivate.Value;
                 pnlDashboardBucketAward.Visible = true;
                 pnlPopupMessage.Visible = false;
                 pnlPopupValidation.Visible = false;
@@ -1509,18 +1512,18 @@ namespace ATI.Loyalty.WebApp
                         long id = Convert.ToInt64(wdgPlayerBucketAward.DataKeys[wdgPlayerBucketAward.SelectedIndex].Values[0]);
                         var kioskAward = (wdgPlayerBucketAward.SelectedRow.FindControl("lblIsKiosk") as Label);
                         var isPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
-                        
-                        
+
+
                         if (onekey.Text != "Voided" && onekey.Text != "Expired" && onekey.Text != GlobalConstants.REDEEMED_EXPENSE)
                         {
                             bool isVoidEnabled = true;
                             isVoidEnabled &= !IsMergeVictim && !Deceased && !TempPlayer && !Archived;
                             isVoidEnabled &= string.IsNullOrEmpty(kioskAward.Text);
-                            
-                            if(isVoidEnabled && isPrivate.Value.Equals(GlobalConstants.Yes) && !objGroupPermissionInfo.VOIDPRIVATEAWARD)
-							{
+
+                            if (isVoidEnabled && isPrivate.Value.Equals(GlobalConstants.Yes) && !objGroupPermissionInfo.VOIDPRIVATEAWARD)
+                            {
                                 isVoidEnabled = false;
-                            }                            
+                            }
                             else if (!objGroupPermissionInfo.VOIDAWARD && !isPrivate.Value.Equals(GlobalConstants.Yes))
                                 isVoidEnabled = false;
 
@@ -1529,7 +1532,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                             btnVoidAward.Enabled = false;
-                        hdnBucketAward.Value = Convert.ToString(id);                       
+                        hdnBucketAward.Value = Convert.ToString(id);
 
                         if ((onekey.Text.Equals(GlobalConstants.REDEEMED_EXPENSE, StringComparison.InvariantCultureIgnoreCase)
                             || onekey.Text.Equals(GlobalConstants.ACTIVE, StringComparison.InvariantCultureIgnoreCase)
@@ -1659,12 +1662,12 @@ namespace ATI.Loyalty.WebApp
                         Label lblBucketIsKiosk = (wdgBucketAward.SelectedRow.FindControl("lblBucketIsKiosk") as Label);
                         HiddenField hdnIsPrivate = (wdgBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
 
-                        if(!hdnIsPrivate.Value.Equals(GlobalConstants.Yes))					    
-                            btnAddBucketAward.Enabled = objGroupPermissionInfo.ASSIGNAWARD;                        
-						else						
-                            btnAddBucketAward.Enabled = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;                       
-                        
-                        
+                        if (!hdnIsPrivate.Value.Equals(GlobalConstants.Yes))
+                            btnAddBucketAward.Enabled = objGroupPermissionInfo.ASSIGNAWARD;
+                        else
+                            btnAddBucketAward.Enabled = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;
+
+
                         if (btnAddBucketAward.Enabled && Convert.ToDateTime(lblBucketAwardEndDate.Text) >= DateTime.Now && string.IsNullOrEmpty(lblBucketIsKiosk.Text))
                         {
                             btnAddBucketAward.Enabled = true && !IsMergeVictim && !Deceased && !TempPlayer && !Archived;
@@ -1673,7 +1676,7 @@ namespace ATI.Loyalty.WebApp
                                 btnAddBucketAward.Style.Add("disabled", "false");
                             else
                                 btnAddBucketAward.Style.Add("disabled", "true");
-                        }                        
+                        }
                     }
                     else if (row.RowIndex % 2 != 0)
                     {
