@@ -7475,6 +7475,7 @@ namespace ATI.Loyalty.Lite.Business
                     objPlayerOffer.Disclaimer = DBUtil.Parse<string>(offersTable.Rows[0]["Disclaimer"]);
                     objPlayerOffer.IsDateTimeConversionRequired = DBUtil.Parse<bool>(offersTable.Rows[0]["IsDateTimeConversionRequired"]);
                     objPlayerOffer.OfferType = DBUtil.Parse<string>(offersTable.Rows[0]["OfferType"]);
+                    objPlayerOffer.PrivateOffer = DBUtil.Parse<bool>(offersTable.Rows[0]["IsPrivate"]) ? GlobalConstants.Yes : GlobalConstants.No;
                 }
             }
             catch (Exception ex)
@@ -11995,7 +11996,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal)
+        public long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12042,7 +12043,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertPreferenceEntry(CurrentPreferenceDetails entity)
+        public long InsertPreferenceEntry(CurrentPreferenceDetails entity)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12085,7 +12086,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference)
+        public long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -18314,7 +18315,8 @@ namespace ATI.Loyalty.Lite.Business
                                 ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
                                 ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
-                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"]),
+                                StatusCode = DBUtil.Parse<string>(row["StatusCode"], string.Empty)
                             });
                         }
                     }

@@ -152,8 +152,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         }
                     }
                 }
-
-                BindDefaultIdentificationType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultIdentificationType();
+                }
             }
             catch (Exception ex)
             {

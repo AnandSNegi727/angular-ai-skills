@@ -17,15 +17,18 @@ namespace ATI.Loyalty.WebApp.Business
     {
        #region GetCompDetails
 
-        public static DataSet GetFormTemplate(long FormID)
+        public static DataSet GetFormTemplate(long? FormID=null)
         {
             DataSet dsFormTemplate = new DataSet();
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);                
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Form_Get");
-                db.AddInParameter(dbCommand, "@FormId", DbType.Int64, FormID);
+                if (FormID.HasValue)
+                {
+                    db.AddInParameter(dbCommand, "@FormId", DbType.Int64, FormID.Value);
+                }
                 dsFormTemplate = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)

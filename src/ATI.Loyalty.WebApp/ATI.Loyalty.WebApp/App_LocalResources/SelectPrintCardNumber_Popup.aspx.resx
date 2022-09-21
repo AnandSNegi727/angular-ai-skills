@@ -120,6 +120,9 @@
   <data name="DeactivatingOlderCardMessage" xml:space="preserve">
     <value>Older cards will be deactivated after reissuing player card</value>
   </data>
+  <data name="DoNotHaveReissuePermission" xml:space="preserve">
+    <value>You don't have permission to reissue new card.</value>
+  </data>
   <data name="InsufficientPatronData" xml:space="preserve">
     <value>Insufficient patron data to successfully print a card.</value>
   </data>
@@ -127,7 +130,7 @@
     <value>Number of cards to be print can't be greater than</value>
   </data>
   <data name="MaximumNumberOfCardsAllows" xml:space="preserve">
-    <value>Maximum number of cards allows</value>
+    <value>Maximum number of cards allowed</value>
   </data>
   <data name="NoLimit" xml:space="preserve">
     <value>No Limit</value>
@@ -146,6 +149,9 @@
   </data>
   <data name="PrintingFinishesMessage" xml:space="preserve">
     <value>Please wait while printing finishes.</value>
+  </data>
+  <data name="ReissueCard" xml:space="preserve">
+    <value>Reissue Card</value>
   </data>
   <data name="SwitchToReissueButtonMessage" xml:space="preserve">
     <value>Please use the reissue button if you want to print cards more than</value>

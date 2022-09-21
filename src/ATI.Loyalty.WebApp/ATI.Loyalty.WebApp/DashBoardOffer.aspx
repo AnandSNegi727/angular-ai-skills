@@ -515,7 +515,7 @@
                                                                         <ItemTemplate>
                                                                             <asp:Label ID="lblRedemptionDateTime" runat="server" ToolTip='<%# Eval("RedemptionDateTime") %>'>
                                                                         <%# Eval("RedemptionDateTime") %>
-                                                                            </asp:Label>
+                                                                            </asp:Label>                                                                            
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>
                                                                     <asp:TemplateField>
@@ -854,7 +854,7 @@
                         </div>
                         <asp:UpdatePanel runat="server" ID="upOfferDetail1" UpdateMode="Conditional">
                             <ContentTemplate>
-                                <div class="modal-body p-2">
+                                <div class="modal-body p-2" style="overflow-y:scroll;max-height: 80vh;">
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="lblCampaignName" Text="<%$Resources:CAMPAIGN_NAME %>" runat="server"></asp:Label>
@@ -932,22 +932,28 @@
                                         </div>
                                     </div>
                                     <div class="row form-group">
+                                        <div class="col-6 col-md-6">
+                                            <asp:Label ID="lblPlayerPrivateOffer" Text="<%$Resources:IS_PRIVATE %>" runat="server"></asp:Label>
+                                            <asp:TextBox ID="txtPlayerPrivateOffer" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                        </div>                                        
+                                    </div>
+                                    <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="lblIssuedProperty" Text="<%$Resources:PROPERTY %>" runat="server"></asp:Label></td>
-                                            <textarea cols="51" rows="3" readonly="readonly" class="form-control form-control-sm"><% =drPlayerOffer[18] %></textarea>
+                                            <textarea cols="51" rows="2" readonly="readonly" class="form-control form-control-sm"><% =drPlayerOffer[18] %></textarea>
                                         </div>
                                     </div>
 
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="Label8" Text="<%$Resources:DESCLAIMER %>" runat="server"></asp:Label></td>
-                                            <textarea cols="51" title="<% =drPlayerOffer[21] %>" rows="3" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[21] %></textarea>
+                                            <textarea cols="51" title="<% =drPlayerOffer[21] %>" rows="2" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[21] %></textarea>
                                         </div>
                                     </div>
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="Label13" Text="<%$Resources:MEMO %>" runat="server"></asp:Label></td>
-                                            <textarea cols="51" rows="3" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[13] %></textarea></td>
+                                            <textarea cols="51" rows="2" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[13] %></textarea></td>
                                         </div>
                                     </div>
                                 </div>
@@ -1000,6 +1006,13 @@
                                         <div class="col col-md">
                                             <asp:Label ID="lblUserID" Text="<%$Resources:USER_ID%>" runat="server"></asp:Label>
                                             <input type="text" class="form-control form-control-sm" value="<% =drMasterOffer[10] %>" readonly="readonly" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row form-group">                                        
+                                        <div class="col-6 col-md-6">
+                                            <asp:Label ID="lblIsPrivate" Text="<%$Resources:IS_PRIVATE%>" runat="server"></asp:Label>
+                                            <asp:TextBox ID="txtIsPrivateOffer" CssClass="form-control form-control-sm" ReadOnly="true" runat="server"></asp:TextBox>
                                         </div>
                                     </div>
 

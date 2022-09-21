@@ -112,6 +112,39 @@ namespace ATI.Loyalty.Lite.Business.Interface
         List<string> GetMaxLengthforPlayerFirstAndLastName();
 
         /// <summary>
+        /// Creates the preference.
+        /// </summary>
+        /// <param name="preferenceEntity">The preference entity.</param>
+        /// <param name="User">The user.</param>
+        /// <param name="Preference">The preference.</param>
+        /// <returns>
+        /// System.Int64.
+        /// </returns>
+        long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference);
+
+
+        /// <summary>
+        /// Inserts the preference entry.
+        /// </summary>
+        /// <param name="entity">The entity.</param>
+        /// <returns>
+        /// System.Int64.
+        /// </returns>
+        long InsertPreferenceEntry(CurrentPreferenceDetails entity);
+
+
+        /// <summary>
+        /// Updates the preference.
+        /// </summary>
+        /// <param name="Preference">The preference.</param>
+        /// <param name="PreferenceCategoryID">The preference category identifier.</param>
+        /// <param name="isOriginal">if set to <c>true</c> [is original].</param>
+        /// <returns>
+        /// System.Int64.
+        /// </returns>
+        long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal);
+        
+        /// <summary>
         /// Inserts the player access log.
         /// </summary>
         /// <param name="LogDateTime">The log date time.</param>

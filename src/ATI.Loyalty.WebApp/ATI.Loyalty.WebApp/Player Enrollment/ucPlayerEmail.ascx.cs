@@ -66,8 +66,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultEmail();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultEmail();
+                }
             }
             catch (Exception ex)
             {
@@ -305,7 +307,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     playerEmail.CreatedDate = DateTime.Now;
                     playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
                     playerEmail.userId = _objSessionInfo.LoginName;                
-                    if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0)
+                    if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtEmailAddress.Text))
                     {
                         result = EnrollmentDAL.InsertEmail(playerEmail);
                         if (rbtPerferred.Checked)

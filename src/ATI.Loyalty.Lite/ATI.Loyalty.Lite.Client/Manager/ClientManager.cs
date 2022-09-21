@@ -1098,6 +1098,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static string PrimaryPointBucketEarnedToday { get; set; }
         public static string PrimaryPointBucketAwards { get; set; }
         public static bool IsPrimaryPointConsolidatedBucket { get; set; }
+        /// <summary>
+        /// Gets or sets the current selected Private award
+        /// </summary>
+        /// <value>
+        /// The current Private award.
+        /// </value>
+        public static string CurrentSelectedPrivateAward { get; set; }
 
         public static List<PopupBucketBalanceInfo> PrimaryPointsSubBuckets { get; set; }
 
@@ -9307,7 +9314,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
             List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = null;
             try
             {
-                lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList);
+                lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList).
+                    OrderBy(d => d.StatusCode).
+                    ThenByDescending(d => d.EndDate == "NA" ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList(); 
                 if (lstExclusionPlan != null && lstExclusionPlan.Count > 0)
                 {
                     lstExclusionPlan.ForEach(x =>

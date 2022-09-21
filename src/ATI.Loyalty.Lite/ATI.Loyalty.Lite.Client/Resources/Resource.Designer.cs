@@ -340,6 +340,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Private.
+        /// </summary>
+        internal static string PrivateOfferLabel {
+            get {
+                return ResourceManager.GetString("PrivateOfferLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The Limit has been reached. Secondary authorized user credentials are required to proceed..
         /// </summary>
         internal static string SECONDARY_AUTHORIZATION_MESSAGE {

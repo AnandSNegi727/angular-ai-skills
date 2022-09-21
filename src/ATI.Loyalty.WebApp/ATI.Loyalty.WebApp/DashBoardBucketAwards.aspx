@@ -843,7 +843,7 @@
 												<div class="col col-md">
 													<asp:Label ID="lblStatus" runat="server" Text="<%$Resources:STATUS %>"></asp:Label>
 													<asp:TextBox ID="txtStatus" runat="server" Enabled="false" CssClass="form-control form-control-sm"></asp:TextBox>
-												</div>
+												</div>												
 											</div>
 											<div class="row form-group">
 												<div class="col col-md">
@@ -897,6 +897,12 @@
 													<asp:Label ID="lblVoidedDate" runat="server" Text="<%$Resources:VOIDEDDATE %>"></asp:Label>
 													<asp:TextBox ID="txtVoidedDate" runat="server" Enabled="false" CssClass="form-control form-control-sm"></asp:TextBox>
 												</div>
+											</div>
+											<div class="row form-group">
+												<div class="col col-md-6">
+													<asp:Label ID="lblPrivateField" runat="server" Text="<%$Resources:PRIVATE %>"></asp:Label>
+													<asp:TextBox ID="txtPrivateField" runat="server" Enabled="false" CssClass="form-control form-control-sm"></asp:TextBox>
+												</div>												
 											</div>
 											<div class="row form-group">
 												<div class="col col-md">

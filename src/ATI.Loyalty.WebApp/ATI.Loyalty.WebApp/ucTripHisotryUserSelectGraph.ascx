@@ -36,8 +36,13 @@
 </style>
 
 <script type="text/javascript">
-
+    var hidePropertyDropdown = false, hideRatingDropdown = false;
     $(document).ready(function () {
+
+        document.addEventListener('click', function (event) {
+            ShowHidePropertyDropdown(false);
+            ShowHideRatingDropdown(false);
+        });
         RenderMultiSelectDropDownRating();
         RenderMultiSelectDropDownProperty();
 
@@ -56,7 +61,7 @@
 
     function RenderMultiSelectDropDownRating() {
         $('#<%=ddlTripRatingType.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
+            buttonClass: 'form-control form-control-sm text-left lstRatingType-class',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
@@ -67,12 +72,24 @@
             allSelectedText: 'All Rating Types',
             selectAllText: 'Select all'
         });
+
+        $('.lstRatingType-class').unbind('click');
+        $('.lstRatingType-class').click(function (e) {
+            ShowHidePropertyDropdown(false);
+            if (hideRatingDropdown == false) {
+                ShowHideRatingDropdown(true);
+                e.stopPropagation();
+            }
+            else {
+                ShowHideRatingDropdown(false);
+                e.stopPropagation();
+            }
+        })
     }
 
     function RenderMultiSelectDropDownProperty() {
-
         $('#<%=ddlProperty.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
+            buttonClass: 'form-control form-control-sm text-left lstPropertyTrip-class',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
@@ -83,6 +100,39 @@
             allSelectedText: 'All Properties',
             selectAllText: 'Select all'
         });
+
+        $('.lstPropertyTrip-class').unbind('click');
+        $('.lstPropertyTrip-class').click(function (e) {
+            ShowHideRatingDropdown(false);
+            if (hidePropertyDropdown == false) {
+                ShowHidePropertyDropdown(true);
+                e.stopPropagation();
+            }
+            else {
+                ShowHidePropertyDropdown(false);
+                e.stopPropagation();
+            }
+        })
+    }
+
+    function ShowHidePropertyDropdown(show) {
+        hidePropertyDropdown = show;
+        if (show) {
+            $('.lstPropertyTrip-class').next('.dropdown-menu').show();
+        }
+        else {
+            $('.lstPropertyTrip-class').next('.dropdown-menu').hide();
+        }
+    }
+
+    function ShowHideRatingDropdown(show) {
+        hideRatingDropdown = show;
+        if (show) {
+            $('.lstRatingType-class').next('.dropdown-menu').show();
+        }
+        else {
+            $('.lstRatingType-class').next('.dropdown-menu').hide();
+        }
     }
 
 </script>

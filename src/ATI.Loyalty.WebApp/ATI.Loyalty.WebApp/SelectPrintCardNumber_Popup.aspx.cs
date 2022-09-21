@@ -19,22 +19,6 @@ namespace ATI.Loyalty.WebApp
     public partial class SelectPrintCardNumber_Popup : BasePage
     {
         /// <summary>
-        /// The butto n1
-        /// </summary>
-        private const string BUTTON1 = "Btn1";
-        /// <summary>
-        /// The butto n2
-        /// </summary>
-        private const string BUTTON2 = "Btn2";
-        /// <summary>
-        /// The butto n3
-        /// </summary>
-        private const string BUTTON3 = "Btn3";
-        /// <summary>
-        /// The butto n4
-        /// </summary>
-        private const string BUTTON4 = "Btn4";
-        /// <summary>
         /// The player identifier
         /// </summary>
         private const string PLAYER_ID = "PlayerId";
@@ -209,7 +193,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (!IsPostBack)
             {
-                if (Session[USERSESSIONDATA] == null)
+                if (Session[USERSESSIONDATA] == null && Session[GlobalConstants.GROUP_PERMISSION] == null)
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH, LOGOUTTOMAIN, true);
                 }
@@ -218,6 +202,8 @@ namespace ATI.Loyalty.WebApp
                     PropertyPlayManager ObjMgr = new PropertyPlayManager();
                     try
                     {
+                        var _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                        hdnIsReIssueCardPermitted.Value = Convert.ToString(_objGroupPermission.REISSUECARD);
                         StringBuilder sbPropPlay = (StringBuilder)Session[LOGINPROPERTIES];
                         playerID = Convert.ToInt64(Session[PLAYER_ID]);
                         SessionInfo objSessionInfo = (SessionInfo)Session[USERSESSIONDATA];
@@ -261,7 +247,7 @@ namespace ATI.Loyalty.WebApp
                                     return;
                                 }
                             }
-
+                            btnReIssue.Visible = !IsReIssue;
                             str_UniversalPlayerID = Convert.ToString(Session[UNIVERSALPLAYERID]);
                             PlayerDAL ObjPlayerInfo = new PlayerDAL();
                             List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
@@ -347,6 +333,31 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        /// <summary>
+        /// Handles the Click event of the btnPrint control.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnReIssue_Click(object sender, EventArgs e)
+        {
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+            {
+                var _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                if(_objGroupPermission.REISSUECARD)
+                {
+                    
+                    Response.Redirect($"SelectPrintCardNumber_Popup.aspx?Child={0}&Action=ReissueCard&PlayerId={playerID}");
+                }
+                else
+                {
+                    lblMaxCardPrintException.Text = Localize("DoNotHaveReissuePermission");
+                }
+            }
+            else
+            {
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH, LOGOUTTOMAIN, true);
+            }
+        }
         /// <summary>
         /// Handles the Click event of the btnConfirmOk control.
         /// </summary>

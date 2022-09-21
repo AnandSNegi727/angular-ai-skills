@@ -194,7 +194,7 @@
     <value>saved</value>
   </data>
   <data name="Success" xml:space="preserve">
-    <value>Success !</value>
+    <value>Success!</value>
   </data>
   <data name="Timeframe" xml:space="preserve">
     <value>Timeframe</value>
@@ -468,5 +468,23 @@
   </data>
   <data name="Print" xml:space="preserve">
     <value>Print</value>
+  </data>
+  <data name="ReIssue" xml:space="preserve">
+    <value>Reissue</value>
+  </data>
+  <data name="EmailNotExist" xml:space="preserve">
+    <value>E-mail ID doesn't exist for player.</value>
+  </data>
+  <data name="EmailSuccess" xml:space="preserve">
+    <value>E-mail request is received and being processed.</value>
+  </data>
+  <data name="EmailError" xml:space="preserve">
+    <value>E-mail couldn't be sent, Please contact IT.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="EmailButtonText" xml:space="preserve">
+    <value>E-mail Report Data</value>
   </data>
 </root>
