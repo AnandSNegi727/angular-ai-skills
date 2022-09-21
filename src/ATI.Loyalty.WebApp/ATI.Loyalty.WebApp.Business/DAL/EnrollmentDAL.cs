@@ -1070,7 +1070,7 @@ namespace ATI.Loyalty.WebApp.Business
             return emailId;
         }
 
-        public static List<PlayerEmail> GetEmail(long playerId, long? playerEmailId)
+        public static List<PlayerEmail> GetEmail(long playerId, long? playerEmailId, bool isPreferredEmailRequired=false)
         {
             var lstObjPlayerInfo = new List<PlayerEmail>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -1079,6 +1079,10 @@ namespace ATI.Loyalty.WebApp.Business
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
+            if(isPreferredEmailRequired)
+            {
+                db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, true);
+            }
             if (playerEmailId != null)
                 db.AddInParameter(dbCommand, "@PlayerEmailID", DbType.Int64, playerEmailId);
 
