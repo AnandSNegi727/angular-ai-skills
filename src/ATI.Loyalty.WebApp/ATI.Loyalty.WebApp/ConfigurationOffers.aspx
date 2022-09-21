@@ -10,7 +10,7 @@
 
 <asp:Content ID="ConfigTiersSlice" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hdnPrivateDelete" runat="server" />
-    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />
+    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />       
      <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
@@ -285,6 +285,17 @@
                                                             <input type="text" value="<% =Offer[10] %>" readonly="readonly" />
                                                         </td>
                                                     </tr>
+
+                                                    <tr runat="server" id="trPrivate">
+                                                        <td>
+                                                            <asp:Label  ID="lblPrivate" Text="Private" runat="server"></asp:Label>
+                                                        </td>
+                                                        <td>                                                            
+                                                            <asp:TextBox ID="txtPrivate" ReadOnly="true" runat="server"></asp:TextBox>
+                                                        </td>
+                                                        
+                                                    </tr>
+
                                                     <%--<tr>
                                       <td>
                                             <asp:Label ID="lblQuantity" Text="Quantity" runat="server"></asp:Label>
