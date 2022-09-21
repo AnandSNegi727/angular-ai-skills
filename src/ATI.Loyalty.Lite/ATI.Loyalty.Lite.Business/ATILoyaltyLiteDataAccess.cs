@@ -11996,7 +11996,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal)
+        public long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12043,7 +12043,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertPreferenceEntry(CurrentPreferenceDetails entity)
+        public long InsertPreferenceEntry(CurrentPreferenceDetails entity)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12086,7 +12086,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference)
+        public long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
