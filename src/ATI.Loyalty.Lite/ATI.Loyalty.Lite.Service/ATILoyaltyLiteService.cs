@@ -5936,6 +5936,7 @@ namespace ATI.Loyalty.Lite.Service
 
             return result;
         }
+
         /// <summary>
         /// Updates the preference.
         /// </summary>
@@ -5949,7 +5950,7 @@ namespace ATI.Loyalty.Lite.Service
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.Update_Preference(Preference, PreferenceCategoryID, isOriginal);
+                result = _dataAccessLayer.Update_Preference(Preference, PreferenceCategoryID, isOriginal);
             }
             catch (Exception ex)
             {
@@ -5964,6 +5965,7 @@ namespace ATI.Loyalty.Lite.Service
 
             return result;
         }
+
         /// <summary>
         /// Inserts the preference entry.
         /// </summary>
@@ -5975,7 +5977,7 @@ namespace ATI.Loyalty.Lite.Service
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.InsertPreferenceEntry(entity);
+                result = _dataAccessLayer.InsertPreferenceEntry(entity);
             }
             catch (Exception ex)
             {
@@ -5990,6 +5992,7 @@ namespace ATI.Loyalty.Lite.Service
 
             return result;
         }
+
         /// <summary>
         /// Creates the preference.
         /// </summary>
@@ -6003,7 +6006,7 @@ namespace ATI.Loyalty.Lite.Service
             long result = 0;
             try
             {
-                result = ATILoyaltyLiteDataAccess.Create_Preference(preferenceEntity, User, Preference);
+                result = _dataAccessLayer.Create_Preference(preferenceEntity, User, Preference);
             }
             catch (Exception ex)
             {
