@@ -43,6 +43,7 @@ namespace ATI.Loyalty.WebApp
         protected void LinkButton1_Click(object sender, EventArgs e)
         {
             Session["PlayerSearchSessionData"] = null;
+            Session["IsPlayerSearched"] = true;
             Response.Redirect(hdnurl.Value);
         }
         private DataSet ModifySearchResultWithDAPPlan(DataSet ds)
