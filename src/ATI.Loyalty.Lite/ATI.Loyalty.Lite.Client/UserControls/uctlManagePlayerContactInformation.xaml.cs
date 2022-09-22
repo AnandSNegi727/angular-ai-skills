@@ -1486,14 +1486,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void chkPlayerFlag_Initialized(object sender, EventArgs e)
         {
-            if (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
+            if (SC_EDITCONTACTINFORMATION == null || 
+                (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block))
+            {
                 ((UIElement)sender).IsEnabled = false;
+            }
         }
 
         private void GridControl_Loaded(object sender, RoutedEventArgs e)
         {
-            if (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
+            if (SC_EDITCONTACTINFORMATION == null || 
+                (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block))
+            {
                 ((UIElement)sender).IsEnabled = false;
+            }
         }
     }
 }
