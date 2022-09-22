@@ -120,8 +120,17 @@
   <data name="AUTHORIZATION" xml:space="preserve">
     <value>AUTHORIZATION</value>
   </data>
+  <data name="AVAILABLE_AMOUNT" xml:space="preserve">
+    <value>Available Amount</value>
+  </data>
+  <data name="DELETE_OFFER" xml:space="preserve">
+    <value>Delete Offer</value>
+  </data>
   <data name="DESCRIPTIONS" xml:space="preserve">
     <value>Description</value>
+  </data>
+  <data name="EXPIRATION" xml:space="preserve">
+    <value>Expiration</value>
   </data>
   <data name="FROM_HEADER" xml:space="preserve">
     <value>From</value>
@@ -132,22 +141,46 @@
   <data name="MANAGE_OFFERS" xml:space="preserve">
     <value>Manage Offers - View Active Offers</value>
   </data>
+  <data name="MEMO" xml:space="preserve">
+    <value>Memo</value>
+  </data>
   <data name="OFFERCODE_HEADER" xml:space="preserve">
     <value>OfferCode</value>
   </data>
   <data name="OFFERTYPE_HEADER" xml:space="preserve">
     <value>OfferType</value>
   </data>
+  <data name="OFFER_DETAILS" xml:space="preserve">
+    <value>Offer Details</value>
+  </data>
   <data name="OFFER_HEADER" xml:space="preserve">
     <value>Offer</value>
+  </data>
+  <data name="OFFER_NAME" xml:space="preserve">
+    <value>Offer Name</value>
+  </data>
+  <data name="OFFER_START_DATE" xml:space="preserve">
+    <value>Offer Start Date</value>
   </data>
   <data name="PRIVATE_COLUMN_HEADER" xml:space="preserve">
     <value>Private</value>
   </data>
+  <data name="PROPERTY" xml:space="preserve">
+    <value>Property</value>
+  </data>
   <data name="RESTRICTIONS" xml:space="preserve">
     <value>Restrictions</value>
   </data>
+  <data name="STATUS" xml:space="preserve">
+    <value>Status</value>
+  </data>
   <data name="TO_HEADER" xml:space="preserve">
     <value>To</value>
+  </data>
+  <data name="USER_ID" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="VIEW_OFFER_DETAILS" xml:space="preserve">
+    <value>View Offer Details</value>
   </data>
 </root>
