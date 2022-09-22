@@ -664,8 +664,7 @@ namespace ATI.Loyalty.WebApp
                         _IsMergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(Convert.ToInt64(Session["PlayerId"]));
 
                         LoggingManager.WriteInfo("PlayerDashBoard.aspx IsPlayerMergeVictim start");
-                        bool Searched = (Request.QueryString["Searched"] != null) ? Convert.ToBoolean(Request.QueryString["Searched"].ToString()) : false;
-                        if (Searched)
+                        if (Session["IsPlayerSearched"] != null && Convert.ToBoolean(Session["IsPlayerSearched"]))
                         {
                             LoggingManager.WriteInfo("PlayerDashBoard.aspx insertPlayerAccessLog start");
                             if (_Dap || _Deceased || _IsMergeVictim || accessDAP || Archived)
@@ -858,7 +857,7 @@ namespace ATI.Loyalty.WebApp
             Session["SelectedTheoWinGraphType"] = null;
             Session["TierPointBucketViewId"] = null;
             Session["TierPointDataPrecision"] = null;
-
+            Session["IsPlayerSearched"] = null;
             LoggingManager.WriteInfo("PlayerDashBoard.aspx load end");
         }
 
