@@ -32,6 +32,7 @@ using ATI.Loyalty.WebApp.Entity;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -411,8 +412,8 @@ namespace ATI.Loyalty.WebApp
                     objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
 
                     btnAddActiveOffer.Visible = objGroupPermissionInfo.VIEWALLOFFERS;
-                    btnReserveOffer.Visible = objGroupPermissionInfo.RESERVEPLAYEROFFER;
-                    btnRedeemOffer.Visible = objGroupPermissionInfo.REDEEMPLAYEROFFER;
+                    btnReserveOffer.Visible = objGroupPermissionInfo.RESERVEPLAYEROFFER || objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER;
+                    btnRedeemOffer.Visible = objGroupPermissionInfo.REDEEMPLAYEROFFER || objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER;
                     btnScanBarcode.Visible = objGroupPermissionInfo.OFFERPLAYERSCANBARCODE;
                     SetButtonLocalizedText(btnRemovePlayerOffer);
                     SetButtonLocalizedText(btnReserveOffer);
@@ -1185,7 +1186,7 @@ namespace ATI.Loyalty.WebApp
                 HiddenField hdnPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
                 bool.TryParse(hdnPrivate.Value, out bool isPrivate);
                 txtIsPrivateOffer.Text = isPrivate ? Localize("Y") : Localize("N");
-                
+
                 string header = ViewState[OFFER_HEADER].ToString();
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "OfferDetailPopup", "ShowOfferDetailsModal2('" + header + "');", true);
                 upOfferDetail2.Update();
@@ -2101,37 +2102,29 @@ namespace ATI.Loyalty.WebApp
                 HiddenField IsReservable = viewRow.FindControl("hdnIsReservable") as HiddenField;
                 HiddenField IsBlackOut = viewRow.FindControl("hdnIsBlackOut") as HiddenField;
                 Label lblOfferType = viewRow.FindControl("lblOfferTypeName") as Label;
-
-                if ((IsBlackOut.Value == AppConstants.Zero || IsBlackOut.Value == AppConstants.Two) && IsRedeemable.Value.ToUpper() == AppConstants.True_Upr && (IsActive.Text.ToUpper() == AppConstants.Active_Upr || IsActive.Text.ToUpper() == AppConstants.Reserve_Upr) && objGroupPermissionInfo.REDEEMPLAYEROFFER && !_Temp)
-                {
-                    btnRedeemOffer.Enabled = true;
-                }
-                else
-                {
-                    btnRedeemOffer.Enabled = false;
-
-                }
-
-                if ((IsBlackOut.Value == AppConstants.Zero || IsBlackOut.Value == AppConstants.Two) && IsReservable.Value.ToUpper() == AppConstants.True_Upr && IsActive.Text.ToUpper() == AppConstants.Active_Upr && objGroupPermissionInfo.RESERVEPLAYEROFFER)
-                {
-                    btnReserveOffer.Enabled = true;
-                    btnReserveOffer.RemoveCssClass(AppConstants.Inactive_CommandButton);
-                    btnReserveOffer.AddCssClass(AppConstants.Active_CommandButton);
-                    btnReserveOffer.Text = AppConstants.Reserve_Offer;
-                }
-                else if ((IsBlackOut.Value == AppConstants.Zero || IsBlackOut.Value == AppConstants.Two) && IsReservable.Value.ToUpper() == AppConstants.True_Upr && IsActive.Text.ToUpper() == AppConstants.Reserve_Upr && objGroupPermissionInfo.RESERVEPLAYEROFFER)
-                {
-                    btnReserveOffer.Enabled = true;
-                    btnReserveOffer.Text = AppConstants.Unreserve_Offer;
-                }
-                else
-                {
-                    btnReserveOffer.Enabled = false;
-                    btnReserveOffer.Text = AppConstants.Reserve_Offer;
-                }
                 bool isPrivate = false;
                 Label lblPrivate = viewRow.FindControl("lblPrivate") as Label;
                 isPrivate = lblPrivate.ToolTip == GlobalConstants.Yes ? true : false;
+
+                //For Redeem button
+                if (isPrivate)
+                {
+                    EnableDisableRedeemButtonByPermission(IsActive.Text, IsRedeemable.Value, IsBlackOut.Value, objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER);
+                }
+                else
+                {
+                    EnableDisableRedeemButtonByPermission(IsActive.Text, IsRedeemable.Value, IsBlackOut.Value, objGroupPermissionInfo.REDEEMPLAYEROFFER);
+                }
+
+                //For Reserve button
+                if (isPrivate)
+                {
+                    EnableDisableReserveButtonByPermission(IsActive.Text, IsReservable.Value, IsBlackOut.Value, objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER);
+                }
+                else
+                {
+                    EnableDisableReserveButtonByPermission(IsActive.Text, IsReservable.Value, IsBlackOut.Value, objGroupPermissionInfo.RESERVEPLAYEROFFER);
+                }
 
                 if (isPrivate)
                     btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER;
@@ -2155,6 +2148,39 @@ namespace ATI.Loyalty.WebApp
                 btnRedeemOffer.Enabled = false;
                 btnViewPlayerOffer.Enabled = false;
                 btnViewPlayerOffer.Enabled = false;
+            }
+        }
+
+        private void EnableDisableReserveButtonByPermission(string IsActive, string IsReservable, string IsBlackOut, bool isPermissionExist)
+        {
+            if (IsBlackOut.IsIn(AppConstants.Zero, AppConstants.Two) && IsReservable.ToUpper() == AppConstants.True_Upr && IsActive.ToUpper() == AppConstants.Active_Upr && isPermissionExist)
+            {
+                btnReserveOffer.Enabled = true;
+                btnReserveOffer.RemoveCssClass(AppConstants.Inactive_CommandButton);
+                btnReserveOffer.AddCssClass(AppConstants.Active_CommandButton);
+                btnReserveOffer.Text = AppConstants.Reserve_Offer;
+            }
+            else if (IsBlackOut.IsIn(AppConstants.Zero, AppConstants.Two) && IsReservable.ToUpper() == AppConstants.True_Upr && IsActive.ToUpper() == AppConstants.Reserve_Upr && isPermissionExist)
+            {
+                btnReserveOffer.Enabled = true;
+                btnReserveOffer.Text = AppConstants.Unreserve_Offer;
+            }
+            else
+            {
+                btnReserveOffer.Enabled = false;
+                btnReserveOffer.Text = AppConstants.Reserve_Offer;
+            }
+        }
+
+        private void EnableDisableRedeemButtonByPermission(string isActive, string isRedeemable, string isBlackOut, bool isPermissionExist)
+        {
+            if (isBlackOut.IsIn(AppConstants.Zero, AppConstants.Two) && isRedeemable.ToUpper() == AppConstants.True_Upr && isActive.ToUpper().IsIn(AppConstants.Active_Upr, AppConstants.Reserve_Upr) && isPermissionExist && !_Temp)
+            {
+                btnRedeemOffer.Enabled = true;
+            }
+            else
+            {
+                btnRedeemOffer.Enabled = false;
             }
         }
 
