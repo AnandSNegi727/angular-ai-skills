@@ -270,9 +270,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void CheckPermission(Offer selectedOffer)
         {
             bool isPrivateOffer = selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
-
             ADGroupFunctions function = null;
-
             if (isPrivateOffer)
             {
                 function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REDEEMPLAYERPRIVATEOFFER");
@@ -334,13 +332,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (isPrivateOffer)
                 {
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYERPRIVATEOFFER");
-
                     EnableDisableReserveButtonForOffer(selectedOffer, function);
                 }
                 else
                 {
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYEROFFER");
-
                     EnableDisableReserveButtonForOffer(selectedOffer, function);
                 }
 
