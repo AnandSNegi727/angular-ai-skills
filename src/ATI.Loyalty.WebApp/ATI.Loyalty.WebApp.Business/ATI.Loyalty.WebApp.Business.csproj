@@ -665,6 +665,7 @@
     <Compile Include="ReportFilterHelper\RangeValidator.cs" />
     <Compile Include="ReportFilterHelper\ReportFilterCommandFactory.cs" />
     <Compile Include="ReportFilterHelper\ReportCommandJsonModel.cs" />
+    <Compile Include="ReportFilterHelper\NonQuerySQLCommandExecuter.cs" />
     <Compile Include="ReportFilterHelper\SQLCommandExecuter.cs" />
     <Compile Include="Service References\SpyderService\Reference.cs">
       <AutoGen>True</AutoGen>

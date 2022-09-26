@@ -313,6 +313,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to E-mail for current year report data is not allowed..
+        /// </summary>
+        internal static string CrntYearEmailValidationMsg {
+            get {
+                return ResourceManager.GetString("CrntYearEmailValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Data saved successfully..
         /// </summary>
         internal static string DataSavedSuccessfully {
@@ -385,7 +394,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error.
+        ///   Looks up a localized string similar to E-mail Report Data.
         /// </summary>
         internal static string EmailButtonText {
             get {
@@ -858,6 +867,24 @@ namespace Resources {
         internal static string ReIssue {
             get {
                 return ResourceManager.GetString("ReIssue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Report Data not available..
+        /// </summary>
+        internal static string ReportDataNotAvailable {
+            get {
+                return ResourceManager.GetString("ReportDataNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Report Generated Successfully and E-mailed to.
+        /// </summary>
+        internal static string ReportEmailAuditMessage {
+            get {
+                return ResourceManager.GetString("ReportEmailAuditMessage", resourceCulture);
             }
         }
         

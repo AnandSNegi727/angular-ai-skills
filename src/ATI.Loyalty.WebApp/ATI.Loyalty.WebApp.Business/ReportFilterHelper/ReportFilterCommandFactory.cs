@@ -23,16 +23,23 @@ namespace BUSINESS.ReportFilterHelper
         {
             string commandExecuterType = reportCommandJsonModel.Type;
             ICommandExecuter commandExecuter=null;
-            if(commandExecuterType== CommandExecuterType.API.ToString())
+            switch(Enum.Parse(typeof(CommandExecuterType), commandExecuterType))
             {
-                commandExecuter = new ApiCommandExecuter(sessionInfo);
-            }
-            if (commandExecuterType == CommandExecuterType.SQL.ToString())
-            {
-                commandExecuter = new SQLCommandExecuter();
-            }
+                case CommandExecuterType.API:
+                    commandExecuter = new ApiCommandExecuter(sessionInfo);
+                    break;
+                case CommandExecuterType.NonQrySQL:
+                    commandExecuter = new NonQuerySQLCommandExecuter();
+                    break;
+                case CommandExecuterType.SQL:
+                default:
+                    commandExecuter = new SQLCommandExecuter();
+                    break;
+               
+
+            }                        
             
-            
+
             return commandExecuter;
         }
 

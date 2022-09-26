@@ -222,4 +222,7 @@
   <data name="Private" xml:space="preserve">
     <value>Private</value>
   </data>
+  <data name="CalendarYear" xml:space="preserve">
+    <value>Calendar Year</value>
+  </data>
 </root>

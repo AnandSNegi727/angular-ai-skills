@@ -5764,6 +5764,7 @@
     <Compile Include="UserControls\Filters\uc_Textbox.ascx.designer.cs">
       <DependentUpon>uc_Textbox.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Filters\Validator\ReportCustomValidator.cs" />
     <Compile Include="UserControls\uc_AddEditCorporateReward.ascx.cs">
       <DependentUpon>uc_AddEditCorporateReward.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -8443,7 +8444,9 @@
     <Content Include="App_LocalResources\DcompBucketConfiguration.aspx.resx" />
     <Content Include="App_LocalResources\DcompBucketAdtMatrix.aspx.resx" />
     <Content Include="App_LocalResources\DcompBucketParameter.aspx.resx" />
-    <Content Include="App_LocalResources\AdministrationReportDynamic.aspx.resx" />
+    <Content Include="App_LocalResources\AdministrationReportDynamic.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\uc_Calender.ascx.resx">
       <SubType>Designer</SubType>
     </Content>

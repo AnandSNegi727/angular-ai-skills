@@ -24,7 +24,6 @@ namespace BUSINESS.ReportFilterHelper
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString))
                 {
                     using (SqlCommand cmd = new SqlCommand(reportCommandJsonModel.CommandName, con))
@@ -38,7 +37,9 @@ namespace BUSINESS.ReportFilterHelper
                             }
                         }
                         con.Open();
-                        ds = db.ExecuteDataSet(cmd);
+
+                        SqlDataAdapter sqlDataAdapter = new SqlDataAdapter(cmd);
+                        sqlDataAdapter.Fill(ds);                        
                         con.Close();
                     }
                 }

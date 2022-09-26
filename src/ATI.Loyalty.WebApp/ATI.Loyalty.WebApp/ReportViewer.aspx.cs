@@ -17,6 +17,10 @@ using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Models.Messages.Request;
 using System.Drawing;
+using Ati.Buckets.Models.TVParameters;
+using BUSINESS.Manager;
+using System.Collections.Generic;
+using System.Globalization;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -126,12 +130,16 @@ namespace ATI.Loyalty.WebApp
         private const string USERTAG = "{User}";
         private const string REPORTDESCTAG = "{ReportName}";
         private const string REPORTUNIVERSALPLAYERID = "ReportUniversalPlayerId";
+        private const string REPORTPLAYERID = "ReportPlayerId";
         private const string REPORTDESC = "ReportDesc";
         private const string SHOWTAXFORMDETAIL = "ShowTaxFormDetail";
         private const string CALYEAR = "CalYear";        
         private const string EMAILDOESNOTEXIST = "EmailNotExist";
+        private const string CRNTYEAREMAILVALIDATIONMSG = "CrntYearEmailValidationMsg";
         private const string EMAILSUCCESS = "EmailSuccess";
         private const string EMAILSENDFAILED = "EmailError";
+        private const string EMAILAUDIT = "Annual Activity Report E-mail Status";
+        private const string EMAILAUDITTRANTYPE = "Report Generation - Annual Activity Report";
         private const string ANNUALACTIVITYREPORT = "/PlayerReports/UniversalAnnualActivityReport";        
         private const string ATTACHEDFILEPDFEXTENSION = ".pdf";
         private const string MODALPOPUP = "showModelPopupReport('{0}', '', '{1}','{2}');";        
@@ -410,7 +418,7 @@ namespace ATI.Loyalty.WebApp
             }
             if (Request.QueryString[CALYEAR] != null)
             {
-                CalYear = Request.QueryString[CALYEAR].ToString();
+                ViewState[CALYEAR]= CalYear = Request.QueryString[CALYEAR].ToString();
             }
             if (!IsPostBack)
             {               
@@ -453,7 +461,13 @@ namespace ATI.Loyalty.WebApp
         protected void EmailButton_Click(object sender, EventArgs e)
         {
             try
-            {                
+            {
+                string calYear = Convert.ToString(ViewState[CALYEAR]);
+                if(!string.IsNullOrWhiteSpace(calYear)&& calYear.Contains(DateTime.Now.Year.ToString()))
+                {
+                    ShowPopUp(Globalize(ERRORMESSAGETYPE), Globalize(CRNTYEAREMAILVALIDATIONMSG), MODALPOPUP, ERRORMESSAGETYPE, "EmailForCurrentYear");
+                    return;
+                }
                 var playerEmail = GetPlayerPreferredEmail();
                 if (playerEmail is null || string.IsNullOrEmpty(playerEmail.EmailAddress))
                 {
@@ -484,6 +498,8 @@ namespace ATI.Loyalty.WebApp
                 RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString, LoggingManagerSerilog.Log, Convert.ToInt64(Session["LoginUserId"]));
                 restApiAccessLayer.PostPublisherMessage(uC_ST_Transaction, BusConstant.RoutingKey.OutboxEmail, uC_ST_Transaction.TransactionType);
 
+                AuditEmailActivity(playerEmail.EmailAddress);
+
                 ShowPopUp(Globalize(SUCCESSMESSAGETYPE), Globalize(EMAILSUCCESS), MODALPOPUP, SUCCESSMESSAGETYPE, "EmailSuccessPopUp");                
 
             }
@@ -493,6 +509,27 @@ namespace ATI.Loyalty.WebApp
                 ShowPopUp(Globalize(ERRORMESSAGETYPE), Globalize(EMAILSENDFAILED), MODALPOPUP, ERRORMESSAGETYPE, "EmailFailurePopUp");              
             }
 
+        }
+        private void AuditEmailActivity(string emailId)
+        {
+            DeliveryPlayerEnrollmentManager deliveryPlayerEnrollmentManager = new DeliveryPlayerEnrollmentManager();
+
+            var objSessionInfo = (SessionInfo)Session["UserSessionData"];
+            var userTransactionLogDetail = new List<UserTransactionLogDetail>()
+                {
+                    new UserTransactionLogDetail()
+                    {
+                        FieldName = EMAILAUDIT,
+                        From = string.Empty,
+                        PlayerId = Convert.ToInt64(ViewState[REPORTPLAYERID]),
+                        To =$"{Globalize("ReportEmailAuditMessage")} {emailId}"
+                    }
+            };
+            
+            int weekNo =CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstDay, DayOfWeek.Monday);
+
+            long userTransactionTypeLogId = deliveryPlayerEnrollmentManager.GetUserTransactionLogTypeId(EMAILAUDITTRANTYPE);
+            deliveryPlayerEnrollmentManager.AddUserPlayerTransactionLog(userTransactionTypeLogId, Convert.ToInt64(Session["DefaultProp"]), weekNo, userTransactionLogDetail, objSessionInfo.LoginName);
         }
 
         private void ShowPopUp(string popUpHeader, string message, string template, string popUpSelector, string scriptKey)
@@ -505,6 +542,7 @@ namespace ATI.Loyalty.WebApp
         private PlayerEmail GetPlayerPreferredEmail()
         {
             var playerInfo = GetPlayerDetail();
+            ViewState[REPORTPLAYERID] = playerInfo.PlayerId;
             return EnrollmentDAL.GetEmail(playerInfo.PlayerId, null, isPreferredEmailRequired:true)?.FirstOrDefault();
         }
 
