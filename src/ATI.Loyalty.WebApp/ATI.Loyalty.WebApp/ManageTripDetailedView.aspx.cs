@@ -16,7 +16,7 @@ using Ati.Buckets.Models.BO.TripConfiguration;
 using ATI.Loyalty.WebApp.App_Constants;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using CommonShared = ATI.Loyalty.Common.Shared;
-
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -337,6 +337,7 @@ namespace ATI.Loyalty.WebApp
                 ddlDateRange.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
                 {
+                    periodAttributes = periodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
                     ddlDateRange.DataSource = periodAttributes.OrderBy(p => p.TripPeriodAttributeDisplayName);
                     ddlDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                     ddlDateRange.DataValueField = "TripPeriodAttributeID";

@@ -288,6 +288,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ExpandableCollapsableTotals(dataSource, e.Row, dataPointName);
                 AlignRatingTypeRows(e.Row, dataPointName);
             }
+            else if (e.Row.RowType == DataControlRowType.Header)
+            {
+                // todo : in-progress
+                for (int i = 0; i < e.Row.Cells.Count; i++)
+                {
+                    if (i < 2)
+                    {
+                        e.Row.Cells[i].Attributes.Add("style", "with:0px;");
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -404,7 +415,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             else
                             {
-                                gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Left;
+                                gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
                             }
                             gridViewRow.Cells[i].AddCssClass("ratingrowalign");
                         }
@@ -412,6 +423,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                         gridViewRow.AddCssClass("tr_" + DataPointName);
                     }
                 }
+
+
+                for (int i = 0; i < gridViewRow.Cells.Count; i++)
+                {
+                    gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
+                }
+
             }
             catch (Exception ex)
             {
@@ -664,6 +682,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         gridViewRow.Cells[i].Text = isTierPoints ? Math.Ceiling(n).ToString() : currencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
                     }
+
+                    gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
                 }
             }
             catch (Exception ex)
@@ -1643,8 +1663,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             //Remove universal property from property to display.
             properties.RemoveAll(p => p.PropertyId == AppConstants.UniversalPropertyId);
 
-            string propCode = string.Join(",", properties.Select(p => p.CorpProp));
-            string propName = string.Join(",", properties.Select(p => p.PropertyName));
+            var x = properties.Select(p => $"{p.PropertyName}-({p.CorpProp})");
+
+            string propCode = string.Join(", ", properties.Select(p => p.CorpProp));
+            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));
             return (propCode, propName);
         }
 

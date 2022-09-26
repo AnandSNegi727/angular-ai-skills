@@ -486,9 +486,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
-                ddldbTripsDateRange.DataSource = TripPeriodAttributes;
+                ddldbTripsDateRange.DataSource = TripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
                 ddldbTripsDateRange.DataBind();
-            }            
+            }
         }
 
         private void BindRatingTypes()
@@ -702,7 +702,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void ShowHidePeriodValueControl()
         {
-            dvTripPeriod.Attributes.CssStyle.Add("display", "none");            
+            dvTripPeriod.Attributes.CssStyle.Add("display", "none");
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
             {
@@ -902,7 +902,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     && dateRangeVal > AppConstants.DetailViewOverrideMaxLastDaysAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = string.Format(Localize("MSG_DAY_RANGE"), AppConstants.DetailViewOverrideMaxLastDaysAllowed); 
+                    lblMessage.Text = string.Format(Localize("MSG_DAY_RANGE"), AppConstants.DetailViewOverrideMaxLastDaysAllowed);
                 }
                 else if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
                      && dateRangeVal > AppConstants.DetailViewOverrideMaxLastMonthAllowed)

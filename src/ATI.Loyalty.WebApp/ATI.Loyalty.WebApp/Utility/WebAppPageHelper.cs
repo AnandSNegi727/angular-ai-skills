@@ -384,5 +384,15 @@ namespace ATI.Loyalty.WebApp.Utils
             }
         }
 
+        public static List<TripPeriodAttributes> ExcludeDateRange(this List<TripPeriodAttributes> tripPeriodAttributes, List<string> dateRangeFilters)
+        {
+            if (dateRangeFilters.IsNullOrEmpty()) return tripPeriodAttributes;
+            dateRangeFilters.ForEach(d =>
+            {
+                tripPeriodAttributes.RemoveAll(x => x.TripPeriodAttributeDisplayName.Equals(d));
+            });
+            return tripPeriodAttributes;
+        }
+
     }
 }

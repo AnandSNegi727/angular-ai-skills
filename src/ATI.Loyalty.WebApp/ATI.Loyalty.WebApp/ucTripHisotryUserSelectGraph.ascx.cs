@@ -227,9 +227,9 @@ namespace ATI.Loyalty.WebApp
 
             if (_tripPeriodAttributes != null && _tripPeriodAttributes.Count >= 0)
             {
+                ddldbTripsDateRange.DataSource = _tripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
                 ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
-                ddldbTripsDateRange.DataSource = _tripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
             }
         }
