@@ -1397,9 +1397,16 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="universalPlayerID">The universal player identifier.</param>
         /// <param name="properties">The properties.</param>
         /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
-        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
+        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties, long userId)
         {
-            return PlayerInformationSyncManager.SyncPlayer(universalPlayerID, properties);
+            var pushEnrollSuccess = false;
+            var forceUpdate = PlayerInformationSyncManager.SyncPlayer(universalPlayerID, properties);
+            if(forceUpdate != null && forceUpdate.Tables.Count > 0 && forceUpdate.Tables[0].Rows.Count > 0)
+            {
+                PostPublisherMessage(forceUpdate, userId);
+                pushEnrollSuccess = true;
+            }
+            return pushEnrollSuccess;
         }
 
         /// <summary>
@@ -9821,9 +9828,8 @@ namespace ATI.Loyalty.Lite.Service
                 transactionObject.UniversalPlayerID = ds.Tables[0].Rows[i]["UniversalPlayerID"].ToString();
                 transactionObject.PropertyCode = ds.Tables[0].Rows[i]["PropertyCode"].ToString();
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
-
+                AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
             }
-            AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
         }
 
         [OperationBehavior]

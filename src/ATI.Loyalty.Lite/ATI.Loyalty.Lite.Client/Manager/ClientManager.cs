@@ -3511,13 +3511,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         ///   <c>true</c> if XXXX, <c>false</c> otherwise.
         /// </returns>
-        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
+        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties, int userId)
         {
             bool status = false;
 
             try
             {
-                status = ATILoyaltyLiteService.SyncPlayer(universalPlayerID, properties);
+                status = ATILoyaltyLiteService.SyncPlayer(universalPlayerID, properties, userId);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayer execution successful.");
             }
             catch (Exception ex)
