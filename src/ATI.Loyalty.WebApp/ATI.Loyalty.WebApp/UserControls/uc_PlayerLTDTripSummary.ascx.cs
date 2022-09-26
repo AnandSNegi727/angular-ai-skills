@@ -463,7 +463,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ? $" {string.Join(", ", properties.Take(3).ToList().Select(p => p.CorpProp))}..."
                 : string.Join(",  ", properties.Select(p => p.CorpProp));
 
-            string propName = string.Join(",", properties.Select(p => p.PropertyName));
+            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));
             return (propCodes, propName);
         }
 

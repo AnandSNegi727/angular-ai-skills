@@ -290,12 +290,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else if (e.Row.RowType == DataControlRowType.Header)
             {
-                // todo : in-progress
                 for (int i = 0; i < e.Row.Cells.Count; i++)
                 {
-                    if (i < 2)
+                    e.Row.Cells[i].Attributes.Add("style", "text-align: right;");
+                    e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Center;
+                    if (i == 2)
                     {
-                        e.Row.Cells[i].Attributes.Add("style", "with:0px;");
+                        e.Row.Cells[i].Attributes.Add("style", "text-align: left;");
+                        e.Row.Cells[i].Attributes.Add("style", "width:15%;");
                     }
                 }
             }
@@ -424,10 +426,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                 }
 
-
                 for (int i = 0; i < gridViewRow.Cells.Count; i++)
                 {
-                    gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
+                    if (i != 2)
+                    {
+                        gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
+                    }
                 }
 
             }
@@ -1001,30 +1005,35 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private string GetColumnHeader(string columnName, string dynamicValue)
         {
-            string columnHeader;
+            string columnHeader = columnName;
+            int value;
             switch (columnName)
             {
                 case AppConstants.LastTripPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Trip";
+                    if (int.TryParse(dynamicValue, out value))
+                    {
+                        columnHeader = value == 1 ? $"Last {dynamicValue} Trip" : $"Last {dynamicValue} Trips";
+                    }
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Month";
+                    if (int.TryParse(dynamicValue, out value))
+                    {
+                        columnHeader = value == 1 ? $"Last {dynamicValue} Month" : $"Last {dynamicValue} Months";
+                    }
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Days";
+                    if (int.TryParse(dynamicValue, out value))
+                    {
+                        columnHeader = value == 1 ? $"Last {dynamicValue} Day" : $"Last {dynamicValue} Days";
+                    }
                     break;
                 case AppConstants.MTD:
-                    columnHeader = columnName;
-                    break;
                 case AppConstants.YTD:
-                    columnHeader = columnName;
-                    break;
                 case AppConstants.LTD:
-                    columnHeader = columnName;
-                    break;
                 case AppConstants.CURRENT_TRIP:
                     columnHeader = columnName;
                     break;
+
                 default:
                     columnHeader = string.Empty;
                     break;
@@ -1046,7 +1055,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue));
+                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue)).AddDays(AppConstants.NumericOne - startDate.Day);
+                    tripEndDate = startDate.AddMonths(Convert.ToInt32(dynamicValue)).AddDays(-AppConstants.NumericOne);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-Convert.ToInt32(dynamicValue));
@@ -1662,8 +1672,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             //Remove universal property from property to display.
             properties.RemoveAll(p => p.PropertyId == AppConstants.UniversalPropertyId);
-
-            var x = properties.Select(p => $"{p.PropertyName}-({p.CorpProp})");
 
             string propCode = string.Join(", ", properties.Select(p => p.CorpProp));
             string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));

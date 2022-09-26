@@ -170,7 +170,7 @@ namespace ATI.Loyalty.WebApp
                 List<TripConfigurationSetting> configurationSettings = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.PropertySettingKey)).ToList();
                 foreach (TripConfigurationSetting property in configurationSettings)
                 {
-                    PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(property.SettingValue) };
+                    PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt64(property.SettingValue) };
                     lstOfProperty.Add(propertyIds);
                 }
 
@@ -705,7 +705,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (item.Selected)
                     {
-                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(item.Value) };
+                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt64(item.Value) };
                         selectedPropertyGroups.Add(propertyIds);
                     }
                 }
