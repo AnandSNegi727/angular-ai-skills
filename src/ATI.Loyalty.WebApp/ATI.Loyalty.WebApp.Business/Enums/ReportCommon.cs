@@ -10,6 +10,6 @@ namespace BUSINESS.Enums
     {
         SQL,
         API,
-        NonQrySQL
+        NonQuerySQL
     };
 }

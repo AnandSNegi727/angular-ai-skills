@@ -63,8 +63,7 @@ namespace ATI.Loyalty.WebApp
         private const string UcData = "UcData";
         private const string Error = "error";
 
-        #endregion
-        SQLCommandExecuter sQLCommandExecuterd = new SQLCommandExecuter();       
+        #endregion             
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -404,6 +403,7 @@ namespace ATI.Loyalty.WebApp
                 catch { }
                 txtReportName.Text = "";
                 lblrptDesc.Text = "";
+                ReportDataNotAvailable.InnerText = String.Empty;
                 DataSet dsReport = new DataSet();
                 dsReport = AdministrationReportDAL.GetReport(ADGroup, Convert.ToInt64(ddlReportType.SelectedValue), null, IsRestrictedPermission);
 
@@ -429,6 +429,7 @@ namespace ATI.Loyalty.WebApp
             ReportFilter(Convert.ToInt64(lstReports.SelectedItem.Value));
             hdnSelectedProps.Value = lstReports.SelectedItem.Value.ToString();
             txtReportName.Text = "";
+            ReportDataNotAvailable.InnerText = String.Empty;
             Session["lstReports"] = lstReports.SelectedItem.Value.ToString();
             hdnTransactionType.Value = string.Empty;
             ReportSelectError.Visible = false;            

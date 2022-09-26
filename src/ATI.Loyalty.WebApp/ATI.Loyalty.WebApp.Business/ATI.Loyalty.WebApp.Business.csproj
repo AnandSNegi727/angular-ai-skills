@@ -660,12 +660,13 @@
     <Compile Include="PlayerArchiveModels\PlayerArchivingSchedule.cs" />
     <Compile Include="PublishHelper.cs" />
     <Compile Include="ReportFilterHelper\ApiCommandExecuter.cs" />
+    <Compile Include="ReportFilterHelper\Base\DBCommandExecuter.cs" />
     <Compile Include="ReportFilterHelper\ICommandExecuter.cs" />
     <Compile Include="ReportFilterHelper\RangeValidator.cs" />
     <Compile Include="ReportFilterHelper\ReportFilterCommandFactory.cs" />
     <Compile Include="ReportFilterHelper\ReportCommandJsonModel.cs" />
     <Compile Include="ReportFilterHelper\NonQuerySQLCommandExecuter.cs" />
-    <Compile Include="ReportFilterHelper\SQLCommandExecuter.cs" />
+    <Compile Include="ReportFilterHelper\DataSetSQLCommandExecuter.cs" />
     <Compile Include="Service References\SpyderService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

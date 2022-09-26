@@ -18,7 +18,6 @@ namespace BUSINESS.ReportFilterHelper
 {
     public class ReportFilterCommandFactory
     {
-
         public static ICommandExecuter GetInstance(ReportCommandJsonModel reportCommandJsonModel, SessionInfo sessionInfo = null)
         {
             string commandExecuterType = reportCommandJsonModel.Type;
@@ -28,17 +27,15 @@ namespace BUSINESS.ReportFilterHelper
                 case CommandExecuterType.API:
                     commandExecuter = new ApiCommandExecuter(sessionInfo);
                     break;
-                case CommandExecuterType.NonQrySQL:
-                    commandExecuter = new NonQuerySQLCommandExecuter();
+                case CommandExecuterType.NonQuerySQL:
+                    commandExecuter = new NonQuerySQLCommandExecuter(reportCommandJsonModel);
                     break;
                 case CommandExecuterType.SQL:
                 default:
-                    commandExecuter = new SQLCommandExecuter();
+                    commandExecuter = new DataSetSQLCommandExecuter(reportCommandJsonModel);
                     break;
                
-
-            }                        
-            
+            }                                    
 
             return commandExecuter;
         }
