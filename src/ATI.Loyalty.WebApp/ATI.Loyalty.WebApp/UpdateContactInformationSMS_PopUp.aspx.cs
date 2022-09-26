@@ -548,9 +548,8 @@ namespace ATI.Loyalty.WebApp
             bool result = true;
             var lstContactSMS = (List<ContactSMS>)Session["CISmsList"];
             if (playerSmsId > 0 && lstContactSMS != null && lstContactSMS.Count > 0)
-            {
-                lstContactSMS = lstContactSMS.Where(x => x.PlayerSMSID == playerSmsId).ToList();
-                if (lstContactSMS[0].PlayerSMSID == playerSmsId)
+            {                 
+                if (lstContactSMS.Any(x => x.PlayerSMSID == playerSmsId))
                 {
                     result = false;
                 }

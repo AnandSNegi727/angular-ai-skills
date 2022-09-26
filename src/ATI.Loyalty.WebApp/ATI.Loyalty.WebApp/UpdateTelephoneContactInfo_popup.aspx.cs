@@ -553,11 +553,8 @@ namespace ATI.Loyalty.WebApp
             var lstPlayerPhone = (List<PlayerPhone>)Session[CI_PHONE_LIST];
             if (playerPhoneId > 0 && lstPlayerPhone != null && lstPlayerPhone.Count > 0)
             {
-                lstPlayerPhone = lstPlayerPhone.Where(x => x.ID == playerPhoneId).ToList();
-                if (lstPlayerPhone[0].ID == playerPhoneId)
-                {
-                    result = false;
-                }
+                if(lstPlayerPhone.Any(x => x.ID == playerPhoneId))                
+                    result = false;                
             }
             return result;
         }
