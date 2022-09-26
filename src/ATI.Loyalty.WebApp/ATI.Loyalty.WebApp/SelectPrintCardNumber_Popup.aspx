@@ -102,12 +102,11 @@
            var isReIssueCardPermitted = document.getElementById("<%= hdnIsReIssueCardPermitted.ClientID %>").value;
            if(isReIssueCardPermitted == "False"){
              var lblError = document.getElementById("<%= lblMaxCardPrintException.ClientID %>");
-             lblError.innerHTML = "<%= Localize("MaxCardValidation") %>";
+             lblError.innerHTML = "<%= Localize("DoNotHaveReissuePermission") %>";
            }
            else{
-             window.location.href = 'SelectPrintCardNumber_Popup.aspx?Child=0&Action=ReissueCard';
+               parent.showModelPopup("<%= Localize("ReissueCard") %>", 'SelectPrintCardNumber_Popup.aspx?Child=0&Action=ReissueCard', '', '', '', '265px')
            }
-          $("#lgCommonModalPopup1 .modal-title").html("<%= Localize("ReissueCard") %>");
         }
 
         $(document).ready(function () {

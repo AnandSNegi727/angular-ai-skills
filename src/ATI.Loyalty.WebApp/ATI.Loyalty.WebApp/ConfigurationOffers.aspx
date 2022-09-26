@@ -10,7 +10,7 @@
 
 <asp:Content ID="ConfigTiersSlice" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hdnPrivateDelete" runat="server" />
-    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />
+    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />       
      <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
@@ -234,18 +234,18 @@
                                                 <table border="0" cellpadding="5" cellspacing="5" width="560px" style="margin: 5px;">
                                                     <tr>
                                                         <td colspan="4">
-                                                            <asp:Label ID="lblOfferDetail" Text="Offer Details" Style="font-weight: bold" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblOfferDetail" Text="<%$Resources:OFFER_DETAILS %>" Style="font-weight: bold" runat="server"></asp:Label>
                                                         </td>
                                                     </tr>
                                                     <tr>
                                                         <td width="20%">
-                                                            <asp:Label ID="lblOfferName" Text="Offer Name" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblOfferName" Text="<%$Resources:OFFER_NAME %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td width="30%">
                                                             <input type="text" value="<% =Offer[0] %>" readonly="readonly" />
                                                         </td>
                                                         <td>
-                                                            <asp:Label ID="Label14" Text="Status" runat="server"></asp:Label>
+                                                            <asp:Label ID="Label14" Text="<%$Resources:STATUS %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td width="30%">
                                                             <input type="text" value="<% =Offer[9] %>" readonly="readonly" />
@@ -253,86 +253,53 @@
                                                     </tr>
                                                     <tr>
                                                         <td>
-                                                            <asp:Label ID="lblstartDate" Text="Offer Start Date" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblstartDate" Text="<%$Resources:OFFER_START_DATE %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <input type="text" value="<% =Offer[3] %>" readonly="readonly" />
                                                         </td>
                                                         <td width="20%">
-                                                            <asp:Label ID="lblExpiration" Text="Expiration" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblExpiration" Text="<%$Resources:EXPIRATION %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <input type="text" value="<% =Offer[7] %>" readonly="readonly" />
                                                         </td>
                                                     </tr>
-                                                    <tr>
-                                                        <%-- <td>
-                                            <asp:Label ID="lblissueamount" Text="Issued Amount" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <asp:TextBox ID="txtIssuedAmoutnew" ReadOnly="true" runat="server"></asp:TextBox>
-                                        </td>--%>
+                                                    <tr>                                                     
                                                         <td>
-                                                            <asp:Label ID="lblAvailableAmount" Text="Available Amount" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblAvailableAmount" Text="<%$Resources:AVAILABLE_AMOUNT %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <asp:TextBox ID="txtAvailableAmountnew" ReadOnly="true" runat="server"></asp:TextBox>
                                                         </td>
                                                         <td>
-                                                            <asp:Label ID="lblUserID" Text="User ID" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblUserID" Text="<%$Resources:USER_ID %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <input type="text" value="<% =Offer[10] %>" readonly="readonly" />
                                                         </td>
                                                     </tr>
-                                                    <%--<tr>
-                                      <td>
-                                            <asp:Label ID="lblQuantity" Text="Quantity" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <input type="text" value="<% =Offer[4] %>" readonly="readonly" />
-                                        </td>
-                                        <td>
-                                            <asp:Label ID="lblRedeemedDate" Text="Redeemed Date" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <input type="text" value="<% =Offer[11] %>" readonly="readonly" />
-                                        </td>
-                                    </tr>--%>
-                                                    <%--<tr>
-                                        <td>
-                                            <asp:Label ID="lblredeemedAmount" Text=" Redeemed Amount" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <asp:TextBox ID="txtRedeemedAmoutnew" ReadOnly="true" runat="server"></asp:TextBox>
-                                        </td>
-                                        <td>
-                                            <asp:Label ID="lblVoidedDate" Text="Voided Date" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <input type="text" value="<% =Offer[12] %>" readonly="readonly" />
-                                        </td>
-                                    </tr>--%>
+
+                                                    <tr runat="server" id="trPrivate">
+                                                        <td>
+                                                            <asp:Label  ID="lblPrivate" Text="<%$Resources:PRIVATE_COLUMN_HEADER %>" runat="server"></asp:Label>
+                                                        </td>
+                                                        <td>                                                            
+                                                            <asp:TextBox ID="txtPrivate" ReadOnly="true" runat="server"></asp:TextBox>
+                                                        </td>
+                                                        
+                                                    </tr>                                                  
                                                     <tr>
                                                         <td>
-                                                            <asp:Label ID="Label2" Text="Property" runat="server"></asp:Label>
+                                                            <asp:Label ID="Label2" Text="<%$Resources:PROPERTY %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td colspan="3">
                                                             <textarea cols="51" rows="5" style="width: 420px;" readonly="readonly"><% =Offer[18] %></textarea>
                                                         </td>
-                                                    </tr>
-                                                    <%-- <tr>
-                                    <td>
-                                        <asp:Label ID="lblProperty" Text="Property" runat="server"></asp:Label>
-                                    </td>
-                                    <td colspan="3">
-                                        <asp:ListBox ID="lstProperty" Width="320px" runat="server"></asp:ListBox>
-                                    </td>
-                                </tr>--%>
-
+                                                    </tr>                                         
                                                     <tr>
                                                         <td>
-                                                            <asp:Label ID="lblMemo" Text="Memo" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblMemo" Text="<%$Resources:MEMO %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td colspan="3">
                                                             <textarea cols="51" rows="5" style="width: 420px;" readonly="readonly"><% =Offer[13] %></textarea>
@@ -431,8 +398,8 @@
                 </div>
 
                 <div class="card-footer text-right">
-                    <asp:Button ID="btnViewOfferDetail" CssClass="btn btn-sm btn-info" runat="server" OnClick="btnViewOfferDetail_Click" Text="View Offer Details" />
-                    <asp:Button ID="btnVoidOffer" CssClass="btn btn-sm btn-danger" runat="server" OnClick="btnVoidOffer_Click" Text="Delete Offer" />
+                    <asp:Button ID="btnViewOfferDetail" CssClass="btn btn-sm btn-info" runat="server" OnClick="btnViewOfferDetail_Click" Text="<%$Resources:VIEW_OFFER_DETAILS %>" />
+                    <asp:Button ID="btnVoidOffer" CssClass="btn btn-sm btn-danger" runat="server" OnClick="btnVoidOffer_Click" Text="<%$Resources:DELETE_OFFER %>" />
 
                 </div>
             </div>

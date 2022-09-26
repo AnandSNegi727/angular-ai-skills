@@ -238,38 +238,6 @@ namespace WebApp.UnitTest.Manager
         }
 
         [TestMethod]
-        public void InsertPropertyCorporateRewardMapping_Success()
-        {
-            //Arrange
-            corporateRewardDAL.Setup(x => x.USP_UC_X_PropertyCorporateRewardMapping_Insert(It.IsAny<long>(), It.IsAny<string>())).Returns("1");
-
-            //Act
-            string corporateRewardId = targetToTest.InsertPropertyCorporateRewardMapping(1, string.Empty);
-
-            //Assert
-            Assert.AreEqual("1", corporateRewardId);
-        }
-
-        [TestMethod]
-        public void InsertPropertyCorporateRewardMapping_ThrowsException()
-        {
-            //Arrange
-            corporateRewardDAL.Setup(x => x.USP_UC_X_PropertyCorporateRewardMapping_Insert(It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception { });
-
-            try
-            {
-                //Act
-                targetToTest.InsertPropertyCorporateRewardMapping(1, string.Empty);
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual(SOURCE, ex.Source);
-                Assert.AreEqual(EXCEPTION_NAME, ex.GetType().ToString());
-            }
-        }
-
-        [TestMethod]
         public void Execute_GetPropertyCorporateRewardMapping_When_ValidData()
         {
             //Arrange

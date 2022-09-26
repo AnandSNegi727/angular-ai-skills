@@ -1098,6 +1098,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static string PrimaryPointBucketEarnedToday { get; set; }
         public static string PrimaryPointBucketAwards { get; set; }
         public static bool IsPrimaryPointConsolidatedBucket { get; set; }
+        /// <summary>
+        /// Gets or sets the current selected Private award
+        /// </summary>
+        /// <value>
+        /// The current Private award.
+        /// </value>
+        public static string CurrentSelectedPrivateAward { get; set; }
 
         public static List<PopupBucketBalanceInfo> PrimaryPointsSubBuckets { get; set; }
 

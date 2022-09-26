@@ -42,7 +42,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 int maxActiveCards = App.OtherCriteria.MaxActiveCards;
                 if (maxActiveCards == 0)
-                    lblMaxNumberOfCard.Text = "No Limit.";
+                    lblMaxNumberOfCard.Text = "No Limit";
                 else
                     lblMaxNumberOfCard.Text = String.Format("Maximum [{0}]", maxActiveCards);
             }

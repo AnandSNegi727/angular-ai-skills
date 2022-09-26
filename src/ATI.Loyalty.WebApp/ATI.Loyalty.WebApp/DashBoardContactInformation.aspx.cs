@@ -117,7 +117,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         BindPerferedContactInfo();
                         BindPlayerFlags();
-                        btnEdit.Visible = btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                        chkPlayerStatus.Enabled = btnEdit.Enabled = btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                         if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                         {
                             btnAdd.Enabled = false;
@@ -142,8 +142,8 @@ namespace ATI.Loyalty.WebApp
                 dvError.Visible = true;
                 dvError.InnerText = CONTACT_PERMISSION_MSG;
             }
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
 
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
         }
 
         /// <summary>

@@ -255,34 +255,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return list;
         }
-        public List<BaseEarningsMonthlyDayType> GetBaseEarningsMonthlyDayTypeList()
-        {
-            List<BaseEarningsMonthlyDayType> list = new List<BaseEarningsMonthlyDayType>();
 
-            if (!_conn.IsConnected && !_conn.Connect())
-                return null;
-
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("exc.USP_UC_X_BaseEarningsMonthlyDayType_Get");
-
-                var reader = cmd.ExecuteReader();
-
-                while (reader.Read())
-                {
-                    var data = new BaseEarningsMonthlyDayType();
-                    data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                    data.Name = reader.GetString(reader.GetOrdinal("DayType"));
-                    list.Add(data);
-                }
-                reader.Close();
-            }
-            catch (Exception)
-            {
-            }
-
-            return list;
-        }
         public List<BaseEarningsMonthlyOrderType> GetBaseEarningsMonthlyOrderTypeList()
         {
             List<BaseEarningsMonthlyOrderType> list = new List<BaseEarningsMonthlyOrderType>();

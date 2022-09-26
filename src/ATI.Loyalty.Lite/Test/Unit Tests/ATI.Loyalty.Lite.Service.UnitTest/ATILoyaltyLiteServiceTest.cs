@@ -1893,5 +1893,91 @@ namespace ATI.Loyalty.Test.Lite.Service
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Count >= 0);
         }
+
+        [TestMethod]
+        public void Test_Create_Preference_ExceptionThrown_ErrorInResult()
+        {
+            var preferenceEntity = new PreferenceEntity { PlayerID = 1 };
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Create_Preference(It.IsAny<PreferenceEntity>(),It.IsAny<string>(),It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.Create_Preference(preferenceEntity,string.Empty,string.Empty);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0L,result);
+        }
+
+        [TestMethod]
+        public void Test_Create_Preference_Success()
+        {
+            var preferenceEntity = new PreferenceEntity { PlayerID = 1 };
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Create_Preference(It.IsAny<PreferenceEntity>(), It.IsAny<string>(), It.IsAny<string>())).Returns(1L);
+
+            //Act
+            var result = _sideCarService.Create_Preference(preferenceEntity, string.Empty, string.Empty);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(1L, result);
+        }
+
+        [TestMethod]
+        public void Test_InsertPreferenceEntry_ExceptionThrown_ErrorInResult()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.InsertPreferenceEntry(It.IsAny<CurrentPreferenceDetails>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.InsertPreferenceEntry(new CurrentPreferenceDetails());
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0L, result);
+        }
+
+        [TestMethod]
+        public void Test_InsertPreferenceEntry_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.InsertPreferenceEntry(It.IsAny<CurrentPreferenceDetails>())).Returns(1L);
+
+            //Act
+            var result = _sideCarService.InsertPreferenceEntry(new CurrentPreferenceDetails());
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(1L, result);
+        }
+
+        [TestMethod]
+        public void Test_Update_Preference_ExceptionThrown_ErrorInResult()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Update_Preference(It.IsAny<CurrentPreferenceDetails>(),It.IsAny<long?>(),It.IsAny<bool>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.Update_Preference(new CurrentPreferenceDetails(),1L,true);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0L, result);
+        }
+
+        [TestMethod]
+        public void Test_Update_Preference_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Update_Preference(It.IsAny<CurrentPreferenceDetails>(), It.IsAny<long?>(), It.IsAny<bool>())).Returns(1L);
+
+            //Act
+            var result = _sideCarService.Update_Preference(new CurrentPreferenceDetails(), 1L, true);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(1L, result);
+        }
     }
 }
