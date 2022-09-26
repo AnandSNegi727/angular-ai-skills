@@ -84,7 +84,7 @@ namespace ATI.Loyalty.WebApp.Business.ReportFilterHelper.Base
                 return loyaltyDBConnectionString;
             }           
         }
-        public abstract void ExecuteCommandType(SqlCommand cmd);
-        public abstract object GetCommandResult(SqlCommand cmd);
+        protected abstract void ExecuteCommandType(SqlCommand cmd);
+        protected abstract object GetCommandResult(SqlCommand cmd);
     }
 }

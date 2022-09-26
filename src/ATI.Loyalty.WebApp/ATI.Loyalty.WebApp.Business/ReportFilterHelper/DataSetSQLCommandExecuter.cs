@@ -25,13 +25,13 @@ namespace BUSINESS.ReportFilterHelper
 
         }
         public DataSet DataSetResult { get; set; }
-        public override void ExecuteCommandType(SqlCommand cmd)
+        protected override void ExecuteCommandType(SqlCommand cmd)
         {
             DataSetResult = new DataSet();
             SqlDataAdapter sqlDataAdapter = new SqlDataAdapter(cmd);
             sqlDataAdapter.Fill(DataSetResult);
         }
-        public override object GetCommandResult(SqlCommand cmd)
+        protected override object GetCommandResult(SqlCommand cmd)
         {
             if (DataSetResult?.Tables?.Count > 0)
             {
