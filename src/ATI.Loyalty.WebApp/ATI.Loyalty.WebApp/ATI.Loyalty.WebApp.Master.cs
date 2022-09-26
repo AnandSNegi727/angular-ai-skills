@@ -498,6 +498,7 @@ namespace ATI.Loyalty.WebApp
                         Session[PLAYER_ID] = Ln_Flag;
                         hdnsearch.Value = ZERO;
                         Session["flagPop"] = null;
+                        Session["IsPlayerSearched"] = true;
                         LoggingManager.WriteInfo("ImgSearch_Click PlayerDashBoard.aspx redirect");
                         Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" + uvPlayerId + "&PlayerId=" + Ln_Flag + "&Searched=true");
                     }

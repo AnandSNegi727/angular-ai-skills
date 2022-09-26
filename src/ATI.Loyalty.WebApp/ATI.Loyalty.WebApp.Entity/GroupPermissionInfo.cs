@@ -3730,6 +3730,15 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow user to view trip summary in webapp.
         /// </summary>
         public bool VIEWTRIPSUMMARY { get; set; }
+        /// <summary>
+        /// Allow a user to Redeem an Active Private Offer
+        /// </summary>
+        public bool REDEEMPLAYERPRIVATEOFFER { get; set; }
+        /// <summary>
+        /// Allow a user to Reserve an Active Private Offer
+        /// </summary>
+        public bool RESERVEPLAYERPRIVATEOFFER { get; set; }
+
 
     }
 }
