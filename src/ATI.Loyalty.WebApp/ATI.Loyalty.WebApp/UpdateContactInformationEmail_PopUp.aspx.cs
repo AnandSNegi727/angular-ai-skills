@@ -13,6 +13,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -22,6 +23,9 @@ namespace ATI.Loyalty.WebApp
     /// <seealso cref="System.Web.UI.Page" />
     public partial class UpdateContactInformationEmail_PopUp : System.Web.UI.Page
     {
+
+        private const string lstPlatyerEmail = "lstPlayerEmail";
+        private const string CIEmailList = "CIEmailList";
         /// <summary>
         /// The object session information
         /// </summary>
@@ -48,15 +52,15 @@ namespace ATI.Loyalty.WebApp
         {
             _objSessionInfo = new SessionInfo();
             this.txtEmailAddress.Text = Server.HtmlDecode(this.txtEmailAddress.Text);
-            if (Session["UserSessionData"] != null)
+            if (Session[GlobalConstants.USERSESSIONDATA] != null)
             {
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                _objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
             }
 
             if (!IsPostBack)
             {
                 OtherCriterias = manager.GetOtherCriteria();
-                Session["lstPlayerEmail"] = null;
+                Session[lstPlatyerEmail] = null;
                 string playerAddrID = Request.QueryString["id"];
                 hdnPlayerEmailID.Value = playerAddrID;
                 if (Convert.ToInt64(playerAddrID) > 0)
@@ -65,7 +69,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    GetEmailType(Convert.ToInt64(Session["DefaultProp"]), null);
+                    GetEmailType(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), null);
                     ResetAll();
                     BindStatus();
                 }
@@ -95,10 +99,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                string str_UniversalPlayerID = Convert.ToString(Session["str_UniversalPlayerID"]);
-                if (str_UniversalPlayerID != "")
+                string str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
+                if (!string.IsNullOrEmpty(str_UniversalPlayerID))
                 {
-                    long playerID = Convert.ToInt64(Session["PlayerId"]);
+                    long playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                     lstPlayerEmail = new List<PlayerEmail>();
                     lstPlayerEmail = UpdateContactInformationDAL.GetAllEmail(str_UniversalPlayerID);
                     lstPlayerEmail = (from a in lstPlayerEmail
@@ -113,12 +117,12 @@ namespace ATI.Loyalty.WebApp
                     if (preferred != null) chkpreferred.Checked = (bool)preferred;
                     chkGlobalPreference.Checked = Convert.ToBoolean(lstPlayerEmail[0].GlobalPrefrence);
                     ChkOptin.Checked = lstPlayerEmail[0].OptIn;
-                    Session["lstPlayerEmail"] = lstPlayerEmail;
+                    Session[lstPlatyerEmail] = lstPlayerEmail;
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindFields", "Update Contact Information Mail Pop up Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString()); 
             }
         }
         /// <summary>
@@ -147,7 +151,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEmailType", GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -160,7 +164,7 @@ namespace ATI.Loyalty.WebApp
             DataSet ds = EnrollmentDAL.GetContactTypeStatus();
             if (ds != null && ds.Tables[0] != null)
             {
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
+                BindDropDown(ddlStatus, ds.Tables[0], GlobalConstants.ID, GlobalConstants.DESCRIPTION) ;
                 ddlStatus.SelectedValue = "1";
             }
             else
@@ -187,7 +191,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnSave_Click", GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -213,7 +217,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "Enroll Player Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
         #endregion
@@ -236,7 +240,7 @@ namespace ATI.Loyalty.WebApp
             PlayerEmail playerEmail = new PlayerEmail();
             playerEmail = new PlayerEmail();
             playerEmail.ID = Convert.ToInt64(hdnPlayerEmailID.Value);
-            playerEmail.PlayerId = Convert.ToInt64(Session["PlayerId"]);
+            playerEmail.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             playerEmail.EmailTypeId = Convert.ToInt64(ddlEmailType.SelectedValue);
             playerEmail.EmailAddress = txtEmailAddress.Text;
             playerEmail.Active = true;
@@ -271,7 +275,7 @@ namespace ATI.Loyalty.WebApp
                 if (Convert.ToInt64(hdnPlayerEmailID.Value) > 0)
                 {
                     strMsg = "updated.";
-                    objplayerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    objplayerEmail.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     objplayerEmail.userId = _objSessionInfo.LoginName;
                     objplayerEmail.authorizerID = null;
                     AddressID = UpdateContactInformationDAL.UpdateContactInformationEmail(objplayerEmail);
@@ -279,30 +283,30 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     strMsg = "inserted.";
-                    objplayerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    objplayerEmail.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     objplayerEmail.userId = _objSessionInfo.LoginName;
                     objplayerEmail.authorizerID = null;
                     AddressID = UpdateContactInformationDAL.InsertContactInformationEmail(objplayerEmail);
                 }
                 if (AddressID > 0)
                 {
-                    string UniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
+                    string UniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
                     try
                     {
                         long loginUserId;
-                        var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                        var loginId = Convert.ToString(HttpContext.Current.Session[GlobalConstants.LOGIN_USER_ID]);
                         long.TryParse(loginId, out loginUserId);
                         new Thread(() =>
                         {
                             try
                             {
                                 //Sending 0 propertyID so that it can send the request to own CMS as well
-                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session["PlayerId"]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
                                 syncPlayer.SyncPlayer(loginUserId);
                             }
                             catch (Exception ex)
                             {
-                                ErrorLoggerDAL.ErrorLog("SyncPlayer", "UpdateContactInformation_PopUP", ex.Message);
+                                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                             }
                         }
                         ).Start();
@@ -310,7 +314,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("ForceUpdate", "EnrollNewPlayer", ex.Message);
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                     }
 
                     lblupdateStatus.Text = "The Contact Information has been " + strMsg;
@@ -325,7 +329,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnProceed_OnClick", GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             finally
             {
@@ -368,7 +372,7 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
 
-                bool result = ValidateType(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(hdnPlayerEmailID.Value), ddlEmailType.SelectedItem.Text);
+                bool result = ValidateType(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(hdnPlayerEmailID.Value), ddlEmailType.SelectedItem.Text);
                 if (!result)
                 {
                     lblErrorMsg.Text = "Email Type cannot be duplicate.";
@@ -377,7 +381,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateEmail", "UpdateContactInformation_PopUP", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return false;
             }
             return true;
@@ -456,7 +460,7 @@ namespace ATI.Loyalty.WebApp
         {
             PlayerEmail objplayerEmail = new PlayerEmail();
             objplayerEmail = FillData();
-            lstPlayerEmail = (List<PlayerEmail>)Session["lstPlayerEmail"];
+            lstPlayerEmail = (List<PlayerEmail>)Session[lstPlatyerEmail];
             if (((Convert.ToInt64(hdnPlayerEmailID.Value) > 0) &&
                  (lstPlayerEmail[0].EmailTypeId != objplayerEmail.EmailTypeId
                   || lstPlayerEmail[0].EmailAddress != objplayerEmail.EmailAddress
@@ -504,7 +508,7 @@ namespace ATI.Loyalty.WebApp
         {
             bool result = false;
 
-            List<PlayerEmail> lstPlayerAddressCI = (List<PlayerEmail>)Session["CIEmailList"];
+            List<PlayerEmail> lstPlayerAddressCI = (List<PlayerEmail>)Session[CIEmailList];
             if (playerEmailID == 0)
             {
                 result = lstPlayerAddressCI.Where(x => x.EmailTypeDesc == emailType).Count() < 1;
@@ -534,11 +538,11 @@ namespace ATI.Loyalty.WebApp
         private bool IsPreferredRequired(long playerEmailId)
         {
             bool result = true;
-            var lstPlayerEmail = (List<PlayerEmail>)Session["CIEmailList"];
-            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+            var lstPlayerEmail = (List<PlayerEmail>)Session[CIEmailList];
+            if (playerEmailId>0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
             {
-                lstPlayerEmail = lstPlayerEmail.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerEmail.Count > 0 && (playerEmailId == 0 || lstPlayerEmail[0].ID != playerEmailId))
+                lstPlayerEmail = lstPlayerEmail.Where(x => x.ID == playerEmailId).ToList();
+                if (lstPlayerEmail[0].ID == playerEmailId) 
                 {
                     result = false;
                 }

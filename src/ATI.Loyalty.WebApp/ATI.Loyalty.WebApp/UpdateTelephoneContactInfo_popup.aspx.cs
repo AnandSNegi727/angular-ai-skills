@@ -15,6 +15,7 @@ using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -70,6 +71,14 @@ namespace ATI.Loyalty.WebApp
         /// The playerid
         /// </summary>
         private const string PLAYERID = "PlayerId";
+
+        private const string LST_PLAYER_PHONE = "lstPlayerPhone";
+
+        private const string CONTACT_INFO = "ContactInfo";
+
+        private const string CI_PHONE_LIST = "CIPhoneList";
+
+        private const string TAG = "Tag";
         #endregion
 
         /// <summary>
@@ -98,15 +107,15 @@ namespace ATI.Loyalty.WebApp
         {
             _objSessionInfo = new SessionInfo();
 
-            if (Session["UserSessionData"] != null)
+            if (Session[GlobalConstants.USERSESSIONDATA] != null)
             {
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                _objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
             }
 
             if (!Page.IsPostBack)
             {
                 OtherCriterias = manager.GetOtherCriteria();
-                Session["lstPlayerPhone"] = null;
+                Session[LST_PLAYER_PHONE] = null;
                 string id = Request.QueryString["id"];
                 hdnPlayerPhoneID.Value = id;
                 if (Convert.ToInt64(id) > 0)
@@ -116,7 +125,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    GetPhoneType(Convert.ToInt64(Session["DefaultProp"]), null);
+                    GetPhoneType(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), null);
                     BindPhoneStatus();
                     ResetAll();
                 }
@@ -217,7 +226,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnCancelPhone_OnClick(object sender, EventArgs e)
         {
             PlayerPhone playerPhone = GetPlayerPhoneData();
-            lstPlayerPhone = (PlayerPhone)Session["lstPlayerPhone"];
+            lstPlayerPhone = (PlayerPhone)Session[LST_PLAYER_PHONE];
             if (((Convert.ToInt64(hdnPlayerPhoneID.Value) > 0) && (lstPlayerPhone.PhoneNumber != playerPhone.PhoneNumber
                 || lstPlayerPhone.PhoneTypeID != playerPhone.PhoneTypeID
                 || lstPlayerPhone.Active != playerPhone.Active
@@ -236,14 +245,14 @@ namespace ATI.Loyalty.WebApp
                 )))
             {
                 lblconfirmText.Text = "Are you sure you want to discard your changes?";
-                Session["UpdateTelphoneCon"] = "pnlCancel";
+                Session[UPDATE_TELEPHONE_CON] = "pnlCancel";
                 wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
             }
             else
             {
                 wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                 wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
-                if (Request.QueryString["Tag"] == "ContactInfo")
+                if (Request.QueryString[TAG] == CONTACT_INFO)
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
                 }
@@ -265,14 +274,14 @@ namespace ATI.Loyalty.WebApp
             long PlayerID = 0;
             string strMsg;
             wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
-            if ((string)Session["UpdateTelphoneCon"] == "pnlSave")
+            if ((string)Session[UPDATE_TELEPHONE_CON] == "pnlSave")
             {
                 PlayerPhone playerPhone = GetPlayerPhoneData();
 
                 if (Convert.ToInt64(hdnPlayerPhoneID.Value) > 0)
                 {
                     strMsg = "updated.";
-                    playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    playerPhone.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     playerPhone.userId = _objSessionInfo.LoginName;
                     playerPhone.authorizerID = null;
                     PlayerID = UpdateContactInformationDAL.UpdatePlayerPhone(playerPhone);
@@ -280,36 +289,36 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     strMsg = "inserted.";
-                    playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    playerPhone.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     playerPhone.userId = _objSessionInfo.LoginName;
                     playerPhone.authorizerID = null;
                     PlayerID = UpdateContactInformationDAL.InsertPlayerPhone(playerPhone);
                 }
                 if (PlayerID > 0)
                 {
-                    string UniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
+                    string UniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
                     try
                     {
                         long loginUserId;
-                        var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                        var loginId = Convert.ToString(HttpContext.Current.Session[GlobalConstants.LOGIN_USER_ID]);
                         long.TryParse(loginId, out loginUserId);
                         new Thread(() =>
                         {
                             try
                             {
-                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session["PlayerId"]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
                                 syncPlayer.SyncPlayer(loginUserId);
                             }
                             catch (Exception ex)
                             {
-                                ErrorLoggerDAL.ErrorLog("SyncPlayer", "UpdateContactInformation_PopUP", ex.Message);
+                                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                             }
                         }
                         ).Start();
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("ForceUpdate", "EnrollNewPlayer", ex.Message);
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                     }
                     lblupdateStatus.Text = "The Contact Information has been " + strMsg;
                     wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
@@ -321,11 +330,11 @@ namespace ATI.Loyalty.WebApp
                     wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 }
             }
-            else if ((string)Session["UpdateTelphoneCon"] == "pnlCancel")
+            else if ((string)Session[UPDATE_TELEPHONE_CON] == "pnlCancel")
             {
                 lblconfirmText.Text = string.Empty;
-                Session["UpdateTelphoneCon"] = string.Empty;
-                if (Request.QueryString["Tag"] == "ContactInfo")
+                Session[UPDATE_TELEPHONE_CON] = string.Empty;
+                if (Request.QueryString[TAG] == CONTACT_INFO)
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
                 }
@@ -336,7 +345,7 @@ namespace ATI.Loyalty.WebApp
             }
 
             lblconfirmText.Text = string.Empty;
-            Session["UpdateTelphoneCon"] = string.Empty;
+            Session[UPDATE_TELEPHONE_CON] = string.Empty;
         }
 
         /// <summary>
@@ -347,19 +356,19 @@ namespace ATI.Loyalty.WebApp
         protected void btnNo_OnClick(object sender, EventArgs e)
         {
             wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
-            if ((string)Session["UpdateTelphoneCon"] == "pnlSave")
+            if ((string)Session[UPDATE_TELEPHONE_CON] == "pnlSave")
             {
                 lblconfirmText.Text = string.Empty;
-                Session["UpdateTelphoneCon"] = string.Empty;
+                Session[UPDATE_TELEPHONE_CON] = string.Empty;
             }
-            else if ((string)Session["UpdateTelphoneCon"] == "pnlCancel")
+            else if ((string)Session[UPDATE_TELEPHONE_CON] == "pnlCancel")
             {
                 lblconfirmText.Text = string.Empty;
-                Session["UpdateTelphoneCon"] = string.Empty;
+                Session[UPDATE_TELEPHONE_CON] = string.Empty;
             }
 
             lblconfirmText.Text = string.Empty;
-            Session["UpdateTelphoneCon"] = string.Empty;
+            Session[UPDATE_TELEPHONE_CON] = string.Empty;
         }
 
         /// <summary>
@@ -371,7 +380,7 @@ namespace ATI.Loyalty.WebApp
         {
             wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
             wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
-            if (Request.QueryString["Tag"] == "ContactInfo")
+            if (Request.QueryString[TAG] == CONTACT_INFO)
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
             }
@@ -403,7 +412,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "Update Telephone Contact Info Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -416,13 +425,13 @@ namespace ATI.Loyalty.WebApp
             {
                 DataSet ds = EnrollmentDAL.GetContactTypeStatus();
                 drpTelephoneStatus.DataSource = ds.Tables[0];
-                drpTelephoneStatus.DataTextField = "Description";
-                drpTelephoneStatus.DataValueField = "ID";
+                drpTelephoneStatus.DataTextField = GlobalConstants.DESCRIPTION;
+                drpTelephoneStatus.DataValueField = GlobalConstants.ID;
                 drpTelephoneStatus.DataBind();
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPhoneStatus", "UpdateTelephoneContactInfo_popup", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
         /// <summary>
@@ -441,13 +450,13 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    var li = new ListItem { Text = "-- Select --", Value = "0" };
+                    var li = new ListItem { Text = GlobalConstants.SELECT, Value = GlobalConstants.ZERO };
                     drpPlayerPhoneType.Items.Insert(0, li);
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPhoneType", "Update Telephone Contact Info", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -466,7 +475,7 @@ namespace ATI.Loyalty.WebApp
                 if (lstPlayerPhone.Preferred != null) chkPrefered.Checked = (bool)lstPlayerPhone.Preferred;
                 chkPreference.Checked = Convert.ToBoolean(lstPlayerPhone.GlobalPrefrence);
                 ChkOptin.Checked = lstPlayerPhone.OptIn;
-                Session["lstPlayerPhone"] = lstPlayerPhone;
+                Session[LST_PLAYER_PHONE] = lstPlayerPhone;
                 drpTelephoneStatus.SelectedValue = lstPlayerPhone.ContactStatusTypeID.ToString();
             }
         }
@@ -479,7 +488,7 @@ namespace ATI.Loyalty.WebApp
         {
             string phoneNo;
             var playerPhone = new PlayerPhone();
-            playerPhone.PlayerId = Convert.ToInt64(Session["PlayerId"]);
+            playerPhone.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             playerPhone.ID = Convert.ToInt64(hdnPlayerPhoneID.Value);
             playerPhone.ContactStatusTypeID = Convert.ToInt64(drpTelephoneStatus.SelectedValue);
             playerPhone.Active = true;
@@ -487,7 +496,7 @@ namespace ATI.Loyalty.WebApp
             playerPhone.PhoneTypeID = Convert.ToInt64(drpPlayerPhoneType.SelectedValue);
             var v = txtTelephoneNumber.Text;
             phoneNo = new string(v.Where(char.IsDigit).ToArray());
-            if (phoneNo.Length == 11 && phoneNo.Substring(0, 1) == "1") phoneNo = phoneNo.Substring(1);
+            if (phoneNo.Length == 11 && phoneNo.Substring(0, 1) == ONE) phoneNo = phoneNo.Substring(1);
             playerPhone.PhoneNumber = phoneNo;
             playerPhone.UpdatedDate = DateTime.Now;
             playerPhone.UpdatedBy = _objSessionInfo.LoginName;
@@ -511,7 +520,7 @@ namespace ATI.Loyalty.WebApp
         {
             bool result = false;
 
-            List<PlayerPhone> lstPlayerAddressCI = (List<PlayerPhone>)Session["CIPhoneList"];
+            List<PlayerPhone> lstPlayerAddressCI = (List<PlayerPhone>)Session[CI_PHONE_LIST];
             if (playerPhoneID == 0)
             {
                 result = lstPlayerAddressCI.Where(x => x.PhoneTypeDesc == phoneType).Count() < 1;
@@ -541,11 +550,11 @@ namespace ATI.Loyalty.WebApp
         private bool IsPreferredRequired(long playerPhoneId)
         {
             bool result = true;
-            var lstPlayerPhone = (List<PlayerPhone>)Session["CIPhoneList"];
-            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0)
+            var lstPlayerPhone = (List<PlayerPhone>)Session[CI_PHONE_LIST];
+            if (playerPhoneId > 0 && lstPlayerPhone != null && lstPlayerPhone.Count > 0)
             {
-                lstPlayerPhone = lstPlayerPhone.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerPhone.Count > 0 && (playerPhoneId == 0 || lstPlayerPhone[0].ID != playerPhoneId))
+                lstPlayerPhone = lstPlayerPhone.Where(x => x.ID == playerPhoneId).ToList();
+                if (lstPlayerPhone[0].ID == playerPhoneId)
                 {
                     result = false;
                 }

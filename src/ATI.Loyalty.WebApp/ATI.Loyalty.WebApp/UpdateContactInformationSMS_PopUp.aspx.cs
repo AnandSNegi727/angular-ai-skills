@@ -11,6 +11,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -49,7 +50,11 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The playerid
         /// </summary>
-        private const string PLAYERID = "PlayerId";
+        private const string PLAYER_SMS_ENTITY = "PlayerSMSEntity";
+        private const string CONTACT_INFO = "ContactInfo";
+        private const string TAG = "Tag";
+
+
         #endregion
 
         #region Variables & Objects
@@ -68,11 +73,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The object session information
         /// </summary>
-        private SessionInfo _objSessionInfo;
-        /// <summary>
-        /// The string universal player identifier
-        /// </summary>
-        string str_UniversalPlayerID = "";
+        private SessionInfo _objSessionInfo;       
         /// <summary>
         /// The player identifier
         /// </summary>
@@ -81,6 +82,10 @@ namespace ATI.Loyalty.WebApp
         /// The player SMS entity
         /// </summary>
         ContactSMS PlayerSMSEntity = null;
+        /// <summary>
+        /// The string universal player identifier
+        /// </summary>
+        string str_UniversalPlayerID = "";
         #endregion
 
         #region Page Events
@@ -93,16 +98,16 @@ namespace ATI.Loyalty.WebApp
         {
             _objSessionInfo = new SessionInfo();
 
-            if (Session["UserSessionData"] != null)
+            if (Session[GlobalConstants.USERSESSIONDATA] != null)
             {
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                _objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
             }
             if (!IsPostBack)
             {
                 OtherCriterias = manager.GetOtherCriteria();
-                Session["PlayerSMSEntity"] = null;
-                str_UniversalPlayerID = Convert.ToString(Session["str_UniversalPlayerID"]);
-                playerID = Convert.ToInt64(Session["PlayerId"]);
+                Session[PLAYER_SMS_ENTITY] = null;
+                str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
+                playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 string id = Request.QueryString["id"];
                 hdnPlayerSMSID.Value = id;
                 getPlayerSMSType();
@@ -122,7 +127,7 @@ namespace ATI.Loyalty.WebApp
                         chkOptin.Checked = lstSMS.OptIn;
                         hdnSMSType.Value = Convert.ToString(lstSMS.SmsTypeID);
                         hdnSMSNumber.Value = lstSMS.Number;
-                        Session["PlayerSMSEntity"] = lstSMS;
+                        Session[PLAYER_SMS_ENTITY] = lstSMS;
                     }
                 }
                 else
@@ -143,12 +148,12 @@ namespace ATI.Loyalty.WebApp
             DataSet ds = EnrollmentDAL.GetContactTypeStatus();
             if (ds != null && ds.Tables[0] != null)
             {
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
-                ddlStatus.SelectedValue = "1";
+                BindDropDown(ddlStatus, ds.Tables[0], GlobalConstants.ID, GlobalConstants.DESCRIPTION);
+                ddlStatus.SelectedValue = ONE;
             }
             else
             {
-                var li = new ListItem { Text = "-- Select --", Value = "-1" };
+                var li = new ListItem { Text = GlobalConstants.SELECT, Value = "-1" };
                 ddlStatus.Items.Insert(0, li);
             }
 
@@ -159,7 +164,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         protected void ResetAll()
         {
-            ddlStatus.SelectedValue = "1";
+            ddlStatus.SelectedValue = ONE;
             txtNumber.Text = string.Empty;
             chkPreference.Checked = false;
             chkPreferred.Checked = false;
@@ -174,7 +179,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnProceed_Click(object sender, EventArgs e)
         {
             UpdateContactInfoSMS();
-            if (hdnSuccess.Value == "success")
+            if (hdnSuccess.Value.Equals(GlobalConstants.SUCCESS, StringComparison.InvariantCultureIgnoreCase))
             {
                 lblSaveChanges.Visible = false;
                 btnProceedCancel.Visible = false;
@@ -213,7 +218,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnAfterUpdate_Click(object sender, EventArgs e)
         {
             resetControls();
-            if (Request.QueryString["Tag"] == "ContactInfo")
+            if (Request.QueryString[TAG] == CONTACT_INFO)
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
             }
@@ -243,7 +248,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (ValidateFormEntries())
             {
-                hdnCheckCancel.Value = "0";
+                hdnCheckCancel.Value = GlobalConstants.ZERO;
                 wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
             }
         }
@@ -255,7 +260,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnDiscardCancel_Click(object sender, EventArgs e)
         {
-            if (hdnCheckCancel.Value == "1")
+            if (hdnCheckCancel.Value == ONE)
             {
                 WebCancelDialog.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
             }
@@ -273,7 +278,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnDiscardOk_Click(object sender, EventArgs e)
         {
-            if (Request.QueryString["Tag"] == "ContactInfo")
+            if (Request.QueryString[TAG] == CONTACT_INFO)
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
             }
@@ -291,7 +296,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             ContactSMS playerSMS = FillData();
-            PlayerSMSEntity = (ContactSMS)Session["PlayerSMSEntity"];
+            PlayerSMSEntity = (ContactSMS)Session[PLAYER_SMS_ENTITY];
             if (((Convert.ToInt64(hdnPlayerSMSID.Value) > 0) && (PlayerSMSEntity.Number != playerSMS.Number
                 || PlayerSMSEntity.SmsTypeID != playerSMS.SmsTypeID
                 || PlayerSMSEntity.Preferred != playerSMS.Preferred
@@ -309,12 +314,12 @@ namespace ATI.Loyalty.WebApp
                 || playerSMS.BadSMS != false
                 )))
             {
-                hdnCheckCancel.Value = "1";
+                hdnCheckCancel.Value = ONE;
                 WebCancelDialog.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
             }
             else
             {
-                if (Request.QueryString["Tag"] == "ContactInfo")
+                if (Request.QueryString[TAG] == CONTACT_INFO)
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
                 }
@@ -346,7 +351,7 @@ namespace ATI.Loyalty.WebApp
             UpdateSMSDetails.CreatedBy = _objSessionInfo.LoginName;
             UpdateSMSDetails.UpdatedDate = DateTime.Now;
             UpdateSMSDetails.UpdatedBy = _objSessionInfo.LoginName;
-            UpdateSMSDetails.PlayerID = Convert.ToInt64(Session["PlayerId"]);
+            UpdateSMSDetails.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             UpdateSMSDetails.OptIn = chkOptin.Checked;
             UpdateSMSDetails.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
             return UpdateSMSDetails;
@@ -371,11 +376,11 @@ namespace ATI.Loyalty.WebApp
             }
             if (PlayerID > 0)
             {
-                hdnSuccess.Value = "success";
+                hdnSuccess.Value = GlobalConstants.SUCCESS;
             }
             else
             {
-                hdnSuccess.Value = "error";
+                hdnSuccess.Value = GlobalConstants.ERROR;
             }
         }
 
@@ -393,13 +398,13 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    var li = new ListItem { Text = "-- Select --", Value = "0" };
+                    var li = new ListItem { Text = GlobalConstants.SELECT, Value = GlobalConstants.ZERO };
                     ddlSMSType.Items.Insert(0, li);
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPhoneType", "Update SMS Contact Info", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -442,7 +447,7 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 }
                 
-                bool result = ValidateType(Convert.ToInt64(Session[PLAYERID]), Convert.ToInt64(hdnPlayerSMSID.Value), ddlSMSType.SelectedItem.Text);
+                bool result = ValidateType(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(hdnPlayerSMSID.Value), ddlSMSType.SelectedItem.Text);
                 if (!result)
                 {
                     lblErrorMsg.Text = DUPLICATE_SMS_TYPE;
@@ -465,7 +470,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateEmail", "UpdateContactInformation_PopUP", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return false;
             }
             return true;
@@ -494,7 +499,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "Update SMS Contact Info Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
         #endregion
@@ -542,10 +547,10 @@ namespace ATI.Loyalty.WebApp
         {
             bool result = true;
             var lstContactSMS = (List<ContactSMS>)Session["CISmsList"];
-            if (lstContactSMS != null && lstContactSMS.Count > 0)
+            if (playerSmsId > 0 && lstContactSMS != null && lstContactSMS.Count > 0)
             {
-                lstContactSMS = lstContactSMS.Where(x => x.Preferred == true).ToList();
-                if (lstContactSMS.Count > 0 && (playerSmsId == 0 || lstContactSMS[0].PlayerSMSID != playerSmsId))
+                lstContactSMS = lstContactSMS.Where(x => x.PlayerSMSID == playerSmsId).ToList();
+                if (lstContactSMS[0].PlayerSMSID == playerSmsId)
                 {
                     result = false;
                 }

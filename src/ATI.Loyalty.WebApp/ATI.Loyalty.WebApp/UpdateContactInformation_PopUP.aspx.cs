@@ -10,6 +10,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -44,6 +45,8 @@ namespace ATI.Loyalty.WebApp
         /// The playerid
         /// </summary>
         private const string PLAYERID = "PlayerId";
+        private const string PLAYER_SOCIAL_ENTITY = "PlayerSocialEntity";
+        private const string CI_SOCIAL_LIST = "CISocialList";
         #endregion
 
         #region Variables & Objects
@@ -87,16 +90,16 @@ namespace ATI.Loyalty.WebApp
         {
             _objSessionInfo = new SessionInfo();
 
-            if (Session["UserSessionData"] != null)
+            if (Session[GlobalConstants.USERSESSIONDATA] != null)
             {
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                _objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
             }
             if (!IsPostBack)
             {
                 OtherCriterias = manager.GetOtherCriteria();
-                Session["PlayerSocialEntity"] = null;
-                str_UniversalPlayerID = Convert.ToString(Session["str_UniversalPlayerID"]);
-                playerID = Convert.ToInt64(Session["PlayerId"]);
+                Session[PLAYER_SOCIAL_ENTITY] = null;
+                str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
+                playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 string id = Request.QueryString["id"];
                 hdnPlayerSocialID.Value = id;
                 List<ContactSocial> lstPlayerSocial = null;
@@ -116,7 +119,7 @@ namespace ATI.Loyalty.WebApp
                         chkOptIn.Checked = lstSocial.OptIn;
                         hdnAccountIdentifier.Value = lstSocial.AccountIdentifier;
                         hdnSocialType.Value = Convert.ToString(lstSocial.SocialTypeID);
-                        Session["PlayerSocialEntity"] = lstSocial;
+                        Session[PLAYER_SOCIAL_ENTITY] = lstSocial;
                         
                     }
                 }
@@ -137,7 +140,7 @@ namespace ATI.Loyalty.WebApp
             txtAccountIdentifier.Text = string.Empty;
             chkPreferred.Checked = false;
             chkPreference.Checked = false;
-            ddlStatus.SelectedValue = "1";
+            ddlStatus.SelectedValue = ONE;
             chkOptIn.Checked = OtherCriterias.DefaultOptIn;
         }
 
@@ -149,7 +152,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnProceed_Click(object sender, EventArgs e)
         {
             UpdateContactInfoSocial();
-            if (hdnSuccess.Value == "success")
+            if (hdnSuccess.Value == GlobalConstants.SUCCESS)
             {
                 lblSaveChanges.Visible = false;
                 btnProceedCancel.Visible = false;
@@ -216,8 +219,8 @@ namespace ATI.Loyalty.WebApp
             DataSet ds = EnrollmentDAL.GetContactTypeStatus();
             if (ds != null && ds.Tables[0] != null)
             {
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
-                ddlStatus.SelectedValue = "1";
+                BindDropDown(ddlStatus, ds.Tables[0], GlobalConstants.ID, GlobalConstants.DESCRIPTION);
+                ddlStatus.SelectedValue = ONE;
             }
             else
             {
@@ -236,7 +239,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (ValidateFormEntries())
             {
-                hdnCheckCancel.Value = "0";
+                hdnCheckCancel.Value = GlobalConstants.ZERO;
                 wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
             }
         }
@@ -249,7 +252,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnDiscardCancel_Click(object sender, EventArgs e)
         {
 
-            if (hdnCheckCancel.Value == "1")
+            if (hdnCheckCancel.Value == ONE)
             {
                 WebCancelDialog.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
             }
@@ -284,7 +287,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnCancelSocial_Click(object sender, EventArgs e)
         {
             ContactSocial playerSocial = FillData();
-            playerSocialEntity = (ContactSocial)Session["PlayerSocialEntity"];
+            playerSocialEntity = (ContactSocial)Session[PLAYER_SOCIAL_ENTITY];
 
             if (((Convert.ToInt64(hdnPlayerSocialID.Value) > 0) &&
                 (playerSocialEntity.SocialTypeID != playerSocial.SocialTypeID
@@ -304,7 +307,7 @@ namespace ATI.Loyalty.WebApp
                 || playerSocial.BadSocial != false
                 )))
             {
-                hdnCheckCancel.Value = "1";
+                hdnCheckCancel.Value = ONE;
                 WebCancelDialog.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
             }
             else
@@ -339,7 +342,7 @@ namespace ATI.Loyalty.WebApp
             UpdateSocialDetails.UpdatedBy = _objSessionInfo.LoginName;
             UpdateSocialDetails.CreatedDate = DateTime.Now;
             UpdateSocialDetails.CreatedBy = _objSessionInfo.LoginName;
-            UpdateSocialDetails.PlayerID = Convert.ToInt64(Session["PlayerId"]);
+            UpdateSocialDetails.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             UpdateSocialDetails.OptIn = chkOptIn.Checked;
             UpdateSocialDetails.ContactStatusTypeID = Convert.ToInt32(ddlStatus.SelectedValue) > 0 ? Convert.ToInt32(ddlStatus.SelectedValue) : (long?)null;
             return UpdateSocialDetails;
@@ -364,11 +367,11 @@ namespace ATI.Loyalty.WebApp
             }
             if (PlayerID > 0)
             {
-                hdnSuccess.Value = "success";
+                hdnSuccess.Value = GlobalConstants.SUCCESS;
             }
             else
             {
-                hdnSuccess.Value = "error";
+                hdnSuccess.Value = GlobalConstants.ERROR;
             }
         }
 
@@ -382,17 +385,17 @@ namespace ATI.Loyalty.WebApp
                 DataSet ds = UpdateContactInformationDAL.GetSocialTypeList();
                 if (ds != null && ds.Tables[0] != null)
                 {
-                    BindDropDown(ddlSocialType, ds.Tables[0], "SocialTypeID", "SocialTypeDesc");
+                    BindDropDown(ddlSocialType, ds.Tables[0],  "SocialTypeID", "SocialTypeDesc");
                 }
                 else
                 {
-                    var li = new ListItem { Text = "-- Select --", Value = "0" };
+                    var li = new ListItem { Text = GlobalConstants.SELECT , Value = GlobalConstants.ZERO };
                     ddlSocialType.Items.Insert(0, li);
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetSocialType", "Update Social Contact Info", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
         }
@@ -454,7 +457,7 @@ namespace ATI.Loyalty.WebApp
 
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateSocial", "UpdateContactInformation_PopUP", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return false;
             }
             return true;
@@ -483,7 +486,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "Update SMS Contact Info Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
         #endregion
@@ -499,7 +502,7 @@ namespace ATI.Loyalty.WebApp
         {
             bool result = false;
 
-            List<ContactSocial> lstPlayerAddressCI = (List<ContactSocial>)Session["CISocialList"];
+            List<ContactSocial> lstPlayerAddressCI = (List<ContactSocial>)Session[CI_SOCIAL_LIST];
             if (playerSocialID == 0)
             {
                 result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() < 1;
@@ -530,11 +533,11 @@ namespace ATI.Loyalty.WebApp
         private bool IsPreferredRequired(long playerSocialId)
         {
             bool result = true;
-            var lstContactSocial = (List<ContactSocial>)Session["CISocialList"];
-            if (lstContactSocial != null && lstContactSocial.Count > 0)
+            var lstContactSocial = (List<ContactSocial>)Session[CI_SOCIAL_LIST];
+            if (playerSocialId > 0 && lstContactSocial != null && lstContactSocial.Count > 0)
             {
-                lstContactSocial = lstContactSocial.Where(x => x.Preferred == true).ToList();
-                if (lstContactSocial.Count > 0 && (playerSocialId == 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
+                lstContactSocial = lstContactSocial.Where(x => x.PlayerSocialID == playerSocialId).ToList();
+                if (lstContactSocial[0].PlayerSocialID == playerSocialId)
                 {
                     result = false;
                 }
