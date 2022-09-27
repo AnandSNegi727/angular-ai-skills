@@ -709,8 +709,7 @@ namespace ATI.Loyalty.WebApp
 
                     tripHistory.PointsBucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsBucketAwardRedeemed) ?? 0, PrecisionValue);
                     tripHistory.CompsBucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsBucketAwardRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.PointsPrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsPrizeRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.CompsPrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsPrizeRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
 
                     (string propCode, string propName) = GetProperty(tripDetail.ToList());
                     tripHistory.PropertyCode = propCode;
@@ -790,8 +789,7 @@ namespace ATI.Loyalty.WebApp
                     ratingDetail.UniversalPromoRedeemed =
                     ratingDetail.PointsBucketAwardRedeemed =
                     ratingDetail.CompsBucketAwardRedeemed =
-                    ratingDetail.PointsPrizeRedeemed =
-                    ratingDetail.CompsPrizeRedeemed =
+                    ratingDetail.PrizeRedeemed =
                     ratingDetail.Wager = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue);
                     ratingDetail.RatingTypeID = rating.RatingTypeID;
                     ratingDetail.TierPointsAdjustment = "0";
@@ -968,12 +966,8 @@ namespace ATI.Loyalty.WebApp
                     result = GenerateContent(tripHistoryDetail.CompsBucketAwardRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
-                case TripDataPointsConstants.POINTS_PRIZE_REDEEMED:
-                    result = GenerateContent(tripHistoryDetail.PointsPrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
-                    break;
-
-                case TripDataPointsConstants.COMPS_PRIZE_REDEEMED:
-                    result = GenerateContent(tripHistoryDetail.CompsPrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
+                case TripDataPointsConstants.PRIZE_REDEEMED:
+                    result = GenerateContent(tripHistoryDetail.PrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 default:
@@ -988,7 +982,6 @@ namespace ATI.Loyalty.WebApp
             string result;
             var currencySymbol = (dataPointName.IsIn(TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED,
                                         TripDataPointsConstants.TIER_POINTS_ADJUSTMENT,
-                                        TripDataPointsConstants.POINTS_PRIZE_REDEEMED,
                                         TripDataPointsConstants.POINTS_REDEEMED,
                                         TripDataPointsConstants.POINTS_REDEEMED_AT_EGM)) ? String.Empty : CurrencySymbol;
             if (isRatingRow)
@@ -1149,16 +1142,10 @@ namespace ATI.Loyalty.WebApp
                             stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, compsBucketAwardRedeemed.ToString())));
                             break;
 
-                        case TripDataPointsConstants.POINTS_PRIZE_REDEEMED:
-                            var pointsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsPrizeRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(String.Empty, pointsPrizeRedeemed.ToString())));
+                        case TripDataPointsConstants.PRIZE_REDEEMED:
+                            var pointsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PrizeRedeemed));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, pointsPrizeRedeemed.ToString())));
                             break;
-
-                        case TripDataPointsConstants.COMPS_PRIZE_REDEEMED:
-                            var compsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.CompsPrizeRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, compsPrizeRedeemed.ToString())));
-                            break;
-
 
                         default:
                             break;
