@@ -79,7 +79,7 @@
                 lblError.innerHTML = "<%= Localize("MaxCardValidation") %> " + maxCardValue;
                 document.getElementById("<%= btnPrint.ClientID %>").disabled = true;
             }
-            else if (isReIssue == "False" && (parseInt(printCardValue) > (parseInt(maxCardValue) - parseInt(activeCardCount)))) {
+            else if (isReIssue == "False" && parseInt(maxCardValue) > 0 && (parseInt(printCardValue) > (parseInt(maxCardValue) - parseInt(activeCardCount)))) {
                 lblError.innerHTML = "<%= Localize("SwitchToReissueButtonMessage") %> " + (parseInt(maxCardValue) - parseInt(activeCardCount));
                 document.getElementById("<%= btnPrint.ClientID %>").disabled = true;
             }

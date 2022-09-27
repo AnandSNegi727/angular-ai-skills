@@ -1979,5 +1979,50 @@ namespace ATI.Loyalty.Test.Lite.Service
             Assert.IsNotNull(result);
             Assert.AreEqual(1L, result);
         }
+
+        /// <summary>
+        /// Tests the GetPlayerCardsByPlayerId success.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayerCardsByPlayerId_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>())).Returns(new List<UC_PL_Card>() { new UC_PL_Card() });
+            //Act
+            var result = _sideCarService.GetPlayerCardsByPlayerId(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+
+
+        [TestMethod]
+        public void Test_GetPlayerCardsByPlayerId_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<UC_PL_Card> playerCards = new List<UC_PL_Card>() { new UC_PL_Card() {PlayerCardID = 1122, PlayerID = 3344} };
+            _dataAccessLayer.Setup(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>())).Returns(playerCards);
+
+            // Act
+            var cards = _sideCarService.GetPlayerCardsByPlayerId(3344);
+
+            // Assert
+            Assert.AreEqual(cards, playerCards);
+            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerCardsByPlayerId_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>())).Throws(new InvalidCastException());
+
+            // Act
+            var flags = _sideCarService.GetPlayerCardsByPlayerId(1);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once);
+        }
     }
 }
