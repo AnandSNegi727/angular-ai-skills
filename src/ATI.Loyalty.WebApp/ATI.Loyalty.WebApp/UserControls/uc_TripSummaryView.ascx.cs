@@ -658,7 +658,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     var currencySymbol = gridViewRow.Cells[1].Text.IsIn(TripDataPointsConstants.POINTS_EARNED,
                         TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED,
-                        TripDataPointsConstants.POINTS_PRIZE_REDEEMED,
                         TripDataPointsConstants.POINTS_REDEEMED,
                         TripDataPointsConstants.POINTS_REDEEMED_AT_EGM,
                         TripDataPointsConstants.POINTS_TO_PROMO,

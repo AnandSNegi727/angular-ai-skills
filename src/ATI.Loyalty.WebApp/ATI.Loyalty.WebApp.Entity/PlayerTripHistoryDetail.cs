@@ -71,9 +71,7 @@ namespace ATI.Loyalty.WebApp.Entity
 
         public string CompsBucketAwardRedeemed { get; set; }
 
-        public string PointsPrizeRedeemed { get; set; }
-
-        public string CompsPrizeRedeemed { get; set; }
+        public string PrizeRedeemed { get; set; }
 
         public IEnumerable<PlayerTripHistoryDetail> PlayerTripRatings { get; set; }
 
