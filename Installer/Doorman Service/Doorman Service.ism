@@ -347,7 +347,7 @@
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
 		<row><td>ATI.Loyalty.Doorman.Service</td><td>{7A221972-BE18-40A3-8DFC-AE9958F54A2A}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.doorman.service.</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{1E0B3F0B-F57A-4F09-A8CF-8CA82915D57B}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>SetupDoormanServiceDBConfig.sql_SQLComponent</td><td>{CEBF501E-7947-4359-B741-68EA60EA77CF}</td><td>INSTALLDIR</td><td>8</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>SetupDoormanServiceDBConfig.sql_SQLComponent</td><td>{CEBF501E-7947-4359-B741-68EA60EA77CF}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
