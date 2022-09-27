@@ -254,6 +254,8 @@
 		<col def="V0">Data</col>
 		<col def="S255">ISBuildSourcePath</col>
 		<row><td>ISSCHRPL.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isschrpl.dll</td></row>
+		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
+		<row><td>ISSQLSRV.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\issqlsrv.dll</td></row>
 		<row><td>ISSetupFilesHelper</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\SFHelper.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
@@ -345,6 +347,7 @@
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
 		<row><td>ATI.Loyalty.Doorman.Service</td><td>{7A221972-BE18-40A3-8DFC-AE9958F54A2A}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.doorman.service.</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{1E0B3F0B-F57A-4F09-A8CF-8CA82915D57B}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>SetupDoormanServiceDBConfig.sql_SQLComponent</td><td>{CEBF501E-7947-4359-B741-68EA60EA77CF}</td><td>INSTALLDIR</td><td>8</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -692,6 +695,36 @@
 		<row><td>ReadyToRemove</td><td>DlgText2</td><td>Text</td><td>21</td><td>102</td><td>330</td><td>24</td><td>3</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS__IsVerifyRemoveAllDlg_RemoveProgram##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>8388611</td><td/><td>##IDS__IsVerifyRemoveAllDlg_Remove##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLBrowse</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>##IDS_INSTALLSHIELD_FORMATTED##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>SQLBrowse</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>##IDS_INSTALLSHIELD##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>SQLBrowse</td><td>Cancel</td><td>PushButton</td><td>194</td><td>241</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>TxtSQLBrowse</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLBrowse</td><td>DlgLine</td><td>Line</td><td>48</td><td>232</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>SQLBrowse</td><td>OK</td><td>PushButton</td><td>125</td><td>241</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_OK##</td><td>lstSQLServer</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLBrowse</td><td>TxtSQLBrowse</td><td>Text</td><td>13</td><td>8</td><td>245</td><td>31</td><td>65539</td><td/><td>##IDS_SQLBROWSE_INTRO_TEMPLATE##</td><td>OK</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLBrowse</td><td>lstSQLServer</td><td>ListBox</td><td>14</td><td>45</td><td>245</td><td>165</td><td>7</td><td>IS_SQLSERVER_LIST</td><td/><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>SQLLogin</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>##IDS_INSTALLSHIELD_FORMATTED##</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>##IDS_INSTALLSHIELD##</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>PushButton</td><td>298</td><td>209</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_SQLLOGIN_BROWSE_DB##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>PushButton</td><td>298</td><td>89</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_SQLLOGIN_BROWSE##</td><td>lblAuthentication</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>lblServer</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>DlgDesc</td><td>Text</td><td>21</td><td>23</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_SQLLOGIN_DESC##</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>DlgTitle</td><td>Text</td><td>13</td><td>7</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_SQLLOGIN_TITLE##</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>EdtCatalog</td><td>Edit</td><td>16</td><td>209</td><td>278</td><td>16</td><td>3</td><td>IS_SQLSERVER_DATABASE</td><td/><td>BtnDbBrowse</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>EdtLogin</td><td>Edit</td><td>90</td><td>158</td><td>218</td><td>16</td><td>3</td><td>IS_SQLSERVER_USERNAME</td><td/><td>lblPswd</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>EdtPswd</td><td>Edit</td><td>90</td><td>176</td><td>218</td><td>16</td><td>2097155</td><td>IS_SQLSERVER_PASSWORD</td><td/><td>lblCatalog</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>Next</td><td>PushButton</td><td>229</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>23</td><td>124</td><td>343</td><td>36</td><td>3</td><td>IS_SQLSERVER_AUTHENTICATION</td><td/><td>lblLoginID</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>cboServers</td><td>ComboBox</td><td>16</td><td>89</td><td>278</td><td>16</td><td>65539</td><td>IS_SQLSERVER_SERVER</td><td/><td>BtnSQLBrowse</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>lblAuthentication</td><td>Text</td><td>16</td><td>111</td><td>348</td><td>14</td><td>131075</td><td/><td>##IDS_SQLLOGIN_CONNECT##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>lblCatalog</td><td>Text</td><td>16</td><td>196</td><td>348</td><td>14</td><td>3</td><td/><td>##IDS_SQLLOGIN_CATALOG##</td><td>EdtCatalog</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>lblLoginID</td><td>Text</td><td>40</td><td>160</td><td>48</td><td>13</td><td>3</td><td/><td>##IDS_SQLLOGIN_ID##</td><td>EdtLogin</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>lblPswd</td><td>Text</td><td>40</td><td>176</td><td>47</td><td>13</td><td>3</td><td/><td>##IDS_SQLLOGIN_PSWD##</td><td>EdtPswd</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>lblSQLLoginIntro</td><td>Text</td><td>17</td><td>50</td><td>345</td><td>14</td><td>65539</td><td/><td/><td>cboServers</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SQLLogin</td><td>lblServer</td><td>Text</td><td>16</td><td>75</td><td>348</td><td>14</td><td>3</td><td/><td>##IDS_SQLLOGIN_SERVER2##</td><td>lblSQLLoginIntro</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SelectTransport</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SelectTransport</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
 		<row><td>SelectTransport</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
@@ -873,6 +906,14 @@
 		<row><td>ReadyToInstall</td><td>InstallPerMachine</td><td>Show</td><td>VersionNT &gt;= "601" AND ISSupportPerUser AND NOT Installed</td></row>
 		<row><td>ReadyToInstall</td><td>InstallPerUser</td><td>Hide</td><td>VersionNT &lt; "601" OR NOT ISSupportPerUser OR Installed</td></row>
 		<row><td>ReadyToInstall</td><td>InstallPerUser</td><td>Show</td><td>VersionNT &gt;= "601" AND ISSupportPerUser AND NOT Installed</td></row>
+		<row><td>SQLLogin</td><td>EdtLogin</td><td>Disable</td><td>IS_SQLSERVER_AUTHENTICATION=0</td></row>
+		<row><td>SQLLogin</td><td>EdtLogin</td><td>Enable</td><td>IS_SQLSERVER_AUTHENTICATION=1</td></row>
+		<row><td>SQLLogin</td><td>EdtPswd</td><td>Disable</td><td>IS_SQLSERVER_AUTHENTICATION=0</td></row>
+		<row><td>SQLLogin</td><td>EdtPswd</td><td>Enable</td><td>IS_SQLSERVER_AUTHENTICATION=1</td></row>
+		<row><td>SQLLogin</td><td>lblLoginID</td><td>Disable</td><td>IS_SQLSERVER_AUTHENTICATION=0</td></row>
+		<row><td>SQLLogin</td><td>lblLoginID</td><td>Enable</td><td>IS_SQLSERVER_AUTHENTICATION=1</td></row>
+		<row><td>SQLLogin</td><td>lblPswd</td><td>Disable</td><td>IS_SQLSERVER_AUTHENTICATION=0</td></row>
+		<row><td>SQLLogin</td><td>lblPswd</td><td>Enable</td><td>IS_SQLSERVER_AUTHENTICATION=1</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>Default</td><td>UpdateStarted</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>Disable</td><td>NOT UpdateStarted</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>Enable</td><td>UpdateStarted</td></row>
@@ -985,7 +1026,7 @@
 		<row><td>DestinationFolder</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>SpawnDialog</td><td>InstallChangeFolder</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td/></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -1062,6 +1103,24 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType1]</td><td>Uninstalling</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType2]</td><td>uninstalled</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
+		<row><td>SQLBrowse</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>1</td></row>
+		<row><td>SQLBrowse</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>3</td></row>
+		<row><td>SQLBrowse</td><td>OK</td><td>[IS_SQLSERVER_DATABASE]</td><td>[IS_SQLSERVER_LIST]</td><td>IS_SQL_DB_BROWSE=1</td><td>2</td></row>
+		<row><td>SQLBrowse</td><td>OK</td><td>[IS_SQLSERVER_SERVER]</td><td>[IS_SQLSERVER_LIST]</td><td>IS_SQL_SERVER_BROWSE=1</td><td>1</td></row>
+		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>DoAction</td><td>ISSQLQueryDatabases</td><td>1</td><td>5</td></row>
+		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>SpawnDialog</td><td>SQLBrowse</td><td>IS_SQLSERVER_STATUS=0</td><td>6</td></row>
+		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>[IS_SQLBROWSE_INTRO]</td><td>[IS_SQLBROWSE_INTRO_DB]</td><td>1</td><td>4</td></row>
+		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>[IS_SQLSERVER_LIST]</td><td>[IS_SQLSERVER_DATABASE]</td><td>1</td><td>1</td></row>
+		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>[IS_SQL_DB_BROWSE]</td><td>1</td><td>1</td><td>2</td></row>
+		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>[IS_SQL_SERVER_BROWSE]</td><td>0</td><td>1</td><td>3</td></row>
+		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>DoAction</td><td>ISSQLServerList</td><td>1</td><td>5</td></row>
+		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>SpawnDialog</td><td>SQLBrowse</td><td>1</td><td>6</td></row>
+		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>[IS_SQLBROWSE_INTRO]</td><td>[IS_SQLBROWSE_INTRO_SERVER]</td><td>1</td><td>4</td></row>
+		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>[IS_SQLSERVER_LIST]</td><td>[IS_SQLSERVER_SERVER]</td><td>1</td><td>1</td></row>
+		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>[IS_SQL_DB_BROWSE]</td><td>0</td><td>1</td><td>2</td></row>
+		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>[IS_SQL_SERVER_BROWSE]</td><td>1</td><td>1</td><td>3</td></row>
+		<row><td>SQLLogin</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>SQLLogin</td><td>Next</td><td>DoAction</td><td>ISSQLServerValidate</td><td>1</td><td>1</td></row>
 		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
 		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>GetCertificate</td><td>TRANSPORT=2</td><td>1</td></row>
@@ -1110,6 +1169,7 @@
 	<table name="CreateFolder">
 		<col key="yes" def="s72">Directory_</col>
 		<col key="yes" def="s72">Component_</col>
+		<row><td>INSTALLDIR</td><td>SetupDoormanServiceDBConfig.sql_SQLComponent</td></row>
 	</table>
 
 	<table name="CustomAction">
@@ -1324,13 +1384,30 @@ End Function</td><td/><td/></row>
 		<row><td>GetProductListforEnabled</td><td>1</td><td>SetLogTypeOnUninstall5.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
+		<row><td>ISSQLQueryDatabases</td><td>1</td><td>ISSQLSRV.DLL</td><td>ISSQLQueryDatabases</td><td/><td/></row>
+		<row><td>ISSQLServerCosting</td><td>1</td><td>ISSQLSRV.DLL</td><td>ISSQLServerCosting</td><td/><td/></row>
+		<row><td>ISSQLServerFilteredList</td><td>1</td><td>ISSQLSRV.DLL</td><td>ISSQLServerFilteredList</td><td/><td/></row>
+		<row><td>ISSQLServerFinalize</td><td>1</td><td>ISSQLSRV.DLL</td><td>ISSQLServerFinalize</td><td/><td/></row>
+		<row><td>ISSQLServerInitialize</td><td>1</td><td>ISSQLSRV.DLL</td><td>ISSQLServerInitialize</td><td/><td/></row>
+		<row><td>ISSQLServerInstall</td><td>1025</td><td>ISSQLSRV.DLL</td><td>ISSQLServerInstall</td><td/><td/></row>
+		<row><td>ISSQLServerList</td><td>1</td><td>ISSQLSRV.DLL</td><td>ISSQLServerList</td><td/><td/></row>
+		<row><td>ISSQLServerRemoveLoginInfo</td><td>3073</td><td>ISSQLSRV.DLL</td><td>ISSQLServerRemoveLoginInfo</td><td/><td/></row>
+		<row><td>ISSQLServerRollback</td><td>1281</td><td>ISSQLSRV.DLL</td><td>ISSQLServerRollback</td><td/><td/></row>
+		<row><td>ISSQLServerRollbackLoginInfo</td><td>3329</td><td>ISSQLSRV.DLL</td><td>ISSQLServerRollbackLoginInfo</td><td/><td/></row>
+		<row><td>ISSQLServerUninstall</td><td>1025</td><td>ISSQLSRV.DLL</td><td>ISSQLServerUninstall</td><td/><td/></row>
+		<row><td>ISSQLServerValidate</td><td>1</td><td>ISSQLSRV.DLL</td><td>ISSQLServerValidate</td><td/><td/></row>
+		<row><td>ISSQLServerWriteLoginInfo</td><td>3073</td><td>ISSQLSRV.DLL</td><td>ISSQLServerWriteLoginInfo</td><td/><td/></row>
 		<row><td>ISSearchReplaceCosting</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceCosting</td><td/><td/></row>
 		<row><td>ISSearchReplaceFinalize</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceFinalize</td><td/><td/></row>
 		<row><td>ISSearchReplaceInstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceInstall</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td>3329</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceRollback</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceUninstall</td><td/><td/></row>
+		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
 		<row><td>ISSetupFilesCleanup</td><td>257</td><td>ISSetupFilesHelper</td><td>SFCleanupEx</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td>257</td><td>ISSetupFilesHelper</td><td>SFStartupEx</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
 		<row><td>InstallFileBeats</td><td>38</td><td/><td>Err.Clear
 On error resume next
 
@@ -1402,6 +1479,15 @@ Set objFSO = nothing
 </td><td/><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
+		<row><td>SetHostName</td><td>38</td><td/><td>Dim WshNetwork
+Dim sysInfo
+Dim hostName
+Set sysInfo = CreateObject("ADSystemInfo")
+Set WshNetwork = CreateObject("WScript.Network")
+hostName = LCase(wshNetwork.ComputerName)
+hostName = hostName &amp; "." &amp; sysInfo.DomainDNSName
+
+Session.Property("EDIT_HOST_NAME") = hostName</td><td/><td/></row>
 		<row><td>SetLogTypeOnUninstall</td><td>1</td><td>GetLogStashHostName2.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.GetHostNameForLogStash(...)</td><td/><td/></row>
 		<row><td>SetTransport</td><td>38</td><td/><td>Err.clear
 On error resume next
@@ -1519,6 +1605,8 @@ End If</td><td/><td/></row>
 		<row><td>PatchWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS__IsPatchDlg_PatchWizard##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Patch Panel</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToInstall</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Ready to Install</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToRemove</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>RemoveNow</td><td>RemoveNow</td><td>Cancel</td><td>Verify Remove</td><td/><td>0</td><td/></row>
+		<row><td>SQLBrowse</td><td>50</td><td>50</td><td>272</td><td>265</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>lstSQLServer</td><td>OK</td><td>Cancel</td><td>SQL Server List Browse</td><td/><td>0</td><td/></row>
+		<row><td>SQLLogin</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>cboServers</td><td>Next</td><td>Cancel</td><td>SQL Server Login</td><td/><td>0</td><td/></row>
 		<row><td>SelectTransport</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING2055##</td><td>RadioButtonGroup1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteError</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Finish</td><td>Finish</td><td>Finish</td><td>Fatal Error</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteSuccess</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Exit</td><td/><td>0</td><td/></row>
@@ -2281,6 +2369,7 @@ End If</td><td/><td/></row>
 		<col key="yes" def="s72">Component_</col>
 		<row><td>DoormanService</td><td>ATI.Loyalty.Doorman.Service</td></row>
 		<row><td>DoormanService</td><td>AllDlls</td></row>
+		<row><td>DoormanService</td><td>SetupDoormanServiceDBConfig.sql_SQLComponent</td></row>
 	</table>
 
 	<table name="File">
@@ -2489,6 +2578,7 @@ End If</td><td/><td/></row>
 		<col def="S0">Miscellaneous</col>
 		<row><td>ATI.Loyalty.Doorman.Service</td><td/><td/><td>_617212E5_DDD4_4725_87D2_F5CF0C93E4D2_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllDlls</td><td/><td/><td>_68164C34_9FCB_4539_BAA3_3EFD630C9A4B_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>SetupDoormanServiceDBConfig.sql_SQLComponent</td><td/><td/><td>_A1BC9F60_DC05_4C37_9164_8BD7C5D38C00_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2974,6 +3064,7 @@ End If</td><td/><td/></row>
 		<col def="S0">BatchSeparator</col>
 		<col def="S0">ScriptVersion_Table</col>
 		<col def="S0">ScriptVersion_Column</col>
+		<row><td>LoyalyConnection</td><td>[IS_SQLSERVER_SERVER]</td><td>[IS_SQLSERVER_DATABASE]</td><td>[IS_SQLSERVER_USERNAME]</td><td>[IS_SQLSERVER_PASSWORD]</td><td>[IS_SQLSERVER_AUTHENTICATION]</td><td>0</td><td>1</td><td/><td>30</td><td>GO</td><td/><td/></row>
 	</table>
 
 	<table name="ISSQLConnectionDBServer">
@@ -2981,12 +3072,14 @@ End If</td><td/><td/></row>
 		<col key="yes" def="s72">ISSQLConnection_</col>
 		<col key="yes" def="s72">ISSQLDBMetaData_</col>
 		<col def="i2">Order</col>
+		<row><td>NewDBServer1</td><td>LoyalyConnection</td><td>MSSQLServer</td><td>1</td></row>
 	</table>
 
 	<table name="ISSQLConnectionScript">
 		<col key="yes" def="s72">ISSQLConnection_</col>
 		<col key="yes" def="s72">ISSQLScriptFile_</col>
 		<col def="i2">Order</col>
+		<row><td>LoyalyConnection</td><td>SetupDoormanServiceDBConfig.sql</td><td>1</td></row>
 	</table>
 
 	<table name="ISSQLDBMetaData">
@@ -3021,6 +3114,7 @@ End If</td><td/><td/></row>
 		<col def="S0">ScriptVersion_Table</col>
 		<col def="S0">ScriptVersion_Column</col>
 		<col def="S0">ScriptVersion_ColumnType</col>
+		<row><td>MSSQLServer</td><td>Microsoft SQL Server</td><td>sqloledb</td><td>Provider=</td><td>Server=</td><td>Initial Catalog=</td><td>User ID=</td><td>Password=</td><td>Integrated Security=SSPI</td><td>[IS_SQLSERVER_NETLIB_MS]</td><td>select name from master.dbo.sysdatabases where name = '%s'</td><td>select * from dbo.sysobjects where id = object_id('dbo.%s') and sysstat &amp; 0xf = 3</td><td>SELECT @@VERSION</td><td>-</td><td>(</td><td>(local);(localdb);.</td><td>CREATE DATABASE [%s]</td><td>USE [%s]</td><td>8</td><td>select * from dbo.sysobjects where id = object_id('dbo.%2') and sysstat &amp; 0xf = 3</td><td/><td>{SQL Server}</td><td/><td/><td>select name from master.dbo.sysdatabases</td><td>CREATE TABLE [dbo].[%1] (%2 %3)</td><td>INSERT INTO [dbo].[%1] (%2) VALUES('%3')</td><td>SELECT %1 FROM [dbo].[%2]</td><td>InstallShield</td><td>ISSchema</td><td>char (15)</td></row>
 	</table>
 
 	<table name="ISSQLRequirement">
@@ -3053,6 +3147,7 @@ End If</td><td/><td/></row>
 		<col def="S255">Version</col>
 		<col def="S255">Condition</col>
 		<col def="S0">DisplayName</col>
+		<row><td>SetupDoormanServiceDBConfig.sql</td><td>SetupDoormanServiceDBConfig.sql_SQLComponent</td><td>1</td><td>##IDS_SQLSCRIPT_INSTALLING##</td><td>##IDS_SQLSCRIPT_UNINSTALLING##</td><td>&lt;ISPROJECTDIR&gt;\Script Files\SetupDoormanServiceDBConfig.sql</td><td/><td>2</td><td>0</td><td/><td/><td>SetupDoormanServiceDBConfig.sql</td></row>
 	</table>
 
 	<table name="ISSQLScriptImport">
@@ -3065,6 +3160,7 @@ End If</td><td/><td/></row>
 		<col def="S0">IncludeTables</col>
 		<col def="S0">ExcludeTables</col>
 		<col def="i4">Attributes</col>
+		<row><td>SetupDoormanServiceDBConfig.sql</td><td/><td/><td/><td/><td>0</td><td/><td/><td>508</td></row>
 	</table>
 
 	<table name="ISSQLScriptReplace">
@@ -3073,6 +3169,9 @@ End If</td><td/><td/></row>
 		<col def="S0">Search</col>
 		<col def="S0">Replace</col>
 		<col def="i4">Attributes</col>
+		<row><td>Replacement1</td><td>SetupDoormanServiceDBConfig.sql</td><td>**Protocol**</td><td>[EDIT_PROTOCOL]</td><td>0</td></row>
+		<row><td>Replacement2</td><td>SetupDoormanServiceDBConfig.sql</td><td>**DomainSpecificHostName**</td><td>[EDIT_HOST_NAME]</td><td>0</td></row>
+		<row><td>Replacement3</td><td>SetupDoormanServiceDBConfig.sql</td><td>**PORT**</td><td>[SVC_PORT]</td><td>0</td></row>
 	</table>
 
 	<table name="ISScheduledTasks">
@@ -7070,13 +7169,26 @@ End If</td><td/><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>GetProductListforEnabled</td><td>NOT REMOVE</td><td>6603</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
+		<row><td>ISSQLServerCosting</td><td/><td>1501</td><td/><td/></row>
+		<row><td>ISSQLServerFinalize</td><td/><td>6614</td><td/><td/></row>
+		<row><td>ISSQLServerInitialize</td><td/><td>411</td><td/><td/></row>
+		<row><td>ISSQLServerInstall</td><td/><td>5901</td><td/><td/></row>
+		<row><td>ISSQLServerRemoveLoginInfo</td><td>REMOVE="ALL"</td><td>2399</td><td/><td/></row>
+		<row><td>ISSQLServerRollback</td><td/><td>1506</td><td/><td/></row>
+		<row><td>ISSQLServerRollbackLoginInfo</td><td/><td>1505</td><td/><td/></row>
+		<row><td>ISSQLServerUninstall</td><td/><td>2398</td><td/><td/></row>
+		<row><td>ISSQLServerWriteLoginInfo</td><td>REMOVE&lt;&gt;"ALL"</td><td>5902</td><td/><td/></row>
 		<row><td>ISSearchReplaceCosting</td><td/><td>1500</td><td/><td/></row>
 		<row><td>ISSearchReplaceFinalize</td><td/><td>6611</td><td/><td/></row>
 		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td/><td>1504</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
+		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td/><td>6615</td><td/><td/></row>
 		<row><td>ISSetupFilesCleanup</td><td/><td>6613</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1502</td><td>InstallInitialize</td><td/></row>
@@ -7120,6 +7232,7 @@ End If</td><td/><td/></row>
 		<row><td>SelfUnregModules</td><td/><td>2200</td><td>SelfUnregModules</td><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td/><td>1100</td><td>SetARPINSTALLLOCATION</td><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>VersionNT = 400</td><td>970</td><td/><td/></row>
+		<row><td>SetHostName</td><td>NOT REMOVE</td><td>415</td><td/><td/></row>
 		<row><td>SetLogTypeOnUninstall</td><td>REMOVE="ALL"</td><td>6601</td><td/><td/></row>
 		<row><td>SetODBCFolders</td><td/><td>1200</td><td>SetODBCFolders</td><td/></row>
 		<row><td>StartFileBeatService</td><td>(IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False") OR FILEBEATALREADYINSTALLED="True"</td><td>6608</td><td/><td/></row>
@@ -7196,6 +7309,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>FindRelatedProducts</td><td/><td>430</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>GetLogStashHostName</td><td>FILEBEATALREADYINSTALLED="True"</td><td>202</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
+		<row><td>ISSQLServerFilteredList</td><td/><td>1201</td><td/><td/></row>
+		<row><td>ISSQLServerInitialize</td><td/><td>411</td><td/><td/></row>
 		<row><td>ISSetupFilesCleanup</td><td/><td>1301</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
 		<row><td>InstallFileBeats</td><td>FILEBEATALREADYINSTALLED="False" AND IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>1270</td><td/><td/></row>
@@ -7510,7 +7625,9 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_DB_SERVER</td><td/><td/></row>
 		<row><td>EDIT_DB_USER</td><td/><td/></row>
+		<row><td>EDIT_HOST_NAME</td><td/><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
+		<row><td>EDIT_PROTOCOL</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD1</td><td>0</td><td/></row>
 		<row><td>EDIT_SERVICE_USER</td><td/><td/></row>
@@ -7526,6 +7643,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ISENABLEDWUSFINISHDIALOG</td><td/><td/></row>
 		<row><td>ISSHOWMSILOG</td><td/><td/></row>
 		<row><td>ISVROOT_PORT_NO</td><td>0</td><td/></row>
+		<row><td>IS_CERTI_VALID</td><td>"True"</td><td/></row>
 		<row><td>IS_COMPLUS_PROGRESSTEXT_COST</td><td>##IDS_COMPLUS_PROGRESSTEXT_COST##</td><td/></row>
 		<row><td>IS_COMPLUS_PROGRESSTEXT_INSTALL</td><td>##IDS_COMPLUS_PROGRESSTEXT_INSTALL##</td><td/></row>
 		<row><td>IS_COMPLUS_PROGRESSTEXT_UNINSTALL</td><td>##IDS_COMPLUS_PROGRESSTEXT_UNINSTALL##</td><td/></row>
@@ -7540,8 +7658,12 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>IS_PROGMSG_XML_REMOVE_FILE</td><td>##IDS_PROGMSG_XML_REMOVE_FILE##</td><td/></row>
 		<row><td>IS_PROGMSG_XML_ROLLBACK_FILES</td><td>##IDS_PROGMSG_XML_ROLLBACK_FILES##</td><td/></row>
 		<row><td>IS_PROGMSG_XML_UPDATE_FILE</td><td>##IDS_PROGMSG_XML_UPDATE_FILE##</td><td/></row>
+		<row><td>IS_SQLBROWSE_INTRO_DB</td><td>##IDS_SQLBROWSE_INTRO_DB##</td><td/></row>
+		<row><td>IS_SQLBROWSE_INTRO_SERVER</td><td>##IDS_SQLBROWSE_INTRO##</td><td/></row>
 		<row><td>IS_SQLSERVER_AUTHENTICATION</td><td>0</td><td/></row>
 		<row><td>IS_SQLSERVER_DATABASE</td><td/><td/></row>
+		<row><td>IS_SQLSERVER_DIALOG</td><td>0</td><td/></row>
+		<row><td>IS_SQLSERVER_NETLIB_MS</td><td>Network Library=DBMSSOCN</td><td/></row>
 		<row><td>IS_SQLSERVER_PASSWORD</td><td/><td/></row>
 		<row><td>IS_SQLSERVER_SERVER</td><td/><td/></row>
 		<row><td>IS_SQLSERVER_USERNAME</td><td>sa</td><td/></row>
@@ -7619,7 +7741,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
 		<row><td>SVC_PORT</td><td/><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_SERVICE_USER;EDIT_SERVICE_PASSWORD;NEW_DIRECTORY1;DOTNETVERSIONCHECK;CORP_PROP;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;SVC_PORT;TRANSPORT;CERTIFICATE_LIST</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_SERVICE_USER;EDIT_SERVICE_PASSWORD;NEW_DIRECTORY1;DOTNETVERSIONCHECK;CORP_PROP;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;SVC_PORT;TRANSPORT;CERTIFICATE_LIST;IS_SQLSERVER_LIST;IS_SQLSERVER_DATABASE;IS_SQLSERVER_AUTHENTICATION;IS_SQLSERVER_USERNAME;IS_SQLSERVER_SERVER;IS_SQLSERVER_PASSWORD</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{56AB9D77-9AC4-406F-88D5-5BDEE3C8E641}</td><td/></row>
@@ -7650,6 +7772,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>AgreeToLicense</td><td>2</td><td>Yes</td><td>0</td><td>0</td><td>291</td><td>15</td><td>##IDS__AgreeToLicense_1##</td><td/><td/></row>
 		<row><td>ApplicationUsers</td><td>1</td><td>AllUsers</td><td>1</td><td>7</td><td>290</td><td>14</td><td>##IDS__IsRegisterUserDlg_Anyone##</td><td/><td/></row>
 		<row><td>ApplicationUsers</td><td>2</td><td>OnlyCurrentUser</td><td>1</td><td>23</td><td>290</td><td>14</td><td>##IDS__IsRegisterUserDlg_OnlyMe##</td><td/><td/></row>
+		<row><td>IS_SQLSERVER_AUTHENTICATION</td><td>1</td><td>0</td><td>0</td><td>0</td><td>327</td><td>14</td><td>##IDS_SQLLOGIN_WIN##</td><td/><td>0</td></row>
+		<row><td>IS_SQLSERVER_AUTHENTICATION</td><td>2</td><td>1</td><td>0</td><td>14</td><td>327</td><td>19</td><td>##IDS_SQLLOGIN_SQL##</td><td/><td>0</td></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
 		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>40</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING50##</td><td/><td>0</td></row>
