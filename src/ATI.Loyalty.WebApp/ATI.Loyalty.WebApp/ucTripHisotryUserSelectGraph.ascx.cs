@@ -147,7 +147,7 @@ namespace ATI.Loyalty.WebApp
 
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
 
-        public bool IsDisplayPlayerTripHistory => _playerTripDetails != null && _playerTripDetails.Any();
+        public bool IsDisplayPlayerTripHistory => _playerTripHistoryDetail != null && _playerTripHistoryDetail.Any();
 
         GroupPermissionInfo objGroupPermission;
 
