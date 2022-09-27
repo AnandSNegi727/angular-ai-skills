@@ -1001,9 +1001,9 @@
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
-		<row><td>ConfigureElasticSearch</td><td>Back</td><td>NewDialog</td><td>SQLLogin</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>MaintenanceType</td><td>Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>SetupType</td><td>NOT Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
@@ -1026,7 +1026,7 @@
 		<row><td>DestinationFolder</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>SpawnDialog</td><td>InstallChangeFolder</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>SQLLogin</td><td>1</td><td>1</td></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -1107,7 +1107,6 @@
 		<row><td>SQLBrowse</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>3</td></row>
 		<row><td>SQLBrowse</td><td>OK</td><td>[IS_SQLSERVER_DATABASE]</td><td>[IS_SQLSERVER_LIST]</td><td>IS_SQL_DB_BROWSE=1</td><td>2</td></row>
 		<row><td>SQLBrowse</td><td>OK</td><td>[IS_SQLSERVER_SERVER]</td><td>[IS_SQLSERVER_LIST]</td><td>IS_SQL_SERVER_BROWSE=1</td><td>1</td></row>
-		<row><td>SQLLogin</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>DoAction</td><td>ISSQLQueryDatabases</td><td>1</td><td>5</td></row>
 		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>SpawnDialog</td><td>SQLBrowse</td><td>IS_SQLSERVER_STATUS=0</td><td>6</td></row>
 		<row><td>SQLLogin</td><td>BtnDbBrowse</td><td>[IS_SQLBROWSE_INTRO]</td><td>[IS_SQLBROWSE_INTRO_DB]</td><td>1</td><td>4</td></row>
@@ -1122,7 +1121,6 @@
 		<row><td>SQLLogin</td><td>BtnSQLBrowse</td><td>[IS_SQL_SERVER_BROWSE]</td><td>1</td><td>1</td><td>3</td></row>
 		<row><td>SQLLogin</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>SQLLogin</td><td>Next</td><td>DoAction</td><td>ISSQLServerValidate</td><td>1</td><td>1</td></row>
-		<row><td>SQLLogin</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>2</td></row>
 		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
 		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>GetCertificate</td><td>TRANSPORT=2</td><td>1</td></row>
