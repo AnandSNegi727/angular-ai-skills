@@ -97,7 +97,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
         }
 
         #endregion
-
+     
         private void IsMandatory()
         {
             Initialval.Value = All;
@@ -219,10 +219,10 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                 }
             }
             transactionIds = transactionsStringBuilder.ToString();
-            if (transactionIds != "" && IsAllOptionSelected == false)
+            if ((transactionIds != "" && IsAllOptionSelected == false)|| (transactionIds != "" && FilterInfo.Attributes.ContainsKey(ReportAttribute.EnableSendingAllValues) && Convert.ToBoolean(FilterInfo.Attributes[ReportAttribute.EnableSendingAllValues])))
             {
                 return $"&{displayname}={transactionIds.Trim(',')}";
-            }
+            }            
             else return "";
         }
     }

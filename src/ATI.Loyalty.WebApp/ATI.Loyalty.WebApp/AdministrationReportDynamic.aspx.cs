@@ -23,6 +23,7 @@ using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.UserControls.Filters;
 using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.UserControls.Filters.Validator;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -62,14 +63,13 @@ namespace ATI.Loyalty.WebApp
         private const string UcData = "UcData";
         private const string Error = "error";
 
-        #endregion
-        SQLCommandExecuter sQLCommandExecuterd = new SQLCommandExecuter();
+        #endregion             
 
         protected void Page_Load(object sender, EventArgs e)
         {
             BtnNext.Visible = false;
             btnCancel.Visible = false;
-            Page.Validate();
+            Page.Validate();            
 
             if (Session["IsRestrictedPermission"] != null)
             {
@@ -142,6 +142,8 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                bool isValidatorControlPresent=false;
+                Dictionary<string, IReportUserControl> controlsToAdd = new Dictionary<string, IReportUserControl>();
                 pnlDynamicFilters.Controls.Clear();
                 foreach (var reportFilter in reportFilters)
                 {
@@ -155,14 +157,20 @@ namespace ATI.Loyalty.WebApp
                         object dsReturn = null;
                         var controlName = (ReportControlType)Enum.Parse(typeof(ReportControlType),
                             reportFilter.Attributes[ReportAttribute.ControlType].ToString());
-                        var controlPath = ReportControls.Controls[controlName].ToString();
-
-                        if (controlPath != "")
+                        if (controlName == ReportControlType.Validator)
                         {
+                            isValidatorControlPresent = true;
+                            continue;
+
+                        }
+                        var controlPath = ReportControls.Controls[controlName].ToString();
+                      
+                        if (controlPath != "")
+                        {                            
                             //Load the control   
                             Control userControl = (Control)Page.LoadControl(BaseurlUC + controlPath);
                             ReportCommandJsonModel commandJsonModel = new ReportCommandJsonModel();
-                            IReportUserControl ucontrol = userControl as IReportUserControl;
+                            IReportUserControl ucontrol = userControl as IReportUserControl;                            
                             SessionInfo objSessionInfo = new SessionInfo();
 
                             if (ucontrol != null)
@@ -184,7 +192,7 @@ namespace ATI.Loyalty.WebApp
                                     {
                                         objSessionInfo.LoginProperties = (StringBuilder)Session["LoginProperties"];
                                     }
-                                    dsReturn = ReportFilterCommandFactory.GetInstance(commandJsonModel, objSessionInfo).Execute(commandJsonModel, WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
+                                    dsReturn = ReportFilterCommandFactory.GetInstance(commandJsonModel, objSessionInfo).Execute(WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
                                     txt = commandJsonModel.NameColumn;
                                     val = commandJsonModel.IDColumn;
                                     datasource = dsReturn;
@@ -194,6 +202,8 @@ namespace ATI.Loyalty.WebApp
                                 {
                                     ucontrol.Bind(datasource, txt, val);
                                 }
+
+                                controlsToAdd.Add(reportFilter.ParameterName, ucontrol);
                             }
                             // Add the control to the panel  
                             pnlDynamicFilters.Controls.Add(userControl);
@@ -206,6 +216,26 @@ namespace ATI.Loyalty.WebApp
                         BtnNext.Visible = false;
                         btnCancel.Visible = false;
                     }
+                }
+
+                if(isValidatorControlPresent)
+                {
+                    var validatorFilter = reportFilters.Where(x => x.Attributes.ContainsKey(ReportAttribute.ControlType) && 
+                                                                    x.Attributes[ReportAttribute.ControlType]==ReportControlType.Validator.ToString()).FirstOrDefault();
+                    var reportValidatorJsonModelString = validatorFilter.Attributes[ReportAttribute.Validator].ToString();
+                    ReportCommandJsonModel reportValidatorJsonModel = ReportFilterCommandFactory.JsonDeserialize<ReportCommandJsonModel>(reportValidatorJsonModelString);
+                    ReportCustomValidator reportCustomValidator = new ReportCustomValidator();                                                                                
+                    reportCustomValidator.CustomErrorMessage = Globalize("ReportDataNotAvailable");
+                    reportCustomValidator.CommandJsonModel = reportValidatorJsonModel;
+                    reportCustomValidator.DefaultPropertyId = Convert.ToInt64(Session["DefaultProp"]);
+                    reportCustomValidator.ID = "reportCustomValidatorId";
+                    
+                    foreach (var keyvaluepair in reportValidatorJsonModel.Param)
+                    {
+                        reportCustomValidator.ControlsListToValidate.Add(keyvaluepair.Value.ToString(), controlsToAdd[keyvaluepair.Key]);
+                    }
+                    pnlDynamicFilters.Controls.Add(reportCustomValidator);
+
                 }
             }
             catch (Exception ex)
@@ -293,7 +323,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void BtnNext_Click(object sender, EventArgs e)
-        {
+        {            
             string reportID = lstReports.SelectedValue;
             txtReportName.Text = string.Empty;
             Session[UcData] = Convert.ToString(hdnTransactionType.Value);
@@ -314,7 +344,7 @@ namespace ATI.Loyalty.WebApp
             {
                 try
                 {
-                    queryString += ((IReportUserControl)item).GetQueryString();
+                    queryString += ((IReportUserControl)item).GetQueryString();                   
                 }
                 catch(Exception ex)
                 {
@@ -325,7 +355,13 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog("BtnNext_Click", "AdministrationReport", ex.ToString());
                 }
             }
-            if (IsValid)
+            Page.Validate();
+
+            if(!Page.IsValid)
+            {
+                ReportDataNotAvailable.InnerText = ((ReportCustomValidator)pnlDynamicFilters.FindControl("reportCustomValidatorId")).CustomErrorMessage;
+            }
+            if (IsValid && Page.IsValid)
             {
 
                 if (filterReportFlag == 0)
@@ -345,6 +381,7 @@ namespace ATI.Loyalty.WebApp
                     filterFlag = 1;
                 }
                 hdnTransactionType.Value = "";
+                ReportDataNotAvailable.InnerText = String.Empty;
             }
             else
             {
@@ -366,6 +403,7 @@ namespace ATI.Loyalty.WebApp
                 catch { }
                 txtReportName.Text = "";
                 lblrptDesc.Text = "";
+                ReportDataNotAvailable.InnerText = String.Empty;
                 DataSet dsReport = new DataSet();
                 dsReport = AdministrationReportDAL.GetReport(ADGroup, Convert.ToInt64(ddlReportType.SelectedValue), null, IsRestrictedPermission);
 
@@ -391,9 +429,10 @@ namespace ATI.Loyalty.WebApp
             ReportFilter(Convert.ToInt64(lstReports.SelectedItem.Value));
             hdnSelectedProps.Value = lstReports.SelectedItem.Value.ToString();
             txtReportName.Text = "";
+            ReportDataNotAvailable.InnerText = String.Empty;
             Session["lstReports"] = lstReports.SelectedItem.Value.ToString();
             hdnTransactionType.Value = string.Empty;
-            ReportSelectError.Visible = false;
+            ReportSelectError.Visible = false;            
         }
 
         protected void btnAC_Click(object sender, EventArgs e)
