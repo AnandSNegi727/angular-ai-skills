@@ -192,7 +192,7 @@ namespace ATI.Loyalty.WebApp
                                     {
                                         objSessionInfo.LoginProperties = (StringBuilder)Session["LoginProperties"];
                                     }
-                                    dsReturn = ReportFilterCommandFactory.GetInstance(commandJsonModel, objSessionInfo).Execute(commandJsonModel, WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
+                                    dsReturn = ReportFilterCommandFactory.GetInstance(commandJsonModel, objSessionInfo).Execute(WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
                                     txt = commandJsonModel.NameColumn;
                                     val = commandJsonModel.IDColumn;
                                     datasource = dsReturn;

@@ -25,7 +25,7 @@ namespace BUSINESS.ReportFilterHelper
             switch(Enum.Parse(typeof(CommandExecuterType), commandExecuterType))
             {
                 case CommandExecuterType.API:
-                    commandExecuter = new ApiCommandExecuter(sessionInfo);
+                    commandExecuter = new ApiCommandExecuter(reportCommandJsonModel, sessionInfo);
                     break;
                 case CommandExecuterType.NonQuerySQL:
                     commandExecuter = new NonQuerySQLCommandExecuter(reportCommandJsonModel);

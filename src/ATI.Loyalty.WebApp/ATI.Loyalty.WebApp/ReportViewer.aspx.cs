@@ -118,7 +118,8 @@ namespace ATI.Loyalty.WebApp
         private string ComporID = string.Empty;
         private string Private = string.Empty;
         private string ShowTaxFormDetail = string.Empty;
-        private string CalYear = string.Empty;        
+        private string CalYear = string.Empty;
+        private string PropertyCorp = string.Empty;
         /// <summary>
         /// The web application version
         /// </summary>
@@ -133,14 +134,15 @@ namespace ATI.Loyalty.WebApp
         private const string REPORTPLAYERID = "ReportPlayerId";
         private const string REPORTDESC = "ReportDesc";
         private const string SHOWTAXFORMDETAIL = "ShowTaxFormDetail";
-        private const string CALYEAR = "CalYear";        
+        private const string CALYEAR = "CalYear";
+        private const string PROPERTYCORP = "PropertyCorp";        
         private const string EMAILDOESNOTEXIST = "EmailNotExist";
         private const string CRNTYEAREMAILVALIDATIONMSG = "CrntYearEmailValidationMsg";
         private const string EMAILSUCCESS = "EmailSuccess";
         private const string EMAILSENDFAILED = "EmailError";
         private const string EMAILAUDIT = "Annual Activity Report E-mail Status";
         private const string EMAILAUDITTRANTYPE = "Report Generation - Annual Activity Report";
-        private const string ANNUALACTIVITYREPORT = "/PlayerReports/UniversalAnnualActivityReport";        
+        private const string ANNUALACTIVITYREPORT = "/PlayerReports/AnnualActivityReport";        
         private const string ATTACHEDFILEPDFEXTENSION = ".pdf";
         private const string MODALPOPUP = "showModelPopupReport('{0}', '', '{1}','{2}');";        
         private const string PLAYERFULLNAME = "FullName";
@@ -148,7 +150,7 @@ namespace ATI.Loyalty.WebApp
         private const string SUCCESSMESSAGETYPE = "Success";
         private const string TRANTYPE = "INTERNALEMAIL";
         private const string EMAILBUTTONCSS = "btn btn-sm btn-info float-right";
-
+        private const string CORPPROPREPORTPARAM = "CorpProp";
 
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -419,6 +421,10 @@ namespace ATI.Loyalty.WebApp
             if (Request.QueryString[CALYEAR] != null)
             {
                 ViewState[CALYEAR]= CalYear = Request.QueryString[CALYEAR].ToString();
+            }
+            if (Request.QueryString[PROPERTYCORP] != null)
+            {
+                PropertyCorp = Request.QueryString[PROPERTYCORP].ToString();
             }
             if (!IsPostBack)
             {               
@@ -972,6 +978,11 @@ namespace ATI.Loyalty.WebApp
                 if (!string.IsNullOrEmpty(CalYear) && rptParameterInfo[CALYEAR] != null)
                 {
                     parameters[i] = new ReportParameter(CALYEAR, CalYear, true);
+                    i += 1;
+                }               
+                if (!string.IsNullOrEmpty(PropertyCorp) && rptParameterInfo[CORPPROPREPORTPARAM] != null)
+                {
+                    parameters[i] = new ReportParameter(CORPPROPREPORTPARAM, PropertyCorp, true);
                     i += 1;
                 }
                 try

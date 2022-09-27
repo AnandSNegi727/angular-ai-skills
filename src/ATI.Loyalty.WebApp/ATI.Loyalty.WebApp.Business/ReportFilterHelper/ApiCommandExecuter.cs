@@ -24,33 +24,35 @@ namespace BUSINESS.ReportFilterHelper
         private const string LoginOutCome = "LoginOutCome";
         private const string RewardRuleStatus = "RewardRuleStatus";
         SessionInfo SessionInfo;
-        public ApiCommandExecuter(SessionInfo sessionInfo)
+        ReportCommandJsonModel _reportCommandJson;
+        public ApiCommandExecuter(ReportCommandJsonModel reportCommandJsonModel, SessionInfo sessionInfo)
         {
             SessionInfo = sessionInfo;
+            _reportCommandJson= reportCommandJsonModel;
         }
         /// <summary>
         /// Executing different method based on Command Name
         /// </summary>
         /// <param name="reportCommandJsonModel"></param>
         /// <returns></returns>
-        public object Execute(ReportCommandJsonModel reportCommandJsonModel, DateTime currentPropertyDateTime)
+        public object Execute(DateTime currentPropertyDateTime)
         {
             object lstBind = null;
-            if (reportCommandJsonModel.CommandName.Equals(Buckets, StringComparison.InvariantCultureIgnoreCase))
+            if (_reportCommandJson.CommandName.Equals(Buckets, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<BucketViewInfo> lstValidBucketViews = BindBuckets(currentPropertyDateTime);
                 lstBind = lstValidBucketViews.OrderBy(x => x.DisplayName); ;
                 lstBind = BindBuckets(currentPropertyDateTime);
             }
-            if (reportCommandJsonModel.CommandName.Equals(Status, StringComparison.InvariantCultureIgnoreCase))
+            if (_reportCommandJson.CommandName.Equals(Status, StringComparison.InvariantCultureIgnoreCase))
             {
                 lstBind = BindStatus();
             }
-            if (reportCommandJsonModel.CommandName.Equals(LoginOutCome, StringComparison.InvariantCultureIgnoreCase))
+            if (_reportCommandJson.CommandName.Equals(LoginOutCome, StringComparison.InvariantCultureIgnoreCase))
             {
                 lstBind = LoginOutcome();
             }
-            if (reportCommandJsonModel.CommandName.Equals(RewardRuleStatus, StringComparison.InvariantCultureIgnoreCase))
+            if (_reportCommandJson.CommandName.Equals(RewardRuleStatus, StringComparison.InvariantCultureIgnoreCase))
             {
                 lstBind = BindRewardRuleStatus();
             }

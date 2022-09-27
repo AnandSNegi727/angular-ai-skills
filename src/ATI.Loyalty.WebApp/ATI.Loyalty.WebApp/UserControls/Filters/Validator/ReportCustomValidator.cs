@@ -43,7 +43,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters.Validator
                 }                
             }
             CommandJsonModel.Param = parametersForSP;
-            var validationResultObject=ReportFilterCommandFactory.GetInstance(CommandJsonModel).Execute(CommandJsonModel, WebAppPageHelper.GetPropertyDateTime(DefaultPropertyId));
+            var validationResultObject=ReportFilterCommandFactory.GetInstance(CommandJsonModel).Execute(WebAppPageHelper.GetPropertyDateTime(DefaultPropertyId));
             Boolean.TryParse(validationResultObject?.ToString(), out bool validationResult);
             return !validationResult;
             

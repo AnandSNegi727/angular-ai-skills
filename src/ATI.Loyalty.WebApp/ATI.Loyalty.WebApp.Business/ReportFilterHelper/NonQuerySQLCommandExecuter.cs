@@ -26,13 +26,14 @@ namespace BUSINESS.ReportFilterHelper
         {
 
         }
-        protected override void ExecuteCommandType(SqlCommand cmd)
+        protected override object ExecuteCommand(SqlCommand cmd)
         {
             cmd.ExecuteNonQuery();
+            return cmd.Parameters[ReportCommandJson.OutResultName].Value;
         }
-        protected override object GetCommandResult(SqlCommand cmd)
+        protected override object FormatResult(Object result)
         {
-            return cmd.Parameters[ReportCommandJsonModel.OutResultName].Value;
+            return result;
         }             
     }
 }

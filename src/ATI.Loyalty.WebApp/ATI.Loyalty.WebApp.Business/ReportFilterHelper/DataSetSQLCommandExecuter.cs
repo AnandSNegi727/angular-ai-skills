@@ -23,23 +23,24 @@ namespace BUSINESS.ReportFilterHelper
         public DataSetSQLCommandExecuter(ReportCommandJsonModel reportCommandJsonModel):base(reportCommandJsonModel)
         {
 
-        }
-        public DataSet DataSetResult { get; set; }
-        protected override void ExecuteCommandType(SqlCommand cmd)
+        }        
+        protected override object ExecuteCommand(SqlCommand cmd)
         {
-            DataSetResult = new DataSet();
+            DataSet Result = new DataSet();
             SqlDataAdapter sqlDataAdapter = new SqlDataAdapter(cmd);
-            sqlDataAdapter.Fill(DataSetResult);
+            sqlDataAdapter.Fill(Result);
+            return Result;
         }
-        protected override object GetCommandResult(SqlCommand cmd)
+        protected override object FormatResult(Object result)
         {
+            DataSet DataSetResult =(DataSet)result;
             if (DataSetResult?.Tables?.Count > 0)
             {
-                if (ReportCommandJsonModel?.NameColumn != null && ReportCommandJsonModel?.IsSortOrder != "0")
+                if (ReportCommandJson?.NameColumn != null && ReportCommandJson?.IsSortOrder != "0")
                 {
                     DataTable dt = new DataTable();
                     dt = DataSetResult.Tables[0];
-                    dt.DefaultView.Sort = $"{ReportCommandJsonModel.NameColumn} ASC";
+                    dt.DefaultView.Sort = $"{ReportCommandJson.NameColumn} ASC";
                     DataSetResult.Tables.Clear();
                     DataSetResult.Tables.Add(dt.DefaultView.ToTable());
                 }

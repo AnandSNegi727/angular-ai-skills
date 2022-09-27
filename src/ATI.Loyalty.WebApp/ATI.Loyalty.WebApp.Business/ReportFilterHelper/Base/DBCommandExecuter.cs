@@ -14,25 +14,25 @@ namespace ATI.Loyalty.WebApp.Business.ReportFilterHelper.Base
 {
     public abstract class DBCommandExecuter : ICommandExecuter
     {
-        protected ReportCommandJsonModel ReportCommandJsonModel;
+        protected ReportCommandJsonModel ReportCommandJson;
         public DBCommandExecuter(ReportCommandJsonModel reportCommandJsonModel)
         {
-            ReportCommandJsonModel = reportCommandJsonModel;
+            ReportCommandJson = reportCommandJsonModel;
         }
-        public object Execute(ReportCommandJsonModel reportCommandJsonModel, DateTime currentPropertyDateTime)
+        public object Execute(DateTime currentPropertyDateTime)
         {
             Object result = null;
             try
             {
                 using (SqlConnection con = new SqlConnection(GetConnectionString()))
                 {
-                    using (SqlCommand cmd = new SqlCommand(reportCommandJsonModel.CommandName, con))
+                    using (SqlCommand cmd = new SqlCommand(ReportCommandJson.CommandName, con))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         SetParameters(cmd);
                         con.Open();
-                        ExecuteCommandType(cmd);
-                        result = GetCommandResult(cmd);
+                        result=ExecuteCommand(cmd);
+                        result = FormatResult(result);
                         con.Close();
                     }
                 }
@@ -52,9 +52,9 @@ namespace ATI.Loyalty.WebApp.Business.ReportFilterHelper.Base
 
         protected virtual void SetOutPutParamaters(SqlCommand cmd)
         {
-            if (ReportCommandJsonModel.OutResultName != null)
+            if (ReportCommandJson.OutResultName != null)
             {
-                var outsqlParam = new SqlParameter(ReportCommandJsonModel.OutResultName, SqlDbType.Bit);
+                var outsqlParam = new SqlParameter(ReportCommandJson.OutResultName, SqlDbType.Bit);
                 outsqlParam.Direction = ParameterDirection.Output;
                 cmd.Parameters.Add(outsqlParam);
             }
@@ -62,9 +62,9 @@ namespace ATI.Loyalty.WebApp.Business.ReportFilterHelper.Base
 
         protected virtual void SetInputParameters(SqlCommand cmd)
         {
-            if (ReportCommandJsonModel.Param != null)
+            if (ReportCommandJson.Param != null)
             {
-                foreach (KeyValuePair<string, object> kvp in ReportCommandJsonModel.Param)
+                foreach (KeyValuePair<string, object> kvp in ReportCommandJson.Param)
                 {
                     cmd.Parameters.Add(new SqlParameter(kvp.Key, String.IsNullOrEmpty(kvp.Value.ToString()) ? (object)DBNull.Value : (object)kvp.Value));
                 }
@@ -74,17 +74,17 @@ namespace ATI.Loyalty.WebApp.Business.ReportFilterHelper.Base
         protected virtual string GetConnectionString()
         {
             string loyaltyDBConnectionString=ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;            
-            if (ReportCommandJsonModel != null && !string.IsNullOrWhiteSpace(ReportCommandJsonModel.ConnectionKey))
+            if (ReportCommandJson != null && !string.IsNullOrWhiteSpace(ReportCommandJson.ConnectionKey))
             {
                 var systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
-                return systemSettingDal.GetSettingByName(ReportCommandJsonModel.ConnectionKey);
+                return systemSettingDal.GetSettingByName(ReportCommandJson.ConnectionKey);
             }
             else
             {
                 return loyaltyDBConnectionString;
             }           
         }
-        protected abstract void ExecuteCommandType(SqlCommand cmd);
-        protected abstract object GetCommandResult(SqlCommand cmd);
+        protected abstract object ExecuteCommand(SqlCommand cmd);
+        protected abstract object FormatResult(object result);
     }
 }
