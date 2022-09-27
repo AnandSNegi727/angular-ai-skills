@@ -407,12 +407,13 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>AdminWelcome</td><td>TextLine1</td><td>Text</td><td>135</td><td>8</td><td>225</td><td>45</td><td>196611</td><td/><td>##IDS__IsAdminInstallPointWelcome_Wizard##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>AdminWelcome</td><td>TextLine2</td><td>Text</td><td>135</td><td>55</td><td>228</td><td>45</td><td>196611</td><td/><td>##IDS__IsAdminInstallPointWelcome_ServerImage##</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Back</td><td>PushButton</td><td>161</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Text1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Back</td><td>PushButton</td><td>161</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
 		<row><td>ApplicationConfiguration</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Branding1</td><td>Text</td><td>4</td><td>271</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Branding2</td><td>Text</td><td>3</td><td>269</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>PushButton</td><td>299</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text7</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>PushButton</td><td>299</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>ComboBox1</td><td>ComboBox</td><td>105</td><td>232</td><td>230</td><td>50</td><td>196611</td><td>CERTIFICATE_LIST</td><td/><td>Edit5</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
@@ -420,17 +421,20 @@
 		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>104</td><td>86</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_NAME</td><td/><td>Edit3</td><td>##NEW_STRING25##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>104</td><td>106</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_USER</td><td/><td>Edit4</td><td>##NEW_STRING26##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>104</td><td>127</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>Edit6</td><td>##NEW_STRING27##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>104</td><td>186</td><td>230</td><td>15</td><td>7</td><td>CORP_PROP</td><td/><td>Next</td><td>##NEW_STRING31##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>104</td><td>210</td><td>230</td><td>15</td><td>7</td><td>CORP_PROP</td><td/><td>Next</td><td>##NEW_STRING31##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>104</td><td>146</td><td>230</td><td>15</td><td>7</td><td>EDIT_SERVICE_USER</td><td/><td>Edit7</td><td>##NEW_STRING28##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit7</td><td>Edit</td><td>104</td><td>166</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_SERVICE_PASSWORD</td><td/><td>Edit5</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit7</td><td>Edit</td><td>104</td><td>166</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_SERVICE_PASSWORD</td><td/><td>ComboBox1</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit8</td><td>Edit</td><td>104</td><td>187</td><td>230</td><td>15</td><td>7</td><td>SVC_PORT</td><td/><td>Edit1</td><td>##NEW_STRING46##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>19</td><td>68</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>19</td><td>88</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>19</td><td>109</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text4</td><td>Text</td><td>19</td><td>128</td><td>75</td><td>15</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING13##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>19</td><td>188</td><td>75</td><td>15</td><td>65539</td><td>NewProperty18</td><td>##NEW_STRING30##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>19</td><td>148</td><td>75</td><td>15</td><td>65539</td><td>NewProperty10</td><td>##NEW_STRING15##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>19</td><td>168</td><td>75</td><td>15</td><td>65539</td><td>NewProperty11</td><td>##NEW_STRING16##</td><td>Back</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>19</td><td>209</td><td>75</td><td>15</td><td>65539</td><td>NewProperty18</td><td>##NEW_STRING30##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>18</td><td>144</td><td>75</td><td>15</td><td>65539</td><td>NewProperty10</td><td>##NEW_STRING15##</td><td>Text9</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>19</td><td>168</td><td>75</td><td>15</td><td>65539</td><td>NewProperty11</td><td>##NEW_STRING16##</td><td>Edit8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>19</td><td>187</td><td>75</td><td>15</td><td>65539</td><td>NewProperty27</td><td>##NEW_STRING47##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text9</td><td>Text</td><td>19</td><td>233</td><td>75</td><td>15</td><td>65539</td><td>NewProperty30</td><td>##NEW_STRING52##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Text</td><td>Text</td><td>48</td><td>15</td><td>194</td><td>30</td><td>131075</td><td/><td>##IDS__IsCancelDlg_ConfirmCancel##</td><td/><td/><td>0</td><td/><td/><td/></row>
@@ -688,6 +692,17 @@
 		<row><td>ReadyToRemove</td><td>DlgText2</td><td>Text</td><td>21</td><td>102</td><td>330</td><td>24</td><td>3</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS__IsVerifyRemoveAllDlg_RemoveProgram##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>8388611</td><td/><td>##IDS__IsVerifyRemoveAllDlg_Remove##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>SelectTransport</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>26</td><td>82</td><td>302</td><td>109</td><td>16777219</td><td>TRANSPORT</td><td/><td>Cancel</td><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text1</td><td>Text</td><td>24</td><td>25</td><td>292</td><td>25</td><td>65539</td><td>NewProperty28</td><td>##NEW_STRING48##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text2</td><td>Text</td><td>31</td><td>65</td><td>292</td><td>25</td><td>65539</td><td>NewProperty29</td><td>##NEW_STRING49##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_BACK##</td><td>Finish</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>CheckShowMsiLog</td><td>CheckBox</td><td>151</td><td>172</td><td>10</td><td>9</td><td>2</td><td>ISSHOWMSILOG</td><td/><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
@@ -810,6 +825,8 @@
 		<col key="yes" def="s50">Control_</col>
 		<col key="yes" def="s50">Action</col>
 		<col key="yes" def="s255">Condition</col>
+		<row><td>ApplicationConfiguration</td><td>ComboBox1</td><td>Disable</td><td>TRANSPORT=1</td></row>
+		<row><td>ApplicationConfiguration</td><td>ComboBox1</td><td>Enable</td><td>TRANSPORT=2</td></row>
 		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>EdtLogStashPort</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
@@ -934,16 +951,18 @@
 		<row><td>AdminNetworkLocation</td><td>InstallNow</td><td>SetTargetPath</td><td>TARGETDIR</td><td>1</td><td>1</td></row>
 		<row><td>AdminWelcome</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
-		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_NUM_INSTANCES = "" OR EDIT_SERVICE_USER = "" OR EDIT_SERVICE_PASSWORD = "" OR EDIT_DB_SERVER = ""</td><td>2</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>DoAction</td><td>ModifyConnectionString</td><td>1</td><td>4</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>DoAction</td><td>ValidateCertificate</td><td>TRANSPORT=2</td><td>3</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_NUM_INSTANCES = "" OR EDIT_SERVICE_USER = "" OR EDIT_SERVICE_PASSWORD = "" OR EDIT_DB_SERVER = "" OR SVC_PORT=""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>TRANSPORT=1 OR IS_CERTI_VALID="True"</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>MaintenanceType</td><td>Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>SetupType</td><td>NOT Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
@@ -1043,6 +1062,11 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType1]</td><td>Uninstalling</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType2]</td><td>uninstalled</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
+		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>GetCertificate</td><td>TRANSPORT=2</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>SetTransport</td><td>1</td><td>2</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td>3</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
@@ -1095,6 +1119,91 @@
 		<col def="S0">Target</col>
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
+		<row><td>BindCertificate</td><td>38</td><td/><td>on error resume next
+ports=Array("5285","5281","5282","5283","5284","8080","4400")
+port=ports(0)
+hashCode=Split(Session.Property("CERTIFICATE_LIST"),":")(1)
+pcode = Session.Property("ProductCode")
+
+if port="" or hashcode="" then
+	msgbox "Unable to bind certificate. Either Port or Selected certificate is empty.",16, "OASIS LOYALTY Doorman Service"
+	LogFile "Unable to bind certificate. Either Port or Selected certificate is empty."
+else
+
+	LogFile "Port to Bind:" &amp; port
+	certiCommand = "netsh http show sslcert"
+	LogFile certiCommand
+	
+	ipPort=""
+	output=""
+	
+	
+	outputflag="0"
+	isPortBind="False"
+	For each port in ports	
+		Set objStdOut = CreateObject("WScript.Shell").Exec(certiCommand).StdOut	
+		while not objStdOut.AtEndOfStream
+			strLine = objStdOut.ReadLine
+			splits=Split(strLine,":")
+			if (InStr(strLine,"IP:port")&gt;1)  then 
+				if (Trim(splits(uBound(splits)))=port) then
+					ipPort=Split(strLine,":",3)
+					strCommand="netsh http delete sslcert ipport="&amp; ipPort(Ubound(ipPort))
+					'msgbox "port="+port
+					'msgbox "while strCommand="+strCommand
+					LogFile strCommand
+					Set objStdOut2 = CreateObject("WScript.Shell").Exec(strCommand).StdOut
+					output=""
+					isPortBind="True"
+					while not objStdOut2.AtEndOfStream
+						output=output &amp; objStdOut2.ReadLine	
+					wend				
+					if output&lt;&gt;"" then
+						LogFile output
+					end if
+				end if
+			end if
+		wend
+		'strCommand="netsh http delete sslcert ipport="&amp; "0.0.0.0:"+port
+		'msgbox "strCommand="+strCommand
+		'Set objStdOut2 = CreateObject("WScript.Shell").Exec(strCommand).StdOut
+		if isPOrtBind="False" then
+				LogFile "No Certificate is bind to port " &amp; port 
+		end if
+			
+		output=""
+		ipPort="0.0.0.0:" &amp; port
+		strCommand="netsh http add sslcert ipport="&amp; ipPort &amp; " certstorename=Root certhash=" &amp; hashCode &amp; " appid=""" &amp;  pcode &amp; """"
+		LogFile strCommand
+		Set objStdOut3 = CreateObject("WScript.Shell").Exec(strCommand).StdOut
+		while not objStdOut3.AtEndOfStream
+			output=output &amp; objStdOut3.ReadLine
+		wend
+		if output&lt;&gt;"" then
+			LogFile outputCERTIFICATE_LIST
+			if InStr(output,"Error")&gt;1 then
+				outputflag=outputflag+1
+			end if
+		end if
+    Next
+	if outputflag&gt;1 then
+		msgbox output,16,"OASIS LOYALTY Integration Gateway Service"
+	end if
+end if
+
+Function LogFile(strText)
+	Err.Clear
+	On Error Resume Next
+	outFileName="C:\Aristocrat.OasisLoyalty.Logs\Oasis Loyalty Doorman Service\DoormanServiceInstaller.log"
+	Set objFSO = CreateObject("Scripting.FileSystemObject")
+	logPath="C:\Aristocrat.Oasis.Logs"
+	If Not objFSO.FolderExists(logPath) Then 
+		objFSO.CreateFolder(logPath) 
+	end if
+	Set objTextFile = objFSO.OpenTextFile(outFileName, 8, True)
+	objTextFile.WriteLine(Day(Now) &amp; "-" &amp; Month(Now) &amp; "-" &amp; Year(Now) &amp; " " &amp; Hour(Now) &amp; ":" &amp; Minute(Now) &amp; ":" &amp; Second(Now) &amp; "  " &amp; strText)
+	objTextFile.Close
+End Function</td><td/><td/></row>
 		<row><td>CheckFileBeatInstalled</td><td>38</td><td/><td>Err.clear
 On error resume next
 
@@ -1137,6 +1246,80 @@ Session.Property("ApplicationName") = AppName
 		<row><td>EnableExistingLogType</td><td>1</td><td>SetLogTypeOnUninstall8.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>EnableLogType</td><td>1</td><td>SetLogTypeOnUninstall9.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C REN "[INSTALLDIR_MODIFIED]\[ApplicationName].exe.config" "Web.config" &amp; %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]" &amp; REN "[INSTALLDIR_MODIFIED]\Web.config" "[ApplicationName].exe.config"</td><td>0</td><td/></row>
+		<row><td>GetCertificate</td><td>38</td><td/><td>'Get Existing Installed Certificate
+Err.Clear
+On error resume next
+LogFile "##Getting Existing Certificate"
+Dim objView 
+Dim objRecord
+Dim lngOrder
+Dim dictObj 
+
+Dim objStdOut
+Dim strLine
+Dim hashString
+Dim certiCommand
+Dim certName
+Dim Counter
+Dim lastCertName
+
+Set certDict = CreateObject("Scripting.Dictionary")
+certiCommand = "certutil -store Root"
+Set objStdOut = CreateObject("WScript.Shell").Exec(certiCommand).StdOut
+LogFile certiCommand
+
+while not objStdOut.AtEndOfStream
+	strLine = objStdOut.ReadLine
+
+	if InStr(strLine, "Subject: CN") &gt; 0 then 
+		certName = trim(split(strLine, "=")(1))	
+		certDict.Add certName, ""
+		lastCertName = certName
+	end if	
+	
+	if InStr(strLine, "(sha1)") &gt; 0 then
+		hashString = trim(split(strLine, ":")(1))
+		hashString= Replace(hashString," ","") 
+		certDict(lastCertName) = hashString
+	end if		
+wend
+
+lngOrder = 1
+
+Set objView = Session.Database.OpenView("Select * from ComboBox WHERE ComboBox.Property='CERTIFICATE_LIST'")
+objView.Execute
+
+Set oRecord = objView.Fetch 
+If oRecord Is Nothing then
+    For Each objKey In certDict
+       Set objRecord = Session.Installer.CreateRecord(4) 
+	   objRecord.StringData(1) = "CERTIFICATE_LIST" ' property name 
+	   objRecord.IntegerData(2) = lngOrder ' order 
+	   objRecord.StringData(3) = CStr(objKey) &amp; ":" &amp; CStr(certDict(objKey))
+	   objRecord.StringData(4) = CStr(objKey)
+	   LogFile "Adding " &amp;	lngOrder &amp; "  " &amp; CStr(objKey) &amp; ":" &amp; CStr(certDict(objKey)) &amp; " to the Certificate list." 	 
+	   'now add the record to the table 
+	   objView.Modify 7, objRecord ' (7 = msiViewModifyInsertTemporary) 
+	   lngOrder = lngOrder + 1
+    Next 
+End if
+objView.Close
+Set objView = Nothing
+
+
+Function LogFile(strText)
+Err.Clear
+On Error Resume Next
+outFileName="C:\Aristocrat.OasisLoyalty.Logs\Oasis Loyalty Doorman Service\DoormanServiceInstaller.log"
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+logPath="C:\Aristocrat.Oasis.Logs"
+If Not objFSO.FolderExists(logPath) Then 
+	objFSO.CreateFolder(logPath) 
+end if
+Set objTextFile = objFSO.OpenTextFile(outFileName, 8, True)
+objTextFile.WriteLine(Day(Now) &amp; "-" &amp; Month(Now) &amp; "-" &amp; Year(Now) &amp; " " &amp; Hour(Now) &amp; ":" &amp; Minute(Now) &amp; ":" &amp; Second(Now) &amp; "  " &amp; strText)
+objTextFile.Close
+End Function</td><td/><td/></row>
 		<row><td>GetLogStashHostName</td><td>1</td><td>GetLogStashHostName.clr</td><td/><td/><td/></row>
 		<row><td>GetProductListforEnabled</td><td>1</td><td>SetLogTypeOnUninstall5.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
@@ -1161,9 +1344,75 @@ Dim dteWait
 dteWait = DateAdd("s", 30, Now())
 Do Until (Now() &gt; dteWait)
 Loop</td><td/><td/></row>
+		<row><td>ModifyConnectionString</td><td>38</td><td/><td>'Script Purpose : Modify appsettings.json for connection string 
+
+Err.Clear
+On error resume next
+
+Dim strFileName
+Dim securitymode
+
+strFileName = Session.Property("INSTALLDIR") &amp; "App.Config"
+
+dataSource = Session.Property("DATA_SOURCE")
+
+if InStr(InStr(dataSource,"\")) &lt;&gt; "0" then
+
+'dataSource = Replace(dataSource,"\","\\")
+
+end if
+
+initialCatalog = Session.Property("INITIAL_CATALOG")
+
+Dim objFSO
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+
+Dim objFile
+Set objFile = objFSO.OpenTextFile(strFileName, 1)
+
+strText = objFile.ReadAll
+objFile.Close
+
+'if Session.Property("AUTHENTICATIONTYPE")="1" then
+	'connectionString = "Data Source=" &amp; dataSource &amp; ";Initial Catalog=" &amp; initialCatalog &amp; ";trusted_connection=yes"
+	
+'else
+	'connectionString = "Data Source=" &amp; dataSource &amp; ";Initial Catalog=" &amp; initialCatalog &amp; ";User ID="&amp;Session.Property("SQL_AUTH_USER_NAME")&amp;";Password="&amp;Session.Property("SQL_AUTH_PASSWORD") 
+'end if
+                                
+'strUpdatedText=Replace(strText,"Data Source=**DBSERVER**;Initial Catalog=**DBNAME**;User ID=**DBUSER**;Password=**DBPASSWORD**",connectionString)
+
+
+If Session.Property("IS_CERTI_VALID") = "True" Then
+	securitymode="Transport"  
+	mexHttpBinding_NAME="mexHttpsBinding"
+Else
+	securitymode="None"
+	mexHttpBinding_NAME="mexHttpBinding"     
+End If 
+strUpdatedText=Replace(strText,"**SECURITY_MODE**", securitymode)
+strUpdatedText=Replace(strUpdatedText,"**mexHttpBinding_NAME**", mexHttpBinding_NAME)
+
+Set objFile = objFSO.OpenTextFile(strFileName, 2)
+objFile.Write strUpdatedText
+objFile.Close
+
+Set objFile = nothing
+Set objFSO = nothing
+</td><td/><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
 		<row><td>SetLogTypeOnUninstall</td><td>1</td><td>GetLogStashHostName2.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.GetHostNameForLogStash(...)</td><td/><td/></row>
+		<row><td>SetTransport</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+if Session.Property("TRANSPORT") = 1 then 
+   Session.Property("EDIT_PROTOCOL") = "http"
+
+else
+    Session.Property("EDIT_PROTOCOL") = "https"
+		
+end if</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
 		<row><td>SplitHostname</td><td>38</td><td/><td>Err.clear
 On error resume next
@@ -1210,6 +1459,23 @@ IF Session.Property("LOGSTASH_HOSTNAME") &lt;&gt; "**hostname**" then
 end if
 
 </td><td/><td/></row>
+		<row><td>ValidateCertificate</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+IsValid = True
+
+certificate = Split(Session.Property("CERTIFICATE_LIST"), ":")
+resString = certificate(1)  
+If Len(resString) = 0 Then
+  displayMessage = "Please select existing certificate from Dropdown."                            
+  IsValid = False
+End If
+If IsValid = True Then
+	Session.Property("IS_CERTI_VALID") = "True"             
+Else
+	Session.Property("IS_CERTI_VALID") = "False"  
+    MsgBox displayMessage
+End If</td><td/><td/></row>
 		<row><td>setAllUsersProfile2K</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%ALLUSERSPROFILE]</td><td/><td/></row>
 		<row><td>setUserProfileNT</td><td>51</td><td>USERPROFILE</td><td>[%USERPROFILE]</td><td/><td/></row>
 	</table>
@@ -1232,7 +1498,7 @@ end if
 		<row><td>AdminChangeFolder</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Tail</td><td>OK</td><td>Cancel</td><td>Install Point Browse</td><td/><td>0</td><td/></row>
 		<row><td>AdminNetworkLocation</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Network Location</td><td/><td>0</td><td/></row>
 		<row><td>AdminWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Administration Welcome</td><td/><td>0</td><td/></row>
-		<row><td>ApplicationConfiguration</td><td>50</td><td>50</td><td>373</td><td>307</td><td>3</td><td>##ID_STRING2##</td><td>Text1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
+		<row><td>ApplicationConfiguration</td><td>50</td><td>50</td><td>373</td><td>307</td><td>3</td><td>##ID_STRING2##</td><td>Edit1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>CancelSetup</td><td>50</td><td>50</td><td>260</td><td>85</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>No</td><td>No</td><td>No</td><td>Cancel</td><td/><td>0</td><td/></row>
 		<row><td>ConfigureElasticSearch</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING2054##</td><td>Text7</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>CustomSetup</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Tree</td><td>Next</td><td>Cancel</td><td>Custom Selection</td><td/><td>0</td><td/></row>
@@ -1253,6 +1519,7 @@ end if
 		<row><td>PatchWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS__IsPatchDlg_PatchWizard##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Patch Panel</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToInstall</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Ready to Install</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToRemove</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>RemoveNow</td><td>RemoveNow</td><td>Cancel</td><td>Verify Remove</td><td/><td>0</td><td/></row>
+		<row><td>SelectTransport</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING2055##</td><td>RadioButtonGroup1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteError</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Finish</td><td>Finish</td><td>Finish</td><td>Fatal Error</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteSuccess</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Exit</td><td/><td>0</td><td/></row>
 		<row><td>SetupError</td><td>50</td><td>50</td><td>270</td><td>110</td><td>65543</td><td>##IDS__IsErrorDlg_InstallerInfo##</td><td>ErrorText</td><td>O</td><td>C</td><td>Error</td><td/><td>0</td><td/></row>
@@ -5187,6 +5454,7 @@ end if
 		<row><td>ID_STRING2052</td><td>1033</td><td>Required .Net Framework (4.6.2) is not installed. Please install and retry.</td><td>0</td><td/><td>-89715316</td></row>
 		<row><td>ID_STRING2053</td><td>1033</td><td>NewFeature1</td><td>0</td><td/><td>1420414419</td></row>
 		<row><td>ID_STRING2054</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>-198546672</td></row>
+		<row><td>ID_STRING2055</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>-592802770</td></row>
 		<row><td>ID_STRING206</td><td>1033</td><td/><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING207</td><td>1033</td><td>tracingEnabled</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING208</td><td>1033</td><td>true</td><td>0</td><td/><td>1118129802</td></row>
@@ -6108,7 +6376,14 @@ end if
 		<row><td>NEW_STRING43</td><td>1033</td><td/><td>0</td><td/><td>-198513904</td></row>
 		<row><td>NEW_STRING44</td><td>1033</td><td>{&amp;TahomaBold8}Note: Hostname and port can be modified manually from filebeat.yml</td><td>0</td><td/><td>-198513904</td></row>
 		<row><td>NEW_STRING45</td><td>1033</td><td>{&amp;Tahoma8}Filebeat.yml path: C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml </td><td>0</td><td/><td>-198513904</td></row>
+		<row><td>NEW_STRING46</td><td>1033</td><td>Domain service port|</td><td>0</td><td/><td>-592803218</td></row>
+		<row><td>NEW_STRING47</td><td>1033</td><td>Service Port</td><td>0</td><td/><td>-592780690</td></row>
+		<row><td>NEW_STRING48</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>-592825266</td></row>
+		<row><td>NEW_STRING49</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>-592825266</td></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
+		<row><td>NEW_STRING50</td><td>1033</td><td>Http</td><td>0</td><td/><td>-592825266</td></row>
+		<row><td>NEW_STRING51</td><td>1033</td><td>Https</td><td>0</td><td/><td>-592825266</td></row>
+		<row><td>NEW_STRING52</td><td>1033</td><td>Certificate</td><td>0</td><td/><td>-592786162</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING8</td><td>1033</td><td>Loyalty DB Server</td><td>0</td><td/><td>1017500335</td></row>
@@ -6775,9 +7050,10 @@ end if
 		<col def="I4">ISAttributes</col>
 		<row><td>AllocateRegistrySpace</td><td>NOT Installed</td><td>1550</td><td>AllocateRegistrySpace</td><td/></row>
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
+		<row><td>BindCertificate</td><td>TRANSPORT=2 AND NOT REMOVE</td><td>6612</td><td/><td/></row>
 		<row><td>BindImage</td><td/><td>4300</td><td>BindImage</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
-		<row><td>CheckFileBeatInstalled</td><td>REMOVE="ALL"</td><td>1502</td><td/><td/></row>
+		<row><td>CheckFileBeatInstalled</td><td>REMOVE="ALL"</td><td>1503</td><td/><td/></row>
 		<row><td>CheckLogTypeExist</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
 		<row><td>CopyFileBeatymlfile</td><td>IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>6605</td><td/><td/></row>
 		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6609</td><td/><td/></row>
@@ -6797,13 +7073,13 @@ end if
 		<row><td>ISSearchReplaceCosting</td><td/><td>1500</td><td/><td/></row>
 		<row><td>ISSearchReplaceFinalize</td><td/><td>6611</td><td/><td/></row>
 		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
-		<row><td>ISSearchReplaceRollback</td><td/><td>1503</td><td/><td/></row>
+		<row><td>ISSearchReplaceRollback</td><td/><td>1504</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
-		<row><td>ISSetupFilesCleanup</td><td/><td>6612</td><td/><td/></row>
+		<row><td>ISSetupFilesCleanup</td><td/><td>6613</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
-		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
+		<row><td>InstallInitialize</td><td/><td>1502</td><td>InstallInitialize</td><td/></row>
 		<row><td>InstallODBC</td><td/><td>5400</td><td>InstallODBC</td><td/></row>
 		<row><td>InstallServices</td><td>VersionNT</td><td>5800</td><td>InstallServices</td><td/></row>
 		<row><td>InstallValidate</td><td/><td>1400</td><td>InstallValidate</td><td/></row>
@@ -7210,8 +7486,10 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>AgreeToLicense</td><td>No</td><td/></row>
 		<row><td>ApplicationName</td><td/><td/></row>
 		<row><td>ApplicationUsers</td><td>AllUsers</td><td/></row>
+		<row><td>CERTIFICATE_LIST</td><td/><td/></row>
 		<row><td>CMD_PATH</td><td>C:\Windows\System32\cmd.exe</td><td/></row>
 		<row><td>CORP_PROP</td><td/><td/></row>
+		<row><td>CORP_PROP1</td><td/><td/></row>
 		<row><td>DOTNETVERSIONCHECK</td><td/><td/></row>
 		<row><td>DWUSINTERVAL</td><td>30</td><td/></row>
 		<row><td>DWUSLINK</td><td>CE5C205FBE6B80DF89ACB78FC9DB978FFEFC808FCE1BF7E8CEAB809F9E5CC7C8AE7CF0F889AC</td><td/></row>
@@ -7292,7 +7570,11 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty24</td><td>0</td><td/></row>
 		<row><td>NewProperty25</td><td>0</td><td/></row>
 		<row><td>NewProperty26</td><td>0</td><td/></row>
+		<row><td>NewProperty27</td><td>0</td><td/></row>
+		<row><td>NewProperty28</td><td>0</td><td/></row>
+		<row><td>NewProperty29</td><td>0</td><td/></row>
 		<row><td>NewProperty3</td><td>0</td><td/></row>
+		<row><td>NewProperty30</td><td>0</td><td/></row>
 		<row><td>NewProperty4</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
 		<row><td>NewProperty6</td><td>0</td><td/></row>
@@ -7336,8 +7618,10 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_SERVICE_USER;EDIT_SERVICE_PASSWORD;NEW_DIRECTORY1;DOTNETVERSIONCHECK;CORP_PROP;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT</td><td/></row>
+		<row><td>SVC_PORT</td><td/><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_SERVICE_USER;EDIT_SERVICE_PASSWORD;NEW_DIRECTORY1;DOTNETVERSIONCHECK;CORP_PROP;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;SVC_PORT;TRANSPORT;CERTIFICATE_LIST</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{56AB9D77-9AC4-406F-88D5-5BDEE3C8E641}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
 		<row><td>_IsSetupTypeMin</td><td>Typical</td><td/></row>
@@ -7368,6 +7652,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ApplicationUsers</td><td>2</td><td>OnlyCurrentUser</td><td>1</td><td>23</td><td>290</td><td>14</td><td>##IDS__IsRegisterUserDlg_OnlyMe##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>40</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING50##</td><td/><td>0</td></row>
+		<row><td>TRANSPORT</td><td>2</td><td>2</td><td>40</td><td>67</td><td>172</td><td>22</td><td>##NEW_STRING51##</td><td/><td>0</td></row>
 		<row><td>_IsMaintenance</td><td>1</td><td>Change</td><td>0</td><td>0</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Modify##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>2</td><td>Reinstall</td><td>0</td><td>60</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Repair##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>3</td><td>Remove</td><td>0</td><td>120</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Remove##</td><td/><td/></row>
