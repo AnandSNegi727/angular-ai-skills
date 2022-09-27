@@ -441,7 +441,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="properties">The properties.</param>
         /// <returns></returns>
         [OperationContract]
-        bool SyncPlayer(String universalPlayerID, List<propertyIdDet> properties);
+        bool SyncPlayer(String universalPlayerID, List<propertyIdDet> properties, long userId);
 
         /// <summary>
         /// Synchronizes the player after update.
