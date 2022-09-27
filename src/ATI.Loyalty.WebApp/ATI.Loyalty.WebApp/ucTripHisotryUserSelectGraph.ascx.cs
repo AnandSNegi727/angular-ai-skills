@@ -147,19 +147,6 @@ namespace ATI.Loyalty.WebApp
 
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
 
-        private TimeZoneInfo LocalZone
-        {
-            get
-            {
-                TimeZoneInfo localZone = null;
-                if (base.Session["TimeZone"] != null)
-                {
-                    localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session["TimeZone"].ToString());
-                }
-                return localZone;
-            }
-        }
-
         public bool IsDisplayPlayerTripHistory => _playerTripDetails != null && _playerTripDetails.Any();
 
         GroupPermissionInfo objGroupPermission;
@@ -174,16 +161,7 @@ namespace ATI.Loyalty.WebApp
             {
                 objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
             }
-
-            if (_tripDetailedViewConfiguration == null)
-            {
-                _tripDetailedViewConfiguration = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true, SessionUserId);
-            }
-
-            if (_allDataPoints == null || _allDataPoints.Count == 0)
-            {
-                _allDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
-            }
+            InitializeConfiguration();
 
             bool isNavigation = false;
             if (!string.IsNullOrEmpty(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]))
@@ -215,22 +193,49 @@ namespace ATI.Loyalty.WebApp
             CheckBreakDownDataPointEnabled();
         }
 
+        private void InitializeConfiguration()
+        {
+            try
+            {
+                if (_tripDetailedViewConfiguration == null)
+                {
+                    _tripDetailedViewConfiguration = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true, SessionUserId);
+                }
+
+                if (_allDataPoints == null || _allDataPoints.Count == 0)
+                {
+                    _allDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
         /// <summary>
         /// Binds the date range.
         /// </summary>
         private void BindDateRange()
         {
-            if (_tripPeriodAttributes == null || _tripPeriodAttributes.Count == 0)
+            try
             {
-                _tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
-            }
+                if (_tripPeriodAttributes == null || _tripPeriodAttributes.Count == 0)
+                {
+                    _tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
+                }
 
-            if (_tripPeriodAttributes != null && _tripPeriodAttributes.Count >= 0)
+                if (_tripPeriodAttributes != null && _tripPeriodAttributes.Count >= 0)
+                {
+                    ddldbTripsDateRange.DataSource = _tripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
+                    ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
+                    ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
+                    ddldbTripsDateRange.DataBind();
+                }
+            }
+            catch (Exception ex)
             {
-                ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
-                ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
-                ddldbTripsDateRange.DataSource = _tripPeriodAttributes;
-                ddldbTripsDateRange.DataBind();
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -856,7 +861,7 @@ namespace ATI.Loyalty.WebApp
                 ? $" {string.Join(", ", properties.Take(3).ToList().Select(p => p.CorpProp))}..."
                 : string.Join(",  ", properties.Select(p => p.CorpProp));
 
-            string propName = string.Join(",", properties.Select(p => p.PropertyName));
+            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));
             return (propCodes, propName);
         }
 
