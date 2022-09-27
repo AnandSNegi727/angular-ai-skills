@@ -36,7 +36,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bindPhoneType(null, _phone.PhoneTypeID);
                 PhoneTypeComboBox.SelectedValue = _phone.PhoneTypeID;
                 txtPhoneNumber.Text = _phone.FormattedPhoneNumber;
-                StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_phone.Active));
+                StatusComboBox.SelectedValue = _phone.ContactStatusTypeID;
                 chkBad.IsChecked = _phone.BadPhone;
                 chkOptin.IsChecked = _phone.OptIn;
                 chkPreferred.IsChecked = _phone.Preferred;
@@ -320,13 +320,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true; 
             List<PlayerPhone> lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
-            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0)
+            if (playerPhoneId > 0 && lstPlayerPhone != null && lstPlayerPhone.Count > 0)
             {
-                lstPlayerPhone = lstPlayerPhone.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerPhone.Count > 0 && (playerPhoneId == 0 || lstPlayerPhone[0].ID != playerPhoneId))
-                { 
+                if (lstPlayerPhone.Any(x => x.ID == playerPhoneId))
+				{
                     result = false;
-                }
+                }                    
             }
             return result;
         }
