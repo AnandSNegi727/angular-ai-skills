@@ -16,7 +16,7 @@ using Ati.Buckets.Models.BO.TripConfiguration;
 using ATI.Loyalty.WebApp.App_Constants;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using CommonShared = ATI.Loyalty.Common.Shared;
-
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -170,7 +170,7 @@ namespace ATI.Loyalty.WebApp
                 List<TripConfigurationSetting> configurationSettings = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.PropertySettingKey)).ToList();
                 foreach (TripConfigurationSetting property in configurationSettings)
                 {
-                    PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(property.SettingValue) };
+                    PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt64(property.SettingValue) };
                     lstOfProperty.Add(propertyIds);
                 }
 
@@ -337,6 +337,7 @@ namespace ATI.Loyalty.WebApp
                 ddlDateRange.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
                 {
+                    periodAttributes = periodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
                     ddlDateRange.DataSource = periodAttributes.OrderBy(p => p.TripPeriodAttributeDisplayName);
                     ddlDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                     ddlDateRange.DataValueField = "TripPeriodAttributeID";
@@ -704,7 +705,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (item.Selected)
                     {
-                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(item.Value) };
+                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt64(item.Value) };
                         selectedPropertyGroups.Add(propertyIds);
                     }
                 }

@@ -15,6 +15,7 @@ using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using System.Web.UI;
 using CommonShared = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -47,6 +48,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
             {
+                tripPeriodAttributes = tripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
                 PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
                 PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
                 PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);

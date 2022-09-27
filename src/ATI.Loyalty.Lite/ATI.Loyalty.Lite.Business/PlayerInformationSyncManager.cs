@@ -10,7 +10,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Threading;
 using BUSINESS.SyncPlayer;
 using HALo.SideCar.Business;
-
+using System.Transactions;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -59,14 +59,13 @@ namespace ATI.Loyalty.Lite.Business
             return data;
         }
 
-        public static bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
+        public static DataSet SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
         {
+            DataSet dsForceUpdate = new DataSet();
             try
             {
                 ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = "Syching player " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
-
                 String propList = String.Empty;
-
                 if (properties.Count > 0)
                 {
                     foreach(var prop in properties)
@@ -78,10 +77,12 @@ namespace ATI.Loyalty.Lite.Business
                     DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerPropSync");
                     db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, universalPlayerID);
                     db.AddInParameter(dbCommand, "@PropertyID", DbType.String, propList);
-
-                    db.ExecuteScalar(dbCommand);
+                    using (TransactionScope scope = new TransactionScope())
+                    {
+                        dsForceUpdate = db.ExecuteDataSet(dbCommand);
+                    }
+                        
                 }
-
                 ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} synched to properties {1}", universalPlayerID, propList), MethodName = "GetPlayerInformationSyncData" });
             }
             catch (Exception ex)
@@ -92,11 +93,11 @@ namespace ATI.Loyalty.Lite.Business
                 objErr.LogMessage = ex.Message;
                 objErr.LogType = "PlayerInformationSyncManager.SyncPlayer";
                 objErr.SourceType = "HALo.SideCar";
-
                 ATILoyaltyLiteDataAccess.LogError(objErr);
             }
-            return true;
+            return dsForceUpdate;
         }
+
 
         public static void SyncPlayerAfterUpdate(long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged,long userId)
         {

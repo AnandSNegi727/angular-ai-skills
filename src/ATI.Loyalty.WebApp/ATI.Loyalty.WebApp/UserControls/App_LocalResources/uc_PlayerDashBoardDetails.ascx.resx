@@ -135,6 +135,15 @@
   <data name="EnrollmentType" xml:space="preserve">
     <value>Enrollment Type:</value>
   </data>
+  <data name="LBL_BALANCES" xml:space="preserve">
+    <value>Balances</value>
+  </data>
+  <data name="LBL_PLAYER" xml:space="preserve">
+    <value>Player</value>
+  </data>
+  <data name="LBL_TRIP_DETAILS" xml:space="preserve">
+    <value>Trip Details</value>
+  </data>
   <data name="MemberSince" xml:space="preserve">
     <value>Member Since:</value>
   </data>

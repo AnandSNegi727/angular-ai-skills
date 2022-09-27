@@ -35,7 +35,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bindEmail(null, _email.EmailTypeID);
                 EmailTypeComboBox.SelectedValue = _email.EmailTypeID;
                 txtEmailAddress.Text = _email.EmailAddress;
-                StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_email.Active)); 
+                StatusComboBox.SelectedValue = _email.ContactStatusTypeID; 
                 chkBad.IsChecked = _email.BadEmail;
                 chkOptin.IsChecked = _email.OptIn;
                 chkPreferred.IsChecked = _email.Preferred;
@@ -291,14 +291,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true;
             List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
-            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+            if (playerEmailId > 0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
             {
-                lstPlayerEmail = lstPlayerEmail.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerEmail.Count > 0 && (playerEmailId == 0 || lstPlayerEmail[0].ID  != playerEmailId))
+                if (lstPlayerEmail.Any(x => x.ID == playerEmailId))
                 {
                     result = false;
                 }
-            }
+            }         
             return result;
         }
     }
