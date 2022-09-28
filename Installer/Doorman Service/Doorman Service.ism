@@ -994,7 +994,6 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>DoAction</td><td>ModifyConnectionString</td><td>1</td><td>4</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>DoAction</td><td>ValidateCertificate</td><td>TRANSPORT=2</td><td>3</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_NUM_INSTANCES = "" OR EDIT_SERVICE_USER = "" OR EDIT_SERVICE_PASSWORD = "" OR EDIT_DB_SERVER = "" OR SVC_PORT=""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>TRANSPORT=1 OR IS_CERTI_VALID="True"</td><td>1</td></row>
@@ -1421,62 +1420,6 @@ Dim dteWait
 dteWait = DateAdd("s", 30, Now())
 Do Until (Now() &gt; dteWait)
 Loop</td><td/><td/></row>
-		<row><td>ModifyConnectionString</td><td>38</td><td/><td>'Script Purpose : Modify appsettings.json for connection string 
-
-Err.Clear
-On error resume next
-
-Dim strFileName
-Dim securitymode
-
-strFileName = Session.Property("INSTALLDIR") &amp; "App.Config"
-
-dataSource = Session.Property("DATA_SOURCE")
-
-if InStr(InStr(dataSource,"\")) &lt;&gt; "0" then
-
-'dataSource = Replace(dataSource,"\","\\")
-
-end if
-
-initialCatalog = Session.Property("INITIAL_CATALOG")
-
-Dim objFSO
-Set objFSO = CreateObject("Scripting.FileSystemObject")
-
-Dim objFile
-Set objFile = objFSO.OpenTextFile(strFileName, 1)
-
-strText = objFile.ReadAll
-objFile.Close
-
-'if Session.Property("AUTHENTICATIONTYPE")="1" then
-	'connectionString = "Data Source=" &amp; dataSource &amp; ";Initial Catalog=" &amp; initialCatalog &amp; ";trusted_connection=yes"
-	
-'else
-	'connectionString = "Data Source=" &amp; dataSource &amp; ";Initial Catalog=" &amp; initialCatalog &amp; ";User ID="&amp;Session.Property("SQL_AUTH_USER_NAME")&amp;";Password="&amp;Session.Property("SQL_AUTH_PASSWORD") 
-'end if
-                                
-'strUpdatedText=Replace(strText,"Data Source=**DBSERVER**;Initial Catalog=**DBNAME**;User ID=**DBUSER**;Password=**DBPASSWORD**",connectionString)
-
-
-If Session.Property("IS_CERTI_VALID") = "True" Then
-	securitymode="Transport"  
-	mexHttpBinding_NAME="mexHttpsBinding"
-Else
-	securitymode="None"
-	mexHttpBinding_NAME="mexHttpBinding"     
-End If 
-strUpdatedText=Replace(strText,"**SECURITY_MODE**", securitymode)
-strUpdatedText=Replace(strUpdatedText,"**mexHttpBinding_NAME**", mexHttpBinding_NAME)
-
-Set objFile = objFSO.OpenTextFile(strFileName, 2)
-objFile.Write strUpdatedText
-objFile.Close
-
-Set objFile = nothing
-Set objFSO = nothing
-</td><td/><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
 		<row><td>SetHostName</td><td>38</td><td/><td>Dim WshNetwork
@@ -1494,11 +1437,15 @@ On error resume next
 
 if Session.Property("TRANSPORT") = 1 then 
    Session.Property("EDIT_PROTOCOL") = "http"
-
+   Session.Property("SECURITYMODE")= "None"
+	Session.Property("MEXBINDINGNAME")="mexHttpBinding"	
 else
     Session.Property("EDIT_PROTOCOL") = "https"
-		
-end if</td><td/><td/></row>
+	Session.Property("SECURITYMODE")= "Transport"  
+   Session.Property("MEXBINDINGNAME")= "mexHttpsBinding"
+end if
+
+	 </td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
 		<row><td>SplitHostname</td><td>38</td><td/><td>Err.clear
 On error resume next
@@ -3211,6 +3158,8 @@ End If</td><td/><td/></row>
 		<row><td>DBPASSWORD</td><td>ConnectionStringChange</td><td>**DBPASSWORD**</td><td>[EDIT_DB_PASSWORD]</td><td>3</td><td>4</td></row>
 		<row><td>DBSERVER</td><td>ConnectionStringChange</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>3</td><td>1</td></row>
 		<row><td>DBUSER</td><td>ConnectionStringChange</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>3</td><td>3</td></row>
+		<row><td>MEXBINDINGNAME</td><td>ConnectionStringChange</td><td>**mexHttpBinding_NAME**</td><td>[MEXBINDINGNAME]</td><td>1</td><td>7</td></row>
+		<row><td>SECURITYMODE</td><td>ConnectionStringChange</td><td>**SECURITY_MODE**</td><td>[SECURITYMODE]</td><td>1</td><td>6</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -7671,6 +7620,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>LOGSTASHHOSTNAME</td><td/><td/></row>
 		<row><td>LOGSTASH_HOSTNAME</td><td>**hostname**</td><td/></row>
 		<row><td>LOGSTASH_PORT</td><td>5044</td><td/></row>
+		<row><td>MEXBINDINGNAME</td><td/><td/></row>
 		<row><td>MSIFASTINSTALL</td><td>1</td><td/></row>
 		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
 		<row><td>NewProperty1</td><td>0</td><td/></row>
@@ -7739,6 +7689,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RebootYesNo</td><td>Yes</td><td/></row>
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
+		<row><td>SECURITYMODE</td><td/><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
 		<row><td>SVC_PORT</td><td>9917</td><td/></row>
 		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_SERVICE_USER;EDIT_SERVICE_PASSWORD;NEW_DIRECTORY1;DOTNETVERSIONCHECK;CORP_PROP;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;SVC_PORT;TRANSPORT;CERTIFICATE_LIST;IS_SQLSERVER_LIST;IS_SQLSERVER_DATABASE;IS_SQLSERVER_AUTHENTICATION;IS_SQLSERVER_USERNAME;IS_SQLSERVER_SERVER;IS_SQLSERVER_PASSWORD</td><td/></row>
