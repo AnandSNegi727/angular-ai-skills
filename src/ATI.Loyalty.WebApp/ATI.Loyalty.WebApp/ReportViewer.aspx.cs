@@ -548,8 +548,15 @@ namespace ATI.Loyalty.WebApp
         private PlayerEmail GetPlayerPreferredEmail()
         {
             var playerInfo = GetPlayerDetail();
-            ViewState[REPORTPLAYERID] = playerInfo.PlayerId;
-            return EnrollmentDAL.GetEmail(playerInfo.PlayerId, null, isPreferredEmailRequired:true)?.FirstOrDefault();
+            if (playerInfo == null)
+            {
+                return null;
+            }
+            else
+            {
+                ViewState[REPORTPLAYERID] = playerInfo.PlayerId;
+                return EnrollmentDAL.GetEmail(playerInfo.PlayerId, null, isPreferredEmailRequired: true)?.FirstOrDefault();
+            }
         }
 
         private EmailMessage GetEmailMessage(string reportText, string playerEmailId)

@@ -103,6 +103,7 @@ namespace ATI.Loyalty.WebApp
                     ReportFilter(Convert.ToInt64(hdnSelectedProps.Value));
                 }
             }
+            ReportDataNotAvailable.InnerText = String.Empty;
         }
 
         #region[ReportFilter]
@@ -355,12 +356,21 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog("BtnNext_Click", "AdministrationReport", ex.ToString());
                 }
             }
+            
             Page.Validate();
-
-            if(!Page.IsValid)
+            if (!Page.IsValid)
             {
-                ReportDataNotAvailable.InnerText = ((ReportCustomValidator)pnlDynamicFilters.FindControl("reportCustomValidatorId")).CustomErrorMessage;
+                var control = pnlDynamicFilters.FindControl("reportCustomValidatorId");
+                if (control != null && control is ReportCustomValidator)
+                {
+                    var customValidator = (ReportCustomValidator)control;
+                    if (customValidator.ValidationResult)
+                    {
+                        ReportDataNotAvailable.InnerText = customValidator.CustomErrorMessage;
+                    }
+                }
             }
+            
             if (IsValid && Page.IsValid)
             {
 
