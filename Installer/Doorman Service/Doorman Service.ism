@@ -1179,8 +1179,7 @@
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
 		<row><td>BindCertificate</td><td>38</td><td/><td>on error resume next
-ports=Array("5285","5281","5282","5283","5284","8080","4400")
-port=ports(0)
+port=Session.Property("SVC_PORT")
 hashCode=Split(Session.Property("CERTIFICATE_LIST"),":")(1)
 pcode = Session.Property("ProductCode")
 
@@ -1198,8 +1197,7 @@ else
 	
 	
 	outputflag="0"
-	isPortBind="False"
-	For each port in ports	
+	isPortBind="False"	
 		Set objStdOut = CreateObject("WScript.Shell").Exec(certiCommand).StdOut	
 		while not objStdOut.AtEndOfStream
 			strLine = objStdOut.ReadLine
@@ -1244,7 +1242,6 @@ else
 				outputflag=outputflag+1
 			end if
 		end if
-    Next
 	if outputflag&gt;1 then
 		msgbox output,16,"OASIS LOYALTY Integration Gateway Service"
 	end if
