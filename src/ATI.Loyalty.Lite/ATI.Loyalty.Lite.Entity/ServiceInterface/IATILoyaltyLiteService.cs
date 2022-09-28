@@ -3130,5 +3130,11 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage);
+
+        [OperationContract]
+        List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
+
+        [OperationContract]
+        string GenerateNewOCR(long playerId);
     }
 }
