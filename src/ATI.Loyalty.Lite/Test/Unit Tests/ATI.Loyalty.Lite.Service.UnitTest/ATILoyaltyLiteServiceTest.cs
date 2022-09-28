@@ -1996,7 +1996,6 @@ namespace ATI.Loyalty.Test.Lite.Service
             Assert.IsTrue(result.Any());
         }
 
-
         [TestMethod]
         public void Test_GetPlayerCardsByPlayerId_ValidInputs_ValidResult()
         {
@@ -2022,7 +2021,32 @@ namespace ATI.Loyalty.Test.Lite.Service
             var flags = _sideCarService.GetPlayerCardsByPlayerId(1);
 
             // Assert
-            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once);
+            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once); 
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GenerateNewOCR_ValidInputs_ValidResult()
+        {
+            // Arrange
+            _playerBll.Setup(x => x.GenerateNewOCR(It.IsAny<long>())).Verifiable();
+
+            // Act
+            _sideCarService.GenerateNewOCR(1);
+
+            // Assert
+            _playerBll.Verify(x => x.GenerateNewOCR(It.IsAny<long>()), Times.Once);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(InvalidCastException))]
+        public void Test_GenerateNewOCR_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _playerBll.Setup(x => x.GenerateNewOCR(It.IsAny<long>())).Throws(new InvalidCastException());
+
+            // Act
+            _sideCarService.GenerateNewOCR(1);
         }
     }
 }

@@ -3133,5 +3133,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
+
+        [OperationContract]
+        string GenerateNewOCR(long playerId);
     }
 }

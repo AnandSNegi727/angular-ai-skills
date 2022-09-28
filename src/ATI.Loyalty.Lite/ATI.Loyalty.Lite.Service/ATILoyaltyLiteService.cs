@@ -10779,9 +10779,20 @@ namespace ATI.Loyalty.Lite.Service
                     LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
                     SourceType = SOURCETYPE
                 };
-                ATILoyaltyLiteDataAccess.LogError(objErr);
+                _dataAccessLayer.LogError(objErr);
             }
             return output;
+        }
+
+        /// <summary>
+        /// Generate Player's New OCR
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public string GenerateNewOCR(long playerId)
+        {
+            return _playerBll.GenerateNewOCR(playerId);
         }
         #endregion
     }
