@@ -85,7 +85,7 @@
         <asp:Label ID="lblParamName" runat="server"></asp:Label>
         <asp:RequiredFieldValidator ID="ReqtxtIds" EnableClientScript="true" runat="server" Display="Dynamic" Enabled="false"
             ControlToValidate="txtIds" CssClass="ErrorMsg"
-            ErrorMessage="*Required"></asp:RequiredFieldValidator>
+            ErrorMessage="<%$Resources:RequiredTextBoxErrorMessage %>"></asp:RequiredFieldValidator>
         <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" Display="Dynamic" ForeColor="Red" ControlToValidate="txtIds"
             ValidationExpression="<%$Resources:RegExAlphaNumeric %>" ErrorMessage="<%$Resources:EnterValidCharacters %>" />
         <asp:TextBox ID="txtIds" CssClass="form-control form-control-sm form-control-sm-width" Visible="false" runat="server"  onkeypress="return allowOnlyAlphaNumeric(this,event)" ToolTip="<%$Resources:ToolTipCommaSeparated %>"></asp:TextBox>
