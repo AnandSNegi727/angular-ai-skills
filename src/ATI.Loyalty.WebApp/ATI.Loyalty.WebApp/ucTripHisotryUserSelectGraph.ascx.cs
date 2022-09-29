@@ -1212,7 +1212,7 @@ namespace ATI.Loyalty.WebApp
         {
             DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
             DateTime tripEndDate = currentPropertyDateTime;
-            DateTime startDate;
+            DateTime startDate = currentPropertyDateTime;
             switch (periodAttribute)
             {
                 case AppConstants.LastTripPeriodAttribute:
@@ -1221,7 +1221,8 @@ namespace ATI.Loyalty.WebApp
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-dynamicValue);
+                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue)).AddDays(AppConstants.NumericOne - startDate.Day);
+                    tripEndDate = startDate.AddMonths(Convert.ToInt32(dynamicValue)).AddDays(-AppConstants.NumericOne);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-dynamicValue);

@@ -61,6 +61,7 @@
     .txtTripPeriodValue {
         padding: 0.25rem 0.25rem !important;
     }
+
     .table td, .table th {
         padding-left: 0.1rem !important;
         padding-right: 0.1rem !important;
@@ -205,7 +206,7 @@
                                                     if (buckets.CompRedeemed < 0)
                                                     {%>
                                         <tr>
-                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"> <%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Redeemed")%> </td>
+                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"><%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Redeemed")%> </td>
                                             <td style="color: red"><%: GetFormatedString(buckets.CurrencySymbol, buckets.CompRedeemed) %></td>
                                         </tr>
                                         <%}
@@ -535,6 +536,8 @@
                                                 <%else if (buckets.BucketCategory.Equals("Points", StringComparison.InvariantCultureIgnoreCase))
                                                     {%>
 
+                                                <% if (buckets.PointEarned != 0)
+                                                {%>
                                                 <% if (buckets.PointEarned < 0)
                                                     { %>
                                                 <div class="row">
@@ -561,6 +564,7 @@
 
                                                 <% }%>
 
+                                                <%} %>
                                                 <% }%>
 
                                                 <%
@@ -754,7 +758,7 @@
                                 </div>
                                 <%} %>
                             </div>
-                            <div class="card-footer text-right" id="dvPaging" runat="server" visible="true" >
+                            <div class="card-footer text-right" id="dvPaging" runat="server" visible="true">
                                 <div class="btn-group btn-group-toggle" data-toggle="buttons">
                                     <label id="lblFrstTrp" runat="server" class="btn paging-active paging-btn">
                                         <asp:LinkButton ID="btnFirstTrp" runat="server" AutoPostBack="true" OnClick="btnFirstTrp_Click" Text="<%$Resources:FIRST %>"></asp:LinkButton>
