@@ -5518,7 +5518,6 @@ End If</td><td/><td/></row>
 		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6610</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
-		<row><td>GetCertificate</td><td>NOT REMOVE</td><td>5</td><td/><td/></row>
 		<row><td>GetProductListforEnabled</td><td>NOT REMOVE</td><td>6603</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
 		<row><td>ISSearchReplaceCosting</td><td/><td>1500</td><td/><td/></row>
@@ -5571,6 +5570,7 @@ End If</td><td/><td/></row>
 		<row><td>SelfUnregModules</td><td/><td>2200</td><td>SelfUnregModules</td><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td/><td>1100</td><td>SetARPINSTALLLOCATION</td><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>VersionNT = 400</td><td>970</td><td/><td/></row>
+		<row><td>SetHostName</td><td>NOT REMOVE</td><td>5</td><td/><td/></row>
 		<row><td>SetLogTypeOnUninstall</td><td>REMOVE="ALL"</td><td>6601</td><td/><td/></row>
 		<row><td>SetODBCFolders</td><td/><td>1200</td><td>SetODBCFolders</td><td/></row>
 		<row><td>StartFileBeatService</td><td>(IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False") OR FILEBEATALREADYINSTALLED="True"</td><td>6608</td><td/><td/></row>
