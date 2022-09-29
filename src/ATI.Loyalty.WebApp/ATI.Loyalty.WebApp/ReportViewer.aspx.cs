@@ -16,15 +16,11 @@ using System.Configuration;
 using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Models.Messages.Request;
-using System.Drawing;
 using Ati.Buckets.Models.TVParameters;
 using BUSINESS.Manager;
 using System.Collections.Generic;
 using System.Globalization;
-using ATI.Loyalty.Common.Shared.BusinessObjects.Retail;
-using PlayerInfoService;
 using PlayerInfo = ATI.Loyalty.WebApp.Entity.PlayerInfo;
-using System.Runtime.InteropServices.WindowsRuntime;
 
 namespace ATI.Loyalty.WebApp
 {
