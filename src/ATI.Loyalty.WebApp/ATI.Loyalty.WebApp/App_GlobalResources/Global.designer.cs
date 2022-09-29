@@ -871,7 +871,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Report Data not available..
+        ///   Looks up a localized string similar to Report couldn&apos;t be launched, Please contact IT..
         /// </summary>
         internal static string ReportDataNotAvailable {
             get {
