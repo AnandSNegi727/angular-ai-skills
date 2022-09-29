@@ -25,7 +25,8 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters.Validator
         public Dictionary<string, IReportUserControl> ControlsListToValidate { get; set; }
         public ReportCommandJsonModel CommandJsonModel{ get; set; }
         public long DefaultPropertyId { get; set; }
-        
+        public bool ValidationResult  { get; set; }
+
         protected override bool EvaluateIsValid()
         {
             IDictionary<string, object> parametersForSP = new Dictionary<string, object>();            
@@ -44,7 +45,8 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters.Validator
             }
             CommandJsonModel.Param = parametersForSP;
             var validationResultObject=ReportFilterCommandFactory.GetInstance(CommandJsonModel).Execute(WebAppPageHelper.GetPropertyDateTime(DefaultPropertyId));
-            Boolean.TryParse(validationResultObject?.ToString(), out bool validationResult);
+            Boolean.TryParse(validationResultObject?.ToString(), out bool validationResult);            
+            ValidationResult = validationResult;
             return !validationResult;
             
         }       

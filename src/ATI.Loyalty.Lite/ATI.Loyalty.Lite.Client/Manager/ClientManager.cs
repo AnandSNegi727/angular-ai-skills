@@ -11250,6 +11250,14 @@ namespace ATI.Loyalty.Lite.Client.Manager
         {
             return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
         }
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            return ATILoyaltyLiteService.GetPlayerCardsByPlayerId(playerId);
+        }
+        public string GenerateNewOCR(long playerId)
+        {
+            return ATILoyaltyLiteService.GenerateNewOCR(playerId);
+        }
     }
 
     /// <summary>

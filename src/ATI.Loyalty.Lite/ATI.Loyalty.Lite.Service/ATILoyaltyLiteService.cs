@@ -10756,6 +10756,44 @@ namespace ATI.Loyalty.Lite.Service
             return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
         }
 
+        /// <summary>
+        /// Get Player Cards By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            var output = new List<UC_PL_Card>();
+            try
+            {
+                output = _dataAccessLayer.GetPlayerCardsByPlayerId(playerId);
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return output;
+        }
+
+        /// <summary>
+        /// Generate Player's New OCR
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public string GenerateNewOCR(long playerId)
+        {
+            return _playerBll.GenerateNewOCR(playerId);
+        }
         #endregion
     }
 }
