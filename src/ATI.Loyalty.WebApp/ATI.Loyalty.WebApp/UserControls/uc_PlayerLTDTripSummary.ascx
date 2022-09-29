@@ -223,6 +223,8 @@
 
                                         <%else if (buckets.BucketCategory.Equals("Points", StringComparison.InvariantCultureIgnoreCase))
                                             {%>
+                                        <% if (buckets.PointEarned !=0) { %>
+
                                         <%if (buckets.PointEarned < 0)
                                             {%>
                                         <tr>
@@ -232,7 +234,6 @@
                                         <%}
                                             else
                                             {   %>
-
                                         <tr>
                                             <td title="<%: buckets.BucketViewDisplayName + " Earned" %>" class="nv-link"><%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Earned")%></td>
                                             <td><%: (buckets.CurrencySymbol + buckets.PointEarned).ToString() %></td>
@@ -240,9 +241,10 @@
                                         <%  }
                                         %>
                                         <% } %>
+                                        <%} %>
+
                                         <% }
                                         %>
-
 
                                         <%-- Seeded Bucket Universal Promo --%>
                                         <%if (Regex.IsMatch(_totalTripDetails.PromoAdjusted, GlobalConstants.INSIDE_PARENTHESIS_REGEX))
