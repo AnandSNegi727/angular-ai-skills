@@ -1,3 +1,4 @@
+using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
@@ -429,5 +430,12 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="playerId"></param>
         /// <returns></returns>
         List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
+
+        /// <summary>
+        /// Get All Player Card Seeds By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
     }
 }

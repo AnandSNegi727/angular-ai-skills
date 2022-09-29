@@ -11,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -166,11 +167,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void PrintPlayerCard(int count)
         {
             //Generating OCR when MaxCardEnabled and printing 1st card or reissuing card
-            if (IsMaxCardEnabled && (ReIssue== "R" || ActiveCardCount == 0))
+            if (IsMaxCardEnabled)
             {
-                _clientManager.GenerateNewOCR(ClientManager.AccountDetails.PlayerId);
+                string playerOCR = string.Empty;
+                if (ActiveCardCount == 0)
+                {
+                    var lstPlayerCardSeeds = _clientManager.PlayerCardSeedsGetAll(ClientManager.AccountDetails.PlayerId);
+                    if (!lstPlayerCardSeeds.IsNullOrEmpty())
+                    {
+                        playerOCR = lstPlayerCardSeeds.Where(x => x.Active).FirstOrDefault()?.OCRNumber;
+                    }
+                }
+                if (ReIssue == "R" || (ActiveCardCount == 0 && string.IsNullOrEmpty(playerOCR)))
+                {
+                    _clientManager.GenerateNewOCR(ClientManager.AccountDetails.PlayerId);
+                }
             }
-
             Application.Current.Dispatcher.BeginInvoke(
                     DispatcherPriority.Background,
                     new Action(() =>
@@ -382,7 +394,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (NumberofPrintTextBox.Text == "" || NumberofPrintTextBox.Text == "0")
             {
-                ErrorMessageLabel.Text = $"Enter the number of cards to {(ReIssue == "R"? "reissue" : "print")}";
+                ErrorMessageLabel.Text = $"Enter the number of cards to {(ReIssue == "R" ? "reissue" : "print")}";
                 PrintButton.IsEnabled = false;
             }
             else if (MaxCardCount > 0 && Convert.ToInt32(NumberofPrintTextBox.Text) > MaxCardCount)
@@ -392,7 +404,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else if (ReIssue == string.Empty && MaxCardCount > 0 && Convert.ToInt32(NumberofPrintTextBox.Text) > (MaxCardCount - ActiveCardCount))
             {
-                ErrorMessageLabel.Text = $"Please use the reissue button if you want to print cards more than {MaxCardCount - ActiveCardCount}";
+                int remainingCount = MaxCardCount - ActiveCardCount;
+                if (remainingCount == 0)
+                {
+                    ErrorMessageLabel.Text = $"Please use the reissue button as print limit reached";
+                }
+                else
+                {
+                    ErrorMessageLabel.Text = $"Please use the reissue button if you want to print cards more than {remainingCount}";
+                }
                 PrintButton.IsEnabled = false;
             }
             else
