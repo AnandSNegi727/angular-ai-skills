@@ -1,3 +1,4 @@
+using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
@@ -2047,6 +2048,35 @@ namespace ATI.Loyalty.Test.Lite.Service
 
             // Act
             _sideCarService.GenerateNewOCR(1);
+        }
+
+        [TestMethod]
+        public void Test_PlayerCardSeedsGetAll_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<PlayerCardSeeds> playerCardSeeds = new List<PlayerCardSeeds>() { new PlayerCardSeeds() { PlayerID = 3344, CardPrefixID =1, CardSeedValue= "112233445", OCRNumber= "AB061FC95E" } };
+            _dataAccessLayer.Setup(x => x.PlayerCardSeedsGetAll(It.IsAny<long>())).Returns(playerCardSeeds);
+
+            // Act
+            var cards = _sideCarService.PlayerCardSeedsGetAll(3344);
+
+            // Assert
+            Assert.AreEqual(cards, playerCardSeeds);
+            _dataAccessLayer.Verify(x => x.PlayerCardSeedsGetAll(It.IsAny<long>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_PlayerCardSeedsGetAll_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.PlayerCardSeedsGetAll(It.IsAny<long>())).Throws(new InvalidCastException());
+
+            // Act
+            var flags = _sideCarService.PlayerCardSeedsGetAll(1);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.PlayerCardSeedsGetAll(It.IsAny<long>()), Times.Once);
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
     }
 }

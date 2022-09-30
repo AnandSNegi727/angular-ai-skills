@@ -150,6 +150,9 @@
   <data name="PrintingFinishesMessage" xml:space="preserve">
     <value>Please wait while printing finishes.</value>
   </data>
+  <data name="PrintLimitReachedMessage" xml:space="preserve">
+    <value>Please use the reissue button as print limit reached</value>
+  </data>
   <data name="ReissueCard" xml:space="preserve">
     <value>Reissue Card</value>
   </data>

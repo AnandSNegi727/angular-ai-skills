@@ -1,6 +1,7 @@
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.CardPrint;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Earnings;
@@ -10793,6 +10794,34 @@ namespace ATI.Loyalty.Lite.Service
         public string GenerateNewOCR(long playerId)
         {
             return _playerBll.GenerateNewOCR(playerId);
+        }
+
+        /// <summary>
+        /// Get All Player Card Seeds By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            var output = new List<PlayerCardSeeds>();
+            try
+            {
+                output = _dataAccessLayer.PlayerCardSeedsGetAll(playerId);
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return output;
         }
         #endregion
     }

@@ -28,7 +28,7 @@ using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Lite.Entity;
-
+using Ati.Buckets.Models.BO.CardPrint;
 
 namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 {
@@ -3136,5 +3136,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         string GenerateNewOCR(long playerId);
+
+        [OperationContract]
+        List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
     }
 }

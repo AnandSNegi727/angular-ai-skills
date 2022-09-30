@@ -40,8 +40,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-
-
+using Ati.Buckets.Models.BO.CardPrint;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -19402,5 +19401,34 @@ namespace ATI.Loyalty.Lite.Business
             }
             return lstPlayerCards;
         }
+
+
+        /// <summary>
+        /// Get All Player Card Seeds By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            var lstPlayerCardSeeds = new List<PlayerCardSeeds>();
+            try
+            {
+                var pudbdb = new PennUnivDBDB();
+                lstPlayerCardSeeds = pudbdb.PlayerCardSeedsGetAll(playerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstPlayerCardSeeds;
+        }
+
+        
     }
 }
