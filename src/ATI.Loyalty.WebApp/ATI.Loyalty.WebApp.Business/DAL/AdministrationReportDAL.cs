@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
@@ -126,6 +124,27 @@ namespace ATI.Loyalty.WebApp.Business
                 throw ex;
             }
             return ds;
+        }
+        public static DataTable GetCalendarYear()
+        {
+            DataTable dt = new DataTable();
+            DataSet ds;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_RPT_CalendarYear_sel");
+            try
+            {
+                ds = db.ExecuteDataSet(dbCommand);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {                    
+                    dt = ds.Tables[0];                 
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
         }
     }
 

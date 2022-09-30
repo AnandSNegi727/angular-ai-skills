@@ -1315,6 +1315,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VOIDPRIVATEAWARDBATCHUPLOAD") { ObjGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "REDEEMPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "RESERVEPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWCURRENTCALENDERYEARACTIVITYREPORT") { ObjGroupPermissionInfo.VIEWCURRENTCALENDERYEARACTIVITYREPORT = true; }
                     }
                 }
             }
