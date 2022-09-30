@@ -19,10 +19,12 @@ namespace BUSINESS.ReportFilterHelper
 {
     public class ApiCommandExecuter : ICommandExecuter
     {
-        private const string Buckets = "Bucket";
-        private const string Status = "Status";
-        private const string LoginOutCome = "LoginOutCome";
-        private const string RewardRuleStatus = "RewardRuleStatus";
+        private const string BUCKETS = "BUCKET";
+        private const string STATUS = "STATUS";
+        private const string LOGINOUTCOME = "LOGINOUTCOME";
+        private const string REWARDRULESTATUS = "REWARDRULESTATUS";
+        private const string GETCUSTOMCALENDARYEAR = "GETCUSTOMCALENDARYEAR";
+
         SessionInfo SessionInfo;
         ReportCommandJsonModel _reportCommandJson;
         public ApiCommandExecuter(ReportCommandJsonModel reportCommandJsonModel, SessionInfo sessionInfo)
@@ -38,27 +40,47 @@ namespace BUSINESS.ReportFilterHelper
         public object Execute(DateTime currentPropertyDateTime)
         {
             object lstBind = null;
-            if (_reportCommandJson.CommandName.Equals(Buckets, StringComparison.InvariantCultureIgnoreCase))
+            switch(_reportCommandJson.CommandName.ToUpper())
             {
-                List<BucketViewInfo> lstValidBucketViews = BindBuckets(currentPropertyDateTime);
-                lstBind = lstValidBucketViews.OrderBy(x => x.DisplayName); ;
-                lstBind = BindBuckets(currentPropertyDateTime);
-            }
-            if (_reportCommandJson.CommandName.Equals(Status, StringComparison.InvariantCultureIgnoreCase))
-            {
-                lstBind = BindStatus();
-            }
-            if (_reportCommandJson.CommandName.Equals(LoginOutCome, StringComparison.InvariantCultureIgnoreCase))
-            {
-                lstBind = LoginOutcome();
-            }
-            if (_reportCommandJson.CommandName.Equals(RewardRuleStatus, StringComparison.InvariantCultureIgnoreCase))
-            {
-                lstBind = BindRewardRuleStatus();
-            }
-            return lstBind;
+                case BUCKETS:
+                    List<BucketViewInfo> lstValidBucketViews = BindBuckets(currentPropertyDateTime);
+                    lstBind = lstValidBucketViews.OrderBy(x => x.DisplayName);
+                    lstBind = BindBuckets(currentPropertyDateTime);
+                    break;
+                case STATUS:
+                    lstBind = BindStatus();
+                    break;
+                case LOGINOUTCOME:
+                    lstBind = LoginOutcome();
+                    break;
+                case REWARDRULESTATUS:
+                    lstBind = BindRewardRuleStatus();
+                    break;
+                case GETCUSTOMCALENDARYEAR:
+                    lstBind = BindCalendarYear();
+                    break;
 
+            }
+           
+            return lstBind;
         }
+
+        private object BindCalendarYear()
+        {
+            var result=(DataTable)AdministrationReportDAL.GetCalendarYear();
+            if (HttpContext.Current.Session["GROUPPERMISSIONS"] != null)
+            {
+                GroupPermissionInfo _objGroupPermission = (GroupPermissionInfo)HttpContext.Current.Session["GROUPPERMISSIONS"];
+                if (_objGroupPermission.VIEWCURRENTCALENDERYEARACTIVITYREPORT)
+                {
+                    DataRow dr = result.NewRow();
+                    dr["CalenderYear"] = DateTime.Now.Year;
+                    result.Rows.InsertAt(dr, 0);                    
+                }
+            }
+            return result;
+        }
+
         /// <summary>
         /// Binding Possible Reward Rule Status
         /// </summary>
