@@ -131,7 +131,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     DefaultTripsTab("btnPlayerRatings");
                     BindControlsData();
-                    BindAllDataForTripRatings(false, true);
+                    SearchTripsAndTripRatings(false, true);
                     Session[AppConstants.TRIP_SELECTED_TripNumber] = null;
                 }
                 ddlPropertyGroup.SetDropdownTitle(_propertyGroups);
