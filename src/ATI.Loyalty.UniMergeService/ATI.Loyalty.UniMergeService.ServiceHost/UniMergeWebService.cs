@@ -22,6 +22,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using System.Linq;
+using ATI.Loyalty.Models.BO.Flag;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -2206,6 +2207,24 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             return playerFlags;
         }
 
+        public List<PlayerPropertyFlag> GetPlayerFlagAttributes(long playerId, string flagType)
+        {
+            _logger.Info(string.Format("{0} - {1} - Start", this.GetType().Name,  System.Reflection.MethodBase.GetCurrentMethod().Name));
+            _logger.Log(string.Format("{0} Request PlayerID= {1}", System.Reflection.MethodBase.GetCurrentMethod().Name, playerId));
+            var playerFlagAttributes = new List<PlayerPropertyFlag>();
+            try
+            {
+                playerFlagAttributes = _uniMergeServiceDAL.GetPlayerFlagAttributes(playerId, flagType);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+
+            _logger.Log(string.Format("{0} Response {1}", System.Reflection.MethodBase.GetCurrentMethod().Name, ListToString(playerFlagAttributes)));
+            _logger.Info(string.Format("{0} - {1} - End", this.GetType().Name, System.Reflection.MethodBase.GetCurrentMethod().Name));
+            return playerFlagAttributes;
+        }
         #endregion
 
         #region Private Methods
