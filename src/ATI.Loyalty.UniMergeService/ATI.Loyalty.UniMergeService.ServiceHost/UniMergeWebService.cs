@@ -2209,8 +2209,8 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
         public List<PlayerPropertyFlag> GetPlayerFlagAttributes(long playerId, string flagType)
         {
-            _logger.Info("UniMergeWebService - GetPlayerFlagTypes - Start");
-            _logger.Log(string.Format("GetPlayerFlagTypes Request PlayerID= {0}", playerId));
+            _logger.Info(string.Format("{0} - {1} - Start", this.GetType().Name,  System.Reflection.MethodBase.GetCurrentMethod().Name));
+            _logger.Log(string.Format("{0} Request PlayerID= {1}", System.Reflection.MethodBase.GetCurrentMethod().Name, playerId));
             var playerFlagAttributes = new List<PlayerPropertyFlag>();
             try
             {
@@ -2221,8 +2221,8 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
                 _logger.Error(ex.ToString());
             }
 
-            _logger.Log(string.Format("GetPlayerFlagTypes Response {0}", ListToString(playerFlagAttributes)));
-            _logger.Info("UniMergeWebService - GetPlayerFlagTypes - End");
+            _logger.Log(string.Format("{0} Response {1}", System.Reflection.MethodBase.GetCurrentMethod().Name, ListToString(playerFlagAttributes)));
+            _logger.Info(string.Format("{0} - {1} - End", this.GetType().Name, System.Reflection.MethodBase.GetCurrentMethod().Name));
             return playerFlagAttributes;
         }
         #endregion
