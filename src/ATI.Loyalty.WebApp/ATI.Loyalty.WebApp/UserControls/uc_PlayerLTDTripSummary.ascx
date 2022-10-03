@@ -161,7 +161,7 @@
                                             <td class="nv-link">End Date</td>
                                             <td><%: _totalTripDetails.EndDate %></td>
                                         </tr>
-                                        <tr>
+                                        <tr class="displayNone">
                                             <td class="nv-link">Days Played</td>
                                             <td><%: _totalTripDetails.DaysPlayed %></td>
                                         </tr>
@@ -414,7 +414,7 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="row">
+                                                <div class="row displayNone">
                                                     <div class="col-6 col-md-6">
                                                         <span class="text-bold">Days Played</span>
                                                     </div>
