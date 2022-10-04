@@ -129,7 +129,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     ErrorMessageLabel.Text = $"Enter the number of cards to {(ReIssue == "R" ? "reissue" : "print")}";
                 }
-                else if ((IsMaxCardEnabled && ReIssue == "R" && (MessageBox.Show("Older cards will be deactivated after reissuing player card", "Confirmation", MessageBoxButton.OKCancel) == MessageBoxResult.OK)) || ReIssue == string.Empty)
+                else if ((IsMaxCardEnabled && ReIssue == "R" && (MessageBox.Show("Older cards will be deactivated after reissuing player card", "Confirmation", MessageBoxButton.OKCancel) == MessageBoxResult.OK)) 
+                          || ReIssue == string.Empty || !IsMaxCardEnabled)
                 {
                     PrintButton.Visibility = ReissueButton.Visibility = Visibility.Collapsed;
                     PrintPlayerCard(Convert.ToInt32(NumberofPrintTextBox.Text));
@@ -273,6 +274,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
+                        NumberofPrintTextBox.Text = string.Empty;
                         ActiveCardsPanel.Visibility = Visibility.Collapsed;
                         PrintButton.IsEnabled = false;
                         MaxCardCount = _clientManager.CheckPlayerDailyPrintLimit(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, isReIssue);
