@@ -6807,7 +6807,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
 		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_IP;EDIT_PORT;NEW_DIRECTORY1;DOTNETVERSIONCHECK;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
-		<row><td>TRANSPORT</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>TRANSPORTSELECT</td><td/><td/></row>
 		<row><td>UpgradeCode</td><td>{02B29A0A-6BFD-4893-AE04-AAC7D83459E8}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
