@@ -414,14 +414,14 @@
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>106</td><td>175</td><td>229</td><td>15</td><td>7</td><td>EDIT_LOUNGE_SERVICE_URL</td><td/><td>Text1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>106</td><td>175</td><td>229</td><td>15</td><td>7</td><td>EDIT_HOST_NAME</td><td/><td>Text1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>106</td><td>199</td><td>230</td><td>15</td><td>7</td><td>EDIT_PORT</td><td/><td>Edit7</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>106</td><td>75</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_SERVER</td><td/><td>Edit5</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>106</td><td>100</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_NAME</td><td/><td>Edit2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>106</td><td>124</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_USER</td><td/><td>Text6</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit7</td><td>Edit</td><td>106</td><td>149</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>22</td><td>176</td><td>79</td><td>16</td><td>65539</td><td>NewProperty25</td><td>##NEW_STRING35##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>22</td><td>176</td><td>82</td><td>16</td><td>65539</td><td>NewProperty25</td><td>##NEW_STRING35##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>22</td><td>201</td><td>85</td><td>15</td><td>65539</td><td>NewProperty28</td><td>##NEW_STRING40##</td><td>Text9</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>21</td><td>76</td><td>75</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING31##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>21</td><td>101</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING32##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
@@ -6426,7 +6426,7 @@ end if
 		<row><td>NEW_STRING32</td><td>1033</td><td>Loyalty DB Name</td><td>0</td><td/><td>-1809470322</td></row>
 		<row><td>NEW_STRING33</td><td>1033</td><td>Loyalty DB User</td><td>0</td><td/><td>-1809466226</td></row>
 		<row><td>NEW_STRING34</td><td>1033</td><td>Loyalty DB Password</td><td>0</td><td/><td>-1809460082</td></row>
-		<row><td>NEW_STRING35</td><td>1033</td><td>Doorman Serivce URL</td><td>0</td><td/><td>-1809453938</td></row>
+		<row><td>NEW_STRING35</td><td>1033</td><td>Doorman Serivce Host</td><td>0</td><td/><td>623516850</td></row>
 		<row><td>NEW_STRING36</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>623557521</td></row>
 		<row><td>NEW_STRING37</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>623557521</td></row>
 		<row><td>NEW_STRING38</td><td>1033</td><td>Http</td><td>0</td><td/><td>623557521</td></row>
@@ -7659,7 +7659,6 @@ end if
 		<row><td>SelfUnregModules</td><td/><td>2200</td><td>SelfUnregModules</td><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td/><td>1100</td><td>SetARPINSTALLLOCATION</td><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>VersionNT = 400</td><td>970</td><td/><td/></row>
-		<row><td>SetHostName</td><td>NOT REMOVE</td><td>1502</td><td/><td/></row>
 		<row><td>SetODBCFolders</td><td/><td>1200</td><td>SetODBCFolders</td><td/></row>
 		<row><td>StartServices</td><td>VersionNT</td><td>5900</td><td>StartServices</td><td/></row>
 		<row><td>StopServices</td><td>VersionNT</td><td>1900</td><td>StopServices</td><td/></row>
@@ -8043,7 +8042,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_LOUNGE_SERVICE_URL</td><td/><td/></row>
 		<row><td>EDIT_MODE</td><td>Floating</td><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
-		<row><td>EDIT_PORT</td><td/><td/></row>
+		<row><td>EDIT_PORT</td><td>2300</td><td/></row>
 		<row><td>EDIT_PROTOCOL</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_IP</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_NAME</td><td>HA.HALo.SideCar/SideCarService.svc</td><td/></row>
@@ -8145,7 +8144,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SECURITYMODE</td><td/><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;NEW_DIRECTORY1;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_LOUNGE_SERVICE_URL;DOTNETVERSIONCHECK;TRANSPORT;EDIT_PORT</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;NEW_DIRECTORY1;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_HOST_NAME;DOTNETVERSIONCHECK;TRANSPORT;EDIT_PORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{08BC7FE9-5056-49C4-9D31-1F7D79329543}</td><td/></row>
