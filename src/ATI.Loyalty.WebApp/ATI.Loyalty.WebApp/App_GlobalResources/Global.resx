@@ -489,10 +489,7 @@
   </data>
   <data name="ReportDataNotAvailable" xml:space="preserve">
     <value>Report couldn't be launched, Please contact IT.</value>
-  </data>
-  <data name="CrntYearEmailValidationMsg" xml:space="preserve">
-    <value>E-mail for current year report data is not allowed.</value>
-  </data>
+  </data> 
   <data name="ReportEmailAuditMessage" xml:space="preserve">
     <value>Report Generated Successfully and E-mailed to</value>
   </data>

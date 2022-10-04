@@ -313,15 +313,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to E-mail for current year report data is not allowed..
-        /// </summary>
-        internal static string CrntYearEmailValidationMsg {
-            get {
-                return ResourceManager.GetString("CrntYearEmailValidationMsg", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Data saved successfully..
         /// </summary>
         internal static string DataSavedSuccessfully {
