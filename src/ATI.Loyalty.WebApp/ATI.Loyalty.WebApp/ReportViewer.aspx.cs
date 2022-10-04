@@ -120,6 +120,7 @@ namespace ATI.Loyalty.WebApp
         private string ShowTaxFormDetail = string.Empty;
         private string CalYear = string.Empty;
         private string PropertyCorp = string.Empty;
+        private string Reason = string.Empty;
         /// <summary>
         /// The web application version
         /// </summary>
@@ -153,6 +154,7 @@ namespace ATI.Loyalty.WebApp
         private const string EMAILBUTTONCSS = "btn btn-sm btn-info float-right";
         private const string CORPPROPREPORTPARAM = "CorpProp";
         private const string REPORTGENERATIONSUCCESS = "ReportGenerationSuccess";
+        private const string REASON = "Reason";
 
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -427,6 +429,10 @@ namespace ATI.Loyalty.WebApp
             if (Request.QueryString[PROPERTYCORP] != null)
             {
                 PropertyCorp = Request.QueryString[PROPERTYCORP].ToString();
+            }
+            if (Request.QueryString[REASON] != null)
+            {
+                Reason = Request.QueryString[REASON].ToString();
             }
             if (!IsPostBack)
             {               
@@ -998,6 +1004,11 @@ namespace ATI.Loyalty.WebApp
                 if (!string.IsNullOrEmpty(PropertyCorp) && rptParameterInfo[CORPPROPREPORTPARAM] != null)
                 {
                     parameters[i] = new ReportParameter(CORPPROPREPORTPARAM, PropertyCorp, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(Reason) && rptParameterInfo[REASON] != null)
+                {
+                    parameters[i] = new ReportParameter(REASON, Reason, true);
                     i += 1;
                 }
                 try
