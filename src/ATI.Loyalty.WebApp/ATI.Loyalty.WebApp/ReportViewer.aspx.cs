@@ -422,7 +422,7 @@ namespace ATI.Loyalty.WebApp
             }
             if (Request.QueryString[CALYEAR] != null)
             {
-                ViewState[CALYEAR]= CalYear = Request.QueryString[CALYEAR].ToString();
+                CalYear = Request.QueryString[CALYEAR].ToString();
             }
             if (Request.QueryString[PROPERTYCORP] != null)
             {
@@ -469,13 +469,7 @@ namespace ATI.Loyalty.WebApp
         protected void EmailButton_Click(object sender, EventArgs e)
         {
             try
-            {
-                string calYear = Convert.ToString(ViewState[CALYEAR]);
-                if(!string.IsNullOrWhiteSpace(calYear)&& calYear.Contains(DateTime.Now.Year.ToString()))
-                {
-                    ShowPopUp(Globalize(ERRORMESSAGETYPE), Globalize(CRNTYEAREMAILVALIDATIONMSG), MODALPOPUP, ERRORMESSAGETYPE, "EmailForCurrentYear");
-                    return;
-                }
+            {                
                 var playerEmail = GetPlayerPreferredEmail();
                 if (playerEmail is null || string.IsNullOrEmpty(playerEmail.EmailAddress))
                 {
