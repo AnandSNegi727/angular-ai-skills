@@ -288,6 +288,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ExpandableCollapsableTotals(dataSource, e.Row, dataPointName);
                 AlignRatingTypeRows(e.Row, dataPointName);
             }
+            else if (e.Row.RowType == DataControlRowType.Header)
+            {
+                for (int i = 0; i < e.Row.Cells.Count; i++)
+                {
+                    e.Row.Cells[i].Attributes.Add("style", "text-align: right;");
+                    e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Center;
+                    if (i == 2)
+                    {
+                        e.Row.Cells[i].Attributes.Add("style", "text-align: left;");
+                        e.Row.Cells[i].Attributes.Add("style", "width:15%;");
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -404,7 +417,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             else
                             {
-                                gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Left;
+                                gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
                             }
                             gridViewRow.Cells[i].AddCssClass("ratingrowalign");
                         }
@@ -412,6 +425,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                         gridViewRow.AddCssClass("tr_" + DataPointName);
                     }
                 }
+
+                for (int i = 0; i < gridViewRow.Cells.Count; i++)
+                {
+                    if (i != 2)
+                    {
+                        gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
+                    }
+                }
+
             }
             catch (Exception ex)
             {
@@ -636,7 +658,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     var currencySymbol = gridViewRow.Cells[1].Text.IsIn(TripDataPointsConstants.POINTS_EARNED,
                         TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED,
-                        TripDataPointsConstants.POINTS_PRIZE_REDEEMED,
                         TripDataPointsConstants.POINTS_REDEEMED,
                         TripDataPointsConstants.POINTS_REDEEMED_AT_EGM,
                         TripDataPointsConstants.POINTS_TO_PROMO,
@@ -664,6 +685,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         gridViewRow.Cells[i].Text = isTierPoints ? Math.Ceiling(n).ToString() : currencySymbol + FormatUtility.GetFormattedAmount(string.Empty, n, precision);
                     }
+
+                    gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Right;
                 }
             }
             catch (Exception ex)
@@ -981,30 +1004,35 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private string GetColumnHeader(string columnName, string dynamicValue)
         {
-            string columnHeader;
+            string columnHeader = columnName;
+            int value;
             switch (columnName)
             {
                 case AppConstants.LastTripPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Trip";
+                    if (int.TryParse(dynamicValue, out value))
+                    {
+                        columnHeader = value == 1 ? $"Last {dynamicValue} Trip" : $"Last {dynamicValue} Trips";
+                    }
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Month";
+                    if (int.TryParse(dynamicValue, out value))
+                    {
+                        columnHeader = value == 1 ? $"Last {dynamicValue} Month" : $"Last {dynamicValue} Months";
+                    }
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Days";
+                    if (int.TryParse(dynamicValue, out value))
+                    {
+                        columnHeader = value == 1 ? $"Last {dynamicValue} Day" : $"Last {dynamicValue} Days";
+                    }
                     break;
                 case AppConstants.MTD:
-                    columnHeader = columnName;
-                    break;
                 case AppConstants.YTD:
-                    columnHeader = columnName;
-                    break;
                 case AppConstants.LTD:
-                    columnHeader = columnName;
-                    break;
                 case AppConstants.CURRENT_TRIP:
                     columnHeader = columnName;
                     break;
+
                 default:
                     columnHeader = string.Empty;
                     break;
@@ -1026,7 +1054,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue));
+                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue)).AddDays(AppConstants.NumericOne - startDate.Day);
+                    tripEndDate = startDate.AddMonths(Convert.ToInt32(dynamicValue)).AddDays(-AppConstants.NumericOne);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-Convert.ToInt32(dynamicValue));
@@ -1643,8 +1672,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             //Remove universal property from property to display.
             properties.RemoveAll(p => p.PropertyId == AppConstants.UniversalPropertyId);
 
-            string propCode = string.Join(",", properties.Select(p => p.CorpProp));
-            string propName = string.Join(",", properties.Select(p => p.PropertyName));
+            string propCode = string.Join(", ", properties.Select(p => p.CorpProp));
+            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));
             return (propCode, propName);
         }
 

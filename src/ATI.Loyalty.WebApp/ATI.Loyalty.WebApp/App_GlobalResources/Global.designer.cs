@@ -385,7 +385,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error.
+        ///   Looks up a localized string similar to E-mail Report Data.
         /// </summary>
         internal static string EmailButtonText {
             get {
@@ -858,6 +858,33 @@ namespace Resources {
         internal static string ReIssue {
             get {
                 return ResourceManager.GetString("ReIssue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Report couldn&apos;t be launched, Please contact IT..
+        /// </summary>
+        internal static string ReportDataNotAvailable {
+            get {
+                return ResourceManager.GetString("ReportDataNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Report Generated Successfully and E-mailed to.
+        /// </summary>
+        internal static string ReportEmailAuditMessage {
+            get {
+                return ResourceManager.GetString("ReportEmailAuditMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Success.
+        /// </summary>
+        internal static string ReportGenerationSuccess {
+            get {
+                return ResourceManager.GetString("ReportGenerationSuccess", resourceCulture);
             }
         }
         

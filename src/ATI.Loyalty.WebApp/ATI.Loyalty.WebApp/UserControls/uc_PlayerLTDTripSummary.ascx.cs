@@ -463,7 +463,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ? $" {string.Join(", ", properties.Take(3).ToList().Select(p => p.CorpProp))}..."
                 : string.Join(",  ", properties.Select(p => p.CorpProp));
 
-            string propName = string.Join(",", properties.Select(p => p.PropertyName));
+            string propName = string.Join(", ", properties.Select(p => $"{p.PropertyName}-({p.CorpProp})"));
             return (propCodes, propName);
         }
 
@@ -486,9 +486,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
-                ddldbTripsDateRange.DataSource = TripPeriodAttributes;
+                ddldbTripsDateRange.DataSource = TripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
                 ddldbTripsDateRange.DataBind();
-            }            
+            }
         }
 
         private void BindRatingTypes()
@@ -702,7 +702,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void ShowHidePeriodValueControl()
         {
-            dvTripPeriod.Attributes.CssStyle.Add("display", "none");            
+            dvTripPeriod.Attributes.CssStyle.Add("display", "none");
             var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
             if (slectedValue != null)
             {
@@ -754,7 +754,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-value);
+                    startDate = currentPropertyDateTime.AddMonths(-value).AddDays(AppConstants.NumericOne - startDate.Day);
+                    tripEndDate = startDate.AddMonths(Convert.ToInt32(value)).AddDays(-AppConstants.NumericOne);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-value);
@@ -902,7 +903,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     && dateRangeVal > AppConstants.DetailViewOverrideMaxLastDaysAllowed)
                 {
                     isValid = false;
-                    lblMessage.Text = string.Format(Localize("MSG_DAY_RANGE"), AppConstants.DetailViewOverrideMaxLastDaysAllowed); 
+                    lblMessage.Text = string.Format(Localize("MSG_DAY_RANGE"), AppConstants.DetailViewOverrideMaxLastDaysAllowed);
                 }
                 else if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute)
                      && dateRangeVal > AppConstants.DetailViewOverrideMaxLastMonthAllowed)

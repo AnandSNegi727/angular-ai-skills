@@ -487,4 +487,14 @@
   <data name="EmailButtonText" xml:space="preserve">
     <value>E-mail Report Data</value>
   </data>
+  <data name="ReportDataNotAvailable" xml:space="preserve">
+    <value>Report couldn't be launched, Please contact IT.</value>
+  </data> 
+  <data name="ReportEmailAuditMessage" xml:space="preserve">
+    <value>Report Generated Successfully and E-mailed to</value>
+  </data>
+  <data name="ReportGenerationSuccess" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  
 </root>

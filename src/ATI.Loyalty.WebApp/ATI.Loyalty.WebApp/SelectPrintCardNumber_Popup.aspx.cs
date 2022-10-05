@@ -8,6 +8,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
@@ -389,10 +390,23 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {   //Generating OCR when MaxCardEnabled and printing 1st card or reissuing card
-                    if (IsMaxCardEnabled && (IsReIssue || hdnActiveCardCount.Value == "0"))
+                    if (IsMaxCardEnabled)
                     {
-                        var playerBLL = new PlayerBLL();
-                        playerBLL.GenerateNewOCR(playerID);
+                        int activeCardCount = Convert.ToInt32(hdnActiveCardCount.Value);
+                        string playerOCR = string.Empty;
+                        if (activeCardCount == 0)
+                        {
+                            var lstPlayerCardSeeds = db.PlayerCardSeedsGetAll(playerID);
+                            if (!lstPlayerCardSeeds.IsNullOrEmpty())
+                            {
+                                playerOCR = lstPlayerCardSeeds.Where(x => x.Active).FirstOrDefault()?.OCRNumber;
+                            }
+                        }
+                        if (IsReIssue || (activeCardCount == 0 && string.IsNullOrEmpty(playerOCR)))
+                        {
+                            var playerBLL = new PlayerBLL();
+                            playerBLL.GenerateNewOCR(playerID);
+                        }
                     }
 
                     var objMngr = new PrintCardManager();
