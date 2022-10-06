@@ -4052,6 +4052,434 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
+        /// Refreshes the contact info controls after deletion.
+        /// </summary>
+        private void DeleteRefreshContactInfoControls()
+        {
+            try
+            {
+                int index = 1;
+                Guid lastKey = Guid.NewGuid();
+
+                if (EnrollmentTypeFields != null && EnrollmentTypeFields.EnrollmentTypeFieldList != null && EnrollmentTypeFields.EnrollmentTypeFieldList.Count() > 0)
+                {
+                    #region ""      Player Identity     ""
+                    pnlPlayerIdentity.Visible = !(EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Player Identity 1").IsNotVisible && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Player Identity 2").IsNotVisible && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Gender").IsNotVisible);
+                    #endregion
+
+                    #region ""      Identification      ""
+                    pnlIdentification.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Identification").IsNotVisible;
+                    if (pnlIdentification.Visible)
+                    {
+                        bool isFirst = true;
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+
+                            var identifications = EnrollmentDAL.GetIdentification(PlayerId, null);
+                            #region Identification
+                            if (pnlIdentification.Visible)
+                            {
+                                var identTypeIds = new Dictionary<Guid, long>();
+                                foreach (var identi in identifications)
+                                {
+                                    if (identi.IsSSN)
+                                    {
+                                        string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                                        string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
+                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
+                                        ViewSSNRequired();
+                                        hdnSSNId.Value = Convert.ToString(identi.ID);
+                                        chkNonUsCitizen.Checked = identi.NonUSCitizen;
+                                        chkNonUsCitizen_CheckedChanged(null, null);
+                                    }
+                                    else
+                                    {
+                                        tempList = IdentificationList;
+                                        tempList[lastKey] = "ucPlayerIdentification" + lastKey.ToString().Replace('-', '_');
+                                        IdentificationList = tempList;
+                                        var userCont = (ucPlayerIdentification)LoadControl("~/Player Enrollment/ucPlayerIdentification.ascx");
+                                        userCont.ID = IdentificationList[lastKey];
+                                        userCont.BindData(IdentificationList[lastKey], false, identi.PropertyId);
+                                        userCont.BindIdentification(identi);
+                                        pnlIdentification.Controls.AddAt(index, userCont);
+                                        BindIdentificationCalendar(userCont);
+                                        tempIds = IdentificationIds;
+                                        tempIds.Add(lastKey, identi.ID);
+                                        identTypeIds.Add(lastKey, identi.PropertyId);
+                                        IdentificationIds = tempIds;
+                                        userCont.ShowDelete(lastKey);
+                                        index++;
+                                        lastKey = Guid.NewGuid();
+                                        if (Session["ExpiredId"] != null && !string.IsNullOrEmpty(Convert.ToString(Session["ExpiredId"])) && Convert.ToInt64(Session["ExpiredId"]) == identi.ID)
+                                            hdnExpiryDateControl.Value = userCont.ExpireDate.ClientID;
+
+                                    }
+                                }
+                                IdentificationTypeIDList = identTypeIds;
+                                if (identifications.Where(x => !x.IsSSN).Count() == 0)
+                                    btnAdd_Click(btnIdentification, null);
+                            }
+                            #endregion
+
+                        }
+                        else
+                        {
+                            foreach (var identi in IdentificationList)
+                            {
+                                var userCont = (ucPlayerIdentification)LoadControl("~/Player Enrollment/ucPlayerIdentification.ascx");
+                                userCont.ID = identi.Value;
+                                bool HideBad = true;
+                                if (IdentificationIds.Keys.Any(x => x.Equals(identi.Key)))
+                                    HideBad = false;
+
+                                if (IdentificationTypeIDList.Any(X => X.Key == identi.Key))
+                                    userCont.BindData(identi.Value, HideBad, IdentificationTypeIDList[identi.Key]);
+                                else
+                                    userCont.BindData(identi.Value, HideBad);
+
+                                pnlIdentification.Controls.AddAt(index, userCont);
+                                BindIdentificationCalendar(userCont);
+                                if (isFirst)
+                                {
+                                    if (IdentificationIds.Keys.Any(x => x.Equals(identi.Key)))
+                                        userCont.ShowDelete(identi.Key);
+                                }
+                                else
+                                    userCont.ShowDelete(identi.Key);
+                                isFirst = false;
+                                index++;
+                            }
+                        }
+                    }
+                    #endregion
+
+                    #region ""      Address     ""
+                    index = 1;
+                    pnlAddressCard.Visible = pnlAddress.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Address").IsNotVisible;
+
+                    Label lblAddress = (Label)ucGlobalPreference.FindControl("lblAddress");
+                    RadioButton rbAddress = (RadioButton)ucGlobalPreference.FindControl("rbAddress");
+                    if (pnlAddress.Visible)
+                    {
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            var address = EnrollmentDAL.GetAddress(PlayerId, null);
+                            #region Address
+                            index = 1;
+                            lastKey = Guid.NewGuid();
+                            if (pnlAddress.Visible)
+                            {
+                                var addressPropertyIDList = new Dictionary<Guid, long>();
+                                foreach (var addr in address)
+                                {
+                                    var userContAdd = new ucPlayerAddress();
+                                    tempList = AddressList;
+                                    tempList[lastKey] = "ucPlayerAddress" + lastKey.ToString().Replace('-', '_');
+                                    AddressList = tempList;
+                                    userContAdd = (ucPlayerAddress)LoadControl("~/Player Enrollment/ucPlayerAddress.ascx");
+                                    userContAdd.ID = AddressList[lastKey];
+                                    userContAdd.BindData(false, addr.PropertyId, true);
+                                    userContAdd.BindAddress(addr);
+                                    pnlAddress.Controls.AddAt(index, userContAdd);
+                                    BindAddressCalendar(userContAdd);
+                                    userContAdd.ShowDelete(lastKey);
+                                    tempIds = AddressIds;
+                                    tempIds.Add(lastKey, addr.ID);
+                                    addressPropertyIDList.Add(lastKey, addr.PropertyId);
+                                    AddressIds = tempIds;
+                                    index++;
+                                    lastKey = Guid.NewGuid();
+                                }
+                                AddressPropertyIDList = addressPropertyIDList;
+                                if (address.Count == 0)
+                                    btnAdd_Click(btnAddress, null);
+                            }
+                            #endregion
+                        }
+                        else
+                        {
+                            index = 1;
+                            lastKey = Guid.NewGuid();
+                            if (pnlAddress.Visible)
+                            {
+                                lblAddress.Visible = true;
+                                rbAddress.Visible = true;
+                                if (AddressList.Any())
+                                {
+                                    Enumerable.Range(1, pnlAddress.Controls.Count - 1)
+                                        .ToList()
+                                        .ForEach(x => pnlAddress.Controls.RemoveAt(x));
+                                    var addressPropertyIDList = new Dictionary<Guid, long>();
+                                    var addresses = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
+                                    bool isEditMode = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT;
+                                    AddressList.Clear();
+                                    AddressIds.Clear();
+                                    foreach (var addr in addresses)
+                                    {
+                                        var userContAdd = new ucPlayerAddress();
+                                        tempList = AddressList;
+                                        tempList[lastKey] = "ucPlayerAddress" + lastKey.ToString().Replace('-', '_');
+                                        AddressList = tempList;
+                                        userContAdd = (ucPlayerAddress)LoadControl("~/Player Enrollment/ucPlayerAddress.ascx");
+                                        ((HiddenField)userContAdd.FindControl("hdnCounter")).Value = AddressList.Count.ToString();
+                                        userContAdd.ID = AddressList[lastKey];
+                                        userContAdd.BindData(false, addr.PropertyId, isEditMode);
+                                        userContAdd.BindAddress(addr);
+                                        pnlAddress.Controls.AddAt(index, userContAdd);
+                                        BindAddressCalendar(userContAdd);
+                                        userContAdd.ShowDelete(lastKey);
+                                        tempIds = AddressIds;
+                                        tempIds.Add(lastKey, addr.ID);
+                                        addressPropertyIDList.Add(lastKey, addr.PropertyId);
+                                        AddressIds = tempIds;
+                                        index++;
+                                        lastKey = Guid.NewGuid();
+                                    }
+                                    AddressPropertyIDList = addressPropertyIDList;
+                                    if (addresses.Count == 0)
+                                        btnAdd_Click(btnAddress, null);
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        lblAddress.Visible = false;
+                        rbAddress.Visible = false;
+                    }
+                    #endregion
+
+                    #region  ""       Telephone       ""
+
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    pnlTelephoneCard.Visible = pnlTelephone.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Telephone").IsNotVisible;
+                    Label lblTelephone = (Label)ucGlobalPreference.FindControl("lblTelephone");
+                    RadioButton rbTelephone = (RadioButton)ucGlobalPreference.FindControl("rbTelephone");
+                    if (pnlTelephone.Visible)
+                    {
+                        lblTelephone.Visible = true;
+                        rbTelephone.Visible = true;
+                        if (TelephoneList.Any())
+                        {
+                            Enumerable.Range(1, pnlTelephone.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlTelephone.Controls.RemoveAt(x));
+                            TelephoneList.Clear();
+                            TelephoneIds.Clear();
+                            var phoneTypeIds = new Dictionary<Guid, long>();
+                            List<PlayerPhone> telephones = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
+                            foreach (var telephone in telephones)
+                            {
+                                tempList = TelephoneList;
+                                tempList[lastKey] = "ucPlayerTelephone" + lastKey.ToString().Replace('-', '_');
+                                TelephoneList = tempList;
+                                var userCont = (ucPlayerTelephone)LoadControl("~/Player Enrollment/ucPlayerTelephone.ascx");
+                                userCont.ID = TelephoneList[lastKey];
+                                userCont.BindData(telephone.PropertyId);
+                                userCont.BindTelephone(telephone);
+                                pnlTelephone.Controls.AddAt(index, userCont);
+                                tempIds = TelephoneIds;
+                                tempIds.Add(lastKey, telephone.ID);
+                                phoneTypeIds.Add(lastKey, telephone.PropertyId);
+                                TelephoneIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+                            }
+                            PhoneTypeIDList = phoneTypeIds;
+                            if (telephones.Count == 0)
+                                btnAdd_Click(btnTelephone, null);
+                        }
+                    }
+                    else
+                    {
+                        lblTelephone.Visible = false;
+                        rbTelephone.Visible = false;
+                    }
+                    #endregion
+
+                    #region ""      Email       ""
+                    index = 1;
+                    pnlEmailCard.Visible = pnlEmail.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Email address").IsNotVisible;
+                    Label lblEmail = (Label)ucGlobalPreference.FindControl("lblEmail");
+                    RadioButton rbEmail = (RadioButton)ucGlobalPreference.FindControl("rbEmail");
+
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    if (pnlEmail.Visible)
+                    {
+                        lblEmail.Visible = true;
+                        rbEmail.Visible = true;
+                        if (EmailList.Any())
+                        {
+                            Enumerable.Range(1, pnlEmail.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlEmail.Controls.RemoveAt(x));
+                            EmailList.Clear();
+                            EmailIds.Clear();
+                            var emailTypeIds = new Dictionary<Guid, long>();
+                            List<PlayerEmail> emails = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
+                            foreach (var email in emails)
+                            {
+                                tempList = EmailList;
+                                tempList[lastKey] = "ucPlayerEmail" + lastKey.ToString().Replace('-', '_');
+                                EmailList = tempList;
+                                var userCont = (ucPlayerEmail)LoadControl("~/Player Enrollment/ucPlayerEmail.ascx");
+                                userCont.ID = EmailList[lastKey];
+                                userCont.BindData(email.PropertyId);
+                                userCont.BindEmail(email);
+                                pnlEmail.Controls.AddAt(index, userCont);
+                                tempIds = EmailIds;
+                                tempIds.Add(lastKey, email.ID);
+                                emailTypeIds.Add(lastKey, email.PropertyId);
+                                EmailIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+                            }
+                            EmailTypeIDList = emailTypeIds;
+                            if (emails.Count == 0)
+                                btnAdd_Click(btnEmail, null);
+                        }
+                    }
+                    else
+                    {
+                        lblEmail.Visible = false;
+                        rbEmail.Visible = false;
+                    }
+
+                    #endregion
+
+                    #region ""      Social      ""
+                    index = 1;
+                    pnlSocialCard.Visible = pnlSocial.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Social Network").IsNotVisible;
+                    Label lblSocial = (Label)ucGlobalPreference.FindControl("lblSocial");
+                    RadioButton rbSocial = (RadioButton)ucGlobalPreference.FindControl("rbSocial");
+                    List<ContactSocial> socials = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
+
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    if (pnlSocial.Visible)
+                    {
+                        lblSocial.Visible = true;
+                        rbSocial.Visible = true;
+                        if (SocialList.Any())
+                        {
+                            Enumerable.Range(1, pnlSocial.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlSocial.Controls.RemoveAt(x));
+                            SocialList.Clear();
+                            SocialIds.Clear();
+                            foreach (var social in socials)
+                            {
+                                tempList = SocialList;
+                                tempList[lastKey] = "ucPlayerSocial" + lastKey.ToString().Replace('-', '_');
+                                SocialList = tempList;
+                                var userCont = (ucPlayerSocial)LoadControl("~/Player Enrollment/ucPlayerSocial.ascx");
+                                userCont.ID = SocialList[lastKey];
+                                userCont.BindData(false);
+                                userCont.BindSocialPlayer(social);
+                                pnlSocial.Controls.AddAt(index, userCont);
+                                tempIds = SocialIds;
+                                tempIds.Add(lastKey, social.PlayerSocialID);
+                                SocialIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+
+                            }
+                            if (socials.Count == 0)
+                                btnAdd_Click(btnSocial, null);
+                        }
+                    }
+                    else
+                    {
+                        lblSocial.Visible = false;
+                        rbSocial.Visible = false;
+                    }
+                    
+                    #endregion
+
+                    #region ""      SMS     ""
+                    index = 1;
+                    pnlSMSCard.Visible = pnlSMS.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "SMS").IsNotVisible;
+                    Label lblSMS = (Label)ucGlobalPreference.FindControl("lblSMS");
+                    RadioButton rbSMS = (RadioButton)ucGlobalPreference.FindControl("rbSMS");
+                    List<ContactSMS> messages = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    if (pnlSMS.Visible)
+                    {
+                        lblSMS.Visible = true;
+                        rbSMS.Visible = true;
+                        if (SmsList.Any())
+                        {
+                            Enumerable.Range(1, pnlSMS.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlSMS.Controls.RemoveAt(x));
+                            SmsList.Clear();
+                            SmsIds.Clear();
+                            foreach (var sms in messages)
+                            {
+                                tempList = SmsList;
+                                tempList[lastKey] = "ucPlayerSMS" + lastKey.ToString().Replace('-', '_');
+                                SmsList = tempList;
+                                var userCont = (ucPlayerSMS)LoadControl("~/Player Enrollment/ucPlayerSMS.ascx");
+                                userCont.ID = SmsList[lastKey];
+                                userCont.BindData(false);
+                                userCont.BindSMSPlayer(sms);
+                                pnlSMS.Controls.AddAt(index, userCont);
+                                tempIds = SmsIds;
+                                tempIds.Add(lastKey, sms.PlayerSMSID);
+                                SmsIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+                            }
+                            if (messages.Count == 0)
+                                btnAdd_Click(btnSMS, null);
+                        }
+                    }
+                    else
+                    {
+                        lblSMS.Visible = false;
+                        rbSMS.Visible = false;
+                    }
+                    
+                    #endregion
+
+                    #region ""      PIN     ""
+                    if (Request.QueryString["Mode"] != "Edit")
+                    {
+                        pnlPIN.Visible = _objGroupPermission.PINADD;
+                        pnlPIN.Visible = pnlPIN.Visible && !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "PIN").IsNotVisible;
+                        divPin.Visible = pnlPIN.Visible;
+                        if (ucPlayerPin != null)
+                        {
+                            ucPlayerPin.BindData();
+                        }
+                    }
+                    else
+                    {
+                        pnlPIN.Visible = false;
+                        divPin.Visible = pnlPIN.Visible;
+                    }
+                    #endregion
+
+                    #region ""      Global Preference     ""
+                    pnlGlobalPreference.Visible = OtherCriterias.EnableContactPreference;
+                    #endregion
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("InitializeControls", ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        /// <summary>
         /// Deletes the controls.
         /// </summary>
         /// <param name="controlName">Name of the control.</param>
@@ -4130,16 +4558,16 @@ namespace ATI.Loyalty.WebApp
                                 }
                             }
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
-                        }
 
-                        tempIds = AddressIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        AddressIds = tempIds;
-                        tempList = AddressList;
-                        tempList.Remove(controlId);
-                        AddressList = tempList;
-                        InitializeControls();
+                            tempIds = AddressIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            AddressIds = tempIds;
+                            tempList = AddressList;
+                            tempList.Remove(controlId);
+                            AddressList = tempList;
+                        }
+                        DeleteRefreshContactInfoControls();
                         if (AddressList.Count == 0)
                             btnAdd_Click(btnAddress, null);
                         break;
@@ -4168,17 +4596,17 @@ namespace ATI.Loyalty.WebApp
                                     UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
                                 }
                             }
-                            
+
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
+                            tempIds = EmailIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            EmailIds = tempIds;
+                            tempList = EmailList;
+                            tempList.Remove(controlId);
+                            EmailList = tempList;
                         }
-                        tempIds = EmailIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        EmailIds = tempIds;
-                        tempList = EmailList;
-                        tempList.Remove(controlId);
-                        EmailList = tempList;
-                        InitializeControls();
+                        DeleteRefreshContactInfoControls();
                         if (EmailList.Count == 0)
                             btnAdd_Click(btnEmail, null);
                         break;
@@ -4195,7 +4623,7 @@ namespace ATI.Loyalty.WebApp
                                 userId = _objSessionInfoPage.LoginName,
                                 authorizerID = null
                             });
-                            
+
                             if (isPreferred && lstPlayerPhoneCI.Any(x => x.ID == id))
                             {
                                 var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
@@ -4207,15 +4635,16 @@ namespace ATI.Loyalty.WebApp
                                 }
                             }
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
+                            tempIds = TelephoneIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            TelephoneIds = tempIds;
+                            tempList = TelephoneList;
+                            tempList.Remove(controlId);
+                            TelephoneList = tempList;
                         }
-                        tempIds = TelephoneIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        TelephoneIds = tempIds;
-                        tempList = TelephoneList;
-                        tempList.Remove(controlId);
-                        TelephoneList = tempList;
-                        InitializeControls();
+
+                        DeleteRefreshContactInfoControls();
                         if (TelephoneList.Count == 0)
                             btnAdd_Click(btnTelephone, null);
                         break;
@@ -4236,15 +4665,15 @@ namespace ATI.Loyalty.WebApp
                                     UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
                                 }
                             }
+                            tempIds = SocialIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            SocialIds = tempIds;
+                            tempList = SocialList;
+                            tempList.Remove(controlId);
+                            SocialList = tempList;
                         }
-                        tempIds = SocialIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        SocialIds = tempIds;
-                        tempList = SocialList;
-                        tempList.Remove(controlId);
-                        SocialList = tempList;
-                        InitializeControls();
+                        DeleteRefreshContactInfoControls();
                         if (SocialList.Count == 0)
                             btnAdd_Click(btnSocial, null);
                         break;
@@ -4253,7 +4682,7 @@ namespace ATI.Loyalty.WebApp
                         if (id != 0)
                         {
                             isPreferred = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id && x.Status == true && x.Preferred == true);
-                            EnrollmentDAL.DeleteSms(new ContactSMS { PlayerSMSID = id, Status = false }); 
+                            EnrollmentDAL.DeleteSms(new ContactSMS { PlayerSMSID = id, Status = false });
 
                             if (isPreferred && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id))
                             {
@@ -4265,15 +4694,15 @@ namespace ATI.Loyalty.WebApp
                                     UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
                                 }
                             }
+                            tempIds = SmsIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            SmsIds = tempIds;
+                            tempList = SmsList;
+                            tempList.Remove(controlId);
+                            SmsList = tempList;
                         }
-                        tempIds = SmsIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        SmsIds = tempIds;
-                        tempList = SmsList;
-                        tempList.Remove(controlId);
-                        SmsList = tempList;
-                        InitializeControls();
+                        DeleteRefreshContactInfoControls();
                         if (SmsList.Count == 0)
                             btnAdd_Click(btnSMS, null);
                         break;
