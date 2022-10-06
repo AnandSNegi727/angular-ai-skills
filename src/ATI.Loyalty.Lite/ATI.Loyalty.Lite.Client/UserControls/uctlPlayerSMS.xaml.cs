@@ -348,11 +348,24 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var tagvalue = ((Label)sender).Tag;
                 if (tagvalue != null)
                 {
+                    var lstObjPlayerInfo = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
                     Tag = tagvalue.ToString();
                     ContactSMS ide = new ContactSMS();
                     ide.PlayerSMSID = Convert.ToInt64(Tag);
                     ide.Status = false;
                     clientManager.DeleteSms(ide);
+
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSMSID == ide.PlayerSMSID && x.Preferred == true);
+                    if (isPreferred)
+                    {
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.PlayerSMSID != ide.PlayerSMSID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        if (newPreferredInfo != null)
+                        {
+                            newPreferredInfo.Preferred = true;
+                            newPreferredInfo.UpdatedDate = DateTime.Now;
+                            clientManager.UpdateContactInfoSMS(newPreferredInfo);
+                        }
+                    }
                 }
                 if (ClientManager.EnrollmentMode == "edit")
                 {
