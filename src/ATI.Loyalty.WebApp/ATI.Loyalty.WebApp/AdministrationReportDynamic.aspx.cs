@@ -366,6 +366,7 @@ namespace ATI.Loyalty.WebApp
                     var customValidator = (ReportCustomValidator)control;
                     if (customValidator.ValidationResult)
                     {
+                        LoggingManager.WriteError("ETL jobs for requested properties are either not executed yet or errored out. usp_rpt_UniversalWinLossAnnualActivityValidations_sel in Reporting DB has returned error status. Please contact IT support");
                         ReportDataNotAvailable.InnerText = customValidator.CustomErrorMessage;
                     }
                 }
