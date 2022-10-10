@@ -6426,7 +6426,7 @@ end if
 		<row><td>NEW_STRING32</td><td>1033</td><td>Loyalty DB Name</td><td>0</td><td/><td>-1809470322</td></row>
 		<row><td>NEW_STRING33</td><td>1033</td><td>Loyalty DB User</td><td>0</td><td/><td>-1809466226</td></row>
 		<row><td>NEW_STRING34</td><td>1033</td><td>Loyalty DB Password</td><td>0</td><td/><td>-1809460082</td></row>
-		<row><td>NEW_STRING35</td><td>1033</td><td>Doorman Serivce Host</td><td>0</td><td/><td>623516850</td></row>
+		<row><td>NEW_STRING35</td><td>1033</td><td>Doorman Service Host</td><td>0</td><td/><td>1428847179</td></row>
 		<row><td>NEW_STRING36</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>623557521</td></row>
 		<row><td>NEW_STRING37</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>623557521</td></row>
 		<row><td>NEW_STRING38</td><td>1033</td><td>Http</td><td>0</td><td/><td>623557521</td></row>
@@ -8042,7 +8042,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_LOUNGE_SERVICE_URL</td><td/><td/></row>
 		<row><td>EDIT_MODE</td><td>Floating</td><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
-		<row><td>EDIT_PORT</td><td>2300</td><td/></row>
+		<row><td>EDIT_PORT</td><td>9917</td><td/></row>
 		<row><td>EDIT_PROTOCOL</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_IP</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_NAME</td><td>HA.HALo.SideCar/SideCarService.svc</td><td/></row>
