@@ -1077,10 +1077,10 @@ On error resume next
 
 If Session.Property("TRANSPORT") = "1" Then
  Session.Property("TRANSPORTSELECT") = "http"
- 
+ Session.Property("SECURITY_MODE") = "None"
 else
  Session.Property("TRANSPORTSELECT") = "https"
- 
+ Session.Property("SECURITY_MODE") = "Transport"
 End If</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
 		<row><td>setAllUsersProfile2K</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%ALLUSERSPROFILE]</td><td/><td/></row>
@@ -2665,6 +2665,7 @@ End If</td><td/><td/></row>
 		<col def="S0">Replace</col>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
+		<row><td>SecurityMode</td><td>Unimerge_Service_URL</td><td>**SECURITY_MODE**</td><td>[SECURITY_MODE]</td><td>1</td><td>2</td></row>
 		<row><td>UpdateURL</td><td>Unimerge_Service_URL</td><td>**UNIMERGE_SERVICE_URL**</td><td>[TRANSPORTSELECT]://[EDIT_IP]:[EDIT_PORT]/</td><td>3</td><td>1</td></row>
 		<row><td>Update_URL</td><td>NoISSearchReplaceSet</td><td>**UNIMERGE_SERVICE_URL**</td><td>http://[EDIT_IP]:[EDIT_PORT]/</td><td>3</td><td>1</td></row>
 	</table>
@@ -6802,10 +6803,11 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RebootYesNo</td><td>Yes</td><td/></row>
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
+		<row><td>SECURITY_MODE</td><td/><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
 		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_IP;EDIT_PORT;NEW_DIRECTORY1;DOTNETVERSIONCHECK;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
-		<row><td>TRANSPORT</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>TRANSPORTSELECT</td><td/><td/></row>
 		<row><td>UpgradeCode</td><td>{02B29A0A-6BFD-4893-AE04-AAC7D83459E8}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
