@@ -716,25 +716,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (tagvalue != null)
                 {
                     List<PlayerAddress> lstObjPlayerInfo = new List<PlayerAddress>();
-                    lstObjPlayerInfo = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
-                    lstObjPlayerInfo = lstObjPlayerInfo.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue && x.ID != Convert.ToInt64(tagvalue)).ToList();
-                    if (lstObjPlayerInfo.Count > 0)
+                    lstObjPlayerInfo = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null)?.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue && x.ID != Convert.ToInt64(tagvalue)).ToList();
+                    Tag = tagvalue.ToString();
+                    PlayerAddress ide = new PlayerAddress();
+                    ide.ID = Convert.ToInt64(Tag);
+                    ide.Active = false;
+                    ide.PropertyId = ClientManager.PropertyID;
+                    ide.Source = ClientManager.Source;
+                    ide.UserID = ClientManager.LogedInUser;
+                    ide.TransactionDate = DateTime.Now;
+                    ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
+
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
+                    
+                    clientManager.DeleteAddress(ide); 
+                    
+                    if (isPreferred)
                     {
-                        Tag = tagvalue.ToString();
-                        PlayerAddress ide = new PlayerAddress();
-                        ide.ID = Convert.ToInt64(Tag);
-                        ide.Active = false;
-                        ide.PropertyId = ClientManager.PropertyID;
-                        ide.Source = ClientManager.Source;
-                        ide.UserID = ClientManager.LogedInUser;
-                        ide.TransactionDate = DateTime.Now;
-                        ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
-                        clientManager.DeleteAddress(ide);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Address cannot be deleted without an existing non temp address.");
-                        return;
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        if (newPreferredInfo != null)
+                        {
+                            newPreferredInfo.Preferred = true;
+                            newPreferredInfo.TransactionDate = DateTime.Now;
+                            newPreferredInfo.UpdatedDate = DateTime.Now;
+                            clientManager.UpdateAddress(newPreferredInfo);
+                        }
                     }
                 }
                 if (ClientManager.EnrollmentMode == "edit")

@@ -330,11 +330,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var tagvalue = ((Label)sender).Tag;
                 if (tagvalue != null)
                 {
+                    var lstObjPlayerInfo = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+                    
                     Tag = tagvalue.ToString();
                     ContactSocial ide = new ContactSocial();
                     ide.PlayerSocialID = Convert.ToInt64(Tag);
                     ide.Status = false;
+                    
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSocialID == ide.PlayerSocialID && x.Preferred == true);
+                    
                     clientManager.DeleteSocial(ide);
+                    
+                    if (isPreferred)
+                    {
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.PlayerSocialID != ide.PlayerSocialID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        if (newPreferredInfo != null)
+                        {
+                            newPreferredInfo.Preferred = true;
+                            newPreferredInfo.UpdatedDate = DateTime.Now;
+                            clientManager.UpdateContactInfoSocial(newPreferredInfo);
+                        }
+                    }
                 }
 
                 if (ClientManager.EnrollmentMode == "edit")
