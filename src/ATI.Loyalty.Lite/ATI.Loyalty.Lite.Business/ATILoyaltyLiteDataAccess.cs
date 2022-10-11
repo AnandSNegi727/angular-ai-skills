@@ -40,8 +40,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-
-
+using Ati.Buckets.Models.BO.CardPrint;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -19367,5 +19366,69 @@ namespace ATI.Loyalty.Lite.Business
             }
             return ds;
         }
+
+
+        /// <summary>
+        /// Get Player Cards By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            var lstPlayerCards = new List<UC_PL_Card>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Card_GetByPlayerID");
+            var ds = new DataSet();
+            db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
+            try
+            {
+                ds = db.ExecuteDataSet(dbCommand);
+                if (ds != null && ds.HasData(0))
+                {
+                    lstPlayerCards = ConversionHelper.ConvertDataTableToList<UC_PL_Card>(ds.Tables[0]);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstPlayerCards;
+        }
+
+
+        /// <summary>
+        /// Get All Player Card Seeds By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            var lstPlayerCardSeeds = new List<PlayerCardSeeds>();
+            try
+            {
+                var pudbdb = new PennUnivDBDB();
+                lstPlayerCardSeeds = pudbdb.PlayerCardSeedsGetAll(playerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstPlayerCardSeeds;
+        }
+
+        
     }
 }

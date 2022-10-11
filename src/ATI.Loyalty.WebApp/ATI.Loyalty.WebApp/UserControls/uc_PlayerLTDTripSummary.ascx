@@ -61,6 +61,7 @@
     .txtTripPeriodValue {
         padding: 0.25rem 0.25rem !important;
     }
+
     .table td, .table th {
         padding-left: 0.1rem !important;
         padding-right: 0.1rem !important;
@@ -160,7 +161,7 @@
                                             <td class="nv-link">End Date</td>
                                             <td><%: _totalTripDetails.EndDate %></td>
                                         </tr>
-                                        <tr>
+                                        <tr class="displayNone">
                                             <td class="nv-link">Days Played</td>
                                             <td><%: _totalTripDetails.DaysPlayed %></td>
                                         </tr>
@@ -205,7 +206,7 @@
                                                     if (buckets.CompRedeemed < 0)
                                                     {%>
                                         <tr>
-                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"> <%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Redeemed")%> </td>
+                                            <td title="<%: buckets.BucketViewDisplayName + " Redeemed" %>" class="nv-link"><%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Redeemed")%> </td>
                                             <td style="color: red"><%: GetFormatedString(buckets.CurrencySymbol, buckets.CompRedeemed) %></td>
                                         </tr>
                                         <%}
@@ -222,6 +223,8 @@
 
                                         <%else if (buckets.BucketCategory.Equals("Points", StringComparison.InvariantCultureIgnoreCase))
                                             {%>
+                                        <% if (buckets.PointEarned !=0) { %>
+
                                         <%if (buckets.PointEarned < 0)
                                             {%>
                                         <tr>
@@ -231,7 +234,6 @@
                                         <%}
                                             else
                                             {   %>
-
                                         <tr>
                                             <td title="<%: buckets.BucketViewDisplayName + " Earned" %>" class="nv-link"><%: GetBucketViewDisplayName(buckets.BucketViewDisplayName, "Earned")%></td>
                                             <td><%: (buckets.CurrencySymbol + buckets.PointEarned).ToString() %></td>
@@ -239,9 +241,10 @@
                                         <%  }
                                         %>
                                         <% } %>
+                                        <%} %>
+
                                         <% }
                                         %>
-
 
                                         <%-- Seeded Bucket Universal Promo --%>
                                         <%if (Regex.IsMatch(_totalTripDetails.PromoAdjusted, GlobalConstants.INSIDE_PARENTHESIS_REGEX))
@@ -411,7 +414,7 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="row">
+                                                <div class="row displayNone">
                                                     <div class="col-6 col-md-6">
                                                         <span class="text-bold">Days Played</span>
                                                     </div>
@@ -535,6 +538,8 @@
                                                 <%else if (buckets.BucketCategory.Equals("Points", StringComparison.InvariantCultureIgnoreCase))
                                                     {%>
 
+                                                <% if (buckets.PointEarned != 0)
+                                                {%>
                                                 <% if (buckets.PointEarned < 0)
                                                     { %>
                                                 <div class="row">
@@ -561,6 +566,7 @@
 
                                                 <% }%>
 
+                                                <%} %>
                                                 <% }%>
 
                                                 <%
@@ -754,7 +760,7 @@
                                 </div>
                                 <%} %>
                             </div>
-                            <div class="card-footer text-right" id="dvPaging" runat="server" visible="true" >
+                            <div class="card-footer text-right" id="dvPaging" runat="server" visible="true">
                                 <div class="btn-group btn-group-toggle" data-toggle="buttons">
                                     <label id="lblFrstTrp" runat="server" class="btn paging-active paging-btn">
                                         <asp:LinkButton ID="btnFirstTrp" runat="server" AutoPostBack="true" OnClick="btnFirstTrp_Click" Text="<%$Resources:FIRST %>"></asp:LinkButton>

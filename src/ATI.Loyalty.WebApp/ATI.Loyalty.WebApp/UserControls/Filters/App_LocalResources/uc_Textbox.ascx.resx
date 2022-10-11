@@ -130,7 +130,7 @@
     <value>EGM ID</value>
   </data>
   <data name="EnterValidCharacters" xml:space="preserve">
-    <value>*Enter Valid characters: Letters and Numbers.</value>
+    <value>Enter Valid characters: Letters and Numbers.</value>
   </data>
   <data name="EnterValidPercentage" xml:space="preserve">
     <value>Enter Valid % between 1-99.</value>
@@ -184,7 +184,7 @@
     <value>Upload File Name</value>
   </data>
   <data name="EnterValidNumbers" xml:space="preserve">
-    <value>*Enter Valid Numbers.</value>
+    <value>Enter Valid Numbers.</value>
   </data>
   <data name="RegExAlphaNumeric" xml:space="preserve">
     <value>^(?:[^,]{1,12},)*[^,]{1,12}$</value>
@@ -201,4 +201,8 @@
   <data name="ToolTipCommaSeparatedValues" xml:space="preserve">
     <value>Multiple values need to be comma separated</value>
   </data>
+  <data name="RequiredTextBoxErrorMessage" xml:space="preserve">
+    <value>Please enter value for field</value>
+  </data>
+  
 </root>

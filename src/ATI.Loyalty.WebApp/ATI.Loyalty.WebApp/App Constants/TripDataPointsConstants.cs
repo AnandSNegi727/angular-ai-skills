@@ -37,8 +37,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string WAGER = "Wager";
         public const string POINTS_BUCKET_AWARD_REDEEMED = "PointsBucketAwardRedeemed";
         public const string COMPS_BUCKET_AWARD_REDEEMED = "CompsBucketAwardRedeemed";
-        public const string POINTS_PRIZE_REDEEMED = "PointsPrizeRedeemed";
-        public const string COMPS_PRIZE_REDEEMED = "CompsPrizeRedeemed";
+        public const string PRIZE_REDEEMED = "PrizeRedeemed";
         #endregion
 
 

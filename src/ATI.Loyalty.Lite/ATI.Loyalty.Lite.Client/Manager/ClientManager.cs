@@ -1,5 +1,6 @@
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.CardPrint;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Earnings;
@@ -11249,6 +11250,18 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public DataTable GetAllNonUniversePropertiesGamingDate()
         {
             return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
+        }
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            return ATILoyaltyLiteService.GetPlayerCardsByPlayerId(playerId);
+        }
+        public string GenerateNewOCR(long playerId)
+        {
+            return ATILoyaltyLiteService.GenerateNewOCR(playerId);
+        }
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            return ATILoyaltyLiteService.PlayerCardSeedsGetAll(playerId);
         }
     }
 

@@ -79,8 +79,14 @@
                 lblError.innerHTML = "<%= Localize("MaxCardValidation") %> " + maxCardValue;
                 document.getElementById("<%= btnPrint.ClientID %>").disabled = true;
             }
-            else if (isReIssue == "False" && (parseInt(printCardValue) > (parseInt(maxCardValue) - parseInt(activeCardCount)))) {
-                lblError.innerHTML = "<%= Localize("SwitchToReissueButtonMessage") %> " + (parseInt(maxCardValue) - parseInt(activeCardCount));
+            else if (isReIssue == "False" && parseInt(maxCardValue) > 0 && (parseInt(printCardValue) > (parseInt(maxCardValue) - parseInt(activeCardCount)))) {
+                var remainingCount = parseInt(maxCardValue) - parseInt(activeCardCount);
+                if (remainingCount == 0) {
+                    lblError.innerHTML = "<%= Localize("PrintLimitReachedMessage") %>";
+                }
+                else {
+                    lblError.innerHTML = "<%= Localize("SwitchToReissueButtonMessage") %> " + remainingCount;
+                }
                 document.getElementById("<%= btnPrint.ClientID %>").disabled = true;
             }
             else {
