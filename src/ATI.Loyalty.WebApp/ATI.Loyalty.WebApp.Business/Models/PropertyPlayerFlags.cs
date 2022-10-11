@@ -13,9 +13,8 @@ namespace ATI.Loyalty.WebApp.Business.Models
     public class PropertyPlayerFlags
     {
         public string PropertyName { get; set; }
-
         public string PlayerFlagJson { private get; set; }
-        
+        public bool Active { get; set; }
         public string PropertyBuckets
         {
             get
@@ -33,7 +32,7 @@ namespace ATI.Loyalty.WebApp.Business.Models
                     ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                     buckets = string.Empty;
                 }
-                
+
                 return buckets ?? string.Empty;
             }
         }
