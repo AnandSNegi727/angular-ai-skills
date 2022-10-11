@@ -31,6 +31,7 @@ namespace ATI.Loyalty.WebApp
         private const string STARTDATETIME = "Start Date Time";
         private const string TRANDATETIME = "Transaction Date Time";
         private const string RATINGDATADESC = "Rating ID DESC";
+        private const string PROPERTY_NAME = "Property Name";
 
         #region " Data Point Constant "
 
@@ -466,7 +467,8 @@ namespace ATI.Loyalty.WebApp
                                     }
                                     else
                                     {
-                                        if (ratingData.Value.ToString().Contains("-"))
+                                        if (ratingData.Key != PROPERTY_NAME
+                                            && ratingData.Value.ToString().Contains("-"))
                                         {
                                             string negativeVal = ratingData.Value.ToString();
                                             negativeVal = negativeVal.Replace("-", string.Empty);
