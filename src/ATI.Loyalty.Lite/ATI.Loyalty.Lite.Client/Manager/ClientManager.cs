@@ -1931,6 +1931,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                 if (ds != null && ds.HasData(0))
                 {
                     lstPropertyPlayerFlagInfo = ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(ds.Tables[0]);
+                    lstPropertyPlayerFlagInfo = lstPropertyPlayerFlagInfo.Where(x => x.Active).ToList();
                 }
                 logEvent(LogLevel.INFO, "Client Manager getPropertyList execution successful.");
             }
