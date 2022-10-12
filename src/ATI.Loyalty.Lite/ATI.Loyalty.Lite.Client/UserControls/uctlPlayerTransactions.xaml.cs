@@ -257,7 +257,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiatorStatusName))
             {
-                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType : playerTransaction.TransactionInitiator;
+                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType :
+                                                        playerTransaction.InterfaceName.IsIn(InterfacesEnum.Mobility.ToString()) 
+                                                        && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase) 
+                                                        && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase) ?
+                                                        TransactionType.Reward.ToString() : playerTransaction.TransactionInitiator;
                 playerTransaction.Status = playerTransaction.TransactionInitiatorStatusName;
             }
             else if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiator) && playerTransaction.TransactionInitiator.ToUpper() == TransactionInitiatorsEnum.TierBonus.GetDescription().ToUpper())

@@ -177,7 +177,7 @@ namespace ATI.Loyalty.WebApp
         private List<EbBucketInfo> _bucketInfoCollection => BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
-        
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -380,10 +380,10 @@ namespace ATI.Loyalty.WebApp
                 if (playerTransactions != null)
                 {
                     List<PlayerNonCompTransaction> playerNonCompTransactions = JsonConvert.DeserializeObject<List<PlayerNonCompTransaction>>(playerTransactions.ToString());
-                    if(playerNonCompTransactions != null && playerNonCompTransactions.Any())
+                    if (playerNonCompTransactions != null && playerNonCompTransactions.Any())
                     {
                         lstPLayerNonComp.AddRange(playerNonCompTransactions);
-                    }                   
+                    }
                 }
             }
             List<EbBucketViewInfo> bucketViewInfo = Session["DefaultBucketView"] as List<EbBucketViewInfo>;
@@ -392,7 +392,7 @@ namespace ATI.Loyalty.WebApp
             {
                 playerTransactionsGrid_NonComp.Columns[3].Visible = !info.IsDefaultBucketView;
             }
-           
+
             TimeZoneInfo localZone = null;
             if (base.Session["TimeZone"] != null)
             {
@@ -413,11 +413,11 @@ namespace ATI.Loyalty.WebApp
 
                 if (playerNonComp.Status.Equals(TransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase))
                 {
-                    playerNonComp.Amount = playerNonComp.Amount*-1;
-                    playerNonComp.Value = playerNonComp.Value*-1;
+                    playerNonComp.Amount = playerNonComp.Amount * -1;
+                    playerNonComp.Value = playerNonComp.Value * -1;
                 }
 
-                ModifyTransactionInformation(playerNonComp);                         
+                ModifyTransactionInformation(playerNonComp);
 
             }
             Session["PlayerNonCompTransactions"] = lstPLayerNonComp;
@@ -438,10 +438,10 @@ namespace ATI.Loyalty.WebApp
                 if (playerTransactions != null)
                 {
                     List<PlayerCompTransaction> playerCompTransactions = JsonConvert.DeserializeObject<List<PlayerCompTransaction>>(playerTransactions.ToString());
-                    if(playerCompTransactions != null && playerCompTransactions.Any())
+                    if (playerCompTransactions != null && playerCompTransactions.Any())
                     {
                         lstPLayerComp.AddRange(playerCompTransactions);
-                    }                    
+                    }
                 }
             }
             List<EbBucketViewInfo> bucketViewInfo = Session["DefaultBucketView"] as List<EbBucketViewInfo>;
@@ -456,7 +456,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     playerTransactionsGrid_Comp.Columns[2].Visible = true;
                 }
-            }         
+            }
             TimeZoneInfo localZone = null;
             if (base.Session["TimeZone"] != null)
             {
@@ -478,7 +478,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     playerComp.CompAmount = Math.Abs(playerComp.CompAmount);
                 }
-                else if(playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
+                else if (playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
                 {
                     playerComp.CompAmount = playerComp.CompAmount * -1;
                 }
@@ -497,7 +497,7 @@ namespace ATI.Loyalty.WebApp
         private void ModifyTransactionInformation(PlayerTransaction playerTransaction)
         {
             bool isDownloadTransactionType = !string.IsNullOrWhiteSpace(playerTransaction.TransactionType) && playerTransaction.TransactionType.ToUpper() == TransactionType.CEPIn.GetDisplayName().ToUpper();
-            if ((!string.IsNullOrWhiteSpace(playerTransaction.TransactionType) && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase)) ||                     
+            if ((!string.IsNullOrWhiteSpace(playerTransaction.TransactionType) && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase)) ||
                                                                 (!string.IsNullOrWhiteSpace(playerTransaction.InterfaceName) && playerTransaction.InterfaceName.IsIn(InterfacesEnum.Kiosk.ToString(), InterfacesEnum.MassImport.GetDescription())))
             {
                 playerTransaction.UserName = playerTransaction.InterfaceName;
@@ -508,10 +508,15 @@ namespace ATI.Loyalty.WebApp
             }
             if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiatorStatusName))
             {
-                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType : playerTransaction.TransactionInitiator;
+                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType :
+                                                    playerTransaction.InterfaceName.IsIn(InterfacesEnum.Mobility.ToString()) 
+                                                    && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase) 
+                                                    && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase) ?
+                                                    TransactionType.Reward.ToString() : playerTransaction.TransactionInitiator;
+
                 playerTransaction.Status = isDownloadTransactionType && playerTransaction.Status.Equals(TransactionInitiatorStatusEnum.Redeem.ToString(), StringComparison.InvariantCultureIgnoreCase) ? Localize("NotApplicableText") : playerTransaction.TransactionInitiatorStatusName;
             }
-            else if(!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiator) && playerTransaction.TransactionInitiator.ToUpper() == TransactionInitiatorsEnum.TierBonus.GetDescription().ToUpper())
+            else if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiator) && playerTransaction.TransactionInitiator.ToUpper() == TransactionInitiatorsEnum.TierBonus.GetDescription().ToUpper())
             {
                 playerTransaction.TransactionType = playerTransaction.TransactionInitiator;
                 playerTransaction.Status = Localize("NotApplicableText");
@@ -556,7 +561,7 @@ namespace ATI.Loyalty.WebApp
             }
 
             var countStatusNoneSelected = lstStatus.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-            var countPropertyNoneSelected = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected).Count();           
+            var countPropertyNoneSelected = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected).Count();
 
             if (countStatusNoneSelected > 0)
             {
@@ -740,7 +745,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnRedeemOK_Click(object sender, EventArgs e)
         {
             try
-            {                
+            {
                 int.TryParse(ddlBucketType.SelectedValue, out int bucketViewId);
                 long.TryParse(hdnTransactionID.Value, out long transactionId);
 
@@ -1018,7 +1023,7 @@ namespace ATI.Loyalty.WebApp
 
                 objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
-                var playerCompTransaction = (PlayerCompTransaction)e.Row.DataItem;                
+                var playerCompTransaction = (PlayerCompTransaction)e.Row.DataItem;
                 var interfaceEnum = DBUtil.ToEnum<InterfacesEnum>(playerCompTransaction.InterfaceName);
 
                 if (transType.Equals("Issue"))
@@ -1030,7 +1035,7 @@ namespace ATI.Loyalty.WebApp
                             linkRedeem.Visible = true;
                             linkRedeem.RemoveCssClass("disabled");
                         }
-                        if (objGroupPermission.VOIDCOMP && interfaceEnum!=InterfacesEnum.Kiosk) //For Kiosk, Do not show Void button
+                        if (objGroupPermission.VOIDCOMP && interfaceEnum != InterfacesEnum.Kiosk) //For Kiosk, Do not show Void button
                         {
                             linkVoid.Visible = true;
                             linkVoid.RemoveCssClass("disabled");
@@ -1133,7 +1138,7 @@ namespace ATI.Loyalty.WebApp
                     decimal actualValue;
                     string formattedValue = string.Empty;
                     bool isNegativeAmount = item.Amount < 0;
-                    if (bucketViewInfo.BucketTypeId ==  (int)BucketTypeEnum.Numeric)
+                    if (bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
                     {
                         int bucketId = bucketViewInfo.BucketInfo.FirstOrDefault()?.Id ?? 0;
                         if (bucketId > 0)
@@ -1310,13 +1315,13 @@ namespace ATI.Loyalty.WebApp
 
         protected void OutletBtn_Click(object sender, EventArgs e)
         {
-            ddlOutlet.Items.Clear();            
-            List<Outlet> ddlOutletList = new List<Outlet>();          
+            ddlOutlet.Items.Clear();
+            List<Outlet> ddlOutletList = new List<Outlet>();
 
-            List<long> propId = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected)?.Select(x => Convert.ToInt64(x.Value)).ToList();            
+            List<long> propId = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected)?.Select(x => Convert.ToInt64(x.Value)).ToList();
             if (propId.Count > 0)
             {
-                ddlOutletList = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { PropertyIds = propId.ConvertAll<long?>(i => i), Status =(char?)OutletStatusEnum.Active });
+                ddlOutletList = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { PropertyIds = propId.ConvertAll<long?>(i => i), Status = (char?)OutletStatusEnum.Active });
                 ddlOutletList = ddlOutletList.OrderBy(x => x.Name).ToList();
             }
 
