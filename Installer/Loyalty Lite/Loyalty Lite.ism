@@ -418,8 +418,7 @@
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>119</td><td>73</td><td>223</td><td>15</td><td>7</td><td>EDIT_SERVICE_IP</td><td/><td>Edit3</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>119</td><td>53</td><td>223</td><td>15</td><td>7</td><td>EDIT_PROTOCOL</td><td/><td>Text4</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>119</td><td>93</td><td>223</td><td>15</td><td>7</td><td>EDIT_SERVICE_NAME</td><td/><td>Text2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>119</td><td>93</td><td>223</td><td>15</td><td>7</td><td>EDIT_SERVICE_NAME</td><td/><td>Text4</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>119</td><td>113</td><td>223</td><td>15</td><td>7</td><td>EDIT_ATIDB_SERVER</td><td/><td>Edit5</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>119</td><td>133</td><td>223</td><td>15</td><td>7</td><td>EDIT_ATIDB_NAME</td><td/><td>Edit6</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>119</td><td>152</td><td>224</td><td>15</td><td>7</td><td>EDIT_ATIDB_USER</td><td/><td>Edit7</td><td/><td/><td/><td/><td/></row>
@@ -427,7 +426,6 @@
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>119</td><td>194</td><td>202</td><td>15</td><td>3</td><td>EDIT_MODE</td><td/><td>Text6</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>19</td><td>74</td><td>98</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>19</td><td>55</td><td>75</td><td>15</td><td>65539</td><td>NewProperty18</td><td>##NEW_STRING24##</td><td>Edit2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>19</td><td>95</td><td>103</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text4</td><td>Text</td><td>19</td><td>195</td><td>75</td><td>15</td><td>65539</td><td>NewProperty19</td><td>##NEW_STRING25##</td><td>RadioButtonGroup1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>19</td><td>115</td><td>86</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING31##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
@@ -1108,10 +1106,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>OnProtocalChange</td><td>38</td><td/><td>Err.clear
 On error resume next
 
-Dim Protocol
-
-Protocol = LCase(Trim(Session.Property("EDIT_PROTOCOL")))
-Session.Property("EDIT_PROTOCOL") = Protocol
 
 if Session.Property("TRANSPORT") = 1 then 
    Session.Property("EDIT_PROTOCOL") = "http"
@@ -7620,11 +7614,11 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RebootYesNo</td><td>Yes</td><td/></row>
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
-		<row><td>SECURITY_MODE</td><td>Transport</td><td/></row>
+		<row><td>SECURITY_MODE</td><td/><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_SERVICE_IP;EDIT_SERVICE_NAME;NEW_DIRECTORY1;EDIT_PROTOCOL;EDIT_MODE;EDIT_ATIDB_SERVER;EDIT_ATIDB_NAME;EDIT_ATIDB_USER;EDIT_ATIDB_PASSWORD;DOTNETVERSIONCHECK;TRANSPORT</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_SERVICE_IP;EDIT_SERVICE_NAME;NEW_DIRECTORY1;EDIT_MODE;EDIT_ATIDB_SERVER;EDIT_ATIDB_NAME;EDIT_ATIDB_USER;EDIT_ATIDB_PASSWORD;DOTNETVERSIONCHECK;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
-		<row><td>TRANSPORT</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{21D4E25B-49EF-4D9C-9771-DE395E2FC3F4}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
 		<row><td>_IsSetupTypeMin</td><td>Typical</td><td/></row>
