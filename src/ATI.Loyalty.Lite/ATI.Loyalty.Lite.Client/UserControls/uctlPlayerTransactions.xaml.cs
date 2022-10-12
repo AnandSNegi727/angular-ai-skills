@@ -86,12 +86,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             #region Get Transactions Search Option
             List<int> bucketViewID = new List<int>();
-            bucketViewID.Add(bucketViewId);           
+            bucketViewID.Add(bucketViewId);
 
             var vm = (MultiSelectSearchFiltersVM)this.DataContext;
             List<string> statusList = vm.TransactionStatusViewModel.DropDownItems.Where(x => x.IsSelected && !(string.IsNullOrEmpty(x.ItemDisplay))).Select(y => y.ItemDisplay).ToList();
             List<long> propertyIds = vm.PropertyViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
-            
+
             long? outletId = null;
             if (cmbOutlet.SelectedIndex > 0)
             {
@@ -258,10 +258,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiatorStatusName))
             {
                 playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType :
-                                                        playerTransaction.InterfaceName.IsIn(InterfacesEnum.Mobility.ToString()) 
-                                                        && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase) 
-                                                        && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase) ?
-                                                        TransactionType.Reward.ToString() : playerTransaction.TransactionInitiator;
+                                                        GetTransactionType(playerTransaction);
                 playerTransaction.Status = playerTransaction.TransactionInitiatorStatusName;
             }
             else if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiator) && playerTransaction.TransactionInitiator.ToUpper() == TransactionInitiatorsEnum.TierBonus.GetDescription().ToUpper())
@@ -273,6 +270,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 playerTransaction.Status = isDownloadTransactionType ? "N/A" : playerTransaction.TransactionInitiator;
             }
+        }
+
+        private static string GetTransactionType(PlayerTransaction playerTransaction)
+        {
+            string transactionType = playerTransaction.TransactionInitiator;
+
+            //In case of TransactionType.Mobility
+            if (playerTransaction.InterfaceName.Equals(InterfacesEnum.Mobility.ToString(), StringComparison.InvariantCultureIgnoreCase)
+                && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase)
+                && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase))
+            {
+                transactionType = TransactionType.Reward.ToString();
+            }
+
+            return transactionType;
         }
 
         private string GetFormattedAmount(decimal amount, short precision, string currencySymbol)
@@ -393,8 +405,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         CompValue = transactionDetail.CompValue.HasValue ? GetFormattedAmount(transactionDetail.CompValue.Value, _selectedRow.DataPrecision, _selectedRow.CurrencySymbol) : string.Empty,
                         CostToPlayer = GetCostToPlayerAmount(transactionDetail, _selectedRow.CurrencySymbol, _selectedRow.DataPrecision),
                         ExpirationDate = transactionDetail.TransactionStatus.Equals("EXPIRED", StringComparison.InvariantCultureIgnoreCase) ? transactionDetail.ExpirationDate.HasValue ? transactionDetail.ExpirationDate.Value.LocalDateTime.ToString() : string.Empty : string.Empty,
-                        IssuedAmount = _selectedRow.TransactionInitiator.IsIn(TransactionType.Adjustment.ToString(),TransactionInitiatorsEnum.TierBonus.GetDescription()) 
-                                        ? _selectedRow.FormattedCompAmount 
+                        IssuedAmount = _selectedRow.TransactionInitiator.IsIn(TransactionType.Adjustment.ToString(), TransactionInitiatorsEnum.TierBonus.GetDescription())
+                                        ? _selectedRow.FormattedCompAmount
                                         : GetFormattedAmount(Math.Abs(transactionDetail.IssuedAmount), _selectedRow.DataPrecision, _selectedRow.CurrencySymbol),
                         IssuedBy = transactionDetail.IssuedBy,
                         IssuedDate = transactionDetail.IssuedDate.HasValue ? transactionDetail.IssuedDate.Value.LocalDateTime.ToShortDateString() : string.Empty,

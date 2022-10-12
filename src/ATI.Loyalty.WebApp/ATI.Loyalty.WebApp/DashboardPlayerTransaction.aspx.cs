@@ -509,10 +509,7 @@ namespace ATI.Loyalty.WebApp
             if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiatorStatusName))
             {
                 playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType :
-                                                    playerTransaction.InterfaceName.IsIn(InterfacesEnum.Mobility.ToString()) 
-                                                    && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase) 
-                                                    && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase) ?
-                                                    TransactionType.Reward.ToString() : playerTransaction.TransactionInitiator;
+                                                    GetTransactionType(playerTransaction);
 
                 playerTransaction.Status = isDownloadTransactionType && playerTransaction.Status.Equals(TransactionInitiatorStatusEnum.Redeem.ToString(), StringComparison.InvariantCultureIgnoreCase) ? Localize("NotApplicableText") : playerTransaction.TransactionInitiatorStatusName;
             }
@@ -525,6 +522,21 @@ namespace ATI.Loyalty.WebApp
             {
                 playerTransaction.Status = isDownloadTransactionType ? Localize("NotApplicableText") : playerTransaction.TransactionInitiator;
             }
+        }
+
+        private string GetTransactionType(PlayerTransaction playerTransaction)
+        {
+            string transactionType = playerTransaction.TransactionInitiator;
+
+            //In case of TransactionType.Mobility
+            if (playerTransaction.InterfaceName.Equals(InterfacesEnum.Mobility.ToString(), StringComparison.InvariantCultureIgnoreCase) 
+                && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase)
+                && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase))
+            {
+                transactionType=TransactionType.Reward.ToString();
+            }
+
+            return transactionType;
         }
 
         private object GetPlayerTransactions(int skip = 0, int top = 54)
