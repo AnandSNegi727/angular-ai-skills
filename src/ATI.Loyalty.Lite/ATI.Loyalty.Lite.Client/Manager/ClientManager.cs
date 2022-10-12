@@ -1449,7 +1449,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
 
-        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();        
+        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
 
         public static bool IsIdImageScanEnabled { get; set; } = false;
 
@@ -4380,7 +4380,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// AssignedOffer.
         /// </returns>
-        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission)
+        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
             AssignedOffer result = new AssignedOffer();
             try
@@ -9317,7 +9317,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             {
                 lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList).
                     OrderBy(d => d.StatusCode).
-                    ThenByDescending(d => d.EndDate == "NA" ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList(); 
+                    ThenByDescending(d => d.EndDate == "NA" ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList();
                 if (lstExclusionPlan != null && lstExclusionPlan.Count > 0)
                 {
                     lstExclusionPlan.ForEach(x =>
@@ -9827,10 +9827,10 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> data)
         {
-            bool isPublishSuccessful  = false;
+            bool isPublishSuccessful = false;
             try
             {
-                isPublishSuccessful = ATILoyaltyLiteService.PublishRequestToOutbound(data,LoggedInUserId);
+                isPublishSuccessful = ATILoyaltyLiteService.PublishRequestToOutbound(data, LoggedInUserId);
                 logEvent(LogLevel.INFO, "Client Manager PublishRequestToOutbound execution successful.");
             }
             catch (Exception ex)
@@ -11262,6 +11262,10 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
         {
             return ATILoyaltyLiteService.PlayerCardSeedsGetAll(playerId);
+        }
+        public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
+        {
+            return ATILoyaltyLiteService.GetUniversalIdFromMagneticCardSwipeNumber(cardSwipe);
         }
     }
 

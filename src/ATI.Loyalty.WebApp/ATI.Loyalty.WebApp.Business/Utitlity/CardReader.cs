@@ -1,3 +1,4 @@
+using ATI.Loyalty.Common.Business.Utilities;
 using System;
 
 namespace BUSINESS.Utitlity
@@ -40,7 +41,9 @@ namespace BUSINESS.Utitlity
                             output = ParseTrack1(split[0].Substring(1, split[0].Length - 2));
                             break;
                         case "Track2":
-                            output = ParseTrack2(split[1]);
+
+                            CardReaderHelper cardReaderHelper = new CardReaderHelper();
+                            output = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(rawData));
                             break;
                     }
 

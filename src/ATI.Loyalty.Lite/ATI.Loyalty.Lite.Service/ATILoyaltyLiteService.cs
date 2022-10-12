@@ -56,6 +56,7 @@ using ExpirationRuleInfo = ATI.Loyalty.Common.Shared.Entity.ExpirationRuleInfo;
 using reflection = System.Reflection;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
+using ATI.Loyalty.Common.Business.Utilities;
 
 
 namespace ATI.Loyalty.Lite.Service
@@ -170,6 +171,8 @@ namespace ATI.Loyalty.Lite.Service
         private IUserLoginDAL _userLoginDAL = null;
         private IBucketPermissionDal _bucketPermissionDal = null;
         private IPlayerBll _playerBll = null;
+        private CommonUtility.CardReaderHelper _cardReaderHelper;
+
         #endregion
 
         #region Constructor
@@ -188,6 +191,8 @@ namespace ATI.Loyalty.Lite.Service
             _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.PennDB);
             _playerBll = new PlayerBLL(GlobalConstants.PennDB);
             _timeZoneWrapper = new TimeZoneWrapper();
+            _cardReaderHelper = new CommonUtility.CardReaderHelper();
+
         }
 
         /// <summary>
@@ -1402,7 +1407,7 @@ namespace ATI.Loyalty.Lite.Service
         {
             var pushEnrollSuccess = false;
             var forceUpdate = PlayerInformationSyncManager.SyncPlayer(universalPlayerID, properties);
-            if(forceUpdate != null && forceUpdate.Tables.Count > 0 && forceUpdate.Tables[0].Rows.Count > 0)
+            if (forceUpdate != null && forceUpdate.Tables.Count > 0 && forceUpdate.Tables[0].Rows.Count > 0)
             {
                 PostPublisherMessage(forceUpdate, userId);
                 pushEnrollSuccess = true;
@@ -10822,6 +10827,12 @@ namespace ATI.Loyalty.Lite.Service
                 _dataAccessLayer.LogError(objErr);
             }
             return output;
+        }
+
+        public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
+        {
+            return _cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(cardSwipe));
+
         }
         #endregion
     }
