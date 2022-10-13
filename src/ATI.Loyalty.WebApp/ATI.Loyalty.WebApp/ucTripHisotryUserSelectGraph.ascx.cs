@@ -1029,7 +1029,7 @@ namespace ATI.Loyalty.WebApp
         public string GenerateGridFooter()
         {
             StringBuilder stringBuilder = new StringBuilder();
-            var result = "<td class='text-center'>##</td>";
+            var result = "<td class='text-right'>##</td>";
             if (_configuredDataPoints.Any() && _playerTripHistoryDetail.Any())
             {
                 for (int i = 0; i < _configuredDataPoints.Count; i++)
@@ -1171,11 +1171,11 @@ namespace ATI.Loyalty.WebApp
             if (amountText.Contains("-") && !isRatingBreakDown)
             {
                 amountText = amountText.Replace("-", String.Empty);
-                result = $"<div class='text-center error'>({currencySymbol}{amountText})</div>";
+                result = $"<div class='text-right error'>({currencySymbol}{amountText})</div>";
             }
             else
             {
-                result = $"<div class='text-center'>{currencySymbol}{amountText}</div>";
+                result = $"<div class='text-right'>{currencySymbol}{amountText}</div>";
             }
 
             return result;
@@ -1192,12 +1192,12 @@ namespace ATI.Loyalty.WebApp
                 var isValidBreakdown = !actualDataPoint.IsNullOrEmpty() && actualDataPoint.Any(a => a.RatingTypeID.Equals(ratingTypeId));
 
                 result = isValidBreakdown
-                   ? $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>"
-                   : $"<div class='text-center'>-</div>";
+                   ? $"<div class='text-right'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>"
+                   : $"<div class='text-right'>-</div>";
             }
             else
             {
-                result = $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
+                result = $"<div class='text-right'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
             }
 
             return result;
@@ -1205,7 +1205,7 @@ namespace ATI.Loyalty.WebApp
 
         private string GetEmptyContent()
         {
-            return $"<div class='text-center'>-</div>";
+            return $"<div class='text-right'>-</div>";
         }
 
         private (DateTime, DateTime) GetDateRange(string periodAttribute, int dynamicValue)
