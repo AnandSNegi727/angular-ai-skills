@@ -38,6 +38,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Hyphen = "-";
         private const string ZERO_TIME_SPAN = "00:00:00";
         private const int PROPERTY_CODE_COUNT_TO_SHOW = 4;
+        private const string EliminateString = "s";
 
         private GroupPermissionInfo groupPermission = null;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
@@ -380,6 +381,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
                     {
                         DateRange = dateRangeArry[0] + CommonShared.GlobalConstants.SPACE + dateRangeArry[2];
+                        DateRange = DateRange.Substring(DateRange.Length - 1).Equals(EliminateString) ?DateRange.Remove(DateRange.Length - 1) : DateRange;
                         Value = dateRangeArry[1];
                     }
                 }
@@ -848,8 +850,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 case AppConstants.CURRENT_TRIP:
                                     tripStatus = TripStatus.Open;
                                     periodicalTripDetail = new List<PlayerTripDetail>();
-                                    var openedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Open && x.TripEndDateTime != null)
-                                        .OrderByDescending(x => x.TripEndDateTime)
+                                    var openedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Open)
+                                        .OrderByDescending(x => x.TripNumber)
                                         .ToList();
                                     if (!openedTrips.IsNullOrEmpty())
                                     {
