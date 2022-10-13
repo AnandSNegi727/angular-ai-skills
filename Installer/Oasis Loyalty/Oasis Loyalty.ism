@@ -2097,6 +2097,7 @@ else
 end if
                                 
 strUpdatedText=Replace(strText,"Data Source=**DBSERVER**;Initial Catalog=**DBNAME**;User ID=**DBUSER**;Password=**DBPASSWORD**",connectionString)
+strUpdatedText=Replace(strUpdatedText,"**APPVERSION**",Session.Property("ProductVersion"))
 
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
