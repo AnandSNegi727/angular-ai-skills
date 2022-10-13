@@ -838,17 +838,18 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                             List<PlayerTripDetail> distinctCurrentTrips = null;
                             List<PlayerTripDetail> distinctTrips = closedTrips?
-                                     .DistinctBy(x => x.TripNumber)
-                                     .OrderByDescending(x => x.TripEndDTO)
-                                     .ToList();
+                                .Where(t => t.TripEndDateTime != null)
+                                .DistinctBy(x => x.TripNumber)
+                                .OrderByDescending(x => x.TripEndDateTime)
+                                .ToList();
 
                             switch (tripPeriodDetail.TripPeriodAttributeDisplayName)
                             {
                                 case AppConstants.CURRENT_TRIP:
                                     tripStatus = TripStatus.Open;
                                     periodicalTripDetail = new List<PlayerTripDetail>();
-                                    var openedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Open)
-                                        .OrderByDescending(x => x.TripNumber)
+                                    var openedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Open && x.TripEndDateTime != null)
+                                        .OrderByDescending(x => x.TripEndDateTime)
                                         .ToList();
                                     if (!openedTrips.IsNullOrEmpty())
                                     {
