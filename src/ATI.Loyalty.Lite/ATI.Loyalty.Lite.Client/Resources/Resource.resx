@@ -198,6 +198,9 @@
   <data name="NEGATIVE_LIMIT_REACHED" xml:space="preserve">
     <value>Negative Limit for User has reached and Comp/Dcomp cannot be issued.</value>
   </data>
+  <data name="OPTIN_REQUIRED" xml:space="preserve">
+    <value>Opt-In is required, if preferred is selected.</value>
+  </data>
   <data name="PHONE_PREFERRED_VALIDATION" xml:space="preserve">
     <value>Changes cannot be saved without any other Phone preferred selection.</value>
   </data>
