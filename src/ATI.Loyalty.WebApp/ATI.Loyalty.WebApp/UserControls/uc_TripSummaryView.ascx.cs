@@ -658,7 +658,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     var currencySymbol = gridViewRow.Cells[1].Text.IsIn(TripDataPointsConstants.POINTS_EARNED,
                         TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED,
-                        TripDataPointsConstants.POINTS_PRIZE_REDEEMED,
                         TripDataPointsConstants.POINTS_REDEEMED,
                         TripDataPointsConstants.POINTS_REDEEMED_AT_EGM,
                         TripDataPointsConstants.POINTS_TO_PROMO,
@@ -1088,6 +1087,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             DataRow[] foundRow = playerTripDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
 
+            int countOfTrips = !playerTripSummaryView.IsNullOrEmpty() ? playerTripSummaryView.DistinctBy(t => t.TripNumber).Count() : 0;
+
             if (foundRow == null || foundRow.Length == 0)
             {
                 DataRow row = playerTripDT.NewRow();
@@ -1172,7 +1173,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case TripDataPointsConstants.ADS:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.AvgDailySpend);
+                    foundRow[0][columnHeader] = countOfTrips > 1
+                        ? (playerTripSummaryView.Sum(x => x.AvgDailySpend)) / countOfTrips
+                        : playerTripSummaryView.Sum(x => x.AvgDailySpend);
+
                     foreach (var item in filteredRatingsToDisp)
                     {
                         ratingFound = false;
@@ -1240,7 +1244,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case TripDataPointsConstants.AVERAGE_DAILY_THEO:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.AvgDailyTheo);
+                    foundRow[0][columnHeader] = countOfTrips > 1
+                        ? (playerTripSummaryView.Sum(x => x.AvgDailyTheo)) / countOfTrips
+                        : playerTripSummaryView.Sum(x => x.AvgDailyTheo);
+
                     foreach (var item in filteredRatingsToDisp)
                     {
                         ratingFound = false;
@@ -1274,7 +1281,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.AvgDailyWin);
+                    foundRow[0][columnHeader] = countOfTrips > 1
+                        ? (playerTripSummaryView.Sum(x => x.AvgDailyWin)) / countOfTrips
+                        : playerTripSummaryView.Sum(x => x.AvgDailyWin);
+
                     foreach (var item in filteredRatingsToDisp)
                     {
                         ratingFound = false;
@@ -1415,9 +1425,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     break;
 
-
                 case TripDataPointsConstants.AVERAGE_BET:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.AverageBet);
+                    foundRow[0][columnHeader] = countOfTrips > 1
+                       ? (playerTripSummaryView.Sum(x => x.AverageBet)) / countOfTrips
+                       : playerTripSummaryView.Sum(x => x.AverageBet); 
+
                     foreach (var item in filteredRatingsToDisp)
                     {
                         ratingFound = false;

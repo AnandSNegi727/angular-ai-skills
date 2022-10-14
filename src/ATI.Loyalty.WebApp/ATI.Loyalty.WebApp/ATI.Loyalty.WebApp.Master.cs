@@ -1,14 +1,11 @@
-using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
 using BUSINESS;
 using BUSINESS.Manager;
 using Entity;
-using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
@@ -22,7 +19,8 @@ using System.Web;
 using System.Web.Configuration;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using static ATI.Loyalty.Common.Shared.Helpers.CardReaderHelper;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Business.System.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -734,7 +732,8 @@ namespace ATI.Loyalty.WebApp
             {
                 if (_readComplete)
                 {
-                    string universalPlayerId = GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(progressText.Text));
+                    CardReaderHelper cardReaderHelper = new CardReaderHelper( );
+                    string universalPlayerId = cardReaderHelper. GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(progressText.Text));
                     if (!string.IsNullOrWhiteSpace(universalPlayerId) && IsValidPlayer(universalPlayerId))
                     {
                         txtPlayerId.Text = universalPlayerId;

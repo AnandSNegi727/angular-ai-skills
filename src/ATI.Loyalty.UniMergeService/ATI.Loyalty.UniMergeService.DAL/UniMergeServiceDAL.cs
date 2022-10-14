@@ -21,6 +21,7 @@ using ATI.Loyalty.Utility;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using ATI.Loyalty.Common.Data.DAL;
+using ATI.Loyalty.Models.BO.Flag;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -3890,6 +3891,21 @@ namespace OasisLoyalty.UniMergeService.DAL
                 ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.Message);
             }
             return playerFlags;
+        }
+
+        public List<PlayerPropertyFlag> GetPlayerFlagAttributes(long playerId, string flagType)
+        {
+            var playerFlagAttributes = new List<PlayerPropertyFlag>();
+            try
+            {
+                var _playerFlagDAL = new PlayerFlagDAL();
+                playerFlagAttributes = _playerFlagDAL.GetPlayerFlagAttributes(playerId, flagType);
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.Message);
+            }
+            return playerFlagAttributes;
         }
 
         #endregion

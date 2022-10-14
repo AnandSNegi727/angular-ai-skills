@@ -1,5 +1,6 @@
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Transactions;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -127,5 +128,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
         List<BucketViewAdGroup> GetAllBucketViewAdGroups();
         List<string> GetPlayerFlagNames(long playerId);
         DataTable GetAllNonUniversePropertiesGamingDate();
+        List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
+        string GenerateNewOCR(long playerId);
+        string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
+
     }
 }

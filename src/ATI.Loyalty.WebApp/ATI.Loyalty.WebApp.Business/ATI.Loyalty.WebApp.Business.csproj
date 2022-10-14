@@ -77,13 +77,13 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-13-Daily\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-26-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-31-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Command, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Command.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Command.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-88-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-99-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Enrollment, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Enrollment.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Enrollment.dll</HintPath>
@@ -92,7 +92,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-38-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-41-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-6-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -101,7 +101,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.External.DataMagine.1.0.0-1-Daily\lib\net462\ATI.Loyalty.External.DataMagine.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-47-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-53-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
@@ -660,11 +660,13 @@
     <Compile Include="PlayerArchiveModels\PlayerArchivingSchedule.cs" />
     <Compile Include="PublishHelper.cs" />
     <Compile Include="ReportFilterHelper\ApiCommandExecuter.cs" />
+    <Compile Include="ReportFilterHelper\Base\DBCommandExecuter.cs" />
     <Compile Include="ReportFilterHelper\ICommandExecuter.cs" />
     <Compile Include="ReportFilterHelper\RangeValidator.cs" />
     <Compile Include="ReportFilterHelper\ReportFilterCommandFactory.cs" />
     <Compile Include="ReportFilterHelper\ReportCommandJsonModel.cs" />
-    <Compile Include="ReportFilterHelper\SQLCommandExecuter.cs" />
+    <Compile Include="ReportFilterHelper\NonQuerySQLCommandExecuter.cs" />
+    <Compile Include="ReportFilterHelper\DataSetSQLCommandExecuter.cs" />
     <Compile Include="Service References\SpyderService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

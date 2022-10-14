@@ -1,6 +1,7 @@
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.CardPrint;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Earnings;
@@ -55,6 +56,7 @@ using ExpirationRuleInfo = ATI.Loyalty.Common.Shared.Entity.ExpirationRuleInfo;
 using reflection = System.Reflection;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
+using ATI.Loyalty.Common.Business.Utilities;
 
 
 namespace ATI.Loyalty.Lite.Service
@@ -169,6 +171,8 @@ namespace ATI.Loyalty.Lite.Service
         private IUserLoginDAL _userLoginDAL = null;
         private IBucketPermissionDal _bucketPermissionDal = null;
         private IPlayerBll _playerBll = null;
+        private CommonUtility.CardReaderHelper _cardReaderHelper;
+
         #endregion
 
         #region Constructor
@@ -187,6 +191,8 @@ namespace ATI.Loyalty.Lite.Service
             _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.PennDB);
             _playerBll = new PlayerBLL(GlobalConstants.PennDB);
             _timeZoneWrapper = new TimeZoneWrapper();
+            _cardReaderHelper = new CommonUtility.CardReaderHelper();
+
         }
 
         /// <summary>
@@ -1401,7 +1407,7 @@ namespace ATI.Loyalty.Lite.Service
         {
             var pushEnrollSuccess = false;
             var forceUpdate = PlayerInformationSyncManager.SyncPlayer(universalPlayerID, properties);
-            if(forceUpdate != null && forceUpdate.Tables.Count > 0 && forceUpdate.Tables[0].Rows.Count > 0)
+            if (forceUpdate != null && forceUpdate.Tables.Count > 0 && forceUpdate.Tables[0].Rows.Count > 0)
             {
                 PostPublisherMessage(forceUpdate, userId);
                 pushEnrollSuccess = true;
@@ -10756,6 +10762,78 @@ namespace ATI.Loyalty.Lite.Service
             return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
         }
 
+        /// <summary>
+        /// Get Player Cards By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            var output = new List<UC_PL_Card>();
+            try
+            {
+                output = _dataAccessLayer.GetPlayerCardsByPlayerId(playerId);
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return output;
+        }
+
+        /// <summary>
+        /// Generate Player's New OCR
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public string GenerateNewOCR(long playerId)
+        {
+            return _playerBll.GenerateNewOCR(playerId);
+        }
+
+        /// <summary>
+        /// Get All Player Card Seeds By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        [OperationBehavior]
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            var output = new List<PlayerCardSeeds>();
+            try
+            {
+                output = _dataAccessLayer.PlayerCardSeedsGetAll(playerId);
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return output;
+        }
+
+        public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
+        {
+            return _cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(cardSwipe));
+
+        }
         #endregion
     }
 }

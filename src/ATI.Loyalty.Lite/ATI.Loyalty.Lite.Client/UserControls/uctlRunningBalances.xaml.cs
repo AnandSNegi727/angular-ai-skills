@@ -108,6 +108,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 runningBalanceDetail.TransactionTypeName = TransactionInitiatorsEnum.TierBonus.GetDescription();
                             }
                         }
+
+                        ModifyTransaction(balance.RunningBalanceDetails);
                     }
                 }
 
@@ -119,6 +121,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlManageOverflowEarnings BindGrid -->" + e.ToString());
                 throw;
+            }
+        }
+
+        //Right now this is handling here,
+        //will do in DB if required
+        private void ModifyTransaction(List<RunningBalanceDetail> lstRunningBalanceDetail)
+        {
+            List<decimal> amoutList = new List<decimal>();
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionTypeName.Equals(TransactionType.Reward.ToString())
+                && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                amoutList.Add(item.BucketAmount);
+            }
+
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionType.Equals(TransactionType.Void.ToString()) && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                ModifyTransactionInitiator(item, amoutList);
+            }
+        }
+
+        private void ModifyTransactionInitiator(RunningBalanceDetail item, List<decimal> amoutList)
+        {
+            if (amoutList.Any(x => x == item.BucketAmount * -1))
+            {
+                item.TransactionInitiator = TransactionType.Reward.ToString();
             }
         }
         private string GetTransactionTypeValue(RunningBalanceDetail runningBalanceDetail)

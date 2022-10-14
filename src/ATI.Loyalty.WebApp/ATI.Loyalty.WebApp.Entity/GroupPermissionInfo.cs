@@ -3738,6 +3738,11 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow a user to Reserve an Active Private Offer
         /// </summary>
         public bool RESERVEPLAYERPRIVATEOFFER { get; set; }
+        /// <summary>
+        /// Allow current year to be present in Annual Activity Report
+        /// </summary>
+        public bool VIEWCURRENTCALENDERYEARACTIVITYREPORT { get; set; }
+        
 
 
     }

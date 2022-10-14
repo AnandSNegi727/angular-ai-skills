@@ -147,7 +147,7 @@ namespace ATI.Loyalty.WebApp
 
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
 
-        public bool IsDisplayPlayerTripHistory => _playerTripDetails != null && _playerTripDetails.Any();
+        public bool IsDisplayPlayerTripHistory => _playerTripHistoryDetail != null && _playerTripHistoryDetail.Any();
 
         GroupPermissionInfo objGroupPermission;
 
@@ -709,8 +709,7 @@ namespace ATI.Loyalty.WebApp
 
                     tripHistory.PointsBucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsBucketAwardRedeemed) ?? 0, PrecisionValue);
                     tripHistory.CompsBucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsBucketAwardRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.PointsPrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsPrizeRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.CompsPrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsPrizeRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
 
                     (string propCode, string propName) = GetProperty(tripDetail.ToList());
                     tripHistory.PropertyCode = propCode;
@@ -790,8 +789,7 @@ namespace ATI.Loyalty.WebApp
                     ratingDetail.UniversalPromoRedeemed =
                     ratingDetail.PointsBucketAwardRedeemed =
                     ratingDetail.CompsBucketAwardRedeemed =
-                    ratingDetail.PointsPrizeRedeemed =
-                    ratingDetail.CompsPrizeRedeemed =
+                    ratingDetail.PrizeRedeemed =
                     ratingDetail.Wager = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue);
                     ratingDetail.RatingTypeID = rating.RatingTypeID;
                     ratingDetail.TierPointsAdjustment = "0";
@@ -968,12 +966,8 @@ namespace ATI.Loyalty.WebApp
                     result = GenerateContent(tripHistoryDetail.CompsBucketAwardRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
-                case TripDataPointsConstants.POINTS_PRIZE_REDEEMED:
-                    result = GenerateContent(tripHistoryDetail.PointsPrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
-                    break;
-
-                case TripDataPointsConstants.COMPS_PRIZE_REDEEMED:
-                    result = GenerateContent(tripHistoryDetail.CompsPrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
+                case TripDataPointsConstants.PRIZE_REDEEMED:
+                    result = GenerateContent(tripHistoryDetail.PrizeRedeemed, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
                 default:
@@ -988,7 +982,6 @@ namespace ATI.Loyalty.WebApp
             string result;
             var currencySymbol = (dataPointName.IsIn(TripDataPointsConstants.POINTS_BUCKET_AWARD_REDEEMED,
                                         TripDataPointsConstants.TIER_POINTS_ADJUSTMENT,
-                                        TripDataPointsConstants.POINTS_PRIZE_REDEEMED,
                                         TripDataPointsConstants.POINTS_REDEEMED,
                                         TripDataPointsConstants.POINTS_REDEEMED_AT_EGM)) ? String.Empty : CurrencySymbol;
             if (isRatingRow)
@@ -1036,7 +1029,7 @@ namespace ATI.Loyalty.WebApp
         public string GenerateGridFooter()
         {
             StringBuilder stringBuilder = new StringBuilder();
-            var result = "<td class='text-center'>##</td>";
+            var result = "<td class='text-right'>##</td>";
             if (_configuredDataPoints.Any() && _playerTripHistoryDetail.Any())
             {
                 for (int i = 0; i < _configuredDataPoints.Count; i++)
@@ -1149,16 +1142,10 @@ namespace ATI.Loyalty.WebApp
                             stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, compsBucketAwardRedeemed.ToString())));
                             break;
 
-                        case TripDataPointsConstants.POINTS_PRIZE_REDEEMED:
-                            var pointsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsPrizeRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(String.Empty, pointsPrizeRedeemed.ToString())));
+                        case TripDataPointsConstants.PRIZE_REDEEMED:
+                            var pointsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PrizeRedeemed));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, pointsPrizeRedeemed.ToString())));
                             break;
-
-                        case TripDataPointsConstants.COMPS_PRIZE_REDEEMED:
-                            var compsPrizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.CompsPrizeRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, compsPrizeRedeemed.ToString())));
-                            break;
-
 
                         default:
                             break;
@@ -1184,11 +1171,11 @@ namespace ATI.Loyalty.WebApp
             if (amountText.Contains("-") && !isRatingBreakDown)
             {
                 amountText = amountText.Replace("-", String.Empty);
-                result = $"<div class='text-center error'>({currencySymbol}{amountText})</div>";
+                result = $"<div class='text-right error'>({currencySymbol}{amountText})</div>";
             }
             else
             {
-                result = $"<div class='text-center'>{currencySymbol}{amountText}</div>";
+                result = $"<div class='text-right'>{currencySymbol}{amountText}</div>";
             }
 
             return result;
@@ -1205,12 +1192,12 @@ namespace ATI.Loyalty.WebApp
                 var isValidBreakdown = !actualDataPoint.IsNullOrEmpty() && actualDataPoint.Any(a => a.RatingTypeID.Equals(ratingTypeId));
 
                 result = isValidBreakdown
-                   ? $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>"
-                   : $"<div class='text-center'>-</div>";
+                   ? $"<div class='text-right'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>"
+                   : $"<div class='text-right'>-</div>";
             }
             else
             {
-                result = $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
+                result = $"<div class='text-right'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
             }
 
             return result;
@@ -1218,14 +1205,14 @@ namespace ATI.Loyalty.WebApp
 
         private string GetEmptyContent()
         {
-            return $"<div class='text-center'>-</div>";
+            return $"<div class='text-right'>-</div>";
         }
 
         private (DateTime, DateTime) GetDateRange(string periodAttribute, int dynamicValue)
         {
             DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
             DateTime tripEndDate = currentPropertyDateTime;
-            DateTime startDate;
+            DateTime startDate = currentPropertyDateTime;
             switch (periodAttribute)
             {
                 case AppConstants.LastTripPeriodAttribute:
@@ -1234,7 +1221,8 @@ namespace ATI.Loyalty.WebApp
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-dynamicValue);
+                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue)).AddDays(AppConstants.NumericOne - startDate.Day);
+                    tripEndDate = startDate.AddMonths(Convert.ToInt32(dynamicValue)).AddDays(-AppConstants.NumericOne);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-dynamicValue);

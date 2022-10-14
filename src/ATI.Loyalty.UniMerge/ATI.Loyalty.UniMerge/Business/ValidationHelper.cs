@@ -3,6 +3,7 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.Enums.Flag;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
@@ -570,14 +571,27 @@ namespace QuickMerge.Business
         /// </returns>
         public bool HasActivePbtCashAccount(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
         {
-            var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
-
-            bool playerPBTCashAccountExists = victimPlayerFlagTypes.Contains(PlayerFlagType.PBTCash.GetDescription());
+            //var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
+            var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagAttributes(victimPlayerInfo.PlayerId, PlayerFlagType.PBTCash.GetDescription());
+            bool pbtCashActive = victimPlayerFlagTypes != null && victimPlayerFlagTypes.Exists(x => x.Active);
+            bool pbtCashInactiveWithBalance = victimPlayerFlagTypes != null && victimPlayerFlagTypes.Exists(x => x.PlayerFlagAttribute.Equals(PbtCashStatus.InactiveWithBalance.Description(), StringComparison.InvariantCultureIgnoreCase));
 
             errorMessage = null;
-            if (playerPBTCashAccountExists)
+            if (pbtCashActive)
             {
                 errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.PBTCashAccountErrorMessage;
+                _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
+                                                            survivorPlayerInfo.PlayerId,
+                                                            App.CurrentUserId,
+                                                            App.UserDefaultPropId,
+                                                            errorMessage,
+                                                            -1,
+                                                            (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                return true;
+            }
+            else if (pbtCashInactiveWithBalance)
+            {
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.InactivePBTCashAccountErrorMessage;
                 _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,

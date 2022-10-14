@@ -717,7 +717,7 @@
                                                 <Grid Grid.Row="17">
                                                     <StackPanel Orientation="Vertical" Name="PrintCardStackPanel" >
                                                         <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
-                                                            <TextBlock Name="PrintCardTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Print Card</TextBlock>
+                                                            <TextBlock Name="PrintCardTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Print/Reissue Card</TextBlock>
                                                         </StackPanel>
                                                         <StackPanel  Background="#DAD9D9" Height="3">
                                                         </StackPanel>

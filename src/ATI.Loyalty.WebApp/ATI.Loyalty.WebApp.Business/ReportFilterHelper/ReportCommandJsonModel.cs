@@ -14,8 +14,10 @@ namespace BUSINESS.ReportFilterHelper
         public string IDColumn { get; set; }
         public string NameColumn { get; set; }
         public IDictionary<string,object> Param { get; set; }
+        public string ConnectionKey { get; set; }
+        public string OutResultName { get; set; }        
     }
-
    
+
 
 }

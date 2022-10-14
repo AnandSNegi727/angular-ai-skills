@@ -13,7 +13,7 @@ namespace BUSINESS.ReportFilterHelper
 {
     public interface ICommandExecuter
     {
-        object Execute(ReportCommandJsonModel reportCommandJsonModel, DateTime currentPropertyDateTime);
+        object Execute(DateTime currentPropertyDateTime);
     }
 
 }
