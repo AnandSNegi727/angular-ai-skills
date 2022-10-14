@@ -665,8 +665,7 @@ namespace ATI.Loyalty.WebApp
                     : _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();
 
                 var playerTripGroups = _playerTripDetails?
-                    .Where(t => t.TripEndDateTime != null)
-                    .OrderByDescending(t => t.TripEndDateTime)?
+                    .OrderByDescending(t => t.TripNumber)?
                     .GroupBy(p => p.TripNumber);
 
                 if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
