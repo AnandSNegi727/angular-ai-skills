@@ -1021,7 +1021,8 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
 		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td/></row>
+		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>OnProtocalChange</td><td>1</td><td>2</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
@@ -2732,7 +2733,7 @@ end if
 		<row><td>OLLAppVersionChange</td><td>LiteClient</td><td>**APP_VERSION**</td><td>[ProductVersion]</td><td>3</td><td>3</td></row>
 		<row><td>OLLServiceIPChange</td><td>LiteClient</td><td>**SERVICE_IP**</td><td>[EDIT_SERVICE_IP]</td><td>3</td><td>9</td></row>
 		<row><td>OLLServiceNameChange</td><td>LiteClient</td><td>**SERVICE_NAME**</td><td>[EDIT_SERVICE_NAME]</td><td>3</td><td>10</td></row>
-		<row><td>OLLServiceProtocolChange</td><td>LiteClient</td><td>**SERVICE_PROTOCOL**</td><td>[EDIT_PROTOCOL]</td><td>3</td><td>8</td></row>
+		<row><td>OLLServiceProtocolChange</td><td>LiteClient</td><td>**SERVICE_PROTOCOL**</td><td>[EDIT_PROTOCOL]</td><td>1</td><td>8</td></row>
 		<row><td>SecurityModeChange</td><td>AutoUpdater</td><td>**SECURITYMODE**</td><td>[SECURITY_MODE]</td><td>3</td><td>5</td></row>
 		<row><td>SecurityModeChangeClient</td><td>LiteClient</td><td>**SECURITYMODE**</td><td>[SECURITY_MODE]</td><td>3</td><td>11</td></row>
 		<row><td>ServiceIPChange</td><td>AutoUpdater</td><td>**SERVICE_IP**</td><td>[EDIT_SERVICE_IP]</td><td>3</td><td>3</td></row>
@@ -7101,7 +7102,6 @@ end if
 		<row><td>MsiConfigureServices</td><td>VersionMsi &gt;= "5.00"</td><td>5850</td><td>MSI5 MsiConfigureServices</td><td/></row>
 		<row><td>MsiPublishAssemblies</td><td/><td>6250</td><td>MsiPublishAssemblies</td><td/></row>
 		<row><td>MsiUnpublishAssemblies</td><td/><td>1750</td><td>MsiUnpublishAssemblies</td><td/></row>
-		<row><td>OnProtocalChange</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
 		<row><td>PatchFiles</td><td/><td>4090</td><td>PatchFiles</td><td/></row>
 		<row><td>ProcessComponents</td><td/><td>1600</td><td>ProcessComponents</td><td/></row>
 		<row><td>PublishComponents</td><td/><td>6200</td><td>PublishComponents</td><td/></row>
