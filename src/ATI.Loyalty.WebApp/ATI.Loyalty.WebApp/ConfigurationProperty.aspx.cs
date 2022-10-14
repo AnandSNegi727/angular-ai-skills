@@ -8,6 +8,7 @@ using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -49,7 +50,7 @@ namespace ATI.Loyalty.WebApp
         private const string DiscretionaryCompMethodValidationMsg_Key = "DiscretionaryCompMethodValidationMsg";
         private const string CompExchangeLevelValidationMsg_Key = "CompExchangeLevelValidationMsg";
         private const string ZipCodeValidationMsg_Key = "ZipCodeValidationMsg";
-
+        private const string PropertyInfo = "PropertyInfo";
         #endregion
 
         /// <summary>
@@ -60,6 +61,8 @@ namespace ATI.Loyalty.WebApp
         #region private variables
 
         private const long UNIVERSAL_PROPERTY_ID = 21;
+        private const string PROPERTIESINFO = "PropertiesInfo";
+
         /// <summary>
         /// The sb
         /// </summary>
@@ -773,7 +776,8 @@ namespace ATI.Loyalty.WebApp
                         this.SearchProperty();
                         lstProperty.SelectedValue = propID.ToString();
                         this.DisplayProperty(propID);
-                        btnSave.Visible = objGroupPermission.EDITPROPCONFIG;                        
+                        btnSave.Visible = objGroupPermission.EDITPROPCONFIG;
+                        InvalidateCache();
                     }
                     else
                     {
@@ -797,6 +801,7 @@ namespace ATI.Loyalty.WebApp
                         lblMessage.Text = Localize(PROPERTY_UPDATED);
                         lblMessage.ForeColor = System.Drawing.Color.Green;
                         currentSavedPromoMethod = promoMethodSelected;
+                        InvalidateCache();
                     }
                     else
                     {
@@ -982,6 +987,15 @@ namespace ATI.Loyalty.WebApp
             chkCompOnDAP.Text = string.Format(Localize("OnDAP"), DisplayName.GetEvalData("[CompName]"));
             chkCompXchEnabled.Text = string.Format(Localize("CompExchangeLevelPlaceholder"), DisplayName.GetEvalData("[CompName]"));
             chkDiscComp.Text = string.Format(Localize("DiscretionaryComps"), DisplayName.GetEvalData("[CompName]"));
+        }
+
+        private void InvalidateCache()
+        {
+            #region Invalidate cache
+            List<string> cacheKeys = new List<string>();
+            cacheKeys.Add(PROPERTIESINFO);
+            ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PropertyInfo);
+            #endregion
         }
         #endregion
 
