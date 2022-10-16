@@ -120,20 +120,77 @@
   <data name="Alert" xml:space="preserve">
     <value>Alert</value>
   </data>
+  <data name="ArchivedAccount" xml:space="preserve">
+    <value>Archived</value>
+  </data>
+  <data name="BadContact" xml:space="preserve">
+    <value>Bad Contact</value>
+  </data>
+  <data name="BadPin" xml:space="preserve">
+    <value>Bad PIN</value>
+  </data>
+  <data name="BalanceExpirationException" xml:space="preserve">
+    <value>Balance Expiration Exception</value>
+  </data>
   <data name="CAMPARISON_PERIOD" xml:space="preserve">
     <value>Comparison Period</value>
+  </data>
+  <data name="CommentCount" xml:space="preserve">
+    <value>Comment Count</value>
+  </data>
+  <data name="ConfiguredExclusion" xml:space="preserve">
+    <value>Configured Exclusion</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Credit</value>
+  </data>
+  <data name="CreditLimited" xml:space="preserve">
+    <value>Credit Limited</value>
   </data>
   <data name="CURRENT_TIER" xml:space="preserve">
     <value>Current Tier: </value>
   </data>
+  <data name="DapOrSelfExcluded" xml:space="preserve">
+    <value>DAP/Self Excluded</value>
+  </data>
+  <data name="Deceased" xml:space="preserve">
+    <value>Deceased</value>
+  </data>
   <data name="DOB_Text" xml:space="preserve">
     <value>DOB:</value>
+  </data>
+  <data name="DoNotArchive" xml:space="preserve">
+    <value>Do Not Archive</value>
+  </data>
+  <data name="Earner" xml:space="preserve">
+    <value>Corporate Rewards- Earner Flag</value>
   </data>
   <data name="EnrolledAt" xml:space="preserve">
     <value>Enrolled At:</value>
   </data>
   <data name="EnrollmentType" xml:space="preserve">
     <value>Enrollment Type:</value>
+  </data>
+  <data name="FrozenAccount" xml:space="preserve">
+    <value>Frozen Account</value>
+  </data>
+  <data name="FrozenOasisAccount" xml:space="preserve">
+    <value>Frozen Oasis Account</value>
+  </data>
+  <data name="Host" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="Hotel" xml:space="preserve">
+    <value>Hotel</value>
+  </data>
+  <data name="IdExpired" xml:space="preserve">
+    <value>ID Expired</value>
+  </data>
+  <data name="InHouse" xml:space="preserve">
+    <value>In House</value>
+  </data>
+  <data name="Interest" xml:space="preserve">
+    <value>Interest</value>
   </data>
   <data name="LBL_BALANCES" xml:space="preserve">
     <value>Balances</value>
@@ -147,11 +204,23 @@
   <data name="MemberSince" xml:space="preserve">
     <value>Member Since:</value>
   </data>
+  <data name="MergeAccount" xml:space="preserve">
+    <value>Merge</value>
+  </data>
+  <data name="MergeError" xml:space="preserve">
+    <value>Merge Error</value>
+  </data>
   <data name="MergeErrorFlagMessage" xml:space="preserve">
     <value>Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.</value>
   </data>
+  <data name="NoContact" xml:space="preserve">
+    <value>Do Not Contact</value>
+  </data>
   <data name="OCCUPATION" xml:space="preserve">
     <value>Occupation:</value>
+  </data>
+  <data name="PbtCashAccount" xml:space="preserve">
+    <value>PBT Cash Account</value>
   </data>
   <data name="PlayerArchivalStatus" xml:space="preserve">
     <value>Player Archival Status</value>
@@ -168,8 +237,17 @@
   <data name="PRINT_REISSUE_CARD" xml:space="preserve">
     <value>Print/Reissue Card</value>
   </data>
+  <data name="Redeemer" xml:space="preserve">
+    <value>Corporate Rewards- Redeemer Flag</value>
+  </data>
+  <data name="SeasonalAddress" xml:space="preserve">
+    <value>Seasonal Address</value>
+  </data>
   <data name="SEASONAL_ADDRESS" xml:space="preserve">
     <value>SEASONAL ADDRESS INFORMATION</value>
+  </data>
+  <data name="TemporaryAccount" xml:space="preserve">
+    <value>Temporary Account</value>
   </data>
   <data name="TIER_POINTS" xml:space="preserve">
     <value>Tier Points: </value>
@@ -177,7 +255,13 @@
   <data name="TRANSPORTATION_GROUP" xml:space="preserve">
     <value>TRANSPORTATION GROUP</value>
   </data>
+  <data name="TransportGroup" xml:space="preserve">
+    <value>Transport Group</value>
+  </data>
   <data name="VIEW_TIER_DETAILS" xml:space="preserve">
     <value>View Tier Details</value>
+  </data>
+  <data name="WalletAccount" xml:space="preserve">
+    <value>Wallet</value>
   </data>
 </root>

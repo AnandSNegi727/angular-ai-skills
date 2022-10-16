@@ -230,55 +230,34 @@
                                                         <asp:Button ID="btnIssueComp" runat="server" CssClass="btn btn-sm btn-info" OnClick="btnIssueComp_Click" Text="Issue Comp" />
                                                     </div>
                                                     <div class="clsflag">
-
-                                                        <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" />
-                                                        <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Visible="false" Text="FZ" ToolTip="Frozen Account" />
-                                                        <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" /><%--Done--%>
-                                                        <asp:Button ID="btnPC" runat="server" OnClick="btnPC_Click" Visible="false" CssClass="btn btn-sm playerFlagPC" Text="PC" ToolTip="PBT Cash Account" /><%--Done--%>
-                                                        <asp:Button ID="btnFO" runat="server" OnClick="btnFO_Click" Visible="false" CssClass="btn btn-sm playerFlagFO" Text="FO" ToolTip="Frozen Oasis Account" /><%--Done--%>
-                                                        <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="Wallet" /><%--Done--%>
-                                                        <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" /><%--Done--%>
-                                                        <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnDap1" runat="server" CssClass="btn btn-sm playerFlagEx" OnClick="btnDap_Click" Text="EX" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnFl" runat="server" CssClass="btn btn-sm playerFlagFL" OnClick="btnFl_Click" Text="Fl" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnMerge1" runat="server" CssClass="btn btn-sm playerFlagME" OnClick="btnMerge_Click" Text="Me" />
-                                                        <asp:Button ID="btnAssociatedHosts" runat="server" OnClick="btnAssociatedHosts_Click" Text="Hs" CssClass="btn btn-sm playerFlagHs" Visible="false" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnCmntCount" runat="server" OnClick="btnCmntCount_Click" Text="0" CssClass="btn btn-sm playerFlagCmt" Visible="false" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnInt" OnClick="btnInt_Click" Text="In" CssClass="btn btn-sm playerFlagIn" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnCr" Text="Cr" OnClick="btnCr_Click" Class="btn btn-sm playerFlagCr" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnLt" Text="LT" OnClick="btnLt_Click" Class="btn btn-sm playerFlagLT" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnHt" OnClick="btnHt_Click" Text="Ht" Class="btn btn-sm playerFlagHt" Visible="false" runat="server" /><%--Done--%>
-                                                        
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnBd" OnClick="btnBd_Click" Text="Bd" Class="btn btn-sm playerFlagBd" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnNc" OnClick="btnNc_Click" Text="NC" Class="btn btn-sm playerFlagNC" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnDe" OnClick="btnDe_Click" Text="DI" Class="btn btn-sm playerFlagDI" Visible="false" runat="server" /><%--Done--%>
-                                                        <asp:Button ID="btnTr" OnClick="btnTr_Click" Text="Tr" Class="btn btn-sm playerFlagTr" Visible="false" runat="server" />
-                                                        <%--Done--%>
-
-                                                        <asp:Button ID="secondryAddressFlag" OnClick="btnsecondryAddressFlag_Click" Text="Sa" Class="btn btn-sm playerFlagSa" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnExpiredIDflag" Text="ID" OnClick="btnExpiredIDflag_OnClick" Class="btn btn-sm playerFlagID" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnEp" Text="Ep" OnClick="btnEp_Click" Class="btn btn-sm playerFlagEp" Visible="true" runat="server" />
-                                                        <%--UI Design remain for page--%>
-                                                        <asp:Button ID="btnEr" Text="Er" OnClick="btnEr_Click" Class="btn btn-sm playerFlagEr" Visible="true" runat="server" />
-                                                        <%--UI Design remain for page--%>
-                                                        <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="Bad PIN" />
-                                                        <%--Done--%>
-                                                        <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="Merge Error" />
+                                                        <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" ToolTip="<%$ Resources: InHouse %>" />
+                                                        <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Visible="false" Text="FZ" ToolTip="<%$ Resources: FrozenAccount %>" />
+                                                        <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" ToolTip="<%$ Resources: ArchivedAccount %>"/>
+                                                        <asp:Button ID="btnPC" runat="server" OnClick="btnPC_Click" Visible="false" CssClass="btn btn-sm playerFlagPC" Text="PC" ToolTip="<%$ Resources: PbtCashAccount %>" />
+                                                        <asp:Button ID="btnFO" runat="server" OnClick="btnFO_Click" Visible="false" CssClass="btn btn-sm playerFlagFO" Text="FO" ToolTip="<%$ Resources: FrozenOasisAccount %>" />
+                                                        <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="<%$ Resources: WalletAccount %>" />
+                                                        <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" ToolTip="<%$ Resources: DoNotArchive %>"/>
+                                                        <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" ToolTip="<%$ Resources: BalanceExpirationException %>"/>                                                        
+                                                        <asp:Button ID="btnDap1" runat="server" CssClass="btn btn-sm playerFlagEx" OnClick="btnDap_Click" Text="EX" ToolTip="<%$ Resources: DapOrSelfExcluded %>"/>                                                        
+                                                        <asp:Button ID="btnFl" runat="server" CssClass="btn btn-sm playerFlagFL" OnClick="btnFl_Click" Text="Fl" ToolTip="<%$ Resources: ConfiguredExclusion  %>" />                                                        
+                                                        <asp:Button ID="btnMerge1" runat="server" CssClass="btn btn-sm playerFlagME" OnClick="btnMerge_Click" Text="Me" ToolTip="<%$ Resources: MergeAccount %>" />
+                                                        <asp:Button ID="btnAssociatedHosts" runat="server" OnClick="btnAssociatedHosts_Click" Text="Hs" CssClass="btn btn-sm playerFlagHs" Visible="false" ToolTip="<%$ Resources: Host %>" />                                                        
+                                                        <asp:Button ID="btnCmntCount" runat="server" OnClick="btnCmntCount_Click" Text="0" CssClass="btn btn-sm playerFlagCmt" Visible="false" ToolTip="<%$ Resources: CommentCount %>"/>                                                        
+                                                        <asp:Button ID="btnInt" OnClick="btnInt_Click" Text="In" CssClass="btn btn-sm playerFlagIn" Visible="false" runat="server" ToolTip="<%$ Resources: Interest %>"/>                                                        
+                                                        <asp:Button ID="btnCr" Text="Cr" OnClick="btnCr_Click" Class="btn btn-sm playerFlagCr" Visible="false" runat="server" ToolTip="<%$ Resources: Credit %>"/>                                                        
+                                                        <asp:Button ID="btnLt" Text="LT" OnClick="btnLt_Click" Class="btn btn-sm playerFlagLT" Visible="false" runat="server" ToolTip="<%$ Resources: CreditLimited %>"/>                                                        
+                                                        <asp:Button ID="btnHt" OnClick="btnHt_Click" Text="Ht" Class="btn btn-sm playerFlagHt" Visible="false" runat="server" ToolTip="<%$ Resources: Hotel %>"/>
+                                                        <asp:Button ID="btnBd" OnClick="btnBd_Click" Text="Bd" Class="btn btn-sm playerFlagBd" Visible="false" runat="server" ToolTip="<%$ Resources: BadContact %>"/>                                                        
+                                                        <asp:Button ID="btnNc" OnClick="btnNc_Click" Text="NC" Class="btn btn-sm playerFlagNC" Visible="false" runat="server" ToolTip="<%$ Resources: NoContact %>"/>                                                        
+                                                        <asp:Button ID="btnDe" OnClick="btnDe_Click" Text="DI" Class="btn btn-sm playerFlagDI" Visible="false" runat="server" ToolTip="<%$ Resources: Deceased %>"/>
+                                                        <asp:Button ID="btnTr" OnClick="btnTr_Click" Text="Tr" Class="btn btn-sm playerFlagTr" Visible="false" runat="server" ToolTip="<%$ Resources: TransportGroup %>"/>                                                        
+                                                        <asp:Button ID="secondryAddressFlag" OnClick="btnsecondryAddressFlag_Click" Text="Sa" Class="btn btn-sm playerFlagSa" Visible="false" runat="server" ToolTip="<%$ Resources: SeasonalAddress %>"/>
+                                                        <asp:Button ID="btnExpiredIDflag" Text="ID" OnClick="btnExpiredIDflag_OnClick" Class="btn btn-sm playerFlagID" Visible="false" runat="server" ToolTip="<%$ Resources: IdExpired %>"/>
+                                                        <asp:Button ID="btnTempAccountFlag" OnClick="btnTempAccountFlag_Click" Text="TM" Class="btn btn-sm playerFlagTm" Visible="false" runat="server" ToolTip="<%$ Resources: TemporaryAccount %>"/>
+                                                        <asp:Button ID="btnEp" Text="Ep" OnClick="btnEp_Click" Class="btn btn-sm playerFlagEp" Visible="true" runat="server" ToolTip="<%$ Resources: Earner %>"/>
+                                                        <asp:Button ID="btnEr" Text="Er" OnClick="btnEr_Click" Class="btn btn-sm playerFlagEr" Visible="true" runat="server" ToolTip="<%$ Resources: Redeemer %>"/>                                                        
+                                                        <asp:Button ID="btnPinLock" OnClick="btnPinLock_Click" Text="BP" CssClass="btn btn-sm playerFlagBP" Visible="false" runat="server" ToolTip="<%$ Resources: BadPin  %>"  />                                                        
+                                                        <asp:Button ID="btnMr" runat="server" CssClass="btn btn-sm playerFlagMR" OnClick="btnMR_Click" Text="MR" ToolTip="<%$ Resources: MergeError  %>"  />
                                                     </div>
                                                 </div>
                                             </div>
