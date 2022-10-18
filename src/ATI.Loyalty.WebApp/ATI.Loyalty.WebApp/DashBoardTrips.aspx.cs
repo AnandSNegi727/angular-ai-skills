@@ -30,7 +30,6 @@ namespace ATI.Loyalty.WebApp
         private const string GAMEDATE = "Game Date";
         private const string STARTDATETIME = "Start Date Time";
         private const string TRANDATETIME = "Transaction Date Time";
-        private const string RATINGDATADESC = "Rating ID DESC";
         private const string PROPERTY_NAME = "Property Name";
 
         #region " Data Point Constant "
@@ -333,6 +332,7 @@ namespace ATI.Loyalty.WebApp
                         List<RatingDataPoints> ratingDatas = new List<RatingDataPoints>();
                         foreach (var dtValue in ratingDataPoints)
                         {
+                            if (dtValue.Name.Equals(NumberofRatedDays, StringComparison.InvariantCultureIgnoreCase)) continue;
                             string colName;
                             string colValue;
                             (colName, colValue) = GetFormattedDataPointLabel(dtValue.Name, dtValue.Value);

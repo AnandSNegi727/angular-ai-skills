@@ -7,6 +7,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
 using ATI.Loyalty.Models.Enums;
+using ATI.Loyalty.Models.Enums.Bucket;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -686,7 +687,6 @@ namespace ATI.Loyalty.WebApp
                         CoinIn = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CoinIn) ?? 0, PrecisionValue),
                         ActualWinORLoss = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, PrecisionValue),
 
-                        AverageBet = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AverageBet) ?? 0, PrecisionValue),
                         AvgDailySpend = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailySpend) ?? 0, PrecisionValue),
                         AvgDailyTheo = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, PrecisionValue),
                         AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailyWin) ?? 0, PrecisionValue),
@@ -719,6 +719,11 @@ namespace ATI.Loyalty.WebApp
                     tripHistory.PropertyName = propName;
 
                     tripHistory.PlayerTripRatings = GetTripRatings(tripDetail.ToList());
+                    var avgBetAmount = tripDetail.Sum(x => x.AverageBet) ?? 0;
+                    var avgBetRatingsCount = tripHistory.PlayerTripRatings.Where(t => t.RatingTypeName.IsIn(RatingTypesEnum.Tables.ToString(), AppConstants.RaceAndSports.ToString()) && Convert.ToDecimal(t.AverageBet) > 0).Count();
+                    avgBetAmount = avgBetRatingsCount > 0 ? avgBetAmount / avgBetRatingsCount : avgBetAmount;
+                    tripHistory.AverageBet = FormatUtility.GetFormattedAmount(String.Empty, avgBetAmount, PrecisionValue);
+
                     resultSet.Add(tripHistory);
                 }
                 _playerTripHistoryDetail = resultSet;
