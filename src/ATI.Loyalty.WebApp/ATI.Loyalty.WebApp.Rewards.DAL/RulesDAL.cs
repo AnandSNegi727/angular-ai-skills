@@ -597,38 +597,6 @@ namespace ATI.Loyalty.Rewards.DAL
         }
 
         /// <summary>
-        /// Gets the rule expression.
-        /// </summary>
-        /// <param name="expression">The expression.</param>
-        /// <returns></returns>
-        public string GetRuleExpression(string expression)
-        {
-            string modExpression = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_GETEXPRESSION);
-                db.AddInParameter(cmd, "@exp", DbType.String, expression);
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        modExpression = SafeDataUtil.SafeString(reader["modexp"]);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-
-                return null;
-            }
-
-            return modExpression;
-        }
-
-        /// <summary>
         /// Lists the rules.
         /// </summary>
         /// <param name="ruleStatus">The rule status.</param>
