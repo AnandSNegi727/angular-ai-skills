@@ -381,7 +381,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
                     {
                         DateRange = dateRangeArry[0] + CommonShared.GlobalConstants.SPACE + dateRangeArry[2];
-                        DateRange = DateRange.Substring(DateRange.Length - 1).Equals(EliminateString) ?DateRange.Remove(DateRange.Length - 1) : DateRange;
+                        DateRange = DateRange.Substring(DateRange.Length - 1).Equals(EliminateString) ? DateRange.Remove(DateRange.Length - 1) : DateRange;
                         Value = dateRangeArry[1];
                     }
                 }
@@ -1428,10 +1428,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case TripDataPointsConstants.AVERAGE_BET:
-                    foundRow[0][columnHeader] = countOfTrips > 1
-                       ? (playerTripSummaryView.Sum(x => x.AverageBet)) / countOfTrips
-                       : playerTripSummaryView.Sum(x => x.AverageBet); 
+                    var avgBetAmount = countOfTrips > 1
+                      ? (playerTripSummaryView.Sum(x => x.AverageBet)) / countOfTrips
+                      : playerTripSummaryView.Sum(x => x.AverageBet);
 
+                    var avgBetRatingCount = 0;
                     foreach (var item in filteredRatingsToDisp)
                     {
                         ratingFound = false;
@@ -1441,6 +1442,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 if (playerRatingData.Key.Equals(item.RatingTypeName, StringComparison.InvariantCultureIgnoreCase))
                                 {
+                                    if (playerRatingData.Any(a => a.AverageBet > 0)) { avgBetRatingCount++; }
+
                                     foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
                                     if (foundRow != null && foundRow.Length > 0)
                                     {
@@ -1462,6 +1465,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                             AddingNoDataRowWithZero(playerTripDT, dataPointName, columnHeader, item.RatingTypeName);
                         }
                     }
+
+                    avgBetAmount = avgBetRatingCount > 1 ? avgBetAmount / avgBetRatingCount : avgBetAmount;
+                    foundRow = playerTripDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
+                    foundRow[0][columnHeader] = avgBetAmount;
+
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
