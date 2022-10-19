@@ -55,7 +55,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     ViewPatronAccount.BindPlayerDetails(playerId.PlayerID);
                     App.PlayerID = playerId.PlayerID;
-                    UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ViewPatronAccount);
+                    UIHelper.LoadComponent(this.Parent, UIHelper.ViewPatronAccount);
                 }
             }
             catch (Exception ex)
@@ -115,7 +115,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!String.IsNullOrEmpty(App.UniversalId))
                 {
                     ClientManager.CurrentLoadControl = UIHelper.PossibleDuplicateAccount;
-                    UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.CancelEnrollPlayerPopup);
+                    UIHelper.LoadComponent(this.Parent, UIHelper.CancelEnrollPlayerPopup);
                 }
             }
             catch (Exception ex)
