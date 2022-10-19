@@ -1447,12 +1447,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
                                     if (foundRow != null && foundRow.Length > 0)
                                     {
-                                        foundRow[0][columnHeader] = (playerRatingData.Select(x => x.AverageBet).Sum());
+                                        foundRow[0][columnHeader] = countOfTrips > 1
+                                            ? (playerRatingData.Select(x => x.AverageBet).Sum()) / countOfTrips
+                                            : (playerRatingData.Select(x => x.AverageBet).Sum());
                                     }
                                     else
                                     {
                                         DataRow dataRow = RatingBasedCalculation(playerRatingData, playerTripDT, dataPointName);
-                                        dataRow[columnHeader] = (playerRatingData.Select(x => x.AverageBet).Sum());
+                                        dataRow[columnHeader] = countOfTrips > 1
+                                            ? (playerRatingData.Select(x => x.AverageBet).Sum())/countOfTrips
+                                            : (playerRatingData.Select(x => x.AverageBet).Sum());
                                         playerTripDT.Rows.Add(dataRow);
                                     }
                                     ratingFound = true;
