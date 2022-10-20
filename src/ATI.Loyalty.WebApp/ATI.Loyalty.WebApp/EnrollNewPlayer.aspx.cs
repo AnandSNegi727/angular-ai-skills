@@ -37,6 +37,7 @@ using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Common.Shared.Utilities;
+using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 
 namespace ATI.Loyalty.WebApp
 {
