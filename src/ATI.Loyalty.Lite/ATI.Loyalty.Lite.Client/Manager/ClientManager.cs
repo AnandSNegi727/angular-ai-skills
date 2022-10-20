@@ -7624,9 +7624,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int DeleteSms(ContactSMS contactSms)
+        public long DeleteSms(ContactSMS contactSms)
         {
-            int saved = 0;
+            long saved = 0;
             try
             {
                 saved = ATILoyaltyLiteService.DeleteSms(contactSms);
@@ -7714,9 +7714,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int DeleteSocial(ContactSocial contactSocial)
+        public long DeleteSocial(ContactSocial contactSocial)
         {
-            int saved = 0;
+            long saved = 0;
             try
             {
                 saved = ATILoyaltyLiteService.DeleteSocial(contactSocial);

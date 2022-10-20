@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -52,7 +53,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 BindDropDown(ddlSMSType, ds.Tables[0], "SmsTypeID", "SmsType");
                 Visiblility();
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
                 foreach (ListItem item in ddlStatus.Items)
@@ -356,6 +359,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerSMS", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    ddlSMSType.SelectedIndex = 0;
+                    chkOptIn.Checked = false;
+                    txtSMS.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }

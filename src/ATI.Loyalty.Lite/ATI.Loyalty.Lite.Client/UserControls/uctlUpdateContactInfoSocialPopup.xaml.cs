@@ -33,7 +33,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 SocialTypeComboBox.SelectedValue = _social.SocialTypeID;
                 txtAccountName.Text = _social.AccountIdentifier;
                 StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_social.ContactStatusTypeID));
-                chkBad.IsChecked = _social.BadSocial;
                 chkOptin.IsChecked = _social.OptIn;
                 chkPreferred.IsChecked = _social.Preferred;
                 chkGlobalPreference.IsChecked = _social.GlobalPreferences;
@@ -41,6 +40,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             }
         }
+
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -52,6 +52,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUpdateContactInfoSocialPopup CloseButton_Click -->" + ex.Message);
             }
         }
+
         private void bindSocial()
         {
             var ds = clientManager.GetSocialTypeList();
@@ -60,13 +61,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 SocialTypeComboBox.ItemsSource = ds;
                 SocialTypeComboBox.DisplayMemberPath = "SocialTypeName";
                 SocialTypeComboBox.SelectedValuePath = "SocialTypeID";
+                SocialTypeComboBox.SelectedIndex = 0;
             }
         }
+
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(x => x.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -79,12 +83,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
         }
+
         public static void SetAction(string action, ContactSocial social = null)
         {
             Action = action;
             _social = social;
 
         }
+
         private bool Validate()
         {
             bool retVal = true;
@@ -93,28 +99,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Social Type required");
                 retVal = false;
             }
-            else if (txtAccountName.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4"))
+            else if (txtAccountName.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "4"))
             {
                 MessageBox.Show("Account Name Required");
                 retVal = false;
             }
-            else if (StatusComboBox.SelectedIndex == -1)
+            else if (StatusComboBox.SelectedIndex == -1 || StatusComboBox.SelectedValue.ToString() == "0")
             {
                 MessageBox.Show("Status required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_social.PlayerSocialID))
+            if (IsPreferredRequired(_social.PlayerSocialID)
+                && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
-                if (!Convert.ToBoolean(chkPreferred.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
-                    retVal = false;
-                }
-                else if (!Convert.ToBoolean(chkOptin.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerOptInRequired);
-                    retVal = false;
-                }
+                MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
+                retVal = false;
             }
 
             if (Convert.ToBoolean(chkGlobalPreference.IsChecked))
@@ -135,6 +135,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             
             return retVal;
         }
+
         private void Savebutton_Click(object sender, RoutedEventArgs e)
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
@@ -149,7 +150,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _social.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _social.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _social.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _social.BadSocial = Convert.ToBoolean(chkBad.IsChecked);
+            _social.BadSocial = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
 
             if (Validate())
             {
@@ -213,11 +214,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void chkOptin_Click(object sender, RoutedEventArgs e)
         {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
             {
-                StatusComboBox.SelectedValue = "3";
+                StatusComboBox.SelectedValue = "0";
             }
-            if (chkOptin.IsChecked == true)
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = "2";
+            }
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = "0";
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
             {
                 StatusComboBox.SelectedValue = "2";
             }
@@ -225,14 +238,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
             {
                 chkOptin.IsChecked = false;
-            }
-
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
-            {
-                chkOptin.IsChecked = true;
             }
         }
 
@@ -240,13 +248,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (!string.IsNullOrEmpty(txtAccountName.Text))
             {
-                StatusComboBox.Text = "Yes";
-                chkOptin.IsChecked = true;
-            }
-            else
-            {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
+                switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                {
+                    case 2:
+                        {
+                            StatusComboBox.SelectedValue = 2;
+                            chkOptin.IsChecked = true;
+                        }
+                        break;
+                    case 4:
+                        {
+                            StatusComboBox.SelectedValue = 0;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    case 5:
+                        {
+                            StatusComboBox.SelectedValue = 5;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    default:
+                        {
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                }
             }
 
         }
@@ -270,5 +297,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
+        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (StatusComboBox.SelectedItem != null)
+            {
+                if(Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                {
+                    ResetAll();
+                }
+                else if(Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
+            }
+        }
+
+
+        /// <summary>
+        /// Resets all.
+        /// </summary>
+        private void ResetAll()
+        {
+            SocialTypeComboBox.SelectedIndex = 0;
+            chkOptin.IsChecked = false;
+            chkPreferred.IsChecked = false;
+            txtAccountName.Text = string.Empty;
+        }
     }
 }

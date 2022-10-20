@@ -1667,7 +1667,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        int UpdateContactInfoSocial(ContactSocial ContactSocial);
+        long UpdateContactInfoSocial(ContactSocial ContactSocial);
 
         /// <summary>
         /// Inserts the contact information social.
@@ -1675,7 +1675,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        int InsertContactInfoSocial(ContactSocial ContactSocial);
+        long InsertContactInfoSocial(ContactSocial ContactSocial);
 
         /// <summary>
         /// Updates the contact information SMS.
@@ -1683,7 +1683,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        int UpdateContactInfoSMS(ContactSMS ContactSMS);
+        long UpdateContactInfoSMS(ContactSMS ContactSMS);
 
         /// <summary>
         /// Inserts the contact information SMS.
@@ -1691,7 +1691,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        int InsertContactInfoSMS(ContactSMS ContactSMS);
+        long InsertContactInfoSMS(ContactSMS ContactSMS);
 
         /// <summary>
         /// Gets the player status flags list.
@@ -2069,7 +2069,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        int DeleteSms(ContactSMS contactSms);
+        long DeleteSms(ContactSMS contactSms);
 
         /// <summary>
         /// Updates the SMS.
@@ -2105,7 +2105,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="contactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        int DeleteSocial(ContactSocial contactSocial);
+        long DeleteSocial(ContactSocial contactSocial);
         /// <summary>
         /// Updates the social.
         /// </summary>

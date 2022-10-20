@@ -14,35 +14,50 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
-	/// <summary>
-	/// 
-	/// </summary>
-	/// <seealso cref="System.Web.UI.Page" />
-	public partial class UpdateContactInformationEmail_PopUp : System.Web.UI.Page
-	{
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <seealso cref="System.Web.UI.Page" />
+    public partial class UpdateContactInformationEmail_PopUp : System.Web.UI.Page
+    {
+        #region private constants
 
+        /// <summary>
+        /// The one
+        /// </summary>
+        private const string ONE = "1";
+        /// <summary>
+        /// The four
+        /// </summary>
+        private const string FOUR = "4";
+        /// <summary>
+        /// The five
+        /// </summary>
+        private const string FIVE = "5";
+
+        #endregion
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo _objSessionInfo;
+        /// <summary>
+        /// The LST player email
+        /// </summary>
+        List<PlayerEmail> lstPlayerEmail;
+        /// <summary>
+        /// The other criterias
+        /// </summary>
+        OtherCriteria OtherCriterias = null;
+        /// <summary>
+        /// The manager
+        /// </summary>
+        EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
 		private const string lstPlatyerEmail = "lstPlayerEmail";
 		private const string CIEmailList = "CIEmailList";
-		/// <summary>
-		/// The object session information
-		/// </summary>
-		private SessionInfo _objSessionInfo;
-		/// <summary>
-		/// The LST player email
-		/// </summary>
-		List<PlayerEmail> lstPlayerEmail;
-		/// <summary>
-		/// The other criterias
-		/// </summary>
-		OtherCriteria OtherCriterias = null;
-		/// <summary>
-		/// The manager
-		/// </summary>
-		EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
-
 		/// <summary>
 		/// Handles the Load event of the Page control.
 		/// </summary>
@@ -78,18 +93,18 @@ namespace ATI.Loyalty.WebApp
 			lblErrorMsg.Text = string.Empty;
 		}
 
-		/// <summary>
-		/// Resets all.
-		/// </summary>
-		protected void ResetAll()
-		{
-			txtEmailAddress.Text = string.Empty;
-			ddlStatus.SelectedValue = "1";
-			chkGlobalPreference.Checked = false;
-			chkpreferred.Checked = false;
-			lblErrorMsg.Text = string.Empty;
-			ChkOptin.Checked = OtherCriterias.DefaultOptIn;
-		}
+        /// <summary>
+        /// Resets all.
+        /// </summary>
+        protected void ResetAll()
+        {
+            ddlEmailType.SelectedIndex = 0;
+            txtEmailAddress.Text = string.Empty;
+            chkGlobalPreference.Checked = false;
+            chkpreferred.Checked = false;
+            lblErrorMsg.Text = string.Empty;
+            ChkOptin.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
+        }
 
 		/// <summary>
 		/// responsible for fill querystring data into corresponding field
@@ -139,13 +154,10 @@ namespace ATI.Loyalty.WebApp
 				{
 					BindDropDown(ddlEmailType, ds.Tables[0], "EmailTypeID",
 						"EmailType");
-					BindDropDown(ddlEmailType, ds.Tables[0], "EmailTypeID",
-						"EmailType");
 				}
 				else
 				{
 					var li = new ListItem { Text = "-- Select --", Value = "-1" };
-					ddlEmailType.Items.Insert(0, li);
 					ddlEmailType.Items.Insert(0, li);
 				}
 			}
@@ -161,17 +173,19 @@ namespace ATI.Loyalty.WebApp
 		private void BindStatus()
 		{
 
-			DataSet ds = EnrollmentDAL.GetContactTypeStatus();
-			if (ds != null && ds.Tables[0] != null)
-			{
-				BindDropDown(ddlStatus, ds.Tables[0], GlobalConstants.ID, GlobalConstants.DESCRIPTION);
-				ddlStatus.SelectedValue = "1";
-			}
-			else
-			{
-				var li = new ListItem { Text = "-- Select --", Value = "-1" };
-				ddlStatus.Items.Insert(0, li);
-			}
+            DataSet ds = EnrollmentDAL.GetContactTypeStatus();
+            if (ds != null && ds.Tables[0] != null)
+            {
+				ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+				var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
+				ddlStatus.SelectedValue = "0";
+            }
+            else
+            {
+                var li = new ListItem { Text = "-- Select --", Value = "-1" };
+                ddlStatus.Items.Insert(0, li);
+            }
 
 		}
 
@@ -253,6 +267,7 @@ namespace ATI.Loyalty.WebApp
 			playerEmail.Primary = chkpreferred.Checked;
 			playerEmail.Preferred = chkpreferred.Checked;
 			playerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
+			playerEmail.BadEmail = Convert.ToInt64(ddlStatus.SelectedValue) == 5;
 			return playerEmail;
 		}
 
@@ -317,25 +332,26 @@ namespace ATI.Loyalty.WebApp
 						ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 					}
 
-					lblupdateStatus.Text = "The Contact Information has been " + strMsg;
-					wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
-					System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
-				}
-				else
-				{
-					lblupdateStatus.Text = "Something went wrong.";
-					wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
-				}
-			}
-			catch (Exception ex)
-			{
+                    lblupdateStatus.Text = "The Contact Information has been " + strMsg;
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    Session[AppConstants.PANELTOSHOW] = AppConstants.Email;
+                    System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
+                }
+                else
+                {
+                    lblupdateStatus.Text = "Something went wrong.";
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                }
+            }
+            catch (Exception ex)
+            {
 				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
-			finally
-			{
-				objplayerEmail = null;
-			}
-		}
+            finally
+            {
+                objplayerEmail = null;
+            }
+        }
 
 		/// <summary>
 		/// Validates the control.
@@ -344,33 +360,27 @@ namespace ATI.Loyalty.WebApp
 		protected bool ValidateControl()
 		{
 
-			try
-			{
-				if (!(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4"))
-				{
-					if (FormValidator.IsRequired(txtEmailAddress, lblErrorMsg, "Email Address"))
-						return false;
-				}
-				if (!string.IsNullOrEmpty(txtEmailAddress.Text) && FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
-					return false;
-				if (FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
-					return false;
-				if (FormValidator.IsDropdownSelectedMail(ddlEmailType, lblErrorMsg, "Email Type"))
-					return false;
+            try
+            {
+                if (!(ddlStatus.SelectedValue == "0" || ddlStatus.SelectedValue == FOUR))
+                {
+                    if (FormValidator.IsRequired(txtEmailAddress, lblErrorMsg, "Email Address"))
+                        return false;
+                }
+                if (!string.IsNullOrEmpty(txtEmailAddress.Text) && FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
+                    return false;
+                if ((!string.IsNullOrEmpty(txtEmailAddress.Text) || ddlStatus.SelectedValue != FOUR) && FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
+                    return false;
+                if (FormValidator.IsDropdownSelectedMail(ddlEmailType, lblErrorMsg, "Email Type"))
+                    return false;
+				if(ddlStatus.SelectedValue == "0" && FormValidator.IsDropdownSelectedMail(ddlStatus, lblErrorMsg, "Email Status"))
+                    return false;
 
-				if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])))
-				{
-					if (!chkpreferred.Checked)
-					{
-						lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-						return false;
-					}
-					else if (!ChkOptin.Checked)
-					{
-						lblErrorMsg.Text = GlobalConstants.PlayerOptInRequired;
-						return false;
-					}
-				}
+                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerEmailID.Value) <= 0 && !chkpreferred.Checked)
+                {
+                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
+                    return false;
+                }
 
 				bool result = ValidateType(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(hdnPlayerEmailID.Value), ddlEmailType.SelectedItem.Text);
 				if (!result)
@@ -414,10 +424,6 @@ namespace ATI.Loyalty.WebApp
 			{
 				ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopup", "CancelPopup();", true);
 			}
-
-
-
-
 		}
 
 		/// <summary>
@@ -550,5 +556,21 @@ namespace ATI.Loyalty.WebApp
 
 		}
 
-	}
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == FOUR)
+                {
+                    ResetAll();
+                    ddlEmailType.SelectedIndex = 0;
+                }
+                else if (ddlStatus.SelectedValue == FIVE)
+                {
+                    ChkOptin.Checked = false;
+                    chkpreferred.Checked = false;
+                }
+            }
+        }
+    }
 }

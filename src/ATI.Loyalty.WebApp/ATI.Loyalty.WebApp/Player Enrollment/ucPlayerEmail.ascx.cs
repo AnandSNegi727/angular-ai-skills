@@ -14,6 +14,7 @@ using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -53,7 +54,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.EMAIL_TYPE] = ds;
                 BindDropDown(ddlEmailType, ds.Tables[0], "EmailTypeID", "EmailType");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 PlayerAddressFieldVisiblity();
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
@@ -240,15 +243,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 drpObject.DataTextField = text;
                 drpObject.DataValueField = value;
                 drpObject.DataBind();
-                if (drpObject.ID != "ddlStatus")
-                {
-                    var li = new ListItem { Text = customSelectText, Value = "-1" };
-                    drpObject.Items.Insert(0, li);
-                }
+
+                var li = new ListItem { Text = customSelectText, Value = "-1" };
+                drpObject.Items.Insert(0, li);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "ucPlayerEmail", ex.Message);
+                ErrorLoggerDAL.ErrorLog("BindDropDown", "ucPlayerEmail", ex.ToString());
             }
         }
 
@@ -373,6 +374,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerEmail", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    ddlEmailType.SelectedIndex = 0;
+                    chkOptIn.Checked = false;
+                    txtEmailAddress.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }

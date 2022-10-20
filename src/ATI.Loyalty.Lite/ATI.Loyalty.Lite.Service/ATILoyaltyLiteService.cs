@@ -5548,9 +5548,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int UpdateContactInfoSocial(ContactSocial ContactSocial)
+        public long UpdateContactInfoSocial(ContactSocial ContactSocial)
         {
-            int result = 0;
+            long result = 0;
             try
             {
                 result = ATILoyaltyLiteDataAccess.UpdateContactInfoSocial(ContactSocial);
@@ -5575,9 +5575,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int InsertContactInfoSocial(ContactSocial ContactSocial)
+        public long InsertContactInfoSocial(ContactSocial ContactSocial)
         {
-            int result = 0;
+            long result = 0;
             try
             {
                 result = ATILoyaltyLiteDataAccess.InsertContactInfoSocial(ContactSocial);
@@ -5601,9 +5601,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int UpdateContactInfoSMS(ContactSMS ContactSMS)
+        public long UpdateContactInfoSMS(ContactSMS ContactSMS)
         {
-            int result = 0;
+            long result = 0;
             try
             {
                 result = ATILoyaltyLiteDataAccess.UpdateContactInfoSMS(ContactSMS);
@@ -5627,9 +5627,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int InsertContactInfoSMS(ContactSMS ContactSMS)
+        public long InsertContactInfoSMS(ContactSMS ContactSMS)
         {
-            int result = 0;
+            long result = 0;
             try
             {
                 result = ATILoyaltyLiteDataAccess.InsertContactInfoSMS(ContactSMS);
@@ -6813,9 +6813,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int DeleteSms(ContactSMS contactSms)
+        public long DeleteSms(ContactSMS contactSms)
         {
-            int saved = 0;
+            long saved = 0;
             try
             {
                 saved = ATILoyaltyLiteDataAccess.DeleteSms(contactSms);
@@ -6920,9 +6920,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int DeleteSocial(ContactSocial contactSocial)
+        public long DeleteSocial(ContactSocial contactSocial)
         {
-            int saved = 0;
+            long saved = 0;
             try
             {
                 saved = ATILoyaltyLiteDataAccess.DeleteSocial(contactSocial);

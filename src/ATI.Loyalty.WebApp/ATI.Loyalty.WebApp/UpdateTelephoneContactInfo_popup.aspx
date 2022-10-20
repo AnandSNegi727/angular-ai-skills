@@ -190,7 +190,7 @@
                             <div class="row form-group">
                                 <div class="col col-md">
                                     Status
-                                    <asp:DropDownList runat="server" ID="drpTelephoneStatus" CssClass="BtnPhoneValidation form-control form-control-sm">
+                                    <asp:DropDownList runat="server" ID="drpTelephoneStatus" CssClass="BtnPhoneValidation form-control form-control-sm" OnSelectedIndexChanged="drpTelephoneStatus_SelectedIndexChanged" AutoPostBack="true">
                                         <asp:ListItem Text="Active" Value="1" Selected="True"></asp:ListItem>
                                         <asp:ListItem Text="Inactive" Value="0"></asp:ListItem>
                                     </asp:DropDownList>
@@ -294,22 +294,35 @@
 
     $('#<%=drpTelephoneStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=drpTelephoneStatus.ClientID %>').val();
-        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
-            $('#<%=ChkOptin.ClientID%>').prop('checked', false);
-        }
-
         if (selectedStatus == 2) {
-            $('#<%=ChkOptin.ClientID%>').prop('checked', true);
+            $('#<%=chkPrefered.ClientID%>').prop('checked', true);
+        }
+        else if (selectedStatus == 4) {
+            $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            $('#<%=chkPrefered.ClientID%>').prop('checked', false);
+            document.getElementById('<%=txtTelephoneNumber.ClientID%>').value = "";
+        }
+        else if (selectedStatus == 5) {
+            $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            $('#<%=chkPrefered.ClientID%>').prop('checked', false);
         }
     });
 
     $('#<%= ChkOptin.ClientID %>').click(function () {
         var selectedStatus = $('#<%=drpTelephoneStatus.ClientID %>').val();
-        if ($('#<%=ChkOptin.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
-            $('#<%=drpTelephoneStatus.ClientID %>').val(3)
+        if ($('#<%=ChkOptin.ClientID%>').prop('checked') == false && $('#<%=chkPrefered.ClientID%>').prop('checked') == false) {
+            $('#<%=drpTelephoneStatus.ClientID %>').val(0)
         }
+        else if ($('#<%=ChkOptin.ClientID%>').prop('checked') == true || $('#<%=chkPrefered.ClientID%>').prop('checked') == true) {
+            $('#<%=drpTelephoneStatus.ClientID %>').val(2);
+        }
+    });
 
-        if ($('#<%=ChkOptin.ClientID%>').prop('checked') == true) {
+    $('#<%= chkPrefered.ClientID %>').click(function () {
+        if ($('#<%=ChkOptin.ClientID%>').prop('checked') == false && $('#<%=chkPrefered.ClientID%>').prop('checked') == false) {
+            $('#<%=drpTelephoneStatus.ClientID %>').val(0)
+        }
+        else if ($('#<%=ChkOptin.ClientID%>').prop('checked') == true || $('#<%=chkPrefered.ClientID%>').prop('checked') == true) {
             $('#<%=drpTelephoneStatus.ClientID %>').val(2);
         }
     });
@@ -318,17 +331,27 @@
     // for Phone Validation---------------------------------------------------------------------
     $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
         var TelephoneText = $('#<%=txtTelephoneNumber.ClientID%>').val();
+        var selectedStatus = $('#<%=drpTelephoneStatus.ClientID %>').val();
         if ($.trim(TelephoneText).length == 0) {
             return false;
         }
         if (validatePhone(TelephoneText)) {
-            $('#<%=drpTelephoneStatus.ClientID%>').val("2");
-            $('#<%=ChkOptin.ClientID%>').prop('checked', true);
+            if (selectedStatus == 2) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("2");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("5");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            }
+            else if(selectedStatus == 4) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("0");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {
             $('#<%=ChkOptin.ClientID%>').prop('checked', false);
-            $('#<%=drpTelephoneStatus.ClientID%>').val("1");
             return false;
         }
     });
