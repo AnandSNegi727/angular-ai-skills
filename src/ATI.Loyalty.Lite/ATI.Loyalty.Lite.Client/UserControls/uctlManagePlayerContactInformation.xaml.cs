@@ -1,5 +1,6 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
@@ -1150,7 +1151,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteEmail(ide);
                         if (Email.Preferred)
                         {
-                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(p => !p.BadEmail);
+                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerEmail.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1180,7 +1181,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeletePhone(ide);
                         if (phone.Preferred)
                         {
-                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(p=>!p.BadPhone);
+                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerPhone.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if(newPreferredInfo != null)
                             {
@@ -1205,7 +1206,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteSocial(ide);
                         if (social.Preferred)
                         {
-                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(p=>!p.BadSocial);
+                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerSocial.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1229,7 +1230,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteSms(ide);
                         if (sms.Preferred)
                         {
-                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(p => !p.BadSMS);
+                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerSMS.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {

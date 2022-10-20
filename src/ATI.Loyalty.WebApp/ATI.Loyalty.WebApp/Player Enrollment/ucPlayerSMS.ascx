@@ -60,10 +60,12 @@
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
             $('#<%=txtSMS.ClientID%>').val("");
         }
         else if (selectedStatus == 5) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
         }
     });
 
@@ -80,16 +82,28 @@
     });
 
     $('#<%=txtSMS.ClientID %>').change(function () {
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         var SMSText = $('#<%=txtSMS.ClientID%>').val();
         if ($.trim(SMSText).length == 0) {
             return false;
         }
         if (validatePhone(SMSText)) {
-            $('#<%=ddlStatus.ClientID%>').val("1");
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if (selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {
-            $('#<%=ddlStatus.ClientID%>').val("2");
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }
     });

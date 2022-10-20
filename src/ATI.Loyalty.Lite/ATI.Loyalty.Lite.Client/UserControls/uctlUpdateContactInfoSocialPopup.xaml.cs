@@ -248,11 +248,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (!string.IsNullOrEmpty(txtAccountName.Text))
             {
-                StatusComboBox.Text = "Yes";
-            }
-            else
-            {
-                StatusComboBox.SelectedValue = "0";
+                switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                {
+                    case 2:
+                        {
+                            StatusComboBox.SelectedValue = 2;
+                            chkOptin.IsChecked = true;
+                        }
+                        break;
+                    case 4:
+                        {
+                            StatusComboBox.SelectedValue = 0;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    case 5:
+                        {
+                            StatusComboBox.SelectedValue = 5;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    default:
+                        {
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                }
             }
 
         }
@@ -278,10 +299,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (StatusComboBox.SelectedItem != null
-                && !((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("YES", StringComparison.InvariantCultureIgnoreCase))
+            if (StatusComboBox.SelectedItem != null)
             {
-                ResetAll();
+                if(Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                {
+                    ResetAll();
+                }
+                else if(Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
             }
         }
 

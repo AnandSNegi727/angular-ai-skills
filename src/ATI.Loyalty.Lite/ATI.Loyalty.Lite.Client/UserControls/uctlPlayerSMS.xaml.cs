@@ -373,7 +373,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSMSID == ide.PlayerSMSID && x.Preferred == true);
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
@@ -431,24 +431,53 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 Label lbl = new Label();
                 if (!FormValidator.IsValidLong(txtAccount.Text, lbl, "Account"))
                 {
-                    StatusComboBox.Text = "Yes";
+                    switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                    {
+                        case 2:
+                            {
+                                StatusComboBox.SelectedValue = 2;
+                                chkOptin.IsChecked = true;
+                            }
+                            break;
+                        case 4:
+                            {
+                                StatusComboBox.SelectedValue = 0;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        case 5:
+                            {
+                                StatusComboBox.SelectedValue = 5;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        default:
+                            {
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                    }
                 }
-            }
-            else
-            {
-                StatusComboBox.SelectedValue = "0";
             }
 
         }
 
         private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (StatusComboBox.SelectedItem != null
-                && !((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("YES", StringComparison.InvariantCultureIgnoreCase))
+            if (StatusComboBox.SelectedItem != null)
             {
-                TypeComboBox.SelectedIndex = 0;
-                txtAccount.Text = string.Empty;
-                chkOptin.IsChecked = false;
+                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                {
+                    TypeComboBox.SelectedIndex = 0;
+                    txtAccount.Text = string.Empty;
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
             }
         }
 

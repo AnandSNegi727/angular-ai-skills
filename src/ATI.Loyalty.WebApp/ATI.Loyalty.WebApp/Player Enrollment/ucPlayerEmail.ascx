@@ -73,7 +73,6 @@
             return true;
         }
         else {
-            $('#<%=ddlStatus.ClientID%>').val("1");
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }

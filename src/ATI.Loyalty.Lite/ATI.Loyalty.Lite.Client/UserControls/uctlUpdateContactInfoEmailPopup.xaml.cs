@@ -121,7 +121,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Email Address Required");
                 retVal = false;
             }
-            else if (!string.IsNullOrEmpty(txtEmailAddress.Text) && !System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, @"^\w+([-+.']\w+)*@([\w\-]+)((\.(\w){2,3})+)$"))
+            else if ((!string.IsNullOrEmpty(txtEmailAddress.Text) || StatusComboBox.SelectedValue.ToString() != "4") && !System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, @"^\w+([-+.']\w+)*@([\w\-]+)((\.(\w){2,3})+)$"))
             {
                 MessageBox.Show("Please Enter valid Email Address");
                 retVal = false;
@@ -276,11 +276,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (!string.IsNullOrEmpty(txtEmailAddress.Text) && System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, regexEmail))
             {
-                StatusComboBox.Text = "Yes";
-            }
-            else
-            {
-                StatusComboBox.SelectedValue = "0";
+                switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                {
+                    case 2:
+                        {
+                            StatusComboBox.SelectedValue = 2;
+                            chkOptin.IsChecked = true;
+                        }
+                        break;
+                    case 4:
+                        {
+                            StatusComboBox.SelectedValue = 0;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    case 5:
+                        {
+                            StatusComboBox.SelectedValue = 5;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    default:
+                        {
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                }
             }
 
         }
@@ -307,10 +328,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (StatusComboBox.SelectedItem != null
-                && !((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("YES", StringComparison.InvariantCultureIgnoreCase))
+            if (StatusComboBox.SelectedItem != null)
             {
-                ResetAll();
+                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                {
+                    ResetAll();
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
             }
         }
 

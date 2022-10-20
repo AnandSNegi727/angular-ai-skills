@@ -356,11 +356,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (!string.IsNullOrEmpty(txtEmailAddress.Text) && System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, regexEmail))
             {
-                StatusComboBox.Text = "Yes";
-            }
-            else
-            {
-                StatusComboBox.SelectedValue = "0";
+                switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                {
+                    case 2:
+                        {
+                            StatusComboBox.SelectedValue = 2;
+                            chkOptin.IsChecked = true;
+                        }
+                        break;
+                    case 4:
+                        {
+                            StatusComboBox.SelectedValue = 0;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    case 5:
+                        {
+                            StatusComboBox.SelectedValue = 5;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    default:
+                        {
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                }
             }
         }
         public void ResetAllControls()
@@ -395,7 +416,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusTypeID.IsIn(4,5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
@@ -441,25 +462,28 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if( Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) ==3 || Convert.ToInt64(StatusComboBox.SelectedValue) ==4)
+            if( Convert.ToInt64(StatusComboBox.SelectedValue) ==4)
             {
                 chkOptin.IsChecked = false;
-            }
-
-            if(Convert.ToInt64(StatusComboBox.SelectedValue) ==2)
-            {
-             chkOptin.IsChecked = true;
             }
         }
 
         private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (StatusComboBox.SelectedItem != null
-                && !((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("YES", StringComparison.InvariantCultureIgnoreCase))
+            if (StatusComboBox.SelectedItem != null)
             {
-                TypeComboBox.SelectedIndex = 0;
-                txtEmailAddress.Text = string.Empty;
-                chkOptin.IsChecked = false;
+                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                {
+                    TypeComboBox.SelectedIndex = 0;
+                    txtEmailAddress.Text = string.Empty;
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
+                else if (Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
             }
         }
     }

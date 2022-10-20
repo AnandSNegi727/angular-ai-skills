@@ -87,13 +87,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Phone number is too short");
                 retVal = false;
             }
+            else if (StatusComboBox.SelectedIndex == -1 || StatusComboBox.SelectedValue.ToString() == "0")
+            {
+                MessageBox.Show("Status required");
+                retVal = false;
+            }
             else if (txtPhoneNumber.Text.Length > 14)
             {
                 MessageBox.Show("Phone number is too long");
                 retVal = false;
             }
             Regex rx = new Regex(Constants.MatchPhonePattern);
-            if (!rx.IsMatch(txtPhoneNumber.Text) && !string.IsNullOrEmpty(txtPhoneNumber.Text))
+            if ((!string.IsNullOrEmpty(txtPhoneNumber.Text) || StatusComboBox.SelectedValue.ToString() != "4") && !rx.IsMatch(txtPhoneNumber.Text))
             {
                 MessageBox.Show("Phone Number is not in valid format e.g. (xxx)xxx-xxxx");
                 retVal = false;
@@ -301,12 +306,33 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 Label lbl = new Label();
                 if (!FormValidator.IsValidLong(txtPhoneNumber.Text, lbl, "Telephone Number"))
                 {
-                    StatusComboBox.Text = "Yes";
+                    switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                    {
+                        case 2:
+                            {
+                                StatusComboBox.SelectedValue = 2;
+                                chkOptin.IsChecked = true;
+                            }
+                            break;
+                        case 4:
+                            {
+                                StatusComboBox.SelectedValue = 0;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        case 5:
+                            {
+                                StatusComboBox.SelectedValue = 5;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        default:
+                            {
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                    }
                 }
-            }
-            else
-            {
-                StatusComboBox.SelectedValue = "0";
             }
         }
 
@@ -332,10 +358,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (StatusComboBox.SelectedItem != null 
-                && !((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("YES", StringComparison.InvariantCultureIgnoreCase))
+            if (StatusComboBox.SelectedItem != null)
             {
-                ResetAll();
+                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                {
+                    ResetAll();
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
             }
         }
 
