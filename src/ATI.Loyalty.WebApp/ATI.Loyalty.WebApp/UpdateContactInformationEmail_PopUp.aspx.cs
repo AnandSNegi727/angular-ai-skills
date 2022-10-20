@@ -154,13 +154,10 @@ namespace ATI.Loyalty.WebApp
 				{
 					BindDropDown(ddlEmailType, ds.Tables[0], "EmailTypeID",
 						"EmailType");
-					BindDropDown(ddlEmailType, ds.Tables[0], "EmailTypeID",
-						"EmailType");
 				}
 				else
 				{
 					var li = new ListItem { Text = "-- Select --", Value = "-1" };
-					ddlEmailType.Items.Insert(0, li);
 					ddlEmailType.Items.Insert(0, li);
 				}
 			}
