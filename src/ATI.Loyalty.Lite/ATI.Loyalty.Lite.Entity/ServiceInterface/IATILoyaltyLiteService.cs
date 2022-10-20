@@ -28,7 +28,7 @@ using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Lite.Entity;
-
+using Ati.Buckets.Models.BO.CardPrint;
 
 namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 {
@@ -441,7 +441,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="properties">The properties.</param>
         /// <returns></returns>
         [OperationContract]
-        bool SyncPlayer(String universalPlayerID, List<propertyIdDet> properties);
+        bool SyncPlayer(String universalPlayerID, List<propertyIdDet> properties, long userId);
 
         /// <summary>
         /// Synchronizes the player after update.
@@ -3130,5 +3130,16 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage);
+
+        [OperationContract]
+        List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
+
+        [OperationContract]
+        string GenerateNewOCR(long playerId);
+
+        [OperationContract]
+        List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
+        [OperationContract]
+         string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
     }
 }

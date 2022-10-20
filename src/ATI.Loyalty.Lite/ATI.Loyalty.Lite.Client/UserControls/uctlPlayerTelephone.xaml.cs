@@ -63,7 +63,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             BindTelephoneType(ClientManager.PropertyID, null);
             bindStatus();
-            SetDefaultTelephoneType();
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                SetDefaultTelephoneType();
+            }
             RequiredLabelAndIsOptInPerferredVisiblity();
         }
         public void ResetControl()
@@ -336,7 +339,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         else
                         {
-                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0)
+                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0 && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
                             {
                                 playerPhone.CreatedBy = App.UserName;
                                 playerPhone.CreatedDate = DateTime.Now;

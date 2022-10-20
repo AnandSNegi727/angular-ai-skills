@@ -75,13 +75,13 @@
             <div class="card-header p-0 pt-1 border-bottom-0">
                 <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" id="custom-tabs-three-home-tab" data-toggle="pill" href="#custom-tabs-three-home" role="tab" aria-controls="custom-tabs-three-home" aria-selected="true">Player</a>
+                        <a class="nav-link active" id="custom-tabs-three-home-tab" data-toggle="pill" href="#custom-tabs-three-home" role="tab" aria-controls="custom-tabs-three-home" aria-selected="true"><%=Localize("LBL_PLAYER")%></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" aria-controls="custom-tabs-three-profile" aria-selected="false">Balances</a>
+                        <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" aria-controls="custom-tabs-three-profile" aria-selected="false"><%=Localize("LBL_BALANCES")%></a>
                     </li>
                     <li class="nav-item" id="lnkPlayerTripHistory" runat="server">
-                        <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" aria-controls="custom-tabs-three-messages" aria-selected="false">Player Trip History</a>
+                        <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" aria-controls="custom-tabs-three-messages" aria-selected="false"><%=Localize("LBL_TRIP_DETAILS")%></a>
                     </li>
                 </ul>
             </div>
@@ -118,19 +118,19 @@
                                                             <asp:Label ID="lblPlayerName" runat="server" />
                                                         </b></h2>
                                                         <p class="text-muted text-sm">
-                                                            <b>Player ID: </b>
+                                                            <b><%=Localize("PlayerID")%></b>
                                                             <asp:Label ID="lblPlayerId" runat="server" />
                                                         </p>
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>DOB: </b>
+                                                                    <b><%=Localize("DOB_Text")%></b>
                                                                     <asp:Label ID="lblDOB" runat="server" />
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Member Since: </b>
+                                                                    <b><%=Localize("MemberSince")%></b>
                                                                     <asp:Label ID="lblDoj" runat="server" />
                                                                 </p>
                                                             </div>
@@ -138,13 +138,13 @@
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Enrolled At: </b>
+                                                                    <b><%=Localize("EnrolledAt")%></b>
                                                                     <asp:Label ID="lblEnrolledAt" runat="server" />
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Account Type: </b>
+                                                                    <b><%=Localize("EnrollmentType")%></b>
                                                                     <asp:Label ID="lblAccountType" runat="server" />
                                                                 </p>
                                                             </div>
@@ -1608,7 +1608,7 @@
                                                         <td valign="top" align="left" style="border-width: 0; height: 15px;">
                                                             <div id="divAccountType" runat="server" visible="false">
                                                                 <label>
-                                                                    Account Type:&nbsp;</label>
+                                                                    Enrollment Type:&nbsp;</label>
 
                                                             </div>
                                                         </td>

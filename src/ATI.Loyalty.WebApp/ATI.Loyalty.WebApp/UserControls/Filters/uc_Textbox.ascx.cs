@@ -6,7 +6,6 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 
 namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
@@ -30,7 +29,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
 
         }
         private void ManageTextBox()
-        {
+        {            
             string attValue = string.Empty;
             RangeValidator rangeValidator = new RangeValidator();
             if (!string.IsNullOrEmpty(Convert.ToString(Session[UcData])))
@@ -145,6 +144,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
         #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
+            IsMandatory();
             RangeValidator rangeValidator = new RangeValidator();
 
             if (FilterInfo.Attributes.ContainsKey(ReportAttribute.Validator))
@@ -222,6 +222,15 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
 			{
 				txtPrize.ToolTip = (string)GetLocalResourceObject(FilterInfo.Attributes[ReportAttribute.ToolTip]);
 			}
+        }
+        private void IsMandatory()
+        {            
+
+            if (FilterInfo.Attributes.ContainsKey(ReportAttribute.IsMandatory))
+            {
+                ReqtxtIds.Enabled = Convert.ToBoolean(FilterInfo.Attributes[ReportAttribute.IsMandatory]);                
+            }            
+
         }
     }
 }

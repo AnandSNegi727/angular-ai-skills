@@ -581,11 +581,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
 
                         lblPlayerId.Text = uvPlayerId;
-                        //Display 9 Digit External ID
-                        if (!string.IsNullOrEmpty(lstPlayerInfo[0].NineDigitExternalID) && Convert.ToBoolean(Session["ViewNineDigitExternalID"]))
-                        {
-                            lblPlayerId.Text += "," + lstPlayerInfo[0].NineDigitExternalID;
-                        }
 
                         if (objGroupPermission.VIEWPLAYERACCOUNTTYPE)
                             divAccountType.Visible = true;
@@ -1794,7 +1789,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
                     StringBuilder jsScriptBuilder = new StringBuilder();
-                    jsScriptBuilder.Append($"showModelPopup('Print Card', 'SelectPrintCardNumber_Popup.aspx?Child={0}','','','','265px')");
+                    jsScriptBuilder.Append($"showModelPopup('"+ Localize("PRINT_REISSUE_CARD") + "', 'SelectPrintCardNumber_Popup.aspx?Child={0}','','','','265px')");
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
                 }
             }
@@ -2860,8 +2855,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         lblPlayerId.Text = uvPlayerId + _FontColorRedPreTag + " MRG" + _FontColorRedPostTag;
                         if (!string.IsNullOrEmpty(lstPlayerInfo[0].NineDigitExternalID) && Convert.ToBoolean(Session["ViewNineDigitExternalID"]))
                         {
-                            lblPlayerId.Text += "\n" + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-                                                + lstPlayerInfo[0].NineDigitExternalID;
+                            lblPlayerId.Text += "\n" + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
                         }
                         btnIssueComp.Visible = false;
                         btnIssueCompInactive.Visible = true;

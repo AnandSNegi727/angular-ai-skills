@@ -170,6 +170,11 @@
         }
 
         function DeleteConfirmation() {
+            var isPnlPhoneVisible = $('#<%= pnlPhone.ClientID%>').is(":visible");
+            var isPnlEmailVisible = $('#<%= pnlEmailAddress.ClientID%>').is(":visible");
+            if (isPnlPhoneVisible || isPnlEmailVisible) {
+                return true;
+            }
             if (!confirm('Are you sure you want to delete?'))
                 return false;
         }
@@ -178,10 +183,31 @@
             location.reload();
         }
 
+        function ValidateGridEditPermissions() {
+            var objPermission = $('#<%=hdnEditContactPermission.ClientID %>').val();
+            var isDisabled = objPermission.toUpperCase() == "FALSE" ? true : false;
+            $('#<%=wdgPhysicalAddress.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=WdgEmailAddress.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=wdgPhone.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=wdgSocial.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=wdgSMS.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+        }
+
         $(document).ready(function () {
             $("body").on("click", ".close", function (e) {
                 LoadPlayerDashBoard();
             });
+            ValidateGridEditPermissions();
         });
 
 
@@ -201,7 +227,6 @@
     <asp:HiddenField ID="hdnEditContactPermission" runat="server" />
     <asp:HiddenField ID="hdnEditInfoPermission" runat="server" />
     <asp:HiddenField ID="hdnIsCredit" runat="server" />
-
     <div class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">

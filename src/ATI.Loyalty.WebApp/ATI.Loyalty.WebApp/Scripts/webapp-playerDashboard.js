@@ -600,19 +600,19 @@ function printCompSlip(printTemplate) {
 
 function printcard(printQty) {
     if ((document.getElementById('hidCanPrint').value).toUpperCase() == "TRUE") {
-        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "$" + document.getElementById('hidTierExpiration').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "]");
+        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "$" + document.getElementById('hidTierExpiration').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "]");
     }
     else {
-        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "]");
+        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "]");
     }
 }
 
 function reissuecard(printQty) {
-    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "]");
 }
 
 function reissuecard(printQty, PropertyID) {
-    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "] [" + PropertyID + "]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "] [" + PropertyID + "]");
 }
 function printticket(printTemplate) {
     ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [T]");

@@ -48,6 +48,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string Active = "Active";
         internal const string Zero = "0";
         internal const string One = "1";
+        internal const int NumericOne = 1;
         internal const string Two = "2";
         internal const string Three = "3";
         internal const int min_count = 0;

@@ -412,46 +412,6 @@ namespace BUSINESS.DAL
 
         }
 
-
-
-        /// <summary>
-        /// Gets the Discount-Property Mappings for given DiscountID.
-        /// </summary>
-        /// <param name="DiscountID">DiscountID against whom mappings has to be retrieved.</param>
-        /// <returns>
-        /// List of Properties.
-        /// </returns>
-        public static List<Property> USP_UC_X_PropertyDiscountMapping_Get(long DiscountID)
-        {
-            List<Property> lstProperty = new List<Property>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XcCnnString);
-            DbCommand dbCommand;
-
-            dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyDiscountMapping_Get");
-            db.AddInParameter(dbCommand, "@CorporateRewardID", DbType.Int64, DiscountID);
-            try
-            {
-                using (IDataReader reader = db.ExecuteReader(dbCommand))
-                {
-                    while (reader.Read())
-                    {
-                        Property propertyDetails = new Property();
-                        propertyDetails.PropertyId = SafeDataUtil.SafeLong(reader["PropertyID"]);
-                        propertyDetails.PropertyName = SafeDataUtil.SafeString(reader["PropertyName"]);
-                        propertyDetails.IsPropertyGroup = SafeDataUtil.SafeBool(reader["IsGroup"].ToString());
-                        lstProperty.Add(propertyDetails);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("USP_UC_X_PropertyDiscountMapping_Get", "DiscountPromotionDal", ex.Message);
-            }
-            return lstProperty;
-
-        }
-
         /// <summary>
         /// This method inserts the Discount-Property Mappings in table UC_X_PropertyDiscountMapping.
         /// </summary>

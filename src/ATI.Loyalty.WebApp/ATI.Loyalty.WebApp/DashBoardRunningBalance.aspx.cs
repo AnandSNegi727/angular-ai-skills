@@ -559,7 +559,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void GetActionLabelData(string transactionType, RunningBalanceDetail runningBalanceDetail, out string text, out string tooltip)
-        {           
+        {
             //For Transaction Type Earning and Reward, Show Action as NA. Also If Transaction Type = Initiator, Show Action NA.          
             if ((transactionType.HasValue() && transactionType.IsIn(TransactionTypesEnum.Earning.GetDisplayName(), TransactionTypesEnum.Reward.GetDisplayName()))
                 || (runningBalanceDetail.TransactionInitiator.HasValue() && runningBalanceDetail.TransactionInitiator.Equals(transactionType, StringComparison.InvariantCultureIgnoreCase)))
@@ -892,8 +892,35 @@ namespace ATI.Loyalty.WebApp
                 }
             }
 
+            ModifyTransaction(lstRunningBalanceDetail);
+
             childGrid.DataSource = lstRunningBalanceDetail;
             childGrid.DataBind();
+        }
+
+        //Right now this is handling here,
+        //will do in DB if required
+        private void ModifyTransaction(List<RunningBalanceDetail> lstRunningBalanceDetail)
+        {
+            List<decimal> amoutList = new List<decimal>();
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionType.Equals(TransactionType.Reward.ToString())
+                && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                amoutList.Add(item.BucketAmount);
+            }
+
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionType.Equals(TransactionType.Void.ToString()) && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                ModifyTransactionInitiator(item, amoutList);
+            }
+        }
+
+        private void ModifyTransactionInitiator(RunningBalanceDetail item, List<decimal> amoutList)
+        {
+            if (amoutList.Any(x => x == item.BucketAmount * -1))
+            {
+                item.TransactionInitiator = TransactionType.Reward.ToString();
+            }
         }
 
         private List<RunningBalanceDetail> GetRunningBalanceDetail(DateTime gamingDate, int skip, int top)

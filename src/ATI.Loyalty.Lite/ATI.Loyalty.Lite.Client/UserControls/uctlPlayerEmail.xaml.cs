@@ -66,7 +66,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             BindEmailType(ClientManager.PropertyID, null);
             bindStatus();
-            SetDefaultEmailType();
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                SetDefaultEmailType();
+            }
             RequiredLabelAndIsOptInPerferredVisiblity();
         }
         public void ResetControl()
@@ -308,7 +311,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0 && !string.IsNullOrEmpty(txtEmailAddress.Text))
                         {
                             playerEmail.CreatedBy = App.UserName;
                             playerEmail.CreatedDate = DateTime.Now;

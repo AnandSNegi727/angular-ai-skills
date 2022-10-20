@@ -15,43 +15,6 @@ namespace BUSINESS.DAL
     /// </summary>
     public class OperatorTypeDAL
     {
-        /// <summary>
-        /// Gets the specified OperatorType.
-        /// </summary>
-        /// <returns>
-        /// OperatorType
-        /// </returns>
-        public OperatorType GetOperatorTypeByID(long ID)
-        {
-            OperatorType operatorType = default(OperatorType);
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorType]");
-                db.AddInParameter(dbCommand, "@OperatorTypeID", DbType.Int64, ID);
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    if (dataReader != null && dataReader.Read())
-                    {
-                        operatorType = new OperatorType();
-                        operatorType.ID = DataParser.GetSafeLong(dataReader, "ID", 0);
-                        operatorType.Name = DataParser.GetSafeString(dataReader, "Name", string.Empty);
-                        operatorType.Description = DataParser.GetSafeString(dataReader, "Description", string.Empty);
-                        operatorType.Active = DataParser.GetSafeBool(dataReader, "Active", false);
-                        operatorType.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
-                        operatorType.CreatedDate = DataParser.GetSafeDateTime(dataReader, "CreatedDate", DateTime.MinValue);
-                        operatorType.UpdatedBy = DataParser.GetSafeString(dataReader, "UpdatedBy", string.Empty);
-                        operatorType.UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.MinValue);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetOperatorTypeByID", "OperatorTypeDAL", ex.Message);
-            }
-            return operatorType;
-        }
 
         public List<OperatorType> GetOperatorType(OperatorType objEntity)
         {

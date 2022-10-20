@@ -266,10 +266,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true;
             List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
-            if (lstContactSocial != null && lstContactSocial.Count > 0)
+            if (playerSocialId > 0 && lstContactSocial != null && lstContactSocial.Count > 0)
             {
-                lstContactSocial = lstContactSocial.Where(x => x.Preferred == true).ToList();
-                if (lstContactSocial.Count > 0 && (playerSocialId == 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
+                if (lstContactSocial.Any(x => x.PlayerSocialID == playerSocialId))
                 {
                     result = false;
                 }

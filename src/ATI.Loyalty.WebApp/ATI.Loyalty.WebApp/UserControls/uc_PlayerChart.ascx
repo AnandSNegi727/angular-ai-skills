@@ -10,6 +10,10 @@
     .min-height {
         min-height: 350px;
     }
+
+    .card-header .card-tools {
+        margin-top: 0.2rem !important;
+    }
 </style>
 
 <input type="hidden" runat="server" id="hdnTierPointViewId" />

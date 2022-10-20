@@ -2766,7 +2766,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
 
                         StatusLabel.Text = objAccountDetailsInfo.Status;
-                        AccountTypeLabel.Text = ResourceFile.AccountType + objAccountDetailsInfo.EnrollmentName;
+                        AccountTypeLabel.Text = ResourceFile.EnrollmentType + objAccountDetailsInfo.EnrollmentName;
                         OccupationLabel.Text = "Occupation: " + lstPlayerInfo.Occupation;
                         List<UC_X_Property> properties = ClientManager.GetAnyProperties(PropertyID: lstPlayerInfo.EnrollmentPropertyId);
                         if (properties.Any())

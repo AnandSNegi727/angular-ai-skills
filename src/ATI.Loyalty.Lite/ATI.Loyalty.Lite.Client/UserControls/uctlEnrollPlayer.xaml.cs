@@ -791,53 +791,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 clientManager.SyncPlayerAfterEnrollment(objEnrollmentSpyder.PlayerId, objEnrollmentSpyder.UniversalPlayerID, objEnrollmentSpyder.EnrolledPropertyId, ClientManager.LogedInUser, ClientManager.PropertyID); //push enrollment for ATI Property
             }
         }
-
-        private void SyncPlayerAfterNewEnroll(long playerID, string universalPlayerID)
-        {
-            try
-            {
-                var properties = new List<propertyIdDet>();
-                String propList = String.Empty;
-                DataSet dsPropertyPlay = clientManager.GetPropertyPlay(playerID);
-                if (dsPropertyPlay.Tables.Count > 0)
-                {
-                    DataTable dtPropertyPlay = dsPropertyPlay.Tables[0];
-                    DataRow dtrow;
-                    if (ClientManager.PropertyID != 0)
-                    {
-                        bool exists = dtPropertyPlay.Select().ToList().Exists(row => Convert.ToInt64(row["PropertyID"]) == ClientManager.PropertyID);
-                        if (!exists)
-                        {
-                            dtrow = dtPropertyPlay.NewRow();
-                            dtrow["PropertyID"] = ClientManager.PropertyID;
-                            dtPropertyPlay.Rows.Add(dtrow);
-                        }
-                        foreach (DataRow row in dtPropertyPlay.Rows)
-                        {
-                            properties.Add(new propertyIdDet { PropertyID = Convert.ToInt64(row["PropertyID"]) });
-                        }
-                        if (properties.Count > 0)
-                        {
-                            foreach (var prop in properties)
-                                propList += String.Format("{0},", prop.PropertyID);
-                            propList = propList.Substring(0, propList.Length - 1);  // remove last comma
-                            clientManager.SyncPlayer(universalPlayerID, properties);
-                        }
-
-                    }
-                }
-                else
-                {
-                    properties.Add(new propertyIdDet { PropertyID = ClientManager.PropertyID });
-                    clientManager.SyncPlayer(universalPlayerID, properties);
-                }
-            }
-            catch (Exception ex)
-            {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in ForceUpdate :: " + ex.Message);
-            }
-        }
-
+        
         private void SyncPlayerAfterUpdate(long playerID, string universalPlayerID)
         {
             try
@@ -1871,10 +1825,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (PlayerPossibleDuplicateAccount.Visibility == Visibility.Visible)
                 {
                     DialogPanel.IsEnabled = false;
+                    DialogPanel.Visibility = Visibility.Collapsed;
                 }
                 else
                 {
                     DialogPanel.IsEnabled = true;
+                    DialogPanel.Visibility = Visibility.Visible;
                 }
             }
             catch (Exception ex)

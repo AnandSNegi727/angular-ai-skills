@@ -69,6 +69,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl ReportSelectError;
 
         /// <summary>
+        /// ReportDataNotAvailable control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl ReportDataNotAvailable;
+
+        /// <summary>
         /// lblrptDesc control.
         /// </summary>
         /// <remarks>

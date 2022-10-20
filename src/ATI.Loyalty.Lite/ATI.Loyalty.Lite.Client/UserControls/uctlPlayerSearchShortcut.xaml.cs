@@ -1,14 +1,11 @@
-using ATI.Loyalty.Common.Shared.Helpers;
 using ATI.Loyalty.Lite.Client.BusinessLogics;
 using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.MessageHelper;
-using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -26,6 +23,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool _track2ReadStarted = false;
         private PlayerSearchShortcutVM _viewModel = null;
         private string _universalPlayerId = string.Empty;
+       private ClientManager _clientManager = null;
+
         #endregion
 
         #region Constructor
@@ -38,6 +37,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             _viewModel = new PlayerSearchShortcutVM();
             this.DataContext = _viewModel;
+             _clientManager = new ClientManager();
+
         }
         #endregion
 
@@ -121,7 +122,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (_readComplete || _viewModel.ReadComplete)
                 {
-                    string universalPlayerId = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtPlayerId.Text));
+                    string universalPlayerId = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtPlayerId.Text));
                     if (!string.IsNullOrEmpty(universalPlayerId) && ValidatePlayerId(universalPlayerId))
                     {
                         _viewModel.PlayerFound = true;
@@ -171,7 +172,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (_readComplete || _viewModel.ReadComplete)
                 {
-                    _universalPlayerId = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtCardId.Password));
+                    _universalPlayerId = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtCardId.Password));
                 }
             }
             catch (Exception ex)

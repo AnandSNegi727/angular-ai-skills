@@ -66,8 +66,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultSMSType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultSMSType();
+                }
             }
             catch (Exception ex)
             {
@@ -181,7 +183,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     contact.CreatedBy = _objSessionInfo.LoginName;
                     contact.CreatedDate = DateTime.Now;          
-                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0)
+                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtSMS.Text))
                     {
                         result = EnrollmentDAL.InsertSms(contact);
                         if (rbtPreferred.Checked)

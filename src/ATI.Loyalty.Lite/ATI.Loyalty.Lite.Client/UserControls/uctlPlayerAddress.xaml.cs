@@ -424,9 +424,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string exclusionPlanName;
             BindAddressType(ClientManager.PropertyID, null);
             BindCountry(ClientManager.PropertyID, null);
-            BindDefaultAddressType();
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                BindDefaultAddressType();
+            }
             RequiredLabelAndIsOptInPerferredVisiblity();
-            if (ClientManager.EnrollmentMode == "edit")
+            if (ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
             {
                 PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
                 if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))

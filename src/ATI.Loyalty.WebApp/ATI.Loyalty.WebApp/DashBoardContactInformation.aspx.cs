@@ -124,7 +124,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         BindPerferedContactInfo();
                         BindPlayerFlags();
-                        btnEdit.Visible = btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                        chkPlayerStatus.Enabled = btnEdit.Enabled = btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                         if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                         {
                             btnAdd.Enabled = false;
@@ -155,8 +155,8 @@ namespace ATI.Loyalty.WebApp
                 dvError.Visible = true;
                 dvError.InnerText = CONTACT_PERMISSION_MSG;
             }
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
 
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
         }
 
         /// <summary>
@@ -176,7 +176,7 @@ namespace ATI.Loyalty.WebApp
 
             for (int i = 0; i < dtStatus.Rows.Count; i++)
             {
-                bool isActive = Convert.ToBoolean(dtStatus.Rows[i]["Active"]);
+                bool isActive = Convert.ToBoolean(dtStatus.Rows[i][GlobalConstants.ACTIVE]);
                 chkPlayerStatus.Items[i].Selected = isActive;
 
                 if (chkPlayerStatus.Items[i].Text.Equals(NEW_FLAGTYPENAME, StringComparison.InvariantCultureIgnoreCase))
@@ -669,7 +669,7 @@ namespace ATI.Loyalty.WebApp
                 #region Update Player Flags
                 PublishHelper publishHelper = new PublishHelper();
                 long loginUserId;
-                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                var loginId = Convert.ToString(HttpContext.Current.Session[GlobalConstants.LOGIN_USER_ID]);
                 long.TryParse(loginId, out loginUserId);
                 bool isPlayerDeceased = Convert.ToBoolean(Session[ISPLAYERDECEASED]);
                 foreach (ListItem li in chkPlayerStatus.Items)
@@ -693,7 +693,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     if(ds != null && ds.Tables.Count >0 && ds.Tables[0].Rows.Count >0)
                     {
-                        publishHelper.PublishMessageToOutbound(ds, Session["str_UniversalPlayerID"].ToString(), loginUserId);
+                        publishHelper.PublishMessageToOutbound(ds, Session[GlobalConstants.UniversalPlayerId_Str].ToString(), loginUserId);
                     }
                 }
                 SetMessage(Resource.Contact_Updated, true);

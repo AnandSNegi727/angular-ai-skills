@@ -193,7 +193,7 @@ namespace ATI.Loyalty.Lite.Entity
         public string PropertyName { get; set; }
 
         public string PlayerFlagJson { private get; set; }
-
+        public bool Active { get; set; }
         public string PropertyBuckets
         {
             get

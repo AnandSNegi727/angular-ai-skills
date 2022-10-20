@@ -169,6 +169,7 @@ namespace BUSINESS.DAL
                     if (dsProperty.HasData(0))
                     {
                         lstPropertyPlayerFlagInfo= ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(dsProperty.Tables[0]);
+                        lstPropertyPlayerFlagInfo = lstPropertyPlayerFlagInfo.Where(x => x.Active).ToList();
                     }
                 }
             }

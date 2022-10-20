@@ -40,8 +40,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-
-
+using Ati.Buckets.Models.BO.CardPrint;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -7475,6 +7474,7 @@ namespace ATI.Loyalty.Lite.Business
                     objPlayerOffer.Disclaimer = DBUtil.Parse<string>(offersTable.Rows[0]["Disclaimer"]);
                     objPlayerOffer.IsDateTimeConversionRequired = DBUtil.Parse<bool>(offersTable.Rows[0]["IsDateTimeConversionRequired"]);
                     objPlayerOffer.OfferType = DBUtil.Parse<string>(offersTable.Rows[0]["OfferType"]);
+                    objPlayerOffer.PrivateOffer = DBUtil.Parse<bool>(offersTable.Rows[0]["IsPrivate"]) ? GlobalConstants.Yes : GlobalConstants.No;
                 }
             }
             catch (Exception ex)
@@ -11995,7 +11995,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal)
+        public long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12042,7 +12042,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long InsertPreferenceEntry(CurrentPreferenceDetails entity)
+        public long InsertPreferenceEntry(CurrentPreferenceDetails entity)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12085,7 +12085,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public static long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference)
+        public long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference)
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -12914,6 +12914,10 @@ namespace ATI.Loyalty.Lite.Business
                     processTierBonusRequest.DefaultPropertyId = playerInfo.EnrollmentPropertyId;
                     processTierBonusRequest.InterfacesEnum = Ati.Buckets.Models.Enums.InterfacesEnum.LoyaltyLite;
                     playerBLL.ProcessTierBonus(processTierBonusRequest);
+                  
+                    //Generate new OCR based on ENABLEMAXCARD configuration
+                    playerBLL.GenerateNewOCR(processTierBonusRequest.PlayerId);
+
                 }
             }
             catch (Exception ex)
@@ -14951,6 +14955,7 @@ namespace ATI.Loyalty.Lite.Business
                         otherCriteria.ExceptionCount = DataParser.GetSafeInt(reader, "ExceptionCount", 0);
                         otherCriteria.POBox = DataParser.GetSafeString(reader, "POBox", string.Empty);
                         otherCriteria.DefaultOptIn = DataParser.GetSafeBool(reader, "DefaultOptIn", false);
+                        otherCriteria.MaxActiveCards = DataParser.GetSafeInt(reader, "MaxActiveCards", 0);
                     }
                     reader.Close();
                 }
@@ -18309,7 +18314,8 @@ namespace ATI.Loyalty.Lite.Business
                                 ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
                                 ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
-                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"]),
+                                StatusCode = DBUtil.Parse<string>(row["StatusCode"], string.Empty)
                             });
                         }
                     }
@@ -19360,5 +19366,69 @@ namespace ATI.Loyalty.Lite.Business
             }
             return ds;
         }
+
+
+        /// <summary>
+        /// Get Player Cards By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            var lstPlayerCards = new List<UC_PL_Card>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Card_GetByPlayerID");
+            var ds = new DataSet();
+            db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
+            try
+            {
+                ds = db.ExecuteDataSet(dbCommand);
+                if (ds != null && ds.HasData(0))
+                {
+                    lstPlayerCards = ConversionHelper.ConvertDataTableToList<UC_PL_Card>(ds.Tables[0]);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstPlayerCards;
+        }
+
+
+        /// <summary>
+        /// Get All Player Card Seeds By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            var lstPlayerCardSeeds = new List<PlayerCardSeeds>();
+            try
+            {
+                var pudbdb = new PennUnivDBDB();
+                lstPlayerCardSeeds = pudbdb.PlayerCardSeedsGetAll(playerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstPlayerCardSeeds;
+        }
+
+        
     }
 }

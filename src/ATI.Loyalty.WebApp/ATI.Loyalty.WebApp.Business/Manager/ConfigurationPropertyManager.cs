@@ -318,27 +318,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
         #endregion
 
-        #region INSERT CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Adds the configuration property detail.
-        /// </summary>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <returns></returns>
-        public int AddConfigurationPropertyDetail(Int64 PropertyID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string CreatedBy)
-        {
-            int ret = _configurationPropertyDAL.AddConfigurationPropertyDetail(PropertyID, HostID, HostEndPoint, HostDescription, HostDirection, HostPollEnabled, CreatedBy);
-            return ret;
-        }
-
-        #endregion
-
         #region GET REGIONS
 
         /// <summary>

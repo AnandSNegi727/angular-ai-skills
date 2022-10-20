@@ -1,3 +1,4 @@
+using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
@@ -1892,6 +1893,190 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.Count >= 0);
+        }
+
+        [TestMethod]
+        public void Test_Create_Preference_ExceptionThrown_ErrorInResult()
+        {
+            var preferenceEntity = new PreferenceEntity { PlayerID = 1 };
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Create_Preference(It.IsAny<PreferenceEntity>(),It.IsAny<string>(),It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.Create_Preference(preferenceEntity,string.Empty,string.Empty);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0L,result);
+        }
+
+        [TestMethod]
+        public void Test_Create_Preference_Success()
+        {
+            var preferenceEntity = new PreferenceEntity { PlayerID = 1 };
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Create_Preference(It.IsAny<PreferenceEntity>(), It.IsAny<string>(), It.IsAny<string>())).Returns(1L);
+
+            //Act
+            var result = _sideCarService.Create_Preference(preferenceEntity, string.Empty, string.Empty);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(1L, result);
+        }
+
+        [TestMethod]
+        public void Test_InsertPreferenceEntry_ExceptionThrown_ErrorInResult()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.InsertPreferenceEntry(It.IsAny<CurrentPreferenceDetails>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.InsertPreferenceEntry(new CurrentPreferenceDetails());
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0L, result);
+        }
+
+        [TestMethod]
+        public void Test_InsertPreferenceEntry_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.InsertPreferenceEntry(It.IsAny<CurrentPreferenceDetails>())).Returns(1L);
+
+            //Act
+            var result = _sideCarService.InsertPreferenceEntry(new CurrentPreferenceDetails());
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(1L, result);
+        }
+
+        [TestMethod]
+        public void Test_Update_Preference_ExceptionThrown_ErrorInResult()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Update_Preference(It.IsAny<CurrentPreferenceDetails>(),It.IsAny<long?>(),It.IsAny<bool>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.Update_Preference(new CurrentPreferenceDetails(),1L,true);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0L, result);
+        }
+
+        [TestMethod]
+        public void Test_Update_Preference_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.Update_Preference(It.IsAny<CurrentPreferenceDetails>(), It.IsAny<long?>(), It.IsAny<bool>())).Returns(1L);
+
+            //Act
+            var result = _sideCarService.Update_Preference(new CurrentPreferenceDetails(), 1L, true);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(1L, result);
+        }
+
+        /// <summary>
+        /// Tests the GetPlayerCardsByPlayerId success.
+        /// </summary>
+        [TestMethod]
+        public void Test_GetPlayerCardsByPlayerId_Success()
+        {
+            //Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>())).Returns(new List<UC_PL_Card>() { new UC_PL_Card() });
+            //Act
+            var result = _sideCarService.GetPlayerCardsByPlayerId(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerCardsByPlayerId_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<UC_PL_Card> playerCards = new List<UC_PL_Card>() { new UC_PL_Card() {PlayerCardID = 1122, PlayerID = 3344} };
+            _dataAccessLayer.Setup(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>())).Returns(playerCards);
+
+            // Act
+            var cards = _sideCarService.GetPlayerCardsByPlayerId(3344);
+
+            // Assert
+            Assert.AreEqual(cards, playerCards);
+            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GetPlayerCardsByPlayerId_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>())).Throws(new InvalidCastException());
+
+            // Act
+            var flags = _sideCarService.GetPlayerCardsByPlayerId(1);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.GetPlayerCardsByPlayerId(It.IsAny<long>()), Times.Once); 
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_GenerateNewOCR_ValidInputs_ValidResult()
+        {
+            // Arrange
+            _playerBll.Setup(x => x.GenerateNewOCR(It.IsAny<long>())).Verifiable();
+
+            // Act
+            _sideCarService.GenerateNewOCR(1);
+
+            // Assert
+            _playerBll.Verify(x => x.GenerateNewOCR(It.IsAny<long>()), Times.Once);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(InvalidCastException))]
+        public void Test_GenerateNewOCR_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _playerBll.Setup(x => x.GenerateNewOCR(It.IsAny<long>())).Throws(new InvalidCastException());
+
+            // Act
+            _sideCarService.GenerateNewOCR(1);
+        }
+
+        [TestMethod]
+        public void Test_PlayerCardSeedsGetAll_ValidInputs_ValidResult()
+        {
+            // Arrange
+            List<PlayerCardSeeds> playerCardSeeds = new List<PlayerCardSeeds>() { new PlayerCardSeeds() { PlayerID = 3344, CardPrefixID =1, CardSeedValue= "112233445", OCRNumber= "AB061FC95E" } };
+            _dataAccessLayer.Setup(x => x.PlayerCardSeedsGetAll(It.IsAny<long>())).Returns(playerCardSeeds);
+
+            // Act
+            var cards = _sideCarService.PlayerCardSeedsGetAll(3344);
+
+            // Assert
+            Assert.AreEqual(cards, playerCardSeeds);
+            _dataAccessLayer.Verify(x => x.PlayerCardSeedsGetAll(It.IsAny<long>()), Times.Once);
+        }
+
+        [TestMethod]
+        public void Test_PlayerCardSeedsGetAll_ExceptionThrown_ErrorInResult()
+        {
+            // Arrange
+            _dataAccessLayer.Setup(x => x.PlayerCardSeedsGetAll(It.IsAny<long>())).Throws(new InvalidCastException());
+
+            // Act
+            var flags = _sideCarService.PlayerCardSeedsGetAll(1);
+
+            // Assert
+            _dataAccessLayer.Verify(x => x.PlayerCardSeedsGetAll(It.IsAny<long>()), Times.Once);
+            _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
     }
 }

@@ -1,5 +1,6 @@
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.CardPrint;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Earnings;
@@ -1098,6 +1099,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static string PrimaryPointBucketEarnedToday { get; set; }
         public static string PrimaryPointBucketAwards { get; set; }
         public static bool IsPrimaryPointConsolidatedBucket { get; set; }
+        /// <summary>
+        /// Gets or sets the current selected Private award
+        /// </summary>
+        /// <value>
+        /// The current Private award.
+        /// </value>
+        public static string CurrentSelectedPrivateAward { get; set; }
 
         public static List<PopupBucketBalanceInfo> PrimaryPointsSubBuckets { get; set; }
 
@@ -1441,7 +1449,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
 
-        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();        
+        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
 
         public static bool IsIdImageScanEnabled { get; set; } = false;
 
@@ -1923,6 +1931,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                 if (ds != null && ds.HasData(0))
                 {
                     lstPropertyPlayerFlagInfo = ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(ds.Tables[0]);
+                    lstPropertyPlayerFlagInfo = lstPropertyPlayerFlagInfo.Where(x => x.Active).ToList();
                 }
                 logEvent(LogLevel.INFO, "Client Manager getPropertyList execution successful.");
             }
@@ -3504,13 +3513,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         ///   <c>true</c> if XXXX, <c>false</c> otherwise.
         /// </returns>
-        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
+        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties, int userId)
         {
             bool status = false;
 
             try
             {
-                status = ATILoyaltyLiteService.SyncPlayer(universalPlayerID, properties);
+                status = ATILoyaltyLiteService.SyncPlayer(universalPlayerID, properties, userId);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayer execution successful.");
             }
             catch (Exception ex)
@@ -4372,7 +4381,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// AssignedOffer.
         /// </returns>
-        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission)
+        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
             AssignedOffer result = new AssignedOffer();
             try
@@ -9307,7 +9316,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
             List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = null;
             try
             {
-                lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList);
+                lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList).
+                    OrderBy(d => d.StatusCode).
+                    ThenByDescending(d => d.EndDate == "NA" ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList();
                 if (lstExclusionPlan != null && lstExclusionPlan.Count > 0)
                 {
                     lstExclusionPlan.ForEach(x =>
@@ -9817,10 +9828,10 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> data)
         {
-            bool isPublishSuccessful  = false;
+            bool isPublishSuccessful = false;
             try
             {
-                isPublishSuccessful = ATILoyaltyLiteService.PublishRequestToOutbound(data,LoggedInUserId);
+                isPublishSuccessful = ATILoyaltyLiteService.PublishRequestToOutbound(data, LoggedInUserId);
                 logEvent(LogLevel.INFO, "Client Manager PublishRequestToOutbound execution successful.");
             }
             catch (Exception ex)
@@ -11240,6 +11251,22 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public DataTable GetAllNonUniversePropertiesGamingDate()
         {
             return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
+        }
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            return ATILoyaltyLiteService.GetPlayerCardsByPlayerId(playerId);
+        }
+        public string GenerateNewOCR(long playerId)
+        {
+            return ATILoyaltyLiteService.GenerateNewOCR(playerId);
+        }
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            return ATILoyaltyLiteService.PlayerCardSeedsGetAll(playerId);
+        }
+        public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
+        {
+            return ATILoyaltyLiteService.GetUniversalIdFromMagneticCardSwipeNumber(cardSwipe);
         }
     }
 

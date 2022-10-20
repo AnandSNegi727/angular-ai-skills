@@ -674,47 +674,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
         #endregion
 
-        #region ADD CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Adds the configuration property detail.
-        /// </summary>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <returns></returns>
-        public int AddConfigurationPropertyDetail(Int64 PropertyID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string CreatedBy)
-        {
-            bool ret = false;
-            int res = 0;
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_HostConnect_InsertByCode");
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
-                db.AddInParameter(dbCommand, "@HostEndPoint", DbType.String, HostEndPoint);
-                db.AddInParameter(dbCommand, "@HostDescription", DbType.String, HostDescription);
-                db.AddInParameter(dbCommand, "@HostDirection", DbType.String, HostDirection);
-                db.AddInParameter(dbCommand, "@HostPollEnabled", DbType.Boolean, HostPollEnabled);
-                db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, CreatedBy);
-
-                res = Convert.ToInt32(db.ExecuteScalar(dbCommand));
-                ret = res > 0;
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("AddConfigurationPropertyDetail", "ConfigurationPropertyDAL", ex.Message);
-            }
-            return res;
-        }
-
-        #endregion
-
         #region GET REGIONS
 
         /// <summary>

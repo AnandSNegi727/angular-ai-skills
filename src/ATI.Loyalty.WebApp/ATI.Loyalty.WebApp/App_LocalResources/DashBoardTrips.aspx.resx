@@ -139,13 +139,13 @@
     <value>Activity Charts</value>
   </data>
   <data name="LINK_PLAYER_RATING" xml:space="preserve">
-    <value>Player Ratings</value>
+    <value>Ratings</value>
   </data>
   <data name="LINK_PLAYER_TRIP_HISTORY" xml:space="preserve">
-    <value>Player Trip History</value>
+    <value>Trip Details</value>
   </data>
   <data name="LINK_PLAYER_TRIP_SUMMARY" xml:space="preserve">
-    <value>Trip Summary</value>
+    <value>Trip History</value>
   </data>
   <data name="Property" xml:space="preserve">
     <value>Property</value>

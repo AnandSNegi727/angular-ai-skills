@@ -115,6 +115,15 @@ namespace ATI.Loyalty.UniMerge.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Action not allowed due to Account Status - Inactive PBT Cash Account with Balance.
+        /// </summary>
+        internal static string InactivePBTCashAccountErrorMessage {
+            get {
+                return ResourceManager.GetString("InactivePBTCashAccountErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Action not allowed due to Account Status - Active PBT Cash Account.
         /// </summary>
         internal static string PBTCashAccountErrorMessage {

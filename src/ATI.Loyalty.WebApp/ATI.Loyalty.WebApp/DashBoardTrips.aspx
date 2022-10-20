@@ -26,6 +26,15 @@
         .multiselect-container {
             width: 100% !important;
         }
+
+        .card-tools-color {
+            color: #fff !important;
+        }
+
+        .card-header .card-tools {
+            margin-top: 0.2rem !important;
+        }
+
     </style>
 
 
@@ -103,10 +112,10 @@
                     <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="<%$Resources:LINK_PLAYER_TRIP_HISTORY %>" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_RATING %>" />
+                    <asp:LinkButton ID="btnTripSummary" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_TRIP_SUMMARY %>" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnTripSummary" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_TRIP_SUMMARY %>" />
+                    <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_PLAYER_RATING %>" />
                 </li>
                 <li class="nav-item">
                     <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="<%$Resources:LINK_ACTIVITY_CHART %>" />
@@ -165,8 +174,8 @@
                     <div class="card card-info">
                         <div class="card-header">
                             <h3 class="card-title"><%= Localize("TripDetails")%></h3>
-                            <div class="card-tools displayNone">
-                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool card-tools-color" data-card-widget="maximize">
                                     <i class="fas fa-expand"></i>
                                 </button>
                             </div>
@@ -231,8 +240,8 @@
                             <div class="card card-info">
                                 <div class="card-header">
                                     <h3 class="card-title"><%: _allRatingData!=null? _allRatingData.Count : 0 %> Trip Ratings</h3>
-                                    <div class="card-tools displayNone">
-                                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <div class="card-tools">
+                                        <button type="button" class="btn btn-tool card-tools-color" data-card-widget="maximize">
                                             <i class="fas fa-expand"></i>
                                         </button>
                                     </div>

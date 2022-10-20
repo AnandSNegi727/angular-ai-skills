@@ -1,3 +1,4 @@
+using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
@@ -111,6 +112,39 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// </returns>
         List<string> GetMaxLengthforPlayerFirstAndLastName();
 
+        /// <summary>
+        /// Creates the preference.
+        /// </summary>
+        /// <param name="preferenceEntity">The preference entity.</param>
+        /// <param name="User">The user.</param>
+        /// <param name="Preference">The preference.</param>
+        /// <returns>
+        /// System.Int64.
+        /// </returns>
+        long Create_Preference(PreferenceEntity preferenceEntity, string User, string Preference);
+
+
+        /// <summary>
+        /// Inserts the preference entry.
+        /// </summary>
+        /// <param name="entity">The entity.</param>
+        /// <returns>
+        /// System.Int64.
+        /// </returns>
+        long InsertPreferenceEntry(CurrentPreferenceDetails entity);
+
+
+        /// <summary>
+        /// Updates the preference.
+        /// </summary>
+        /// <param name="Preference">The preference.</param>
+        /// <param name="PreferenceCategoryID">The preference category identifier.</param>
+        /// <param name="isOriginal">if set to <c>true</c> [is original].</param>
+        /// <returns>
+        /// System.Int64.
+        /// </returns>
+        long Update_Preference(CurrentPreferenceDetails Preference, long? PreferenceCategoryID, bool isOriginal);
+        
         /// <summary>
         /// Inserts the player access log.
         /// </summary>
@@ -389,5 +423,19 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="userTransactionLogDetail"></param>
         /// <param name="userId"></param>
         void AddUserPlayerTransactionLog(long userTransactionTypeId, long propertyId, int weekNo, IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetail, string userId);
+
+        /// <summary>
+        /// Get Player Cards By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
+
+        /// <summary>
+        /// Get All Player Card Seeds By PlayerId
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
     }
 }

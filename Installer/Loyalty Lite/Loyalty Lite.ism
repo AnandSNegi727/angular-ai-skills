@@ -418,8 +418,7 @@
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>119</td><td>73</td><td>223</td><td>15</td><td>7</td><td>EDIT_SERVICE_IP</td><td/><td>Edit3</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>119</td><td>53</td><td>223</td><td>15</td><td>7</td><td>EDIT_PROTOCOL</td><td/><td>Text4</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>119</td><td>93</td><td>223</td><td>15</td><td>7</td><td>EDIT_SERVICE_NAME</td><td/><td>Text2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>119</td><td>93</td><td>223</td><td>15</td><td>7</td><td>EDIT_SERVICE_NAME</td><td/><td>Text4</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>119</td><td>113</td><td>223</td><td>15</td><td>7</td><td>EDIT_ATIDB_SERVER</td><td/><td>Edit5</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>119</td><td>133</td><td>223</td><td>15</td><td>7</td><td>EDIT_ATIDB_NAME</td><td/><td>Edit6</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>119</td><td>152</td><td>224</td><td>15</td><td>7</td><td>EDIT_ATIDB_USER</td><td/><td>Edit7</td><td/><td/><td/><td/><td/></row>
@@ -427,7 +426,6 @@
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>119</td><td>194</td><td>202</td><td>15</td><td>3</td><td>EDIT_MODE</td><td/><td>Text6</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>19</td><td>74</td><td>98</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>19</td><td>55</td><td>75</td><td>15</td><td>65539</td><td>NewProperty18</td><td>##NEW_STRING24##</td><td>Edit2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>19</td><td>95</td><td>103</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text4</td><td>Text</td><td>19</td><td>195</td><td>75</td><td>15</td><td>65539</td><td>NewProperty19</td><td>##NEW_STRING25##</td><td>RadioButtonGroup1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>19</td><td>115</td><td>86</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING31##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
@@ -672,6 +670,17 @@
 		<row><td>ReadyToRemove</td><td>DlgText2</td><td>Text</td><td>21</td><td>102</td><td>330</td><td>24</td><td>3</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS__IsVerifyRemoveAllDlg_RemoveProgram##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>8388611</td><td/><td>##IDS__IsVerifyRemoveAllDlg_Remove##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>SelectTransport</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>26</td><td>81</td><td>302</td><td>109</td><td>16777219</td><td>TRANSPORT</td><td/><td>Next</td><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text1</td><td>Text</td><td>19</td><td>20</td><td>292</td><td>25</td><td>65539</td><td>NewProperty25</td><td>##NEW_STRING37##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text2</td><td>Text</td><td>28</td><td>60</td><td>292</td><td>25</td><td>65539</td><td>NewProperty26</td><td>##NEW_STRING38##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_BACK##</td><td>Finish</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>CheckShowMsiLog</td><td>CheckBox</td><td>151</td><td>172</td><td>10</td><td>9</td><td>2</td><td>ISSHOWMSILOG</td><td/><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
@@ -904,10 +913,10 @@
 		<row><td>AdminNetworkLocation</td><td>InstallNow</td><td>SetTargetPath</td><td>TARGETDIR</td><td>1</td><td>1</td></row>
 		<row><td>AdminWelcome</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
-		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>DoAction</td><td>OnProtocalChange</td><td>EDIT_PROTOCOL &lt;&gt; ""</td><td>3</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_SERVICE_IP = "" OR EDIT_SERVICE_NAME = "" OR EDIT_PROTOCOL = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_SERVICE_IP = "" OR EDIT_SERVICE_NAME = "" OR EDIT_PROTOCOL = "" OR TRANSPORT = ""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -933,7 +942,7 @@
 		<row><td>DestinationFolder</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>SpawnDialog</td><td>InstallChangeFolder</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td>1</td></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -1010,6 +1019,10 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType1]</td><td>Uninstalling</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType2]</td><td>uninstalled</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
+		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>OnProtocalChange</td><td>1</td><td>2</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
@@ -1094,16 +1107,16 @@ Session.Property("ApplicationName") = AppName
 		<row><td>OnProtocalChange</td><td>38</td><td/><td>Err.clear
 On error resume next
 
-Dim Protocol
 
-Protocol = LCase(Trim(Session.Property("EDIT_PROTOCOL")))
-Session.Property("EDIT_PROTOCOL") = Protocol
+if Session.Property("TRANSPORT") = 1 then 
+   Session.Property("EDIT_PROTOCOL") = "http"
+   Session.Property("SECURITY_MODE")="None"
 
-if Protocol="https" then
-			Session.Property("SECURITY_MODE")="Transport"	
-		else
-			Session.Property("SECURITY_MODE")="None"
-		end if
+else
+    Session.Property("EDIT_PROTOCOL") = "https"
+	Session.Property("SECURITY_MODE")="Transport"	
+		
+end if
 		
 'MsgBox(Session.Property("SECURITY_MODE"))</td><td>0</td><td>On Protocol Change</td></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
@@ -1151,6 +1164,7 @@ if Protocol="https" then
 		<row><td>PatchWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS__IsPatchDlg_PatchWizard##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Patch Panel</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToInstall</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Ready to Install</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToRemove</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>RemoveNow</td><td>RemoveNow</td><td>Cancel</td><td>Verify Remove</td><td/><td>0</td><td/></row>
+		<row><td>SelectTransport</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING2049##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteError</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Finish</td><td>Finish</td><td>Finish</td><td>Fatal Error</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteSuccess</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Exit</td><td/><td>0</td><td/></row>
 		<row><td>SetupError</td><td>50</td><td>50</td><td>270</td><td>110</td><td>65543</td><td>##IDS__IsErrorDlg_InstallerInfo##</td><td>ErrorText</td><td>O</td><td>C</td><td>Error</td><td/><td>0</td><td/></row>
@@ -2262,6 +2276,9 @@ if Protocol="https" then
 		<col key="yes" def="s72">ISLinkerLibrary</col>
 		<col def="s255">Library</col>
 		<col def="i4">Order</col>
+		<row><td>_IfxObl</td><td>&lt;ISProductFolder&gt;\Script\ifx\Lib\ifx.obl</td><td>3</td></row>
+		<row><td>_IsrtObl</td><td>&lt;ISProductFolder&gt;\Script\ISRT\Lib\isrt.obl</td><td>2</td></row>
+		<row><td>_IswiObl</td><td>&lt;ISProductFolder&gt;\Script\ISWi\Lib\iswi.obl</td><td>1</td></row>
 		<row><td>isrt.obl</td><td>isrt.obl</td><td>2</td></row>
 		<row><td>iswi.obl</td><td>iswi.obl</td><td>1</td></row>
 	</table>
@@ -2716,7 +2733,7 @@ if Protocol="https" then
 		<row><td>OLLAppVersionChange</td><td>LiteClient</td><td>**APP_VERSION**</td><td>[ProductVersion]</td><td>3</td><td>3</td></row>
 		<row><td>OLLServiceIPChange</td><td>LiteClient</td><td>**SERVICE_IP**</td><td>[EDIT_SERVICE_IP]</td><td>3</td><td>9</td></row>
 		<row><td>OLLServiceNameChange</td><td>LiteClient</td><td>**SERVICE_NAME**</td><td>[EDIT_SERVICE_NAME]</td><td>3</td><td>10</td></row>
-		<row><td>OLLServiceProtocolChange</td><td>LiteClient</td><td>**SERVICE_PROTOCOL**</td><td>[EDIT_PROTOCOL]</td><td>3</td><td>8</td></row>
+		<row><td>OLLServiceProtocolChange</td><td>LiteClient</td><td>**SERVICE_PROTOCOL**</td><td>[EDIT_PROTOCOL]</td><td>1</td><td>8</td></row>
 		<row><td>SecurityModeChange</td><td>AutoUpdater</td><td>**SECURITYMODE**</td><td>[SECURITY_MODE]</td><td>3</td><td>5</td></row>
 		<row><td>SecurityModeChangeClient</td><td>LiteClient</td><td>**SECURITYMODE**</td><td>[SECURITY_MODE]</td><td>3</td><td>11</td></row>
 		<row><td>ServiceIPChange</td><td>AutoUpdater</td><td>**SERVICE_IP**</td><td>[EDIT_SERVICE_IP]</td><td>3</td><td>3</td></row>
@@ -5061,6 +5078,7 @@ if Protocol="https" then
 		<row><td>ID_STRING2046</td><td>1033</td><td>C:\Program Files\Aristocrat\OASIS LOYALTY\LoyaltyAssist\HALaunch.exe</td><td>0</td><td/><td>472296301</td></row>
 		<row><td>ID_STRING2047</td><td>1033</td><td>.Net Framework 4.6.2 didn't installed successfully. Please make sure Windows updates are up to date or KB2919355 has been applied prior installing Oasis Loyalty Lite.</td><td>0</td><td/><td>1814471443</td></row>
 		<row><td>ID_STRING2048</td><td>1033</td><td>Required .Net Framework (4.6.2) is not installed. Please install and retry.</td><td>0</td><td/><td>992427470</td></row>
+		<row><td>ID_STRING2049</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>1823116401</td></row>
 		<row><td>ID_STRING205</td><td>1033</td><td>name</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING206</td><td>1033</td><td/><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING207</td><td>1033</td><td>tracingEnabled</td><td>0</td><td/><td>1118129802</td></row>
@@ -5973,7 +5991,11 @@ if Protocol="https" then
 		<row><td>NEW_STRING34</td><td>1033</td><td>ATI DB Password</td><td>0</td><td/><td>1663370863</td></row>
 		<row><td>NEW_STRING35</td><td>1033</td><td>RadioButton</td><td>0</td><td/><td>-333113518</td></row>
 		<row><td>NEW_STRING36</td><td>1033</td><td>RadioButton</td><td>0</td><td/><td>-333067182</td></row>
+		<row><td>NEW_STRING37</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>1823132881</td></row>
+		<row><td>NEW_STRING38</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>1823132881</td></row>
+		<row><td>NEW_STRING39</td><td>1033</td><td>Http</td><td>0</td><td/><td>1823132881</td></row>
 		<row><td>NEW_STRING4</td><td>1033</td><td/><td>0</td><td/><td>2091029616</td></row>
+		<row><td>NEW_STRING40</td><td>1033</td><td>Https</td><td>0</td><td/><td>1823132881</td></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
@@ -7080,7 +7102,6 @@ if Protocol="https" then
 		<row><td>MsiConfigureServices</td><td>VersionMsi &gt;= "5.00"</td><td>5850</td><td>MSI5 MsiConfigureServices</td><td/></row>
 		<row><td>MsiPublishAssemblies</td><td/><td>6250</td><td>MsiPublishAssemblies</td><td/></row>
 		<row><td>MsiUnpublishAssemblies</td><td/><td>1750</td><td>MsiUnpublishAssemblies</td><td/></row>
-		<row><td>OnProtocalChange</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
 		<row><td>PatchFiles</td><td/><td>4090</td><td>PatchFiles</td><td/></row>
 		<row><td>ProcessComponents</td><td/><td>1600</td><td>ProcessComponents</td><td/></row>
 		<row><td>PublishComponents</td><td/><td>6200</td><td>PublishComponents</td><td/></row>
@@ -7496,7 +7517,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_USER1</td><td>0</td><td/></row>
 		<row><td>EDIT_MODE</td><td>Floating</td><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
-		<row><td>EDIT_PROTOCOL</td><td>https</td><td/></row>
+		<row><td>EDIT_PROTOCOL</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_IP</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_NAME</td><td>Loyalty.Lite.Service/ATILoyaltyLiteService.svc</td><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD</td><td/><td/></row>
@@ -7530,7 +7551,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>IS_SQLSERVER_USERNAME</td><td>sa</td><td/></row>
 		<row><td>InstallChoice</td><td>AR</td><td/></row>
 		<row><td>MSIFASTINSTALL</td><td>3</td><td/></row>
-		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>		
+		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
 		<row><td>NewProperty1</td><td>0</td><td/></row>
 		<row><td>NewProperty10</td><td>0</td><td/></row>
 		<row><td>NewProperty11</td><td>0</td><td/></row>
@@ -7548,6 +7569,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty22</td><td>0</td><td/></row>
 		<row><td>NewProperty23</td><td>0</td><td/></row>
 		<row><td>NewProperty24</td><td>0</td><td/></row>
+		<row><td>NewProperty25</td><td>0</td><td/></row>
+		<row><td>NewProperty26</td><td>0</td><td/></row>
 		<row><td>NewProperty3</td><td>0</td><td/></row>
 		<row><td>NewProperty4</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
@@ -7591,10 +7614,11 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RebootYesNo</td><td>Yes</td><td/></row>
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
-		<row><td>SECURITY_MODE</td><td>Transport</td><td/></row>
+		<row><td>SECURITY_MODE</td><td/><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_SERVICE_IP;EDIT_SERVICE_NAME;NEW_DIRECTORY1;EDIT_PROTOCOL;EDIT_MODE;EDIT_ATIDB_SERVER;EDIT_ATIDB_NAME;EDIT_ATIDB_USER;EDIT_ATIDB_PASSWORD;DOTNETVERSIONCHECK</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_SERVICE_IP;EDIT_SERVICE_NAME;NEW_DIRECTORY1;EDIT_MODE;EDIT_ATIDB_SERVER;EDIT_ATIDB_NAME;EDIT_ATIDB_USER;EDIT_ATIDB_PASSWORD;DOTNETVERSIONCHECK;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{21D4E25B-49EF-4D9C-9771-DE395E2FC3F4}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
 		<row><td>_IsSetupTypeMin</td><td>Typical</td><td/></row>
@@ -7627,6 +7651,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_MODE</td><td>2</td><td>Docked</td><td>102</td><td>2</td><td>74</td><td>12</td><td>##NEW_STRING27##</td><td/><td>0</td></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>35</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING39##</td><td/><td>0</td></row>
+		<row><td>TRANSPORT</td><td>2</td><td>2</td><td>35</td><td>62</td><td>172</td><td>22</td><td>##NEW_STRING40##</td><td/><td>0</td></row>
 		<row><td>_IsMaintenance</td><td>1</td><td>Change</td><td>0</td><td>0</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Modify##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>2</td><td>Reinstall</td><td>0</td><td>60</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Repair##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>3</td><td>Remove</td><td>0</td><td>120</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Remove##</td><td/><td/></row>

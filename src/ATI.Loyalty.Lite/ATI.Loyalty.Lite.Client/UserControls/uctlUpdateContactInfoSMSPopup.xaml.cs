@@ -270,10 +270,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true;
             List<ContactSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
-            if (lstContactSMS != null && lstContactSMS.Count > 0)
+            if (playerSmsId > 0 && lstContactSMS != null && lstContactSMS.Count > 0)
             {
-                lstContactSMS = lstContactSMS.Where(x => x.Preferred == true).ToList();
-                if (lstContactSMS.Count > 0 && (playerSmsId == 0 || lstContactSMS[0].PlayerSMSID != playerSmsId))
+                if (lstContactSMS.Any(x => x.PlayerSMSID == playerSmsId))
                 {
                     result = false;
                 }

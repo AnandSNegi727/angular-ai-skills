@@ -295,14 +295,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true;
             List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
-            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+            if (playerEmailId > 0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
             {
-                lstPlayerEmail = lstPlayerEmail.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerEmail.Count > 0 && (playerEmailId == 0 || lstPlayerEmail[0].ID  != playerEmailId))
+                if (lstPlayerEmail.Any(x => x.ID == playerEmailId))
                 {
                     result = false;
                 }
-            }
+            }         
             return result;
         }
 

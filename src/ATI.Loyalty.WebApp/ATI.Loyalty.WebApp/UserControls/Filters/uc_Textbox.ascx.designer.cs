@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ATI.Loyalty.WebApp.UserControls.Filters {
-    
-    
-    public partial class uc_Textbox {
-        
+namespace ATI.Loyalty.WebApp.UserControls.Filters
+{
+
+
+    public partial class uc_Textbox
+    {
+
         /// <summary>
         /// lblParamName control.
         /// </summary>
@@ -20,7 +22,16 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblParamName;
-        
+
+        /// <summary>
+        /// ReqtxtIds control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator ReqtxtIds;
+
         /// <summary>
         /// RegularExpressionValidator1 control.
         /// </summary>
@@ -29,7 +40,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator RegularExpressionValidator1;
-        
+
         /// <summary>
         /// txtIds control.
         /// </summary>
@@ -38,7 +49,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtIds;
-        
+
         /// <summary>
         /// txtPrize control.
         /// </summary>
@@ -47,7 +58,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPrize;
-        
+
         /// <summary>
         /// txtRange control.
         /// </summary>
@@ -56,7 +67,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRange;
-        
+
         /// <summary>
         /// RegularExpressionValidator3 control.
         /// </summary>
@@ -65,7 +76,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator RegularExpressionValidator3;
-        
+
         /// <summary>
         /// txtNumeric control.
         /// </summary>
@@ -74,7 +85,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtNumeric;
-        
+
         /// <summary>
         /// RegularExpressionValidator2 control.
         /// </summary>

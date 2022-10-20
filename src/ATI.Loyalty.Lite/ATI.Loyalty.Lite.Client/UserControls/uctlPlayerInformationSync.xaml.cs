@@ -205,7 +205,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                bool status = clientManager.SyncPlayer(ClientManager.objPlayerSearch.UniversalPlayerId, SelectedProperties);
+                bool status = clientManager.SyncPlayer(ClientManager.objPlayerSearch.UniversalPlayerId, SelectedProperties, ClientManager.LoggedInUserId);
                 if (!status)
                 {
                     App.getMessage("SaveFail");

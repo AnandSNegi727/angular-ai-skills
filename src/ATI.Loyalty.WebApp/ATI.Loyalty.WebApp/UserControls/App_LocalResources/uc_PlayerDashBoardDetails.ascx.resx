@@ -126,6 +126,27 @@
   <data name="CURRENT_TIER" xml:space="preserve">
     <value>Current Tier: </value>
   </data>
+  <data name="DOB_Text" xml:space="preserve">
+    <value>DOB:</value>
+  </data>
+  <data name="EnrolledAt" xml:space="preserve">
+    <value>Enrolled At:</value>
+  </data>
+  <data name="EnrollmentType" xml:space="preserve">
+    <value>Enrollment Type:</value>
+  </data>
+  <data name="LBL_BALANCES" xml:space="preserve">
+    <value>Balances</value>
+  </data>
+  <data name="LBL_PLAYER" xml:space="preserve">
+    <value>Player</value>
+  </data>
+  <data name="LBL_TRIP_DETAILS" xml:space="preserve">
+    <value>Trip Details</value>
+  </data>
+  <data name="MemberSince" xml:space="preserve">
+    <value>Member Since:</value>
+  </data>
   <data name="MergeErrorFlagMessage" xml:space="preserve">
     <value>Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.</value>
   </data>
@@ -135,11 +156,17 @@
   <data name="PlayerArchivalStatus" xml:space="preserve">
     <value>Player Archival Status</value>
   </data>
+  <data name="PlayerID" xml:space="preserve">
+    <value>Player ID:</value>
+  </data>
   <data name="POINTS_TO_EARN_NEXT_TIER" xml:space="preserve">
     <value>Points to Earn Next Tier: </value>
   </data>
   <data name="POINTS_TO_RETAIN_TIER" xml:space="preserve">
     <value>Points to Retain Tier: </value>
+  </data>
+  <data name="PRINT_REISSUE_CARD" xml:space="preserve">
+    <value>Print/Reissue Card</value>
   </data>
   <data name="SEASONAL_ADDRESS" xml:space="preserve">
     <value>SEASONAL ADDRESS INFORMATION</value>

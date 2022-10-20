@@ -193,18 +193,7 @@ namespace BUSINESS.Interfaces
         /// <param name="UpdatedBy">The updated by.</param>
         /// <returns></returns>
         bool updateConfigurationPropertyDetail(Int64 PropertID, Int64 HostConnectID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string UpdatedBy);
-        /// <summary>
-        /// Adds the configuration property detail.
-        /// </summary>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <returns></returns>
-        int AddConfigurationPropertyDetail(Int64 PropertyID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string CreatedBy);
+        
         /// <summary>
         /// Gets the regions.
         /// </summary>

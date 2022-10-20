@@ -269,26 +269,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// <param name="selectedOffer">The selected offer.</param>
         private void CheckPermission(Offer selectedOffer)
         {
-            ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REDEEMPLAYEROFFER");
-            if (function != null)
+            bool isPrivateOffer = selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
+            ADGroupFunctions function = null;
+            if (isPrivateOffer)
             {
-                if (selectedOffer.WebAppRedeemable == false || !(selectedOffer.Status.ToUpper() == "ACTIVE" || selectedOffer.Status.ToUpper() == "RESERVED") || selectedOffer.IsCurrentlyRestricted == true)
-                {
-                    btnOfferRedeem.IsEnabled = false;
-                    btnOfferRedeem.Background = Brushes.Silver;
-                }
-                else
-                {
-                    btnOfferRedeem.IsEnabled = true;
-                    btnOfferRedeem.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                }
+                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REDEEMPLAYERPRIVATEOFFER");
+                EnableDisableRedeemButtonForOffer(selectedOffer, function);
             }
             else
             {
-                btnOfferRedeem.IsEnabled = false;
-                btnOfferRedeem.Background = Brushes.Silver;
+                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REDEEMPLAYEROFFER");
+                EnableDisableRedeemButtonForOffer(selectedOffer, function);
             }
-        }
+        }        
 
         /// <summary>
         /// Handles the CellClicked event of the playerOffersXamlGrid control.
@@ -309,13 +302,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ADGroupFunctions function = null;
                 bool _enableDeleteBtn = false;
 
+                bool isPrivateOffer = selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
+
                 if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
                 {
-                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");                  
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");
                 }
                 else
-				{
-                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");                    
+                {
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
                 }
                 _enableDeleteBtn = function != null;
                 if (selectedOffer.Status.ToUpper() == "REDEEMED")
@@ -332,35 +327,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     btnOfferDelete.IsEnabled = false;
                     btnOfferDelete.Background = Brushes.Silver;
-                }
+                }               
 
-                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYEROFFER");
-                if (function != null)
+                if (isPrivateOffer)
                 {
-                    if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "ACTIVE" && !selectedOffer.IsCurrentlyRestricted)
-                    {
-                        btnOfferReserve.IsEnabled = true;
-                        btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                        btnOfferReserve.Content = "Reserve Offer";
-                    }
-                    else if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "RESERVED" && !selectedOffer.IsCurrentlyRestricted)
-                    {
-                        btnOfferReserve.IsEnabled = true;
-                        btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                        btnOfferReserve.Content = "Unreserve Offer";
-                    }
-                    else
-                    {
-                        btnOfferReserve.IsEnabled = false;
-                        btnOfferReserve.Background = Brushes.Silver;
-                    }
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYERPRIVATEOFFER");
+                    EnableDisableReserveButtonForOffer(selectedOffer, function);
                 }
                 else
                 {
-                    btnOfferReserve.IsEnabled = false;
-                    btnOfferReserve.Background = Brushes.Silver;
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYEROFFER");
+                    EnableDisableReserveButtonForOffer(selectedOffer, function);
                 }
-             
 
                 if (e.Cell.Column.Key.Equals("Restricted"))
                 {
@@ -388,7 +366,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 btnOfferRedeem.Background = Brushes.Silver;
                 btnOfferReserve.Background = Brushes.Silver;
             }
-        }
+        }        
 
         private void OfferRestrictions_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
@@ -755,6 +733,57 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             BindOffers(playerAssignedOffers);
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
+        }
+
+        private void EnableDisableReserveButtonForOffer(Offer selectedOffer, ADGroupFunctions function)
+        {
+            if (function != null)
+            {
+                if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "ACTIVE" && !selectedOffer.IsCurrentlyRestricted)
+                {
+                    btnOfferReserve.IsEnabled = true;
+                    btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                    btnOfferReserve.Content = "Reserve Offer";
+                }
+                else if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "RESERVED" && !selectedOffer.IsCurrentlyRestricted)
+                {
+                    btnOfferReserve.IsEnabled = true;
+                    btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                    btnOfferReserve.Content = "Unreserve Offer";
+                }
+                else
+                {
+                    btnOfferReserve.IsEnabled = false;
+                    btnOfferReserve.Background = Brushes.Silver;
+                }
+            }
+            else
+            {
+                btnOfferReserve.IsEnabled = false;
+                btnOfferReserve.Background = Brushes.Silver;
+            }
+        }
+
+        private void EnableDisableRedeemButtonForOffer(Offer selectedOffer, ADGroupFunctions function)
+        {
+            if (function != null)
+            {
+                if (selectedOffer.WebAppRedeemable == false || !(selectedOffer.Status.ToUpper() == "ACTIVE" || selectedOffer.Status.ToUpper() == "RESERVED") || selectedOffer.IsCurrentlyRestricted == true)
+                {
+                    btnOfferRedeem.IsEnabled = false;
+                    btnOfferRedeem.Background = Brushes.Silver;
+                }
+                else
+                {
+                    btnOfferRedeem.IsEnabled = true;
+                    btnOfferRedeem.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                }
+            }
+            else
+            {
+                btnOfferRedeem.IsEnabled = false;
+                btnOfferRedeem.Background = Brushes.Silver;
+            }
         }
     }
 }
