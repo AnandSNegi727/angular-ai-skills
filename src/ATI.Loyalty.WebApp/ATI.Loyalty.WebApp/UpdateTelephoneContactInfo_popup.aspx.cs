@@ -189,7 +189,7 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
             Regex rx = new Regex(AppConstants.MatchPhonePattern);
-            if (!rx.IsMatch(txtTelephoneNumber.Text) && (!string.IsNullOrEmpty(txtTelephoneNumber.Text) || drpTelephoneStatus.SelectedValue != FOUR))
+            if ((!string.IsNullOrEmpty(txtTelephoneNumber.Text) || drpTelephoneStatus.SelectedValue != FOUR) && !rx.IsMatch(txtTelephoneNumber.Text))
             {
                 lblPlayerPhoneMessage.Text = "Telephone Number is not in valid format e.g. (xxx)xxx-xxxx";
                 return;

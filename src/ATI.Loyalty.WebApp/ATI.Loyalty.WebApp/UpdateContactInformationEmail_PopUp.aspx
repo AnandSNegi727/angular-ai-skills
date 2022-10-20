@@ -282,7 +282,10 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 4) {
+        if (selectedStatus == 2) {
+            $('#<%=chkpreferred.ClientID%>').prop('checked', true);
+        }
+        else if (selectedStatus == 4) {
             $('#<%=ChkOptin.ClientID%>').prop('checked', false);
             $('#<%=chkpreferred.ClientID%>').prop('checked', false);
             document.getElementById('<%=txtEmailAddress.ClientID%>').value = "";
@@ -316,15 +319,26 @@
     // for Email Validation---------------------------------------------------------------------
     $('#<%=txtEmailAddress.ClientID %>').change(function () {
         var EmailText = $('#<%=txtEmailAddress.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(EmailText).length == 0) {
             return false;
         }
         if (validateEmail(EmailText)) {
-            $('#<%=ddlStatus.ClientID%>').val("2");
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            }
+            else if(selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {
-            $('#<%=ddlStatus.ClientID%>').val("0");
             $('#<%=ChkOptin.ClientID%>').prop('checked', false);
             return false;
         }

@@ -294,7 +294,10 @@
 
     $('#<%=drpTelephoneStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=drpTelephoneStatus.ClientID %>').val();
-        if (selectedStatus == 4) {
+        if (selectedStatus == 2) {
+            $('#<%=chkPrefered.ClientID%>').prop('checked', true);
+        }
+        else if (selectedStatus == 4) {
             $('#<%=ChkOptin.ClientID%>').prop('checked', false);
             $('#<%=chkPrefered.ClientID%>').prop('checked', false);
             document.getElementById('<%=txtTelephoneNumber.ClientID%>').value = "";
@@ -328,11 +331,23 @@
     // for Phone Validation---------------------------------------------------------------------
     $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
         var TelephoneText = $('#<%=txtTelephoneNumber.ClientID%>').val();
+        var selectedStatus = $('#<%=drpTelephoneStatus.ClientID %>').val();
         if ($.trim(TelephoneText).length == 0) {
             return false;
         }
         if (validatePhone(TelephoneText)) {
-            $('#<%=drpTelephoneStatus.ClientID%>').val("2");
+            if (selectedStatus == 2) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("2");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("5");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            }
+            else if(selectedStatus == 4) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("0");
+                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {

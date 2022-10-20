@@ -53,13 +53,23 @@
     // for Email Validation---------------------------------------------------------------------
     $('#<%=txtEmailAddress.ClientID %>').change(function () {
         var EmailText = $('#<%=txtEmailAddress.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(EmailText).length == 0) {
             return false;
         }
         if (validateEmail(EmailText)) {
-
-            $('#<%=ddlStatus.ClientID%>').val("2");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if (selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {
@@ -109,10 +119,12 @@
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPerferred.ClientID %>').prop('checked', false);
             $('#<%=txtEmailAddress.ClientID%>').val("");
         }
         else if (selectedStatus == 5) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPerferred.ClientID %>').prop('checked', false);
         }
     });
 

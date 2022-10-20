@@ -368,7 +368,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (!string.IsNullOrEmpty(txtEmailAddress.Text) && FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
                     return false;
-                if (FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address") && (!string.IsNullOrEmpty(txtEmailAddress.Text) || ddlStatus.SelectedValue != FOUR))
+                if ((!string.IsNullOrEmpty(txtEmailAddress.Text) || ddlStatus.SelectedValue != FOUR) && FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
                     return false;
                 if (FormValidator.IsDropdownSelectedMail(ddlEmailType, lblErrorMsg, "Email Type"))
                     return false;

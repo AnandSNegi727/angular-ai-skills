@@ -452,7 +452,7 @@ namespace ATI.Loyalty.WebApp
                 if (FormValidator.IsRequired(txtNumber, lblErrorMsg, NUMBER) && !string.IsNullOrEmpty(txtNumber.Text))
                     return false;
 
-                if (!Regex.IsMatch(txtNumber.Text, @"^[0-9]{1,15}$") && (!string.IsNullOrEmpty(txtNumber.Text) || ddlStatus.SelectedValue != FOUR))
+                if ((!string.IsNullOrEmpty(txtNumber.Text) || ddlStatus.SelectedValue != FOUR) && !Regex.IsMatch(txtNumber.Text, @"^[0-9]{1,15}$"))
                 {
                     lblErrorMsg.Text = CORRECT_PHONE_FORMAT;
                     return false;

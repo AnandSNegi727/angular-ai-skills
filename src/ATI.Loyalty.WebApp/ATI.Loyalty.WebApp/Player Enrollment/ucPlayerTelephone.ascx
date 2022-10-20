@@ -57,11 +57,23 @@
     // for telephone Validation---------------------------------------------------------------------
     $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
         var TelephoneText = $('#<%=txtTelephoneNumber.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(TelephoneText).length == 0) {
             return false;
         }
         if (validatePhone(TelephoneText)) {
-            $('#<%=ddlStatus.ClientID%>').val("2");
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if (selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {
@@ -96,10 +108,12 @@
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
             $('#<%=txtTelephoneNumber.ClientID%>').val("");
         }
         else if (selectedStatus == 5) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
         }
     });
 

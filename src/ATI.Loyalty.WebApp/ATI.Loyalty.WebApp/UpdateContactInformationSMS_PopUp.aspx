@@ -295,12 +295,15 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 4) {
+        if (selectedStatus == 2) {
+            $('#<%=chkPreferred.ClientID%>').prop('checked', true);
+        }
+        else if (selectedStatus == 4) {
             $('#<%=chkOptin.ClientID%>').prop('checked', false);
             $('#<%=chkPreferred.ClientID%>').prop('checked', false);
             document.getElementById('<%=txtNumber.ClientID%>').value = "";
         }
-        if (selectedStatus == 5) {
+        else if (selectedStatus == 5) {
             $('#<%=chkOptin.ClientID%>').prop('checked', false);
             $('#<%=chkPreferred.ClientID%>').prop('checked', false);
         }
@@ -329,6 +332,7 @@
 
     $('#<%=txtNumber.ClientID %>').change(function () {
         var SMSText = $('#<%=txtNumber.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(SMSText).length == 0) {
             return false;
         }
@@ -337,7 +341,18 @@
             return true;
         }
         else {
-            $('#<%=chkOptin.ClientID%>').prop('checked', false);
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptin.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptin.ClientID%>').prop('checked', false);
+            }
+            else if(selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptin.ClientID%>').prop('checked', false);
+            }
             return false;
         }
     });

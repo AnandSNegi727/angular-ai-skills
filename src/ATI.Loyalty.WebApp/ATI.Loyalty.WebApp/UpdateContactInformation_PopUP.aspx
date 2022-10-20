@@ -249,7 +249,10 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 4) {
+        if (selectedStatus == 2) {
+            $('#<%=chkPreferred.ClientID%>').prop('checked', true);
+        }
+        else if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             $('#<%=chkPreferred.ClientID%>').prop('checked', false);
             $('#<%=txtAccountIdentifier.ClientID%>').val("");
@@ -282,14 +285,25 @@
 
     $('#<%=txtAccountIdentifier.ClientID %>').change(function () {
         var SocialText = $('#<%=txtAccountIdentifier.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(SocialText).length == 0) {
             return false;
         }
         else {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if(selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
-
     });
 
 </script>
