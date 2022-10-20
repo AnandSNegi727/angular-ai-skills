@@ -249,7 +249,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "ucPlayerEmail", ex.Message);
+                ErrorLoggerDAL.ErrorLog("BindDropDown", "ucPlayerEmail", ex.ToString());
             }
         }
 
