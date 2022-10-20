@@ -27,8 +27,8 @@
                         </Button>
                     </Grid>
                 </StackPanel>
+                <ScrollViewer Height="550" VerticalScrollBarVisibility="Auto" Margin="1,-1,-1,-1" >
                     <StackPanel Margin="0,0,0,0" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Center">
-                    <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
                         <ig:XamGrid  Background="GhostWhite"  CellClicked="PossibleDuplicateAccount_OnCellClicked"
                             Margin="0,0,0,0" x:Name="PossibleDuplicateAccount"
                             Height="575" VerticalAlignment="Top"   AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
@@ -93,8 +93,8 @@
                                 <ig:SelectionSettings CellClickAction="SelectCell" RowSelection="None" CellSelection="None" ColumnSelection="None" />
                             </ig:XamGrid.SelectionSettings>
                         </ig:XamGrid>
-                        </Grid>
                     </StackPanel>
+                </ScrollViewer>
                 <StackPanel Orientation="Vertical" Grid.IsSharedSizeScope="True"  Height="40">
                     <Grid>
                         <Grid.ColumnDefinitions>
