@@ -220,7 +220,7 @@ namespace ATI.Loyalty.WebApp
 			DataSet ds = EnrollmentDAL.GetContactTypeStatus();
 			if (ds != null && ds.Tables[0] != null)
 			{
-				ds.Tables[0].DefaultView.Sort = "ID asc";
+				ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
 				var dataSource = ds.Tables[0].DefaultView.ToTable();
 				BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
 				ddlStatus.SelectedValue = "0";

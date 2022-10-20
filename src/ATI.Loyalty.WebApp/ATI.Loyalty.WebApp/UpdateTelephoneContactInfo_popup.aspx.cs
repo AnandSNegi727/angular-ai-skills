@@ -425,7 +425,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataSet ds = EnrollmentDAL.GetContactTypeStatus();
-                ds.Tables[0].DefaultView.Sort = "ID asc";
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
                 var dataSource = ds.Tables[0].DefaultView.ToTable();
                 drpTelephoneStatus.DataSource = dataSource;
                 drpTelephoneStatus.DataTextField = GlobalConstants.DESCRIPTION;

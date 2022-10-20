@@ -32,6 +32,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string FIVE = "5";
         internal const string Remove = "Remove";
         internal const string Add = "Add";
+        internal const string ID_SortOrderASC = "ID asc";
         internal const string Reserve = "Reserve";
         internal const string Unreserve = "Unreserve";
         internal const string Default_Prop = "DefaultProp";

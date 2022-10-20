@@ -53,9 +53,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 BindDropDown(ddlSMSType, ds.Tables[0], "SmsTypeID", "SmsType");
                 Visiblility();
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                ds.Tables[0].DefaultView.Sort = "ID asc";
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
                 var dataSource = ds.Tables[0].DefaultView.ToTable();
-                BindDropDown(ddlStatus, dataSource, "ID", "Description");
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
                 foreach (ListItem item in ddlStatus.Items)

@@ -54,7 +54,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.SOCIAL_TYPE] = ds;
                 BindDropDown(ddlSocialType, ds.Tables[0], "SocialTypeID", "SocialType");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                ds.Tables[0].DefaultView.Sort = "ID asc";
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
                 var dataSource = ds.Tables[0].DefaultView.ToTable();
                 BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 Visiblility();
