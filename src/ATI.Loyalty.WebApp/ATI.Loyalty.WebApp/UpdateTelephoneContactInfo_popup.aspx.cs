@@ -169,6 +169,10 @@ namespace ATI.Loyalty.WebApp
             {
                 return;
             }
+            if (drpTelephoneStatus.SelectedValue == "0" && FormValidator.IsDropdownSelected(drpTelephoneStatus, lblPlayerPhoneMessage, PLAYER_PHONE_TYPE))
+            {
+                return;
+            }
             if (!(drpTelephoneStatus.SelectedValue == ONE || drpTelephoneStatus.SelectedValue == FOUR))
             {
                 if (FormValidator.IsRequired(txtTelephoneNumber, lblPlayerPhoneMessage, NUMBER))

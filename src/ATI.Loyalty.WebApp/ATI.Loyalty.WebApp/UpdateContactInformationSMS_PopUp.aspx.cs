@@ -446,6 +446,9 @@ namespace ATI.Loyalty.WebApp
                 if (FormValidator.IsDropdownSelected(ddlSMSType, lblErrorMsg, SMS_TYPE))
                     return false;
 
+                if (ddlStatus.SelectedValue == "0" && FormValidator.IsDropdownSelected(ddlStatus, lblErrorMsg, "SMS status"))
+                    return false;
+
                 if (FormValidator.IsRequired(txtNumber, lblErrorMsg, NUMBER) && !string.IsNullOrEmpty(txtNumber.Text))
                     return false;
 

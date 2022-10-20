@@ -372,6 +372,8 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 if (FormValidator.IsDropdownSelectedMail(ddlEmailType, lblErrorMsg, "Email Type"))
                     return false;
+				if(ddlStatus.SelectedValue == "0" && FormValidator.IsDropdownSelectedMail(ddlStatus, lblErrorMsg, "Email Status"))
+                    return false;
 
                 if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerEmailID.Value) <= 0 && !chkpreferred.Checked)
                 {

@@ -201,6 +201,7 @@ namespace ATI.Loyalty.WebApp
 				ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopup", "CancelPopup();", true);
 			}
 		}
+
 		/// <summary>
 		/// Handles the Click event of the btnProceedCancel control.
 		/// </summary>
@@ -281,6 +282,7 @@ namespace ATI.Loyalty.WebApp
 				ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopup", "CancelPopup();", true);
 			}
 		}
+
 		/// <summary>
 		/// Handles the Click event of the btnCancelSocial control.
 		/// </summary>
@@ -327,6 +329,7 @@ namespace ATI.Loyalty.WebApp
 		#endregion
 
 		#region Page Methods
+
 		/// <summary>
 		/// Fills the data.
 		/// </summary>
@@ -428,18 +431,17 @@ namespace ATI.Loyalty.WebApp
 					if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER))
 						return false;
 				}
-				if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
+				if (ddlStatus.SelectedValue == "0" && FormValidator.IsDropdownSelected(ddlStatus, lblErrorMsg, "Social status"))
 					return false;
 				if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && (!string.IsNullOrEmpty(txtAccountIdentifier.Text) || ddlStatus.SelectedValue != FOUR))
 					return false;
 				if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
 					return false;
-				if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && !string.IsNullOrEmpty(txtAccountIdentifier.Text))
-					if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSocialID.Value) <= 0 && !chkPreferred.Checked)
-					{
-						lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-						return false;
-					}
+				if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSocialID.Value) <= 0 && !chkPreferred.Checked)
+				{
+					lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
+					return false;
+				}
 
 				bool result = ValidateType(Convert.ToInt64(Session[PLAYERID]), Convert.ToInt64(hdnPlayerSocialID.Value), ddlSocialType.SelectedItem.Text);
 				if (!result)
