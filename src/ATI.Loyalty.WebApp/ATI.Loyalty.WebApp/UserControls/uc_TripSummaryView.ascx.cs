@@ -1089,7 +1089,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             DataRow[] foundRow = playerTripDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
 
-            int countOfTrips = !playerTripSummaryView.IsNullOrEmpty() ? playerTripSummaryView.DistinctBy(t => t.TripNumber).Count() : 0;
+            var distinctTripNumbers = !playerTripSummaryView.IsNullOrEmpty() ? playerTripSummaryView.DistinctBy(t => t.TripNumber).Select(t => t.TripNumber).ToList() : new List<long>();
+
+            int countOfTrips = distinctTripNumbers.Count();
 
             if (foundRow == null || foundRow.Length == 0)
             {
@@ -1428,52 +1430,48 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case TripDataPointsConstants.AVERAGE_BET:
-                    var avgBetAmount = countOfTrips > 1
-                      ? (playerTripSummaryView.Sum(x => x.AverageBet)) / countOfTrips
-                      : playerTripSummaryView.Sum(x => x.AverageBet);
+                    int tripRatingCounter = 0;
+                    decimal tableAmounts = 0;
+                    decimal raceAmounts = 0;
+                    decimal totalAmounts = 0;
 
-                    var avgBetRatingCount = 0;
-                    foreach (var item in filteredRatingsToDisp)
+                    foreach (var tripNumber in distinctTripNumbers)
                     {
-                        ratingFound = false;
-                        foreach (var playerRatingData in ratingWisePlayerDetails)
-                        {
-                            if (!playerRatingData.Key.IsNullOrEmpty())
+                        tripRatingCounter = 0;
+                        decimal tripTableAmounts = 0;
+                        decimal tripRaceAmounts = 0;
+                        var tripDetails = playerTripSummaryView.Where(x => x.TripNumber.Equals(tripNumber)).ToList();
+                        foreach (var item in filteredRatingsToDisp)
+                        {                            
+                            var ratingData = tripDetails.Where(td => td.RatingTypeName != null && td.RatingTypeName.Equals(item.RatingTypeName,StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                            if(ratingData != null)
                             {
-                                if (playerRatingData.Key.Equals(item.RatingTypeName, StringComparison.InvariantCultureIgnoreCase))
+                                if (ratingData.RatingTypeName.Equals(RatingTypesEnum.Tables.ToString(), StringComparison.InvariantCultureIgnoreCase))
                                 {
-                                    if (playerRatingData.Any(a => a.AverageBet > 0)) { avgBetRatingCount++; }
-
-                                    foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
-                                    if (foundRow != null && foundRow.Length > 0)
-                                    {
-                                        foundRow[0][columnHeader] = countOfTrips > 1
-                                            ? (playerRatingData.Select(x => x.AverageBet).Sum()) / countOfTrips
-                                            : (playerRatingData.Select(x => x.AverageBet).Sum());
-                                    }
-                                    else
-                                    {
-                                        DataRow dataRow = RatingBasedCalculation(playerRatingData, playerTripDT, dataPointName);
-                                        dataRow[columnHeader] = countOfTrips > 1
-                                            ? (playerRatingData.Select(x => x.AverageBet).Sum())/countOfTrips
-                                            : (playerRatingData.Select(x => x.AverageBet).Sum());
-                                        playerTripDT.Rows.Add(dataRow);
-                                    }
+                                    tripTableAmounts = ratingData.AverageBet == null ? 0 : countOfTrips > 1 ? (ratingData.AverageBet.Value / countOfTrips) :ratingData.AverageBet.Value ;
+                                    tableAmounts += tripTableAmounts;
+                                    tripRatingCounter++;
+                                    AssignAverageBetValue(playerTripDT, dataPointName, item.RatingTypeName, columnHeader, tableAmounts);
                                     ratingFound = true;
-                                    break;
+                                }
+                                else if (ratingData.RatingTypeName.Equals(AppConstants.RaceAndSports.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                                {
+                                    tripRaceAmounts = ratingData.AverageBet == null ? 0 : countOfTrips > 1 ? (ratingData.AverageBet.Value / countOfTrips) : ratingData.AverageBet.Value;
+                                    raceAmounts += tripRaceAmounts;
+                                    tripRatingCounter++;
+                                    AssignAverageBetValue(playerTripDT, dataPointName, item.RatingTypeName, columnHeader, raceAmounts);
+                                    ratingFound = true;
                                 }
                             }
+                            if (!ratingFound)
+                            {
+                                AddingNoDataRowWithZero(playerTripDT, dataPointName, columnHeader, item.RatingTypeName);
+                            }
                         }
-                        if (!ratingFound)
-                        {
-                            AddingNoDataRowWithZero(playerTripDT, dataPointName, columnHeader, item.RatingTypeName);
-                        }
+                        totalAmounts += tripRatingCounter > 1 ? (tripTableAmounts + tripRaceAmounts) / tripRatingCounter : tripTableAmounts + tripRaceAmounts;
                     }
-
-                    avgBetAmount = avgBetRatingCount > 1 ? avgBetAmount / avgBetRatingCount : avgBetAmount;
                     foundRow = playerTripDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
-                    foundRow[0][columnHeader] = avgBetAmount;
-
+                    foundRow[0][columnHeader] = totalAmounts;
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
@@ -1554,6 +1552,21 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
             }
 
+        }
+
+        private void AssignAverageBetValue(DataTable playerTripDT,string dataPointName,string ratingTypeName,string columnHeader,decimal amount)
+        {
+            DataRow[] foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{ratingTypeName}'");
+            if (foundRow != null && foundRow.Length > 0)
+            {
+                foundRow[0][columnHeader] = amount;
+            }
+            else
+            {
+                DataRow dataRow = AvgBetCalculation(ratingTypeName, playerTripDT, dataPointName);
+                dataRow[columnHeader] = amount;
+                playerTripDT.Rows.Add(dataRow);
+            }
         }
 
         private List<TripPeriodAttributes> GetAllComparisionPeriod()
@@ -1675,6 +1688,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             dataRow[Localize("TRIP_DATA")] = ratingWisePlayerDetail.Key;
             dataRow[AppConstants.TYPE] = dataPointsName;
             dataRow[AppConstants.DataPointName] = ratingWisePlayerDetail.Key;
+            return dataRow;
+        }
+
+        private DataRow AvgBetCalculation(string ratingName,
+           DataTable playerTripDT, string dataPointsName)
+        {
+
+            DataRow dataRow = playerTripDT.NewRow();
+            dataRow[Localize("TRIP_DATA")] = ratingName;
+            dataRow[AppConstants.TYPE] = dataPointsName;
+            dataRow[AppConstants.DataPointName] = ratingName;
             return dataRow;
         }
 
