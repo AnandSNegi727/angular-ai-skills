@@ -31,7 +31,7 @@
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label ID="lblStatus" CssClass="col-form-label" runat="server" Text="Status"></asp:Label>
-                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                     <asp:Label ID="reqStatus" Text="Required" runat="server" Visible="false" CssClass="error"></asp:Label>
                 </div>
             </div>
@@ -46,22 +46,26 @@
         $('#section').find('.divTelephone').find('input:radio').prop('checked', false);
         $(this).prop('checked', true);
         isChecked = true;
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPreferred.ClientID%>').prop('checked') == false) {
+            $('#<%=ddlStatus.ClientID %>').val(0)
+        }
+        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPreferred.ClientID%>').prop('checked') == true) {
+            $('#<%=ddlStatus.ClientID %>').val(2);
+        }
     });
 
-    // for Email Validation---------------------------------------------------------------------
+    // for telephone Validation---------------------------------------------------------------------
     $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
         var TelephoneText = $('#<%=txtTelephoneNumber.ClientID%>').val();
         if ($.trim(TelephoneText).length == 0) {
             return false;
         }
         if (validatePhone(TelephoneText)) {
-            $('#<%=ddlStatus.ClientID%>').val("1");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%=ddlStatus.ClientID%>').val("2");
             return true;
         }
         else {
-            $('#<%=ddlStatus.ClientID%>').val("2");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }
     });
@@ -90,23 +94,20 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%=txtTelephoneNumber.ClientID%>').val("");
         }
-
-        if (selectedStatus == 2) {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+        else if (selectedStatus == 5) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
         }
     });
 
     $('#<%= chkOptIn.ClientID %>').click(function () {
-
-        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
-            $('#<%=ddlStatus.ClientID %>').val(3)
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPreferred.ClientID%>').prop('checked') == false) {
+            $('#<%=ddlStatus.ClientID %>').val(0)
         }
-
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
+        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPreferred.ClientID%>').prop('checked') == true) {
             $('#<%=ddlStatus.ClientID %>').val(2);
         }
     });

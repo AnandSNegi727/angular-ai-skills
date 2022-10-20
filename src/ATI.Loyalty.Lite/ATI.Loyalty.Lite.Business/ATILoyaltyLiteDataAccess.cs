@@ -11329,9 +11329,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int UpdateContactInfoSocial(ContactSocial ContactSocial)
+        public static long UpdateContactInfoSocial(ContactSocial ContactSocial)
         {
-            int saved = 0;
+            long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Social_Update]");
@@ -11354,7 +11354,7 @@ namespace ATI.Loyalty.Lite.Business
                 var obj = db.ExecuteScalar(dbCommand);
                 if (obj != null)
                 {
-                    saved = Convert.ToInt32(obj);
+                    saved = Convert.ToInt64(obj);
                 }
             }
             catch (Exception ex)
@@ -11377,9 +11377,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int InsertContactInfoSocial(ContactSocial ContactSocial)
+        public static long InsertContactInfoSocial(ContactSocial ContactSocial)
         {
-            int saved = 0;
+            long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Social_Insert]");
@@ -11400,7 +11400,7 @@ namespace ATI.Loyalty.Lite.Business
                 var obj = db.ExecuteScalar(dbCommand);
                 if (obj != null)
                 {
-                    saved = Convert.ToInt32(obj);
+                    saved = Convert.ToInt64(obj);
                 }
             }
             catch (Exception ex)
@@ -11472,9 +11472,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int UpdateContactInfoSMS(ContactSMS ContactSMS)
+        public static long UpdateContactInfoSMS(ContactSMS ContactSMS)
         {
-            int saved = 0;
+            long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Sms_Update]");
@@ -11499,7 +11499,7 @@ namespace ATI.Loyalty.Lite.Business
                 var obj = db.ExecuteScalar(dbCommand);
                 if (obj != null)
                 {
-                    saved = Convert.ToInt32(obj);
+                    saved = Convert.ToInt64(obj);
                 }
             }
             catch (Exception ex)
@@ -11522,9 +11522,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int InsertContactInfoSMS(ContactSMS ContactSMS)
+        public static long InsertContactInfoSMS(ContactSMS ContactSMS)
         {
-            int saved = 0;
+            long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Sms_Insert]");
@@ -11545,7 +11545,7 @@ namespace ATI.Loyalty.Lite.Business
                 var obj = db.ExecuteScalar(dbCommand);
                 if (obj != null)
                 {
-                    saved = Convert.ToInt32(obj);
+                    saved = Convert.ToInt64(obj);
                 }
             }
             catch (Exception ex)
@@ -14176,9 +14176,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int DeleteSms(ContactSMS contactSms)
+        public static long DeleteSms(ContactSMS contactSms)
         {
-            int saved = 0;
+            long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Sms_Update");
@@ -14190,7 +14190,7 @@ namespace ATI.Loyalty.Lite.Business
                 var obj = db.ExecuteScalar(dbCommand);
                 if (obj != null)
                 {
-                    saved = Convert.ToInt32(obj);
+                    saved = Convert.ToInt64(obj);
                 }
             }
             catch (Exception ex)
@@ -14400,9 +14400,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int DeleteSocial(ContactSocial contactSocial)
+        public static long DeleteSocial(ContactSocial contactSocial)
         {
-            int saved = 0;
+            long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Social_Update");
@@ -14413,7 +14413,7 @@ namespace ATI.Loyalty.Lite.Business
                 var obj = db.ExecuteScalar(dbCommand);
                 if (obj != null)
                 {
-                    saved = Convert.ToInt32(obj);
+                    saved = Convert.ToInt64(obj);
                 }
             }
             catch (Exception ex)

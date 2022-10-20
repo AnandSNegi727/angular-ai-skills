@@ -67,6 +67,10 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private const string FOUR = "4";
         /// <summary>
+        /// The five
+        /// </summary>
+        private const string FIVE = "5";
+        /// <summary>
         /// The playerid
         /// </summary>
         private const string PLAYERID = "PlayerId";
@@ -133,7 +137,7 @@ namespace ATI.Loyalty.WebApp
             //drpTelephoneStatus.SelectedValue = "1";
             chkPreference.Checked = false;
             chkPrefered.Checked = false;
-            ChkOptin.Checked = OtherCriterias.DefaultOptIn;
+            ChkOptin.Checked = OtherCriterias != null? OtherCriterias.DefaultOptIn:false;
             foreach (ListItem item in drpTelephoneStatus.Items)
             {
                 if (item.Text == "None Provided")
@@ -172,7 +176,7 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
             Regex rx = new Regex(AppConstants.MatchPhonePattern);
-            if (!rx.IsMatch(txtTelephoneNumber.Text))
+            if (!rx.IsMatch(txtTelephoneNumber.Text) && (!string.IsNullOrEmpty(txtTelephoneNumber.Text) || drpTelephoneStatus.SelectedValue != FOUR))
             {
                 lblPlayerPhoneMessage.Text = "Telephone Number is not in valid format e.g. (xxx)xxx-xxxx";
                 return;
@@ -185,18 +189,10 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
 
-            if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])))
+            if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0 && !chkPrefered.Checked)
             {
-                if (!chkPrefered.Checked)
-                {
-                    lblPlayerPhoneMessage.Text = GlobalConstants.PlayerPreferredRequired;
-                    return;
-                }
-                else if (!ChkOptin.Checked)
-                {
-                    lblPlayerPhoneMessage.Text = GlobalConstants.PlayerOptInRequired;
-                    return;
-                }
+                lblPlayerPhoneMessage.Text = GlobalConstants.PlayerPreferredRequired;
+                return;
             }
 
             lblconfirmText.Text = SAVE_CHANGES;
@@ -313,6 +309,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     lblupdateStatus.Text = "The Contact Information has been " + strMsg;
                     wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    Session[AppConstants.PANELTOSHOW] = AppConstants.Telephone;
                     System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
                 }
                 else
@@ -415,10 +412,14 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataSet ds = EnrollmentDAL.GetContactTypeStatus();
-                drpTelephoneStatus.DataSource = ds.Tables[0];
+                ds.Tables[0].DefaultView.Sort = "ID asc";
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                drpTelephoneStatus.DataSource = dataSource;
                 drpTelephoneStatus.DataTextField = "Description";
                 drpTelephoneStatus.DataValueField = "ID";
                 drpTelephoneStatus.DataBind();
+                var li = new ListItem { Text = "-- Select --", Value = "0" };
+                drpTelephoneStatus.Items.Insert(0, li);
             }
             catch (Exception ex)
             {
@@ -544,13 +545,30 @@ namespace ATI.Loyalty.WebApp
             var lstPlayerPhone = (List<PlayerPhone>)Session["CIPhoneList"];
             if (lstPlayerPhone != null && lstPlayerPhone.Count > 0)
             {
-                lstPlayerPhone = lstPlayerPhone.Where(x => x.Preferred == true).ToList();
+                lstPlayerPhone = lstPlayerPhone.Where(x => x.Preferred.GetValueOrDefault(false)).ToList();
                 if (lstPlayerPhone.Count > 0 && (playerPhoneId == 0 || lstPlayerPhone[0].ID != playerPhoneId))
                 {
                     result = false;
                 }
             }
             return result;
+        }
+
+        protected void drpTelephoneStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if(drpTelephoneStatus.SelectedItem != null)
+            {
+                if(drpTelephoneStatus.SelectedValue == FOUR)
+                {
+                    ResetAll();
+                    drpPlayerPhoneType.SelectedIndex = 0;
+                }
+                else if (drpTelephoneStatus.SelectedValue == FIVE)
+                {
+                    ChkOptin.Checked = false;
+                    chkPrefered.Checked = false;
+                }
+            }
         }
     }
 }

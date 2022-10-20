@@ -34,8 +34,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bindPhoneType(null, _phone.PhoneTypeID);
                 PhoneTypeComboBox.SelectedValue = _phone.PhoneTypeID;
                 txtPhoneNumber.Text = _phone.FormattedPhoneNumber;
-                StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_phone.Active));
-                chkBad.IsChecked = _phone.BadPhone;
+                StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_phone.ContactStatusTypeID));
                 chkOptin.IsChecked = _phone.OptIn;
                 chkPreferred.IsChecked = _phone.Preferred;
                 chkGlobalPreference.IsChecked = _phone.GlobalPrefrence;                
@@ -76,7 +75,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Phone Type required");
                 retVal = false;
             }
-            else if (txtPhoneNumber.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4"))
+            else if (txtPhoneNumber.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "4"))
             {
                 MessageBox.Show("Phone Number Required");
                 retVal = false;
@@ -92,29 +91,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
             Regex rx = new Regex(Constants.MatchPhonePattern);
-            if (!rx.IsMatch(txtPhoneNumber.Text))
+            if (!rx.IsMatch(txtPhoneNumber.Text) && !string.IsNullOrEmpty(txtPhoneNumber.Text))
             {
                 MessageBox.Show("Phone Number is not in valid format e.g. (xxx)xxx-xxxx");
                 retVal = false;
             }
-            else if (StatusComboBox.SelectedIndex == -1)
+            else if (StatusComboBox.SelectedIndex == -1 || StatusComboBox.SelectedValue.ToString() == "0")
             {
                 MessageBox.Show("Status required");
                 retVal = false;
             }
 
-            if (IsPreferredRequired(_phone.ID))
+            if (IsPreferredRequired(_phone.ID) 
+                && Action == "Add" 
+                && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
-                if (!Convert.ToBoolean(chkPreferred.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
-                    retVal = false;
-                }
-                else if (!Convert.ToBoolean(chkOptin.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerOptInRequired);
-                    retVal = false;
-                }
+                MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
+                retVal = false;
             }
 
             if (Convert.ToBoolean(chkGlobalPreference.IsChecked))
@@ -146,7 +139,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _phone.PhoneTypeID = Convert.ToInt64(PhoneTypeComboBox.SelectedValue);
             _phone.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
             _phone.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
-            _phone.BadPhone = Convert.ToBoolean(chkBad.IsChecked);
+            _phone.BadPhone = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
             _phone.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _phone.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
             _phone.Active = true;
@@ -196,21 +189,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
         private void bindPhoneType(long? propertyId = null, long? phoneTypeId = null)
         {
-            var ds = clientManager.GetPhoneTypeList(propertyId, phoneTypeId);
+            var ds = clientManager.GetPhoneTypeList(propertyId, phoneTypeId).OrderBy(x => x.PhoneTypeID).ToList();
             if (ds != null && ds.Count > 0)
             {
                 PhoneTypeComboBox.ItemsSource = ds;
                 PhoneTypeComboBox.DisplayMemberPath = "PhoneTypeDesc";
                 PhoneTypeComboBox.SelectedValuePath = "PhoneTypeID";
+                PhoneTypeComboBox.SelectedIndex = 0;
             }
             //PhoneTypeComboBox.SelectedIndex = -1;
             //PhoneTypeComboBox.SelectedItem = "--Select--";
         }
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(x => x.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -267,11 +262,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void chkOptin_Click(object sender, RoutedEventArgs e)
         {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
             {
-                StatusComboBox.SelectedValue = "3";
+                StatusComboBox.SelectedValue = "0";
             }
-            if (chkOptin.IsChecked == true)
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = "2";
+            }
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = "0";
+            }
+            if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
             {
                 StatusComboBox.SelectedValue = "2";
             }
@@ -279,14 +286,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
             {
                 chkOptin.IsChecked = false;
-            }
-
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
-            {
-                chkOptin.IsChecked = true;
             }
         }
 
@@ -298,13 +300,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!FormValidator.IsValidLong(txtPhoneNumber.Text, lbl, "Telephone Number"))
                 {
                     StatusComboBox.Text = "Yes";
-                    chkOptin.IsChecked = true;
                 }
             }
             else
             {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
+                StatusComboBox.SelectedValue = "0";
             }
         }
 
@@ -327,6 +327,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
             return result;
+        }
+
+        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (StatusComboBox.SelectedItem != null 
+                && !((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("YES", StringComparison.InvariantCultureIgnoreCase))
+            {
+                ResetAll();
+            }
+        }
+
+
+        /// <summary>
+        /// Resets all.
+        /// </summary>
+        private void ResetAll()
+        {
+            PhoneTypeComboBox.SelectedIndex = 0;
+            chkOptin.IsChecked = false;
+            chkPreferred.IsChecked = false;
+            txtPhoneNumber.Text = string.Empty;
         }
     }
 }

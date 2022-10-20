@@ -70,6 +70,13 @@ namespace ATI.Loyalty.WebApp
         private const string PHONE = "Phone";
         private const string SOCIAL = "Social";
         private const string SMS = "SMS";
+        private readonly Dictionary<string, string> ContactInfoControlIDSet = new Dictionary<string, string>
+                                                                                {
+                                                                                  { AppConstants.Email,AppConstants.Lnk_EmailAddress},
+                                                                                  { AppConstants.Telephone,AppConstants.Lnk_Phone},
+                                                                                  { AppConstants.Social,AppConstants.Lnk_Social},
+                                                                                  { AppConstants.SMS,AppConstants.Lnk_SMS}
+                                                                                 };
         #endregion
 
         #region Variables & Objects
@@ -129,6 +136,12 @@ namespace ATI.Loyalty.WebApp
                             //btnCommon_Click(cssender, null);
                             Session.Remove(CONTACT_ACTIVE_TAB);
                         }
+                    }
+                    var controlID = Convert.ToString(Session[AppConstants.PANELTOSHOW]);
+                    Session[AppConstants.PANELTOSHOW] = string.Empty;
+                    if (!string.IsNullOrEmpty(controlID) && ContactInfoControlIDSet.ContainsKey(controlID))
+                    {
+                        InitializeAndUpdateContactInfoPanels(ContactInfoControlIDSet[controlID]);
                     }
                 }
                 if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
@@ -445,8 +458,6 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCommon_Click(object sender, EventArgs e)
         {
-            btnDelete.Visible = false;
-            lblMessage.Text = String.Empty;
             string buttonId = string.Empty;
             if (sender != null && sender is Button)
             {
@@ -458,6 +469,13 @@ namespace ATI.Loyalty.WebApp
                 var ctrl = (LinkButton)sender;
                 buttonId = ctrl.ID;
             }
+            InitializeAndUpdateContactInfoPanels(buttonId);
+        }
+
+        private void InitializeAndUpdateContactInfoPanels(string buttonId)
+        {
+            btnDelete.Visible = false;
+            lblMessage.Text = String.Empty;
             btnEmailAddress.CssClass =
                 btnPhone.CssClass = btnSocial.CssClass = btnSMS.CssClass = btnPhysicalAddress.CssClass = "btn btn-sm btn-block btn-outline-info";
             switch (buttonId)

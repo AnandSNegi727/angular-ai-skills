@@ -127,9 +127,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(ph=>ph.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -174,6 +175,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             sb.Append("Phone Number is not in valid format e.g. (xxx)xxx-xxxx");
                         }
+                        if (ClientManager.EnrollmentMode != "edit" 
+                            && StatusComboBox.SelectedItem != null 
+                            && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase)) 
+                        {
+                            sb.Append("Phone Number status can not be bad at the time of enrollment");
+                        }
                     }
                 }
             }
@@ -207,6 +214,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Gray;
+            }
+            if (ClientManager.EnrollmentMode != "edit" 
+                && StatusComboBox.SelectedItem != null 
+                && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase))
+            {
+                StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Red;
             }
         }
         #endregion
@@ -372,13 +385,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!FormValidator.IsValidLong(txtTelephoneNumber.Text, lbl, "Telephone Number"))
                 {
                     StatusComboBox.Text = "Yes";
-                    chkOptin.IsChecked = true;
                 }
             }
             else
             {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
+                StatusComboBox.SelectedValue = "0";
             }
         }
         public void ResetAllControls()
@@ -414,7 +425,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadPhone)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
@@ -448,11 +459,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void chkOptin_Click(object sender, RoutedEventArgs e)
         {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
             {
-                StatusComboBox.SelectedValue = "3";
+                StatusComboBox.SelectedValue = "0";
             }
-            if (chkOptin.IsChecked == true)
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
             {
                 StatusComboBox.SelectedValue = "2";
             }
@@ -460,13 +471,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
             {
                 chkOptin.IsChecked = false;
             }
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
+        }
+
+        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (StatusComboBox.SelectedItem != null
+                && !((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("YES", StringComparison.InvariantCultureIgnoreCase))
             {
-                chkOptin.IsChecked = true;
+                TypeComboBox.SelectedIndex = 0;
+                txtTelephoneNumber.Text = string.Empty;
+                chkOptin.IsChecked = false;
             }
         }
     }

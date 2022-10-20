@@ -13,6 +13,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -22,6 +23,22 @@ namespace ATI.Loyalty.WebApp
     /// <seealso cref="System.Web.UI.Page" />
     public partial class UpdateContactInformationEmail_PopUp : System.Web.UI.Page
     {
+        #region private constants
+
+        /// <summary>
+        /// The one
+        /// </summary>
+        private const string ONE = "1";
+        /// <summary>
+        /// The four
+        /// </summary>
+        private const string FOUR = "4";
+        /// <summary>
+        /// The five
+        /// </summary>
+        private const string FIVE = "5";
+
+        #endregion
         /// <summary>
         /// The object session information
         /// </summary>
@@ -66,8 +83,8 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     GetEmailType(Convert.ToInt64(Session["DefaultProp"]), null);
-                    ResetAll();
                     BindStatus();
+                    ResetAll();
                 }
 
             }
@@ -79,12 +96,12 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         protected void ResetAll()
         {
+            ddlEmailType.SelectedIndex = 0;
             txtEmailAddress.Text = string.Empty;
-            ddlStatus.SelectedValue = "1";
             chkGlobalPreference.Checked = false;
             chkpreferred.Checked = false;
             lblErrorMsg.Text = string.Empty;
-            ChkOptin.Checked = OtherCriterias.DefaultOptIn;
+            ChkOptin.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
         }
 
         /// <summary>
@@ -108,7 +125,7 @@ namespace ATI.Loyalty.WebApp
                     BindStatus();
                     ddlEmailType.SelectedValue = lstPlayerEmail[0].EmailTypeId.ToString();
                     txtEmailAddress.Text = lstPlayerEmail[0].EmailAddress.ToString();
-                    ddlStatus.SelectedValue = Convert.ToString(lstPlayerEmail[0].ContactStatusTypeID) == "" ? "1" : Convert.ToString(lstPlayerEmail[0].ContactStatusTypeID);
+                    ddlStatus.SelectedValue = Convert.ToString(lstPlayerEmail[0].ContactStatusTypeID) == string.Empty ? "0" : Convert.ToString(lstPlayerEmail[0].ContactStatusTypeID);
                     var preferred = lstPlayerEmail[0].Preferred;
                     if (preferred != null) chkpreferred.Checked = (bool)preferred;
                     chkGlobalPreference.Checked = Convert.ToBoolean(lstPlayerEmail[0].GlobalPrefrence);
@@ -160,8 +177,10 @@ namespace ATI.Loyalty.WebApp
             DataSet ds = EnrollmentDAL.GetContactTypeStatus();
             if (ds != null && ds.Tables[0] != null)
             {
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
-                ddlStatus.SelectedValue = "1";
+                ds.Tables[0].DefaultView.Sort = "ID asc";
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, "ID", "Description");
+                ddlStatus.SelectedValue = "0";
             }
             else
             {
@@ -315,6 +334,7 @@ namespace ATI.Loyalty.WebApp
 
                     lblupdateStatus.Text = "The Contact Information has been " + strMsg;
                     wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    Session[AppConstants.PANELTOSHOW] = AppConstants.Email;
                     System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
                 }
                 else
@@ -342,30 +362,22 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                if (!(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4"))
+                if (!(ddlStatus.SelectedValue == "0" || ddlStatus.SelectedValue == FOUR))
                 {
                     if (FormValidator.IsRequired(txtEmailAddress, lblErrorMsg, "Email Address"))
                         return false;
                 }
                 if (!string.IsNullOrEmpty(txtEmailAddress.Text) && FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
                     return false;
-                if (FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address"))
+                if (FormValidator.IsValidSpecificEmail(txtEmailAddress.Text, lblErrorMsg, "Email Address") && (!string.IsNullOrEmpty(txtEmailAddress.Text) || ddlStatus.SelectedValue != FOUR))
                     return false;
                 if (FormValidator.IsDropdownSelectedMail(ddlEmailType, lblErrorMsg, "Email Type"))
                     return false;
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])))
+                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerEmailID.Value) <= 0 && !chkpreferred.Checked)
                 {
-                    if (!chkpreferred.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                        return false;
-                    }
-                    else if (!ChkOptin.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerOptInRequired;
-                        return false;
-                    }
+                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
+                    return false;
                 }
 
                 bool result = ValidateType(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(hdnPlayerEmailID.Value), ddlEmailType.SelectedItem.Text);
@@ -546,5 +558,21 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == FOUR)
+                {
+                    ResetAll();
+                    ddlEmailType.SelectedIndex = 0;
+                }
+                else if (ddlStatus.SelectedValue == FIVE)
+                {
+                    ChkOptin.Checked = false;
+                    chkpreferred.Checked = false;
+                }
+            }
+        }
     }
 }

@@ -10,6 +10,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -28,6 +29,10 @@ namespace ATI.Loyalty.WebApp
         /// The four
         /// </summary>
         private const string FOUR = "4";
+        /// <summary>
+        /// The five
+        /// </summary>
+        private const string FIVE = "5";
         /// <summary>
         /// The account identifier
         /// </summary>
@@ -112,7 +117,7 @@ namespace ATI.Loyalty.WebApp
                         txtAccountIdentifier.Text = lstSocial.AccountIdentifier;
                         chkPreferred.Checked = Convert.ToBoolean(lstSocial.Preferred);
                         chkPreference.Checked =Convert.ToBoolean(lstSocial.GlobalPreferences);
-                        ddlStatus.SelectedValue = Convert.ToString(lstSocial.ContactStatusTypeID);
+                        ddlStatus.SelectedValue = Convert.ToString(lstSocial.ContactStatusTypeID) == string.Empty ? "0" : Convert.ToString(lstSocial.ContactStatusTypeID);
                         chkOptIn.Checked = lstSocial.OptIn;
                         hdnAccountIdentifier.Value = lstSocial.AccountIdentifier;
                         hdnSocialType.Value = Convert.ToString(lstSocial.SocialTypeID);
@@ -134,11 +139,12 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         protected void ResetAll()
         {
+            ddlSocialType.SelectedIndex = 0;
             txtAccountIdentifier.Text = string.Empty;
             chkPreferred.Checked = false;
             chkPreference.Checked = false;
-            ddlStatus.SelectedValue = "1";
-            chkOptIn.Checked = OtherCriterias.DefaultOptIn;
+            chkBadContact.Checked = false;
+            chkOptIn.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
         }
 
         /// <summary>
@@ -165,6 +171,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     lblAfterUpdate.Text = "The Contact Information has been updated.";
                 }
+                Session[AppConstants.PANELTOSHOW] = AppConstants.Social;
                 System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
             }
             else
@@ -216,8 +223,10 @@ namespace ATI.Loyalty.WebApp
             DataSet ds = EnrollmentDAL.GetContactTypeStatus();
             if (ds != null && ds.Tables[0] != null)
             {
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
-                ddlStatus.SelectedValue = "1";
+                ds.Tables[0].DefaultView.Sort = "ID asc";
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, "ID", "Description");
+                ddlStatus.SelectedValue = "0";
             }
             else
             {
@@ -427,21 +436,13 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
                     return false;
-                if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && !string.IsNullOrEmpty(txtAccountIdentifier.Text))
+                if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && (!string.IsNullOrEmpty(txtAccountIdentifier.Text) || ddlStatus.SelectedValue != FOUR))
                     return false;
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])))
+                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSocialID.Value) <= 0 && !chkPreferred.Checked)
                 {
-                    if (!chkPreferred.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                        return false;
-                    }
-                    else if (!chkOptIn.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerOptInRequired;
-                        return false;
-                    }
+                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
+                    return false;
                 }
 
                 bool result = ValidateType(Convert.ToInt64(Session[PLAYERID]), Convert.ToInt64(hdnPlayerSocialID.Value), ddlSocialType.SelectedItem.Text);
@@ -478,7 +479,7 @@ namespace ATI.Loyalty.WebApp
                 drpObject.DataTextField = text;
                 drpObject.DataValueField = value;
                 drpObject.DataBind();
-                var li = new ListItem { Text = customSelectText, Value = "-1" };
+                var li = new ListItem { Text = customSelectText, Value = "0" };
                 drpObject.Items.Insert(0, li);
             }
             catch (Exception ex)
@@ -542,5 +543,21 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == FOUR)
+                {
+                    ResetAll();
+                    ddlSocialType.SelectedIndex = 0;
+                }
+                else if (ddlStatus.SelectedValue == FIVE)
+                {
+                    chkOptIn.Checked = false;
+                    chkPreferred.Checked = false;
+                }
+            }
+        }
     }
 }

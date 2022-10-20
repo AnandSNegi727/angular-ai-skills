@@ -32,7 +32,7 @@
                 </div>
                 <div class="col-3 col-md-3">
                     <label class="col-form-label">Status</label>
-                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable">
+                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
                     </asp:DropDownList>
                     <asp:Label ID="reqStatus" Text="Required" runat="server" CssClass="error"></asp:Label>
                 </div>
@@ -107,23 +107,22 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%=txtEmailAddress.ClientID%>').val("");
         }
-
-        if (selectedStatus == 2) {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+        else if (selectedStatus == 5) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
         }
     });
 
     $('#<%= chkOptIn.ClientID %>').click(function () {
-
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
-            $('#<%=ddlStatus.ClientID %>').val(3)
-        }
 
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPerferred.ClientID%>').prop('checked') == false) {
+            $('#<%=ddlStatus.ClientID %>').val(0)
+        }
+        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPerferred.ClientID%>').prop('checked') == true) {
             $('#<%=ddlStatus.ClientID %>').val(2);
         }
     });

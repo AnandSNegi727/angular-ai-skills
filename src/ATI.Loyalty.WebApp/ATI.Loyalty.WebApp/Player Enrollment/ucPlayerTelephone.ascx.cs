@@ -58,10 +58,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.TELEPHONE_TYPE] = ds;
                 BindDropDown(ddlType, ds.Tables[0], "PhoneTypeID", "PhoneTypeDesc");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                ddlStatus.DataSource = ds.Tables[0];
-                ddlStatus.DataTextField = "Description";
-                ddlStatus.DataValueField = "ID";
-                ddlStatus.DataBind();
+                ds.Tables[0].DefaultView.Sort = "ID asc";
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, "ID", "Description");
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
 
@@ -309,7 +308,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ddlType.SelectedValue = objTelephone.PhoneTypeID.ToString();
                 var phoneNumber = objTelephone.FormattedPhoneNumber;
                 txtTelephoneNumber.Text = new string(phoneNumber.Where(char.IsDigit).ToArray());
-                ddlStatus.SelectedValue = Convert.ToString(objTelephone.ContactStatusTypeID);
+                ddlStatus.SelectedValue = objTelephone.ContactStatusTypeID.ToString();
                 chkOptIn.Checked = Convert.ToBoolean(objTelephone.OptIn);
                 rbtPreferred.Checked = Convert.ToBoolean(objTelephone.Preferred);
             }
@@ -418,6 +417,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerTelephone", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    ddlType.SelectedIndex = 0;
+                    chkOptIn.Checked = false;
+                    txtTelephoneNumber.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }
