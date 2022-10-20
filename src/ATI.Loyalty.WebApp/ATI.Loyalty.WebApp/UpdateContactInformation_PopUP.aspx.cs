@@ -349,6 +349,7 @@ namespace ATI.Loyalty.WebApp
 			UpdateSocialDetails.CreatedBy = _objSessionInfo.LoginName;
 			UpdateSocialDetails.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
 			UpdateSocialDetails.OptIn = chkOptIn.Checked;
+			UpdateSocialDetails.BadSocial = Convert.ToInt32(ddlStatus.SelectedValue) == 5;
 			UpdateSocialDetails.ContactStatusTypeID = Convert.ToInt32(ddlStatus.SelectedValue) > 0 ? Convert.ToInt32(ddlStatus.SelectedValue) : (long?)null;
 			return UpdateSocialDetails;
 		}

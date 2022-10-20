@@ -267,6 +267,7 @@ namespace ATI.Loyalty.WebApp
 			playerEmail.Primary = chkpreferred.Checked;
 			playerEmail.Preferred = chkpreferred.Checked;
 			playerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
+			playerEmail.BadEmail = Convert.ToInt64(ddlStatus.SelectedValue) == 5;
 			return playerEmail;
 		}
 

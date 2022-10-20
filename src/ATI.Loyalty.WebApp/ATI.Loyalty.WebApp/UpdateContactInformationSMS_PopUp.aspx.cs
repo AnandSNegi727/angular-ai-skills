@@ -362,6 +362,7 @@ namespace ATI.Loyalty.WebApp
             UpdateSMSDetails.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             UpdateSMSDetails.OptIn = chkOptin.Checked;
             UpdateSMSDetails.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
+            UpdateSMSDetails.BadSMS = Convert.ToInt64(ddlStatus.SelectedValue) == 5;
             return UpdateSMSDetails;
         }
 

@@ -36,6 +36,7 @@ using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -4588,7 +4589,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && lstPlayerEmailCI.Any(x => x.ID == id))
                             {
-                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4,5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;
@@ -4626,7 +4627,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && lstPlayerPhoneCI.Any(x => x.ID == id))
                             {
-                                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != id && !x.BadPhone && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;
@@ -4657,7 +4658,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && listPlayerSocial.Any(x => x.PlayerSocialID == id))
                             {
-                                var newPreferredInfo = listPlayerSocial.Where(x => x.PlayerSocialID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = listPlayerSocial.Where(x => x.PlayerSocialID != id && !x.BadSocial && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;
@@ -4686,7 +4687,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id))
                             {
-                                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != id && !x.BadSMS && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;

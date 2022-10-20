@@ -21,6 +21,7 @@ using System.Web;
 using BUSINESS;
 using ATI.Loyalty.WebApp.CommonBase;
 using System.Reflection;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1297,7 +1298,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID && !x.BadEmail)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -1314,7 +1315,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID && !x.BadPhone)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID && !x.BadPhone && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -1331,7 +1332,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID && !x.BadSocial)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID && !x.BadSocial && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -1348,7 +1349,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID && !x.BadSMS)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID && !x.BadSMS && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;

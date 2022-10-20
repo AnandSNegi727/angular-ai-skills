@@ -510,6 +510,7 @@ namespace ATI.Loyalty.WebApp
             playerPhone.OptIn = ChkOptin.Checked;
             playerPhone.Preferred = chkPrefered.Checked;
             playerPhone.GlobalPrefrence = chkPreference.Checked;
+            playerPhone.BadPhone = Convert.ToInt32(drpTelephoneStatus.SelectedValue) == 5;
             return playerPhone;
         }
         #endregion
