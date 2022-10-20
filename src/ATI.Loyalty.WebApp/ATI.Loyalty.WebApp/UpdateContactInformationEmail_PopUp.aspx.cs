@@ -56,7 +56,8 @@ namespace ATI.Loyalty.WebApp
         /// The manager
         /// </summary>
         EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
-
+		private const string lstPlatyerEmail = "lstPlayerEmail";
+		private const string CIEmailList = "CIEmailList";
 		/// <summary>
 		/// Handles the Load event of the Page control.
 		/// </summary>
@@ -423,10 +424,6 @@ namespace ATI.Loyalty.WebApp
 			{
 				ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopup", "CancelPopup();", true);
 			}
-
-
-
-
 		}
 
 		/// <summary>

@@ -551,12 +551,6 @@ namespace ATI.Loyalty.WebApp
         private bool IsPreferredRequired(long playerPhoneId)
         {
             bool result = true;
-            var lstPlayerPhone = (List<PlayerPhone>)Session[CI_PHONE_LIST];
-            if (playerPhoneId > 0 && lstPlayerPhone != null && lstPlayerPhone.Count > 0)
-            {
-                if(lstPlayerPhone.Any(x => x.ID == playerPhoneId))                
-                    result = false;                
-            }
             var lstPlayerPhone = (List<PlayerPhone>)Session["CIPhoneList"];
             if (lstPlayerPhone != null && lstPlayerPhone.Count > 0)
             {

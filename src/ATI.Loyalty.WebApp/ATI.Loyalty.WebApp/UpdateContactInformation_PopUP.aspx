@@ -170,14 +170,6 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="col col-md">
-                            <div class="form-check">
-                                <input type="checkbox" id="chkBadContact" runat="server" />
-                                <label for="<%=chkBadContact.ClientID %>" title="Bad">
-                                    Bad
-                                </label>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="row ">

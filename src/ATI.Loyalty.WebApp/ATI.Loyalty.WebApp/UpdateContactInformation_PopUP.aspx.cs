@@ -15,41 +15,41 @@ using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <seealso cref="System.Web.UI.Page" />
-    public partial class UpdateContactInformation_PopUP : System.Web.UI.Page
-    {
-        #region Private constants
-        /// <summary>
-        /// The one
-        /// </summary>
-        private const string ONE = "1";
-        /// <summary>
-        /// The four
-        /// </summary>
-        private const string FOUR = "4";
-        /// <summary>
-        /// The five
-        /// </summary>
-        private const string FIVE = "5";
-        /// <summary>
-        /// The account identifier
-        /// </summary>
-        private const string ACCOUNT_IDENTIFIER = "Account Identifier";
-        /// <summary>
-        /// The social type
-        /// </summary>
-        private const string SOCIAL_TYPE = "Social Type";
-        /// <summary>
-        /// The duplicate social type
-        /// </summary>
-        private const string DUPLICATE_SOCIAL_TYPE = "Social Type cannot be duplicate.";
-        /// <summary>
-        /// The playerid
-        /// </summary>
-        private const string PLAYERID = "PlayerId";
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <seealso cref="System.Web.UI.Page" />
+	public partial class UpdateContactInformation_PopUP : System.Web.UI.Page
+	{
+		#region Private constants
+		/// <summary>
+		/// The one
+		/// </summary>
+		private const string ONE = "1";
+		/// <summary>
+		/// The four
+		/// </summary>
+		private const string FOUR = "4";
+		/// <summary>
+		/// The five
+		/// </summary>
+		private const string FIVE = "5";
+		/// <summary>
+		/// The account identifier
+		/// </summary>
+		private const string ACCOUNT_IDENTIFIER = "Account Identifier";
+		/// <summary>
+		/// The social type
+		/// </summary>
+		private const string SOCIAL_TYPE = "Social Type";
+		/// <summary>
+		/// The duplicate social type
+		/// </summary>
+		private const string DUPLICATE_SOCIAL_TYPE = "Social Type cannot be duplicate.";
+		/// <summary>
+		/// The playerid
+		/// </summary>
+		private const string PLAYERID = "PlayerId";
 		private const string PLAYER_SOCIAL_ENTITY = "PlayerSocialEntity";
 		private const string CI_SOCIAL_LIST = "CISocialList";
 		#endregion
@@ -134,20 +134,17 @@ namespace ATI.Loyalty.WebApp
 			}
 			lblErrorMsg.Text = "";
 		}
-            lblErrorMsg.Text = "";
-        /// <summary>
-        /// Resets all.
-        /// </summary>
-        protected void ResetAll()
-        {
-            ddlSocialType.SelectedIndex = 0;
-            txtAccountIdentifier.Text = string.Empty;
-            chkPreferred.Checked = false;
-            chkPreference.Checked = false;
-            chkBadContact.Checked = false;
-            chkOptIn.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
-        }
-            chkOptIn.Checked = OtherCriterias.DefaultOptIn;
+		/// <summary>
+		/// Resets all.
+		/// </summary>
+		protected void ResetAll()
+		{
+			ddlSocialType.SelectedIndex = 0;
+			txtAccountIdentifier.Text = string.Empty;
+			chkPreferred.Checked = false;
+			chkPreference.Checked = false;
+			chkOptIn.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
+		}
 		/// <summary>
 		/// Handles the Click event of the btnProceed control.
 		/// </summary>
@@ -186,8 +183,6 @@ namespace ATI.Loyalty.WebApp
 			}
 			wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
 		}
-            wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
-        }
 
 		/// <summary>
 		/// Handles the Click event of the btnAfterUpdate control.
@@ -220,21 +215,20 @@ namespace ATI.Loyalty.WebApp
 		/// Binds the status.
 		/// </summary>
 		private void BindStatus()
-            DataSet ds = EnrollmentDAL.GetContactTypeStatus();
-            if (ds != null && ds.Tables[0] != null)
-            {
-                ds.Tables[0].DefaultView.Sort = "ID asc";
-                var dataSource = ds.Tables[0].DefaultView.ToTable();
-                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
+		{
+			DataSet ds = EnrollmentDAL.GetContactTypeStatus();
+			if (ds != null && ds.Tables[0] != null)
+			{
+				ds.Tables[0].DefaultView.Sort = "ID asc";
+				var dataSource = ds.Tables[0].DefaultView.ToTable();
+				BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
 				ddlStatus.SelectedValue = "0";
-            }
-            else
-            {
-                var li = new ListItem { Text = "-- Select --", Value = "-1" };
-                ddlStatus.Items.Insert(0, li);
-            }
-                ddlStatus.Items.Insert(0, li);
-            }
+			}
+			else
+			{
+				var li = new ListItem { Text = "-- Select --", Value = "-1" };
+				ddlStatus.Items.Insert(0, li);
+			}
 
 		}
 
@@ -419,33 +413,33 @@ namespace ATI.Loyalty.WebApp
 			btnAfterUpdate.Visible = false;
 			lblAfterUpdate.Visible = false;
 			lblError.Visible = false;
-        /// <summary>
-        /// Validates the form entries.
-        /// </summary>
-        /// <returns></returns>
-        private bool ValidateFormEntries()
-        {
-            try
-            {
-                if (!(ddlStatus.SelectedValue == ONE || ddlStatus.SelectedValue == FOUR))
-                {
-                    if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER))
-                        return false;
-                }
-                if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
-                    return false;
-                if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && (!string.IsNullOrEmpty(txtAccountIdentifier.Text) || ddlStatus.SelectedValue != FOUR))
-                    return false;
-                if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
-                    return false;
-                if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && !string.IsNullOrEmpty(txtAccountIdentifier.Text))
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSocialID.Value) <= 0 && !chkPreferred.Checked)
-                {
-                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                    return false;
-                }
-                    }
-                }
+		}
+
+		/// <summary>
+		/// Validates the form entries.
+		/// </summary>
+		/// <returns></returns>
+		private bool ValidateFormEntries()
+		{
+			try
+			{
+				if (!(ddlStatus.SelectedValue == ONE || ddlStatus.SelectedValue == FOUR))
+				{
+					if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER))
+						return false;
+				}
+				if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
+					return false;
+				if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && (!string.IsNullOrEmpty(txtAccountIdentifier.Text) || ddlStatus.SelectedValue != FOUR))
+					return false;
+				if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
+					return false;
+				if (FormValidator.IsRequired(txtAccountIdentifier, lblErrorMsg, ACCOUNT_IDENTIFIER) && !string.IsNullOrEmpty(txtAccountIdentifier.Text))
+					if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSocialID.Value) <= 0 && !chkPreferred.Checked)
+					{
+						lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
+						return false;
+					}
 
 				bool result = ValidateType(Convert.ToInt64(Session[PLAYERID]), Convert.ToInt64(hdnPlayerSocialID.Value), ddlSocialType.SelectedItem.Text);
 				if (!result)
@@ -462,34 +456,32 @@ namespace ATI.Loyalty.WebApp
 			}
 			return true;
 		}
-        #region Binding Methods
-        /// <summary>
-        /// Binds the drop down.
-        /// </summary>
-        /// <param name="drpObject">The DRP object.</param>
-        /// <param name="dataBinder">The data binder.</param>
-        /// <param name="value">The value.</param>
-        /// <param name="text">The text.</param>
-        /// <param name="customSelectText">The custom select text.</param>
-        private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
-        {
-            try
-            {
-                drpObject.DataSource = dataBinder;
-                drpObject.DataTextField = text;
-                drpObject.DataValueField = value;
-                drpObject.DataBind();
-                var li = new ListItem { Text = customSelectText, Value = "0" };
-                drpObject.Items.Insert(0, li);
-            }
-            catch (Exception ex)
-            {
-		ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-	}
-        }
-        #endregion
-        }
-        #endregion
+		#region Binding Methods
+		/// <summary>
+		/// Binds the drop down.
+		/// </summary>
+		/// <param name="drpObject">The DRP object.</param>
+		/// <param name="dataBinder">The data binder.</param>
+		/// <param name="value">The value.</param>
+		/// <param name="text">The text.</param>
+		/// <param name="customSelectText">The custom select text.</param>
+		private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
+		{
+			try
+			{
+				drpObject.DataSource = dataBinder;
+				drpObject.DataTextField = text;
+				drpObject.DataValueField = value;
+				drpObject.DataBind();
+				var li = new ListItem { Text = customSelectText, Value = "0" };
+				drpObject.Items.Insert(0, li);
+			}
+			catch (Exception ex)
+			{
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+			}
+		}
+		#endregion
 
 		/// <summary>
 		/// Validates the type.
@@ -542,23 +534,24 @@ namespace ATI.Loyalty.WebApp
 				}
 			}
 			return result;
-        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (ddlStatus.SelectedItem != null)
-            {
-                if (ddlStatus.SelectedValue == FOUR)
-                {
-                    ResetAll();
-                    ddlSocialType.SelectedIndex = 0;
-                }
-                else if (ddlStatus.SelectedValue == FIVE)
-                {
-                    chkOptIn.Checked = false;
-                    chkPreferred.Checked = false;
-                }
-            }
-        }
-    }
+		}
 
-    }
+		protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (ddlStatus.SelectedItem != null)
+			{
+				if (ddlStatus.SelectedValue == FOUR)
+				{
+					ResetAll();
+					ddlSocialType.SelectedIndex = 0;
+				}
+				else if (ddlStatus.SelectedValue == FIVE)
+				{
+					chkOptIn.Checked = false;
+					chkPreferred.Checked = false;
+				}
+			}
+		}
+		#endregion
+	}
 }
