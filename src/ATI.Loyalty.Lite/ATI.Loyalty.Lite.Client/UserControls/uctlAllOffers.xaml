@@ -74,7 +74,7 @@
                     </StackPanel>
                     <StackPanel Grid.Row="3">
                         <Grid Margin="3,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" Width="900" >
-                            <ig:XamGrid Background="GhostWhite" Height="425" CellClicked="allOffersXamGrid_CellClicked" IsAlternateRowsEnabled="False" Name="allOffersXamGrid"  AutoGenerateColumns="False" PreviewMouseLeftButtonUp="allOffersXamGrid_PreviewMouseLeftButtonUp" Width="900">
+                            <ig:XamGrid Background="GhostWhite" Height="425" CellClicked="allOffersXamGrid_CellClicked" IsAlternateRowsEnabled="False" Name="allOffersXamGrid" PageIndexChanged="allOffersXamGrid_PageIndexChanged"  AutoGenerateColumns="False" PreviewMouseLeftButtonUp="allOffersXamGrid_PreviewMouseLeftButtonUp" Width="900">
                                 <ig:XamGrid.Resources>
                                     <Style TargetType="{x:Type ig:CellControl}" x:Key="FlashStyle">
                                         <Style.Triggers>

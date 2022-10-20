@@ -847,7 +847,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false);
+        List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false, int skip = 0, int top = 1000);
 
         /// <summary>
         /// Gets the offer details.

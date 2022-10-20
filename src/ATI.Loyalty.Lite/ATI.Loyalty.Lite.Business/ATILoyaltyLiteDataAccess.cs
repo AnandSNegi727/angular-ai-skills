@@ -7288,7 +7288,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public static List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
+        public static List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false, int skip = 0, int top = 1000)
         {
             List<Offer> offersList = new List<Offer>();
             try
@@ -7311,6 +7311,9 @@ namespace ATI.Loyalty.Lite.Business
                     db.AddInParameter(dbCommand, "@ValidToDate", DbType.DateTime, toDate.Value);
                 if (isPrivate.HasValue)
                     db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, isPrivate.Value);
+
+                db.AddInParameter(dbCommand, "@Skip", DbType.Int32, skip);
+                db.AddInParameter(dbCommand, "@Top", DbType.Int32, top);
 
                 using (var dataSet = db.ExecuteDataSet(dbCommand))
                 {
