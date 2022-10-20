@@ -111,7 +111,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
             if (IsPreferredRequired(_sms.PlayerSMSID)
-                && Action == "Add"
+                && Action.Equals("Add",StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
                 MessageBox.Show(GlobalConstants.PlayerPreferredRequired);

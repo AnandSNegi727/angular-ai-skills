@@ -131,8 +131,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Status required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_email.ID) 
-                && Action == "Add" 
+            if (IsPreferredRequired(_email.ID)
+                && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
                 MessageBox.Show(GlobalConstants.PlayerPreferredRequired);

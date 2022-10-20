@@ -109,8 +109,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
-            if (IsPreferredRequired(_phone.ID) 
-                && Action == "Add" 
+            if (IsPreferredRequired(_phone.ID)
+                && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
                 MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
