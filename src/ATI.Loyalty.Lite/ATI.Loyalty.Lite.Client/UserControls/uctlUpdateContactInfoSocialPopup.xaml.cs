@@ -301,11 +301,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (StatusComboBox.SelectedItem != null)
             {
-                if(Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                if(Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
                 {
                     ResetAll();
                 }
-                else if(Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                else if(Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
                 {
                     chkOptin.IsChecked = false;
                     chkPreferred.IsChecked = false;
