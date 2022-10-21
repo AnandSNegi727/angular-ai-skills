@@ -249,10 +249,7 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 2) {
-            $('#<%=chkPreferred.ClientID%>').prop('checked', true);
-        }
-        else if (selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             $('#<%=chkPreferred.ClientID%>').prop('checked', false);
             $('#<%=txtAccountIdentifier.ClientID%>').val("");

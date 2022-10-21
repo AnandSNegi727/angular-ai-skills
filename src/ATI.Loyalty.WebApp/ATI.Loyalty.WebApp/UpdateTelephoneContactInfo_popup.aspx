@@ -294,10 +294,7 @@
 
     $('#<%=drpTelephoneStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=drpTelephoneStatus.ClientID %>').val();
-        if (selectedStatus == 2) {
-            $('#<%=chkPrefered.ClientID%>').prop('checked', true);
-        }
-        else if (selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=ChkOptin.ClientID%>').prop('checked', false);
             $('#<%=chkPrefered.ClientID%>').prop('checked', false);
             document.getElementById('<%=txtTelephoneNumber.ClientID%>').value = "";
