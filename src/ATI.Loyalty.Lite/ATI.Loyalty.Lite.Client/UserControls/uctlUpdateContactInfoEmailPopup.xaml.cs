@@ -315,14 +315,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerEmailId)
         {
             bool result = true;
-            List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
-            if (playerEmailId > 0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+            List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(x => x.Preferred).ToList();
+            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0 && (playerEmailId > 0 || lstPlayerEmail[0].ID != playerEmailId))
             {
-                if (lstPlayerEmail.Any(x => x.ID == playerEmailId))
-                {
-                    result = false;
-                }
-            }         
+                result = false;
+            }
             return result;
         }
 
@@ -330,11 +327,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (StatusComboBox.SelectedItem != null)
             {
-                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
                 {
                     ResetAll();
                 }
-                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
                 {
                     chkOptin.IsChecked = false;
                     chkPreferred.IsChecked = false;

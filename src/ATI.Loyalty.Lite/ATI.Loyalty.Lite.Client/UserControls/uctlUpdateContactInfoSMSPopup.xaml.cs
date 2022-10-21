@@ -289,13 +289,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerSmsId)
         {
             bool result = true;
-            List<ContactSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
-            if (playerSmsId > 0 && lstContactSMS != null && lstContactSMS.Count > 0)
+            List<ContactSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(x => x.Preferred).ToList();
+            if (lstContactSMS != null && lstContactSMS.Count > 0 && (playerSmsId > 0 || lstContactSMS[0].PlayerSMSID != playerSmsId))
             {
-                if (lstContactSMS.Any(x => x.PlayerSMSID == playerSmsId))
-                {
-                    result = false;
-                }
+                result = false;
             }
             return result;
         }
@@ -304,11 +301,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (StatusComboBox.SelectedItem != null)
             {
-                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
                 {
                     ResetAll();
                 }
-                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
                 {
                     chkOptin.IsChecked = false;
                     chkPreferred.IsChecked = false;

@@ -466,14 +466,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (StatusComboBox.SelectedItem != null)
             {
-                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 4)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
                 {
                     TypeComboBox.SelectedIndex = 0;
                     txtAccount.Text = string.Empty;
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;
                 }
-                if (Convert.ToInt16(StatusComboBox.SelectedItem) == 5)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
                 {
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;
