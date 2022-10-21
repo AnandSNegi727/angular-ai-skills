@@ -1661,21 +1661,28 @@ namespace ATI.Loyalty.WebApp
                         Label lblBucketAwardEndDate = (wdgBucketAward.SelectedRow.FindControl("lblBucketAwardEndDate") as Label);
                         Label lblBucketIsKiosk = (wdgBucketAward.SelectedRow.FindControl("lblBucketIsKiosk") as Label);
                         HiddenField hdnIsPrivate = (wdgBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
-
+                        bool isPermissionGranted = false;
                         if (!hdnIsPrivate.Value.Equals(GlobalConstants.Yes))
-                            btnAddBucketAward.Enabled = objGroupPermissionInfo.ASSIGNAWARD;
+                            isPermissionGranted = objGroupPermissionInfo.ASSIGNAWARD;
                         else
-                            btnAddBucketAward.Enabled = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;
+                            isPermissionGranted = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;
 
-
-                        if (btnAddBucketAward.Enabled && Convert.ToDateTime(lblBucketAwardEndDate.Text) >= DateTime.Now && string.IsNullOrEmpty(lblBucketIsKiosk.Text))
+                        if (Convert.ToDateTime(lblBucketAwardEndDate.Text) >= DateTime.Now && string.IsNullOrEmpty(lblBucketIsKiosk.Text))
                         {
-                            btnAddBucketAward.Enabled = true && !IsMergeVictim && !Deceased && !TempPlayer && !Archived;
-                            btnAddBucketAward.Style.Remove("disabled");
-                            if (objGroupPermissionInfo.ASSIGNAWARD && !IsMergeVictim && !Deceased && TempPlayer && !Archived)
+                            if (isPermissionGranted && !IsMergeVictim && !Deceased && !TempPlayer && !Archived)
+                            {
+                                btnAddBucketAward.Enabled = true;
                                 btnAddBucketAward.Style.Add("disabled", "false");
+                            }
                             else
+                            {
+                                btnAddBucketAward.Enabled = false;
                                 btnAddBucketAward.Style.Add("disabled", "true");
+                            }
+                        }
+                        else
+                        {
+                            btnAddBucketAward.Enabled = false;
                         }
                     }
                     else if (row.RowIndex % 2 != 0)
