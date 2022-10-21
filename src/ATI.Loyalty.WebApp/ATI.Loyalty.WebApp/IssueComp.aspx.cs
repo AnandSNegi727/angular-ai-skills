@@ -412,13 +412,8 @@ namespace ATI.Loyalty.WebApp
                             txtTotalCompValue.Enabled = false;
                             hdnCompInternalValue.Value = copItem.InternalValue.ToString();
                         }
-
-                        if (bucketViewId > 0 && !copItem.BucketViews.Any(bkt => bkt.BucketViewID.Equals(bucketViewId)))
-                        {
-                            BindBucket();
-                        }
+                        BindBucket();
                     }
-
                 }
 
                 if (ddlBucket.SelectedValue == "0" || string.IsNullOrEmpty(ddlBucket.SelectedValue))
