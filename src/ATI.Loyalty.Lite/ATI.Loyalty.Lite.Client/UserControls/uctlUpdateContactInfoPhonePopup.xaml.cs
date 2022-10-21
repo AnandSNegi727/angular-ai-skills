@@ -345,13 +345,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerPhoneId)
         {
             bool result = true; 
-            List<PlayerPhone> lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
-            if (playerPhoneId > 0 && lstPlayerPhone != null && lstPlayerPhone.Count > 0)
+            List<PlayerPhone> lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(x => x.Preferred).ToList();
+            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0 && (playerPhoneId > 0 || lstPlayerPhone[0].ID != playerPhoneId))
             {
-                if (lstPlayerPhone.Any(x => x.ID == playerPhoneId))
-				{
-                    result = false;
-                }                    
+                result = false;
             }
             return result;
         }

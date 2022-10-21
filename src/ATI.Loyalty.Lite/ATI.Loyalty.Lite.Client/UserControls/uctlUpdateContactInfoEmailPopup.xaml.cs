@@ -315,14 +315,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerEmailId)
         {
             bool result = true;
-            List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
-            if (playerEmailId > 0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+            List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(x => x.Preferred).ToList();
+            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0 && (playerEmailId > 0 || lstPlayerEmail[0].ID != playerEmailId))
             {
-                if (lstPlayerEmail.Any(x => x.ID == playerEmailId))
-                {
-                    result = false;
-                }
-            }         
+                result = false;
+            }
             return result;
         }
 

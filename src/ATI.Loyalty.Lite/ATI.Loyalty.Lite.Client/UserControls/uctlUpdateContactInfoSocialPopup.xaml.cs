@@ -286,13 +286,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerSocialId)
         {
             bool result = true;
-            List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
-            if (playerSocialId > 0 && lstContactSocial != null && lstContactSocial.Count > 0)
+            List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(x=>x.Preferred).ToList();
+            if (lstContactSocial != null && lstContactSocial.Count > 0 && (playerSocialId > 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
             {
-                if (lstContactSocial.Any(x => x.PlayerSocialID == playerSocialId))
-                {
-                    result = false;
-                }
+                result = false;
             }
             return result;
         }
