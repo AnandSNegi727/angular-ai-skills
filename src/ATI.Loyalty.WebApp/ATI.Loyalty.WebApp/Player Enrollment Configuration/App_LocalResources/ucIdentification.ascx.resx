@@ -142,7 +142,7 @@
     <value>An error has occurred and the changes could not be updated.</value>
   </data>
   <data name="SaveIdentificationSuccessMessage" xml:space="preserve">
-    <value>Identification type successfully updated</value>
+    <value>Identification type updated successfully.</value>
   </data>
   <data name="StateMessage" xml:space="preserve">
     <value>Please select an option for state</value>
