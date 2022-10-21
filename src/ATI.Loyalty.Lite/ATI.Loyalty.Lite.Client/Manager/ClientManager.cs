@@ -1452,6 +1452,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
 
         public static bool IsIdImageScanEnabled { get; set; } = false;
+        
+        public static List<Offer> allOffer { get; set; }
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
@@ -4287,13 +4289,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
+        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false, int skip = 0, int top = 1000)
         {
             List<Offer> allActiveOffers = new List<Offer>();
 
             try
             {
-                allActiveOffers = ATILoyaltyLiteService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate, isPrivate);
+                allActiveOffers = ATILoyaltyLiteService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);
                 if (!allActiveOffers.IsNullOrEmpty())
                 {
                     allActiveOffers.ForEach(ofr =>

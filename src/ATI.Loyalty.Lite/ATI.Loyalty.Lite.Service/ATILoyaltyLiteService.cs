@@ -2792,13 +2792,13 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="propertyIDs">The property i ds.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns>List&lt;Offer&gt;.</returns>
-        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
+        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false, int skip = 0, int top = 1000)
         {
             List<Offer> allActiveOffers = new List<Offer>();
 
             try
             {
-                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate);
+                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);
                 if (allActiveOffers != null && allActiveOffers.Count > 0)
                 {
                     allActiveOffers = allActiveOffers.Where(x => x.OfferType != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();
