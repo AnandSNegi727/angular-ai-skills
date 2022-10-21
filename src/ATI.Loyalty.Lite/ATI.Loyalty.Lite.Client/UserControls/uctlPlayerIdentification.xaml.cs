@@ -22,7 +22,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private long hdnPlayerIdentificationPrimaryID = 0;
         private Dictionary<long, long> IdentificationList = new Dictionary<long, long>();
         private bool IsCreditOrLimited = false;
-
+        private const string USA = "USA";
+        private const string CAN = "CAN";
         /// <summary>
         /// Is this id primary
         /// </summary>
@@ -295,8 +296,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bool IDNumberIsRequired = criteria.IDNumberRequired;
                 bool DOBIsRequired = criteria.DOBRequired;
                 bool ExpiredateIsRequired = criteria.ExpirationDateRequired;
+                var selectedCountry = (CountryCode)CountryComboBox.SelectedItem;
                 bool CountryIsRequired = criteria.CountryRequired;
-                bool StateIsRequired = criteria.StateRequired;
+                
+                bool StateIsRequired = criteria.StateRequired || (selectedCountry != null && selectedCountry.CountryCodeName == USA) || (selectedCountry != null && selectedCountry.CountryCodeName == CAN);
                 bool NationalityIsRequired = criteria.NationalityRequired;
                 bool GenderIsRequired = criteria.GenderRequired;
                 bool IdentificationType = App.EnrollmentTypeCriteriaList.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Identification").IsRequired;
@@ -824,6 +827,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void CountryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            var selectedCountry = (CountryCode)CountryComboBox.SelectedItem;
+            
             List<StateCodeList> lst = new List<StateCodeList>();
             lst = clientManager.GetStateCodeList(Convert.ToInt64(CountryComboBox.SelectedValue));
             if (lst.Count > 0)
@@ -834,7 +839,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ComboState.SelectedValuePath = "StateCodeId";
                 ComboState.SelectedIndex = 0;
                 IdentificationCriteria criteria = App.IdentificationCriteria;
-                bool StateIsRequired = criteria.StateRequired;
+                bool StateIsRequired = criteria.StateRequired || (selectedCountry != null && selectedCountry.CountryCodeName == USA) || (selectedCountry != null && selectedCountry.CountryCodeName == CAN);
                 if (StateIsRequired)
                 {
                     lblStateRequired.Visibility = Visibility.Visible;
