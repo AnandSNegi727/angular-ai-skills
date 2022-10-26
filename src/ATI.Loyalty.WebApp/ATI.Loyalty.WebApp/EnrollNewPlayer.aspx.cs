@@ -3767,7 +3767,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
-                    bool IsUpdate = false;
+                    bool isUpdate = false;
                     SessionInfo _objSessionInfo;
                     string universalPlayerId = string.Empty;
                     var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
@@ -3781,7 +3781,7 @@ namespace ATI.Loyalty.WebApp
                     var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
                     var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
 
-                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
+                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
                     PlayerId = objEnrollmentSpyder.PlayerId;
 
                     if (!string.IsNullOrEmpty(universalPlayerId))
@@ -3893,7 +3893,7 @@ namespace ATI.Loyalty.WebApp
 
 
 
-                        if (IsUpdate)
+                        if (isUpdate)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
