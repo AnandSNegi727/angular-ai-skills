@@ -3763,24 +3763,23 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                SessionInfo _objSessionInfo;
-                var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
-                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
-                var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
-                var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
-                var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
-
-                string universalPlayerId = string.Empty;
                 wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
                     bool IsUpdate = false;
+                    SessionInfo _objSessionInfo;
+                    string universalPlayerId = string.Empty;
+                    var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
+                    var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
+                    var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
+                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
+                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
+                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
+                    var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
+                    var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
+                    var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
 
                     EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
                     PlayerId = objEnrollmentSpyder.PlayerId;
