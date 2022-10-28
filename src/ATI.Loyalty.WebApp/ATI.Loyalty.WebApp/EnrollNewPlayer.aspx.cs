@@ -2558,7 +2558,7 @@ namespace ATI.Loyalty.WebApp
                                     && emails.Count > emailsList.Count
                                     && !validEmailsStatusList.Any(x => x.Prefered.Checked)))
                         {
-                            message += ",1 preferred telephone is required.";
+                            message += ",1 preferred email is required.";
                         }
                     }
                 }
@@ -2584,7 +2584,7 @@ namespace ATI.Loyalty.WebApp
                                     && sms.Count > smsList.Count
                                     && !validSMSStatusList.Any(x => x.Prefered.Checked)))
                         {
-                            message += ",1 preferred telephone is required.";
+                            message += ",1 preferred sms is required.";
                         }
                     }
                 }
@@ -2610,7 +2610,7 @@ namespace ATI.Loyalty.WebApp
                                     && socials.Count > socialsList.Count
                                     && !validSocialStatusList.Any(x => x.Prefered.Checked)))
                         {
-                            message += ",1 preferred telephone is required.";
+                            message += ",1 preferred social is required.";
                         }
                     }
                 }

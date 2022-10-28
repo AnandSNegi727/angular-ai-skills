@@ -307,7 +307,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                 if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
                 {
-                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} Telephone cannot be preferred."));
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} SMS account status cannot be preferred."));
                     txtSMS.CssClass += " ValidationError";
                 }
 
