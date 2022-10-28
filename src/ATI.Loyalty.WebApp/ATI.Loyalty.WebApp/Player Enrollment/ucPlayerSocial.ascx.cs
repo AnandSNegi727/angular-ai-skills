@@ -375,7 +375,6 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlSocialType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
                     txtSocialAccount.Text = string.Empty;
                 }

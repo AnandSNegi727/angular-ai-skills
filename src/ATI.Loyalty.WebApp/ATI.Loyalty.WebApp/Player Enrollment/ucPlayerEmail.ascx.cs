@@ -391,7 +391,6 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlEmailType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
                     txtEmailAddress.Text = string.Empty;
                 }

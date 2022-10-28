@@ -376,7 +376,6 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlSMSType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
                     txtSMS.Text = string.Empty;
                 }

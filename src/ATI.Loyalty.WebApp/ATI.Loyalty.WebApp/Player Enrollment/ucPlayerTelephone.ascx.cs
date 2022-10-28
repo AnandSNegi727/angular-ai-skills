@@ -434,7 +434,6 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
                     txtTelephoneNumber.Text = string.Empty;
                 }
