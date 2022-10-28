@@ -29,6 +29,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox PhoneNumber { get { return txtTelephoneNumber; } }        
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -255,6 +256,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
+                }
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} Telephone cannot be preferred."));
+                    txtTelephoneNumber.CssClass += " ValidationError";
                 }
                 _out = sb.ToString();
             }

@@ -46,12 +46,6 @@
         $('#section').find('.divTelephone').find('input:radio').prop('checked', false);
         $(this).prop('checked', true);
         isChecked = true;
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPreferred.ClientID%>').prop('checked') == false) {
-            $('#<%=ddlStatus.ClientID %>').val(0)
-        }
-        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPreferred.ClientID%>').prop('checked') == true) {
-            $('#<%=ddlStatus.ClientID %>').val(2);
-        }
     });
 
     // for telephone Validation---------------------------------------------------------------------

@@ -1155,7 +1155,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                PlayerRestriction playerRestriction = new PlayerRestriction(); ;
+                PlayerRestriction playerRestriction = new PlayerRestriction();
                 if (Session[DEFAULTPROP] != null)
                 {
                     propertyID = Convert.ToInt64(Session[DEFAULTPROP]);
@@ -2525,6 +2525,11 @@ namespace ATI.Loyalty.WebApp
             string message = string.Empty;
             try
             {
+                var telephonesList = EnrollmentDAL.GetPhone(PlayerId, null);
+                var emailsList = EnrollmentDAL.GetEmail(PlayerId, null);
+                var socialsList = EnrollmentDAL.GetSocial(PlayerId, null);
+                var smsList = EnrollmentDAL.GetSms(PlayerId, null);
+
                 if (pnlAddress.Visible)
                 {
                     var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
@@ -2551,9 +2556,29 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (pnlTelephone.Visible)
                 {
-                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                    if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 telephone cannot be prefered.";
+                    var telephones = pnlTelephone.Controls
+                                            .OfType<ucPlayerTelephone>()
+                                            .Where(x=>!x.DropDownStatus.SelectedValue.IsIn("-1") 
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1") 
+                                                        || !string.IsNullOrEmpty(x.PhoneNumber.Text))
+                                            .ToList();
+                    if (telephones.Any())
+                    {
+                        if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 telephone cannot be prefered.";
+
+                        var validTelephoneStatusList = telephones.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked) 
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE]) 
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && telephones.Count > telephonesList.Count
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred telephone is required.";
+                        }
+                    }
                 }
             }
             catch (Exception ex)

@@ -24,6 +24,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlSocialType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox SocialAccount { get { return txtSocialAccount; } }
         protected void Page_Load(object sender, EventArgs e)
         {
