@@ -94,6 +94,11 @@ namespace BUSINESS.SyncPlayer
         private int PushEngineTotalPlayerMOD;
 
         /// <summary>
+        /// Default country code in case country country code coming blank or null for SSN type
+        /// </summary>
+        private const string DEFAULTCOUNTRYCODE = "USA";
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SyncPlayerData"/> class.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
@@ -616,6 +621,9 @@ namespace BUSINESS.SyncPlayer
                                 var country = playerBLL.GetPlayerDestinationCountryCode((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].CountryCodeID)), propertyID);
                                 if (country != null)
                                     objPatronIdent.countryId = country.CountryCode;
+
+                                if (IsSSN && country == null)
+                                    objPatronIdent.countryId = DEFAULTCOUNTRYCODE;
 
                                 //Not setting ExpirationDate and State in case of Identification type is SSN
                                 if (!IsSSN)
