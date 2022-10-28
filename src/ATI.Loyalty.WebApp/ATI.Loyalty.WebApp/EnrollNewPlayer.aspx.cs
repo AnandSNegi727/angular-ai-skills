@@ -2538,21 +2538,81 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (pnlEmail.Visible)
                 {
-                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                    if (emails.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 email cannot be prefered.";
+                    var emails = pnlEmail.Controls
+                                    .OfType<ucPlayerEmail>()
+                                    .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.EmailAddress.Text))
+                                    .ToList();
+                    if (emails.Any())
+                    {
+                        if (emails.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 email cannot be prefered.";
+
+                        var validEmailsStatusList = emails.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && emails.Count > emailsList.Count
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred telephone is required.";
+                        }
+                    }
                 }
                 if (pnlSMS.Visible)
                 {
-                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                    if (sms.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 sms cannot be prefered.";
+                    var sms = pnlSMS.Controls
+                                .OfType<ucPlayerSMS>()
+                                .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SMSNumber.Text))
+                                .ToList();
+                    if (sms.Any())
+                    {
+                        if (sms.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 sms cannot be prefered.";
+
+                        var validSMSStatusList = sms.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && sms.Count > smsList.Count
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred telephone is required.";
+                        }
+                    }
                 }
                 if (pnlSocial.Visible)
                 {
-                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                    if (socials.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 social cannot be prefered.";
+                    var socials = pnlSocial.Controls
+                                        .OfType<ucPlayerSocial>()
+                                        .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SocialAccount.Text))
+                                        .ToList();
+                    if (socials.Any())
+                    {
+                        if (socials.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 social cannot be prefered.";
+
+                        var validSocialStatusList = socials.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && socials.Count > socialsList.Count
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred telephone is required.";
+                        }
+                    }
                 }
                 if (pnlTelephone.Visible)
                 {

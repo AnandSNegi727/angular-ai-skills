@@ -226,6 +226,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
+                
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} Telephone cannot be preferred."));
+                    txtEmailAddress.CssClass += " ValidationError";
+                }
+
                 _out = sb.ToString();
             }
             catch (Exception ex)
