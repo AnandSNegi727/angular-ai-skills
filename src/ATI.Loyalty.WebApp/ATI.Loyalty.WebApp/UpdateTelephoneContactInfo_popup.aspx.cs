@@ -219,7 +219,8 @@ namespace ATI.Loyalty.WebApp
             if ((drpTelephoneStatus.SelectedValue.IsIn(AppConstants.TWO) 
                                     && !chkPrefered.Checked
                                     && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false)))
-                || (Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0
+                  || (Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0
+                                    && !drpTelephoneStatus.SelectedValue.IsIn(AppConstants.TWO)
                                     && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false))))
             {
                 lblPlayerPhoneMessage.Text = "1 preferred telephone is required.";

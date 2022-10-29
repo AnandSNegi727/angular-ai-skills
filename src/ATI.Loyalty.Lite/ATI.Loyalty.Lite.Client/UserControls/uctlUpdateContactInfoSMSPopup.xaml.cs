@@ -140,6 +140,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                     && !lstContactSMS.Any(x => x.Preferred))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !StatusComboBox.SelectedValue.IsIn("2")
                                     && !lstContactSMS.Any(x => x.Preferred)))
             {
                 MessageBox.Show("1 preferred SMS is required.");

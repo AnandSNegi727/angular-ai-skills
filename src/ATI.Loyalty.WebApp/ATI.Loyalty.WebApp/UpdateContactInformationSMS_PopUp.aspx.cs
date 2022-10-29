@@ -484,6 +484,7 @@ namespace ATI.Loyalty.WebApp
                                         && !chkPreferred.Checked
                                         && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false)))
                     || (Convert.ToInt64(hdnPlayerSMSID.Value) <= 0
+                                        && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
                                         && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false))))
                 {
                     lblErrorMsg.Text = "1 preferred sms is required.";
@@ -585,7 +586,9 @@ namespace ATI.Loyalty.WebApp
             {
                 if (ddlStatus.SelectedValue == FOUR)
                 {
-                    ResetAll();
+                    txtNumber.Text = string.Empty;
+                    chkPreferred.Checked = false;
+                    chkOptin.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
                 }
                 else if (ddlStatus.SelectedValue == FIVE)
                 {

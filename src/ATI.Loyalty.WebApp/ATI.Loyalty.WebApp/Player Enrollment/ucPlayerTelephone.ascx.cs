@@ -435,10 +435,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                     txtTelephoneNumber.Text = string.Empty;
                 }
                 else if (ddlStatus.SelectedValue == AppConstants.FIVE)
                 {
+                    Prefered.Checked = false;
                     chkOptIn.Checked = false;
                 }
             }

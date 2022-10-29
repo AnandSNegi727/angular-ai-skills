@@ -161,6 +161,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                                     && !lstEmail.Any(x => x.Preferred))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !StatusComboBox.SelectedValue.IsIn("2")
                                     && !lstEmail.Any(x => x.Preferred)))
             {
                 MessageBox.Show("1 preferred email is required.");

@@ -401,7 +401,8 @@ namespace ATI.Loyalty.WebApp
 										&& !chkpreferred.Checked
 										&& !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false)))
 					|| (Convert.ToInt64(hdnPlayerEmailID.Value) <= 0
-										&& !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false))))
+                                        && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                                        && !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false))))
 				{
 					lblErrorMsg.Text = "1 preferred email is required.";
 					return false;
@@ -580,7 +581,9 @@ namespace ATI.Loyalty.WebApp
             {
                 if (ddlStatus.SelectedValue == FOUR)
                 {
-                    ResetAll();
+                    txtEmailAddress.Text = string.Empty;
+                    chkpreferred.Checked = false;
+                    ChkOptin.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
                 }
                 else if (ddlStatus.SelectedValue == FIVE)
                 {

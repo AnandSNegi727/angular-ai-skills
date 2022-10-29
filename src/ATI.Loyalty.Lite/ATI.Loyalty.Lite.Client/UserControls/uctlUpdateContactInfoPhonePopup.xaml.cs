@@ -139,6 +139,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                                     && !lstPlayerPhone.Any(x => x.Preferred))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !StatusComboBox.SelectedValue.IsIn("2")
                                     && !lstPlayerPhone.Any(x => x.Preferred)))
             {
                 MessageBox.Show("1 preferred phone is required.");

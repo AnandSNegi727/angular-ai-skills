@@ -392,11 +392,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                     txtEmailAddress.Text = string.Empty;
                 }
                 else if (ddlStatus.SelectedValue == AppConstants.FIVE)
                 {
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                 }
             }
         }

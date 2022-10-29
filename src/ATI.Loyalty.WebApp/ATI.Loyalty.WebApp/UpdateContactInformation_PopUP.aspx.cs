@@ -463,7 +463,8 @@ namespace ATI.Loyalty.WebApp
 										&& !chkPreferred.Checked
 										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
 					|| (Convert.ToInt64(hdnPlayerSocialID.Value) <= 0
-										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false))))
+                                        && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                                        && !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false))))
 				{
 					lblErrorMsg.Text = "1 preferred social is required.";
 					return false;
@@ -563,8 +564,10 @@ namespace ATI.Loyalty.WebApp
 			{
 				if (ddlStatus.SelectedValue == FOUR)
 				{
-					ResetAll();
-				}
+                    txtAccountIdentifier.Text = string.Empty;
+                    chkPreferred.Checked = false;
+                    chkOptIn.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
+                }
 				else if (ddlStatus.SelectedValue == FIVE)
 				{
 					chkOptIn.Checked = false;
