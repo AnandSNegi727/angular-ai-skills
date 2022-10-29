@@ -5,10 +5,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:igEditors="http://infragistics.com/Editors"
              mc:Ignorable="d" 
-              Height="131" d:DesignHeight="500"  d:DesignWidth="500" Width="500" Loaded="UctlPlayerTelephone_OnLoaded" Unloaded="UctlPlayerTelephone_OnUnloaded">
+              Height="166" d:DesignHeight="500"  d:DesignWidth="500" Width="500" Loaded="UctlPlayerTelephone_OnLoaded" Unloaded="UctlPlayerTelephone_OnUnloaded">
     <Grid>
-        <Border Name="DialogPanel" Height="131" Width="auto" VerticalAlignment="Top" BorderThickness="0,0,0,0" Grid.Row="0" Background="#FFD0D0D0">
-            <StackPanel Width="500" Height="131" Margin="0,0,-2,0">
+        <Border Name="DialogPanel" Height="166" Width="auto" VerticalAlignment="Top" BorderThickness="0,0,0,0" Grid.Row="0" Background="#FFD0D0D0">
+            <StackPanel Width="500" Height="166" Margin="0,0,-2,0">
                 <StackPanel Height="30">
                     <Label x:Name="labelHeader" FontWeight="Bold" FontSize="15px" Content="Telephone" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                 </StackPanel>
@@ -39,12 +39,12 @@
                         </StackPanel>
                         <Label Name="labelType" Grid.Row="1" Grid.Column="0" Content="Type" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
                         <Label Name="labelTelephoneNumber" Grid.Row="2" Grid.Column="0" Content="Telephone Number"  HorizontalAlignment="Right" VerticalAlignment="Center" ></Label>
-                        <Label Name="labelStatus" Grid.Row="3" Grid.Column="0" Content="Status"  HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Hidden"></Label>
+                        <Label Name="labelStatus" Grid.Row="3" Grid.Column="0" Content="Status"  HorizontalAlignment="Right" VerticalAlignment="Center" ></Label>
 
 
                         <ComboBox Name="TypeComboBox" Grid.Row="1" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" Background="White" VerticalAlignment="Center" ></ComboBox>
                         <TextBox Name="txtTelephoneNumber" Grid.Row="2" Grid.Column="1" MaxLength="15" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" LostFocus="txtTelephoneNumber_LostFocus"></TextBox>
-                        <ComboBox Name="StatusComboBox" Grid.Row="3" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="White" Visibility="Hidden" SelectionChanged="StatusComboBox_SelectionChanged"></ComboBox>
+                        <ComboBox Name="StatusComboBox" Grid.Row="3" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="White" SelectionChanged="StatusComboBox_SelectionChanged"></ComboBox>
                         <Label x:Name="lblhidnvalue" Visibility="Hidden"></Label>
                         <Label x:Name="labelDelete" Grid.Row="0" Grid.Column="3" FontSize="10px" FontWeight="Bold" Height="22" Width="80" Content="Delete" Visibility="Collapsed" HorizontalAlignment="Left" MouseLeftButtonDown="labelDelete_MouseLeftButtonDown" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="Black" Foreground="White"  HorizontalContentAlignment="Center"  />
                         <Label Name="lblTypeRequired" Grid.Row="1" Grid.Column="2" Content="Required" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>

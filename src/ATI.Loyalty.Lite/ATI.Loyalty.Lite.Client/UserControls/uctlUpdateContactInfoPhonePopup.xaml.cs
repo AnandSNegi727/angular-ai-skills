@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -124,6 +125,24 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     MessageBox.Show("Preferred is required, if globalpreference is selected.");
                     retVal = false;
                 }
+            }
+
+            if (StatusComboBox.SelectedValue.IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                MessageBox.Show($"{StatusComboBox.Text} Phone status cannot be preferred.");
+                retVal = false;
+            }
+
+            var lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
+
+            if ((StatusComboBox.SelectedValue.IsIn("2")
+                                    && !chkPreferred.IsChecked.GetValueOrDefault(false)
+                                    && !lstPlayerPhone.Any(x => x.Preferred))
+                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !lstPlayerPhone.Any(x => x.Preferred)))
+            {
+                MessageBox.Show("1 preferred phone is required.");
+                retVal = false;
             }
 
             bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _phone.ID, PhoneTypeComboBox.Text);

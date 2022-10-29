@@ -462,8 +462,8 @@ namespace ATI.Loyalty.WebApp
 				if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
 										&& !chkPreferred.Checked
 										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
-					|| (Convert.ToInt64(hdnPlayerSocialID.Value) <= 0)
-										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
+					|| (Convert.ToInt64(hdnPlayerSocialID.Value) <= 0
+										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false))))
 				{
 					lblErrorMsg.Text = "1 preferred social is required.";
 					return false;

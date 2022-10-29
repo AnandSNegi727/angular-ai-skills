@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -125,6 +126,24 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     MessageBox.Show("Preferred is required, if globalpreference is selected.");
                     retVal = false;
                 }
+            }
+
+            if (StatusComboBox.SelectedValue.IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                MessageBox.Show($"{StatusComboBox.Text} SMS status cannot be preferred.");
+                retVal = false;
+            }
+
+            var lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).ToList();
+
+            if ((StatusComboBox.SelectedValue.IsIn("2")
+                    && !chkPreferred.IsChecked.GetValueOrDefault(false)
+                    && !lstContactSMS.Any(x => x.Preferred))
+                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !lstContactSMS.Any(x => x.Preferred)))
+            {
+                MessageBox.Show("1 preferred SMS is required.");
+                retVal = false;
             }
 
             bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _sms.PlayerSMSID, SMSTypeComboBox.Text);
@@ -272,7 +291,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             break;
                         default:
                             {
-                                chkOptin.IsChecked = false;
+                                chkOptin.IsChecked = chkOptin.IsChecked;
                             }
                             break;
                     }
@@ -319,7 +338,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         private void ResetAll()
         {
-            SMSTypeComboBox.SelectedIndex = 0;
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtSMSNumber.Text = string.Empty;

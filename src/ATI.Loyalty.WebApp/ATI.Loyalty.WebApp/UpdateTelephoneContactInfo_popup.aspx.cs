@@ -207,6 +207,7 @@ namespace ATI.Loyalty.WebApp
                 lblPlayerPhoneMessage.Text = GlobalConstants.PlayerPreferredRequired;
                 return;
             }
+
             if (drpTelephoneStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPrefered.Checked || ChkOptin.Checked))
             {
                 lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} Telephone status cannot be preferred.";
@@ -218,8 +219,8 @@ namespace ATI.Loyalty.WebApp
             if ((drpTelephoneStatus.SelectedValue.IsIn(AppConstants.TWO) 
                                     && !chkPrefered.Checked
                                     && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false)))
-                || (Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0)
-                                    && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false)))
+                || (Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0
+                                    && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false))))
             {
                 lblPlayerPhoneMessage.Text = "1 preferred telephone is required.";
                 return;

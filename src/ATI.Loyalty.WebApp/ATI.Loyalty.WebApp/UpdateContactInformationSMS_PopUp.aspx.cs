@@ -478,13 +478,13 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 }
 
-                var lstContactSocial = (List<ContactSocial>)Session["CISmsList"];
+                var lstSMS = (List<ContactSMS>)Session["CISmsList"];
 
                 if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
                                         && !chkPreferred.Checked
-                                        && !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
-                    || (Convert.ToInt64(hdnPlayerSMSID.Value) <= 0)
-                                        && !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
+                                        && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false)))
+                    || (Convert.ToInt64(hdnPlayerSMSID.Value) <= 0
+                                        && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false))))
                 {
                     lblErrorMsg.Text = "1 preferred sms is required.";
                     return false;

@@ -395,13 +395,13 @@ namespace ATI.Loyalty.WebApp
 					return false;
 				}
 
-				var lstContactSocial = (List<ContactSocial>)Session[CIEmailList];
+				var lstEmail = (List<PlayerEmail>)Session[CIEmailList];
 
-				if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
 										&& !chkpreferred.Checked
-										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
-					|| (Convert.ToInt64(hdnPlayerEmailID.Value) <= 0)
-										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
+										&& !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false)))
+					|| (Convert.ToInt64(hdnPlayerEmailID.Value) <= 0
+										&& !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false))))
 				{
 					lblErrorMsg.Text = "1 preferred email is required.";
 					return false;
