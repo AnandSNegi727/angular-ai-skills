@@ -13,6 +13,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -471,6 +472,23 @@ namespace ATI.Loyalty.WebApp
                     lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
                     return false;
                 }
+                if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPreferred.Checked || chkOptin.Checked))
+                {
+                    lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} sms account status cannot be preferred.";
+                    return false;
+                }
+
+                var lstContactSocial = (List<ContactSocial>)Session["CISmsList"];
+
+                if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                                        && !chkPreferred.Checked
+                                        && !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
+                    || (Convert.ToInt64(hdnPlayerSMSID.Value) <= 0)
+                                        && !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
+                {
+                    lblErrorMsg.Text = "1 preferred sms is required.";
+                    return false;
+                }
             }
             catch (Exception ex)
             {
@@ -568,7 +586,6 @@ namespace ATI.Loyalty.WebApp
                 if (ddlStatus.SelectedValue == FOUR)
                 {
                     ResetAll();
-                    ddlSMSType.SelectedIndex = 0;
                 }
                 else if (ddlStatus.SelectedValue == FIVE)
                 {

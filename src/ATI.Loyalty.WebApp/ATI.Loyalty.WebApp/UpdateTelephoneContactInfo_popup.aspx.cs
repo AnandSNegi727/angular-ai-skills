@@ -16,6 +16,7 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -143,7 +144,6 @@ namespace ATI.Loyalty.WebApp
         protected void ResetAll()
         {
             txtTelephoneNumber.Text = string.Empty;
-            //drpTelephoneStatus.SelectedValue = "1";
             chkPreference.Checked = false;
             chkPrefered.Checked = false;
             ChkOptin.Checked = OtherCriterias != null? OtherCriterias.DefaultOptIn:false;
@@ -205,6 +205,23 @@ namespace ATI.Loyalty.WebApp
             if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0 && !chkPrefered.Checked)
             {
                 lblPlayerPhoneMessage.Text = GlobalConstants.PlayerPreferredRequired;
+                return;
+            }
+            if (drpTelephoneStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPrefered.Checked || ChkOptin.Checked))
+            {
+                lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} Telephone status cannot be preferred.";
+                return;
+            }
+
+            var telephonesList = (List<PlayerPhone>)Session["CIPhoneList"];
+
+            if ((drpTelephoneStatus.SelectedValue.IsIn(AppConstants.TWO) 
+                                    && !chkPrefered.Checked
+                                    && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false)))
+                || (Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0)
+                                    && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false)))
+            {
+                lblPlayerPhoneMessage.Text = "1 preferred telephone is required.";
                 return;
             }
 
@@ -575,7 +592,6 @@ namespace ATI.Loyalty.WebApp
                 if(drpTelephoneStatus.SelectedValue == FOUR)
                 {
                     ResetAll();
-                    drpPlayerPhoneType.SelectedIndex = 0;
                 }
                 else if (drpTelephoneStatus.SelectedValue == FIVE)
                 {
