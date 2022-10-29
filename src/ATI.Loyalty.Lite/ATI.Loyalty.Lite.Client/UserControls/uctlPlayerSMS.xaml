@@ -34,7 +34,7 @@
                             <ColumnDefinition Width="150"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" Name="stkOptPreferred" Grid.Row="0" Grid.Column="2">
-                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" Click="chkOptin_Click" ></CheckBox>
+                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" ></CheckBox>
                             <RadioButton Name="Preferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" PreviewMouseDown="Preferred_PreviewMouseDown" GroupName="optionSet5" Content="Preferred" ></RadioButton>
                             <RadioButton GroupName="optionSet5" x:Name="rbEmpty" Visibility="Collapsed" />
                             

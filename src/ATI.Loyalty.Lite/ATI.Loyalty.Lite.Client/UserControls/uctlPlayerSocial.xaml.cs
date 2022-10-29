@@ -384,11 +384,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             //((uctlEnrollPlayer)((Grid)this.Parent).Parent).DeleteControls(Tag, 0, 0);
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
             if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)

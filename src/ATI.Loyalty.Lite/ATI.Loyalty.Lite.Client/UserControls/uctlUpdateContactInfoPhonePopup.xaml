@@ -42,8 +42,8 @@
                             <TextBox Name="txtPhoneNumber" Grid.Row="1" Grid.Column="1" MaxLength="15" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="NumericOnly" LostFocus="txtPhoneNumber_LostFocus"></TextBox>
                             <ComboBox Name="StatusComboBox" Grid.Row="2" Grid.Column="1" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" DropDownClosed="StatusComboBox_DropDownClosed" SelectionChanged="StatusComboBox_SelectionChanged"></ComboBox>
                             <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
-                                <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold" Click="chkOptin_Click"></CheckBox>
-                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold" Click="chkPreferred_Click"></CheckBox>
+                                <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold"></CheckBox>
+                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold"></CheckBox>
                                 <CheckBox Name="chkGlobalPreference" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="GlobalPreference" FontWeight="Bold"></CheckBox>
 
                             </StackPanel>

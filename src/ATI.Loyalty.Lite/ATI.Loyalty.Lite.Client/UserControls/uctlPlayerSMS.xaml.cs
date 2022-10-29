@@ -397,10 +397,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            
-        }
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
             if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)

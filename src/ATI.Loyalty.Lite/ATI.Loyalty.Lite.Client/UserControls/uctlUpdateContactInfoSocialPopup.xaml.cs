@@ -231,30 +231,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
-        private void chkPreferred_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
             if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)

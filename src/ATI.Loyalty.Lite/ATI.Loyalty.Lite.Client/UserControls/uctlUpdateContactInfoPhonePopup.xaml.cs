@@ -286,30 +286,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return reg.IsMatch(str);
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
-        private void chkPreferred_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
             if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
@@ -347,7 +323,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             break;
                         default:
                             {
-                                chkOptin.IsChecked = false;
+                                chkOptin.IsChecked = chkOptin.IsChecked;
                             }
                             break;
                     }
@@ -394,7 +370,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         private void ResetAll()
         {
-            PhoneTypeComboBox.SelectedIndex = 0;
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtPhoneNumber.Text = string.Empty;
