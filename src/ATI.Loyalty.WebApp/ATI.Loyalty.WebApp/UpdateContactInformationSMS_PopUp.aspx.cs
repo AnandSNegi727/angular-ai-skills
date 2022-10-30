@@ -467,11 +467,6 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 }
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSMSID.Value) <= 0 && !chkPreferred.Checked)
-                {
-                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                    return false;
-                }
                 if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPreferred.Checked || chkOptin.Checked))
                 {
                     lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} sms account status cannot be preferred.";
@@ -555,26 +550,6 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     result = lstPlayerAddressCI.Where(x => x.Type == smsType).Count() < 1;
-                }
-            }
-            return result;
-        }
-
-
-        /// <summary>
-        /// Check whether preferred required
-        /// </summary>
-        /// <param name="playerSmsId"></param>
-        /// <returns></returns>
-        private bool IsPreferredRequired(long playerSmsId)
-        {
-            bool result = true;
-            var lstContactSMS = (List<ContactSMS>)Session["CISmsList"];
-            if (playerSmsId > 0 && lstContactSMS != null && lstContactSMS.Count > 0)
-            {                 
-                if (lstContactSMS.Any(x => x.PlayerSMSID == playerSmsId))
-                {
-                    result = false;
                 }
             }
             return result;

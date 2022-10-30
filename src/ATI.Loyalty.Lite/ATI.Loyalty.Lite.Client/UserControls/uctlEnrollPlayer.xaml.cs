@@ -1433,8 +1433,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 var emails = stkpnlEmailAddress.Children
                                         .OfType<uctlPlayerEmail>()
-                                        .Where(x => !x.StatusComboBox.SelectedValue.IsIn("-1")
-                                                    || !x.StatusComboBox.SelectedValue.IsIn("-1")
+                                        .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1","0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
                                                     || !string.IsNullOrEmpty(x.txtEmailAddress.Text))
                                         .ToList();
                 
@@ -1443,9 +1443,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (emails.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
                         message += ",More than 1 email cannot be preferred.";
 
-                    var validEmailsStatusList = emails.Where(x => x.StatusComboBox.SelectedValue.IsIn("2"));
+                    var validEmailsStatusList = emails.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
 
-                    if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))
+                    if ((validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode == EditMode
@@ -1460,19 +1460,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 var sms = stkpnlSMS.Children
                                 .OfType<uctlPlayerSMS>()
-                                .Where(x => !x.StatusComboBox.SelectedValue.IsIn("-1")
-                                            || !x.StatusComboBox.SelectedValue.IsIn("-1")
-                                            || !string.IsNullOrEmpty(x.txtAccount.Text))
+                                .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !string.IsNullOrEmpty(x.txtAccount.Text))
                                 .ToList();
-                
+
                 if (sms.Any())
                 {
                     if (sms.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
                         message += ",More than 1 sms cannot be preferred.";
 
-                    var validSMSStatusList = sms.Where(x => x.StatusComboBox.SelectedValue.IsIn("2"));
+                    var validSMSStatusList = sms.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
 
-                    if (validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))
+                    if ((validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode == EditMode
@@ -1487,19 +1487,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 var socials = stkpnlSocialNetwork.Children
                                             .OfType<uctlPlayerSocial>()
-                                            .Where(x => !x.StatusComboBox.SelectedValue.IsIn("-1")
-                                                        || !x.StatusComboBox.SelectedValue.IsIn("-1")
-                                                        || !string.IsNullOrEmpty(x.txtAccount.Text))
+                                            .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !string.IsNullOrEmpty(x.txtAccount.Text))
                                             .ToList();
-                
+
                 if (socials.Any())
                 {
                     if (socials.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
                         message += ",More than 1 social cannot be preferred.";
 
-                    var validSocialStatusList = socials.Where(x => x.StatusComboBox.SelectedValue.IsIn("2"));
+                    var validSocialStatusList = socials.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
 
-                    if (validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))
+                    if ((validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode == EditMode
@@ -1514,18 +1514,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 var telephones = stkpnlTelephone.Children
                                             .OfType<uctlPlayerTelephone>()
-                                            .Where(x => !x.StatusComboBox.SelectedValue.IsIn("-1")
-                                                        || !x.StatusComboBox.SelectedValue.IsIn("-1")
-                                                        || !string.IsNullOrEmpty(x.txtTelephoneNumber.Text))
+                                            .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !string.IsNullOrEmpty(x.txtTelephoneNumber.Text))
                                             .ToList();
                 if (telephones.Any())
                 {
                     if (telephones.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
                         message += ",More than 1 telephone cannot be preferred.";
 
-                    var validTelephoneStatusList = telephones.Where(x => x.StatusComboBox.SelectedValue.IsIn("2"));
+                    var validTelephoneStatusList = telephones.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
 
-                    if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))
+                    if ((validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode == EditMode

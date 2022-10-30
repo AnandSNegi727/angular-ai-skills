@@ -202,12 +202,6 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
 
-            if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0 && !chkPrefered.Checked)
-            {
-                lblPlayerPhoneMessage.Text = GlobalConstants.PlayerPreferredRequired;
-                return;
-            }
-
             if (drpTelephoneStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPrefered.Checked || ChkOptin.Checked))
             {
                 lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} Telephone status cannot be preferred.";
@@ -562,26 +556,6 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     result = lstPlayerAddressCI.Where(x => x.PhoneTypeDesc == phoneType).Count() < 1;
-                }
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// Check whether preferred required
-        /// </summary>
-        /// <param name="playerPhoneId"></param>
-        /// <returns></returns>
-        private bool IsPreferredRequired(long playerPhoneId)
-        {
-            bool result = true;
-            var lstPlayerPhone = (List<PlayerPhone>)Session["CIPhoneList"];
-            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0)
-            {
-                lstPlayerPhone = lstPlayerPhone.Where(x => x.Preferred.GetValueOrDefault(false)).ToList();
-                if (lstPlayerPhone.Count > 0 && (playerPhoneId == 0 || lstPlayerPhone[0].ID != playerPhoneId))
-                {
-                    result = false;
                 }
             }
             return result;

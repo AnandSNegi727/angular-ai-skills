@@ -128,7 +128,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            if (StatusComboBox.SelectedValue.IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
                 MessageBox.Show($"{StatusComboBox.Text} SMS status cannot be preferred.");
                 retVal = false;
@@ -136,11 +136,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             var lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).ToList();
 
-            if ((StatusComboBox.SelectedValue.IsIn("2")
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                     && !lstContactSMS.Any(x => x.Preferred))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
-                                    && !StatusComboBox.SelectedValue.IsIn("2")
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstContactSMS.Any(x => x.Preferred)))
             {
                 MessageBox.Show("1 preferred SMS is required.");

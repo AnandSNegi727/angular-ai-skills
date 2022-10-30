@@ -377,12 +377,6 @@ namespace ATI.Loyalty.WebApp
 				if(ddlStatus.SelectedValue == "0" && FormValidator.IsDropdownSelectedMail(ddlStatus, lblErrorMsg, "Email Status"))
                     return false;
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerEmailID.Value) <= 0 && !chkpreferred.Checked)
-                {
-                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                    return false;
-                }
-
 				bool result = ValidateType(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(hdnPlayerEmailID.Value), ddlEmailType.SelectedItem.Text);
 				if (!result)
 				{
@@ -553,26 +547,6 @@ namespace ATI.Loyalty.WebApp
 				}
 			}
 			return result;
-		}
-
-		/// <summary>
-		/// Check whether preferred required
-		/// </summary>
-		/// <param name="playerEmailId"></param>
-		/// <returns></returns>
-		private bool IsPreferredRequired(long playerEmailId)
-		{
-			bool result = true;
-			var lstPlayerEmail = (List<PlayerEmail>)Session[CIEmailList];
-			if (playerEmailId > 0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
-			{
-				if (lstPlayerEmail.Any(x => x.ID == playerEmailId))
-				{
-					result = false;
-				}
-			}
-			return result;
-
 		}
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)

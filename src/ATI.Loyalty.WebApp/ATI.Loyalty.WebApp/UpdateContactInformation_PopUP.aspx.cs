@@ -439,12 +439,7 @@ namespace ATI.Loyalty.WebApp
 					return false;
 				if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
 					return false;
-				if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSocialID.Value) <= 0 && !chkPreferred.Checked)
-				{
-					lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-					return false;
-				}
-
+				
 				bool result = ValidateType(Convert.ToInt64(Session[PLAYERID]), Convert.ToInt64(hdnPlayerSocialID.Value), ddlSocialType.SelectedItem.Text);
 				if (!result)
 				{
@@ -533,26 +528,6 @@ namespace ATI.Loyalty.WebApp
 				else
 				{
 					result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() < 1;
-				}
-			}
-			return result;
-		}
-
-
-		/// <summary>
-		/// Check whether preferred required
-		/// </summary>
-		/// <param name="playerSocialId"></param>
-		/// <returns></returns>
-		private bool IsPreferredRequired(long playerSocialId)
-		{
-			bool result = true;
-			var lstContactSocial = (List<ContactSocial>)Session[CI_SOCIAL_LIST];
-			if (playerSocialId > 0 && lstContactSocial != null && lstContactSocial.Count > 0)
-			{
-				if (lstContactSocial.Any(x => x.PlayerSocialID == playerSocialId))
-				{
-					result = false;
 				}
 			}
 			return result;

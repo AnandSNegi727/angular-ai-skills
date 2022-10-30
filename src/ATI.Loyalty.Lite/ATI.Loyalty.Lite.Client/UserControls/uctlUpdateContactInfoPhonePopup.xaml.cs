@@ -127,7 +127,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            if (StatusComboBox.SelectedValue.IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
                 MessageBox.Show($"{StatusComboBox.Text} Phone status cannot be preferred.");
                 retVal = false;
@@ -135,11 +135,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             var lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
 
-            if ((StatusComboBox.SelectedValue.IsIn("2")
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                                     && !lstPlayerPhone.Any(x => x.Preferred))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
-                                    && !StatusComboBox.SelectedValue.IsIn("2")
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstPlayerPhone.Any(x => x.Preferred)))
             {
                 MessageBox.Show("1 preferred phone is required.");

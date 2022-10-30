@@ -182,7 +182,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            if (StatusComboBox.SelectedItem != null && StatusComboBox.SelectedValue.IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
                 sb.Append(string.Format("{0}", $",{StatusComboBox.Text} Telephone status cannot be preferred."));
             }

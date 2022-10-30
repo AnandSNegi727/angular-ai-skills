@@ -149,7 +149,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            if (StatusComboBox.SelectedValue.IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
                 MessageBox.Show($"{StatusComboBox.Text} Email status cannot be preferred.");
                 retVal = false;
@@ -157,11 +157,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             var lstEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).ToList();
 
-            if ((StatusComboBox.SelectedValue.IsIn("2")
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
                                     && !lstEmail.Any(x => x.Preferred))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
-                                    && !StatusComboBox.SelectedValue.IsIn("2")
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstEmail.Any(x => x.Preferred)))
             {
                 MessageBox.Show("1 preferred email is required.");
