@@ -4808,8 +4808,6 @@ namespace ATI.Loyalty.WebApp
         {
             string message = string.Empty;
             string ssn = txtSSN.Text == ssnMaskedValue ? string.Empty : txtSSN.Text;
-            string SSNPattern = @"^(\d{3}\-?\d{2}\-?\d{4})$";
-            Regex regex = new Regex(SSNPattern);
 
             txtSSN.CssClass = txtSSN.CssClass.Replace("ValidationError", "");
 
@@ -4819,7 +4817,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
@@ -4839,7 +4837,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
@@ -4849,7 +4847,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateSSN", ENROLLNEWPLAYER, ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return message;
         }
