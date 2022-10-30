@@ -35,8 +35,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bindEmail(null, _email.EmailTypeID);
                 EmailTypeComboBox.SelectedValue = _email.EmailTypeID;
                 txtEmailAddress.Text = _email.EmailAddress;
-                StatusComboBox.SelectedValue = _email.ContactStatusTypeID; 
-                chkBad.IsChecked = _email.BadEmail;
+                StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_email.ContactStatusTypeID));
                 chkOptin.IsChecked = _email.OptIn;
                 chkPreferred.IsChecked = _email.Preferred;
                 chkGlobalPreference.IsChecked = _email.GlobalPrefrence;
@@ -78,6 +77,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _email.AuthorizerID = null;
             _email.TransactionDate = DateTime.Now;
             _email.Active = true;
+            _email.BadEmail = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
 
             if (validate())
             {
@@ -116,33 +116,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
-            else if (txtEmailAddress.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4"))
+            else if (txtEmailAddress.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "4"))
             {
                 MessageBox.Show("Email Address Required");
                 retVal = false;
             }
-            else if (!string.IsNullOrEmpty(txtEmailAddress.Text) && !System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, @"^\w+([-+.']\w+)*@([\w\-]+)((\.(\w){2,3})+)$"))
+            else if ((!string.IsNullOrEmpty(txtEmailAddress.Text) || StatusComboBox.SelectedValue.ToString() != "4") && !System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, @"^\w+([-+.']\w+)*@([\w\-]+)((\.(\w){2,3})+)$"))
             {
                 MessageBox.Show("Please Enter valid Email Address");
                 retVal = false;
             }
-            else if (StatusComboBox.SelectedIndex == -1)
+            else if (StatusComboBox.SelectedIndex == -1 || StatusComboBox.SelectedValue.ToString() == "0")
             {
                 MessageBox.Show("Status required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_email.ID))
+            if (IsPreferredRequired(_email.ID)
+                && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
-                if (!Convert.ToBoolean(chkPreferred.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
-                    retVal = false;
-                }
-                else if (!Convert.ToBoolean(chkOptin.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerOptInRequired);
-                    retVal = false;
-                }
+                MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
+                retVal = false;
             }
 
             if (Convert.ToBoolean(chkGlobalPreference.IsChecked))
@@ -163,23 +157,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
            
             return retVal;
         }
+
         private void bindEmail(long? propertyId = null, long? emailTypeId = null)
         {
-           // var item = clientmanager.GetEmailTypeList();
+            // var item = clientmanager.GetEmailTypeList();
             //item.add()
             var ds = clientmanager.GetEmailTypeList(propertyId, emailTypeId);
-             if (ds != null && ds.Count > 0)
-             {
-                 EmailTypeComboBox.ItemsSource = ds;
-                 EmailTypeComboBox.DisplayMemberPath = "EmailTypeName";
-                 EmailTypeComboBox.SelectedValuePath = "EmailTypeID";
-             }
+            if (ds != null && ds.Count > 0)
+            {
+                EmailTypeComboBox.ItemsSource = ds;
+                EmailTypeComboBox.DisplayMemberPath = "EmailTypeName";
+                EmailTypeComboBox.SelectedValuePath = "EmailTypeID";
+                EmailTypeComboBox.SelectedIndex = 0;
+            }
         }
+
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientmanager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientmanager.GetContactTypeStatus().OrderBy(x=> x.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -193,6 +191,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
         }
+
         public static void SetAction(string action, PlayerEmail email = null)
         {
             Action = action;
@@ -241,11 +240,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void chkOptin_Click(object sender, RoutedEventArgs e)
         {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
             {
-                StatusComboBox.SelectedValue = "3";
+                StatusComboBox.SelectedValue = "0";
             }
-            if (chkOptin.IsChecked == true)
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = "2";
+            }
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = "0";
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
             {
                 StatusComboBox.SelectedValue = "2";
             }
@@ -253,14 +264,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
             {
                 chkOptin.IsChecked = false;
-            }
-
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
-            {
-                chkOptin.IsChecked = true;
             }
         }
 
@@ -270,13 +276,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (!string.IsNullOrEmpty(txtEmailAddress.Text) && System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, regexEmail))
             {
-                StatusComboBox.Text = "Yes";
-                chkOptin.IsChecked = true;
-            }
-            else
-            {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
+                switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                {
+                    case 2:
+                        {
+                            StatusComboBox.SelectedValue = 2;
+                            chkOptin.IsChecked = true;
+                        }
+                        break;
+                    case 4:
+                        {
+                            StatusComboBox.SelectedValue = 0;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    case 5:
+                        {
+                            StatusComboBox.SelectedValue = 5;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    default:
+                        {
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                }
             }
 
         }
@@ -290,15 +315,39 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerEmailId)
         {
             bool result = true;
-            List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
-            if (playerEmailId > 0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+            List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(x => x.Preferred).ToList();
+            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0 && (playerEmailId > 0 || lstPlayerEmail[0].ID != playerEmailId))
             {
-                if (lstPlayerEmail.Any(x => x.ID == playerEmailId))
-                {
-                    result = false;
-                }
-            }         
+                result = false;
+            }
             return result;
+        }
+
+        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (StatusComboBox.SelectedItem != null)
+            {
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    ResetAll();
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Resets all.
+        /// </summary>
+        private void ResetAll()
+        {
+            EmailTypeComboBox.SelectedIndex = 0;
+            chkOptin.IsChecked = false;
+            chkPreferred.IsChecked = false;
+            txtEmailAddress.Text = string.Empty;
         }
     }
 }

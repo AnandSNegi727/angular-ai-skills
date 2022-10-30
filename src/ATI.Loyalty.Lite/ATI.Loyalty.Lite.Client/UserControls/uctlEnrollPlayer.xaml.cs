@@ -1825,10 +1825,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (PlayerPossibleDuplicateAccount.Visibility == Visibility.Visible)
                 {
                     DialogPanel.IsEnabled = false;
+                    DialogPanel.Visibility = Visibility.Collapsed;
                 }
                 else
                 {
                     DialogPanel.IsEnabled = true;
+                    DialogPanel.Visibility = Visibility.Visible;
                 }
             }
             catch (Exception ex)

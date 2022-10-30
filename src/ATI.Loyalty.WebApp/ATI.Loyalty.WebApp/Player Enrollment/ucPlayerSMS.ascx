@@ -30,7 +30,7 @@
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label ID="lblStatus" runat="server" Text="Status"></asp:Label>
-                    <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm searchable">
+                    <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
                     </asp:DropDownList>
                 </div>
             </div>
@@ -58,40 +58,52 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
+            $('#<%=txtSMS.ClientID%>').val("");
         }
-
-        if (selectedStatus == 2) {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+        else if (selectedStatus == 5) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
         }
     });
 
     $('#<%= chkOptIn.ClientID %>').click(function () {
 
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
-            $('#<%=ddlStatus.ClientID %>').val(3)
-        }
 
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPreferred.ClientID%>').prop('checked') == false) {
+            $('#<%=ddlStatus.ClientID %>').val(0)
+        }
+        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPreferred.ClientID%>').prop('checked') == true) {
             $('#<%=ddlStatus.ClientID %>').val(2);
         }
     });
 
     $('#<%=txtSMS.ClientID %>').change(function () {
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         var SMSText = $('#<%=txtSMS.ClientID%>').val();
         if ($.trim(SMSText).length == 0) {
             return false;
         }
         if (validatePhone(SMSText)) {
-            $('#<%=ddlStatus.ClientID%>').val("1");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if (selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {
-            $('#<%=ddlStatus.ClientID%>').val("2");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }
     });

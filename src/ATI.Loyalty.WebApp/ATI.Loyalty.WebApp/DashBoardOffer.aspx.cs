@@ -164,6 +164,8 @@ namespace ATI.Loyalty.WebApp
         private const string PROMO_CURRENCY_SYMBOL = "PromoCurrencySymbol";
         private const string NON_PROMO_CURRENCY_SYMBOL = "NonPromoCurrencySymbol";
 
+        private const int DEFAULTTOPRECORDS = 1000;
+
         /// <summary>
         /// The object offer
         /// </summary>
@@ -331,6 +333,12 @@ namespace ATI.Loyalty.WebApp
             {
                 ViewState[BUCKET_VIEWS] = value;
             }
+        }
+
+        private List<MasterOffer> MasterOfferStore
+        {
+            get => (ViewState["MasterOffer"] != null) ? (List<MasterOffer>)ViewState["MasterOffer"] : new List<MasterOffer>();
+            set => ViewState["MasterOffer"] = value;
         }
 
         private DataTable dtChildPlayerOffer
@@ -629,7 +637,7 @@ namespace ATI.Loyalty.WebApp
         /// Binds the grid.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
-        private DataSet BindPlayerOffers(long playerId, int skip = 0, int top = 1000, DateTime? validFrom = null, DateTime? validTo = null)
+        private DataSet BindPlayerOffers(long playerId, int skip = 0, int top = DEFAULTTOPRECORDS, DateTime? validFrom = null, DateTime? validTo = null)
         {
 
             DataSet dsOffer = new DataSet();
@@ -795,14 +803,14 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void BindNotAssignedOffer(int skip = 0, bool skipDataCall = false, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null, string propertyIds = null)
+        private void BindNotAssignedOffer(int skip = 0, bool skipDataCall = false, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null, string propertyIds = null, bool isPageChanged = false, int top = DEFAULTTOPRECORDS)
         {
 
             List<MasterOffer> lstMasterOffer = new List<MasterOffer>();
 
             if (!skipDataCall)
             {
-                lstMasterOffer = BindNotAssigned(playerId, skip, offerName: offerName, validFrom: validFrom, validTo: validTo, propertyIds: propertyIds);
+                lstMasterOffer = BindNotAssigned(playerId, skip, offerName: offerName, validFrom: validFrom, validTo: validTo, propertyIds: propertyIds, isPageChanged: isPageChanged, top: top);
             }
             this.grdNewOffers.Columns[7].Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
             grdNewOffers.DataSource = null;
@@ -814,7 +822,7 @@ namespace ATI.Loyalty.WebApp
         /// Binds the not assigned.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
-        private List<MasterOffer> BindNotAssigned(long playerId, int skip = 0, int top = 1000, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null, string propertyIds = null)
+        private List<MasterOffer> BindNotAssigned(long playerId, int skip = 0, int top = DEFAULTTOPRECORDS, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null, string propertyIds = null, bool isPageChanged = false)
         {
 
             List<MasterOffer> lstMasterOffer = new List<MasterOffer>();
@@ -824,6 +832,14 @@ namespace ATI.Loyalty.WebApp
                 bool? isPrivate = null;
                 if (Session[DEFAULT_PROP] != null)
                     defaultPropertyID = Convert.ToInt64(Session[DEFAULT_PROP]);
+                
+                if (isPageChanged && MasterOfferStore.Count > 0 && top <= MasterOfferStore.Count)
+                {
+                    return MasterOfferStore;
+                }
+
+                skip = isPageChanged ? MasterOfferStore.Count : skip;
+                top = isPageChanged & top > MasterOfferStore.Count ? top - MasterOfferStore.Count : top;
 
                 if (objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER)
                     if (ddlIsPrivate.SelectedIndex == 0)
@@ -842,6 +858,20 @@ namespace ATI.Loyalty.WebApp
                         offer.AmountStr = GetFormatedBalance(offer.OfferTypeName, offer.Amount);
                     }
                 }
+                if (isPageChanged && lstMasterOffer != null && lstMasterOffer.Any())
+                {
+                    MasterOfferStore.AddRange(lstMasterOffer.Where(x => MasterOfferStore.FirstOrDefault(y => y.OfferMasterId == x.OfferMasterId) == null).ToList());
+                }
+                else if (lstMasterOffer != null && lstMasterOffer.Any())
+                {
+                    MasterOfferStore = new List<MasterOffer>(lstMasterOffer);
+                }
+                else if (!isPageChanged && (lstMasterOffer == null || !lstMasterOffer.Any()))
+                {
+                    MasterOfferStore = new List<MasterOffer>();
+                }
+
+                lstMasterOffer = MasterOfferStore;
             }
             catch (Exception ex)
             {
@@ -898,6 +928,8 @@ namespace ATI.Loyalty.WebApp
                 pnlOffer.Visible = true;
                 pnlPlayerOffer.Visible = false;
                 BindProperties(lstProperty);
+                MasterOfferStore = new List<MasterOffer>();
+                grdNewOffers.PageIndex = 0;
                 BindNotAssignedOffer();
             }
         }
@@ -1161,6 +1193,7 @@ namespace ATI.Loyalty.WebApp
             Session["PlayerOffer"] = null;
             ClearOfferFiler();
             BindGrid();
+            MasterOfferStore = new List<MasterOffer>();
         }
 
         /// <summary>
@@ -2002,9 +2035,10 @@ namespace ATI.Loyalty.WebApp
 
         protected void grdNewOffers_PageIndexChanged(object sender, EventArgs e)
         {
-
             grdNewOffers.SelectedIndex = -1;
-            btnSearch_Click(null, null);
+            int topRecords;
+            topRecords = GetTopRecordCount();
+            BindNotAssignedByTopRecord(top: topRecords, isPageChanged: true);
         }
 
         protected void grdNewOffers_PageIndexChanging(object sender, GridViewPageEventArgs e)
@@ -2411,55 +2445,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
-            var allListItems = lstProperty.Items.Cast<ListItem>();
-            var selectedProperty = allListItems.Where(item => item.Selected).Select(y => Convert.ToInt64(y.Value)).ToList();
-
-            string propIds = selectedProperty.Count > 0 ? string.Join(",", selectedProperty) : string.Join(",", allListItems.Select(y => Convert.ToInt64(y.Value)).ToList());
-
-            DateTime? validFrom = null, validTo = null;
-            string DATE_FORMAT = GlobalConstants.MM_DD_YYYY_DateFormat;
-            lblErrorString.Text = string.Empty;
-
-            if (!string.IsNullOrEmpty(validFromDate.Text))
-            {
-                if (!DateTime.TryParseExact(validFromDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime validFromDt))
-                {
-                    grdNewOffers.DataSource = null;
-                    grdNewOffers.DataBind();
-                    lblErrorString.Text = string.Format(Localize("VALIDFROM_ERROR_MESSAGE"), DATE_FORMAT);
-                    return;
-                }
-                validFrom = validFromDt;
-            }
-
-            if (!string.IsNullOrEmpty(validToDate.Text))
-            {
-                if (!DateTime.TryParseExact(validToDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime validToDt))
-                {
-                    grdNewOffers.DataSource = null;
-                    grdNewOffers.DataBind();
-                    lblErrorString.Text = string.Format(Localize("VALIDTO_ERROR_MESSAGE"), DATE_FORMAT);
-                    return;
-                }
-                validTo = validToDt;
-            }
-            if (!string.IsNullOrEmpty(validFromDate.Text) && !string.IsNullOrEmpty(validToDate.Text))
-            {
-                DateTime.TryParseExact(validFromDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime startDate);
-                DateTime.TryParseExact(validToDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime endDate);
-                if (startDate > endDate)
-                {
-                    grdNewOffers.DataSource = null;
-                    grdNewOffers.DataBind();
-                    lblErrorString.Text = Localize("MSG_SEARCH_INVALID_DATE");
-                    return;
-                }
-            }
-
-            pnlOffer.Visible = true;
-            pnlPlayerOffer.Visible = false;
-            BindNotAssignedOffer(offerName: txtOfferName.Text, validFrom: validFrom, validTo: validTo, propertyIds: propIds);
-
+            BindNotAssignedByTopRecord(DEFAULTTOPRECORDS, false);
         }
         private void SetButtonLocalizedText(Button inputButton)
         {
@@ -2572,6 +2558,81 @@ namespace ATI.Loyalty.WebApp
         {
             txtOfferName.Text = validFromDate.Text = validToDate.Text = lblErrorString.Text = string.Empty;
             lstProperty.Items.Clear();
+        }
+
+        private void BindNotAssignedByTopRecord(int top, bool isPageChanged, int skip = 0)
+        {
+            var allListItems = lstProperty.Items.Cast<ListItem>();
+            var selectedProperty = allListItems.Where(item => item.Selected).Select(y => Convert.ToInt64(y.Value)).ToList();
+
+            string propIds = selectedProperty.Count > 0 ? string.Join(",", selectedProperty) : string.Join(",", allListItems.Select(y => Convert.ToInt64(y.Value)).ToList());
+
+            DateTime? validFrom = null, validTo = null;
+            string DATE_FORMAT = GlobalConstants.MM_DD_YYYY_DateFormat;
+            lblErrorString.Text = string.Empty;
+
+            if (!string.IsNullOrEmpty(validFromDate.Text))
+            {
+                if (!DateTime.TryParseExact(validFromDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime validFromDt))
+                {
+                    grdNewOffers.DataSource = null;
+                    grdNewOffers.DataBind();
+                    lblErrorString.Text = string.Format(Localize("VALIDFROM_ERROR_MESSAGE"), DATE_FORMAT);
+                    return;
+                }
+                validFrom = validFromDt;
+            }
+
+            if (!string.IsNullOrEmpty(validToDate.Text))
+            {
+                if (!DateTime.TryParseExact(validToDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime validToDt))
+                {
+                    grdNewOffers.DataSource = null;
+                    grdNewOffers.DataBind();
+                    lblErrorString.Text = string.Format(Localize("VALIDTO_ERROR_MESSAGE"), DATE_FORMAT);
+                    return;
+                }
+                validTo = validToDt;
+            }
+            if (!string.IsNullOrEmpty(validFromDate.Text) && !string.IsNullOrEmpty(validToDate.Text))
+            {
+                DateTime.TryParseExact(validFromDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime startDate);
+                DateTime.TryParseExact(validToDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime endDate);
+                if (startDate > endDate)
+                {
+                    grdNewOffers.DataSource = null;
+                    grdNewOffers.DataBind();
+                    lblErrorString.Text = Localize("MSG_SEARCH_INVALID_DATE");
+                    return;
+                }
+            }
+
+            pnlOffer.Visible = true;
+            pnlPlayerOffer.Visible = false;
+            BindNotAssignedOffer(offerName: txtOfferName.Text, validFrom: validFrom, validTo: validTo, propertyIds: propIds, isPageChanged: isPageChanged, top: top, skip: skip);
+        }
+        private int GetTopRecordCount()
+        {
+            int topRecords;
+            int pageIndex = grdNewOffers.PageIndex + 1;
+
+            int pageCount = grdNewOffers.PagerSettings.PageButtonCount;
+            int pageSize = grdNewOffers.PageSize;
+
+            if (pageIndex % pageCount == 0)
+            {
+                topRecords = pageIndex * pageSize + 1;
+            }
+            else if ((pageIndex - pageIndex % pageCount) <= 0)
+            {
+                topRecords = pageCount * pageSize + 1;
+            }
+            else
+            {
+                topRecords = ((pageIndex - pageIndex % pageCount) + pageCount) * pageSize + 1;
+            }
+
+            return topRecords;
         }
 
     }

@@ -724,13 +724,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     txtTotalCompValue.IsEnabled = false;
                 }
-
-                if (bucketViewId > 0
-                    && selectedCompItem != null
-                    && !selectedCompItem.BucketViews.Any(bkt => bkt.BucketViewID.Equals(bucketViewId)))
-                {
-                    BindBuckets();
-                }
+                BindBuckets();
             }
 
             if (bucketViewId == 0)
