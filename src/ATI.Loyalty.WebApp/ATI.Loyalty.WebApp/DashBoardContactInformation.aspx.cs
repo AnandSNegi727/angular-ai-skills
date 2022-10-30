@@ -667,6 +667,12 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
+                var telephonesList = EnrollmentDAL.GetPhone(playerID, null);
+                var emailsList = EnrollmentDAL.GetEmail(playerID, null);
+                var socialsList = EnrollmentDAL.GetSocial(playerID, null);
+                var smsList = EnrollmentDAL.GetSms(playerID, null);
+             
                 #region Update Player Flags
                 PublishHelper publishHelper = new PublishHelper();
                 long loginUserId;
@@ -765,9 +771,10 @@ namespace ATI.Loyalty.WebApp
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+                        var email = emailsList.FirstOrDefault(x => x.ID == objPlayerEmail.ID);
+                        if (email.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4,5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{email.ContactStatusDesc} cannot be preferred", false);                            
                             return;
                         }
                         else
@@ -805,9 +812,11 @@ namespace ATI.Loyalty.WebApp
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+
+                        var phone = telephonesList.FirstOrDefault(x => x.ID == objPlayerPhone.ID);
+                        if (phone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{phone.ContactStatusDesc} cannot be preferred", false);
                             return;
                         }
                         else
@@ -841,9 +850,11 @@ namespace ATI.Loyalty.WebApp
                             GlobalPreferences = null,
                             PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+
+                        var social = socialsList.FirstOrDefault(x => x.PlayerSocialID == objContactSocial.PlayerSocialID);
+                        if (social.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{social.ContactStatusDesc} cannot be preferred", false);
                             return;
                         }
                         else
@@ -876,9 +887,11 @@ namespace ATI.Loyalty.WebApp
                             GlobalPreferences = null,
                             PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString())
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+
+                        var sms = smsList.FirstOrDefault(x => x.PlayerSMSID == objContactSMS.PlayerSMSID);
+                        if (sms.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{sms.ContactStatusDesc} cannot be preferred", false);
                             return;
                         }
                         else
