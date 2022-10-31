@@ -23,6 +23,7 @@ namespace BUSINESS.DAL
         #region Constants
         private const string OFFER_TYPE_ID_PARAM_NAME = "OfferTypeId";
         private const string OFFER_TYPE_PARAM_NAME = "OfferTypeName";
+        private enum EnumEventStatus { New = 1, Active = 2, Inactive = 3, Expired = 4};
         #endregion
         /// <summary>
         /// Gets the master event details.
@@ -1658,6 +1659,32 @@ namespace BUSINESS.DAL
             }
             return ds;
         }
+
+        public bool GetMasterEventActiveStatus(long MasterEventId)
+        {
+            bool isActive = false;
+            try
+            {
+                var dsMasterEventDetails = GetMasterEventDetailsByMasterEventId(MasterEventId, 0);
+                if (dsMasterEventDetails != null && dsMasterEventDetails.Tables[0].Rows.Count > 0)
+                {
+                    var eventStatusID = Convert.ToInt32(dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"] != DBNull.Value
+                                    ? dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"]
+                                    : 0);
+                    if (eventStatusID == (int)EnumEventStatus.Active)
+                    {
+                        isActive = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+            return isActive;
+        }
+
+
     }
 
 }
