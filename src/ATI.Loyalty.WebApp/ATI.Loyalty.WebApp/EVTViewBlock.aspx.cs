@@ -207,7 +207,7 @@ namespace ATI.Loyalty.WebApp
         /// The event block manager
         /// </summary>
         private EventBlockManager _eventBlockManager = new EventBlockManager();
-
+        private EventManagementDal eventManagementDal = new EventManagementDal();
 
         private int SessionUserId
         {
@@ -1751,7 +1751,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         txtOffer.Text = Convert.ToString(lstBlockDetails[0].OfferName);
                         OfferSearchId = Convert.ToInt64(lstBlockDetails[0].OfferID);
-                        bool isMasterEventActive = GetMasterEventStatus(eventID);
+                        bool isMasterEventActive = eventManagementDal.GetMasterEventActiveStatus(eventID);
                         if (isMasterEventActive)
                         {
                             btnAddChange.Enabled = false;
@@ -1772,32 +1772,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             { ErrorLoggerDAL.ErrorLog("btnWaitingList_Click", "ViewBlock", ex.Message); }
 
-        }
-
-        private bool GetMasterEventStatus(long MasterEventId)
-        {
-            bool isActive = false;
-            try
-            {
-                EventManagementDal eventManagementDal = new EventManagementDal();
-                var dsMasterEventDetails = eventManagementDal.GetMasterEventDetailsByMasterEventId(MasterEventId, 0);
-                if (dsMasterEventDetails != null && dsMasterEventDetails.Tables[0].Rows.Count > 0)
-                {
-                    var eventStatusID = Convert.ToInt32(dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"] != DBNull.Value
-                                    ? dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"]
-                                    : 0);
-                    if (eventStatusID == 2)
-                    {
-                        isActive = true;
-                    }
-                }
-            }
-            catch(Exception ex)
-            {
-                LoggingManager.WriteError(ex.ToString());                
-            }            
-            return isActive;
-        }
+        }        
 
         /// <summary>
         /// Populates the event type details.

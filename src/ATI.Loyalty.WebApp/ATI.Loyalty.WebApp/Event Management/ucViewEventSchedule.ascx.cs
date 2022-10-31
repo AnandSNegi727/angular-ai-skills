@@ -95,31 +95,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
             ddlEventType.DataTextField = "EventTypeName";
             ddlEventType.DataValueField = "EventTypeID";
             ddlEventType.DataBind();
-        }
-
-        private bool GetMasterEventStatus(long MasterEventId)
-        {
-            bool isActive = false;
-            try
-            {
-                var dsMasterEventDetails = awardDAL.GetMasterEventDetailsByMasterEventId(MasterEventId, 0);
-                if (dsMasterEventDetails != null && dsMasterEventDetails.Tables[0].Rows.Count > 0)
-                {
-                    var eventStatusID = Convert.ToInt32(dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"] != DBNull.Value
-                                    ? dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"]
-                                    : 0);
-                    if (eventStatusID == 2)
-                    {
-                        isActive = true;
-                    }
-                }
-            }
-            catch(Exception ex)
-            {
-                LoggingManager.WriteError(ex.ToString());
-            }            
-            return isActive;
-        }
+        }        
 
         public void PopulateEventScheduleData(long? EventScheduleId)
         {
@@ -163,7 +139,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 EventID = lstEventSchedule[0].EventId;
                 long OfferLevelID = lstEventSchedule[0].OfferLevelID;
                 //button add or change should only be active is offer level is shcedule and scheduleS is inactive
-                bool isMasterEventActive = GetMasterEventStatus(lstEventSchedule[0].MasterEventID);
+                bool isMasterEventActive = awardDAL.GetMasterEventActiveStatus(lstEventSchedule[0].MasterEventID);
                 if (OfferLevelID != 2 || isMasterEventActive)
                 {
                     btnAddChange.Enabled = false;
