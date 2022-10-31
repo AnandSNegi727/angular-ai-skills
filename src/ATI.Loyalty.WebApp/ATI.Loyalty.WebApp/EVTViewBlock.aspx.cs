@@ -1751,8 +1751,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         txtOffer.Text = Convert.ToString(lstBlockDetails[0].OfferName);
                         OfferSearchId = Convert.ToInt64(lstBlockDetails[0].OfferID);
-                        bool IsMasterEventActive = GetMasterEventStatus(eventID);
-                        if (IsMasterEventActive)
+                        bool isMasterEventActive = GetMasterEventStatus(eventID);
+                        if (isMasterEventActive)
                         {
                             btnAddChange.Enabled = false;
                         }
@@ -1776,19 +1776,19 @@ namespace ATI.Loyalty.WebApp
 
         private bool GetMasterEventStatus(long MasterEventId)
         {
-            bool IsActive = false;
+            bool isActive = false;
             try
             {
                 EventManagementDal eventManagementDal = new EventManagementDal();
                 var dsMasterEventDetails = eventManagementDal.GetMasterEventDetailsByMasterEventId(MasterEventId, 0);
                 if (dsMasterEventDetails != null && dsMasterEventDetails.Tables[0].Rows.Count > 0)
                 {
-                    var EventStatusID = Convert.ToInt32(dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"] != DBNull.Value
+                    var eventStatusID = Convert.ToInt32(dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"] != DBNull.Value
                                     ? dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"]
                                     : 0);
-                    if (EventStatusID == 2)
+                    if (eventStatusID == 2)
                     {
-                        IsActive = true;
+                        isActive = true;
                     }
                 }
             }
@@ -1796,7 +1796,7 @@ namespace ATI.Loyalty.WebApp
             {
                 LoggingManager.WriteError(ex.ToString());                
             }            
-            return IsActive;
+            return isActive;
         }
 
         /// <summary>
