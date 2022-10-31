@@ -13,6 +13,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -466,9 +467,22 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 }
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSMSID.Value) <= 0 && !chkPreferred.Checked)
+                if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPreferred.Checked || chkOptin.Checked))
                 {
-                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
+                    lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} sms account status cannot be preferred.";
+                    return false;
+                }
+
+                var lstSMS = (List<ContactSMS>)Session["CISmsList"];
+
+                if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                                        && !chkPreferred.Checked
+                                        && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false)))
+                    || (Convert.ToInt64(hdnPlayerSMSID.Value) <= 0
+                                        && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                                        && !lstSMS.Any(x => x.Preferred.GetValueOrDefault(false))))
+                {
+                    lblErrorMsg.Text = "1 preferred sms is required.";
                     return false;
                 }
             }
@@ -541,34 +555,15 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
-
-        /// <summary>
-        /// Check whether preferred required
-        /// </summary>
-        /// <param name="playerSmsId"></param>
-        /// <returns></returns>
-        private bool IsPreferredRequired(long playerSmsId)
-        {
-            bool result = true;
-            var lstContactSMS = (List<ContactSMS>)Session["CISmsList"];
-            if (playerSmsId > 0 && lstContactSMS != null && lstContactSMS.Count > 0)
-            {                 
-                if (lstContactSMS.Any(x => x.PlayerSMSID == playerSmsId))
-                {
-                    result = false;
-                }
-            }
-            return result;
-        }
-
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ddlStatus.SelectedItem != null)
             {
                 if (ddlStatus.SelectedValue == FOUR)
                 {
-                    ResetAll();
-                    ddlSMSType.SelectedIndex = 0;
+                    txtNumber.Text = string.Empty;
+                    chkPreferred.Checked = false;
+                    chkOptin.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
                 }
                 else if (ddlStatus.SelectedValue == FIVE)
                 {

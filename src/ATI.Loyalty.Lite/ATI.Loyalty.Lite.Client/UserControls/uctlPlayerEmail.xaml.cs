@@ -201,12 +201,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            if (ClientManager.EnrollmentMode != "edit"
-                && StatusComboBox.SelectedItem != null
-                && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase))
+            if (StatusComboBox.SelectedItem != null 
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") 
+                && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
-                sb.Append("Email Account status can not be bad at the time of enrollment");
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} Email Account status cannot be preferred."));
             }
+
             _out = sb.ToString();
             return _out;
         }
@@ -237,13 +238,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Gray;
-            }
-
-            if (ClientManager.EnrollmentMode != "edit"
-                && StatusComboBox.SelectedItem != null
-                && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase))
-            {
-                StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Red;
             }
         }
         #endregion
@@ -356,29 +350,29 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (!string.IsNullOrEmpty(txtEmailAddress.Text) && System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, regexEmail))
             {
-                switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                switch (Convert.ToInt32(StatusComboBox.SelectedValue))
                 {
                     case 2:
                         {
-                            StatusComboBox.SelectedValue = 2;
+                            StatusComboBox.SelectedValue = "2";
                             chkOptin.IsChecked = true;
                         }
                         break;
                     case 4:
                         {
-                            StatusComboBox.SelectedValue = 0;
+                            StatusComboBox.SelectedValue = "0";
                             chkOptin.IsChecked = false;
                         }
                         break;
                     case 5:
                         {
-                            StatusComboBox.SelectedValue = 5;
+                            StatusComboBox.SelectedValue = "5";
                             chkOptin.IsChecked = false;
                         }
                         break;
                     default:
                         {
-                            chkOptin.IsChecked = false;
+                            chkOptin.IsChecked = chkOptin.IsChecked;
                         }
                         break;
                 }
@@ -448,21 +442,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if( Convert.ToInt64(StatusComboBox.SelectedValue) ==4)
+            if(Convert.ToString(StatusComboBox.SelectedValue) == "4")
             {
                 chkOptin.IsChecked = false;
             }
@@ -472,14 +454,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (StatusComboBox.SelectedItem != null)
             {
-                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                if (Convert.ToString(StatusComboBox.SelectedValue) == "4")
                 {
-                    TypeComboBox.SelectedIndex = 0;
                     txtEmailAddress.Text = string.Empty;
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;
                 }
-                else if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                else if (Convert.ToString(StatusComboBox.SelectedValue) == "5")
                 {
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;

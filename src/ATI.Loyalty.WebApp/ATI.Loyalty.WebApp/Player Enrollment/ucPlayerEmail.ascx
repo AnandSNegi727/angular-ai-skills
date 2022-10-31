@@ -127,15 +127,4 @@
         }
     });
 
-    $('#<%= chkOptIn.ClientID %>').click(function () {
-        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPerferred.ClientID%>').prop('checked') == false) {
-            $('#<%=ddlStatus.ClientID %>').val(0)
-        }
-        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPerferred.ClientID%>').prop('checked') == true) {
-            $('#<%=ddlStatus.ClientID %>').val(2);
-        }
-    });
-
 </script>

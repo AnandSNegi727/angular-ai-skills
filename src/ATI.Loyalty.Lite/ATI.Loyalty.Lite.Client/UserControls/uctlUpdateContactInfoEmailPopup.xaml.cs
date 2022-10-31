@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -148,6 +149,25 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                MessageBox.Show($"{StatusComboBox.Text} Email status cannot be preferred.");
+                retVal = false;
+            }
+
+            var lstEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).ToList();
+
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                                    && !chkPreferred.IsChecked.GetValueOrDefault(false)
+                                    && !lstEmail.Any(x => x.Preferred))
+                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                                    && !lstEmail.Any(x => x.Preferred)))
+            {
+                MessageBox.Show("1 preferred email is required.");
+                retVal = false;
+            }
+
             bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _email.ID, EmailTypeComboBox.Text);
             if (!res)
             {
@@ -238,30 +258,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
-        private void chkPreferred_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
             if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
@@ -298,7 +294,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         break;
                     default:
                         {
-                            chkOptin.IsChecked = false;
+                            chkOptin.IsChecked = chkOptin.IsChecked;
                         }
                         break;
                 }
@@ -344,7 +340,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         private void ResetAll()
         {
-            EmailTypeComboBox.SelectedIndex = 0;
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtEmailAddress.Text = string.Empty;

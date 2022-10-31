@@ -15,6 +15,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -376,16 +377,28 @@ namespace ATI.Loyalty.WebApp
 				if(ddlStatus.SelectedValue == "0" && FormValidator.IsDropdownSelectedMail(ddlStatus, lblErrorMsg, "Email Status"))
                     return false;
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerEmailID.Value) <= 0 && !chkpreferred.Checked)
-                {
-                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                    return false;
-                }
-
 				bool result = ValidateType(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(hdnPlayerEmailID.Value), ddlEmailType.SelectedItem.Text);
 				if (!result)
 				{
 					lblErrorMsg.Text = "Email Type cannot be duplicate.";
+					return false;
+				}
+				if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkpreferred.Checked || ChkOptin.Checked))
+				{
+					lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} email account status cannot be preferred.";
+					return false;
+				}
+
+				var lstEmail = (List<PlayerEmail>)Session[CIEmailList];
+
+                if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+										&& !chkpreferred.Checked
+										&& !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false)))
+					|| (Convert.ToInt64(hdnPlayerEmailID.Value) <= 0
+                                        && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                                        && !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false))))
+				{
+					lblErrorMsg.Text = "1 preferred email is required.";
 					return false;
 				}
 			}
@@ -536,34 +549,15 @@ namespace ATI.Loyalty.WebApp
 			return result;
 		}
 
-		/// <summary>
-		/// Check whether preferred required
-		/// </summary>
-		/// <param name="playerEmailId"></param>
-		/// <returns></returns>
-		private bool IsPreferredRequired(long playerEmailId)
-		{
-			bool result = true;
-			var lstPlayerEmail = (List<PlayerEmail>)Session[CIEmailList];
-			if (playerEmailId > 0 && lstPlayerEmail != null && lstPlayerEmail.Count > 0)
-			{
-				if (lstPlayerEmail.Any(x => x.ID == playerEmailId))
-				{
-					result = false;
-				}
-			}
-			return result;
-
-		}
-
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ddlStatus.SelectedItem != null)
             {
                 if (ddlStatus.SelectedValue == FOUR)
                 {
-                    ResetAll();
-                    ddlEmailType.SelectedIndex = 0;
+                    txtEmailAddress.Text = string.Empty;
+                    chkpreferred.Checked = false;
+                    ChkOptin.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
                 }
                 else if (ddlStatus.SelectedValue == FIVE)
                 {

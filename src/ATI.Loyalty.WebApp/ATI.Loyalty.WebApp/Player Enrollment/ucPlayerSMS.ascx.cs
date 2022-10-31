@@ -24,6 +24,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlSMSType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox SMSNumber { get { return txtSMS; } }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -303,6 +304,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
+
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} SMS account status cannot be preferred."));
+                    txtSMS.CssClass += " ValidationError";
+                }
+
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -368,12 +376,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlSMSType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                     txtSMS.Text = string.Empty;
                 }
                 else if (ddlStatus.SelectedValue == AppConstants.FIVE)
                 {
+                    Prefered.Checked = false;
                     chkOptIn.Checked = false;
                 }
             }

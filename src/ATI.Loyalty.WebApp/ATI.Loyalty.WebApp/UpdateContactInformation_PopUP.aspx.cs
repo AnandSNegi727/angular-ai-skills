@@ -12,6 +12,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -438,16 +439,29 @@ namespace ATI.Loyalty.WebApp
 					return false;
 				if (FormValidator.IsDropdownSelected(ddlSocialType, lblErrorMsg, SOCIAL_TYPE))
 					return false;
-				if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])) && Convert.ToInt64(hdnPlayerSocialID.Value) <= 0 && !chkPreferred.Checked)
-				{
-					lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-					return false;
-				}
-
+				
 				bool result = ValidateType(Convert.ToInt64(Session[PLAYERID]), Convert.ToInt64(hdnPlayerSocialID.Value), ddlSocialType.SelectedItem.Text);
 				if (!result)
 				{
 					lblErrorMsg.Text = DUPLICATE_SOCIAL_TYPE;
+					return false;
+				}
+				if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPreferred.Checked || chkOptIn.Checked))
+				{
+					lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} social account status cannot be preferred.";
+					return false;
+				}
+
+				var lstContactSocial = (List<ContactSocial>)Session[CI_SOCIAL_LIST];
+
+				if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+										&& !chkPreferred.Checked
+										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
+					|| (Convert.ToInt64(hdnPlayerSocialID.Value) <= 0
+                                        && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
+                                        && !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false))))
+				{
+					lblErrorMsg.Text = "1 preferred social is required.";
 					return false;
 				}
 			}
@@ -519,35 +533,16 @@ namespace ATI.Loyalty.WebApp
 			return result;
 		}
 
-
-		/// <summary>
-		/// Check whether preferred required
-		/// </summary>
-		/// <param name="playerSocialId"></param>
-		/// <returns></returns>
-		private bool IsPreferredRequired(long playerSocialId)
-		{
-			bool result = true;
-			var lstContactSocial = (List<ContactSocial>)Session[CI_SOCIAL_LIST];
-			if (playerSocialId > 0 && lstContactSocial != null && lstContactSocial.Count > 0)
-			{
-				if (lstContactSocial.Any(x => x.PlayerSocialID == playerSocialId))
-				{
-					result = false;
-				}
-			}
-			return result;
-		}
-
 		protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			if (ddlStatus.SelectedItem != null)
 			{
 				if (ddlStatus.SelectedValue == FOUR)
 				{
-					ResetAll();
-					ddlSocialType.SelectedIndex = 0;
-				}
+                    txtAccountIdentifier.Text = string.Empty;
+                    chkPreferred.Checked = false;
+                    chkOptIn.Checked = OtherCriterias != null ? OtherCriterias.DefaultOptIn : false;
+                }
 				else if (ddlStatus.SelectedValue == FIVE)
 				{
 					chkOptIn.Checked = false;
