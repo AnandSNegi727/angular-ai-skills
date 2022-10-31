@@ -1751,22 +1751,52 @@ namespace ATI.Loyalty.WebApp
                     {
                         txtOffer.Text = Convert.ToString(lstBlockDetails[0].OfferName);
                         OfferSearchId = Convert.ToInt64(lstBlockDetails[0].OfferID);
-                        btnAddChange.Enabled = true;
+                        bool IsMasterEventActive = GetMasterEventStatus(eventID);
+                        if (IsMasterEventActive)
+                        {
+                            btnAddChange.Enabled = false;
+                        }
+                        else
+                        {
+                            btnAddChange.Enabled = true;
+                        }
+                        
                     }
                     else
                     {
                         btnAddChange.Enabled = false;
-                    }
-                    if (drpStatus.SelectedValue == "1")
-                    {
-                        btnAddChange.Enabled = false;
-                    }
+                    }                                      
                     BindGrid();
                 }
             }
             catch (Exception ex)
             { ErrorLoggerDAL.ErrorLog("btnWaitingList_Click", "ViewBlock", ex.Message); }
 
+        }
+
+        private bool GetMasterEventStatus(long MasterEventId)
+        {
+            bool IsActive = false;
+            try
+            {
+                EventManagementDal eventManagementDal = new EventManagementDal();
+                var dsMasterEventDetails = eventManagementDal.GetMasterEventDetailsByMasterEventId(MasterEventId, 0);
+                if (dsMasterEventDetails != null && dsMasterEventDetails.Tables[0].Rows.Count > 0)
+                {
+                    var EventStatusID = Convert.ToInt32(dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"] != DBNull.Value
+                                    ? dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"]
+                                    : 0);
+                    if (EventStatusID == 2)
+                    {
+                        IsActive = true;
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());                
+            }            
+            return IsActive;
         }
 
         /// <summary>

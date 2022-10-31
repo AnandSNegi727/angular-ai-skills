@@ -13,6 +13,7 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
@@ -96,6 +97,30 @@ namespace ATI.Loyalty.WebApp.Event_Management
             ddlEventType.DataBind();
         }
 
+        private bool GetMasterEventStatus(long MasterEventId)
+        {
+            bool IsActive = false;
+            try
+            {
+                var dsMasterEventDetails = awardDAL.GetMasterEventDetailsByMasterEventId(MasterEventId, 0);
+                if (dsMasterEventDetails != null && dsMasterEventDetails.Tables[0].Rows.Count > 0)
+                {
+                    var EventStatusID = Convert.ToInt32(dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"] != DBNull.Value
+                                    ? dsMasterEventDetails.Tables[0].Rows[0]["EventStatusID"]
+                                    : 0);
+                    if (EventStatusID == 2)
+                    {
+                        IsActive = true;
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }            
+            return IsActive;
+        }
+
         public void PopulateEventScheduleData(long? EventScheduleId)
         {
 
@@ -138,11 +163,12 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 EventID = lstEventSchedule[0].EventId;
                 long OfferLevelID = lstEventSchedule[0].OfferLevelID;
                 //button add or change should only be active is offer level is shcedule and scheduleS is inactive
-                if (OfferLevelID != 2 || chkActive.Checked)
+                bool IsMasterEventActive = GetMasterEventStatus(lstEventSchedule[0].MasterEventID);
+                if (OfferLevelID != 2 || IsMasterEventActive)
                 {
                     btnAddChange.Enabled = false;
                 }
-                else if (OfferLevelID == 2 && !chkActive.Checked)
+                else if (OfferLevelID == 2 && !IsMasterEventActive)
                     btnAddChange.Enabled = true;
             }
 
