@@ -369,6 +369,7 @@ namespace BUSINESS.SyncPlayer
                 {
                     List<UC_PL_Address> playerAddresses = GetConvertedAddress();//playerBLL.GetPlayerAddressWithPlayerID(PlayerId);
 
+                    playerAddresses = playerAddresses.Where(x => x.AddressTypeID != 4).ToList();
                     if (playerAddresses != null && playerAddresses.Count() > 0)
                     {
                         var scrubber = new ATIAddressScrubber(propertyID);
@@ -382,11 +383,14 @@ namespace BUSINESS.SyncPlayer
                             var objPatronProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress();
 
                             var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(address.AddressTypeID.Value, propertyID);
-                            if (addresstype.AddressTypeMasterID == scrubber.Mailing.AddressTypeMasterID)
-                                objPatronProfile.patronAddressId = scrubber.Mailing.AddressType;
-                            else
-                                objPatronProfile.patronAddressId = scrubber.Business.AddressType;
-
+                            if(address.Preferred.HasValue && address.Preferred.Value == true)
+                            {
+                                objPatronProfile.patronAddressId = "Mail";
+                            }
+                            else if (addresstype.AddressTypeMasterID == scrubber.Resi.AddressTypeMasterID)
+                            {
+                                objPatronProfile.patronAddressId = "Resi";
+                            }
                             objPatronProfile.addressCity = address.City.Trim();
 
                             objPatronProfile.addressLine = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddressAddressLine[3];
@@ -1722,7 +1726,6 @@ namespace BUSINESS.SyncPlayer
 
         public ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage ToPlayerEnrollmentS2SMessage126(EnrollForeignPlayerTransaction obj, out long messageID, string propId = "")
         {
-
             ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage result = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage();
             PlayerBLL playerBLL = new PlayerBLL();
 
@@ -1811,8 +1814,8 @@ namespace BUSINESS.SyncPlayer
             patronInfo.firstName = SafeDataUtil.SafeString(player.FirstName).ToUpper();
             patronInfo.lastName = SafeDataUtil.SafeString(player.LastName).ToUpper();
             patronInfo.birthDate = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
-            patronInfo.middleName = SafeDataUtil.SafeString(player.MiddleName).ToUpper();
-
+            string middleName = SafeDataUtil.SafeString(player.MiddleName).ToUpper();
+            patronInfo.middleName = middleName.Length > 1 ? middleName.Substring(0, 1) : middleName;
             return result;
         }
     }
