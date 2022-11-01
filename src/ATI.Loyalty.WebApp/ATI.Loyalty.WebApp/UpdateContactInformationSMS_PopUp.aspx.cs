@@ -469,7 +469,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPreferred.Checked || chkOptin.Checked))
                 {
-                    lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} sms account status cannot be preferred.";
+                    lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} status SMS account cannot be preferred/Opt-In.";
                     return false;
                 }
 

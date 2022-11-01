@@ -130,7 +130,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
-                MessageBox.Show($"{StatusComboBox.Text} SMS status cannot be preferred.");
+                MessageBox.Show($"{StatusComboBox.Text} SMS account status cannot be preferred/Opt-In.");
                 retVal = false;
             }
 

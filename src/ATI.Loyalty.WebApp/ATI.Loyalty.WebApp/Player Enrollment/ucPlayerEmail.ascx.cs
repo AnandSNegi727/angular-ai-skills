@@ -207,21 +207,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             txtEmailAddress.CssClass = txtEmailAddress.CssClass.Replace("ValidationError", "");
                         }
                     }
-                    else if (string.IsNullOrEmpty(txtEmailAddress.Text))
+                    else if (string.IsNullOrEmpty(txtEmailAddress.Text) && ddlEmailType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address"))
                     {
-                        if (ddlEmailType.SelectedIndex > 0)
-                        {
-                            //if (!(ddlStatus.SelectedItem.Text.ToLower() == "refused" || ddlStatus.SelectedItem.Text.ToLower() == "none provided"))
-                            if (!(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4"))
-                            {
-                                if (FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address"))
-                                {
-                                    sb.Append(string.Format("{0}", ",Email Address"));
-                                    txtEmailAddress.CssClass += " ValidationError";
-                                }
-
-                            }
-                        }
+                        sb.Append(string.Format("{0}", ",Email Address"));
+                        txtEmailAddress.CssClass += " ValidationError";
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
@@ -229,7 +218,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 
                 if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
                 {
-                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} Email account status cannot be preferred."));
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status Email account cannot be preferred."));
+                    txtEmailAddress.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtEmailAddress.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have Email account."));
                     txtEmailAddress.CssClass += " ValidationError";
                 }
 

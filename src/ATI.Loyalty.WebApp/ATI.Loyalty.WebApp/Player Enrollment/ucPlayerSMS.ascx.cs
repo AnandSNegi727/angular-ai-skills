@@ -242,7 +242,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         sb.Append(string.Format("{0}", string.Empty));
                         ddlSMSType.CssClass = ddlSMSType.CssClass.Replace("ValidationError", "");
                     }
-                    if (!(ddlStatus.SelectedValue=="1" || ddlStatus.SelectedValue== "4"))
+                    if (!ddlStatus.SelectedValue.IsIn("4"))
                     {
                         if (FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
                         {
@@ -251,7 +251,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         }
 
                     }
-                    if (FormValidator.IsValidLong(txtSMS.Text, lbl, "SMS Account")&& !string.IsNullOrEmpty(txtSMS.Text))
+                    if (FormValidator.IsValidLong(txtSMS.Text, lbl, "SMS Account") && !string.IsNullOrEmpty(txtSMS.Text))
                     {
                         sb.Append(string.Format("{0}", ",SMS Account"));
                         txtSMS.CssClass += " ValidationError";
@@ -287,19 +287,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             txtSMS.CssClass = txtSMS.CssClass.Replace("ValidationError", "");
                         }
                     }
-                    else if (string.IsNullOrEmpty(txtSMS.Text))
+                    else if (string.IsNullOrEmpty(txtSMS.Text) && !ddlStatus.SelectedValue.IsIn("4") && ddlSMSType.SelectedIndex > 0 && FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
                     {
-                        if (ddlSMSType.SelectedIndex > 0)
-                        {
-
-                            if (FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
-                            {
-                                sb.Append(string.Format("{0}", ",SMS Account"));
-                                txtSMS.CssClass += " ValidationError";
-                            }
-
-
-                        }
+                        sb.Append(string.Format("{0}", ",SMS Account"));
+                        txtSMS.CssClass += " ValidationError";
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
@@ -307,7 +298,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                 if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
                 {
-                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} SMS account status cannot be preferred."));
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status SMS account cannot be preferred."));
+                    txtSMS.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtSMS.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have SMS account."));
                     txtSMS.CssClass += " ValidationError";
                 }
 

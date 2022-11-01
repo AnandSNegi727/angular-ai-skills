@@ -57,6 +57,10 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private const string PLAYER_PHONE_TYPE = "Player Phone Type";
         /// <summary>
+        /// The player phone status
+        /// </summary>
+        private const string PLAYER_PHONE_STATUS = "Player Phone Status";
+        /// <summary>
         /// The number
         /// </summary>
         private const string NUMBER = "Number";
@@ -169,7 +173,7 @@ namespace ATI.Loyalty.WebApp
             {
                 return;
             }
-            if (drpTelephoneStatus.SelectedValue == "0" && FormValidator.IsDropdownSelected(drpTelephoneStatus, lblPlayerPhoneMessage, PLAYER_PHONE_TYPE))
+            if (drpTelephoneStatus.SelectedValue == "0" && FormValidator.IsDropdownSelected(drpTelephoneStatus, lblPlayerPhoneMessage, PLAYER_PHONE_STATUS))
             {
                 return;
             }
@@ -204,7 +208,7 @@ namespace ATI.Loyalty.WebApp
 
             if (drpTelephoneStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPrefered.Checked || ChkOptin.Checked))
             {
-                lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} Telephone status cannot be preferred.";
+                lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} status Telephone cannot be preferred/Opt-In.";
                 return;
             }
 
