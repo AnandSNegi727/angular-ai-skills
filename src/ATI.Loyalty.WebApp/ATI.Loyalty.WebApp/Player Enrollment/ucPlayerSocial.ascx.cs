@@ -282,7 +282,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             ddlSocialType.CssClass = ddlSocialType.CssClass.Replace("ValidationError", "");
                         }
                     }
-                    else if (string.IsNullOrEmpty(txtSocialAccount.Text) ddlSocialType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtSocialAccount, lbl, "Account"))
+                    else if (string.IsNullOrEmpty(txtSocialAccount.Text) && ddlSocialType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtSocialAccount, lbl, "Account"))
                     {
                         sb.Append(string.Format("{0}", ",Social Account"));
                         txtSocialAccount.CssClass += " ValidationError";
