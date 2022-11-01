@@ -434,7 +434,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, typeof(EnrollmentDAL).Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, typeof(EnrollmentDAL).Name, ex.ToString());
             }
 
             return playerId;
