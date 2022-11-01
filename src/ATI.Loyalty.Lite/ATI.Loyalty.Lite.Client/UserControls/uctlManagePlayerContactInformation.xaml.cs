@@ -1,5 +1,6 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
@@ -67,7 +68,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             InitializeComponent();
             HideTabs(ManageAction);
             BindPlayerFlags();
-            Addbutton.Visibility = Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
             objAccountDetailsInfo = clientmanager.getAccountDetails(Convert.ToString(ClientManager.AccountDetails.PlayerId), ClientManager.AccountDetails.UniversalId);
             SC_EDITCREDITACCOUNT = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT");
             if ((objAccountDetailsInfo.EnrollmentTypeMasterID == 1 || objAccountDetailsInfo.EnrollmentTypeMasterID == 4 || objAccountDetailsInfo.IsCredit || objAccountDetailsInfo.IsLimited) && SC_EDITCREDITACCOUNT == null)
@@ -293,7 +293,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 lblMessage.Content = String.Empty;
             }
             Addbutton.IsEnabled = true;
-            Deletebutton.Visibility = Visibility.Visible;
+            Addbutton.Visibility = Editbutton.Visibility = Deletebutton.Visibility = Visibility.Visible;
             ValidateAndEnableControlsBasedOnPermissions();
         }
         private void bindPlayerPhone()
@@ -311,7 +311,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 PhonexamGrid.Visibility = Visibility.Collapsed;
             }
             Addbutton.IsEnabled = true;
-            Deletebutton.Visibility = Visibility.Visible;
+            Addbutton.Visibility = Editbutton.Visibility = Deletebutton.Visibility = Visibility.Visible;
             ValidateAndEnableControlsBasedOnPermissions();
         }
         private void bindPlayerSocial()
@@ -366,9 +366,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             lstPlayerFlag.ItemsSource = Flags;
         }
+        private void ResetPreferredGrid()
+        {
+            labelPreferredValPhysicalAddress.Content = string.Empty;
+            rdbtnPhysicalAddress.IsChecked = false;
+
+            labelPreferredValEmailAddress.Content = string.Empty;
+            rdbtnEmailAddress.IsChecked = false;
+
+            labelPreferredValPhone.Content = string.Empty;
+            rdbtnPhone.IsChecked = false;
+
+            labelPreferredValSocialNetwork.Content = string.Empty;
+            rdbtnSocialNetworkAccounts.IsChecked = false;
+
+            labelPreferredValSMS.Content = string.Empty;
+            rdbtnSMS.IsChecked = false;
+        }
 
         private void BindPerferedContactInfo()
         {
+            ResetPreferredGrid();
             List<PlayerAddress> listPlayerAdd = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
             List<PlayerEmail> listPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
             List<PlayerPhone> listPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
@@ -754,7 +772,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 uctlUpdateContactInfoSMSPopup.SetAction("Add");
                 UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.UpdateContactInfoSMSPopup);
             }
-
+            BindPerferedContactInfo();
         }
 
         /// <summary>
@@ -1103,7 +1121,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteAddress(ide);
                         if (Address.Preferred)
                         {
-                            var objPlayerAddress = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
+                            var objPlayerAddress = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId).Where(p=> !p.BadAddress);
                             var newPreferredInfo = objPlayerAddress.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1133,7 +1151,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteEmail(ide);
                         if (Email.Preferred)
                         {
-                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
+                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerEmail.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1163,7 +1181,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeletePhone(ide);
                         if (phone.Preferred)
                         {
-                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
+                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerPhone.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if(newPreferredInfo != null)
                             {
@@ -1188,7 +1206,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteSocial(ide);
                         if (social.Preferred)
                         {
-                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerSocial.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1212,7 +1230,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteSms(ide);
                         if (sms.Preferred)
                         {
-                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerSMS.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1224,7 +1242,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         bindplayerSMS();
                     }
                 }
-                Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
+
+                BindPerferedContactInfo();
             }
             catch (Exception)
             {
@@ -1409,7 +1428,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                            var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSMS") as CheckBox;                            
+                            var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSMS") as CheckBox;  
                             var objContactSMS = new ContactSMS
                             {
                                 PlayerSMSID = Convert.ToInt64(rdbPreferred.Tag),

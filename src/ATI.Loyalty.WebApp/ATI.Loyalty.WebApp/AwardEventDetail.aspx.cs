@@ -1716,6 +1716,9 @@ namespace ATI.Loyalty.WebApp
                     {
                         long prizeId;
                         EventPrizes.ID = EventPrizes.ID;
+                        EventPrizes.AllowPrint = chkCriteriaPrintTemplate.Checked;
+                        EventPrizes.PrintTemplateID = chkCriteriaPrintTemplate.Checked ? Convert.ToInt64(ddlCriteriaPrintTemplate.SelectedValue) : 0;
+                        EventPrizes.AllowSingleVoucher = chkPrintSingleVoucher.Checked;
                         EventPrizes.CreatedBy = EventPrizes.CreatedBy;
                         Int64.TryParse(ddlCriteriaPrizeName.SelectedValue, out prizeId);
                         EventPrizes.PrizeID = prizeId;

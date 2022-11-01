@@ -52,6 +52,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
                     home.DashBoardLoading(searchPlayer[0]);
                 }
+                UIHelper.RemoveComponent(this.Parent);
             }
             catch (Exception ex)
             {
@@ -89,7 +90,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                UIHelper.RemoveAndLoadComponent(this.Parent, ClientManager.CurrentLoadControl);
+                UIHelper.RemoveCommentComponent(this.Parent);
             }
             catch (Exception ex)
             {

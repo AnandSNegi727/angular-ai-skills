@@ -29,6 +29,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox PhoneNumber { get { return txtTelephoneNumber; } }        
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -58,10 +59,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.TELEPHONE_TYPE] = ds;
                 BindDropDown(ddlType, ds.Tables[0], "PhoneTypeID", "PhoneTypeDesc");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                ddlStatus.DataSource = ds.Tables[0];
-                ddlStatus.DataTextField = "Description";
-                ddlStatus.DataValueField = "ID";
-                ddlStatus.DataBind();
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
 
@@ -257,6 +257,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} Telephone status cannot be preferred."));
+                    txtTelephoneNumber.CssClass += " ValidationError";
+                }
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -311,7 +316,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ddlType.SelectedValue = objTelephone.PhoneTypeID.ToString();
                 var phoneNumber = objTelephone.FormattedPhoneNumber;
                 txtTelephoneNumber.Text = new string(phoneNumber.Where(char.IsDigit).ToArray());
-                ddlStatus.SelectedValue = Convert.ToString(objTelephone.ContactStatusTypeID);
+                ddlStatus.SelectedValue = objTelephone.ContactStatusTypeID.ToString();
                 chkOptIn.Checked = Convert.ToBoolean(objTelephone.OptIn);
                 rbtPreferred.Checked = Convert.ToBoolean(objTelephone.Preferred);
             }
@@ -420,6 +425,24 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerTelephone", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    chkOptIn.Checked = false;
+                    Prefered.Checked = false;
+                    txtTelephoneNumber.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    Prefered.Checked = false;
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }

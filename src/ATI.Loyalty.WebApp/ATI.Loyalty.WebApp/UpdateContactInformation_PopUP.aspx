@@ -137,7 +137,7 @@
                     <div class="row form-group">
                         <div class="col col-md">
                             Status
-                            <asp:DropDownList runat="server" ID="ddlStatus" CssClass="form-control form-control-sm BtnPhoneValidation">
+                            <asp:DropDownList runat="server" ID="ddlStatus" CssClass="form-control form-control-sm BtnPhoneValidation" AutoPostBack="true" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged">
                                 <asp:ListItem Text="Active" Value="1" Selected="True"></asp:ListItem>
                                 <asp:ListItem Text="Inactive" Value="0"></asp:ListItem>
                             </asp:DropDownList>
@@ -167,14 +167,6 @@
                                 <input type="checkbox" id="chkPreference" runat="server" />
                                 <label for="<%=chkPreference.ClientID %>" title="Preference">
                                     Global Preference
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col col-md">
-                            <div class="form-check">
-                                <input type="checkbox" id="chkBadContact" runat="server" />
-                                <label for="<%=chkBadContact.ClientID %>" title="Bad">
-                                    Bad
                                 </label>
                             </div>
                         </div>
@@ -257,22 +249,31 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%=chkPreferred.ClientID%>').prop('checked', false);
+            $('#<%=txtAccountIdentifier.ClientID%>').val("");
         }
-
-        if (selectedStatus == 2) {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+        else if (selectedStatus == 5) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%=chkPreferred.ClientID%>').prop('checked', false);
         }
     });
 
     $('#<%= chkOptIn.ClientID %>').click(function () {
-        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
-            $('#<%=ddlStatus.ClientID %>').val(3)
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=chkPreferred.ClientID%>').prop('checked') == false) {
+            $('#<%=ddlStatus.ClientID %>').val(0)
         }
+        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=chkPreferred.ClientID%>').prop('checked') == true) {
+            $('#<%=ddlStatus.ClientID %>').val(2);
+        }
+    });
 
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
+    $('#<%= chkPreferred.ClientID %>').click(function () {
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=chkPreferred.ClientID%>').prop('checked') == false) {
+            $('#<%=ddlStatus.ClientID %>').val(0)
+        }
+        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=chkPreferred.ClientID%>').prop('checked') == true) {
             $('#<%=ddlStatus.ClientID %>').val(2);
         }
     });
@@ -281,16 +282,25 @@
 
     $('#<%=txtAccountIdentifier.ClientID %>').change(function () {
         var SocialText = $('#<%=txtAccountIdentifier.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(SocialText).length == 0) {
             return false;
         }
         else {
-
-            $('#<%=ddlStatus.ClientID%>').val("2");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if(selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
-
     });
 
 </script>

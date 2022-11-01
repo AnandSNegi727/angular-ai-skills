@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -35,7 +36,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 SMSTypeComboBox.SelectedValue = _sms.SmsTypeID;
                 txtSMSNumber.Text = _sms.Number;
                 StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_sms.ContactStatusTypeID));
-                chkBad.IsChecked = _sms.BadSMS;
                 chkOptin.IsChecked = _sms.OptIn;
                 chkPreferred.IsChecked = _sms.Preferred;
                 chkGlobalPreference.IsChecked = _sms.GlobalPreferences;
@@ -62,13 +62,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 SMSTypeComboBox.ItemsSource = ds;
                 SMSTypeComboBox.DisplayMemberPath = "SmsTypeName";
                 SMSTypeComboBox.SelectedValuePath = "SmsTypeID";
+                SMSTypeComboBox.SelectedIndex = 0;
             }
         }
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(x => x.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -94,33 +96,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("SMS Type Required");
                 retVal = false;
             }
-            else if (txtSMSNumber.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4"))
+            else if (string.IsNullOrEmpty(txtSMSNumber.Text) && (StatusComboBox.SelectedValue.ToString() != "4"))
             {
                 MessageBox.Show("SMS Number required");
                 retVal = false;
             }
-            else if (!Regex.IsMatch(txtSMSNumber.Text, @"^[0-9]{1,15}$") && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4"))
+            else if ((!string.IsNullOrEmpty(txtSMSNumber.Text) || StatusComboBox.SelectedValue.ToString() != "4") && !Regex.IsMatch(txtSMSNumber.Text, @"^[0-9]{1,15}$"))
             {
                 MessageBox.Show("Please Enter Valid SMS Number");
                 retVal = false;
             }
-            else if (StatusComboBox.SelectedIndex == -1)
+            else if (StatusComboBox.SelectedIndex == -1 || StatusComboBox.SelectedValue.ToString() == "0")
             {
                 MessageBox.Show("Status Required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_sms.PlayerSMSID))
+            if (IsPreferredRequired(_sms.PlayerSMSID)
+                && Action.Equals("Add",StringComparison.InvariantCultureIgnoreCase)
+                && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
-                if (!Convert.ToBoolean(chkPreferred.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
-                    retVal = false;
-                }
-                else if (!Convert.ToBoolean(chkOptin.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerOptInRequired);
-                    retVal = false;
-                }
+                MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
+                retVal = false;
             }
 
             if (Convert.ToBoolean(chkGlobalPreference.IsChecked))
@@ -130,6 +126,25 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     MessageBox.Show("Preferred is required, if globalpreference is selected.");
                     retVal = false;
                 }
+            }
+
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                MessageBox.Show($"{StatusComboBox.Text} SMS status cannot be preferred.");
+                retVal = false;
+            }
+
+            var lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).ToList();
+
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                    && !chkPreferred.IsChecked.GetValueOrDefault(false)
+                    && !lstContactSMS.Any(x => x.Preferred))
+                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                                    && !lstContactSMS.Any(x => x.Preferred)))
+            {
+                MessageBox.Show("1 preferred SMS is required.");
+                retVal = false;
             }
 
             bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _sms.PlayerSMSID, SMSTypeComboBox.Text);
@@ -155,7 +170,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _sms.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _sms.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _sms.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _sms.BadSMS = Convert.ToBoolean(chkBad.IsChecked);
+            _sms.BadSMS = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
             if (validate())
             {
                 if (Action == "Add")
@@ -216,28 +231,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
-            {
-                StatusComboBox.SelectedValue = "3";
-            }
-            if (chkOptin.IsChecked == true)
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
             {
                 chkOptin.IsChecked = false;
-            }
-
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
-            {
-                chkOptin.IsChecked = true;
             }
         }
 
@@ -248,16 +246,34 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 Label lbl = new Label();
                 if (!FormValidator.IsValidLong(txtSMSNumber.Text, lbl, "SMS Number"))
                 {
-                    StatusComboBox.Text = "Yes";
-                    chkOptin.IsChecked = true;
+                    switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                    {
+                        case 2:
+                            {
+                                StatusComboBox.SelectedValue = 2;
+                                chkOptin.IsChecked = true;
+                            }
+                            break;
+                        case 4:
+                            {
+                                StatusComboBox.SelectedValue = 0;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        case 5:
+                            {
+                                StatusComboBox.SelectedValue = 5;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        default:
+                            {
+                                chkOptin.IsChecked = chkOptin.IsChecked;
+                            }
+                            break;
+                    }
                 }
             }
-            else
-            {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
-            }
-
         }
 
 
@@ -269,15 +285,39 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerSmsId)
         {
             bool result = true;
-            List<ContactSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
-            if (playerSmsId > 0 && lstContactSMS != null && lstContactSMS.Count > 0)
+            List<ContactSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(x => x.Preferred).ToList();
+            if (lstContactSMS != null && lstContactSMS.Count > 0 && (playerSmsId > 0 || lstContactSMS[0].PlayerSMSID != playerSmsId))
             {
-                if (lstContactSMS.Any(x => x.PlayerSMSID == playerSmsId))
-                {
-                    result = false;
-                }
+                result = false;
             }
             return result;
+        }
+
+        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (StatusComboBox.SelectedItem != null)
+            {
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    ResetAll();
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
+            }
+        }
+
+
+        /// <summary>
+        /// Resets all.
+        /// </summary>
+        private void ResetAll()
+        {
+            chkOptin.IsChecked = false;
+            chkPreferred.IsChecked = false;
+            txtSMSNumber.Text = string.Empty;
         }
     }
 }

@@ -31,7 +31,7 @@
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label ID="lblSocialstatus" runat="server" Text="Status" CssClass="col-form-label"></asp:Label>
-                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable">
+                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable" AutoPostBack="true" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged">
                     </asp:DropDownList>
                 </div>
             </div>
@@ -60,36 +60,36 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked',false)
+            $('#<%=txtSocialAccount.ClientID%>').val("");
         }
-
-        if (selectedStatus == 2) {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
-        }
-    });
-
-    $('#<%= chkOptIn.ClientID %>').click(function () {
-
-        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
-            $('#<%=ddlStatus.ClientID %>').val(3)
-        }
-
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
-            $('#<%=ddlStatus.ClientID %>').val(2);
+        else if (selectedStatus == 5) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false)
         }
     });
 
     $('#<%=txtSocialAccount.ClientID %>').change(function () {
         var SocialText = $('#<%=txtSocialAccount.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(SocialText).length == 0) {
             return false;
         }
         else {
-
-            $('#<%=ddlStatus.ClientID%>').val("2");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if (selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
 

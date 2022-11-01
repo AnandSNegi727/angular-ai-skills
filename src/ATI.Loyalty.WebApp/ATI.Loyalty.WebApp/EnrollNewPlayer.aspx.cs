@@ -36,6 +36,8 @@ using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared.Utilities;
+using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1153,7 +1155,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                PlayerRestriction playerRestriction = new PlayerRestriction(); ;
+                PlayerRestriction playerRestriction = new PlayerRestriction();
                 if (Session[DEFAULTPROP] != null)
                 {
                     propertyID = Convert.ToInt64(Session[DEFAULTPROP]);
@@ -2523,6 +2525,11 @@ namespace ATI.Loyalty.WebApp
             string message = string.Empty;
             try
             {
+                var telephonesList = EnrollmentDAL.GetPhone(PlayerId, null);
+                var emailsList = EnrollmentDAL.GetEmail(PlayerId, null);
+                var socialsList = EnrollmentDAL.GetSocial(PlayerId, null);
+                var smsList = EnrollmentDAL.GetSms(PlayerId, null);
+
                 if (pnlAddress.Visible)
                 {
                     var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
@@ -2531,27 +2538,107 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (pnlEmail.Visible)
                 {
-                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                    if (emails.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 email cannot be prefered.";
+                    var emails = pnlEmail.Controls
+                                    .OfType<ucPlayerEmail>()
+                                    .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.EmailAddress.Text))
+                                    .ToList();
+                    if (emails.Any())
+                    {
+                        if (emails.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 email cannot be prefered.";
+
+                        var validEmailsStatusList = emails.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && emails.Count > emailsList.Count
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred email is required.";
+                        }
+                    }
                 }
                 if (pnlSMS.Visible)
                 {
-                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                    if (sms.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 sms cannot be prefered.";
+                    var sms = pnlSMS.Controls
+                                .OfType<ucPlayerSMS>()
+                                .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SMSNumber.Text))
+                                .ToList();
+                    if (sms.Any())
+                    {
+                        if (sms.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 sms cannot be prefered.";
+
+                        var validSMSStatusList = sms.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && sms.Count > smsList.Count
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred sms is required.";
+                        }
+                    }
                 }
                 if (pnlSocial.Visible)
                 {
-                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                    if (socials.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 social cannot be prefered.";
+                    var socials = pnlSocial.Controls
+                                        .OfType<ucPlayerSocial>()
+                                        .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SocialAccount.Text))
+                                        .ToList();
+                    if (socials.Any())
+                    {
+                        if (socials.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 social cannot be prefered.";
+
+                        var validSocialStatusList = socials.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && socials.Count > socialsList.Count
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred social is required.";
+                        }
+                    }
                 }
                 if (pnlTelephone.Visible)
                 {
-                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                    if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 telephone cannot be prefered.";
+                    var telephones = pnlTelephone.Controls
+                                            .OfType<ucPlayerTelephone>()
+                                            .Where(x=>!x.DropDownStatus.SelectedValue.IsIn("-1") 
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1") 
+                                                        || !string.IsNullOrEmpty(x.PhoneNumber.Text))
+                                            .ToList();
+                    if (telephones.Any())
+                    {
+                        if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 telephone cannot be prefered.";
+
+                        var validTelephoneStatusList = telephones.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked) 
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE]) 
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && telephones.Count > telephonesList.Count
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred telephone is required.";
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -3761,26 +3848,25 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                SessionInfo _objSessionInfo;
-                var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
-                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
-                var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
-                var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
-                var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
-
-                string universalPlayerId = string.Empty;
                 wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
-                    bool IsUpdate = false;
+                    bool isUpdate = false;
+                    SessionInfo _objSessionInfo;
+                    string universalPlayerId = string.Empty;
+                    var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
+                    var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
+                    var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
+                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
+                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
+                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
+                    var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
+                    var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
+                    var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
 
-                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
+                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
                     PlayerId = objEnrollmentSpyder.PlayerId;
 
                     if (!string.IsNullOrEmpty(universalPlayerId))
@@ -3892,7 +3978,7 @@ namespace ATI.Loyalty.WebApp
 
 
 
-                        if (IsUpdate)
+                        if (isUpdate)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
@@ -4588,7 +4674,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && lstPlayerEmailCI.Any(x => x.ID == id))
                             {
-                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4,5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;
@@ -4626,7 +4712,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && lstPlayerPhoneCI.Any(x => x.ID == id))
                             {
-                                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != id && !x.BadPhone && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;
@@ -4657,7 +4743,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && listPlayerSocial.Any(x => x.PlayerSocialID == id))
                             {
-                                var newPreferredInfo = listPlayerSocial.Where(x => x.PlayerSocialID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = listPlayerSocial.Where(x => x.PlayerSocialID != id && !x.BadSocial && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;
@@ -4686,7 +4772,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id))
                             {
-                                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != id && !x.BadSMS && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;

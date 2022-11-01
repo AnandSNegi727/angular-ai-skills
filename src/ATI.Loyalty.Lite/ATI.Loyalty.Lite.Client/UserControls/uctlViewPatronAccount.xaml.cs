@@ -62,7 +62,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.PossibleDuplicateAccount);
+                this.Visibility = Visibility.Hidden;
+                UIHelper.RemoveCommentComponent(this.Parent);
             }
             catch (Exception)
             {
@@ -78,7 +79,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!String.IsNullOrEmpty(App.UniversalId))
                 {
                     ClientManager.CurrentLoadControl = UIHelper.ViewPatronAccount;
-                    UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.CancelEnrollPlayerPopup);
+                    UIHelper.LoadComponent(this.Parent, UIHelper.CancelEnrollPlayerPopup);
                 }
             }
             catch (Exception)
@@ -92,10 +93,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 BindPlayerDetails(App.PlayerID);
+                if (this.Visibility == Visibility.Visible)
+                {
+                    ((uctlEnrollPlayer)((Grid)this.Parent).Parent).DialogPanel.Visibility = Visibility.Hidden;
+                }
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
+            }
+        }
+
+        private void UserControl_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (this.Visibility != Visibility.Visible)
+            {
+                ((uctlEnrollPlayer)((Grid)this.Parent).Parent).DialogPanel.Visibility = Visibility.Visible;
             }
         }
     }

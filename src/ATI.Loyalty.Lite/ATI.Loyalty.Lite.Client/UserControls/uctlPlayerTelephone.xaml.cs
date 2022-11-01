@@ -130,9 +130,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(ph=>ph.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -180,6 +181,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                 }
             }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} Telephone status cannot be preferred."));
+            }
+
             _out = sb.ToString();
             return _out;
         }
@@ -374,14 +381,33 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 Label lbl = new Label();
                 if (!FormValidator.IsValidLong(txtTelephoneNumber.Text, lbl, "Telephone Number"))
                 {
-                    StatusComboBox.Text = "Yes";
-                    chkOptin.IsChecked = true;
+                    switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                    {
+                        case 2:
+                            {
+                                StatusComboBox.SelectedValue = 2;
+                                chkOptin.IsChecked = true;
+                            }
+                            break;
+                        case 4:
+                            {
+                                StatusComboBox.SelectedValue = 0;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        case 5:
+                            {
+                                StatusComboBox.SelectedValue = 5;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        default:
+                            {
+                                chkOptin.IsChecked = chkOptin.IsChecked;
+                            }
+                            break;
+                    }
                 }
-            }
-            else
-            {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
             }
         }
         public void ResetAllControls()
@@ -417,7 +443,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
@@ -449,27 +475,29 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
-            {
-                StatusComboBox.SelectedValue = "3";
-            }
-            if (chkOptin.IsChecked == true)
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
             {
                 chkOptin.IsChecked = false;
             }
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
+        }
+
+        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (StatusComboBox.SelectedItem != null)
             {
-                chkOptin.IsChecked = true;
+                if(Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    txtTelephoneNumber.Text = string.Empty;
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
+                if(Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
             }
         }
     }

@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -23,6 +24,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlSocialType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox SocialAccount { get { return txtSocialAccount; } }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -53,7 +55,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.SOCIAL_TYPE] = ds;
                 BindDropDown(ddlSocialType, ds.Tables[0], "SocialTypeID", "SocialType");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 Visiblility();
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
@@ -299,6 +303,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         sb.Append(string.Format("{0}", string.Empty));
                 }
 
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} Social account status cannot be preferred."));
+                    txtSocialAccount.CssClass += " ValidationError";
+                }
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -357,6 +366,24 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerSocial", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    chkOptIn.Checked = false;
+                    Prefered.Checked = false;
+                    txtSocialAccount.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    Prefered.Checked = false;
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }

@@ -21,6 +21,7 @@ using System.Web;
 using BUSINESS;
 using ATI.Loyalty.WebApp.CommonBase;
 using System.Reflection;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -70,6 +71,13 @@ namespace ATI.Loyalty.WebApp
         private const string PHONE = "Phone";
         private const string SOCIAL = "Social";
         private const string SMS = "SMS";
+        private readonly Dictionary<string, string> ContactInfoControlIDSet = new Dictionary<string, string>
+                                                                                {
+                                                                                  { AppConstants.Email,AppConstants.Lnk_EmailAddress},
+                                                                                  { AppConstants.Telephone,AppConstants.Lnk_Phone},
+                                                                                  { AppConstants.Social,AppConstants.Lnk_Social},
+                                                                                  { AppConstants.SMS,AppConstants.Lnk_SMS}
+                                                                                 };
         #endregion
 
         #region Variables & Objects
@@ -129,6 +137,12 @@ namespace ATI.Loyalty.WebApp
                             //btnCommon_Click(cssender, null);
                             Session.Remove(CONTACT_ACTIVE_TAB);
                         }
+                    }
+                    var controlID = Convert.ToString(Session[AppConstants.PANELTOSHOW]);
+                    Session[AppConstants.PANELTOSHOW] = string.Empty;
+                    if (!string.IsNullOrEmpty(controlID) && ContactInfoControlIDSet.ContainsKey(controlID))
+                    {
+                        InitializeAndUpdateContactInfoPanels(ContactInfoControlIDSet[controlID]);
                     }
                 }
                 if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
@@ -445,8 +459,6 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCommon_Click(object sender, EventArgs e)
         {
-            btnDelete.Visible = false;
-            lblMessage.Text = String.Empty;
             string buttonId = string.Empty;
             if (sender != null && sender is Button)
             {
@@ -458,6 +470,13 @@ namespace ATI.Loyalty.WebApp
                 var ctrl = (LinkButton)sender;
                 buttonId = ctrl.ID;
             }
+            InitializeAndUpdateContactInfoPanels(buttonId);
+        }
+
+        private void InitializeAndUpdateContactInfoPanels(string buttonId)
+        {
+            btnDelete.Visible = false;
+            lblMessage.Text = String.Empty;
             btnEmailAddress.CssClass =
                 btnPhone.CssClass = btnSocial.CssClass = btnSMS.CssClass = btnPhysicalAddress.CssClass = "btn btn-sm btn-block btn-outline-info";
             switch (buttonId)
@@ -648,6 +667,12 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
+                var telephonesList = EnrollmentDAL.GetPhone(playerID, null);
+                var emailsList = EnrollmentDAL.GetEmail(playerID, null);
+                var socialsList = EnrollmentDAL.GetSocial(playerID, null);
+                var smsList = EnrollmentDAL.GetSms(playerID, null);
+             
                 #region Update Player Flags
                 PublishHelper publishHelper = new PublishHelper();
                 long loginUserId;
@@ -746,9 +771,10 @@ namespace ATI.Loyalty.WebApp
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+                        var email = emailsList.FirstOrDefault(x => x.ID == objPlayerEmail.ID);
+                        if (email.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4,5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{email.ContactStatusDesc} cannot be preferred", false);                            
                             return;
                         }
                         else
@@ -786,9 +812,11 @@ namespace ATI.Loyalty.WebApp
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+
+                        var phone = telephonesList.FirstOrDefault(x => x.ID == objPlayerPhone.ID);
+                        if (phone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{phone.ContactStatusDesc} cannot be preferred", false);
                             return;
                         }
                         else
@@ -822,9 +850,11 @@ namespace ATI.Loyalty.WebApp
                             GlobalPreferences = null,
                             PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+
+                        var social = socialsList.FirstOrDefault(x => x.PlayerSocialID == objContactSocial.PlayerSocialID);
+                        if (social.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{social.ContactStatusDesc} cannot be preferred", false);
                             return;
                         }
                         else
@@ -857,9 +887,11 @@ namespace ATI.Loyalty.WebApp
                             GlobalPreferences = null,
                             PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString())
                         };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
+
+                        var sms = smsList.FirstOrDefault(x => x.PlayerSMSID == objContactSMS.PlayerSMSID);
+                        if (sms.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
                         {
-                            SetMessage(Resource.Optin_Required, false);                            
+                            SetMessage($"{sms.ContactStatusDesc} cannot be preferred", false);
                             return;
                         }
                         else
@@ -1106,6 +1138,7 @@ namespace ATI.Loyalty.WebApp
                 });
 
                 ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.EMAIL);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.Email;
                 SetMessage(Localize("EMAIL_DEL_MSG"), true);
             }
             else if (pnlPhone.Visible && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
@@ -1126,6 +1159,7 @@ namespace ATI.Loyalty.WebApp
                 });
 
                 ValidateAndUpdatePreferredContactInfo(id, PHONE);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.Telephone;
                 SetMessage(Localize("PHONE_DEL_MSG"), true);
             }
             else if (pnlSocial.Visible && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
@@ -1143,6 +1177,7 @@ namespace ATI.Loyalty.WebApp
                 });
 
                 ValidateAndUpdatePreferredContactInfo(id, SOCIAL);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.Social;
                 SetMessage(Localize("SOCIAL_DEL_MSG"), true);
             }
             else if (pnlSMS.Visible && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
@@ -1160,6 +1195,7 @@ namespace ATI.Loyalty.WebApp
                 });
 
                 ValidateAndUpdatePreferredContactInfo(id, SMS);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.SMS;
                 SetMessage(Localize("SMS_DEL_MSG"), true);
             }
             SyncAndUpdateContactInfoAndPlayerDetails();
@@ -1275,7 +1311,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -1292,7 +1328,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID && !x.BadPhone && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -1309,7 +1345,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID && !x.BadSocial && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -1326,7 +1362,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID && !x.BadSMS && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
