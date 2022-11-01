@@ -17,7 +17,6 @@ using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
 using System.Linq;
-using System.Reflection;
 using System.Transactions;
 
 namespace ATI.Loyalty.WebApp.Business
