@@ -208,7 +208,7 @@ namespace ATI.Loyalty.WebApp
 
             if (drpTelephoneStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPrefered.Checked || ChkOptin.Checked))
             {
-                lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} status Telephone cannot be preferred/Opt-In.";
+                lblPlayerPhoneMessage.Text = $"Cannot be selected as preferred/Opt-In for {drpTelephoneStatus.SelectedItem.Text} status.";
                 return;
             }
 

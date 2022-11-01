@@ -129,7 +129,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
-                MessageBox.Show($"{StatusComboBox.Text} Telephone status cannot be preferred/Opt-In.");
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                MessageBox.Show(msg);
                 retVal = false;
             }
 
