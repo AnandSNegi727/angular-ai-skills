@@ -448,7 +448,7 @@ namespace ATI.Loyalty.WebApp
 				}
 				if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkPreferred.Checked || chkOptIn.Checked))
 				{
-					lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} social account status cannot be preferred.";
+					lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} status Social account cannot be preferred/Opt-In.";
 					return false;
 				}
 

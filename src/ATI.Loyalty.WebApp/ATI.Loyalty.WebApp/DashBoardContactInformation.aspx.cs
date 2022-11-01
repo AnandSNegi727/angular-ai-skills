@@ -668,11 +668,11 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 var playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
-                var telephonesList = EnrollmentDAL.GetPhone(playerID, null);
-                var emailsList = EnrollmentDAL.GetEmail(playerID, null);
-                var socialsList = EnrollmentDAL.GetSocial(playerID, null);
-                var smsList = EnrollmentDAL.GetSms(playerID, null);
-             
+                var telephonesList = UpdateContactInformationDAL.getPlayerPhone(_universalPlayerId);
+                var emailsList = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
+                var socialsList = UpdateContactInformationDAL.getPlayerSocial(playerID, null);
+                var smsList = UpdateContactInformationDAL.getPlayerSMS(playerID, null);
+
                 #region Update Player Flags
                 PublishHelper publishHelper = new PublishHelper();
                 long loginUserId;
@@ -751,6 +751,8 @@ namespace ATI.Loyalty.WebApp
 
                 if (pnlEmailAddress.Visible)
                 {
+                    var objPlayerEmailList = new List<PlayerEmail>();
+
                     foreach (GridRecord rec in WdgEmailAddress.Rows)
                     {
                         object value = rec.DataKey[0];
@@ -771,16 +773,28 @@ namespace ATI.Loyalty.WebApp
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
-                        var email = emailsList.FirstOrDefault(x => x.ID == objPlayerEmail.ID);
-                        if (email.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4,5) && (rdbPreferred.Checked || chkOpt.Checked))
+                        objPlayerEmailList.Add(objPlayerEmail);
+                    }
+
+                    Func<PlayerEmail, bool> validatePreferred = objPlayerEmail =>
+                    {
+                        var res = false;
+
+                        if (objPlayerEmail.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn))
                         {
-                            SetMessage($"{email.ContactStatusDesc} cannot be preferred", false);                            
-                            return;
+                            var email = emailsList.FirstOrDefault(em => em.ID == objPlayerEmail.ID);
+                            SetMessage($"{email.ContactStatusDesc} status Email account cannot be selected as preferred/Opt-In", false);
+                            res = true;
                         }
-                        else
-                        {
-                            UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
-                        }
+                        return res;
+                    };
+                    if (objPlayerEmailList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objPlayerEmailList.ForEach(objPlayerEmail => UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail));
                     }
 
                     BindEmailAddress();
@@ -792,6 +806,8 @@ namespace ATI.Loyalty.WebApp
 
                 if (pnlPhone.Visible)
                 {
+                    var objPlayerPhoneList = new List<PlayerPhone>();
+
                     foreach (GridRecord rec in wdgPhone.Rows)
                     {
                         object value = rec.DataKey[0];
@@ -812,17 +828,29 @@ namespace ATI.Loyalty.WebApp
                             userId = _objSessionInfo.LoginName,
                             authorizerID = null
                         };
+                        objPlayerPhoneList.Add(objPlayerPhone);
+                    }
 
-                        var phone = telephonesList.FirstOrDefault(x => x.ID == objPlayerPhone.ID);
-                        if (phone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
+                    Func<PlayerPhone, bool> validatePreferred = objPlayerPhone =>
+                    {
+                        var res = false;
+                        
+                        if (objPlayerPhone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn))
                         {
-                            SetMessage($"{phone.ContactStatusDesc} cannot be preferred", false);
-                            return;
+                            var phone = telephonesList.FirstOrDefault(ph => ph.ID == objPlayerPhone.ID);
+                            SetMessage($"{phone.ContactStatusDesc} status Telephone cannot be selected as preferred/Opt-In", false);
+                            res = true;
                         }
-                        else
-                        {
-                            UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
-                        }
+                        return res;
+                    };
+
+                    if (objPlayerPhoneList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objPlayerPhoneList.ForEach(objPlayerPhone => UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone));
                     }
 
                     BindPhone();
@@ -834,6 +862,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (pnlSocial.Visible)
                 {
+                    var objContactSocialList = new List<ContactSocial>();
                     foreach (GridRecord rec in wdgSocial.Rows)
                     {
                         object value = rec.DataKey[0];
@@ -850,17 +879,29 @@ namespace ATI.Loyalty.WebApp
                             GlobalPreferences = null,
                             PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
                         };
+                        objContactSocialList.Add(objContactSocial);
+                    }
 
-                        var social = socialsList.FirstOrDefault(x => x.PlayerSocialID == objContactSocial.PlayerSocialID);
-                        if (social.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
+                    Func<ContactSocial, bool> validatePreferred = objContactSocial =>
+                    {
+                        var res = false;
+
+                        if (objContactSocial.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn))
                         {
-                            SetMessage($"{social.ContactStatusDesc} cannot be preferred", false);
-                            return;
+                            var social = socialsList.FirstOrDefault(sc => sc.PlayerSocialID == objContactSocial.PlayerSocialID);
+                            SetMessage($"{social.ContactStatusDesc} status Social account cannot be selected as preferred/Opt-In", false);
+                            res = true;
                         }
-                        else
-                        {
-                            UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
-                        }
+                        return res;
+                    };
+
+                    if (objContactSocialList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objContactSocialList.ForEach(objContactSocial => UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial));
                     }
                     BindSocial();
                 }
@@ -871,6 +912,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (pnlSMS.Visible)
                 {
+                    var objContactSMSList = new List<ContactSMS>();
                     foreach (GridRecord rec in wdgSMS.Rows)
                     {
                         object value = rec.DataKey[0];
@@ -887,17 +929,29 @@ namespace ATI.Loyalty.WebApp
                             GlobalPreferences = null,
                             PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString())
                         };
+                        objContactSMSList.Add(objContactSMS);
+                    }
 
-                        var sms = smsList.FirstOrDefault(x => x.PlayerSMSID == objContactSMS.PlayerSMSID);
-                        if (sms.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (rdbPreferred.Checked || chkOpt.Checked))
+                    Func<ContactSMS, bool> validatePreferred = objContactSMS =>
+                    {
+                        var res = false;
+
+                        if (objContactSMS.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSMS.Preferred.GetValueOrDefault(false) || objContactSMS.OptIn))
                         {
-                            SetMessage($"{sms.ContactStatusDesc} cannot be preferred", false);
-                            return;
+                            var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID);
+                            SetMessage($"{sms.ContactStatusDesc} status SMS account cannot be selected as preferred/Opt-In", false);
+                            res = true;
                         }
-                        else
-                        {
-                            UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSMS);
-                        }
+                        return res;
+                    };
+
+                    if (objContactSMSList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objContactSMSList.ForEach(objContactSMS => UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSMS));
                     }
                     BindSms();
                 }
