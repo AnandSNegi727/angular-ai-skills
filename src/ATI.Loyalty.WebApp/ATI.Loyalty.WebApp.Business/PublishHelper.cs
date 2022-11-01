@@ -11,6 +11,7 @@ using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using System.Collections.Generic;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace BUSINESS
 {
@@ -125,8 +126,30 @@ namespace BUSINESS
                 { 
                     cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
                     restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
+
+                    //Modify TransactionXML
+                    string masterPropertyCode = string.Empty;
+                    ConfigurationBLL configBll = new ConfigurationBLL();
+                    List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode("ATIMULTIPROPERTY", transactionObject.PropertyID);
+                    if(propertyConfig != null && propertyConfig.Count > 0)
+                    {
+                        if(!string.IsNullOrEmpty(propertyConfig[0].ConfigValue2))
+                        {
+                            var propertyDetails = configBll.GetPropertyByPropID(Convert.ToInt64(propertyConfig[0].ConfigValue2));
+                            if(propertyDetails != null)
+                            {
+                                masterPropertyCode = propertyDetails.CorpProp;
+                                //Changing the outbound header propertyId to master Property Id
+                                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("<propertyID>"+transactionObject.PropertyID+"</propertyID>", "<propertyID>" + propertyDetails.PropertyID + "</propertyID>");
+                                transactionObject.PropertyID = propertyDetails.PropertyID;
+                            }
+                        }
+                    }
+
+                    ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform transactionXMLTransform = new ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform();
+                    transactionObject.TransactionXML = transactionXMLTransform.GetTransformedTransactionXML(transactionObject.TransactionXML, masterPropertyCode);                   
                 }
-               
+
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                 routingKey= routingKey + ".property" + transactionObject.PropertyID.ToString();
