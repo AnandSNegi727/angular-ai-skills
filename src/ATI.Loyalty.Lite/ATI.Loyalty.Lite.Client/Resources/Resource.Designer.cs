@@ -304,6 +304,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Opt-In is required, if preferred is selected..
+        /// </summary>
+        internal static string OPTIN_REQUIRED {
+            get {
+                return ResourceManager.GetString("OPTIN_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Changes cannot be saved without any other Phone preferred selection..
         /// </summary>
         internal static string PHONE_PREFERRED_VALIDATION {

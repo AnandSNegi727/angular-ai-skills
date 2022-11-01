@@ -580,7 +580,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
                                 };
-                                clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+
+                                if (rdbPreferred.IsChecked == true && chkOpt.IsChecked == false)
+                                {
+                                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.OPTIN_REQUIRED;
+                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                    return;
+                                }
+                                else
+                                {
+                                    clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                                }
+                                
                             }
                         }
                         bindPlayerAddress();
@@ -610,7 +621,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
                                 };
-                                clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+
+                                if (rdbPreferred.IsChecked == true && chkOpt.IsChecked == false)
+                                {
+                                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.OPTIN_REQUIRED;
+                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                    return;
+                                }
+                                else
+                                {
+                                    clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+                                }
                             }
                         }
                         bindPlayerEmail();
@@ -641,7 +662,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
                                 };
-                                clientmanager.UpdatePlayerPhone(objPlayerPhone);
+
+                                if (rdbPreferred.IsChecked == true && chkOpt.IsChecked == false)
+                                {
+                                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.OPTIN_REQUIRED;
+                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                    return;
+                                }
+                                else
+                                {
+                                    clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                                }
+                                
                             }
                         }
                         bindPlayerPhone();
@@ -673,7 +705,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     PlayerID = ClientManager.AccountDetails.PlayerId,
                                     ContactStatusTypeID = Convert.ToInt64(txtStatusType.Text)
                                 };
-                                clientmanager.UpdateContactInfoSocial(objContactSocial);
+
+                                if (rdbPreferred.IsChecked == true && chkOpt.IsChecked == false)
+                                {
+                                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.OPTIN_REQUIRED;
+                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                    return;
+                                }
+                                else
+                                {
+                                    clientmanager.UpdateContactInfoSocial(objContactSocial);
+                                }
+                                
                             }
                         }
                         bindPlayerSocial();
@@ -706,7 +749,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     ContactStatusTypeID = Convert.ToInt64(txtStatusType.Text)
 
                                 };
-                                clientmanager.UpdateContactInfoSMS(objContactSMS);
+
+                                if (rdbPreferred.IsChecked == true && chkOpt.IsChecked == false)
+                                {
+                                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.OPTIN_REQUIRED;
+                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                    return;
+                                }
+                                else
+                                {
+                                    clientmanager.UpdateContactInfoSMS(objContactSMS);
+                                }
+                                
                             }
                         }
                         bindplayerSMS();
