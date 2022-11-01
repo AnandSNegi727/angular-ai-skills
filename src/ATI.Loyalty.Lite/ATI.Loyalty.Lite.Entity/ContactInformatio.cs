@@ -76,6 +76,7 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadEmail { get; set; }
         public bool Preferred { get; set; }
         public long ContactStatusTypeID { get; set; }
+        public string ContactStatusDesc { get; set; }
         public long PropertyID { get; set; }
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
@@ -120,6 +121,7 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerId { get; set; }
         public DateTime? TransactionDate { get; set; }
+        public string ContactStatusDesc { get; set; }
     }
     public class ContactSocial
     {
@@ -139,6 +141,7 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadSocial { get; set; }
         public bool Primary { get; set; }
         public long ContactStatusTypeID { get; set; }
+        public string ContactStatusDesc { get; set; }
     }
     public class ContactSMS
     {
@@ -170,6 +173,7 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadSMS { get; set; }
         public bool Primary { get; set; }
         public long ContactStatusTypeID { get; set; }
+        public string ContactStatusDesc { get; set; }
     }
     public class PlayerContactFlagInfo
     {

@@ -293,7 +293,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                 if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
                 {
-                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status Social account cannot be preferred."));
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
                     txtSocialAccount.CssClass += " ValidationError";
                 }
 

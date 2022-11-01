@@ -783,7 +783,7 @@ namespace ATI.Loyalty.WebApp
                         if (objPlayerEmail.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn))
                         {
                             var email = emailsList.FirstOrDefault(em => em.ID == objPlayerEmail.ID);
-                            SetMessage($"{email.ContactStatusDesc} status Email account cannot be selected as preferred/Opt-In", false);
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {email.ContactStatusDesc} status", false);
                             res = true;
                         }
                         return res;
@@ -838,7 +838,7 @@ namespace ATI.Loyalty.WebApp
                         if (objPlayerPhone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn))
                         {
                             var phone = telephonesList.FirstOrDefault(ph => ph.ID == objPlayerPhone.ID);
-                            SetMessage($"{phone.ContactStatusDesc} status Telephone cannot be selected as preferred/Opt-In", false);
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {phone.ContactStatusDesc} status", false);
                             res = true;
                         }
                         return res;
@@ -889,7 +889,7 @@ namespace ATI.Loyalty.WebApp
                         if (objContactSocial.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn))
                         {
                             var social = socialsList.FirstOrDefault(sc => sc.PlayerSocialID == objContactSocial.PlayerSocialID);
-                            SetMessage($"{social.ContactStatusDesc} status Social account cannot be selected as preferred/Opt-In", false);
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {social.ContactStatusDesc} status", false);
                             res = true;
                         }
                         return res;
@@ -938,8 +938,8 @@ namespace ATI.Loyalty.WebApp
 
                         if (objContactSMS.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSMS.Preferred.GetValueOrDefault(false) || objContactSMS.OptIn))
                         {
-                            var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID);
-                            SetMessage($"{sms.ContactStatusDesc} status SMS account cannot be selected as preferred/Opt-In", false);
+                            var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID); 
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {sms.ContactStatusDesc} status", false);
                             res = true;
                         }
                         return res;
