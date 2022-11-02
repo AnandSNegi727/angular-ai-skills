@@ -292,6 +292,7 @@
 		<row><td>CHKBOX_TC</td><td>0</td></row>
 		<row><td>ISCHECKFORPRODUCTUPDATES</td><td>1</td></row>
 		<row><td>LAUNCHPROGRAM</td><td>1</td></row>
+		<row><td>OCP_ENABLED</td><td>1</td></row>
 	</table>
 
 	<table name="Class">
@@ -407,30 +408,34 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>AdminWelcome</td><td>TextLine1</td><td>Text</td><td>135</td><td>8</td><td>225</td><td>45</td><td>196611</td><td/><td>##IDS__IsAdminInstallPointWelcome_Wizard##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>AdminWelcome</td><td>TextLine2</td><td>Text</td><td>135</td><td>55</td><td>228</td><td>45</td><td>196611</td><td/><td>##IDS__IsAdminInstallPointWelcome_ServerImage##</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Back</td><td>PushButton</td><td>161</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Back</td><td>PushButton</td><td>161</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Text3</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
 		<row><td>ApplicationConfiguration</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Branding1</td><td>Text</td><td>4</td><td>271</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Branding2</td><td>Text</td><td>3</td><td>269</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>PushButton</td><td>299</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text2</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Branding1</td><td>Text</td><td>4</td><td>304</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Branding2</td><td>Text</td><td>3</td><td>302</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>PushButton</td><td>299</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text6</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>CheckBox1</td><td>CheckBox</td><td>18</td><td>155</td><td>133</td><td>11</td><td>3</td><td>OCP_ENABLED</td><td>##NEW_STRING41##</td><td>OCP_IP</td><td>##NEW_STRING44##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>308</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>122</td><td>70</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_SERVER</td><td/><td>Edit5</td><td>##NEW_STRING27##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>122</td><td>70</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_SERVER</td><td/><td>Edit2</td><td>##NEW_STRING27##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>122</td><td>90</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_NAME</td><td/><td>Edit3</td><td>##NEW_STRING28##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>122</td><td>110</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_USER</td><td/><td>Edit4</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>122</td><td>130</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>Text1</td><td>##NEW_STRING30##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>121</td><td>150</td><td>230</td><td>15</td><td>7</td><td>EDIT_OPENGATEWAY_SCHEME</td><td/><td>Edit6</td><td>##NEW_STRING37##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>122</td><td>169</td><td>230</td><td>15</td><td>7</td><td>EDIT_OPENGATEWAY_HOST</td><td/><td>Edit7</td><td>##NEW_STRING38##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit7</td><td>Edit</td><td>121</td><td>190</td><td>230</td><td>15</td><td>7</td><td>EDIT_OPENGATEWAY_PORT</td><td/><td>Back</td><td>##NEW_STRING39##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>18</td><td>71</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>18</td><td>91</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>18</td><td>112</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text4</td><td>Text</td><td>18</td><td>131</td><td>75</td><td>15</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING13##</td><td>Edit2</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>18</td><td>151</td><td>95</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING34##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>18</td><td>172</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING35##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>18</td><td>190</td><td>75</td><td>15</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING36##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>122</td><td>130</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>CheckBox1</td><td>##NEW_STRING30##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>GroupBox1</td><td>GroupBox</td><td>15</td><td>170</td><td>343</td><td>123</td><td>3</td><td/><td>##NEW_STRING40##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Edit</td><td>124</td><td>260</td><td>220</td><td>13</td><td>7</td><td>OCP_ETX</td><td/><td>Next</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_IP</td><td>Edit</td><td>124</td><td>190</td><td>220</td><td>15</td><td>7</td><td>OCP_HOST</td><td/><td>OCP_PORT</td><td>##NEW_STRING37##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_PORT</td><td>Edit</td><td>124</td><td>210</td><td>220</td><td>15</td><td>23</td><td>OCP_PORT</td><td/><td>OCP_STX</td><td>##NEW_STRING38##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_STX</td><td>Edit</td><td>124</td><td>230</td><td>220</td><td>15</td><td>7</td><td>OCP_STX</td><td/><td>OCP_ETX</td><td>##NEW_STRING39##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>18</td><td>71</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>18</td><td>91</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>18</td><td>112</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Cancel</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text4</td><td>Text</td><td>18</td><td>131</td><td>75</td><td>15</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING13##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>25</td><td>190</td><td>95</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING34##</td><td>GroupBox1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>25</td><td>210</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING35##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>24</td><td>230</td><td>75</td><td>21</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING36##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>25</td><td>260</td><td>75</td><td>21</td><td>65539</td><td>NewProperty24</td><td>##NEW_STRING42##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Text</td><td>Text</td><td>48</td><td>15</td><td>194</td><td>30</td><td>131075</td><td/><td>##IDS__IsCancelDlg_ConfirmCancel##</td><td/><td/><td>0</td><td/><td/><td/></row>
@@ -791,6 +796,14 @@
 		<col key="yes" def="s50">Control_</col>
 		<col key="yes" def="s50">Action</col>
 		<col key="yes" def="s255">Condition</col>
+		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Disable</td><td>OCP_ENABLED &lt;&gt; "1"</td></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Enable</td><td>OCP_ENABLED = "1"</td></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_IP</td><td>Disable</td><td>OCP_ENABLED &lt;&gt; "1"</td></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_IP</td><td>Enable</td><td>OCP_ENABLED = "1"</td></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_PORT</td><td>Disable</td><td>OCP_ENABLED &lt;&gt; "1"</td></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_PORT</td><td>Enable</td><td>OCP_ENABLED = "1"</td></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_STX</td><td>Disable</td><td>OCP_ENABLED &lt;&gt; "1"</td></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_STX</td><td>Enable</td><td>OCP_ENABLED = "1"</td></row>
 		<row><td>CustomSetup</td><td>ChangeFolder</td><td>Hide</td><td>Installed</td></row>
 		<row><td>CustomSetup</td><td>Details</td><td>Hide</td><td>Installed</td></row>
 		<row><td>CustomSetup</td><td>InstallLabel</td><td>Hide</td><td>Installed</td></row>
@@ -903,7 +916,8 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_DB_SERVER = "" OR EDIT_OPENGATEWAY_SCHEME = "" OR EDIT_OPENGATEWAY_HOST = "" OR EDIT_OPENGATEWAY_PORT = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_DB_SERVER = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>OCP_ENABLED = "1" AND (OCP_HOST = "" OR OCP_PORT = "" OR OCP_STX = "" OR OCP_ETX = "")</td><td>3</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -1112,7 +1126,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>AdminChangeFolder</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Tail</td><td>OK</td><td>Cancel</td><td>Install Point Browse</td><td/><td>0</td><td/></row>
 		<row><td>AdminNetworkLocation</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Network Location</td><td/><td>0</td><td/></row>
 		<row><td>AdminWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Administration Welcome</td><td/><td>0</td><td/></row>
-		<row><td>ApplicationConfiguration</td><td>50</td><td>50</td><td>373</td><td>307</td><td>3</td><td>##ID_STRING2##</td><td>Text1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
+		<row><td>ApplicationConfiguration</td><td>50</td><td>50</td><td>374</td><td>340</td><td>3</td><td>##ID_STRING2##</td><td>Text1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>CancelSetup</td><td>50</td><td>50</td><td>260</td><td>85</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>No</td><td>No</td><td>No</td><td>Cancel</td><td/><td>0</td><td/></row>
 		<row><td>CustomSetup</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Tree</td><td>Next</td><td>Cancel</td><td>Custom Selection</td><td/><td>0</td><td/></row>
 		<row><td>CustomSetupTips</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Custom Setup Tips</td><td/><td>0</td><td/></row>
@@ -2676,7 +2690,10 @@ Session.Property("ApplicationName") = AppName
 		<row><td>DBPASSWORD</td><td>ConfigChanges</td><td>**DBPASSWORD**</td><td>[EDIT_DB_PASSWORD]</td><td>3</td><td>4</td></row>
 		<row><td>DBSERVER</td><td>ConfigChanges</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>3</td><td>1</td></row>
 		<row><td>DBUSER</td><td>ConfigChanges</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>3</td><td>3</td></row>
-		<row><td>SPYDER_URL</td><td>ConfigChanges</td><td>**SPYDER_SERVICE_URL**</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>3</td><td>5</td></row>
+		<row><td>OCP_ETX</td><td>ConfigChanges</td><td>**ETX_CODE**</td><td>[OCP_ETX]</td><td>1</td><td>8</td></row>
+		<row><td>OCP_IP</td><td>ConfigChanges</td><td>**PRINTER_IP_ADDRESS**</td><td>[OCP_HOST]</td><td>1</td><td>5</td></row>
+		<row><td>OCP_PORT</td><td>ConfigChanges</td><td>**PRINTER_PORT**</td><td>[OCP_PORT]</td><td>1</td><td>6</td></row>
+		<row><td>OCP_STX</td><td>ConfigChanges</td><td>**STX_CODE**</td><td>[OCP_STX]</td><td>1</td><td>7</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -2884,7 +2901,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>IDS_ACTIONTEXT_Validating</td><td>1033</td><td>Validating install</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingINI</td><td>1033</td><td>Writing INI file values</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingRegistry</td><td>1033</td><td>Writing system registry values</td><td>0</td><td/><td>-1038031724</td></row>
-		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the database details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>715483183</td></row>
+		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the database or Printer details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>363479375</td></row>
 		<row><td>IDS_BACK</td><td>1033</td><td>&lt; &amp;Back</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL</td><td>1033</td><td>Cancel</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL2</td><td>1033</td><td>&amp;Cancel</td><td>0</td><td/><td>-1038031724</td></row>
@@ -4412,7 +4429,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING1509</td><td>1033</td><td>client</td><td>0</td><td/><td>-73049583</td></row>
 		<row><td>ID_STRING151</td><td>1033</td><td>Connector_Service_Instance_6</td><td>0</td><td/><td>581289646</td></row>
 		<row><td>ID_STRING1510</td><td>1033</td><td>address</td><td>0</td><td/><td>-73049583</td></row>
-		<row><td>ID_STRING1511</td><td>1033</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>0</td><td/><td>-73051183</td></row>
 		<row><td>ID_STRING1512</td><td>1033</td><td>binding</td><td>0</td><td/><td>-73049583</td></row>
 		<row><td>ID_STRING1513</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>-73049583</td></row>
 		<row><td>ID_STRING1514</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>-73047535</td></row>
@@ -4556,7 +4572,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING1639</td><td>1033</td><td>client</td><td>0</td><td/><td>-853091574</td></row>
 		<row><td>ID_STRING164</td><td>1033</td><td>Laws_Service_Instance_4</td><td>0</td><td/><td>1118123434</td></row>
 		<row><td>ID_STRING1640</td><td>1033</td><td>address</td><td>0</td><td/><td>-853091574</td></row>
-		<row><td>ID_STRING1641</td><td>1033</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>0</td><td/><td>-853093014</td></row>
 		<row><td>ID_STRING1642</td><td>1033</td><td>binding</td><td>0</td><td/><td>-853089526</td></row>
 		<row><td>ID_STRING1643</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>-853089526</td></row>
 		<row><td>ID_STRING1644</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>-853087478</td></row>
@@ -4735,7 +4750,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING180</td><td>1033</td><td>type</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING1800</td><td>1033</td><td>client</td><td>0</td><td/><td>229032209</td></row>
 		<row><td>ID_STRING1801</td><td>1033</td><td>address</td><td>0</td><td/><td>229032209</td></row>
-		<row><td>ID_STRING1802</td><td>1033</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>0</td><td/><td>229026225</td></row>
 		<row><td>ID_STRING1803</td><td>1033</td><td>binding</td><td>0</td><td/><td>229034257</td></row>
 		<row><td>ID_STRING1804</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>229034257</td></row>
 		<row><td>ID_STRING1805</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>229034257</td></row>
@@ -4908,7 +4922,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING1956</td><td>1033</td><td>binding[@name="BasicHttpBinding_SpyderHaloService"]</td><td>0</td><td/><td>-576271443</td></row>
 		<row><td>ID_STRING1957</td><td>1033</td><td>client</td><td>0</td><td/><td>-576271443</td></row>
 		<row><td>ID_STRING1958</td><td>1033</td><td>address</td><td>0</td><td/><td>-576269395</td></row>
-		<row><td>ID_STRING1959</td><td>1033</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>0</td><td/><td>-576322483</td></row>
 		<row><td>ID_STRING196</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING1960</td><td>1033</td><td>binding</td><td>0</td><td/><td>-576267347</td></row>
 		<row><td>ID_STRING1961</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>-576267347</td></row>
@@ -5086,7 +5099,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING2115</td><td>1033</td><td>binding[@name="BasicHttpBinding_SpyderHaloService"]</td><td>0</td><td/><td>1579549521</td></row>
 		<row><td>ID_STRING2116</td><td>1033</td><td>client</td><td>0</td><td/><td>1579551569</td></row>
 		<row><td>ID_STRING2117</td><td>1033</td><td>address</td><td>0</td><td/><td>1579551569</td></row>
-		<row><td>ID_STRING2118</td><td>1033</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>0</td><td/><td>1579608945</td></row>
 		<row><td>ID_STRING2119</td><td>1033</td><td>binding</td><td>0</td><td/><td>1579553617</td></row>
 		<row><td>ID_STRING212</td><td>1033</td><td>Laws.log</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING2120</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>1579553617</td></row>
@@ -5260,7 +5272,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING2272</td><td>1033</td><td>binding[@name="BasicHttpBinding_SpyderHaloService"]</td><td>0</td><td/><td>1579555825</td></row>
 		<row><td>ID_STRING2273</td><td>1033</td><td>client</td><td>0</td><td/><td>1579557873</td></row>
 		<row><td>ID_STRING2274</td><td>1033</td><td>address</td><td>0</td><td/><td>1579557873</td></row>
-		<row><td>ID_STRING2275</td><td>1033</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>0</td><td/><td>1579553841</td></row>
 		<row><td>ID_STRING2276</td><td>1033</td><td>binding</td><td>0</td><td/><td>1579559921</td></row>
 		<row><td>ID_STRING2277</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>1579559921</td></row>
 		<row><td>ID_STRING2278</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>1579559921</td></row>
@@ -5435,7 +5446,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING243</td><td>1033</td><td>add[@name="PennDefault" and @switchValue="All"]</td><td>0</td><td/><td>1118131850</td></row>
 		<row><td>ID_STRING2430</td><td>1033</td><td>client</td><td>0</td><td/><td>1579554193</td></row>
 		<row><td>ID_STRING2431</td><td>1033</td><td>address</td><td>0</td><td/><td>1579554193</td></row>
-		<row><td>ID_STRING2432</td><td>1033</td><td>[EDIT_OPENGATEWAY_SCHEME]://[EDIT_OPENGATEWAY_HOST]:[EDIT_OPENGATEWAY_PORT]/</td><td>0</td><td/><td>1579550225</td></row>
 		<row><td>ID_STRING2433</td><td>1033</td><td>binding</td><td>0</td><td/><td>1579556241</td></row>
 		<row><td>ID_STRING2434</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>1579558289</td></row>
 		<row><td>ID_STRING2435</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>1579558289</td></row>
@@ -6335,13 +6345,18 @@ Session.Property("ApplicationName") = AppName
 		<row><td>NEW_STRING31</td><td>1033</td><td>Spyderway Service Scheme|</td><td>0</td><td/><td>472219213</td></row>
 		<row><td>NEW_STRING32</td><td>1033</td><td>Spyderway Service Host IP|</td><td>0</td><td/><td>472229453</td></row>
 		<row><td>NEW_STRING33</td><td>1033</td><td>Spyderway Service Port|</td><td>0</td><td/><td>472237645</td></row>
-		<row><td>NEW_STRING34</td><td>1033</td><td>Spyder-Service Scheme</td><td>0</td><td/><td>-853099700</td></row>
-		<row><td>NEW_STRING35</td><td>1033</td><td>Spyder-Service Host</td><td>0</td><td/><td>-853093556</td></row>
-		<row><td>NEW_STRING36</td><td>1033</td><td>Spyder-Service Port</td><td>0</td><td/><td>-853133076</td></row>
-		<row><td>NEW_STRING37</td><td>1033</td><td>Loyalty DB Name|</td><td>0</td><td/><td>-853094260</td></row>
-		<row><td>NEW_STRING38</td><td>1033</td><td>Loyalty DB User|</td><td>0</td><td/><td>-853094260</td></row>
-		<row><td>NEW_STRING39</td><td>1033</td><td>Loyalty DB Password|</td><td>0</td><td/><td>-853092212</td></row>
+		<row><td>NEW_STRING34</td><td>1033</td><td>IP Address</td><td>0</td><td/><td>363481614</td></row>
+		<row><td>NEW_STRING35</td><td>1033</td><td>Port</td><td>0</td><td/><td>363489806</td></row>
+		<row><td>NEW_STRING36</td><td>1033</td><td>Start of Text Character (STX)</td><td>0</td><td/><td>363484078</td></row>
+		<row><td>NEW_STRING37</td><td>1033</td><td>Host or IP of Open Card Printer|</td><td>0</td><td/><td>363504718</td></row>
+		<row><td>NEW_STRING38</td><td>1033</td><td>Port Number|</td><td>0</td><td/><td>363482190</td></row>
+		<row><td>NEW_STRING39</td><td>1033</td><td>Start of Text Character|</td><td>0</td><td/><td>363510926</td></row>
 		<row><td>NEW_STRING4</td><td>1033</td><td/><td>0</td><td/><td>2091029616</td></row>
+		<row><td>NEW_STRING40</td><td>1033</td><td>{&amp;MSSWhiteSerif8}</td><td>0</td><td/><td>363491789</td></row>
+		<row><td>NEW_STRING41</td><td>1033</td><td>Open Card Printer Detail</td><td>0</td><td/><td>363487949</td></row>
+		<row><td>NEW_STRING42</td><td>1033</td><td>End of Text Character (ETX)</td><td>0</td><td/><td>363510734</td></row>
+		<row><td>NEW_STRING43</td><td>1033</td><td>End of Text Character|</td><td>0</td><td/><td>363465902</td></row>
+		<row><td>NEW_STRING44</td><td>1033</td><td>Check this, if you like to configure Open Card Printer detail|</td><td>0</td><td/><td>363522383</td></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
@@ -7276,7 +7291,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISXmlElementAttrib516</td><td>ISXmlElement334</td><td>##ID_STRING1498##</td><td>##ID_STRING1499##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib517</td><td>ISXmlElement334</td><td>##ID_STRING1500##</td><td>##ID_STRING1501##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib518</td><td>ISXmlElement338</td><td>##ID_STRING1506##</td><td>##ID_STRING1507##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib519</td><td>ISXmlElement340</td><td>##ID_STRING1510##</td><td>##ID_STRING1511##</td><td>5</td></row>
+		<row><td>ISXmlElementAttrib519</td><td>ISXmlElement340</td><td>##ID_STRING1510##</td><td>***IS_STRING_NOT_DEFINED***</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib52</td><td>ISXmlElement34</td><td>##ID_STRING180##</td><td>##ID_STRING181##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib520</td><td>ISXmlElement340</td><td>##ID_STRING1512##</td><td>##ID_STRING1513##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib521</td><td>ISXmlElement340</td><td>##ID_STRING1514##</td><td>##ID_STRING1515##</td><td>5</td></row>
@@ -7333,7 +7348,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISXmlElementAttrib568</td><td>ISXmlElement365</td><td>##ID_STRING1791##</td><td>##ID_STRING1792##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib569</td><td>ISXmlElement369</td><td>##ID_STRING1797##</td><td>##ID_STRING1798##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib57</td><td>ISXmlElement36</td><td>##ID_STRING192##</td><td>##ID_STRING193##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib570</td><td>ISXmlElement371</td><td>##ID_STRING1801##</td><td>##ID_STRING1802##</td><td>5</td></row>
+		<row><td>ISXmlElementAttrib570</td><td>ISXmlElement371</td><td>##ID_STRING1801##</td><td>***IS_STRING_NOT_DEFINED***</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib571</td><td>ISXmlElement371</td><td>##ID_STRING1803##</td><td>##ID_STRING1804##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib572</td><td>ISXmlElement371</td><td>##ID_STRING1805##</td><td>##ID_STRING1806##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib573</td><td>ISXmlElement371</td><td>##ID_STRING1807##</td><td>##ID_STRING1808##</td><td>5</td></row>
@@ -7901,9 +7916,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_USER</td><td/><td/></row>
 		<row><td>EDIT_DB_USER1</td><td>0</td><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
-		<row><td>EDIT_OPENGATEWAY_HOST</td><td/><td/></row>
-		<row><td>EDIT_OPENGATEWAY_PORT</td><td>2700</td><td/></row>
-		<row><td>EDIT_OPENGATEWAY_SCHEME</td><td>http</td><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_USER</td><td/><td/></row>
 		<row><td>EDIT_SVC_PWD</td><td/><td/></row>
@@ -7951,6 +7963,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty21</td><td>0</td><td/></row>
 		<row><td>NewProperty22</td><td>0</td><td/></row>
 		<row><td>NewProperty23</td><td>0</td><td/></row>
+		<row><td>NewProperty24</td><td>0</td><td/></row>
 		<row><td>NewProperty3</td><td>0</td><td/></row>
 		<row><td>NewProperty4</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
@@ -7958,6 +7971,11 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty7</td><td>0</td><td/></row>
 		<row><td>NewProperty8</td><td>0</td><td/></row>
 		<row><td>NewProperty9</td><td>0</td><td/></row>
+		<row><td>OCP_ENABLED</td><td/><td/></row>
+		<row><td>OCP_ETX</td><td>3E</td><td/></row>
+		<row><td>OCP_HOST</td><td>localhost</td><td/></row>
+		<row><td>OCP_PORT</td><td>9100</td><td/></row>
+		<row><td>OCP_STX</td><td>003C</td><td/></row>
 		<row><td>PIDTemplate</td><td>12345&lt;###-%%%%%%%&gt;@@@@@</td><td/></row>
 		<row><td>PROGMSG_IIS_CREATEAPPPOOL</td><td>##IDS_PROGMSG_IIS_CREATEAPPPOOL##</td><td/></row>
 		<row><td>PROGMSG_IIS_CREATEAPPPOOLS</td><td>##IDS_PROGMSG_IIS_CREATEAPPPOOLS##</td><td/></row>
@@ -7995,7 +8013,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;EDIT_OPENGATEWAY_SCHEME;EDIT_OPENGATEWAY_HOST;EDIT_OPENGATEWAY_PORT;DOTNETVERSIONCHECK</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;OCP_HOST;OCP_PORT;OCP_STX;DOTNETVERSIONCHECK;OCP_ENABLED;OCP_ETX</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>UpgradeCode</td><td>{B10429B4-C762-4DEE-AEFF-FABAA3FFF60B}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
