@@ -40,6 +40,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-SOCIAL";
 
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
@@ -239,6 +240,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 chkOptin.IsChecked = false;
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void txtAccountName_LostFocus(object sender, RoutedEventArgs e)
@@ -272,6 +274,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         break;
                 }
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
 
         }
 
@@ -305,6 +308,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     chkPreferred.IsChecked = false;
                 }
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
 
@@ -316,6 +320,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtAccountName.Text = string.Empty;
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
     }
 }
