@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Printing;
@@ -282,17 +281,7 @@ namespace BatchEnrollCardPrint.Controls
                                 //    printResult = _PrintCard_Evolis(printTemplate, App.PrinterInfo.PrinterName, result.CustomerEnrolled.Track1Number, result.CustomerEnrolled.Track2Number, "");
                                 //    break;
                                 case EncoderType.OpenCard:
-                                    string OCPPrinterIP = ConfigurationManager.AppSettings["OCPPrinterIP"];
-                                    string OCPPrinterPort = ConfigurationManager.AppSettings["OCPPrinterPort"];
-                                    string OCP_STX = ConfigurationManager.AppSettings["STX"];
-                                    string OCP_ETX = ConfigurationManager.AppSettings["ETX"];
-                                    string OCP_DELIMITER = ConfigurationManager.AppSettings["DELIMITER"];
-                                    var canprint = CardBatchDAL.CanPrintExpireDate(_playerInfo.PlayerProfileId);
-                                    var standardTierExpiration = CommonMethod.GetTierExpirationDate_OCP(canprint, _playerInfo.ExpirationDate.ToString());
-                                    OpenCardPrinterProcessor openCardPrinter = new OpenCardPrinterProcessor(track1Data, track2Data, _playerInfo.MIDDLENAME, _playerInfo.IdentificationValue, standardTierExpiration, OCPPrinterIP, OCPPrinterPort, OCP_STX, OCP_ETX, OCP_DELIMITER);
-                                    openCardPrinter.Print();
-                                    printResult = true;
-                                    CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
+                                    printResult = CommonMethod.ProcessOpenCardPrint(track1Data, track2Data, _playerInfo);
                                     break;
                             }
                         }

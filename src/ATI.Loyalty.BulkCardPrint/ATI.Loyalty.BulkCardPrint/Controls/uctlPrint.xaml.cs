@@ -1,5 +1,4 @@
 using System;
-using System.Configuration;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.IO;
@@ -409,17 +408,7 @@ namespace BatchEnrollCardPrint.Controls
                                 CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
                                 break;
                             case EncoderType.OpenCard:
-                                string OCPPrinterIP = ConfigurationManager.AppSettings["OCPPrinterIP"];
-                                string OCPPrinterPort = ConfigurationManager.AppSettings["OCPPrinterPort"];
-                                string OCP_STX = ConfigurationManager.AppSettings["STX"];
-                                string OCP_ETX = ConfigurationManager.AppSettings["ETX"];
-                                string OCP_DELIMITER = ConfigurationManager.AppSettings["DELIMITER"];
-                                var canprint = CardBatchDAL.CanPrintExpireDate(_playerInfo.PlayerProfileId);
-                                var standardTierExpiration = CommonMethod.GetTierExpirationDate_OCP(canprint, _playerInfo.ExpirationDate.ToString());
-                                OpenCardPrinterProcessor openCardPrinter = new OpenCardPrinterProcessor(result.Track1Number, result.Track2Number, _playerInfo.MIDDLENAME, _playerInfo.IdentificationValue, standardTierExpiration, OCPPrinterIP, OCPPrinterPort, OCP_STX, OCP_ETX, OCP_DELIMITER);
-                                openCardPrinter.Print();
-                                printResult = true;
-                                CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
+                                printResult = CommonMethod.ProcessOpenCardPrint(result.Track1Number, result.Track2Number, _playerInfo);
                                 break;
                         }
                     }
@@ -479,6 +468,8 @@ namespace BatchEnrollCardPrint.Controls
 
             App.dispatcher.Invoke(new Action(this.EndPrint), null);
         }
+
+       
 
         private void PrintFront(object sender, PrintPageEventArgs args)
         {
