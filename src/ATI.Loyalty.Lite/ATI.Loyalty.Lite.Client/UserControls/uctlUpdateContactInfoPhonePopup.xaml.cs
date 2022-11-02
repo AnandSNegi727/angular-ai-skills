@@ -167,7 +167,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _phone.PhoneTypeID = Convert.ToInt64(PhoneTypeComboBox.SelectedValue);
             _phone.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
             _phone.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
-            _phone.BadContact = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _phone.BadPhone = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
             _phone.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _phone.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
             _phone.Active = true;

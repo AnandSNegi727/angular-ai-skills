@@ -6187,9 +6187,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// List&lt;ContactSocial&gt;.
         /// </returns>
-        public List<PlayerSocial> getPlayerSocial(long PlayerID)
+        public List<ContactSocial> getPlayerSocial(long PlayerID)
         {
-            List<PlayerSocial> social = new List<PlayerSocial>();
+            List<ContactSocial> social = new List<ContactSocial>();
             try
             {
                 social = ATILoyaltyLiteService.getPlayerSocial(PlayerID);
@@ -6208,9 +6208,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// List&lt;ContactSMS&gt;.
         /// </returns>
-        public List<PlayerSMS> getPlayerSMS(long PlayerID)
+        public List<ContactSMS> getPlayerSMS(long PlayerID)
         {
-            List<PlayerSMS> playerSMS = new List<PlayerSMS>();
+            List<ContactSMS> playerSMS = new List<ContactSMS>();
             try
             {
                 playerSMS = ATILoyaltyLiteService.getPlayerSMS(PlayerID);
@@ -6349,7 +6349,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public long UpdateContactInfoSocial(PlayerSocial contactSocial)
+        public long UpdateContactInfoSocial(ContactSocial contactSocial)
         {
             long result = 0;
             try
@@ -6369,7 +6369,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public long InsertContactInfoSocial(PlayerSocial contactSocial)
+        public long InsertContactInfoSocial(ContactSocial contactSocial)
         {
             long result = 0;
             try
@@ -6389,7 +6389,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public long UpdateContactInfoSMS(PlayerSMS contactSMS)
+        public long UpdateContactInfoSMS(ContactSMS contactSMS)
         {
             long result = 0;
             try
@@ -6409,7 +6409,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int64.
         /// </returns>
-        public long InsertContactInfoSMS(PlayerSMS contactSMS)
+        public long InsertContactInfoSMS(ContactSMS contactSMS)
         {
             long result = 0;
             try
@@ -7626,7 +7626,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public long DeleteSms(PlayerSMS contactSms)
+        public long DeleteSms(ContactSMS contactSms)
         {
             long saved = 0;
             try
@@ -7647,7 +7647,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int UpdateSms(PlayerSMS contactSms)
+        public int UpdateSms(ContactSMS contactSms)
         {
             int saved = 0;
             try
@@ -7668,7 +7668,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int InsertSms(PlayerSMS contactSms)
+        public int InsertSms(ContactSMS contactSms)
         {
             int saved = 0;
 
@@ -7691,9 +7691,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// List&lt;ContactSMS&gt;.
         /// </returns>
-        public List<PlayerSMS> GetSms(long playerId, long? playerSmsid)
+        public List<ContactSMS> GetSms(long playerId, long? playerSmsid)
         {
-            var lstObjPlayerInfo = new List<PlayerSMS>();
+            var lstObjPlayerInfo = new List<ContactSMS>();
 
             try
             {
@@ -7716,7 +7716,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public long DeleteSocial(PlayerSocial contactSocial)
+        public long DeleteSocial(ContactSocial contactSocial)
         {
             long saved = 0;
             try
@@ -7737,7 +7737,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int UpdateSocial(PlayerSocial contactSocial)
+        public int UpdateSocial(ContactSocial contactSocial)
         {
             int saved = 0;
             try
@@ -7758,7 +7758,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int InsertSocial(PlayerSocial contactSocial)
+        public int InsertSocial(ContactSocial contactSocial)
         {
             int saved = 0;
 
@@ -7781,9 +7781,9 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// List&lt;ContactSocial&gt;.
         /// </returns>
-        public List<PlayerSocial> GetSocial(long playerId, long? playerSocialId)
+        public List<ContactSocial> GetSocial(long playerId, long? playerSocialId)
         {
-            var lstObjPlayerInfo = new List<PlayerSocial>();
+            var lstObjPlayerInfo = new List<ContactSocial>();
             try
             {
                 lstObjPlayerInfo = ATILoyaltyLiteService.GetSocial(playerId, playerSocialId);
