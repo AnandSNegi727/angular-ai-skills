@@ -214,7 +214,16 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                        <ig:TemplateColumn HeaderText="Bad" Key="BadEmail">
+                                        <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadEmail" Visibility="Hidden">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Width="60">
@@ -284,7 +293,16 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                        <ig:TemplateColumn HeaderText="Bad" Key="BadPhone">
+                                        <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadPhone" Visibility="Hidden">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Width="60">
@@ -353,7 +371,16 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                        <ig:TemplateColumn HeaderText="Bad" Key="BadSocial">
+                                        <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadSocial" Visibility="Hidden">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Width="60">
@@ -416,7 +443,16 @@
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
                                         </ig:TemplateColumn>
-                                        <ig:TemplateColumn HeaderText="Bad" Key="BadSMS">
+                                        <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadSMS" Visibility="Hidden">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Width="60">
