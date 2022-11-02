@@ -5,6 +5,7 @@ using System.Data;
 using System.Data.Common;
 using System.Net;
 using System.Net.Sockets;
+using System.Transactions;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Enrollment;
 using BatchEnrollCardPrint.Common;
@@ -18,7 +19,7 @@ namespace BatchEnrollCardPrint.DAL
     class CardBatchDAL
     {
         private const string BULK_CARD_PRINT = "BulkCardPrint";
-        private const string USP_UC_PL_CARD_PRINT_ACTIVITY = "usp_UC_PL_Card_Print_Activity"; 
+        private const string USP_UC_PL_CARD_PRINT_ACTIVITY = "dbo.usp_UC_PL_Card_Print_Activity"; 
         private const string CARD_PRINT_ACITVITY_LOG = "CardPrintAcitvityLog";
         private const string CARD_BATCH_DAL = "CardBatchDAL";
         public static string GetLocalIPAddress()
@@ -847,22 +848,28 @@ namespace BatchEnrollCardPrint.DAL
         /// <param name="PlayerId">The player identifier.</param>
         /// <param name="PropertyId">The property identifier.</param>
         /// <param name="UserName">Name of the user.</param>
-        public static void CardPrintAcitvityLog(string CardPrinterType, string PlayerId, string PropertyId, string UserName)
+        public static void CardPrintAcitvityLog(string playerId, string propertyId, string userName, bool isReIssue)
         {         
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(Constants.HaLoCoreDb);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_CARD_PRINT_ACTIVITY);
-                db.AddInParameter(dbCommand, "@CardPrinterType", DbType.String, CardPrinterType);
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.String, PlayerId);
-                db.AddInParameter(dbCommand, "@PropertyId", DbType.String, PropertyId);
-                db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.String, PropertyId);
-                db.AddInParameter(dbCommand, "@UserId", DbType.String, UserName);
-                db.AddInParameter(dbCommand, "@authorizerID", DbType.String, UserName);
-                db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-                db.AddInParameter(dbCommand, "@source", DbType.String, BULK_CARD_PRINT);
-                db.ExecuteNonQuery(dbCommand);
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerId);
+                    db.AddInParameter(dbCommand, "@PropertyId", DbType.String, propertyId);
+                    db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.String, propertyId);
+                    db.AddInParameter(dbCommand, "@UserId", DbType.String, userName);
+                    db.AddInParameter(dbCommand, "@authorizerID", DbType.String, userName);
+                    db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
+                    db.AddInParameter(dbCommand, "@source", DbType.String, BULK_CARD_PRINT);
+                    db.AddInParameter(dbCommand, "@PrintCount", DbType.Int32, 1);
+                    db.AddInParameter(dbCommand, "@IsReIssue", DbType.Boolean, isReIssue);
+                    db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, BULK_CARD_PRINT);
+                    db.ExecuteNonQuery(dbCommand);
+                    scope.Complete();
+                }
             }
             catch (Exception ex)
             {

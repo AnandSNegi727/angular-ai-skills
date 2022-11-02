@@ -1,20 +1,20 @@
 using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.IO;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using ATI.Loyalty.Common.CardPrinter;
+using ATI.Loyalty.PrinterTemplate;
 using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.DAL;
 using BatchEnrollCardPrint.Entities;
-using Infragistics.Controls.Grids;
-using System.Collections.Generic;
 using BatchEnrollCardPrint.Enum;
-using System.Threading;
-using ATI.Loyalty.PrinterTemplate;
-using ATI.Loyalty.Common.CardPrinter;
-using System.Data;
-using System.Drawing.Printing;
-using System.IO;
-using System.Drawing;
-using System.Collections.ObjectModel;
+using Infragistics.Controls.Grids;
 using Infragistics.Windows;
 
 namespace BatchEnrollCardPrint.Controls
@@ -268,8 +268,7 @@ namespace BatchEnrollCardPrint.Controls
                                     cpPrinter.OnPrintCardFront += PrintFront;
                                     cpPrinter.Print();
                                     printResult = cpPrinter.IsPrinterOK();
-                                    CardBatchDAL.CardPrintAcitvityLog(EncoderType.DataCard.ToString(), Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId); //  logged the card print activity
-                                    //printResult = _PrintCard_DataCard(printTemplate, App.PrinterInfo.PrinterName, result.CustomerEnrolled.Track1Number, result.CustomerEnrolled.Track2Number, "");
+                                    CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
                                     break;
                                 case EncoderType.XPSCard:
                                     XPSCardPrinterProcessor xpsPrinter = new XPSCardPrinterProcessor(track1Data, track2Data, App.PrinterInfo.PrinterName);
@@ -277,12 +276,24 @@ namespace BatchEnrollCardPrint.Controls
                                     xpsPrinter.OnPrintCardFront += PrintFront;
                                     xpsPrinter.Print();
                                     printResult = true;
-                                    CardBatchDAL.CardPrintAcitvityLog(EncoderType.DataCard.ToString(), Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId); //  logged the card print activity
-                                    //printResult = _PrintCard_DataCard(printTemplate, App.PrinterInfo.PrinterName, result.CustomerEnrolled.Track1Number, result.CustomerEnrolled.Track2Number, "");
+                                    CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
                                     break;
                                 //case EncoderType.Evolis:
                                 //    printResult = _PrintCard_Evolis(printTemplate, App.PrinterInfo.PrinterName, result.CustomerEnrolled.Track1Number, result.CustomerEnrolled.Track2Number, "");
                                 //    break;
+                                case EncoderType.OpenCard:
+                                    string OCPPrinterIP = ConfigurationManager.AppSettings["OCPPrinterIP"];
+                                    string OCPPrinterPort = ConfigurationManager.AppSettings["OCPPrinterPort"];
+                                    string OCP_STX = ConfigurationManager.AppSettings["STX"];
+                                    string OCP_ETX = ConfigurationManager.AppSettings["ETX"];
+                                    string OCP_DELIMITER = ConfigurationManager.AppSettings["DELIMITER"];
+                                    var canprint = CardBatchDAL.CanPrintExpireDate(_playerInfo.PlayerProfileId);
+                                    var standardTierExpiration = CommonMethod.GetTierExpirationDate_OCP(canprint, _playerInfo.ExpirationDate.ToString());
+                                    OpenCardPrinterProcessor openCardPrinter = new OpenCardPrinterProcessor(track1Data, track2Data, _playerInfo.MIDDLENAME, _playerInfo.IdentificationValue, standardTierExpiration, OCPPrinterIP, OCPPrinterPort, OCP_STX, OCP_ETX, OCP_DELIMITER);
+                                    openCardPrinter.Print();
+                                    printResult = true;
+                                    CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
+                                    break;
                             }
                         }
                         catch (Exception ex)

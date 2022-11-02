@@ -296,6 +296,7 @@
     <Compile Include="ClientInstaller.Designer.cs">
       <DependentUpon>ClientInstaller.cs</DependentUpon>
     </Compile>
+    <Compile Include="Common\Common.cs" />
     <Compile Include="Controls\uctlHistoryDetailView.xaml.cs">
       <DependentUpon>uctlHistoryDetailView.xaml</DependentUpon>
     </Compile>
