@@ -205,7 +205,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") 
                 && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
-                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} Email Account status cannot be preferred."));
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                sb.Append(string.Format("{0}", msg));
+            }
+            if (StatusComboBox.SelectedItem != null 
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") 
+                && !string.IsNullOrEmpty(txtEmailAddress.Text))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have Email account."));
             }
 
             _out = sb.ToString();
@@ -305,7 +312,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0 && !string.IsNullOrEmpty(txtEmailAddress.Text))
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
                         {
                             playerEmail.CreatedBy = App.UserName;
                             playerEmail.CreatedDate = DateTime.Now;

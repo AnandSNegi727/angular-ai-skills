@@ -1,22 +1,26 @@
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment;
+using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
-using ATI.Loyalty.Rewards.DAL.Utilities;
-using ATI.Loyalty.Rewards.Data;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.BUSINESS;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Player_Enrollment;
-using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using Infragistics.Web.UI.LayoutControls;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -24,20 +28,14 @@ using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
+using System.Web;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Data.SqlTypes;
-using System.Web;
-using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
-using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
-using ATI.Loyalty.WebApp.Resources;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.Common.Shared.Utilities;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -4892,8 +4890,6 @@ namespace ATI.Loyalty.WebApp
         {
             string message = string.Empty;
             string ssn = txtSSN.Text == ssnMaskedValue ? string.Empty : txtSSN.Text;
-            string SSNPattern = @"^(\d{3}\-?\d{2}\-?\d{4})$";
-            Regex regex = new Regex(SSNPattern);
 
             txtSSN.CssClass = txtSSN.CssClass.Replace("ValidationError", "");
 
@@ -4903,7 +4899,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
@@ -4923,7 +4919,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
@@ -4933,7 +4929,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateSSN", ENROLLNEWPLAYER, ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return message;
         }

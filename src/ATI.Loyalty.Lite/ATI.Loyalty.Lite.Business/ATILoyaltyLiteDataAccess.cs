@@ -9869,6 +9869,7 @@ namespace ATI.Loyalty.Lite.Business
                             OptIn = DataParser.GetSafeBool(reader, "OptIn", false),
                             BadEmail = DataParser.GetSafeBool(reader, "BadEmail", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
+                            ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty),
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
                         };
@@ -9928,6 +9929,7 @@ namespace ATI.Loyalty.Lite.Business
                             PhoneTypeDesc = DataParser.GetSafeString(reader, "PhoneTypeDesc", string.Empty),
                             BadPhone = DataParser.GetSafeBool(reader, "BadPhone", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
+                            ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty),
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now)
 
@@ -9985,6 +9987,7 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerSocial.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
                         objPlayerSocial.BadSocial = DataParser.GetSafeBool(reader, "BadSocial", false);
                         objPlayerSocial.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
+                        objPlayerSocial.ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty);
                         objPlayerSocial.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
                         objPlayerSocial.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         lstPlayerSocialInfo.Add(objPlayerSocial);
@@ -10039,6 +10042,7 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerSMS.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
                         objPlayerSMS.BadSMS = DataParser.GetSafeBool(reader, "BadSMS", false);
                         objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
+                        objPlayerSMS.ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty);
                         objPlayerSMS.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
                         objPlayerSMS.UpdatedDate = DataParser.GetSafeDateTime(reader, "UpdatedDate", DateTime.Now);
                         lstPlayerSMSInfo.Add(objPlayerSMS);
