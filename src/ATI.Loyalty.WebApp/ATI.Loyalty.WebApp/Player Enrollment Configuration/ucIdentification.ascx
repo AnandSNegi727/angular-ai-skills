@@ -237,18 +237,24 @@
                                         </table>
                                     </div>
                                 </div>
-
+                                
                                 <div class="row">
                                     <div class="form-group col-12 col-md-12 text-center">
                                         <asp:Label ID="lblMessage" runat="server"></asp:Label>
                                     </div>
                                 </div>
-
                             </div>
 
-                            <div class="card-footer text-right">
-                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                <asp:Button ID="btnSaveIdent" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnSaveIdent_Click" />
+                            <div class="card-footer">
+                                <div class="row">
+                                    <div class="col-8 text-left">
+                                        <asp:Label ID="lblStateWarning" CssClass="text-danger" runat="server"></asp:Label>
+                                    </div>
+                                    <div class="col-4 text-right">
+                                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                    <asp:Button ID="btnSaveIdent" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnSaveIdent_Click" />
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

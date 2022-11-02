@@ -201,14 +201,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     sb.Append(string.Format("{0}",
                     FormValidator.IsRequired(txtAccount, lbl, "Social Account") ? ",Social Account" : string.Empty));
                 }
-
-                if (ClientManager.EnrollmentMode != "edit"
-                    && StatusComboBox.SelectedItem != null
-                    && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase))
-                {
-                    sb.Append("Social Account status can not be bad at the time of enrollment");
-                }
             }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                sb.Append(string.Format("{0}", msg));
+            }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") && !string.IsNullOrEmpty(txtAccount.Text))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have Social account."));
+            }
+
             _out = sb.ToString();
             return _out;
         }
@@ -241,20 +246,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Gray;
             }
-
-            if (ClientManager.EnrollmentMode != "edit"
-                && StatusComboBox.SelectedItem != null
-                && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase))
-            {
-                StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Red;
-            }
         }
         #endregion
 
-        public void BindSocialPlayer(ContactSocial contact)
+        public void BindSocialPlayer(PlayerSocial contact)
         {
-            hdnSocialPrimaryID = contact.PlayerSocialID;
-            labelDelete.Tag = contact.PlayerSocialID;
+            hdnSocialPrimaryID = contact.ID;
+            labelDelete.Tag = contact.ID;
             chkOptin.IsChecked = contact.OptIn;
             Preferred.IsChecked = contact.Preferred;
             TypeComboBox.SelectedValue = contact.SocialTypeID.ToString();
@@ -269,7 +267,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
-                    ContactSocial contact = new ContactSocial();
+                    PlayerSocial contact = new PlayerSocial();
 
                     contact.PlayerID = playerId;
                     contact.SocialTypeID = Convert.ToInt32(TypeComboBox.SelectedValue);
@@ -280,7 +278,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     contact.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
                     if (hdnSocialPrimaryID > 0)
                     {
-                        contact.PlayerSocialID = hdnSocialPrimaryID;
+                        contact.ID = hdnSocialPrimaryID;
                         contact.UpdatedBy = App.UserName;
                         contact.UpdatedDate = DateTime.Now;
                         EnrollmentsocialId = clientManager.UpdateSocial(contact);
@@ -292,7 +290,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SocialType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SocialTypeID) > 0 && !string.IsNullOrEmpty(txtAccount.Text))
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SocialType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SocialTypeID) > 0)
                         {
                             contact.CreatedBy = App.UserName;
                             contact.CreatedDate = DateTime.Now;
@@ -348,17 +346,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     var lstObjPlayerInfo = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
                     
                     Tag = tagvalue.ToString();
-                    ContactSocial ide = new ContactSocial();
-                    ide.PlayerSocialID = Convert.ToInt64(Tag);
+                    PlayerSocial ide = new PlayerSocial();
+                    ide.ID = Convert.ToInt64(Tag);
                     ide.Status = false;
                     
-                    var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSocialID == ide.PlayerSocialID && x.Preferred == true);
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
                     
                     clientManager.DeleteSocial(ide);
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
@@ -390,18 +388,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             ////var UserControlName=((uctlEnrollPlayer)(sender.ToString())
             //((uctlEnrollPlayer)((Grid)this.Parent).Parent).DeleteControls(Tag, 0, 0);
-        }
-
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
         }
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
@@ -438,7 +424,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         break;
                     default:
                         {
-                            chkOptin.IsChecked = false;
+                            chkOptin.IsChecked = chkOptin.IsChecked;
                         }
                         break;
                 }
@@ -451,7 +437,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
                 {
-                    TypeComboBox.SelectedIndex = 0;
                     txtAccount.Text = string.Empty;
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;

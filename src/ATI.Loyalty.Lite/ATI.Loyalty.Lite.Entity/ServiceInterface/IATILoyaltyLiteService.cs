@@ -1553,7 +1553,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="PlayerID">The player identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<ContactSocial> getPlayerSocial(long PlayerID);
+        List<PlayerSocial> getPlayerSocial(long PlayerID);
 
         /// <summary>
         /// Gets the player SMS.
@@ -1561,7 +1561,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="PlayerID">The player identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<ContactSMS> getPlayerSMS(long PlayerID);
+        List<PlayerSMS> getPlayerSMS(long PlayerID);
 
         /// <summary>
         /// Gets the address type list.
@@ -1667,7 +1667,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        long UpdateContactInfoSocial(ContactSocial ContactSocial);
+        long UpdateContactInfoSocial(PlayerSocial ContactSocial);
 
         /// <summary>
         /// Inserts the contact information social.
@@ -1675,7 +1675,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        long InsertContactInfoSocial(ContactSocial ContactSocial);
+        long InsertContactInfoSocial(PlayerSocial ContactSocial);
 
         /// <summary>
         /// Updates the contact information SMS.
@@ -1683,7 +1683,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        long UpdateContactInfoSMS(ContactSMS ContactSMS);
+        long UpdateContactInfoSMS(PlayerSMS ContactSMS);
 
         /// <summary>
         /// Inserts the contact information SMS.
@@ -1691,7 +1691,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        long InsertContactInfoSMS(ContactSMS ContactSMS);
+        long InsertContactInfoSMS(PlayerSMS ContactSMS);
 
         /// <summary>
         /// Gets the player status flags list.
@@ -2069,7 +2069,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        long DeleteSms(ContactSMS contactSms);
+        long DeleteSms(PlayerSMS contactSms);
 
         /// <summary>
         /// Updates the SMS.
@@ -2077,7 +2077,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        int UpdateSms(ContactSMS contactSms);
+        int UpdateSms(PlayerSMS contactSms);
 
         /// <summary>
         /// Inserts the SMS.
@@ -2085,7 +2085,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns></returns>
         [OperationContract]
-        int InsertSms(ContactSMS contactSms);
+        int InsertSms(PlayerSMS contactSms);
 
         /// <summary>
         /// Gets the SMS.
@@ -2094,7 +2094,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="playerSmsid">The player smsid.</param>
         /// <returns></returns>
         [OperationContract]
-        List<ContactSMS> GetSms(long playerId, long? playerSmsid);
+        List<PlayerSMS> GetSms(long playerId, long? playerSmsid);
 
         #endregion
 
@@ -2105,21 +2105,21 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="contactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        long DeleteSocial(ContactSocial contactSocial);
+        long DeleteSocial(PlayerSocial contactSocial);
         /// <summary>
         /// Updates the social.
         /// </summary>
         /// <param name="contactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        int UpdateSocial(ContactSocial contactSocial);
+        int UpdateSocial(PlayerSocial contactSocial);
         /// <summary>
         /// Inserts the social.
         /// </summary>
         /// <param name="contactSocial">The contact social.</param>
         /// <returns></returns>
         [OperationContract]
-        int InsertSocial(ContactSocial contactSocial);
+        int InsertSocial(PlayerSocial contactSocial);
 
         /// <summary>
         /// Gets the social.
@@ -2128,7 +2128,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="playerSocialId">The player social identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<ContactSocial> GetSocial(long playerId, long? playerSocialId);
+        List<PlayerSocial> GetSocial(long playerId, long? playerSocialId);
 
         #endregion
 

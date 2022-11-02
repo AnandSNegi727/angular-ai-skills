@@ -1,7 +1,5 @@
+using ATI.Loyalty.Common.Shared.Utilities;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Controls;
 
@@ -318,9 +316,7 @@ namespace ATI.Loyalty.Lite.Entity
         {
             if (!string.IsNullOrEmpty(ControlToValidate.Text))
             {
-                string SSNPattern = @"^(\d{3}\-?\d{2}\-?\d{4})$";
-                Regex regex = new Regex(SSNPattern);
-                if (!regex.IsMatch(ControlToValidate.Text))
+                if (!FormatUtility.IsSSNFormatValid(ControlToValidate.Text))
                 {
                     ControlToShowMessage.Content = msg + string.Empty;
                     return false;

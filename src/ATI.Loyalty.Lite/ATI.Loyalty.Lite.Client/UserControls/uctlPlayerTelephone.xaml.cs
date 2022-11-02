@@ -178,15 +178,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             sb.Append("Phone Number is not in valid format e.g. (xxx)xxx-xxxx");
                         }
-                        if (ClientManager.EnrollmentMode != "edit" 
-                            && StatusComboBox.SelectedItem != null 
-                            && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase)) 
-                        {
-                            sb.Append("Phone Number status can not be bad at the time of enrollment");
-                        }
                     }
                 }
             }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                sb.Append(string.Format("{0}", msg));
+            }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have Telephone account."));
+            }
+
             _out = sb.ToString();
             return _out;
         }
@@ -217,12 +223,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Gray;
-            }
-            if (ClientManager.EnrollmentMode != "edit" 
-                && StatusComboBox.SelectedItem != null 
-                && ((TelephoneStatus)StatusComboBox.SelectedItem).Description.Equals("BAD", StringComparison.InvariantCultureIgnoreCase))
-            {
-                StatusComboBox.BorderBrush = System.Windows.Media.Brushes.Red;
             }
         }
         #endregion
@@ -312,7 +312,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         playerPhone.PhoneAreaCode = null;
                         playerPhone.Active = true;
                         playerPhone.GlobalPrefrence = false;
-                        playerPhone.BadPhone = false;
+                        playerPhone.BadContact = false;
                         playerPhone.PropertyId = ClientManager.PropertyID;
                         playerPhone.Source = ClientManager.Source;
                         playerPhone.UserID = ClientManager.LogedInUser;
@@ -339,7 +339,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         else
                         {
-                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0 && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0)
                             {
                                 playerPhone.CreatedBy = App.UserName;
                                 playerPhone.CreatedDate = DateTime.Now;
@@ -409,7 +409,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             break;
                         default:
                             {
-                                chkOptin.IsChecked = false;
+                                chkOptin.IsChecked = chkOptin.IsChecked;
                             }
                             break;
                     }
@@ -449,7 +449,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
@@ -481,18 +481,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
             if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
@@ -507,7 +495,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if(Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
                 {
-                    TypeComboBox.SelectedIndex = 0;
                     txtTelephoneNumber.Text = string.Empty;
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;

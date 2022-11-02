@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -17,7 +18,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     public partial class uctlUpdateContactInfoSocialPopup : UserControl
     {
         ClientManager clientManager = new ClientManager();
-        static ContactSocial _social = new ContactSocial();
+        static PlayerSocial _social = new PlayerSocial();
         private static string Action;
         public uctlUpdateContactInfoSocialPopup()
         {
@@ -84,7 +85,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        public static void SetAction(string action, ContactSocial social = null)
+        public static void SetAction(string action, PlayerSocial social = null)
         {
             Action = action;
             _social = social;
@@ -109,7 +110,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Status required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_social.PlayerSocialID)
+            if (IsPreferredRequired(_social.ID)
                 && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
@@ -126,7 +127,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
-            bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _social.PlayerSocialID, SocialTypeComboBox.Text);
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                MessageBox.Show(msg);
+                retVal = false;
+            }
+
+            var lstPlayerSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2") 
+                    && !chkPreferred.IsChecked.GetValueOrDefault(false)
+                    && !lstPlayerSocial.Any(x => x.Preferred))
+                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                                    && !lstPlayerSocial.Any(x => x.Preferred)))
+            {
+                MessageBox.Show("1 preferred social is required.");
+                retVal = false;
+            }
+
+            bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _social.ID, SocialTypeComboBox.Text);
             if (!res)
             {
                 MessageBox.Show("Social Type cannot be duplicate.");
@@ -141,7 +162,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
             if (Action == "Add")
-                _social = new ContactSocial();
+                _social = new PlayerSocial();
             _social.PlayerID = ClientManager.AccountDetails.PlayerId;
             _social.SocialTypeID = Convert.ToInt64(SocialTypeComboBox.SelectedValue);
             _social.AccountIdentifier = txtAccountName.Text;
@@ -150,7 +171,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _social.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _social.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _social.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _social.BadSocial = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _social.BadContact = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
 
             if (Validate())
             {
@@ -190,7 +211,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = false;
 
-            List<ContactSocial> lstPlayerAddressCI = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+            List<PlayerSocial> lstPlayerAddressCI = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
             if (playerSocialID == 0)
             {
                 result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() < 1;
@@ -198,7 +219,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 bool IsSame = false;
-                IsSame = lstPlayerAddressCI.Where(x => x.PlayerSocialID == playerSocialID && x.Type == socialType).Count() > 0;
+                IsSame = lstPlayerAddressCI.Where(x => x.ID == playerSocialID && x.Type == socialType).Count() > 0;
                 if (IsSame)
                 {
                     result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() <= 1;
@@ -210,30 +231,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
             return result;
-        }
-
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
-        private void chkPreferred_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
         }
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
@@ -270,7 +267,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         break;
                     default:
                         {
-                            chkOptin.IsChecked = false;
+                            chkOptin.IsChecked = chkOptin.IsChecked;
                         }
                         break;
                 }
@@ -286,8 +283,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerSocialId)
         {
             bool result = true;
-            List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(x=>x.Preferred).ToList();
-            if (lstContactSocial != null && lstContactSocial.Count > 0 && (playerSocialId > 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
+            List<PlayerSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(x=>x.Preferred).ToList();
+            if (lstContactSocial != null && lstContactSocial.Count > 0 && (playerSocialId > 0 || lstContactSocial[0].ID != playerSocialId))
             {
                 result = false;
             }
@@ -316,7 +313,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         private void ResetAll()
         {
-            SocialTypeComboBox.SelectedIndex = 0;
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtAccountName.Text = string.Empty;
