@@ -4899,7 +4899,6 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, $"Calling Rahul's method with ssn : {ssn}");
                         if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
@@ -4920,7 +4919,6 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, $"Calling Rahul's method with ssn : {ssn}");
                         if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
