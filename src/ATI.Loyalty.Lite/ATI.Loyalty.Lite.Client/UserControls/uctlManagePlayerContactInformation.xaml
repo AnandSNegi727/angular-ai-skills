@@ -217,7 +217,7 @@
                                         <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="115">
                                                         <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
@@ -296,7 +296,7 @@
                                         <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="115">
                                                         <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
@@ -374,7 +374,7 @@
                                         <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="115">
                                                         <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
@@ -446,7 +446,7 @@
                                         <ig:TemplateColumn Key="ContactStatusDesc" HeaderText="Contact Status" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="115">
                                                         <TextBlock Text="{Binding ContactStatusDesc}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>

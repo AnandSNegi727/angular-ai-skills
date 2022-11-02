@@ -235,9 +235,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (StatusComboBox.SelectedItem != null)
             {
-                chkOptin.IsChecked = false;
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    ResetAll();
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
             }
             chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
@@ -297,24 +305,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (StatusComboBox.SelectedItem != null)
-            {
-                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
-                {
-                    ResetAll();
-                }
-                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
-                {
-                    chkOptin.IsChecked = false;
-                    chkPreferred.IsChecked = false;
-                }
-            }
-            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
-        }
-
-
         /// <summary>
         /// Resets all.
         /// </summary>
@@ -323,11 +313,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtSMSNumber.Text = string.Empty;
+            chkGlobalPreference.IsChecked = false;
             chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void chkPreferred_Click(object sender, RoutedEventArgs e)
         {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 0;
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 2;
+            }
             chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
     }
