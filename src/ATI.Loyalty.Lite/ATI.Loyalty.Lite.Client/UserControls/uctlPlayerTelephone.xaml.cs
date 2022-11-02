@@ -312,7 +312,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         playerPhone.PhoneAreaCode = null;
                         playerPhone.Active = true;
                         playerPhone.GlobalPrefrence = false;
-                        playerPhone.BadPhone = false;
+                        playerPhone.BadContact = false;
                         playerPhone.PropertyId = ClientManager.PropertyID;
                         playerPhone.Source = ClientManager.Source;
                         playerPhone.UserID = ClientManager.LogedInUser;
@@ -339,7 +339,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         else
                         {
-                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0 && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0)
                             {
                                 playerPhone.CreatedBy = App.UserName;
                                 playerPhone.CreatedDate = DateTime.Now;
@@ -449,7 +449,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;

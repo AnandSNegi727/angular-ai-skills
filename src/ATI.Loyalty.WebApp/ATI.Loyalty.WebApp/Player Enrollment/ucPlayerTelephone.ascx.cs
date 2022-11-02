@@ -375,7 +375,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
                 else
                 {
-                    if (Convert.ToInt64(ddlType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+                    if (Convert.ToInt64(ddlType.SelectedValue) > 0)
                     {
                         playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
                         playerPhone.userId = _objSessionInfo.LoginName;                        

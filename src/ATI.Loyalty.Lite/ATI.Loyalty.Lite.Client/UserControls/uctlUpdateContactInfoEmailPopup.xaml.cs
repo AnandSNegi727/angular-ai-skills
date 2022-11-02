@@ -78,7 +78,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _email.AuthorizerID = null;
             _email.TransactionDate = DateTime.Now;
             _email.Active = true;
-            _email.BadEmail = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _email.BadContact = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
 
             if (validate())
             {
