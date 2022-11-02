@@ -5,7 +5,6 @@ namespace ATI.Loyalty.Rewards.DAL
     {
         public static readonly string USP_UC_RE_SEL_RULES = "flx.usp_UC_RE_SEL_Rules";
         public static readonly string USP_UC_RE_SEL_RULEDETAILS = "flx.usp_UC_RE_SEL_RuleDetails";
-        public static readonly string USP_UC_RE_GETRULECOUNT = "flx.usp_UC_RE_GetRuleCount";
         public static readonly string USP_UC_RE_SEL_VARIABLECATEGORIES = "flx.usp_UC_RE_SEL_VariableCategories";
         public static readonly string USP_UC_RE_SEL_TASKS = "flx.usp_UC_RE_SEL_Tasks";
         public static readonly string USP_UC_RE_UPD_RULESORTORDER = "flx.usp_UC_RE_UPD_RuleSortOrder";
