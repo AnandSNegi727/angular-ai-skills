@@ -43,6 +43,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 chkGlobalPreference.IsChecked = _phone.GlobalPrefrence;                
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-PHONE";
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
@@ -294,6 +295,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 chkOptin.IsChecked = false;
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void txtPhoneNumber_LostFocus(object sender, RoutedEventArgs e)
@@ -331,6 +333,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                 }
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
 
@@ -363,6 +366,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     chkOptin.IsChecked = false;
                     chkPreferred.IsChecked = false;
                 }
+                chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
             }
         }
 
@@ -375,6 +379,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtPhoneNumber.Text = string.Empty;
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
     }
 }
