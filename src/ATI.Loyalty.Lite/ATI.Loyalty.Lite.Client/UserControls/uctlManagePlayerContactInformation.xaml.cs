@@ -622,7 +622,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                    BadEmail = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
@@ -679,7 +679,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                    BadPhone = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
@@ -1266,7 +1266,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteEmail(ide);
                         if (Email.Preferred)
                         {
-                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5));
+                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerEmail.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1296,7 +1296,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeletePhone(ide);
                         if (phone.Preferred)
                         {
-                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5));
+                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerPhone.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if(newPreferredInfo != null)
                             {
@@ -1459,7 +1459,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                BadEmail = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Active = true,
                                 PlayerId = ClientManager.AccountDetails.PlayerId
@@ -1490,7 +1490,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                BadPhone = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Active = true,
                                 PlayerId = ClientManager.AccountDetails.PlayerId

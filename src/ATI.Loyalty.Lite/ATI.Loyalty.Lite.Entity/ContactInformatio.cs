@@ -73,7 +73,7 @@ namespace ATI.Loyalty.Lite.Entity
         public DateTime UpdatedDate { get; set; }
         public bool? GlobalPrefrence { get; set; }
         public bool OptIn { get; set; }
-        public bool BadContact { get; set; }
+        public bool BadEmail { get; set; }
         public bool Preferred { get; set; }
         public long ContactStatusTypeID { get; set; }
         public string ContactStatusDesc { get; set; }
@@ -114,7 +114,7 @@ namespace ATI.Loyalty.Lite.Entity
         public bool? GlobalPrefrence { get; set; }
         public bool OptIn { get; set; }
         public string PhoneTypeDesc { get; set; }
-        public bool BadContact { get; set; }
+        public bool BadPhone { get; set; }
         public bool Preferred { get; set; }
         public long ContactStatusTypeID { get; set; }
         public long PropertyId { get; set; }

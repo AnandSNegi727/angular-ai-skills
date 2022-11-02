@@ -9867,7 +9867,7 @@ namespace ATI.Loyalty.Lite.Business
                             Active = DataParser.GetSafeBool(reader, "Active", false),
                             GlobalPrefrence = DataParser.GetSafeBool(reader, "GlobalPrefrence", false),
                             OptIn = DataParser.GetSafeBool(reader, "OptIn", false),
-                            BadContact = DataParser.GetSafeBool(reader, "BadEmail", false),
+                            BadEmail = DataParser.GetSafeBool(reader, "BadEmail", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
                             ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty),
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
@@ -9927,7 +9927,7 @@ namespace ATI.Loyalty.Lite.Business
                             GlobalPrefrence = DataParser.GetSafeBool(reader, "GlobalPrefrence", false),
                             OptIn = DataParser.GetSafeBool(reader, "OptIn", false),
                             PhoneTypeDesc = DataParser.GetSafeString(reader, "PhoneTypeDesc", string.Empty),
-                            BadContact = DataParser.GetSafeBool(reader, "BadPhone", false),
+                            BadPhone = DataParser.GetSafeBool(reader, "BadPhone", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0),
                             ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty),
                             PlayerId = DataParser.GetSafeLong(reader, "PlayerID", 0),
@@ -11044,7 +11044,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, email.Active);
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, email.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, email.UpdatedDate);
-            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadContact);
+            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadEmail);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, email.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, email.Preferred);
             db.AddInParameter(dbCommand, SOURCE, DbType.AnsiString, email.Source);
@@ -11093,7 +11093,7 @@ namespace ATI.Loyalty.Lite.Business
             //db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, email.UpdatedDate);
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, email.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, email.CreatedDate);
-            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadContact);
+            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadEmail);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, email.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, email.Preferred);
             db.AddInParameter(dbCommand, SOURCE, DbType.AnsiString, email.Source);
@@ -11251,7 +11251,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, phone.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, phone.UpdatedDate);
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, phone.GlobalPrefrence);
-            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadContact);
+            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadPhone);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, phone.OptIn);
             db.AddInParameter(dbCommand, SOURCE, DbType.AnsiString, phone.Source);
             db.AddInParameter(dbCommand, SOURCE_PROPERTYID, DbType.Int64, phone.PropertyId);
@@ -11300,7 +11300,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, phone.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, phone.CreatedDate);
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, phone.GlobalPrefrence);
-            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadContact);
+            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadPhone);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, phone.OptIn);
             db.AddInParameter(dbCommand, SOURCE, DbType.AnsiString, phone.Source);
             db.AddInParameter(dbCommand, SOURCE_PROPERTYID, DbType.Int64, phone.PropertyId);
@@ -13789,7 +13789,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, email.Active);
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, email.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, email.UpdatedDate);
-            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadContact);
+            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadEmail);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, email.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, email.Preferred);
             db.AddInParameter(dbCommand, SOURCE, DbType.AnsiString, email.Source);
@@ -13837,7 +13837,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, email.Active);
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, email.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, email.CreatedDate);
-            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadContact);
+            db.AddInParameter(dbCommand, "@BadEmail", DbType.String, email.BadEmail);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, email.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, email.Preferred);
             db.AddInParameter(dbCommand, SOURCE, DbType.AnsiString, email.Source);
@@ -13929,7 +13929,7 @@ namespace ATI.Loyalty.Lite.Business
                             Primary = DataParser.GetSafeBool(dataReader, "Primary", false),
                             Active = DataParser.GetSafeBool(dataReader, "Active", false),
                             GlobalPrefrence = DataParser.GetSafeBool(dataReader, "GlobalPrefrence", false),
-                            BadContact = DataParser.GetSafeBool(dataReader, "BadEmail", false),
+                            BadEmail = DataParser.GetSafeBool(dataReader, "BadEmail", false),
                             OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false),
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0)
@@ -14015,7 +14015,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, phone.UpdatedDate);
             if (phone.GlobalPrefrence != null)
                 db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, phone.GlobalPrefrence);
-            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadContact);
+            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadPhone);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, phone.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, phone.Preferred);
             if (phone.ContactStatusTypeID != 0)
@@ -14064,7 +14064,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, phone.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, phone.CreatedDate);
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, phone.GlobalPrefrence);
-            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadContact);
+            db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadPhone);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, phone.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, phone.Preferred);
             if (phone.ContactStatusTypeID != 0)
