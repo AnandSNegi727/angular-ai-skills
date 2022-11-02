@@ -70,6 +70,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cannot be selected as preferred/Opt-In for {0} status.
+        /// </summary>
+        internal static string BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED {
+            get {
+                return ResourceManager.GetString("BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Comp Value required..
         /// </summary>
         internal static string COMP_VALUE_REQUIRED {
@@ -300,6 +309,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string NEGATIVE_LIMIT_REACHED {
             get {
                 return ResourceManager.GetString("NEGATIVE_LIMIT_REACHED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opt-In is required, if preferred is selected..
+        /// </summary>
+        internal static string OPTIN_REQUIRED {
+            get {
+                return ResourceManager.GetString("OPTIN_REQUIRED", resourceCulture);
             }
         }
         

@@ -493,6 +493,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
+                var telephonesList = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
+                var emailsList = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
+                var socialsList = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+                var smsList = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+
                 if (_Victim)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
@@ -580,7 +585,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
                                 };
-                                clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+
+                                if (rdbPreferred.IsChecked == true && chkOpt.IsChecked == false)
+                                {
+                                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.OPTIN_REQUIRED;
+                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                    return;
+                                }
+                                else
+                                {
+                                    clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                                }
+                                
                             }
                         }
                         bindPlayerAddress();
@@ -591,6 +607,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     if (stkpnlEmail.Visibility == Visibility.Visible)
                     {
+                        var objPlayerEmailList = new List<PlayerEmail>();
                         foreach (Row item in EmailxamGrid.Rows)
                         {
                             if (item.Control != null)
@@ -610,8 +627,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
                                 };
-                                clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+                                objPlayerEmailList.Add(objPlayerEmail);
                             }
+                        }
+
+
+                        Func<PlayerEmail, bool> validatePreferred = objPlayerEmail =>
+                        {
+                            var res = false;
+
+                            if (objPlayerEmail.ContactStatusTypeID.IsIn(4, 5) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn))
+                            {
+                                var email = emailsList.FirstOrDefault(em => em.ID == objPlayerEmail.ID);
+
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, email.ContactStatusDesc);
+                                res = true;
+                            }
+                            return res;
+                        };
+                        if (objPlayerEmailList.Any(validatePreferred))
+                        {
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            objPlayerEmailList.ForEach(objPlayerEmail => clientmanager.UpdateContactInformationEmail(objPlayerEmail));
                         }
                         bindPlayerEmail();
                     }
@@ -622,6 +663,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     if (stkpnlPhone.Visibility == Visibility.Visible)
                     {
+                        var objPlayerPhoneList = new List<PlayerPhone>();
+
                         foreach (Row item in PhonexamGrid.Rows)
                         {
                             if (item.Control != null)
@@ -641,8 +684,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
                                 };
-                                clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                                objPlayerPhoneList.Add(objPlayerPhone);                                
                             }
+                        }
+
+                        Func<PlayerPhone, bool> validatePreferred = objPlayerPhone =>
+                        {
+                            var res = false;
+
+                            if (objPlayerPhone.ContactStatusTypeID.IsIn(4, 5) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn))
+                            {
+                                var phone = telephonesList.FirstOrDefault(ph => ph.ID == objPlayerPhone.ID);
+
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, phone.ContactStatusDesc);
+                                res = true;
+                            }
+                            return res;
+                        };
+
+                        if (objPlayerPhoneList.Any(validatePreferred))
+                        {
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            objPlayerPhoneList.ForEach(objPlayerPhone => clientmanager.UpdatePlayerPhone(objPlayerPhone));
                         }
                         bindPlayerPhone();
                     }
@@ -653,6 +720,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     if (stkpnlSocial.Visibility == Visibility.Visible)
                     {
+                        var objContactSocialList = new List<ContactSocial>();
                         foreach (Row item in SocialxamGrid.Rows)
                         {
                             if (item.Control != null)
@@ -673,8 +741,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     PlayerID = ClientManager.AccountDetails.PlayerId,
                                     ContactStatusTypeID = Convert.ToInt64(txtStatusType.Text)
                                 };
-                                clientmanager.UpdateContactInfoSocial(objContactSocial);
+                                objContactSocialList.Add(objContactSocial);                                
                             }
+                        }
+
+                        Func<ContactSocial, bool> validatePreferred = objContactSocial =>
+                        {
+                            var res = false;
+
+                            if (objContactSocial.ContactStatusTypeID.IsIn(4, 5) && (objContactSocial.Preferred || objContactSocial.OptIn))
+                            {
+                                var social = socialsList.FirstOrDefault(sc => sc.PlayerSocialID == objContactSocial.PlayerSocialID);
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, social.ContactStatusDesc);
+                                res = true;
+                            }
+                            return res;
+                        };
+
+                        if (objContactSocialList.Any(validatePreferred))
+                        {
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            objContactSocialList.ForEach(objContactSocial => clientmanager.UpdateContactInfoSocial(objContactSocial));
                         }
                         bindPlayerSocial();
                     }
@@ -685,6 +776,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     if (stkpnlSMS.Visibility == Visibility.Visible)
                     {
+                        var objContactSMSList = new List<ContactSMS>();
                         foreach (Row item in SMSxamGrid.Rows)
                         {
                             if (item.Control != null)
@@ -706,8 +798,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     ContactStatusTypeID = Convert.ToInt64(txtStatusType.Text)
 
                                 };
-                                clientmanager.UpdateContactInfoSMS(objContactSMS);
+                                objContactSMSList.Add(objContactSMS);                                
                             }
+                        }
+
+                        Func<ContactSMS, bool> validatePreferred = objContactSMS =>
+                        {
+                            var res = false;
+
+                            if (objContactSMS.ContactStatusTypeID.IsIn(4, 5) && (objContactSMS.Preferred || objContactSMS.OptIn))
+                            {
+                                var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID);
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, sms.ContactStatusDesc);
+                                res = true;
+                            }
+                            return res;
+                        };
+
+                        if (objContactSMSList.Any(validatePreferred))
+                        {
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            objContactSMSList.ForEach(objContactSMS => clientmanager.UpdateContactInfoSMS(objContactSMS));
                         }
                         bindplayerSMS();
                     }

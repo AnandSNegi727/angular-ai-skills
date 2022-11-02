@@ -29,6 +29,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox PhoneNumber { get { return txtTelephoneNumber; } }        
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -245,16 +246,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             txtTelephoneNumber.CssClass = txtTelephoneNumber.CssClass.Replace("ValidationError", "");
                         }
                     }
-                    else if (string.IsNullOrEmpty(txtTelephoneNumber.Text))
+                    else if (string.IsNullOrEmpty(txtTelephoneNumber.Text) && ddlType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtTelephoneNumber, lbl, "Telephone Number"))
                     {
-                        if (ddlType.SelectedIndex > 0 && !(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4") && FormValidator.IsRequired(txtTelephoneNumber, lbl, "Telephone Number"))
-                        {
-                                sb.Append(string.Format("{0}", ",Telephone Number"));
-                                txtTelephoneNumber.CssClass += " ValidationError";
-                        }
+                        sb.Append(string.Format("{0}", ",Telephone Number"));
+                        txtTelephoneNumber.CssClass += " ValidationError";
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
+                }
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtTelephoneNumber.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have Telephone."));
+                    txtTelephoneNumber.CssClass += " ValidationError";
                 }
                 _out = sb.ToString();
             }
@@ -428,12 +436,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                     txtTelephoneNumber.Text = string.Empty;
                 }
                 else if (ddlStatus.SelectedValue == AppConstants.FIVE)
                 {
+                    Prefered.Checked = false;
                     chkOptIn.Checked = false;
                 }
             }

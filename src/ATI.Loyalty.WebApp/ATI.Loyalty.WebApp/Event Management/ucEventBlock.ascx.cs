@@ -29,6 +29,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         private GroupPermissionInfo groupPermission = null;
         private SessionInfo _objSessionInfo;
+        private EventManagementDal eventManagementDal = new EventManagementDal();
         bool Enabletier;
         bool EnableHotelroomType;
         bool EnableReservationStart;
@@ -168,7 +169,15 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 }
                 else if (eventDetail.OfferlevelID == 3)
                 {
-                    btnAddChangeOffer.Enabled = true;
+                    bool isMasterEventActive = eventManagementDal.GetMasterEventActiveStatus(eventDetail.EventMasterID ?? 0);
+                    if(isMasterEventActive)
+                    {
+                        btnAddChangeOffer.Enabled = false;
+                    }
+                    else
+                    {
+                        btnAddChangeOffer.Enabled = true;
+                    }                    
                 }
                 else
                 {
