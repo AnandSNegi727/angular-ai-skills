@@ -9961,9 +9961,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;ContactSocial&gt;.
         /// </returns>
-        public static List<PlayerSocial> getPlayerSocial(long PlayerID)
+        public static List<ContactSocial> getPlayerSocial(long PlayerID)
         {
-            List<PlayerSocial> lstPlayerSocialInfo = new List<PlayerSocial>();
+            List<ContactSocial> lstPlayerSocialInfo = new List<ContactSocial>();
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -9975,8 +9975,8 @@ namespace ATI.Loyalty.Lite.Business
                 {
                     while (reader.Read())
                     {
-                        PlayerSocial objPlayerSocial = new PlayerSocial();
-                        objPlayerSocial.ID = DataParser.GetSafeLong(reader, "PlayerSocialID", 0);
+                        ContactSocial objPlayerSocial = new ContactSocial();
+                        objPlayerSocial.PlayerSocialID = DataParser.GetSafeLong(reader, "PlayerSocialID", 0);
                         objPlayerSocial.AccountIdentifier = DataParser.GetSafeString(reader, "AccountIdentifier", string.Empty);
                         objPlayerSocial.Preferred = DataParser.GetSafeBool(reader, "Preferred", false);
                         objPlayerSocial.Primary = DataParser.GetSafeBool(reader, "Primary", false);
@@ -9985,7 +9985,7 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerSocial.Type = DataParser.GetSafeString(reader, "SocialType", string.Empty);
                         objPlayerSocial.GlobalPreferences = DataParser.GetSafeBool(reader, "GlobalPrefrence", false);
                         objPlayerSocial.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
-                        objPlayerSocial.BadContact = DataParser.GetSafeBool(reader, "BadSocial", false);
+                        objPlayerSocial.BadSocial = DataParser.GetSafeBool(reader, "BadSocial", false);
                         objPlayerSocial.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
                         objPlayerSocial.ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty);
                         objPlayerSocial.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
@@ -10016,9 +10016,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;ContactSMS&gt;.
         /// </returns>
-        public static List<PlayerSMS> getPlayerSMS(long PlayerID)
+        public static List<ContactSMS> getPlayerSMS(long PlayerID)
         {
-            List<PlayerSMS> lstPlayerSMSInfo = new List<PlayerSMS>();
+            List<ContactSMS> lstPlayerSMSInfo = new List<ContactSMS>();
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -10030,8 +10030,8 @@ namespace ATI.Loyalty.Lite.Business
                 {
                     while (reader.Read())
                     {
-                        PlayerSMS objPlayerSMS = new PlayerSMS();
-                        objPlayerSMS.ID = DataParser.GetSafeLong(reader, "PlayerSmsID", 0);
+                        ContactSMS objPlayerSMS = new ContactSMS();
+                        objPlayerSMS.PlayerSMSID = DataParser.GetSafeLong(reader, "PlayerSmsID", 0);
                         objPlayerSMS.Number = DataParser.GetSafeString(reader, "SmsNumber", string.Empty);
                         objPlayerSMS.SmsTypeID = DataParser.GetSafeLong(reader, "SmsTypeID", 0);
                         objPlayerSMS.Primary = DataParser.GetSafeBool(reader, "Primary", false);
@@ -10040,7 +10040,7 @@ namespace ATI.Loyalty.Lite.Business
                         objPlayerSMS.Type = DataParser.GetSafeString(reader, "SmsType", string.Empty);
                         objPlayerSMS.GlobalPreferences = DataParser.GetSafeBool(reader, "GlobalPrefrence", false);
                         objPlayerSMS.OptIn = DataParser.GetSafeBool(reader, "OptIn", false);
-                        objPlayerSMS.BadContact = DataParser.GetSafeBool(reader, "BadSMS", false);
+                        objPlayerSMS.BadSMS = DataParser.GetSafeBool(reader, "BadSMS", false);
                         objPlayerSMS.ContactStatusTypeID = DataParser.GetSafeLong(reader, "ContactStatusTypeID", 0);
                         objPlayerSMS.ContactStatusDesc = DataParser.GetSafeString(reader, "Description", string.Empty);
                         objPlayerSMS.PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0);
@@ -11336,13 +11336,13 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static long UpdateContactInfoSocial(PlayerSocial ContactSocial)
+        public static long UpdateContactInfoSocial(ContactSocial ContactSocial)
         {
             long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Social_Update]");
-            db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, ContactSocial.ID);
+            db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, ContactSocial.PlayerSocialID);
             if (ContactSocial.SocialTypeID != 0)
                 db.AddInParameter(dbCommand, "@SocialTypeID", DbType.Int64, ContactSocial.SocialTypeID);
             db.AddInParameter(dbCommand, PLAYERID_PARAM, DbType.Int64, ContactSocial.PlayerID);
@@ -11353,7 +11353,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, ContactSocial.GlobalPreferences);
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, ContactSocial.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, ContactSocial.UpdatedDate);
-            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, ContactSocial.BadContact);
+            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, ContactSocial.BadSocial);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSocial.OptIn);
             db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSocial.ContactStatusTypeID);
             try
@@ -11384,7 +11384,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static long InsertContactInfoSocial(PlayerSocial ContactSocial)
+        public static long InsertContactInfoSocial(ContactSocial ContactSocial)
         {
             long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -11399,7 +11399,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, ContactSocial.GlobalPreferences);
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, ContactSocial.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, ContactSocial.CreatedDate);
-            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, ContactSocial.BadContact);
+            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, ContactSocial.BadSocial);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSocial.OptIn);
             db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSocial.ContactStatusTypeID);
             try
@@ -11479,13 +11479,13 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static long UpdateContactInfoSMS(PlayerSMS ContactSMS)
+        public static long UpdateContactInfoSMS(ContactSMS ContactSMS)
         {
             long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Sms_Update]");
-            db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, ContactSMS.ID);
+            db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, ContactSMS.PlayerSMSID);
             db.AddInParameter(dbCommand, PLAYERID_PARAM, DbType.Int64, ContactSMS.PlayerID);
             db.AddInParameter(dbCommand, "@SmsNumber", DbType.String, ContactSMS.Number);
             if (ContactSMS.SmsTypeID != 0)
@@ -11496,7 +11496,7 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, ContactSMS.GlobalPreferences);
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, ContactSMS.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, ContactSMS.UpdatedDate);
-            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, ContactSMS.BadContact);
+            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, ContactSMS.BadSMS);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSMS.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, ContactSMS.Preferred);
             if(ContactSMS.ContactStatusTypeID > 0 )                
@@ -11529,7 +11529,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static long InsertContactInfoSMS(PlayerSMS ContactSMS)
+        public static long InsertContactInfoSMS(ContactSMS ContactSMS)
         {
             long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -11543,7 +11543,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, ContactSMS.GlobalPreferences);
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, ContactSMS.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, ContactSMS.CreatedDate);
-            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, ContactSMS.BadContact);
+            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, ContactSMS.BadSMS);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSMS.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, ContactSMS.Preferred);
             db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSMS.ContactStatusTypeID);
@@ -14187,13 +14187,13 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static long DeleteSms(PlayerSMS contactSms)
+        public static long DeleteSms(ContactSMS contactSms)
         {
             long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Sms_Update");
-            db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, contactSms.ID);
+            db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, contactSms.PlayerSMSID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, contactSms.Status);
 
             try
@@ -14223,13 +14223,13 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int UpdateSms(PlayerSMS contactSms)
+        public static int UpdateSms(ContactSMS contactSms)
         {
             int saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Sms_Update");
-            db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, contactSms.ID);
+            db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, contactSms.PlayerSMSID);
             db.AddInParameter(dbCommand, PLAYERID_PARAM, DbType.Int64, contactSms.PlayerID);
             db.AddInParameter(dbCommand, "@SmsNumber", DbType.String, contactSms.Number);
             if (contactSms.SmsTypeID != 0)
@@ -14241,7 +14241,7 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, contactSms.GlobalPreferences);
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, contactSms.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, contactSms.UpdatedDate);
-            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, contactSms.BadContact);
+            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, contactSms.BadSMS);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, contactSms.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, contactSms.Preferred);
             if (contactSms.ContactStatusTypeID != 0)
@@ -14275,7 +14275,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int InsertSms(PlayerSMS contactSms)
+        public static int InsertSms(ContactSMS contactSms)
         {
             int saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -14289,7 +14289,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, contactSms.GlobalPreferences);
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, contactSms.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, contactSms.CreatedDate);
-            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, contactSms.BadContact);
+            db.AddInParameter(dbCommand, "@BadSMS", DbType.String, contactSms.BadSMS);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, contactSms.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, contactSms.Preferred);
             if (contactSms.ContactStatusTypeID != 0)
@@ -14324,9 +14324,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;ContactSMS&gt;.
         /// </returns>
-        public static List<PlayerSMS> GetSms(long playerId, long? playerSmsid)
+        public static List<ContactSMS> GetSms(long playerId, long? playerSmsid)
         {
-            var lstObjPlayerInfo = new List<PlayerSMS>();
+            var lstObjPlayerInfo = new List<ContactSMS>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_SMS_GetAll");
@@ -14362,18 +14362,18 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;ContactSMS&gt;.
         /// </returns>
-        private static List<PlayerSMS> ReadSms(IDataReader dataReader)
+        private static List<ContactSMS> ReadSms(IDataReader dataReader)
         {
-            var lstObjPlayerInfo = new List<PlayerSMS>();
+            var lstObjPlayerInfo = new List<ContactSMS>();
             try
             {
                 if (dataReader != null)
                 {
                     while (dataReader.Read())
                     {
-                        var objPlayerSms = new PlayerSMS
+                        var objPlayerSms = new ContactSMS
                         {
-                            ID = DataParser.GetSafeLong(dataReader, "PlayerSmsID", 0),
+                            PlayerSMSID = DataParser.GetSafeLong(dataReader, "PlayerSmsID", 0),
                             Number = DataParser.GetSafeString(dataReader, "SmsNumber", string.Empty),
                             SmsTypeID = DataParser.GetSafeLong(dataReader, "SmsTypeID", 0),
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
@@ -14381,7 +14381,7 @@ namespace ATI.Loyalty.Lite.Business
                             Status = DataParser.GetSafeBool(dataReader, "Active", false),
                             Type = DataParser.GetSafeString(dataReader, "SmsType", string.Empty),
                             GlobalPreferences = DataParser.GetSafeBool(dataReader, "GlobalPrefrence", false),
-                            BadContact = DataParser.GetSafeBool(dataReader, "BadSMS", false),
+                            BadSMS = DataParser.GetSafeBool(dataReader, "BadSMS", false),
                             OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0)
                         };
@@ -14411,13 +14411,13 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static long DeleteSocial(PlayerSocial contactSocial)
+        public static long DeleteSocial(ContactSocial contactSocial)
         {
             long saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Social_Update");
-            db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, contactSocial.ID);
+            db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, contactSocial.PlayerSocialID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, contactSocial.Status);
             try
             {
@@ -14446,13 +14446,13 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int UpdateSocial(PlayerSocial contactSocial)
+        public static int UpdateSocial(ContactSocial contactSocial)
         {
             int saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Social_Update");
-            db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, contactSocial.ID);
+            db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, contactSocial.PlayerSocialID);
             if (contactSocial.SocialTypeID != 0)
                 db.AddInParameter(dbCommand, "@SocialTypeID", DbType.Int64, contactSocial.SocialTypeID);
             db.AddInParameter(dbCommand, PLAYERID_PARAM, DbType.Int64, contactSocial.PlayerID);
@@ -14463,7 +14463,7 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, contactSocial.GlobalPreferences);
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, contactSocial.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, contactSocial.UpdatedDate);
-            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, contactSocial.BadContact);
+            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, contactSocial.BadSocial);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, contactSocial.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, contactSocial.Preferred);
             if (contactSocial.ContactStatusTypeID != 0)
@@ -14496,7 +14496,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public static int InsertSocial(PlayerSocial contactSocial)
+        public static int InsertSocial(ContactSocial contactSocial)
         {
             int saved = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -14510,7 +14510,7 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, contactSocial.GlobalPreferences);
             db.AddInParameter(dbCommand, CREATEDBY_PARAM, DbType.String, contactSocial.CreatedBy);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, contactSocial.CreatedDate);
-            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, contactSocial.BadContact);
+            db.AddInParameter(dbCommand, "@BadSocial", DbType.String, contactSocial.BadSocial);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, contactSocial.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, contactSocial.Preferred);
             if (contactSocial.ContactStatusTypeID != 0)
@@ -14544,9 +14544,9 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;ContactSocial&gt;.
         /// </returns>
-        public static List<PlayerSocial> GetSocial(long playerId, long? playerSocialId)
+        public static List<ContactSocial> GetSocial(long playerId, long? playerSocialId)
         {
-            var lstObjPlayerInfo = new List<PlayerSocial>();
+            var lstObjPlayerInfo = new List<ContactSocial>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_SOCIAL_GetAll");
@@ -14582,18 +14582,18 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;ContactSocial&gt;.
         /// </returns>
-        private static List<PlayerSocial> ReadSocial(IDataReader dataReader)
+        private static List<ContactSocial> ReadSocial(IDataReader dataReader)
         {
-            var lstObjPlayerInfo = new List<PlayerSocial>();
+            var lstObjPlayerInfo = new List<ContactSocial>();
             try
             {
                 if (dataReader != null)
                 {
                     while (dataReader.Read())
                     {
-                        var objPlayerSms = new PlayerSocial
+                        var objPlayerSms = new ContactSocial
                         {
-                            ID = DataParser.GetSafeLong(dataReader, "PlayerSocialID", 0),
+                            PlayerSocialID = DataParser.GetSafeLong(dataReader, "PlayerSocialID", 0),
                             AccountIdentifier = DataParser.GetSafeString(dataReader, "AccountIdentifier", string.Empty),
                             Preferred = DataParser.GetSafeBool(dataReader, "Preferred", false),
                             Primary = DataParser.GetSafeBool(dataReader, "Primary", false),
@@ -14601,7 +14601,7 @@ namespace ATI.Loyalty.Lite.Business
                             Status = DataParser.GetSafeBool(dataReader, "Active", false),
                             Type = DataParser.GetSafeString(dataReader, "SocialType", string.Empty),
                             GlobalPreferences = DataParser.GetSafeBool(dataReader, "GlobalPrefrence", false),
-                            BadContact = DataParser.GetSafeBool(dataReader, "BadSocial", false),
+                            BadSocial = DataParser.GetSafeBool(dataReader, "BadSocial", false),
                             OptIn = DataParser.GetSafeBool(dataReader, "OptIn", false),
                             ContactStatusTypeID = DataParser.GetSafeLong(dataReader, "ContactStatusTypeID", 0)
                         };

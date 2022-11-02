@@ -150,10 +150,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        public void BindSMSPlayer(PlayerSMS contact)
+        public void BindSMSPlayer(ContactSMS contact)
         {
-            hdnSMSPrimaryID = contact.ID;
-            labelDelete.Tag = contact.ID;
+            hdnSMSPrimaryID = contact.PlayerSMSID;
+            labelDelete.Tag = contact.PlayerSMSID;
             chkOptin.IsChecked = contact.OptIn;
             Preferred.IsChecked = contact.Preferred;
             TypeComboBox.SelectedValue = contact.SmsTypeID.ToString();
@@ -170,7 +170,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
-                    PlayerSMS contact = new PlayerSMS();
+                    ContactSMS contact = new ContactSMS();
 
                     contact.PlayerID = playerId;
                     contact.SmsTypeID = Convert.ToInt32(TypeComboBox.SelectedValue);
@@ -184,7 +184,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     if (hdnSMSPrimaryID > 0)
                     {
-                        contact.ID = hdnSMSPrimaryID;
+                        contact.PlayerSMSID = hdnSMSPrimaryID;
                         contact.UpdatedBy = App.UserName;
                         contact.UpdatedDate = DateTime.Now;
                         EnrollmentsmsId = clientManager.UpdateSms(contact);
@@ -363,15 +363,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     var lstObjPlayerInfo = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
                     Tag = tagvalue.ToString();
-                    PlayerSMS ide = new PlayerSMS();
-                    ide.ID = Convert.ToInt64(Tag);
+                    ContactSMS ide = new ContactSMS();
+                    ide.PlayerSMSID = Convert.ToInt64(Tag);
                     ide.Status = false;
                     clientManager.DeleteSms(ide);
 
-                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSMSID == ide.PlayerSMSID && x.Preferred == true);
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;

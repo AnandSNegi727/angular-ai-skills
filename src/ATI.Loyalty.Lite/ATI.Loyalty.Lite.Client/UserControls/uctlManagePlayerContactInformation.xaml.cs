@@ -316,7 +316,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
         private void bindPlayerSocial()
         {
-            List<PlayerSocial> objplayersocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+            List<ContactSocial> objplayersocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
             if (objplayersocial != null && objplayersocial.Count > 0)
             {
                 SocialxamGrid.ItemsSource = objplayersocial;
@@ -334,7 +334,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
         private void bindplayerSMS()
         {
-            List<PlayerSMS> objplayersms = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+            List<ContactSMS> objplayersms = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
             if (objplayersms != null && objplayersms.Count > 0)
             {
                 SMSxamGrid.ItemsSource = objplayersms;
@@ -390,8 +390,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             List<PlayerAddress> listPlayerAdd = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
             List<PlayerEmail> listPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
             List<PlayerPhone> listPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
-            List<PlayerSocial> listPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
-            List<PlayerSMS> listPlayerSms = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+            List<ContactSocial> listPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+            List<ContactSMS> listPlayerSms = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
             var lstGlobalListEntities = new List<ListEntity>();
 
             var add = listPlayerAdd.FirstOrDefault(x => x.Preferred);
@@ -434,7 +434,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 labelPreferredValSocialNetwork.Content = social.AccountIdentifier;
                 rdbtnSocialNetworkAccounts.IsChecked = social.GlobalPreferences;
                 rdbtnSocialNetworkAccounts.IsEnabled = SC_EDITCONTACTINFORMATION != null ? true : false;
-                lstGlobalListEntities.Add(new ListEntity { ID = social.ID, Name = "rdbtnSocialNetworkAccounts" });
+                lstGlobalListEntities.Add(new ListEntity { ID = social.PlayerSocialID, Name = "rdbtnSocialNetworkAccounts" });
             }
             else
                 rdbtnSocialNetworkAccounts.IsChecked = rdbtnSocialNetworkAccounts.IsEnabled = false;
@@ -445,7 +445,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 labelPreferredValSMS.Content = sms.FormattedPhoneNumber;
                 rdbtnSMS.IsChecked = sms.GlobalPreferences;
                 rdbtnSMS.IsEnabled = SC_EDITCONTACTINFORMATION != null ? true : false;
-                lstGlobalListEntities.Add(new ListEntity { ID = sms.ID, Name = "rdbtnSMS" });
+                lstGlobalListEntities.Add(new ListEntity { ID = sms.PlayerSMSID, Name = "rdbtnSMS" });
             }
             else
                 rdbtnSMS.IsChecked = rdbtnSMS.IsEnabled = false;
@@ -720,7 +720,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     if (stkpnlSocial.Visibility == Visibility.Visible)
                     {
-                        var objContactSocialList = new List<PlayerSocial>();
+                        var objContactSocialList = new List<ContactSocial>();
                         foreach (Row item in SocialxamGrid.Rows)
                         {
                             if (item.Control != null)
@@ -729,13 +729,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
                                 var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSocial") as CheckBox;
                                 var txtStatusType = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
-                                var objContactSocial = new PlayerSocial
+                                var objContactSocial = new ContactSocial
                                 {
-                                    ID = Convert.ToInt64(rdbPreferred.Tag),
+                                    PlayerSocialID = Convert.ToInt64(rdbPreferred.Tag),
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                    BadSocial = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Status = true,
                                     PlayerID = ClientManager.AccountDetails.PlayerId,
@@ -745,13 +745,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             }
                         }
 
-                        Func<PlayerSocial, bool> validatePreferred = objContactSocial =>
+                        Func<ContactSocial, bool> validatePreferred = objContactSocial =>
                         {
                             var res = false;
 
                             if (objContactSocial.ContactStatusTypeID.IsIn(4, 5) && (objContactSocial.Preferred || objContactSocial.OptIn))
                             {
-                                var social = socialsList.FirstOrDefault(sc => sc.ID == objContactSocial.ID);
+                                var social = socialsList.FirstOrDefault(sc => sc.PlayerSocialID == objContactSocial.PlayerSocialID);
                                 ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, social.ContactStatusDesc);
                                 res = true;
                             }
@@ -776,7 +776,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     if (stkpnlSMS.Visibility == Visibility.Visible)
                     {
-                        var objContactSMSList = new List<PlayerSMS>();
+                        var objContactSMSList = new List<ContactSMS>();
                         foreach (Row item in SMSxamGrid.Rows)
                         {
                             if (item.Control != null)
@@ -785,13 +785,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
                                 var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSMS") as CheckBox;
                                 var txtStatusType = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
-                                var objContactSMS = new PlayerSMS
+                                var objContactSMS = new ContactSMS
                                 {
-                                    ID = Convert.ToInt64(rdbPreferred.Tag),
+                                    PlayerSMSID = Convert.ToInt64(rdbPreferred.Tag),
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                    BadSMS = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Status = true,
                                     PlayerID = ClientManager.AccountDetails.PlayerId,
@@ -802,13 +802,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             }
                         }
 
-                        Func<PlayerSMS, bool> validatePreferred = objContactSMS =>
+                        Func<ContactSMS, bool> validatePreferred = objContactSMS =>
                         {
                             var res = false;
 
                             if (objContactSMS.ContactStatusTypeID.IsIn(4, 5) && (objContactSMS.Preferred || objContactSMS.OptIn))
                             {
-                                var sms = smsList.FirstOrDefault(sc => sc.ID == objContactSMS.ID);
+                                var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID);
                                 ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, sms.ContactStatusDesc);
                                 res = true;
                             }
@@ -939,7 +939,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else if (stkpnlSocial.Visibility == Visibility.Visible)
             {
-                PlayerSocial social = (PlayerSocial)this.SocialxamGrid.ActiveItem;
+                ContactSocial social = (ContactSocial)this.SocialxamGrid.ActiveItem;
                 if (social != null)
                 {
                     uctlUpdateContactInfoSocialPopup.SetAction("Edit", social);
@@ -949,7 +949,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else if (stkpnlSMS.Visibility == Visibility.Visible)
             {
-                PlayerSMS sms = (PlayerSMS)this.SMSxamGrid.ActiveItem;
+                ContactSMS sms = (ContactSMS)this.SMSxamGrid.ActiveItem;
                 if (sms != null)
                 {
                     uctlUpdateContactInfoSMSPopup.SetAction("Edit", sms);
@@ -1150,9 +1150,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else if (result.Name == "rdbtnSocialNetworkAccounts")
                     {
-                        var objContactSocial = new PlayerSocial
+                        var objContactSocial = new ContactSocial
                         {
-                            ID = Convert.ToInt64(result.ID),
+                            PlayerSocialID = Convert.ToInt64(result.ID),
                             Preferred = true,
                             GlobalPreferences = true,
                             UpdatedBy = split[0].ToString(),
@@ -1165,9 +1165,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else if (result.Name == "rdbtnSMS")
                     {
-                        var objContactSms = new PlayerSMS
+                        var objContactSms = new ContactSMS
                         {
-                            ID = Convert.ToInt64(result.ID),
+                            PlayerSMSID = Convert.ToInt64(result.ID),
                             Preferred = true,
                             GlobalPreferences = true,
                             UpdatedBy = split[0].ToString(),
@@ -1311,17 +1311,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else if (stkpnlSocial.Visibility == Visibility.Visible)
                 {
-                    PlayerSocial social = (PlayerSocial)this.SocialxamGrid.ActiveItem;
+                    ContactSocial social = (ContactSocial)this.SocialxamGrid.ActiveItem;
                     if (social != null)
                     {
-                        PlayerSocial ide = new PlayerSocial();
-                        ide.ID = social.ID;
+                        ContactSocial ide = new ContactSocial();
+                        ide.PlayerSocialID = social.PlayerSocialID;
                         ide.Status = false;
 
                         clientmanager.DeleteSocial(ide);
                         if (social.Preferred)
                         {
-                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5));
+                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerSocial.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1335,17 +1335,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else if (stkpnlSMS.Visibility == Visibility.Visible)
                 {
-                    PlayerSMS sms = (PlayerSMS)this.SMSxamGrid.ActiveItem;
+                    ContactSMS sms = (ContactSMS)this.SMSxamGrid.ActiveItem;
                     if (sms != null)
                     {
-                        PlayerSMS ide = new PlayerSMS();
-                        ide.ID = sms.ID;
+                        ContactSMS ide = new ContactSMS();
+                        ide.PlayerSMSID = sms.PlayerSMSID;
                         ide.Status = false;
 
                         clientmanager.DeleteSms(ide);
                         if (sms.Preferred)
                         {
-                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5));
+                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusTypeID.IsIn(4, 5));
                             var newPreferredInfo = objPlayerSMS.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1514,13 +1514,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
                             var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSocial") as CheckBox;
-                            var objContactSocial = new PlayerSocial
+                            var objContactSocial = new ContactSocial
                             {
-                                ID = Convert.ToInt64(rdbPreferred.Tag),
+                                PlayerSocialID = Convert.ToInt64(rdbPreferred.Tag),
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                BadSocial = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Status = true,
                                 PlayerID = ClientManager.AccountDetails.PlayerId                                
@@ -1544,13 +1544,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
                             var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSMS") as CheckBox;  
-                            var objContactSMS = new PlayerSMS
+                            var objContactSMS = new ContactSMS
                             {
-                                ID = Convert.ToInt64(rdbPreferred.Tag),
+                                PlayerSMSID = Convert.ToInt64(rdbPreferred.Tag),
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadContact = Convert.ToBoolean(chkBad.IsChecked),
+                                BadSMS = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Status = true,
                                 PlayerID = ClientManager.AccountDetails.PlayerId                                

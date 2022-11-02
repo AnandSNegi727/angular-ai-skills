@@ -18,7 +18,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     public partial class uctlUpdateContactInfoSocialPopup : UserControl
     {
         ClientManager clientManager = new ClientManager();
-        static PlayerSocial _social = new PlayerSocial();
+        static ContactSocial _social = new ContactSocial();
         private static string Action;
         public uctlUpdateContactInfoSocialPopup()
         {
@@ -85,7 +85,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        public static void SetAction(string action, PlayerSocial social = null)
+        public static void SetAction(string action, ContactSocial social = null)
         {
             Action = action;
             _social = social;
@@ -110,7 +110,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Status required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_social.ID)
+            if (IsPreferredRequired(_social.PlayerSocialID)
                 && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
@@ -147,7 +147,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
-            bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _social.ID, SocialTypeComboBox.Text);
+            bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _social.PlayerSocialID, SocialTypeComboBox.Text);
             if (!res)
             {
                 MessageBox.Show("Social Type cannot be duplicate.");
@@ -162,7 +162,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
             if (Action == "Add")
-                _social = new PlayerSocial();
+                _social = new ContactSocial();
             _social.PlayerID = ClientManager.AccountDetails.PlayerId;
             _social.SocialTypeID = Convert.ToInt64(SocialTypeComboBox.SelectedValue);
             _social.AccountIdentifier = txtAccountName.Text;
@@ -171,7 +171,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _social.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _social.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _social.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _social.BadContact = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _social.BadSocial = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
 
             if (Validate())
             {
@@ -211,7 +211,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = false;
 
-            List<PlayerSocial> lstPlayerAddressCI = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+            List<ContactSocial> lstPlayerAddressCI = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
             if (playerSocialID == 0)
             {
                 result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() < 1;
@@ -219,7 +219,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 bool IsSame = false;
-                IsSame = lstPlayerAddressCI.Where(x => x.ID == playerSocialID && x.Type == socialType).Count() > 0;
+                IsSame = lstPlayerAddressCI.Where(x => x.PlayerSocialID == playerSocialID && x.Type == socialType).Count() > 0;
                 if (IsSame)
                 {
                     result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() <= 1;
@@ -283,8 +283,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerSocialId)
         {
             bool result = true;
-            List<PlayerSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(x=>x.Preferred).ToList();
-            if (lstContactSocial != null && lstContactSocial.Count > 0 && (playerSocialId > 0 || lstContactSocial[0].ID != playerSocialId))
+            List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(x=>x.Preferred).ToList();
+            if (lstContactSocial != null && lstContactSocial.Count > 0 && (playerSocialId > 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
             {
                 result = false;
             }
