@@ -20,7 +20,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     public partial class uctlUpdateContactInfoSMSPopup : UserControl
     {
         ClientManager clientManager = new ClientManager();
-        static ContactSMS _sms = new ContactSMS();
+        static PlayerSMS _sms = new PlayerSMS();
         private static string Action;
         public uctlUpdateContactInfoSMSPopup()
         {
@@ -83,7 +83,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
         }
-        public static void SetAction(string action,ContactSMS sms=null)
+        public static void SetAction(string action,PlayerSMS sms=null)
         {
             Action = action;
             _sms = sms;
@@ -111,7 +111,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 MessageBox.Show("Status Required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_sms.PlayerSMSID)
+            if (IsPreferredRequired(_sms.ID)
                 && Action.Equals("Add",StringComparison.InvariantCultureIgnoreCase)
                 && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
@@ -148,7 +148,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
-            bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _sms.PlayerSMSID, SMSTypeComboBox.Text);
+            bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _sms.ID, SMSTypeComboBox.Text);
             if (!res)
             {
                 MessageBox.Show("SMS Type cannot be duplicate.");
@@ -162,7 +162,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
             string[] split = cookie.Split(new Char[] { ',' });
             if (Action == "Add")
-                _sms = new ContactSMS();
+                _sms = new PlayerSMS();
             _sms.PlayerID = ClientManager.AccountDetails.PlayerId;
             _sms.SmsTypeID = Convert.ToInt64(SMSTypeComboBox.SelectedValue);
             _sms.Number = txtSMSNumber.Text;
@@ -171,7 +171,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _sms.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _sms.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _sms.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _sms.BadSMS = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _sms.BadContact = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
             if (validate())
             {
                 if (Action == "Add")
@@ -210,7 +210,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = false;
 
-            List<ContactSMS> lstPlayerAddressCI = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+            List<PlayerSMS> lstPlayerAddressCI = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
             if (playerSmsID == 0)
             {
                 result = lstPlayerAddressCI.Where(x => x.Type == smsType).Count() < 1;
@@ -218,7 +218,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             else
             {
                 bool IsSame = false;
-                IsSame = lstPlayerAddressCI.Where(x => x.PlayerSMSID == playerSmsID && x.Type == smsType).Count() > 0;
+                IsSame = lstPlayerAddressCI.Where(x => x.ID == playerSmsID && x.Type == smsType).Count() > 0;
                 if (IsSame)
                 {
                     result = lstPlayerAddressCI.Where(x => x.Type == smsType).Count() <= 1;
@@ -286,8 +286,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsPreferredRequired(long playerSmsId)
         {
             bool result = true;
-            List<ContactSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(x => x.Preferred).ToList();
-            if (lstContactSMS != null && lstContactSMS.Count > 0 && (playerSmsId > 0 || lstContactSMS[0].PlayerSMSID != playerSmsId))
+            List<PlayerSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(x => x.Preferred).ToList();
+            if (lstContactSMS != null && lstContactSMS.Count > 0 && (playerSmsId > 0 || lstContactSMS[0].ID != playerSmsId))
             {
                 result = false;
             }

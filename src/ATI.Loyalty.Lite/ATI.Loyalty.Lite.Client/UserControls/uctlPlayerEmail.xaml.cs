@@ -312,7 +312,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0 && !string.IsNullOrEmpty(txtEmailAddress.Text))
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
                         {
                             playerEmail.CreatedBy = App.UserName;
                             playerEmail.CreatedDate = DateTime.Now;
@@ -417,7 +417,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusTypeID.IsIn(4,5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4,5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;

@@ -71,7 +71,6 @@
             return true;
         }
         else {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }
     });

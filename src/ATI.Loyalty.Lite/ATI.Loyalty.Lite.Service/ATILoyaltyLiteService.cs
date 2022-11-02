@@ -5182,9 +5182,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="PlayerID">The player identifier.</param>
         /// <returns>List&lt;ContactSocial&gt;.</returns>
         [OperationBehavior]
-        public List<ContactSocial> getPlayerSocial(long PlayerID)
+        public List<PlayerSocial> getPlayerSocial(long PlayerID)
         {
-            List<ContactSocial> lstPlayerSocialInfo = new List<ContactSocial>();
+            List<PlayerSocial> lstPlayerSocialInfo = new List<PlayerSocial>();
             try
             {
                 lstPlayerSocialInfo = ATILoyaltyLiteDataAccess.getPlayerSocial(PlayerID);
@@ -5208,9 +5208,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="PlayerID">The player identifier.</param>
         /// <returns>List&lt;ContactSMS&gt;.</returns>
         [OperationBehavior]
-        public List<ContactSMS> getPlayerSMS(long PlayerID)
+        public List<PlayerSMS> getPlayerSMS(long PlayerID)
         {
-            List<ContactSMS> lstPlayerSMSInfo = new List<ContactSMS>();
+            List<PlayerSMS> lstPlayerSMSInfo = new List<PlayerSMS>();
             try
             {
                 lstPlayerSMSInfo = ATILoyaltyLiteDataAccess.getPlayerSMS(PlayerID);
@@ -5548,7 +5548,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public long UpdateContactInfoSocial(ContactSocial ContactSocial)
+        public long UpdateContactInfoSocial(PlayerSocial ContactSocial)
         {
             long result = 0;
             try
@@ -5575,7 +5575,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public long InsertContactInfoSocial(ContactSocial ContactSocial)
+        public long InsertContactInfoSocial(PlayerSocial ContactSocial)
         {
             long result = 0;
             try
@@ -5601,7 +5601,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public long UpdateContactInfoSMS(ContactSMS ContactSMS)
+        public long UpdateContactInfoSMS(PlayerSMS ContactSMS)
         {
             long result = 0;
             try
@@ -5627,7 +5627,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="ContactSMS">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public long InsertContactInfoSMS(ContactSMS ContactSMS)
+        public long InsertContactInfoSMS(PlayerSMS ContactSMS)
         {
             long result = 0;
             try
@@ -6813,7 +6813,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public long DeleteSms(ContactSMS contactSms)
+        public long DeleteSms(PlayerSMS contactSms)
         {
             long saved = 0;
             try
@@ -6838,7 +6838,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int UpdateSms(ContactSMS contactSms)
+        public int UpdateSms(PlayerSMS contactSms)
         {
             int saved = 0;
             try
@@ -6863,7 +6863,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSms">The contact SMS.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int InsertSms(ContactSMS contactSms)
+        public int InsertSms(PlayerSMS contactSms)
         {
             int saved = 0;
 
@@ -6890,9 +6890,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="playerSmsid">The player smsid.</param>
         /// <returns>List&lt;ContactSMS&gt;.</returns>
         [OperationBehavior]
-        public List<ContactSMS> GetSms(long playerId, long? playerSmsid)
+        public List<PlayerSMS> GetSms(long playerId, long? playerSmsid)
         {
-            var lstObjPlayerInfo = new List<ContactSMS>();
+            var lstObjPlayerInfo = new List<PlayerSMS>();
 
             try
             {
@@ -6920,7 +6920,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public long DeleteSocial(ContactSocial contactSocial)
+        public long DeleteSocial(PlayerSocial contactSocial)
         {
             long saved = 0;
             try
@@ -6945,7 +6945,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int UpdateSocial(ContactSocial contactSocial)
+        public int UpdateSocial(PlayerSocial contactSocial)
         {
             int saved = 0;
             try
@@ -6970,7 +6970,7 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="contactSocial">The contact social.</param>
         /// <returns>System.Int32.</returns>
         [OperationBehavior]
-        public int InsertSocial(ContactSocial contactSocial)
+        public int InsertSocial(PlayerSocial contactSocial)
         {
             int saved = 0;
 
@@ -6997,9 +6997,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="playerSocialId">The player social identifier.</param>
         /// <returns>List&lt;ContactSocial&gt;.</returns>
         [OperationBehavior]
-        public List<ContactSocial> GetSocial(long playerId, long? playerSocialId)
+        public List<PlayerSocial> GetSocial(long playerId, long? playerSocialId)
         {
-            var lstObjPlayerInfo = new List<ContactSocial>();
+            var lstObjPlayerInfo = new List<PlayerSocial>();
             try
             {
                 lstObjPlayerInfo = ATILoyaltyLiteDataAccess.GetSocial(playerId, playerSocialId);

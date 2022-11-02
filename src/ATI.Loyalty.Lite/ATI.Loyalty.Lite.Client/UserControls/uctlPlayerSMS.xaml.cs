@@ -150,10 +150,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        public void BindSMSPlayer(ContactSMS contact)
+        public void BindSMSPlayer(PlayerSMS contact)
         {
-            hdnSMSPrimaryID = contact.PlayerSMSID;
-            labelDelete.Tag = contact.PlayerSMSID;
+            hdnSMSPrimaryID = contact.ID;
+            labelDelete.Tag = contact.ID;
             chkOptin.IsChecked = contact.OptIn;
             Preferred.IsChecked = contact.Preferred;
             TypeComboBox.SelectedValue = contact.SmsTypeID.ToString();
@@ -170,7 +170,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
-                    ContactSMS contact = new ContactSMS();
+                    PlayerSMS contact = new PlayerSMS();
 
                     contact.PlayerID = playerId;
                     contact.SmsTypeID = Convert.ToInt32(TypeComboBox.SelectedValue);
@@ -184,7 +184,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     if (hdnSMSPrimaryID > 0)
                     {
-                        contact.PlayerSMSID = hdnSMSPrimaryID;
+                        contact.ID = hdnSMSPrimaryID;
                         contact.UpdatedBy = App.UserName;
                         contact.UpdatedDate = DateTime.Now;
                         EnrollmentsmsId = clientManager.UpdateSms(contact);
@@ -196,7 +196,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SmsType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SmsTypeID) > 0 && !string.IsNullOrEmpty(txtAccount.Text))
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SmsType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SmsTypeID) > 0)
                         {
                             contact.CreatedBy = App.UserName; ;
                             contact.CreatedDate = DateTime.Now;
@@ -363,15 +363,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     var lstObjPlayerInfo = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
                     Tag = tagvalue.ToString();
-                    ContactSMS ide = new ContactSMS();
-                    ide.PlayerSMSID = Convert.ToInt64(Tag);
+                    PlayerSMS ide = new PlayerSMS();
+                    ide.ID = Convert.ToInt64(Tag);
                     ide.Status = false;
                     clientManager.DeleteSms(ide);
 
-                    var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSMSID == ide.PlayerSMSID && x.Preferred == true);
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;

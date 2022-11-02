@@ -184,7 +184,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     contact.CreatedBy = _objSessionInfo.LoginName;
                     contact.CreatedDate = DateTime.Now;          
-                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtSMS.Text))
+                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0)
                     {
                         result = EnrollmentDAL.InsertSms(contact);
                         if (rbtPreferred.Checked)

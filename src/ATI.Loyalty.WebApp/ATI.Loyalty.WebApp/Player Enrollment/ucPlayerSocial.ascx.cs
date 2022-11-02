@@ -192,7 +192,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     contact.CreatedBy = _objSessionInfo.LoginName;
                     contact.CreatedDate = DateTime.Now;
-                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtSocialAccount.Text))
+                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0)
                     {
                         result = EnrollmentDAL.InsertSocial(contact);
                         if (rbtPreferred.Checked)
