@@ -155,9 +155,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else if (Convert.ToBoolean(chkSocial.IsChecked))
             {
-                var objContactSocial = new PlayerSocial
+                var objContactSocial = new ContactSocial
                 {
-                    ID = ClientManager.EnrollmentsocialId,
+                    PlayerSocialID = ClientManager.EnrollmentsocialId,
                     Preferred = true,
                     GlobalPreferences = true,
                     UpdatedBy = ClientManager.LogedInUser,
@@ -170,9 +170,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else if (Convert.ToBoolean(chkSMS.IsChecked))
             {
-                var objContactSms = new PlayerSMS
+                var objContactSms = new ContactSMS
                 {
-                    ID = ClientManager.EnrollmentsmsId,
+                    PlayerSMSID = ClientManager.EnrollmentsmsId,
                     Preferred = true,
                     GlobalPreferences = true,
                     UpdatedBy = ClientManager.LogedInUser,

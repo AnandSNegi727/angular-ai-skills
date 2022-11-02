@@ -249,10 +249,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         }
         #endregion
 
-        public void BindSocialPlayer(PlayerSocial contact)
+        public void BindSocialPlayer(ContactSocial contact)
         {
-            hdnSocialPrimaryID = contact.ID;
-            labelDelete.Tag = contact.ID;
+            hdnSocialPrimaryID = contact.PlayerSocialID;
+            labelDelete.Tag = contact.PlayerSocialID;
             chkOptin.IsChecked = contact.OptIn;
             Preferred.IsChecked = contact.Preferred;
             TypeComboBox.SelectedValue = contact.SocialTypeID.ToString();
@@ -267,7 +267,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
-                    PlayerSocial contact = new PlayerSocial();
+                    ContactSocial contact = new ContactSocial();
 
                     contact.PlayerID = playerId;
                     contact.SocialTypeID = Convert.ToInt32(TypeComboBox.SelectedValue);
@@ -278,7 +278,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     contact.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
                     if (hdnSocialPrimaryID > 0)
                     {
-                        contact.ID = hdnSocialPrimaryID;
+                        contact.PlayerSocialID = hdnSocialPrimaryID;
                         contact.UpdatedBy = App.UserName;
                         contact.UpdatedDate = DateTime.Now;
                         EnrollmentsocialId = clientManager.UpdateSocial(contact);
@@ -346,17 +346,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     var lstObjPlayerInfo = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
                     
                     Tag = tagvalue.ToString();
-                    PlayerSocial ide = new PlayerSocial();
-                    ide.ID = Convert.ToInt64(Tag);
+                    ContactSocial ide = new ContactSocial();
+                    ide.PlayerSocialID = Convert.ToInt64(Tag);
                     ide.Status = false;
                     
-                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSocialID == ide.PlayerSocialID && x.Preferred == true);
                     
                     clientManager.DeleteSocial(ide);
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadContact && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
