@@ -1,15 +1,13 @@
-using Ati.Buckets.Models.BO;
-using ATI.Loyalty.Common.Data.DAL;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Rewards.DAL;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS;
 using BUSINESS.Interfaces;
 using BUSINESS.SpyderService;
 using Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
@@ -17,12 +15,15 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.IO;
-using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Transactions;
 using System.Web;
 using System.Xml.Serialization;
+using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Data.DAL;
+using ATI.Loyalty.Common.Shared.Enum;
+using System.Linq;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -913,6 +914,69 @@ namespace ATI.Loyalty.WebApp.Business
             }
             return cropProp;
 
+        }
+
+        public static List<PlayerBucketBalanceInfo> GetPlayerBucketBalances(long playerId, long propertyId, DateTime propertyDateTime, int tierBucketId, int promoBucketId, DataTable dtBucketViews, bool hasDapOverridePermission)
+        {
+            List<PlayerBucketBalanceInfo> lstPlayerBucketBalance = new List<PlayerBucketBalanceInfo>();
+            int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = (SqlDatabase)factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("EB.usp_PlayerBucketBalanceDashboard_sel");
+            dbCommand.CommandTimeout = timeout;
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+            db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
+            db.AddInParameter(dbCommand, "@PropertyDateTime", DbType.Date, propertyDateTime);
+            db.AddInParameter(dbCommand, "@TierBucketID", DbType.Int32, tierBucketId);
+            db.AddInParameter(dbCommand, "@PromoBucketID", DbType.Int32, promoBucketId);
+            db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);
+            db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, hasDapOverridePermission);
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    lstPlayerBucketBalance = ReadPlayerBalance(dataReader);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerBucketBalances", "PlayerDAL", ex.Message);
+            }
+            return lstPlayerBucketBalance;
+
+        }
+
+        /// <summary>
+        /// Reads the player bucket balance.
+        /// </summary>
+        /// <param name="dataReader">The data reader.</param>
+        /// <returns></returns>
+        private static List<PlayerBucketBalanceInfo> ReadPlayerBalance(IDataReader dataReader)
+        {
+            List<PlayerBucketBalanceInfo> lstPlayerInfo = new List<PlayerBucketBalanceInfo>();
+            try
+            {
+                if (dataReader != null)
+                {
+                    while (dataReader.Read())
+                    {
+                        lstPlayerInfo.Add(new PlayerBucketBalanceInfo()
+                        {
+                            BucketId = DataParser.GetSafeInt16(dataReader, "BucketID", 0),
+                            BucketBalance = DataParser.GetSafeDecimal(dataReader, "BucketBalance", 0),
+                            BucketAwardBalance = DataParser.GetSafeDecimal(dataReader, "BucketAwardBalance", 0),
+                            BucketOfferBalance = DataParser.GetSafeDecimal(dataReader, "BucketOfferBalance", 0),
+                            UniversalPromoAwardBalance = DataParser.GetSafeDecimal(dataReader, "UniversalPromoAwardBalance", 0)
+                        });
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ReadPlayerBalance", "PlayerDAL", ex.Message);
+            }
+            return lstPlayerInfo;
         }
 
 
