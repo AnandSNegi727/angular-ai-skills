@@ -65,6 +65,7 @@ namespace BatchEnrollCardPrint
                 EncoderList = new List<EncoderItem>
                 {
                     new EncoderItem(EncoderType.DataCard),
+                    new EncoderItem(EncoderType.OpenCard),
                     new EncoderItem(EncoderType.XPSCard)
                 };
 
