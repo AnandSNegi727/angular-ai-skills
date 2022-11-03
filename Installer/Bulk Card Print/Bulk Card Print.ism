@@ -424,7 +424,7 @@
 		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>122</td><td>130</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>CheckBox1</td><td>##NEW_STRING30##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>GroupBox1</td><td>GroupBox</td><td>15</td><td>170</td><td>343</td><td>123</td><td>3</td><td/><td>##NEW_STRING40##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Edit</td><td>124</td><td>260</td><td>220</td><td>13</td><td>7</td><td>OCP_ETX</td><td/><td>Next</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Edit</td><td>124</td><td>260</td><td>220</td><td>15</td><td>7</td><td>OCP_ETX</td><td/><td>Next</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_IP</td><td>Edit</td><td>124</td><td>190</td><td>220</td><td>15</td><td>7</td><td>OCP_HOST</td><td/><td>OCP_PORT</td><td>##NEW_STRING37##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_PORT</td><td>Edit</td><td>124</td><td>210</td><td>220</td><td>15</td><td>23</td><td>OCP_PORT</td><td/><td>OCP_STX</td><td>##NEW_STRING38##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_STX</td><td>Edit</td><td>124</td><td>230</td><td>220</td><td>15</td><td>7</td><td>OCP_STX</td><td/><td>OCP_ETX</td><td>##NEW_STRING39##</td><td/><td/><td/><td/></row>
@@ -2901,7 +2901,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>IDS_ACTIONTEXT_Validating</td><td>1033</td><td>Validating install</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingINI</td><td>1033</td><td>Writing INI file values</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingRegistry</td><td>1033</td><td>Writing system registry values</td><td>0</td><td/><td>-1038031724</td></row>
-		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the database or Printer details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>363479375</td></row>
+		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the database or printer details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>497702442</td></row>
 		<row><td>IDS_BACK</td><td>1033</td><td>&lt; &amp;Back</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL</td><td>1033</td><td>Cancel</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL2</td><td>1033</td><td>&amp;Cancel</td><td>0</td><td/><td>-1038031724</td></row>
