@@ -11,7 +11,8 @@
     <RootNamespace>ATI.Loyalty.WebApp.Rewards.DAL.TestConsole</RootNamespace>
     <AssemblyName>ATI.Loyalty.WebApp.Rewards.DAL.TestConsole</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
