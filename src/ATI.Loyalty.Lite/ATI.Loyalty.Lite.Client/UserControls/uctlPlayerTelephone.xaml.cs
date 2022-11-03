@@ -483,27 +483,31 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
-            {
-                chkOptin.IsChecked = false;
-            }
-        }
-
-        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
             if (StatusComboBox.SelectedItem != null)
             {
-                if(Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
                 {
                     txtTelephoneNumber.Text = string.Empty;
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;
                 }
-                if(Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
                 {
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;
                 }
+            }
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 0;
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 2;
             }
         }
     }
