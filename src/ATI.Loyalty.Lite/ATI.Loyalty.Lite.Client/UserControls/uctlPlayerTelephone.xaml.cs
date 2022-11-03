@@ -184,7 +184,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
-                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} Telephone status cannot be preferred."));
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                sb.Append(string.Format("{0}", msg));
+            }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have Telephone account."));
             }
 
             _out = sb.ToString();
@@ -333,7 +339,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         else
                         {
-                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0 && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+                            if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((PhoneType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).PhoneTypeID) > 0)
                             {
                                 playerPhone.CreatedBy = App.UserName;
                                 playerPhone.CreatedDate = DateTime.Now;

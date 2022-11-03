@@ -385,7 +385,7 @@ namespace ATI.Loyalty.WebApp
 				}
 				if (ddlStatus.SelectedValue.IsIn(AppConstants.FOUR, AppConstants.FIVE) && (chkpreferred.Checked || ChkOptin.Checked))
 				{
-					lblErrorMsg.Text = $"{ddlStatus.SelectedItem.Text} email account status cannot be preferred.";
+					lblErrorMsg.Text = $"Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status.";
 					return false;
 				}
 

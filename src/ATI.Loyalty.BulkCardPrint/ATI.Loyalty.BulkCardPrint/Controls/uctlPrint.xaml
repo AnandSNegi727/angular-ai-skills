@@ -50,7 +50,7 @@
                         <TextBox Name="TempCardsTextBox" Grid.Row="2" Grid.Column="1" Width="70" Style="{StaticResource FormTextBox}"></TextBox>
                         <ComboBox Name="PropertyComboBox" Grid.Row="3" Grid.Column="1" Width="180" Style="{StaticResource FormComboBox}" SelectionChanged="EnocoderTypeComboBox_SelectionChanged"></ComboBox>
                         <TextBox Name="PrinterNameTextBox" Grid.Row="6" Grid.Column="1" Width="180" Style="{StaticResource FormTextBox}"></TextBox>
-                        <ComboBox Name="EnocoderTypeComboBox" Grid.Row="7" Grid.Column="1" Width="180" Style="{StaticResource FormComboBox}"></ComboBox>
+                        <ComboBox Name="EnocoderTypeComboBox" Grid.Row="7" Grid.Column="1" Width="180" Height="28" Style="{StaticResource FormComboBox}"></ComboBox>
                         <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal">
                             <TextBox Name="PrintIntervalTextBox"  Width="70" Style="{StaticResource FormTextBox}"></TextBox>
                             <TextBlock Name="secTextBlock" Text=" (Sec.)" Height="25" Grid.Column="1" VerticalAlignment="Bottom"></TextBlock>

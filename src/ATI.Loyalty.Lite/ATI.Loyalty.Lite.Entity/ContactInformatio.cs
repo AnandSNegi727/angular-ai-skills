@@ -55,7 +55,7 @@ namespace ATI.Loyalty.Lite.Entity
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
     }
-    public class PlayerEmail
+    public class PlayerEmail : IPlayerContact
     {
         public long ID { get; set; }
         public string Source { get; set; }
@@ -76,13 +76,14 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadEmail { get; set; }
         public bool Preferred { get; set; }
         public long ContactStatusTypeID { get; set; }
+        public string ContactStatusDesc { get; set; }
         public long PropertyID { get; set; }
         public string UserID { get; set; }
         public string AuthorizerID { get; set; }
         public DateTime? TransactionDate { get; set; }
 
     }
-    public class PlayerPhone
+    public class PlayerPhone : IPlayerContact
     {
         public long ID { get; set; }
         public long PlayerId { get; set; }
@@ -120,8 +121,9 @@ namespace ATI.Loyalty.Lite.Entity
         public string UserID { get; set; }
         public string AuthorizerId { get; set; }
         public DateTime? TransactionDate { get; set; }
+        public string ContactStatusDesc { get; set; }
     }
-    public class ContactSocial
+    public class ContactSocial : IPlayerContact
     {
         public long SocialTypeID { get; set; }
         public long PlayerSocialID { get; set; }
@@ -139,8 +141,9 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadSocial { get; set; }
         public bool Primary { get; set; }
         public long ContactStatusTypeID { get; set; }
+        public string ContactStatusDesc { get; set; }
     }
-    public class ContactSMS
+    public class ContactSMS : IPlayerContact
     {
         public long PlayerSMSID { get; set; }
         public long PlayerID { get; set; }
@@ -170,7 +173,21 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadSMS { get; set; }
         public bool Primary { get; set; }
         public long ContactStatusTypeID { get; set; }
+        public string ContactStatusDesc { get; set; }
     }
+
+    public interface IPlayerContact
+    {
+        long ContactStatusTypeID { get; set; }
+        string ContactStatusDesc { get; set; }
+        bool Preferred { get; set; }
+        bool OptIn { get; set; }
+        string CreatedBy { get; set; }
+        DateTime CreatedDate { get; set; }
+        string UpdatedBy { get; set; }
+        DateTime UpdatedDate { get; set; }
+    }
+
     public class PlayerContactFlagInfo
     {
         public bool MailOK { get; set; }

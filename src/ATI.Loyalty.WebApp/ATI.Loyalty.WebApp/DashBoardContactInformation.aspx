@@ -39,7 +39,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
@@ -55,12 +55,13 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
 
         function PhonePerferredChange(self) {
+
             var wdg = $find("<%=wdgPhone.ClientID%>");
 
             for (i = 0; i < wdg.get_rows().get_length(); i++) {
@@ -71,7 +72,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
@@ -87,7 +88,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
@@ -104,7 +105,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }

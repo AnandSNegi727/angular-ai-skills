@@ -196,7 +196,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SmsType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SmsTypeID) > 0 && !string.IsNullOrEmpty(txtAccount.Text))
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((SmsType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).SmsTypeID) > 0)
                         {
                             contact.CreatedBy = App.UserName; ;
                             contact.CreatedDate = DateTime.Now;
@@ -280,7 +280,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
-                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} SMS Account status cannot be preferred."));
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                sb.Append(string.Format("{0}", msg));
+            }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") && !string.IsNullOrEmpty(txtAccount.Text))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have SMS account."));
             }
 
             _out = sb.ToString();

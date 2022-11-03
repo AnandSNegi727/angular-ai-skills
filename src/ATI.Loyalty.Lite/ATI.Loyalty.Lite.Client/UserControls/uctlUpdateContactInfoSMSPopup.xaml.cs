@@ -42,6 +42,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-SMS";
 
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
@@ -130,7 +131,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
             {
-                MessageBox.Show($"{StatusComboBox.Text} SMS status cannot be preferred.");
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                MessageBox.Show(msg);
                 retVal = false;
             }
 
@@ -237,6 +239,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 chkOptin.IsChecked = false;
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void txtSMSNumber_LostFocus(object sender, RoutedEventArgs e)
@@ -274,6 +277,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                 }
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
 
@@ -307,6 +311,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     chkPreferred.IsChecked = false;
                 }
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
 
@@ -318,6 +323,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtSMSNumber.Text = string.Empty;
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
     }
 }

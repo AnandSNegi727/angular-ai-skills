@@ -192,7 +192,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     contact.CreatedBy = _objSessionInfo.LoginName;
                     contact.CreatedDate = DateTime.Now;
-                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtSocialAccount.Text))
+                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0)
                     {
                         result = EnrollmentDAL.InsertSocial(contact);
                         if (rbtPreferred.Checked)
@@ -251,13 +251,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         ddlSocialType.CssClass = ddlSocialType.CssClass.Replace("ValidationError", "");
                     }
 
-                    if (!(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4"))
+                    if (!ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtSocialAccount, lbl, "Social Account"))
                     {
-                        if (FormValidator.IsRequired(txtSocialAccount, lbl, "Social Account"))
-                        {
-                            sb.Append(string.Format("{0}", ",Social Account"));
-                            txtSocialAccount.CssClass += " ValidationError";
-                        }
+                        sb.Append(string.Format("{0}", ",Social Account"));
+                        txtSocialAccount.CssClass += " ValidationError";
                     }
                     if (FormValidator.IsRequired(txtSocialAccount, lbl, "Account") && !string.IsNullOrEmpty(txtSocialAccount.Text))
                     {
@@ -285,19 +282,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             ddlSocialType.CssClass = ddlSocialType.CssClass.Replace("ValidationError", "");
                         }
                     }
-                    else if (string.IsNullOrEmpty(txtSocialAccount.Text))
+                    else if (string.IsNullOrEmpty(txtSocialAccount.Text) && ddlSocialType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtSocialAccount, lbl, "Account"))
                     {
-                        if (ddlSocialType.SelectedIndex > 0)
-                        {
-
-                            if (FormValidator.IsRequired(txtSocialAccount, lbl, "Account"))
-                            {
-                                sb.Append(string.Format("{0}", ",Social Account"));
-                                txtSocialAccount.CssClass += " ValidationError";
-                            }
-
-
-                        }
+                        sb.Append(string.Format("{0}", ",Social Account"));
+                        txtSocialAccount.CssClass += " ValidationError";
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
@@ -305,7 +293,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                 if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
                 {
-                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} Social account status cannot be preferred."));
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtSocialAccount.CssClass += " ValidationError";
+                }
+
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtSocialAccount.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have Social account."));
                     txtSocialAccount.CssClass += " ValidationError";
                 }
                 _out = sb.ToString();

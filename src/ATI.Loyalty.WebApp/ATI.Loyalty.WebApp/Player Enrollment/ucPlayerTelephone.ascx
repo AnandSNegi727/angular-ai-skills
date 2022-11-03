@@ -65,13 +65,12 @@
                 $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             }
             else if (selectedStatus == 4) {
-                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=ddlStatus.ClientID%>').val("-1");
                 $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             }
             return true;
         }
         else {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }
     });

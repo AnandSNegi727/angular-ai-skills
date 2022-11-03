@@ -82,34 +82,6 @@ namespace ATI.Loyalty.Rewards.DAL
         }
 
         /// <summary>
-        /// Gets the rule count.
-        /// </summary>
-        /// <returns></returns>
-        public long GetRuleCount()
-        {
-            long count = 0;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_GETRULECOUNT);
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        count = SafeDataUtil.SafeLong(reader["RuleCount"]);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return count;
-        }
-
-        /// <summary>
         /// Gets the rule details.
         /// </summary>
         /// <param name="ruleId">The rule identifier.</param>
