@@ -11052,7 +11052,14 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, email.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, email.AuthorizerID);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, email.TransactionDate);
-            db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
+            if(email.ContactStatusTypeID == 0)
+            {
+                db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, null);
+            }
+            else
+            {
+                db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, email.ContactStatusTypeID);
+            }
 
             try
             {
@@ -11242,7 +11249,10 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, PLAYERID_PARAM, DbType.String, phone.PlayerId);
             db.AddInParameter(dbCommand, "@PlayerPhoneID", DbType.Int64, phone.ID);
             db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, phone.PhoneNumber);
-            db.AddInParameter(dbCommand, "@PhoneAreaCode", DbType.String, phone.PhoneAreaCode);
+            if (phone.PhoneAreaCode != null)
+            {
+                db.AddInParameter(dbCommand, "@PhoneAreaCode", DbType.String, phone.PhoneAreaCode);
+            }
             if (phone.PhoneTypeID != 0)
                 db.AddInParameter(dbCommand, "@PhoneTypeID", DbType.Int64, phone.PhoneTypeID);
             db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, true);
@@ -11250,7 +11260,10 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, phone.Active);
             db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, phone.UpdatedBy);
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, phone.UpdatedDate);
-            db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, phone.GlobalPrefrence);
+            if (phone.GlobalPrefrence != null)
+            {
+                db.AddInParameter(dbCommand, "@GlobalPrefrence", DbType.Boolean, phone.GlobalPrefrence);
+            }
             db.AddInParameter(dbCommand, "@BadPhone", DbType.Boolean, phone.BadPhone);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, phone.OptIn);
             db.AddInParameter(dbCommand, SOURCE, DbType.AnsiString, phone.Source);
@@ -11258,7 +11271,14 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, USERID, DbType.AnsiString, phone.UserID);
             db.AddInParameter(dbCommand, AUTHORIZER_ID, DbType.AnsiString, phone.AuthorizerId);
             db.AddInParameter(dbCommand, TRANSACTIONDATE, DbType.DateTime, phone.TransactionDate);
-            db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, phone.ContactStatusTypeID);
+            if(phone.ContactStatusTypeID == 0)
+            {
+                db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, null);
+            }
+            else
+            {
+                db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, phone.ContactStatusTypeID);
+            }
 
             try
             {
@@ -11355,7 +11375,15 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, ContactSocial.UpdatedDate);
             db.AddInParameter(dbCommand, "@BadSocial", DbType.String, ContactSocial.BadSocial);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSocial.OptIn);
-            db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSocial.ContactStatusTypeID);
+            if(ContactSocial.ContactStatusTypeID == 0)
+            {
+                db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, null);
+            }
+            else
+            {
+                db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSocial.ContactStatusTypeID);
+            }
+
             try
             {
                 var obj = db.ExecuteScalar(dbCommand);

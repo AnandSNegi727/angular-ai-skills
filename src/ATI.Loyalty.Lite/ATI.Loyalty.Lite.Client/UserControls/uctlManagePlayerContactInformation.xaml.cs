@@ -573,14 +573,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var chkBad = GetDescendantFromName(item.Control, "chkBoxBadAddress") as CheckBox;
                                 var objPlayerAddress = new PlayerAddress
                                 {
                                     ID = Convert.ToInt64(rdbPreferred.Tag),
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadAddress = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Active = true,
                                     PlayerId = ClientManager.AccountDetails.PlayerId
@@ -614,7 +612,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var chkBad = GetDescendantFromName(item.Control, "chkBoxBadEmail") as CheckBox;
 
                                 var objPlayerEmail = new PlayerEmail
                                 {
@@ -622,10 +619,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadEmail = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Active = true,
-                                    PlayerId = ClientManager.AccountDetails.PlayerId
+                                    PlayerId = ClientManager.AccountDetails.PlayerId,
+                                    UserID = ClientManager.LogedInUser,
+                                    TransactionDate = DateTime.Now,
+                                    Source = ClientManager.Source,
+                                    AuthorizerID = null
                                 };
                                 objPlayerEmailList.Add(objPlayerEmail);
                             }
@@ -671,7 +671,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var chkBad = GetDescendantFromName(item.Control, "chkBoxBadPhone") as CheckBox;
 
                                 var objPlayerPhone = new PlayerPhone
                                 {
@@ -679,10 +678,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadPhone = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Active = true,
-                                    PlayerId = ClientManager.AccountDetails.PlayerId
+                                    PlayerId = ClientManager.AccountDetails.PlayerId,
+                                    UserID = ClientManager.LogedInUser,
+                                    TransactionDate = DateTime.Now,
+                                    Source = ClientManager.Source,
+                                    AuthorizerId = null
                                 };
                                 objPlayerPhoneList.Add(objPlayerPhone);                                
                             }
@@ -727,19 +729,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSocial") as CheckBox;
-                                var txtStatusType = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
                                 var objContactSocial = new ContactSocial
                                 {
                                     PlayerSocialID = Convert.ToInt64(rdbPreferred.Tag),
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadSocial = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Status = true,
-                                    PlayerID = ClientManager.AccountDetails.PlayerId,
-                                    ContactStatusTypeID = Convert.ToInt64(txtStatusType.Text)
+                                    PlayerID = ClientManager.AccountDetails.PlayerId
                                 };
                                 objContactSocialList.Add(objContactSocial);                                
                             }
@@ -783,20 +781,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSMS") as CheckBox;
-                                var txtStatusType = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
                                 var objContactSMS = new ContactSMS
                                 {
                                     PlayerSMSID = Convert.ToInt64(rdbPreferred.Tag),
                                     Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                     UpdatedBy = split[0].ToString(),
                                     UpdatedDate = DateTime.Now,
-                                    BadSMS = Convert.ToBoolean(chkBad.IsChecked),
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Status = true,
-                                    PlayerID = ClientManager.AccountDetails.PlayerId,
-                                    ContactStatusTypeID = Convert.ToInt64(txtStatusType.Text)
-
+                                    PlayerID = ClientManager.AccountDetails.PlayerId
                                 };
                                 objContactSMSList.Add(objContactSMS);                                
                             }
@@ -1422,14 +1415,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                            var chkBad = GetDescendantFromName(item.Control, "chkBoxBadAddress") as CheckBox;
                             var objPlayerAddress = new PlayerAddress
                             {
                                 ID = Convert.ToInt64(rdbPreferred.Tag),
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadAddress = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Active = true,
                                 PlayerId = ClientManager.AccountDetails.PlayerId
@@ -1451,7 +1442,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                            var chkBad = GetDescendantFromName(item.Control, "chkBoxBadEmail") as CheckBox;
 
                             var objPlayerEmail = new PlayerEmail
                             {
@@ -1459,7 +1449,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadEmail = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Active = true,
                                 PlayerId = ClientManager.AccountDetails.PlayerId
@@ -1482,7 +1471,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                            var chkBad = GetDescendantFromName(item.Control, "chkBoxBadPhone") as CheckBox;
 
                             var objPlayerPhone = new PlayerPhone
                             {
@@ -1490,7 +1478,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadPhone = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Active = true,
                                 PlayerId = ClientManager.AccountDetails.PlayerId
@@ -1513,14 +1500,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                            var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSocial") as CheckBox;
                             var objContactSocial = new ContactSocial
                             {
                                 PlayerSocialID = Convert.ToInt64(rdbPreferred.Tag),
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadSocial = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Status = true,
                                 PlayerID = ClientManager.AccountDetails.PlayerId                                
@@ -1543,14 +1528,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                             var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                            var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSMS") as CheckBox;  
                             var objContactSMS = new ContactSMS
                             {
                                 PlayerSMSID = Convert.ToInt64(rdbPreferred.Tag),
                                 Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
                                 UpdatedBy = split[0].ToString(),
                                 UpdatedDate = DateTime.Now,
-                                BadSMS = Convert.ToBoolean(chkBad.IsChecked),
                                 OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                 Status = true,
                                 PlayerID = ClientManager.AccountDetails.PlayerId                                

@@ -44,7 +44,7 @@
                             </ComboBox>
                             <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
                                 <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold"></CheckBox>
-                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold"></CheckBox>
+                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold" Click="chkPreferred_Click"></CheckBox>
                                 <CheckBox Name="chkGlobalPreference" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="GlobalPreference" FontWeight="Bold"></CheckBox>
 
                             </StackPanel>
