@@ -72,7 +72,7 @@
                 <TextBlock Name="PrinterNameTextBlock" Text="Printer Name" Style="{StaticResource FormLabelSm}"></TextBlock>
                 <TextBox Name="PrinterNameTextBox" Width="150" Style="{StaticResource FormTextBox}"></TextBox>
                 <TextBlock Name="EncoderTypeTextBlock" Text="Encoder Type" Style="{StaticResource FormLabelSm}"></TextBlock>
-                <ComboBox Name="EnocoderTypeComboBox" Width="150" Style="{StaticResource FormComboBox}"></ComboBox>
+                <ComboBox Name="EnocoderTypeComboBox" Width="150" Height="28" Style="{StaticResource FormComboBox}"></ComboBox>
                 <TextBlock Name="PrintIntervalTextBlock" Text="Print Interval" Style="{StaticResource FormLabelSm}"></TextBlock>
                 <TextBox Name="PrintIntervalTextBox"  Width="70" Style="{StaticResource FormTextBox}"></TextBox>
                 <TextBlock Name="secTextBlock" Text=" (Sec.)" Height="25" ></TextBlock>
