@@ -2901,7 +2901,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>IDS_ACTIONTEXT_Validating</td><td>1033</td><td>Validating install</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingINI</td><td>1033</td><td>Writing INI file values</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_ACTIONTEXT_WritingRegistry</td><td>1033</td><td>Writing system registry values</td><td>0</td><td/><td>-1038031724</td></row>
-		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the database or Printer details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>363479375</td></row>
+		<row><td>IDS_AppConfiguration_ErrorDlgMsg</td><td>1033</td><td>The application might not work properly because the database or printer details are either invalid or empty. Click OK to enter values again OR click Continue to install the application.</td><td>0</td><td/><td>497702442</td></row>
 		<row><td>IDS_BACK</td><td>1033</td><td>&lt; &amp;Back</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL</td><td>1033</td><td>Cancel</td><td>0</td><td/><td>-1038031724</td></row>
 		<row><td>IDS_CANCEL2</td><td>1033</td><td>&amp;Cancel</td><td>0</td><td/><td>-1038031724</td></row>
