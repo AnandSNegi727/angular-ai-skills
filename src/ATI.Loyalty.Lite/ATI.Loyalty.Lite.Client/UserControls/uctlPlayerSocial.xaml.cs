@@ -392,9 +392,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (StatusComboBox.SelectedItem != null)
             {
-                chkOptin.IsChecked = false;
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    txtAccount.Text = string.Empty;
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
             }
         }
 
@@ -431,23 +441,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
         {
-            if (StatusComboBox.SelectedItem != null)
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
             {
-                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
-                {
-                    txtAccount.Text = string.Empty;
-                    chkOptin.IsChecked = false;
-                    Preferred.IsChecked = false;
-                }
-                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
-                {
-                    chkOptin.IsChecked = false;
-                    Preferred.IsChecked = false;
-                }
+                StatusComboBox.SelectedValue = 0;
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 2;
             }
         }
-
     }
 }

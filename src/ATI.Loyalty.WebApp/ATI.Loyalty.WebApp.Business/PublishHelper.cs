@@ -146,8 +146,13 @@ namespace BUSINESS
                         }
                     }
 
-                    ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform transactionXMLTransform = new ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform();
-                    transactionObject.TransactionXML = transactionXMLTransform.GetTransformedTransactionXML(transactionObject.TransactionXML, masterPropertyCode);                   
+                    string[] transactionXML = transactionObject.TransactionXML.Split('|');
+                    if(transactionXML.Length == 2)
+                    {
+                        ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform transactionXMLTransform = new ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform();
+                        transactionObject.TransactionXML = transactionXML[0] + "|" + transactionXMLTransform.GetTransformedTransactionXML(transactionXML[1], masterPropertyCode);
+
+                    }
                 }
 
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();

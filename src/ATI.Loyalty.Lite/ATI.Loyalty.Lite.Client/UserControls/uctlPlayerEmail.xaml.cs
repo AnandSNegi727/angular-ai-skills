@@ -451,14 +451,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if(Convert.ToString(StatusComboBox.SelectedValue) == "4")
-            {
-                chkOptin.IsChecked = false;
-            }
-        }
-
-        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
             if (StatusComboBox.SelectedItem != null)
             {
                 if (Convert.ToString(StatusComboBox.SelectedValue) == "4")
@@ -472,6 +464,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     chkOptin.IsChecked = false;
                     Preferred.IsChecked = false;
                 }
+            }
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 0;
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 2;
             }
         }
     }
