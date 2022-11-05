@@ -672,7 +672,7 @@ namespace ATI.Loyalty.WebApp
                                 PreferenceEntryDate = DateTime.Now,
                                 CreatedDate = DateTime.Now,
                                 Active = true,
-                                PreferenceID = Convert.ToInt32(hdnPreferenceID.Value),
+                                PreferenceID = Convert.ToInt64(hdnPreferenceID.Value),
                                 User = _objGetSessionInfo.LoginName,
                                 Preference = txtAddPreference.Text.ToString(),
                                 CreatedBy = _objGetSessionInfo.LoginName,
@@ -839,7 +839,7 @@ namespace ATI.Loyalty.WebApp
                             row.Attributes["onmouseover"] = "this.style.cursor='hand';";
                             row.Attributes["onmouseout"] = "this.style.textDecoration='none';";
                             row.Attributes["onclick"] = ClientScript.GetPostBackClientHyperlink(grdAllPreferences,
-                                "Select$" + ((HiddenField)row.FindControl("hdnID")).Value, true);
+                                "SelectRow$" + ((HiddenField)row.FindControl("hdnID")).Value, true);
 
                         }
                     }
@@ -854,7 +854,7 @@ namespace ATI.Loyalty.WebApp
                             row.Attributes["onmouseover"] = "this.style.cursor='hand';";
                             row.Attributes["onmouseout"] = "this.style.textDecoration='none';";
                             row.Attributes["onclick"] = ClientScript.GetPostBackClientHyperlink(grdSelectedPreferenceThread,
-                                "Select$" + ((HiddenField)row.FindControl("hdnPreferenceEntryID")).Value, true);
+                                "SelectRow$" + ((HiddenField)row.FindControl("hdnPreferenceEntryID")).Value, true);
                         }
                     }
                 }
@@ -880,7 +880,7 @@ namespace ATI.Loyalty.WebApp
                             var hdnId = x.FindControl("hdnID") as HiddenField;
                             if (hdnId != null && hdnId.Value == id.ToString())
                             {
-                                x.Cells[0].BackColor = Color.LightGray;
+                                x.Cells[0].BackColor = Color.DarkGray;
                             }
                             else
                             {
@@ -891,12 +891,20 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    grdAllPreferences.Rows.OfType<GridViewRow>().ToList().ForEach(x =>
+                    grdSelectedPreferenceThread.Rows.OfType<GridViewRow>().ToList().ForEach(x =>
                     {
+                        
                         if (x.RowType == DataControlRowType.DataRow)
                         {
-                            var hdnId = Convert.ToInt64(grdAllPreferences.DataKeys[x.RowIndex].Value);
-                            x.Cells[0].BackColor = hdnId == id ? Color.LightGray : Color.White;
+                            var hdnPreferenceEntryID = x.FindControl("hdnPreferenceEntryID") as HiddenField;
+                            if (hdnPreferenceEntryID != null && hdnPreferenceEntryID.Value == id.ToString())
+                            {
+                                x.Cells[0].BackColor = Color.DarkGray;
+                            }
+                            else
+                            {
+                                x.Cells[0].BackColor = Color.White;
+                            }                                
                         }
                     });
                 }
@@ -1056,7 +1064,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetScroll", "setMessageDivScroll();", true);
-                if (e.CommandName == "Select")
+                if (e.CommandName == "SelectRow")
                 {
                     DisablelnkButtons();
                     SelectGridRow(Convert.ToInt64(e.CommandArgument));
@@ -1096,9 +1104,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (e.CommandName == "Select")
+                if (e.CommandName == "SelectRow")
                 {
                     SelectPreferenceEntryGridRow(Convert.ToInt64(e.CommandArgument));
+                    SelectGridRow(Convert.ToInt64(e.CommandArgument), false);
                     hdnPreferenceEntryID.Value = e.CommandArgument.ToString();
                     if (IsAdGroupProperty)
                     {
