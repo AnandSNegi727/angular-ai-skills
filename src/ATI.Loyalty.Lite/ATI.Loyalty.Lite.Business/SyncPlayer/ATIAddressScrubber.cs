@@ -14,14 +14,14 @@ namespace BUSINESS.SyncPlayer
         PennUnivDBDB _db = new PennUnivDBDB();
         private long _propertyId = -1;
 
-        public UC_X_AddressType Mailing { get; private set; }
+        public UC_X_AddressType Resi { get; private set; }
         public UC_X_AddressType Business { get; private set; }
 
         public ATIAddressScrubber(long propertyId)
         {
             _propertyId = propertyId;
 
-            Mailing = GetMailingAddressType();
+            Resi = GetMailingAddressType();
             Business = GetBusinessAddressType();
         }
 
@@ -43,7 +43,7 @@ namespace BUSINESS.SyncPlayer
                     // send two addresses to the ATI property, one as "mail" and one as "resi"
                     var cur = playerAddresses[0];
                     var newAddressList = new List<UC_PL_Address>();
-                    newAddressList.Add(new UC_PL_Address { AddressTypeID = Mailing.AddressTypeID, Address1 = cur.Address1, Address2 = cur.Address2, Address3 = cur.Address3, City = cur.City, CountryCodeID = cur.CountryCodeID, StateCodeID = cur.StateCodeID, ZipCode = cur.ZipCode, ZipPlusFour = cur.ZipPlusFour, Active = cur.Active, Primary = true, Returned = cur.Returned });
+                    newAddressList.Add(new UC_PL_Address { AddressTypeID = Resi.AddressTypeID, Address1 = cur.Address1, Address2 = cur.Address2, Address3 = cur.Address3, City = cur.City, CountryCodeID = cur.CountryCodeID, StateCodeID = cur.StateCodeID, ZipCode = cur.ZipCode, ZipPlusFour = cur.ZipPlusFour, Active = cur.Active, Primary = true, Returned = cur.Returned });
                     newAddressList.Add(new UC_PL_Address { AddressTypeID = Business.AddressTypeID, Address1 = cur.Address1, Address2 = cur.Address2, Address3 = cur.Address3, City = cur.City, CountryCodeID = cur.CountryCodeID, StateCodeID = cur.StateCodeID, ZipCode = cur.ZipCode, ZipPlusFour = cur.ZipPlusFour, Active = cur.Active, Primary = false, Returned = cur.Returned });
 
                     // send updated address list
@@ -76,14 +76,14 @@ namespace BUSINESS.SyncPlayer
                     {
                         // send two addresses to the ATI property, one as "mail" and one as "resi"
                         var cur = primary;
-                        newAddressList.Add(new UC_PL_Address { AddressTypeID = Mailing.AddressTypeID, Address1 = cur.Address1, Address2 = cur.Address2, Address3 = cur.Address3, City = cur.City, CountryCodeID = cur.CountryCodeID, StateCodeID = cur.StateCodeID, ZipCode = cur.ZipCode, ZipPlusFour = cur.ZipPlusFour, Active = cur.Active, Primary = true, Returned = cur.Returned });
+                        newAddressList.Add(new UC_PL_Address { AddressTypeID = Resi.AddressTypeID, Address1 = cur.Address1, Address2 = cur.Address2, Address3 = cur.Address3, City = cur.City, CountryCodeID = cur.CountryCodeID, StateCodeID = cur.StateCodeID, ZipCode = cur.ZipCode, ZipPlusFour = cur.ZipPlusFour, Active = cur.Active, Primary = true, Returned = cur.Returned });
                         newAddressList.Add(new UC_PL_Address { AddressTypeID = Business.AddressTypeID, Address1 = cur.Address1, Address2 = cur.Address2, Address3 = cur.Address3, City = cur.City, CountryCodeID = cur.CountryCodeID, StateCodeID = cur.StateCodeID, ZipCode = cur.ZipCode, ZipPlusFour = cur.ZipPlusFour, Active = cur.Active, Primary = false, Returned = cur.Returned });
                     }
                     else // the primary address is a business address
                     {
                         var resi = playerAddresses.First(a => a.Primary.Value == false); // get the other address
                         newAddressList.Add(new UC_PL_Address { AddressTypeID = Business.AddressTypeID, Address1 = primary.Address1, Address2 = primary.Address2, Address3 = primary.Address3, City = primary.City, CountryCodeID = primary.CountryCodeID, StateCodeID = primary.StateCodeID, ZipCode = primary.ZipCode, ZipPlusFour = primary.ZipPlusFour, Active = primary.Active, Primary = true, Returned = primary.Returned });
-                        newAddressList.Add(new UC_PL_Address { AddressTypeID = Mailing.AddressTypeID, Address1 = resi.Address1, Address2 = resi.Address2, Address3 = resi.Address3, City = resi.City, CountryCodeID = resi.CountryCodeID, StateCodeID = resi.StateCodeID, ZipCode = resi.ZipCode, ZipPlusFour = resi.ZipPlusFour, Active = resi.Active, Primary = false, Returned = resi.Returned });
+                        newAddressList.Add(new UC_PL_Address { AddressTypeID = Resi.AddressTypeID, Address1 = resi.Address1, Address2 = resi.Address2, Address3 = resi.Address3, City = resi.City, CountryCodeID = resi.CountryCodeID, StateCodeID = resi.StateCodeID, ZipCode = resi.ZipCode, ZipPlusFour = resi.ZipPlusFour, Active = resi.Active, Primary = false, Returned = resi.Returned });
                     }
 
                     return newAddressList;
