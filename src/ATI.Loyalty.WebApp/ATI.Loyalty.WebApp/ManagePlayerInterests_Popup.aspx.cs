@@ -880,7 +880,7 @@ namespace ATI.Loyalty.WebApp
                             var hdnId = x.FindControl("hdnID") as HiddenField;
                             if (hdnId != null && hdnId.Value == id.ToString())
                             {
-                                x.Cells[0].BackColor = Color.DarkGray;
+                                x.Cells[0].BackColor = ColorTranslator.FromHtml("#A1DCF2");
                             }
                             else
                             {
@@ -899,7 +899,7 @@ namespace ATI.Loyalty.WebApp
                             var hdnPreferenceEntryID = x.FindControl("hdnPreferenceEntryID") as HiddenField;
                             if (hdnPreferenceEntryID != null && hdnPreferenceEntryID.Value == id.ToString())
                             {
-                                x.Cells[0].BackColor = Color.DarkGray;
+                                x.Cells[0].BackColor = ColorTranslator.FromHtml("#A1DCF2");
                             }
                             else
                             {
@@ -1023,7 +1023,7 @@ namespace ATI.Loyalty.WebApp
                             var hdnId = x.FindControl("hdnPreferenceEntryID") as HiddenField;
                             if (hdnId != null && hdnId.Value == id.ToString())
                             {
-                                x.Cells[0].BackColor = Color.LightGray;
+                                x.Cells[0].BackColor = ColorTranslator.FromHtml("#A1DCF2");
                                 var hdnUser = x.FindControl("hdnOrignator") as HiddenField;
                                 hdnOriginalPreferenceBy.Value = hdnId != null ? hdnUser.Value : hdnOriginalPreferenceBy.Value;
                             }
@@ -1041,7 +1041,7 @@ namespace ATI.Loyalty.WebApp
                         if (x.RowType == DataControlRowType.DataRow)
                         {
                             var hdnId = Convert.ToInt64(grdSelectedPreferenceThread.DataKeys[x.RowIndex].Value);
-                            x.Cells[0].BackColor = hdnId == id ? Color.LightGray : Color.White;
+                            x.Cells[0].BackColor = hdnId == id ? ColorTranslator.FromHtml("#A1DCF2") : Color.White;
                         }
                     });
                 }
