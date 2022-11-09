@@ -212,11 +212,21 @@ namespace ATI.Loyalty.WebApp.Event_Management
                     txtAddReservationStart.Visible = true;
                     txtaddReservationStartTime.Visible = true;
                 }
+                else
+                {
+                    divReserveStartTime.Visible = false;
+                    divReserveStart.Visible = false;
+                }
                 if (EnableReservationEnd)
                 {
                     lblReservationEnd.Visible = true;
                     txtAddReservationEnd.Visible = true;
                     txtaddReservationEndTime.Visible = true;
+                }
+                else
+                {
+                    divReserveEndTime.Visible = false;
+                    divReserveEnd.Visible = false;
                 }
             }
 
@@ -260,11 +270,21 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 txtAddReservationStart.Visible = true;
                 txtaddReservationStartTime.Visible = true;
             }
+            else 
+            {
+                divReserveStartTime.Visible = false;
+                divReserveStart.Visible = false;
+            }
             if (EnableReservationEnd)
             {
                 lblReservationEnd.Visible = true;
                 txtAddReservationEnd.Visible = true;
                 txtaddReservationEndTime.Visible = true;
+            }
+            else
+            {
+                divReserveEndTime.Visible = false;
+                divReserveEnd.Visible = false;
             }
 
         }
