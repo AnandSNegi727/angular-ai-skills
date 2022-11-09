@@ -393,7 +393,7 @@ namespace BUSINESS.SyncPlayer
                         var objPatronProfileList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress>();
 
                         var preferredAddress = playerAddresses.Where(x => x.Preferred == true);
-                        if(preferredAddress != null)
+                        if(preferredAddress?.Any() == true)
                         {
                             var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(preferredAddress.FirstOrDefault().AddressTypeID.Value, propertyID);
                             if(addresstype != null && addresstype.AddressTypeMasterID == 1)

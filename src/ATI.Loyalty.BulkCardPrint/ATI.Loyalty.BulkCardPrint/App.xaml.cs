@@ -1,9 +1,10 @@
-using System.Windows;
-using BatchEnrollCardPrint.Entities;
 using System.Collections.Generic;
-using BatchEnrollCardPrint.Enum;
+using System.Windows;
 using System.Windows.Threading;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using BatchEnrollCardPrint.DAL;
+using BatchEnrollCardPrint.Entities;
+using BatchEnrollCardPrint.Enum;
 
 namespace BatchEnrollCardPrint
 {
@@ -39,6 +40,7 @@ namespace BatchEnrollCardPrint
         public static bool IsSpyderOn { get; set; }
 
         public static long CardBatchRunId { get; set; }
+        public static bool IsMaxCardEnabled { get; set; }
         public static void LoadData()
         {
             try
@@ -50,6 +52,7 @@ namespace BatchEnrollCardPrint
                 ConfigValues = PrintBatch.ConfigInfo = ConfigDAL.Get("CARDBATCH_CONFIG");
                 ConfigValues.EncryptionKey = ConfigDAL.GetConfigValue("PIN_ENCRYPTION_KEY");
                 PrintBatch.NumberOfCards = PrintBatch.ConfigInfo.DefaultNumberToPrint;
+                IsMaxCardEnabled = ConfigDAL.GetConfigValue(ConfigSectionNames.ENABLEMAXCARD).Trim().ToUpper() == "Y";
                 App.PrintTemplates = CardBatchDAL.GetCardPrintTemplates();
 
                 App.PropertyList = PropertyDAL.Get(null);

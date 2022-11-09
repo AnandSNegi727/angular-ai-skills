@@ -226,8 +226,7 @@
         }
 
         .table td, .table th {
-            padding: .35rem !important;
-            background-color: inherit !important;
+            padding: .35rem !important;            
         }
 
         p {
