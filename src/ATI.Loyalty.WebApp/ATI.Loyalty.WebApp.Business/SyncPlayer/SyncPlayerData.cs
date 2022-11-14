@@ -528,6 +528,7 @@ namespace BUSINESS.SyncPlayer
                 if (EmailChanged)
                 {
                     List<UC_PL_Email> playerEmailes = playerBLL.GetPlayerEmailWithPlayerID(PlayerId).Where(x => x.ContactStatusTypeID != 4).ToList();
+                    playerEmailes = playerEmailes.Where(x => x.Preferred == true)?.ToList();
                     if (playerEmailes != null && playerEmailes.Count() > 0)
                     {
                         var objPatronEmailList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail>();
