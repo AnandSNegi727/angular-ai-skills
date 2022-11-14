@@ -255,6 +255,11 @@
   <data name="USER_LIMIT_REACHED" xml:space="preserve">
     <value>User Limit has reached and the Comp/Dcomp cannot be issued.</value>
   </data>
+  <data name="VALID_SSN_CONDITIONS" xml:space="preserve">
+    <value>3 Digits, First Part (excluding 000, 666, 900 to 999).
+2 Digits, Second Part Valid Values (01 to 99).
+4 Digits, Third Part Valid Values (0001 to 9999).</value>
+  </data>
   <data name="VOID_DCOMP_DISABLED" xml:space="preserve">
     <value>User do not have permission to Void  Discretionary Comp.</value>
   </data>

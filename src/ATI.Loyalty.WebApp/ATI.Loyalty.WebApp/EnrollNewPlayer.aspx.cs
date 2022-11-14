@@ -207,6 +207,7 @@ namespace ATI.Loyalty.WebApp
         private const string CARD_SWIPE_SERVICE_URL = "TokenworksCardReaderServiceUrl";
         private const string CARD_SWIPE_SERVICE_URL_EXTENSION = "/CardService";
         private const char BACKSLASH = '/';
+        private const string VALID_SSN_CONDITIONS = "VALID_SSN_CONDITIONS";
         #endregion
 
         #region ""      Variable        ""
@@ -4890,6 +4891,7 @@ namespace ATI.Loyalty.WebApp
         {
             string message = string.Empty;
             string ssn = txtSSN.Text == ssnMaskedValue ? string.Empty : txtSSN.Text;
+            txtSSN.ToolTip = string.Empty;
 
             txtSSN.CssClass = txtSSN.CssClass.Replace("ValidationError", "");
 
@@ -4903,6 +4905,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
+                            txtSSN.ToolTip = Localize(VALID_SSN_CONDITIONS);
                         }
                     }
                     else
@@ -4923,6 +4926,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
+                            txtSSN.ToolTip = Localize(VALID_SSN_CONDITIONS);
                         }
                     }
                 }
