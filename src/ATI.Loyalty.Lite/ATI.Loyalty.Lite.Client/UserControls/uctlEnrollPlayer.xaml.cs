@@ -3054,12 +3054,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void BtnCaptureIDImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
+            BitmapImage bmp = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
+            PlayerImage.Source = bmp;
             ImagePopup.Visibility = Visibility.Visible;
             ClientManager.IsIdImageScanEnabled = true;
             ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
-            ImagePopup.PlayerEnrollmentImage.Source = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
-            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);
+            ImagePopup.PlayerEnrollmentImage.Source = bmp;
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);            
+
             //ID Image scan process
             Application.Current.Dispatcher.BeginInvoke(
                     DispatcherPriority.Background,
