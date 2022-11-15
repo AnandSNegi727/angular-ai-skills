@@ -15,7 +15,7 @@ namespace GiftPointsRedemptionClient.Common
 {
     public class APIHelper
     {
-        private const string DbConnectionString = "HALoCoreDB";      
+        private const string DbConnectionString = "OasisLoyaltyDB";      
         public string ConnectionString { get; } =
             ConfigurationManager.ConnectionStrings[DbConnectionString].ConnectionString;
 

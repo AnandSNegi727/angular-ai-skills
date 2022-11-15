@@ -20,7 +20,7 @@ namespace GiftPointsRedemptionClient.DAL
         /// </summary>
         #region Variables, Properties & Objects
         static readonly DatabaseProviderFactory factory = new DatabaseProviderFactory();
-        static readonly Database Db = factory.Create(Constants.HaLoCoreDb);
+        static readonly Database Db = factory.Create(Constants.OasisLoyaltyDB);
         #endregion
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace GiftPointsRedemptionClient.DAL
         public static bool IsPlayerRestricted(long PlayerID, out string errorMessage )
         {
             bool _IsPlayerRestricted = false;
-            ExclusionManager exclusionManager = new ExclusionManager(GlobalConstants.HaloCoreDB);
+            ExclusionManager exclusionManager = new ExclusionManager(GlobalConstants.OasisLoyaltyDB);
             var playerRestriction = exclusionManager.GetPlayerRestriction(App.PropertyId, PlayerID, Restrictions.RedeemPrize);
             if (playerRestriction != null)
             {

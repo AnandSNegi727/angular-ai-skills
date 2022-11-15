@@ -19,7 +19,7 @@ namespace GiftPointsRedemptionClient.DAL
         private static Database InitializeDatabase()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            return factory.Create(Constants.HaLoCoreDb);
+            return factory.Create(Constants.OasisLoyaltyDB);
         }
         public static List<TypeInfo> GetType(string str_TransactionType)
         {

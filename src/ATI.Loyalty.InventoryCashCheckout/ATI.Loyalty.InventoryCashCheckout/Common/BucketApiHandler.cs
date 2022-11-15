@@ -11,7 +11,7 @@ namespace GiftPointsRedemptionClient.Common
     public class BucketApiHandler
     {
 		public static string ConnectionString { get; } =
-			ConfigurationManager.ConnectionStrings[Constants.HaLoCoreDb].ConnectionString;
+			ConfigurationManager.ConnectionStrings[Constants.OasisLoyaltyDB].ConnectionString;
 
 		
 

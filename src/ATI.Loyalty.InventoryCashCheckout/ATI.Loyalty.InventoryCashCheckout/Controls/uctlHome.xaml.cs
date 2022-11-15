@@ -22,6 +22,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using CardTrack = GiftPointsRedemptionClient.Common.CardTrack;
+using CardReaderHelper = ATI.Loyalty.Common.Business.Utilities.CardReaderHelper;
 
 namespace GiftPointsRedemptionClient.Controls
 {
@@ -211,37 +212,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 if (e.CardTrack == ATI.Loyalty.Common.CardReader.CardTrack.TrackTwo)
                 {
-                    ATICardParser atiCardParser = new ATICardParser();
-
-                    string universalId = atiCardParser.Parse(e.TrackData);
-                    if (string.IsNullOrEmpty(universalId) && CardSwipeConfig.UseLegacyCard == 1)
-                    {
-                        ATILegacyCardParser atiLegacyCardParser = new ATILegacyCardParser();
-                        universalId = atiLegacyCardParser.Parse(e.TrackData);
-                    }
-                    if (!string.IsNullOrEmpty(universalId))
-                    {
-                        bool isParsed;
-                        universalId = CardReader.GetUniversalPlayerID(universalId, CardTrack.Track1, out isParsed);
-                        if (isParsed)
-                        {
-                            txtUniversalPlayerId.Text = universalId;
-                            txtPlayerPIN.Password = string.Empty;
-                            App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-                        }
-                        else
-                        {
-                            txtUniversalPlayerId.Text = string.Empty;
-                            txtPlayerPIN.Password = String.Empty;
-                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
-                        }
-                    }
-                    else
-                    {
-                        txtUniversalPlayerId.Text = string.Empty;
-                        txtPlayerPIN.Password = String.Empty;
-                        App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
-                    }
+                    GetPLayerIdByTrack2(e.TrackData);
                 }
             }
             else
@@ -309,7 +280,7 @@ namespace GiftPointsRedemptionClient.Controls
                     {
                         var objPlayerPin = new PlayerPin
                         {
-                            connectionString = ConfigurationManager.ConnectionStrings[Constants.HaLoCoreDb].ToString(),
+                            connectionString = ConfigurationManager.ConnectionStrings[Constants.OasisLoyaltyDB].ToString(),
                             EncryptionKey = App.EncryptionKey,
                             PlayerID = objPlayerInfo.PlayerId
                         };
@@ -560,20 +531,7 @@ namespace GiftPointsRedemptionClient.Controls
 
                             this.Dispatcher.Invoke(() =>
                             {
-                                string univeId = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
-
-                                if (string.IsNullOrWhiteSpace(univeId))
-                                {
-                                    txtUniversalPlayerId.Text = string.Empty;
-                                    txtPlayerPIN.Password = String.Empty;
-                                    App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
-                                }
-                                else
-                                {
-                                    txtUniversalPlayerId.Text = univeId;
-                                    txtPlayerPIN.Password = string.Empty;
-                                    App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-                                }
+                                GetPLayerIdByTrack2(xmlString);
                             });
                         }
                     }
@@ -596,6 +554,25 @@ namespace GiftPointsRedemptionClient.Controls
 
         }
 
+        private void GetPLayerIdByTrack2(string xmlString)
+        {
+            CardReaderHelper cardReaderHelper = new CardReaderHelper(Constants.OasisLoyaltyDB);
+
+            string univeId = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+
+            if (string.IsNullOrWhiteSpace(univeId))
+            {
+                txtUniversalPlayerId.Text = string.Empty;
+                txtPlayerPIN.Password = String.Empty;
+                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+            }
+            else
+            {
+                txtUniversalPlayerId.Text = univeId;
+                txtPlayerPIN.Password = string.Empty;
+                App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
+            }
+        }
     }
 }
 

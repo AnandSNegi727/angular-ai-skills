@@ -22,7 +22,7 @@ namespace GiftPointsRedemptionClient.DAL
         {
             ConfigInfo objInfo = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.OasisLoyaltyDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)

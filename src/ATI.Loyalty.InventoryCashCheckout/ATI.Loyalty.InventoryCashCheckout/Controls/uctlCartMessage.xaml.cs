@@ -310,7 +310,7 @@ namespace GiftPointsRedemptionClient.Controls
                             try
                             {
                                 int userId = 0;
-                                ConfigurationBLL _bll = new ConfigurationBLL(Constants.HaLoCoreDb);
+                                ConfigurationBLL _bll = new ConfigurationBLL(Constants.OasisLoyaltyDB);
                                 bool userAdded = _bll.MergeUser(string.Empty, App.InventoryCashCheckout);
                                 if (userAdded)
                                 {
