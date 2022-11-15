@@ -1310,7 +1310,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         sb.Append(",Social Security #");
                         txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 0, 0));
-                        txtSocialSecurity.ToolTip = Client.Resources.Resource.VALID_SSN_CONDITIONS;
+                        txtSocialSecurity.ToolTip = Client.Resources.Resource.SSN_FORMAT_MSG;
                     }
                     else
                     {
