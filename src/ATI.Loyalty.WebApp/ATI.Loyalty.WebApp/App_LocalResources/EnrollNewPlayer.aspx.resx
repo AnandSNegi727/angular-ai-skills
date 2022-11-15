@@ -132,4 +132,7 @@
   <data name="NUMBER_CARDS_PRINT_HEADERMESSAGE" xml:space="preserve">
     <value>Enter the number of cards to print and click OK</value>
   </data>
+  <data name="SSN_FORMAT_MSG" xml:space="preserve">
+    <value>SSN should be 9 digits Number with XXX-XX-XXXX format.</value>
+  </data>
 </root>

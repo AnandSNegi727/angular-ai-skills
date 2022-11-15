@@ -1310,7 +1310,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         sb.Append(",Social Security #");
                         txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 0, 0));
-                        txtSocialSecurity.ToolTip = "SSN should be 9 digit Number with XXX-XX-XXXX format.";
+                        txtSocialSecurity.ToolTip = Client.Resources.Resource.SSN_FORMAT_MSG;
                     }
                     else
                     {
