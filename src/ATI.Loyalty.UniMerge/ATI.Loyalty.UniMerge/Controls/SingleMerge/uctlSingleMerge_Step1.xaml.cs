@@ -354,7 +354,7 @@ namespace QuickMerge.Controls.SingleMerge
                 if (!helper.IsPlayerValid(mergeDetail.VictimPlayer.PlayerId, mergeDetail.VictimPlayer.UniversalPlayerId, out errorMessage, mergeDetail.SurvivorPlayer.PlayerId, mergeDetail.VictimPlayer.PlayerId))
                 {
                     LoggingManager.WriteError($"{errorMessage}");
-                    MergeUtlity.ShowMessage($"{errorMessage}.");
+                    MergeUtlity.ShowMessage($"{errorMessage}");
                     return false;
                 }
 
