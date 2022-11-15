@@ -83,7 +83,8 @@ namespace BatchEnrollCardPrint.Controls
 
         private void _EvaluatePermissions()
         {
-            RePrintButton.Visibility = !App.Permissions.Contains("BATCHCARDREPRINTING") ? Visibility.Collapsed : Visibility.Visible;
+            //RePrintButton.Visibility = !App.Permissions.Contains("BATCHCARDREPRINTING") ? Visibility.Collapsed : Visibility.Visible;
+            RePrintButton.Visibility = Visibility.Collapsed;
         }
 
         private void Closebutton_OnClick(object sender, RoutedEventArgs e)
