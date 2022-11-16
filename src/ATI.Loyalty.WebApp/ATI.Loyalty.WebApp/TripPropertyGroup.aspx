@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="TripPropertyGroup.aspx.cs" Inherits="ATI.Loyalty.WebApp.TripPropertyGroup" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="TripPropertyGroup.aspx.cs" Inherits="ATI.Loyalty.WebApp.TripPropertyGroup" %>
 
 <%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
 
