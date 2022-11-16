@@ -125,7 +125,14 @@ namespace BUSINESS
                 if((transactionObject.OutboundTransactionTypeID == TransactionType.PlayerUpdate.ToInteger() || transactionObject.OutboundTransactionTypeID == TransactionType.ForceUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
                 { 
                     cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
-                    restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
+                    try
+                    {
+                        restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
+                    }
+                    catch(Exception ex)
+                    {
+                        LoggingManager.WriteError(ex.ToString());
+                    }
 
                     //Modify TransactionXML
                     string masterPropertyCode = string.Empty;
