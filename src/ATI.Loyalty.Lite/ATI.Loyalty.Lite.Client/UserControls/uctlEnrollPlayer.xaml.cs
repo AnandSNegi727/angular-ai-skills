@@ -1301,7 +1301,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 171, 173));
+                        txtSocialSecurity.BorderBrush = Brushes.Transparent;
                     }
                 }
                 else
@@ -1314,7 +1314,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 171, 173));
+                        txtSocialSecurity.BorderBrush = Brushes.Transparent;
                     }
                 }
             }
