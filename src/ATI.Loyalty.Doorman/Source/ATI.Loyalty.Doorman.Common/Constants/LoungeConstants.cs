@@ -121,6 +121,9 @@ namespace HA.HALo.Lounge.Common.Constants
         /// Bucket transaction failed message
         /// </summary>
         public const string BuckectTrnsFailed = "Bucket Redemption failed.";
+
+
+        public const string OasisLoyaltyDB = "OasisLoyaltyDB";
     }
 }
 

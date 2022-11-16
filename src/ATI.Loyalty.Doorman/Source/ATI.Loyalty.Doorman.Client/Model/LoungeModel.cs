@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using HA.HALo.Lounge.Common.Constants;
 using HA.HALo.Lounge.Common.Entity;
 
 namespace HA.HALo.Lounge.Client.Model
@@ -140,7 +141,7 @@ namespace HA.HALo.Lounge.Client.Model
 
             try
             {
-                string connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["LegacyLookup"].ConnectionString;
+                string connectionString = System.Configuration.ConfigurationManager.ConnectionStrings[LoungeConstants.OasisLoyaltyDB].ConnectionString;
 
                 int playerId = 0;
 

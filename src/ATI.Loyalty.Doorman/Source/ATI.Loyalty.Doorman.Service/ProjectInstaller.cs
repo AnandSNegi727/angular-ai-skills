@@ -6,7 +6,7 @@ using System.Configuration.Install;
 using System.Linq;
 using System.Configuration;
 using System.ServiceProcess;
-
+using HA.HALo.Lounge.Common.Constants;
 
 namespace HA.HALo.Lounge.Service
 {
@@ -67,14 +67,14 @@ namespace HA.HALo.Lounge.Service
 
                 string connectionString = "data source=" + server + ";initial catalog=" + database + ";user id=" + userName + ";password=" + password + ";";
 
-                string connectionsection = config.ConnectionStrings.ConnectionStrings["MoheganLoungeDB"].ConnectionString;
+                string connectionsection = config.ConnectionStrings.ConnectionStrings[LoungeConstants.OasisLoyaltyDB].ConnectionString;
                 //Removing Existing Connection string if available Adding new one
                 ConnectionStringSettings connectionSetting = null;
                 if (connectionsection != null)
                 {
-                    config.ConnectionStrings.ConnectionStrings.Remove("MoheganLoungeDB");
+                    config.ConnectionStrings.ConnectionStrings.Remove(LoungeConstants.OasisLoyaltyDB);
                 }
-                connectionSetting = new ConnectionStringSettings("MoheganLoungeDB", connectionString, "System.Data.SqlClient");
+                connectionSetting = new ConnectionStringSettings(LoungeConstants.OasisLoyaltyDB, connectionString, "System.Data.SqlClient");
                 config.ConnectionStrings.ConnectionStrings.Add(connectionSetting);
 
                 //Updating CorpProp

@@ -13,6 +13,7 @@ using SubSonic.Schema;
 using System.Data.Common;
 using System.Collections.Generic;
 using HA.HALo.Lounge.Data;
+using HA.HALo.Lounge.Common.Constants;
 
 namespace HA.HALo.Lounge.Data
 {
@@ -32,7 +33,7 @@ namespace HA.HALo.Lounge.Data
 
         public HALoLoungeDBDB() 
         {
-            _dataProvider = ProviderFactory.GetProvider("MoheganLoungeDB");
+            _dataProvider = ProviderFactory.GetProvider(LoungeConstants.OasisLoyaltyDB);
             Init();
         }
 
