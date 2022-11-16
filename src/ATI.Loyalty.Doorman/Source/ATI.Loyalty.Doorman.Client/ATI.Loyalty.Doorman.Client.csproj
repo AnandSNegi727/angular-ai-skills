@@ -80,6 +80,9 @@
     <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-40-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
+    <Reference Include="ATI.Loyalty.Common.CardReader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
+    </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-108-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
@@ -620,10 +623,6 @@
     <WCFMetadataStorage Include="Service References\LoungeClient\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\..\..\OL.Framework\src\ATI.Loyalty.Framework\ATI.Loyalty.Common.CardReader\ATI.Loyalty.Common.CardReader\ATI.Loyalty.Common.CardReader.csproj">
-      <Project>{21c42fcd-d613-4fa9-9e33-15284121750e}</Project>
-      <Name>ATI.Loyalty.Common.CardReader</Name>
-    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
       <Project>{0c5736d6-563e-4032-9465-e887764dda85}</Project>
       <Name>ATI.Loyalty.Doorman.Common</Name>
