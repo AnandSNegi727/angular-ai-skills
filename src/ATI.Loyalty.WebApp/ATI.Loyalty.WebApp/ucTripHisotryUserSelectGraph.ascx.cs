@@ -176,16 +176,23 @@ namespace ATI.Loyalty.WebApp
                 BindDateRange();
                 BindRatingTypes();
                 BindPropertyGroup();
-                if (!isNavigation)
+
+                if (_tripDetailedViewConfiguration != null &&
+                   !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty() &&
+                   !_tripDetailedViewConfiguration.PeriodAttributeValues.IsNullOrEmpty() &&
+                   !_tripDetailedViewConfiguration.TripConfigurationSettings.IsNullOrEmpty())
                 {
-                    BindTripDetailSettings();
-                }
-                else
-                {
-                    BindTripSummarySelectedPoints();
-                }
-                BuildDataPoints();
-                if (IsValidSearch(validatePropertyRating: false)) { GetPlayerTrips(); }
+                    if (!isNavigation)
+                    {
+                        BindTripDetailSettings();
+                    }
+                    else
+                    {
+                        BindTripSummarySelectedPoints();
+                    }
+                    BuildDataPoints();
+                    if (IsValidSearch(validatePropertyRating: false)) { GetPlayerTrips(); }
+                }                
 
             }
             ShowHidePeriodValueControl();
@@ -206,7 +213,7 @@ namespace ATI.Loyalty.WebApp
                 if (_allDataPoints == null || _allDataPoints.Count == 0)
                 {
                     _allDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
-                }
+                }                
             }
             catch (Exception ex)
             {
@@ -1251,21 +1258,24 @@ namespace ATI.Loyalty.WebApp
         private void ShowHidePeriodValueControl()
         {
             dvTripPeriod.Attributes.CssStyle.Add("display", "none");
-            var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
-            if (slectedValue != null)
+            if(ddldbTripsDateRange.SelectedItem != null)
             {
-                switch (slectedValue)
+                var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
+                if (slectedValue != null)
                 {
-                    case AppConstants.LastDaysPeriodAttribute:
-                    case AppConstants.LastMonthPeriodAttribute:
-                    case AppConstants.LastTripPeriodAttribute:
-                        dvTripPeriod.Attributes.CssStyle.Add("display", "block");
-                        break;
+                    switch (slectedValue)
+                    {
+                        case AppConstants.LastDaysPeriodAttribute:
+                        case AppConstants.LastMonthPeriodAttribute:
+                        case AppConstants.LastTripPeriodAttribute:
+                            dvTripPeriod.Attributes.CssStyle.Add("display", "block");
+                            break;
 
-                    default:
-                        break;
+                        default:
+                            break;
+                    }
                 }
-            }
+            }            
         }
 
         private bool IsValidSearch(bool validatePropertyRating = true)
