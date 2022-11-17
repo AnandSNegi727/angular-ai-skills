@@ -23,7 +23,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using CardTrack = GiftPointsRedemptionClient.Common.CardTrack;
 using CardReaderHelper = ATI.Loyalty.Common.Business.Utilities.CardReaderHelper;
-
+using GlobalConstants = ATI.Loyalty.Common.Shared.GlobalConstants;
 namespace GiftPointsRedemptionClient.Controls
 {
     /// <summary>
@@ -280,7 +280,7 @@ namespace GiftPointsRedemptionClient.Controls
                     {
                         var objPlayerPin = new PlayerPin
                         {
-                            connectionString = ConfigurationManager.ConnectionStrings[Constants.OasisLoyaltyDB].ToString(),
+                            connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.OasisLoyaltyDB].ToString(),
                             EncryptionKey = App.EncryptionKey,
                             PlayerID = objPlayerInfo.PlayerId
                         };
@@ -556,7 +556,7 @@ namespace GiftPointsRedemptionClient.Controls
 
         private void GetPLayerIdByTrack2(string xmlString)
         {
-            CardReaderHelper cardReaderHelper = new CardReaderHelper(Constants.OasisLoyaltyDB);
+            CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
 
             string univeId = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
 

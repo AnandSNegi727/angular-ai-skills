@@ -10,12 +10,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient.Common
 {
     public class APIHelper
     {
-        private const string DbConnectionString = "OasisLoyaltyDB";      
+        private const string DbConnectionString = GlobalConstants.OasisLoyaltyDB;      
         public string ConnectionString { get; } =
             ConfigurationManager.ConnectionStrings[DbConnectionString].ConnectionString;
 

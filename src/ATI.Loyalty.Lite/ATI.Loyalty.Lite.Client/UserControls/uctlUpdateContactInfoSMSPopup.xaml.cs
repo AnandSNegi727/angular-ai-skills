@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -41,6 +42,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-SMS";
 
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
@@ -127,6 +129,26 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
             }
 
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                MessageBox.Show(msg);
+                retVal = false;
+            }
+
+            var lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).ToList();
+
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                    && !chkPreferred.IsChecked.GetValueOrDefault(false)
+                    && !lstContactSMS.Any(x => x.Preferred))
+                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                                    && !lstContactSMS.Any(x => x.Preferred)))
+            {
+                MessageBox.Show("1 preferred SMS is required.");
+                retVal = false;
+            }
+
             bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _sms.PlayerSMSID, SMSTypeComboBox.Text);
             if (!res)
             {
@@ -211,36 +233,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
-        private void chkPreferred_Click(object sender, RoutedEventArgs e)
-        {
-            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "0";
-            }
-            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (StatusComboBox.SelectedItem != null)
             {
-                chkOptin.IsChecked = false;
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    ResetAll();
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                }
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void txtSMSNumber_LostFocus(object sender, RoutedEventArgs e)
@@ -272,12 +279,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             break;
                         default:
                             {
-                                chkOptin.IsChecked = false;
+                                chkOptin.IsChecked = chkOptin.IsChecked;
                             }
                             break;
                     }
                 }
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
 
@@ -297,32 +305,29 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-        private void StatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (StatusComboBox.SelectedItem != null)
-            {
-                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
-                {
-                    ResetAll();
-                }
-                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
-                {
-                    chkOptin.IsChecked = false;
-                    chkPreferred.IsChecked = false;
-                }
-            }
-        }
-
-
         /// <summary>
         /// Resets all.
         /// </summary>
         private void ResetAll()
         {
-            SMSTypeComboBox.SelectedIndex = 0;
             chkOptin.IsChecked = false;
             chkPreferred.IsChecked = false;
             txtSMSNumber.Text = string.Empty;
+            chkGlobalPreference.IsChecked = false;
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 0;
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 2;
+            }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
     }
 }

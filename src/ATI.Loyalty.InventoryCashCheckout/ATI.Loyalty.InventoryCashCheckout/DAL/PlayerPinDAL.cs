@@ -10,6 +10,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using GlobalConstants= ATI.Loyalty.Common.Shared.GlobalConstants;
 
 namespace GiftPointsRedemptionClient.DAL
 {
@@ -19,7 +20,7 @@ namespace GiftPointsRedemptionClient.DAL
         private static Database InitializeDatabase()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            return factory.Create(Constants.OasisLoyaltyDB);
+            return factory.Create(GlobalConstants.OasisLoyaltyDB);
         }
         public static List<TypeInfo> GetType(string str_TransactionType)
         {

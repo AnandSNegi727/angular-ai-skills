@@ -27,6 +27,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlEmailType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox EmailAddress { get { return txtEmailAddress; } }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -206,25 +207,26 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             txtEmailAddress.CssClass = txtEmailAddress.CssClass.Replace("ValidationError", "");
                         }
                     }
-                    else if (string.IsNullOrEmpty(txtEmailAddress.Text))
+                    else if (string.IsNullOrEmpty(txtEmailAddress.Text) && ddlEmailType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address"))
                     {
-                        if (ddlEmailType.SelectedIndex > 0)
-                        {
-                            //if (!(ddlStatus.SelectedItem.Text.ToLower() == "refused" || ddlStatus.SelectedItem.Text.ToLower() == "none provided"))
-                            if (!(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4"))
-                            {
-                                if (FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address"))
-                                {
-                                    sb.Append(string.Format("{0}", ",Email Address"));
-                                    txtEmailAddress.CssClass += " ValidationError";
-                                }
-
-                            }
-                        }
+                        sb.Append(string.Format("{0}", ",Email Address"));
+                        txtEmailAddress.CssClass += " ValidationError";
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
+                
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtEmailAddress.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtEmailAddress.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have Email account."));
+                    txtEmailAddress.CssClass += " ValidationError";
+                }
+
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -308,7 +310,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     playerEmail.CreatedDate = DateTime.Now;
                     playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
                     playerEmail.userId = _objSessionInfo.LoginName;                
-                    if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtEmailAddress.Text))
+                    if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0)
                     {
                         result = EnrollmentDAL.InsertEmail(playerEmail);
                         if (rbtPerferred.Checked)
@@ -383,13 +385,14 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlEmailType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                     txtEmailAddress.Text = string.Empty;
                 }
                 else if (ddlStatus.SelectedValue == AppConstants.FIVE)
                 {
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                 }
             }
         }

@@ -707,7 +707,15 @@ namespace ATI.Loyalty.WebApp
 
             if(cacheKeys != null && cacheKeys.Count > 0)
             {
-                ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
+                try
+                {
+                    ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
+                }
+                catch(Exception ex)
+                {
+                    LoggingManager.WriteError(ex);
+                }
+               
             }         
         }
 

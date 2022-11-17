@@ -1301,7 +1301,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 171, 173));
+                        txtSocialSecurity.BorderBrush = Brushes.Transparent;
                     }
                 }
                 else
@@ -1310,11 +1310,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         sb.Append(",Social Security #");
                         txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 0, 0));
-                        txtSocialSecurity.ToolTip = "SSN should be 9 digit Number with XXX-XX-XXXX format.";
+                        txtSocialSecurity.ToolTip = Client.Resources.Resource.SSN_FORMAT_MSG;
                     }
                     else
                     {
-                        txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 171, 173));
+                        txtSocialSecurity.BorderBrush = Brushes.Transparent;
                     }
                 }
             }
@@ -1418,6 +1418,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private string ValidatePrefered()
         {
+            var telephonesList = clientManager.GetPhone(ClientManager.AccountDetails.PlayerId, null);
+            var emailsList = clientManager.GetEmail(ClientManager.AccountDetails.PlayerId, null);
+            var socialsList = clientManager.GetSocial(ClientManager.AccountDetails.PlayerId, null);
+            var smsList = clientManager.GetSms(ClientManager.AccountDetails.PlayerId, null);
             string message = string.Empty;
             if (stkpnlAddress.IsVisible)
             {
@@ -1427,27 +1431,110 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             if (stkpnlEmailAddress.IsVisible)
             {
-                var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
-                if (emails.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
-                    message += ",More than 1 email cannot be preferred.";
+                var emails = stkpnlEmailAddress.Children
+                                        .OfType<uctlPlayerEmail>()
+                                        .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1","0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !string.IsNullOrEmpty(x.txtEmailAddress.Text))
+                                        .ToList();
+                
+                if (emails.Any())
+                {
+                    if (emails.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
+                        message += ",More than 1 email cannot be preferred.";
+
+                    var validEmailsStatusList = emails.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
+
+                    if ((validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode != EditMode
+                                && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode == EditMode
+                                && emails.Count > emailsList.Count
+                                && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))))
+                    {
+                        message += ",1 preferred email is required.";
+                    }
+                }
             }
             if (stkpnlSMS.IsVisible)
             {
-                var sms = stkpnlSMS.Children.OfType<uctlPlayerSMS>().ToList();
-                if (sms.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
-                    message += ",More than 1 sms cannot be preferred.";
+                var sms = stkpnlSMS.Children
+                                .OfType<uctlPlayerSMS>()
+                                .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !string.IsNullOrEmpty(x.txtAccount.Text))
+                                .ToList();
+
+                if (sms.Any())
+                {
+                    if (sms.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
+                        message += ",More than 1 sms cannot be preferred.";
+
+                    var validSMSStatusList = sms.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
+
+                    if ((validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode != EditMode
+                                && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode == EditMode
+                                && sms.Count > smsList.Count
+                                && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))))
+                    {
+                        message += ",1 preferred sms is required.";
+                    }
+                }
             }
             if (stkpnlSocialNetwork.IsVisible)
             {
-                var socials = stkpnlSocialNetwork.Children.OfType<uctlPlayerSocial>().ToList();
-                if (socials.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
-                    message += ",More than 1 social cannot be preferred.";
+                var socials = stkpnlSocialNetwork.Children
+                                            .OfType<uctlPlayerSocial>()
+                                            .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !string.IsNullOrEmpty(x.txtAccount.Text))
+                                            .ToList();
+
+                if (socials.Any())
+                {
+                    if (socials.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
+                        message += ",More than 1 social cannot be preferred.";
+
+                    var validSocialStatusList = socials.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
+
+                    if ((validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode != EditMode
+                                && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode == EditMode
+                                && socials.Count > socialsList.Count
+                                && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))))
+                    {
+                        message += ",1 preferred social is required.";
+                    }
+                }
             }
             if (stkpnlTelephone.IsVisible)
             {
-                var telephones = stkpnlTelephone.Children.OfType<uctlPlayerTelephone>().ToList();
-                if (telephones.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
-                    message += ",More than 1 telephone cannot be preferred.";
+                var telephones = stkpnlTelephone.Children
+                                            .OfType<uctlPlayerTelephone>()
+                                            .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
+                                                    || !string.IsNullOrEmpty(x.txtTelephoneNumber.Text))
+                                            .ToList();
+                if (telephones.Any())
+                {
+                    if (telephones.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
+                        message += ",More than 1 telephone cannot be preferred.";
+
+                    var validTelephoneStatusList = telephones.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
+
+                    if ((validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode != EditMode
+                                && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode == EditMode
+                                && telephones.Count > telephonesList.Count
+                                && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))))
+                    {
+                        message += ",1 preferred telephone is required.";
+                    }
+                }
             }
             return message;
         }
@@ -2967,12 +3054,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void BtnCaptureIDImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
+            BitmapImage bmp = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
+            PlayerImage.Source = bmp;
             ImagePopup.Visibility = Visibility.Visible;
             ClientManager.IsIdImageScanEnabled = true;
             ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
-            ImagePopup.PlayerEnrollmentImage.Source = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
-            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);
+            ImagePopup.PlayerEnrollmentImage.Source = bmp;
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);            
+
             //ID Image scan process
             Application.Current.Dispatcher.BeginInvoke(
                     DispatcherPriority.Background,

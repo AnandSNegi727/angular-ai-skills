@@ -46,12 +46,6 @@
         $('#section').find('.divTelephone').find('input:radio').prop('checked', false);
         $(this).prop('checked', true);
         isChecked = true;
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPreferred.ClientID%>').prop('checked') == false) {
-            $('#<%=ddlStatus.ClientID %>').val(0)
-        }
-        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPreferred.ClientID%>').prop('checked') == true) {
-            $('#<%=ddlStatus.ClientID %>').val(2);
-        }
     });
 
     // for telephone Validation---------------------------------------------------------------------
@@ -71,13 +65,12 @@
                 $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             }
             else if (selectedStatus == 4) {
-                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=ddlStatus.ClientID%>').val("-1");
                 $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             }
             return true;
         }
         else {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }
     });
@@ -114,15 +107,6 @@
         else if (selectedStatus == 5) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
-        }
-    });
-
-    $('#<%= chkOptIn.ClientID %>').click(function () {
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPreferred.ClientID%>').prop('checked') == false) {
-            $('#<%=ddlStatus.ClientID %>').val(0)
-        }
-        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPreferred.ClientID%>').prop('checked') == true) {
-            $('#<%=ddlStatus.ClientID %>').val(2);
         }
     });
 

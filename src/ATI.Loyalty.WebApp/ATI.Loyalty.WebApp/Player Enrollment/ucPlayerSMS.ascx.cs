@@ -24,6 +24,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlSMSType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox SMSNumber { get { return txtSMS; } }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -183,7 +184,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     contact.CreatedBy = _objSessionInfo.LoginName;
                     contact.CreatedDate = DateTime.Now;          
-                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtSMS.Text))
+                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0)
                     {
                         result = EnrollmentDAL.InsertSms(contact);
                         if (rbtPreferred.Checked)
@@ -241,7 +242,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         sb.Append(string.Format("{0}", string.Empty));
                         ddlSMSType.CssClass = ddlSMSType.CssClass.Replace("ValidationError", "");
                     }
-                    if (!(ddlStatus.SelectedValue=="1" || ddlStatus.SelectedValue== "4"))
+                    if (!ddlStatus.SelectedValue.IsIn("4"))
                     {
                         if (FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
                         {
@@ -250,7 +251,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         }
 
                     }
-                    if (FormValidator.IsValidLong(txtSMS.Text, lbl, "SMS Account")&& !string.IsNullOrEmpty(txtSMS.Text))
+                    if (FormValidator.IsValidLong(txtSMS.Text, lbl, "SMS Account") && !string.IsNullOrEmpty(txtSMS.Text))
                     {
                         sb.Append(string.Format("{0}", ",SMS Account"));
                         txtSMS.CssClass += " ValidationError";
@@ -286,23 +287,26 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             txtSMS.CssClass = txtSMS.CssClass.Replace("ValidationError", "");
                         }
                     }
-                    else if (string.IsNullOrEmpty(txtSMS.Text))
+                    else if (string.IsNullOrEmpty(txtSMS.Text) && !ddlStatus.SelectedValue.IsIn("4") && ddlSMSType.SelectedIndex > 0 && FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
                     {
-                        if (ddlSMSType.SelectedIndex > 0)
-                        {
-
-                            if (FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
-                            {
-                                sb.Append(string.Format("{0}", ",SMS Account"));
-                                txtSMS.CssClass += " ValidationError";
-                            }
-
-
-                        }
+                        sb.Append(string.Format("{0}", ",SMS Account"));
+                        txtSMS.CssClass += " ValidationError";
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
+
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtSMS.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtSMS.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have SMS account."));
+                    txtSMS.CssClass += " ValidationError";
+                }
+
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -368,12 +372,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 if (ddlStatus.SelectedValue == AppConstants.FOUR)
                 {
-                    ddlSMSType.SelectedIndex = 0;
                     chkOptIn.Checked = false;
+                    Prefered.Checked = false;
                     txtSMS.Text = string.Empty;
                 }
                 else if (ddlStatus.SelectedValue == AppConstants.FIVE)
                 {
+                    Prefered.Checked = false;
                     chkOptIn.Checked = false;
                 }
             }

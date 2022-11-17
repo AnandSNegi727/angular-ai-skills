@@ -450,7 +450,7 @@ namespace QuickMerge.Business
                 if (errorMessage.Contains("{0}"))
                     errorMessage = string.Format(errorMessage, universalPlayerId);
                 else
-                    errorMessage = $"{universalPlayerId} {errorMessage}.";
+                    errorMessage = $"{universalPlayerId} {errorMessage}";
                 _serviceClient.InsertMergeFailedForValidation(victimPlayerId,
                                                             survivorPlayerId,
                                                             App.CurrentUserId,

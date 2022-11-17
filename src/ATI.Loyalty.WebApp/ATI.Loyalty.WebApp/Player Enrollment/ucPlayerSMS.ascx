@@ -69,18 +69,6 @@
         }
     });
 
-    $('#<%= chkOptIn.ClientID %>').click(function () {
-
-        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && $('#<%=rbtPreferred.ClientID%>').prop('checked') == false) {
-            $('#<%=ddlStatus.ClientID %>').val(0)
-        }
-        else if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true || $('#<%=rbtPreferred.ClientID%>').prop('checked') == true) {
-            $('#<%=ddlStatus.ClientID %>').val(2);
-        }
-    });
-
     $('#<%=txtSMS.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         var SMSText = $('#<%=txtSMS.ClientID%>').val();
@@ -97,13 +85,12 @@
                 $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             }
             else if (selectedStatus == 4) {
-                $('#<%=ddlStatus.ClientID%>').val("0");
+                $('#<%=ddlStatus.ClientID%>').val("-1");
                 $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             }
             return true;
         }
         else {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
             return false;
         }
     });

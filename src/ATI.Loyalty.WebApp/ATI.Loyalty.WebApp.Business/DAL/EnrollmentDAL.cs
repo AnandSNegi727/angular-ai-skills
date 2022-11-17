@@ -17,6 +17,7 @@ using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
 using System.Linq;
+using System.Transactions;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -386,49 +387,56 @@ namespace ATI.Loyalty.WebApp.Business
             long playerId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
-            db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerInfo.UniversalPlayerId);
-            db.AddInParameter(dbCommand, "@FirstName", DbType.String, playerInfo.FIRSTNAME);
-            db.AddInParameter(dbCommand, "@MiddleName", DbType.String, playerInfo.MIDDLENAME);
-            db.AddInParameter(dbCommand, "@LastName", DbType.String, playerInfo.LASTNAME);
-            if (playerInfo.Suffix != "-1")
-                db.AddInParameter(dbCommand, "@Suffix", DbType.String, playerInfo.Suffix);
-            db.AddInParameter(dbCommand, "@PreferredName", DbType.String, playerInfo.Preffered);
-            db.AddInParameter(dbCommand, "@FullName", DbType.String, playerInfo.DisplayName);
-            db.AddInParameter(dbCommand, "@PlayerVIP", DbType.Boolean, playerInfo.IsPlayerVIP);
-            db.AddInParameter(dbCommand, "@Hosted", DbType.Boolean, playerInfo.IsHosted);
-            db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, playerInfo.UpdatedBy);
-            db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, playerInfo.UpdatedDate);
-            db.AddInParameter(dbCommand, "@HexValue", DbType.String, playerInfo.HexValue);
-            if (playerInfo.DATEOFBIRTH != DateTime.MinValue)
-                db.AddInParameter(dbCommand, "@BirthDate", DbType.DateTime, playerInfo.DATEOFBIRTH);
-            if (playerInfo.TitleId != -1)
-                db.AddInParameter(dbCommand, "@TitleID", DbType.Int64, playerInfo.TitleId);
-            if (playerInfo.Gender != "-1")
-                db.AddInParameter(dbCommand, "@Gender", DbType.String, playerInfo.Gender);
-            db.AddInParameter(dbCommand, "@EnrollmentTypeId", DbType.Int64, playerInfo.EnrollmentTypeId);
-            if (playerInfo.EnrollmentPropertyId > 0)
-            {
-                db.AddInParameter(dbCommand, "@propertyID", DbType.Int64, playerInfo.EnrollmentPropertyId);
-            }
-            
-            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, playerInfo.sourcePropertyID);
-            db.AddInParameter(dbCommand, "@userId", DbType.String, playerInfo.UpdatedBy);
-            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, playerInfo.authorizerID);
-            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-            db.AddInParameter(dbCommand, "@Occupation", DbType.String, playerInfo.Occupation);
             try
             {
-                playerId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-                playerInfo.PlayerId = playerId;
+                using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required))
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update"))
+                    {
+                        db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
+                        db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerInfo.UniversalPlayerId);
+                        db.AddInParameter(dbCommand, "@FirstName", DbType.String, playerInfo.FIRSTNAME);
+                        db.AddInParameter(dbCommand, "@MiddleName", DbType.String, playerInfo.MIDDLENAME);
+                        db.AddInParameter(dbCommand, "@LastName", DbType.String, playerInfo.LASTNAME);
+                        if (playerInfo.Suffix != "-1")
+                            db.AddInParameter(dbCommand, "@Suffix", DbType.String, playerInfo.Suffix);
+                        db.AddInParameter(dbCommand, "@PreferredName", DbType.String, playerInfo.Preffered);
+                        db.AddInParameter(dbCommand, "@FullName", DbType.String, playerInfo.DisplayName);
+                        db.AddInParameter(dbCommand, "@PlayerVIP", DbType.Boolean, playerInfo.IsPlayerVIP);
+                        db.AddInParameter(dbCommand, "@Hosted", DbType.Boolean, playerInfo.IsHosted);
+                        db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, playerInfo.UpdatedBy);
+                        db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, playerInfo.UpdatedDate);
+                        db.AddInParameter(dbCommand, "@HexValue", DbType.String, playerInfo.HexValue);
+                        if (playerInfo.DATEOFBIRTH != DateTime.MinValue)
+                            db.AddInParameter(dbCommand, "@BirthDate", DbType.DateTime, playerInfo.DATEOFBIRTH);
+                        if (playerInfo.TitleId != -1)
+                            db.AddInParameter(dbCommand, "@TitleID", DbType.Int64, playerInfo.TitleId);
+                        if (playerInfo.Gender != "-1")
+                            db.AddInParameter(dbCommand, "@Gender", DbType.String, playerInfo.Gender);
+                        db.AddInParameter(dbCommand, "@EnrollmentTypeId", DbType.Int64, playerInfo.EnrollmentTypeId);
+                        if (playerInfo.EnrollmentPropertyId > 0)
+                        {
+                            db.AddInParameter(dbCommand, "@propertyID", DbType.Int64, playerInfo.EnrollmentPropertyId);
+                        }
 
+                        db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
+                        db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, playerInfo.sourcePropertyID);
+                        db.AddInParameter(dbCommand, "@userId", DbType.String, playerInfo.UpdatedBy);
+                        db.AddInParameter(dbCommand, "@authorizerID", DbType.String, playerInfo.authorizerID);
+                        db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
+                        db.AddInParameter(dbCommand, "@Occupation", DbType.String, playerInfo.Occupation);
+                        playerId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+                        playerInfo.PlayerId = playerId;
+                    }
+
+                    scope.Complete();
+                }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayer", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, typeof(EnrollmentDAL).Name, ex.ToString());
             }
+
             return playerId;
         }
 

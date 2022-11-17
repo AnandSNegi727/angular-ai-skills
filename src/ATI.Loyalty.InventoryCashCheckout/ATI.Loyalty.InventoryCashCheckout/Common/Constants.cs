@@ -8,7 +8,6 @@ namespace GiftPointsRedemptionClient.Common
     public static class Constants
     {
         #region Database String
-        public const string OasisLoyaltyDB = "OasisLoyaltyDB";
         #region Seeded Bucket
 
         public const string SeededBucket_TierPoints = "Tier Points";
