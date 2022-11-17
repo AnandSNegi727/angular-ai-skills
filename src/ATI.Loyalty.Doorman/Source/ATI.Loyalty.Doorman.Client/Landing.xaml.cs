@@ -3,7 +3,7 @@ using ATI.Loyalty.Common.CardReader.Factory;
 using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
-using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.Lounge.Client.Model;
 using HA.HALo.Lounge.Client.ViewModel;
 using HA.HALo.Lounge.Common.Constants;
@@ -138,7 +138,7 @@ namespace HA.HALo.Lounge.Client
                 {
                     string universalID = String.Empty;
 
-                    CardReaderHelper cardReaderHelper = new CardReaderHelper(LoungeConstants.OasisLoyaltyDB);
+                    CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
 
                     universalID = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(e.TrackData);
 
@@ -540,7 +540,7 @@ namespace HA.HALo.Lounge.Client
 
                         this.Dispatcher.Invoke(() =>
                         {
-                            CardReaderHelper cardReaderHelper = new CardReaderHelper(LoungeConstants.OasisLoyaltyDB);
+                            CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
 
                             string universalID = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
                             if (string.IsNullOrWhiteSpace(universalID))

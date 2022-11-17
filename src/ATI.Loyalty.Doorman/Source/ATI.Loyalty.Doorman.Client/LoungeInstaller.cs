@@ -6,7 +6,7 @@ using System.Configuration.Install;
 using System.Linq;
 using System.Configuration;
 using System.Diagnostics;
-
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -80,7 +80,7 @@ namespace HA.HALo.Lounge.Client
 
                 config.SectionGroups["system.serviceModel"].Sections["client"].SectionInformation.SetRawXml(rawXML);
 
-                config.ConnectionStrings.ConnectionStrings["OasisLoyaltyDB"].ConnectionString = legacyLookup;
+                config.ConnectionStrings.ConnectionStrings[GlobalConstants.OasisLoyaltyDB].ConnectionString = legacyLookup;
 
                 //config.SectionGroups["applicationSettings"].SectionGroups["HA.HALo.Lounge.Client.Properties.Settings"].Sections["Setting"].
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.Lounge.Common.Constants;
 using HA.HALo.Lounge.Common.Entity;
 
@@ -141,7 +142,7 @@ namespace HA.HALo.Lounge.Client.Model
 
             try
             {
-                string connectionString = System.Configuration.ConfigurationManager.ConnectionStrings[LoungeConstants.OasisLoyaltyDB].ConnectionString;
+                string connectionString = System.Configuration.ConfigurationManager.ConnectionStrings[GlobalConstants.OasisLoyaltyDB].ConnectionString;
 
                 int playerId = 0;
 
