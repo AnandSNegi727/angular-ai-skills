@@ -3,7 +3,7 @@ using ATI.Loyalty.Common.CardReader.Factory;
 using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
-using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.Lounge.Client.Model;
 using HA.HALo.Lounge.Client.ViewModel;
 using HA.HALo.Lounge.Common.Constants;
@@ -17,6 +17,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using CardReaderHelper = ATI.Loyalty.Common.Business.Utilities.CardReaderHelper;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -35,7 +36,7 @@ namespace HA.HALo.Lounge.Client
         private const string DECEASED = "DECEASED";
         private System.Windows.Threading.DispatcherTimer tmr = null;
         private const string CARDREADERSERVICE_CONFIGURATION_NAME = "BasicHttpBinding_ICardService";
-        private ICardService _cardServiceClient;        
+        private ICardService _cardServiceClient;
         private CancellationTokenSource _cardSwipeEnabled;
         public Landing()
         {
@@ -48,7 +49,7 @@ namespace HA.HALo.Lounge.Client
             tmr.Interval = new TimeSpan(0, 0, 5);
             tmr.Start();
             ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
-            _cardServiceClient = factory.CreateChannel();            
+            _cardServiceClient = factory.CreateChannel();
         }
 
         ~Landing()
@@ -102,7 +103,7 @@ namespace HA.HALo.Lounge.Client
                 dBox.Message = Constants.CARD_INITIALIZATION_ERROR;
                 dBox.Visibility = System.Windows.Visibility.Visible;
             }
-                    
+
             HandleCardSwipeForScanner();
         }
 
@@ -135,14 +136,11 @@ namespace HA.HALo.Lounge.Client
             {
                 if (e.CardTrack == CardTrack.TrackTwo)
                 {
-                    ATICardParser atiCardParser = new ATICardParser();
+                    string universalID = String.Empty;
 
-                    string universalID = atiCardParser.Parse(e.TrackData);
-                    if (string.IsNullOrEmpty(universalID) && CardSwipeConfig.UseLegacyCard == 1)
-                    {
-                        ATILegacyCardParser atiLegacyCardParser = new ATILegacyCardParser();
-                        universalID = atiLegacyCardParser.Parse(e.TrackData);
-                    }
+                    CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
+
+                    universalID = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(e.TrackData);
 
                     if (!string.IsNullOrEmpty(universalID))
                     {
@@ -197,13 +195,13 @@ namespace HA.HALo.Lounge.Client
         {
             txtPlayerID.Text = string.Empty;
             brdCard.Visibility = Visibility.Visible;
-            if (icrReader != null) { icrReader.Enabled = true; }            
+            if (icrReader != null) { icrReader.Enabled = true; }
             HandleCardSwipeForScanner();
         }
 
         private void btnCard_Click(object sender, RoutedEventArgs e)
         {
-            txtPlayerID.Text = string.Empty;            
+            txtPlayerID.Text = string.Empty;
             _cardSwipeEnabled.Cancel();
             if (popCardedUser.Visibility == Visibility.Visible)
             {
@@ -253,7 +251,7 @@ namespace HA.HALo.Lounge.Client
 
                         if (playerInfo == null || string.IsNullOrEmpty(universalID))
                         {
-                            txtPlayerID.Text = string.Empty;                            
+                            txtPlayerID.Text = string.Empty;
                             dBox.Message = "Player Not Found.";
                             dBox.Visibility = System.Windows.Visibility.Visible;
                         }
@@ -264,7 +262,7 @@ namespace HA.HALo.Lounge.Client
                                 universalID = LoungeModel.GetUniversalIdFromLegacy(universalID);
                                 LoadPlayer(universalID);
                                 return;
-                            }                            
+                            }
                             txtPlayerID.Text = string.Empty;
                             dBox.Message = "Player Not Found.";
                             dBox.Visibility = System.Windows.Visibility.Visible;
@@ -287,7 +285,7 @@ namespace HA.HALo.Lounge.Client
                                     txtPlayerID.Text = string.Empty;
                                     dBox.Visibility = System.Windows.Visibility.Visible;
                                     ctrlProcessing.Visibility = System.Windows.Visibility.Collapsed;
-                                    dBox.Message = "Entry not allowed as the player is Archived.";                                    
+                                    dBox.Message = "Entry not allowed as the player is Archived.";
                                     return;
                                 }
 
@@ -325,13 +323,13 @@ namespace HA.HALo.Lounge.Client
                                         {
                                             txtPlayerID.Text = string.Empty;
                                             dBox.Message = $"Player is {DECEASED}.";
-                                            dBox.Visibility = System.Windows.Visibility.Visible;                                            
+                                            dBox.Visibility = System.Windows.Visibility.Visible;
                                         }
                                         else
                                         {
                                             txtPlayerID.Text = string.Empty;
                                             dBox.Message = playerInfo.ExclusionDescription;
-                                            dBox.Visibility = System.Windows.Visibility.Visible;                                           
+                                            dBox.Visibility = System.Windows.Visibility.Visible;
                                         }
                                     }
                                 }
@@ -346,7 +344,7 @@ namespace HA.HALo.Lounge.Client
                         ctrlProcessing.Visibility = System.Windows.Visibility.Collapsed;
                     }
                     catch
-                    {                        
+                    {
                         txtPlayerID.Text = string.Empty;
                         dBox.Message = "Player Not Found.";
                         dBox.Visibility = System.Windows.Visibility.Visible;
@@ -413,7 +411,7 @@ namespace HA.HALo.Lounge.Client
             LoungeAccess loungeData = GetLoungeAccessVM(info);
 
             if (loungeData != null)
-            {              
+            {
                 bdrAdmitGuest.Visibility = System.Windows.Visibility.Visible;
 
                 if (icrReader != null) { icrReader.Enabled = false; }
@@ -486,7 +484,7 @@ namespace HA.HALo.Lounge.Client
             popCardedUser.Visibility = Visibility.Collapsed;
             if (icrReader != null) icrReader.Enabled = true;
             TglBtnVoidLounge.IsChecked = false;
-            txtPlayerID.Text = string.Empty;            
+            txtPlayerID.Text = string.Empty;
             HandleCardSwipeForScanner();
         }
 
@@ -495,7 +493,7 @@ namespace HA.HALo.Lounge.Client
             popCardedUser.Visibility = Visibility.Collapsed;
             if (icrReader != null) icrReader.Enabled = true;
             TglBtnVoidLounge.IsChecked = false;
-            txtPlayerID.Text = string.Empty;            
+            txtPlayerID.Text = string.Empty;
             HandleCardSwipeForScanner();
         }
 
@@ -521,7 +519,7 @@ namespace HA.HALo.Lounge.Client
         }
 
         #region Card service Reading
-        
+
         private void StartReadingFromCardService()
         {
             try
@@ -542,7 +540,9 @@ namespace HA.HALo.Lounge.Client
 
                         this.Dispatcher.Invoke(() =>
                         {
-                            string universalID = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+                            CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
+
+                            string universalID = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
                             if (string.IsNullOrWhiteSpace(universalID))
                             {
                                 txtPlayerID.Text = string.Empty;
@@ -560,10 +560,10 @@ namespace HA.HALo.Lounge.Client
             }
             catch (Exception ex)
             {
-                ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");                
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");
             }
             finally
-            {                
+            {
                 _cardSwipeEnabled.Cancel();
                 ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service end.");
             }
@@ -575,7 +575,7 @@ namespace HA.HALo.Lounge.Client
         /// </summary>
         private void HandleCardSwipeForScanner()
         {
-            ATI.Loyalty.Common.Shared.LoggingManager.AddCorrelationContext(Guid.NewGuid().ToString());            
+            ATI.Loyalty.Common.Shared.LoggingManager.AddCorrelationContext(Guid.NewGuid().ToString());
             _cardSwipeEnabled = new CancellationTokenSource();
             CancellationToken cancelToken = _cardSwipeEnabled.Token;
             Task.Factory.StartNew(() => StartReadingFromCardService(), cancelToken);
