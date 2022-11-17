@@ -8,6 +8,7 @@ using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.Entities;
 using ATI.Loyalty.Common.Business.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient.DAL
 {
@@ -21,7 +22,7 @@ namespace GiftPointsRedemptionClient.DAL
         /// The database
         /// </summary>
         static readonly DatabaseProviderFactory factory = new DatabaseProviderFactory();
-        static readonly Database Db = factory.Create(Constants.OasisLoyaltyDB);
+        static readonly Database Db = factory.Create(GlobalConstants.OasisLoyaltyDB);
         #endregion
 
         /// <summary>

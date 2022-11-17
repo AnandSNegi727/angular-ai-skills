@@ -20,7 +20,7 @@ namespace GiftPointsRedemptionClient.DAL
         /// </summary>
         #region Variables, Properties & Objects
         static readonly DatabaseProviderFactory factory = new DatabaseProviderFactory();
-        static readonly Database Db = factory.Create(Constants.OasisLoyaltyDB);
+        static readonly Database Db = factory.Create(GlobalConstants.OasisLoyaltyDB);
         #endregion
 
         /// <summary>
