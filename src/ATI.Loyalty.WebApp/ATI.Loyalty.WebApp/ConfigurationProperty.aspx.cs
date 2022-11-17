@@ -994,7 +994,14 @@ namespace ATI.Loyalty.WebApp
             #region Invalidate cache
             List<string> cacheKeys = new List<string>();
             cacheKeys.Add(PROPERTIESINFO);
-            ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PropertyInfo);
+            try
+            {
+                ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PropertyInfo);
+            }
+           catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
             #endregion
         }
         #endregion

@@ -22,7 +22,8 @@ using ATI.Loyalty.Lite.Business;
 using HALo.SideCar.Business;
 using ATI.Loyalty.Lite.Entity;
 using static ATI.Loyalty.Lite.Entity.Constants;
-using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;    
+using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace BUSINESS.SyncPlayer
 {
@@ -92,6 +93,11 @@ namespace BUSINESS.SyncPlayer
         /// The push engine total player mod
         /// </summary>
         private int PushEngineTotalPlayerMOD;
+
+        /// <summary>
+        /// Default country code in case country country code coming blank or null for SSN type
+        /// </summary>
+        private const string DEFAULTCOUNTRYCODE = "USA";
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SyncPlayerData"/> class.
@@ -444,24 +450,65 @@ namespace BUSINESS.SyncPlayer
                 if (AddressChanged)
                 {
                     List<UC_PL_Address> playerAddresses = GetConvertedAddress();//playerBLL.GetPlayerAddressWithPlayerID(PlayerId);
-
+                    long? addressToRemove = null;
                     if (playerAddresses != null && playerAddresses.Count() > 0)
                     {
+                        foreach (var playerAddress in playerAddresses)
+                        {
+                            var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(playerAddress.AddressTypeID.Value, propertyID);
+                            if (addresstype.AddressTypeMasterID == 4)
+                            {
+                                addressToRemove = playerAddress.PlayerAddrID;
+                            }
+                        }
+
+                        playerAddresses = playerAddresses.Where(x => x.PlayerAddrID != addressToRemove).ToList();
                         var scrubber = new ATIAddressScrubber(propertyID);
 
                         playerAddresses = scrubber.ValidateAddresses(playerAddresses);
 
                         var objPatronProfileList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress>();
+                        var preferredAddress = playerAddresses.Where(x => x.Preferred == true);
+                        if (preferredAddress?.Any() == true)
+                        {
+                            var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(preferredAddress.FirstOrDefault().AddressTypeID.Value, propertyID);
+                            if (addresstype != null && addresstype.AddressTypeMasterID == 1)
+                            {
+                                playerAddresses = playerAddresses.Where(x => x.PlayerAddrID == preferredAddress.FirstOrDefault().PlayerAddrID).ToList();
+                                playerAddresses.Add(new UC_PL_Address
+                                {
+                                    AddressTypeID = playerAddresses.FirstOrDefault().AddressTypeID,
+                                    Preferred = false,
+                                    Active = playerAddresses.FirstOrDefault().Active,
+                                    Address1 = playerAddresses.FirstOrDefault().Address1,
+                                    Address2 = playerAddresses.FirstOrDefault().Address2,
+                                    Address3 = playerAddresses.FirstOrDefault().Address3,
+                                    City = playerAddresses.FirstOrDefault().City,
+                                    CountryCodeID = playerAddresses.FirstOrDefault().CountryCodeID,
+                                    OptIn = playerAddresses.FirstOrDefault().OptIn,
+                                    PlayerAddrID = playerAddresses.FirstOrDefault().PlayerAddrID,
+                                    Primary = playerAddresses.FirstOrDefault().Primary,
+                                    Returned = playerAddresses.FirstOrDefault().Returned,
+                                    StateCodeID = playerAddresses.FirstOrDefault().StateCodeID,
+                                    ZipCode = playerAddresses.FirstOrDefault().ZipCode,
+                                    ZipPlusFour = playerAddresses.FirstOrDefault().ZipPlusFour
 
+                                });
+                            }
+                        }
                         foreach (UC_PL_Address address in playerAddresses)
                         {
                             var objPatronProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress();
 
                             var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(address.AddressTypeID.Value, propertyID);
-                            if (addresstype.AddressTypeMasterID == scrubber.Mailing.AddressTypeMasterID)
-                                objPatronProfile.patronAddressId = scrubber.Mailing.AddressType;
-                            else
-                                objPatronProfile.patronAddressId = scrubber.Business.AddressType;
+                            if (address.Preferred.HasValue && address.Preferred.Value == true)
+                            {
+                                objPatronProfile.patronAddressId = GlobalConstants.MAIL;
+                            }
+                            else if (addresstype.AddressTypeMasterID == scrubber.Resi.AddressTypeMasterID)
+                            {
+                                objPatronProfile.patronAddressId = GlobalConstants.RESI;
+                            }
 
                             objPatronProfile.addressCity = address.City.Trim();
 
@@ -495,8 +542,8 @@ namespace BUSINESS.SyncPlayer
                             objPatronProfile.addressActive = address.Active ?? false;
                             objPatronProfile.addressPrimary = address.Primary ?? false;
                             objPatronProfile.addressMailTo = address.Active ?? false;
-
-                            objPatronProfileList.Add(objPatronProfile);
+                            if (!string.IsNullOrEmpty(objPatronProfile.patronAddressId))
+                                objPatronProfileList.Add(objPatronProfile);
                         }
 
                         if (objPatronProfileList != null && objPatronProfileList.Count > 0)
@@ -557,22 +604,23 @@ namespace BUSINESS.SyncPlayer
             {
                 if (EmailChanged)
                 {
-                    List<UC_PL_Email> playerEmailes = playerBLL.GetPlayerEmailWithPlayerID(PlayerId).Where(x => x.ContactStatusTypeID != 4).ToList();
-                    if (playerEmailes != null && playerEmailes.Count() > 0)
+                    List<UC_PL_Email> playerEmails = playerBLL.GetPlayerEmailWithPlayerID(PlayerId).Where(x => x.ContactStatusTypeID != 4).ToList();
+                    playerEmails = playerEmails.Where(x => x.Preferred == true)?.ToList();
+                    if (playerEmails != null && playerEmails.Count() > 0)
                     {
                         var objPatronEmailList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail>();
 
-                        for (var iCount = 0; iCount < playerEmailes.Count; ++iCount)
+                        for (var iCount = 0; iCount < playerEmails.Count; ++iCount)
                         {
-                            var emailType = playerBLL.GetPlayerEmailTypeWithTypeID(playerEmailes[iCount].EmailTypeID ?? 0, propertyID);
+                            var emailType = playerBLL.GetPlayerEmailTypeWithTypeID(playerEmails[iCount].EmailTypeID ?? 0, propertyID);
 
                             if (emailType != null)
                             {
                                 var objPatronEmail = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail();
-                                objPatronEmail.emailAddress = playerEmailes[iCount].EmailAddress;
-                                objPatronEmail.emailActive = playerEmailes[iCount].Active ?? false;
-                                objPatronEmail.emailPrimary = playerEmailes[iCount].Primary ?? false;
-                                objPatronEmail.emailExclude = playerEmailes[iCount].ExcludeEmail ?? false;
+                                objPatronEmail.emailAddress = playerEmails[iCount].EmailAddress;
+                                objPatronEmail.emailActive = playerEmails[iCount].Active ?? false;
+                                objPatronEmail.emailPrimary = playerEmails[iCount].Primary ?? false;
+                                objPatronEmail.emailExclude = playerEmails[iCount].ExcludeEmail ?? false;
                                 objPatronEmail.patronEmailId = emailType.EmailType;
                                 objPatronEmailList.Add(objPatronEmail);
                             }
@@ -616,6 +664,9 @@ namespace BUSINESS.SyncPlayer
                                 var country = playerBLL.GetPlayerDestinationCountryCode((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].CountryCodeID)), propertyID);
                                 if (country != null)
                                     objPatronIdent.countryId = country.CountryCode;
+
+                                if (IsSSN && country == null)
+                                    objPatronIdent.countryId = DEFAULTCOUNTRYCODE;
 
                                 //Not setting ExpirationDate and State in case of Identification type is SSN
                                 if (!IsSSN)
@@ -1876,6 +1927,34 @@ namespace BUSINESS.SyncPlayer
                 {
                     cacheKeys.Add(universalPlayerId + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
                     AtiBackendApiHelper.AccessApi(sessionUserId).InvalidateCache(cacheKeys, PlayerInfo);
+
+                    //Modify TransactionXML
+                    string masterPropertyCode = string.Empty;
+                    ConfigurationBLL configBll = new ConfigurationBLL();
+                    List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode("ATIMULTIPROPERTY", transactionObject.PropertyID);
+                    if (propertyConfig != null && propertyConfig.Count > 0)
+                    {
+                        if (!string.IsNullOrEmpty(propertyConfig[0].ConfigValue2))
+                        {
+                            var propertyDetails = configBll.GetPropertyByPropID(Convert.ToInt64(propertyConfig[0].ConfigValue2));
+                            if (propertyDetails != null)
+                            {
+                                masterPropertyCode = propertyDetails.CorpProp;
+                                //Changing the outbound header propertyId to master Property Id
+                                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("<propertyID>" + transactionObject.PropertyID + "</propertyID>", "<propertyID>" + propertyDetails.PropertyID + "</propertyID>");
+                                transactionObject.PropertyID = propertyDetails.PropertyID;
+                            }
+                        }
+                    }
+
+                    string[] transactionXML = transactionObject.TransactionXML.Split('|');
+                    if (transactionXML.Length == 2)
+                    {
+                        ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform transactionXMLTransform = new ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform();
+                        transactionObject.TransactionXML = transactionXML[0] + "|" + transactionXMLTransform.GetTransformedTransactionXML(transactionXML[1], masterPropertyCode);
+
+                    }
+
                 }
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
@@ -1976,7 +2055,8 @@ namespace BUSINESS.SyncPlayer
             patronInfo.firstName = SafeDataUtil.SafeString(player.FirstName).ToUpper();
             patronInfo.lastName = SafeDataUtil.SafeString(player.LastName).ToUpper();
             patronInfo.birthDate = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
-            patronInfo.middleName = SafeDataUtil.SafeString(player.MiddleName).ToUpper();
+            string middleName = SafeDataUtil.SafeString(player.MiddleName).ToUpper();
+            patronInfo.middleName = middleName.Length > 1 ? middleName.Substring(0, 1) : middleName;
 
             return result;
         }

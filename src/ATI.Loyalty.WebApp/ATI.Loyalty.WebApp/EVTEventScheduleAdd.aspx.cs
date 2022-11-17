@@ -835,6 +835,18 @@ namespace ATI.Loyalty.WebApp
                                 ? dsMasterEventDetails.Tables[0].Rows[0]["OfferId"]
                                 : string.Empty);
                         }
+                        if(offerLevelId == "2")
+                        {
+                            bool isMasterEventActive = _manageEventDal.GetMasterEventActiveStatus(MasterEventId);
+                            if(isMasterEventActive)
+                            {
+                                btnScheduleAddOffer.Enabled = false;
+                            }
+                            else
+                            {
+                                btnScheduleAddOffer.Enabled = true;
+                            }
+                        }
                     }
                 }
             }

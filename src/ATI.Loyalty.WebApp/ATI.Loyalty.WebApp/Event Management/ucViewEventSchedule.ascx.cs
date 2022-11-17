@@ -13,6 +13,7 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
@@ -94,7 +95,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
             ddlEventType.DataTextField = "EventTypeName";
             ddlEventType.DataValueField = "EventTypeID";
             ddlEventType.DataBind();
-        }
+        }        
 
         public void PopulateEventScheduleData(long? EventScheduleId)
         {
@@ -138,11 +139,12 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 EventID = lstEventSchedule[0].EventId;
                 long OfferLevelID = lstEventSchedule[0].OfferLevelID;
                 //button add or change should only be active is offer level is shcedule and scheduleS is inactive
-                if (OfferLevelID != 2 || chkActive.Checked)
+                bool isMasterEventActive = awardDAL.GetMasterEventActiveStatus(lstEventSchedule[0].MasterEventID);
+                if (OfferLevelID != 2 || isMasterEventActive)
                 {
                     btnAddChange.Enabled = false;
                 }
-                else if (OfferLevelID == 2 && !chkActive.Checked)
+                else if (OfferLevelID == 2 && !isMasterEventActive)
                     btnAddChange.Enabled = true;
             }
 

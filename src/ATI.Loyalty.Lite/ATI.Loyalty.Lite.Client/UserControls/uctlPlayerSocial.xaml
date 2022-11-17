@@ -37,8 +37,8 @@
                             <ColumnDefinition Width="150"></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" Name="stkOptPreferred" Grid.Row="0" Grid.Column="1">
-                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" Click="chkOptin_Click" ></CheckBox>
-                            <RadioButton Name="Preferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" PreviewMouseDown="Preferred_PreviewMouseDown" GroupName="optionSet4" Content="Preferred" ></RadioButton>
+                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" Click="chkPreferred_Click"></CheckBox>
+                            <RadioButton Name="Preferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" PreviewMouseDown="Preferred_PreviewMouseDown" GroupName="optionSet4" Content="Preferred" Click="chkPreferred_Click"></RadioButton>
                             <RadioButton GroupName="optionSet4" x:Name="rbEmpty" Visibility="Collapsed" />
                          
                         </StackPanel>
@@ -48,7 +48,7 @@
 
                         <ComboBox Name="TypeComboBox" Grid.Row="1" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" Background="White" VerticalAlignment="Center"></ComboBox>
                         <TextBox Name="txtAccount" Grid.Row="2" Grid.Column="1" MaxLength="32" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" LostFocus="txtAccount_LostFocus"></TextBox>
-                        <ComboBox Name="StatusComboBox" Grid.Row="3" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" Background="White" VerticalAlignment="Center" DropDownClosed="StatusComboBox_DropDownClosed" SelectionChanged="StatusComboBox_SelectionChanged"></ComboBox>
+                        <ComboBox Name="StatusComboBox" Grid.Row="3" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" Background="White" VerticalAlignment="Center" DropDownClosed="StatusComboBox_DropDownClosed"></ComboBox>
                         <Label x:Name="lblhidnvalue" Visibility="Hidden"></Label>
                         <Label x:Name="labelDelete" Grid.Row="0" Grid.Column="3" FontSize="10px" FontWeight="Bold" Height="22" Width="80" Content="Delete" Visibility="Collapsed" HorizontalAlignment="Left" MouseLeftButtonDown="labelDelete_MouseLeftButtonDown" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="Black" Foreground="White"  HorizontalContentAlignment="Center"  />
                         <Label Name="lblTypeRequired" Grid.Row="1" Grid.Column="2" Content="Required" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>

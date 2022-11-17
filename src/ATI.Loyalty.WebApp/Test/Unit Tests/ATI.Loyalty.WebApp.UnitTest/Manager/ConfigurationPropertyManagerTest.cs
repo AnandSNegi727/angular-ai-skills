@@ -220,19 +220,6 @@ namespace WebApp.UnitTest.Manager
         }
 
         [TestMethod]
-        public void Execute_When_UpdateConfigurationPropertyDetail_Returns_True()
-        {
-            //Arrange
-            _configurationPropertyDAL.Setup(fake => fake.updateConfigurationPropertyDetail(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<string>())).Returns(true);
-            //Act
-            bool result = false;
-            result = _configurationPropertyManager.UpdateConfigurationPropertyDetail(0, 0, 0, string.Empty, string.Empty, string.Empty, false, string.Empty);
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(true, result);
-        }
-
-        [TestMethod]
         public void Execute_When_GetRegions_Returns_Valid_Dataset()
         {
             //Arrange

@@ -1000,7 +1000,7 @@ namespace QuickMerge.UnitTest.Business
             _uniMergeWebService.Setup(x => x.GetValidPlayer(It.IsAny<long>())).Returns(playerValid);
 
             Assert.IsFalse(_validationHelper.IsPlayerValid(12, "CA000000001", out string error, 12, 13));
-            Assert.AreEqual(error, "CA000000001 Player is Archived..");
+            Assert.AreEqual(error, "CA000000001 Player is Archived.");
         }
 
         [TestMethod]
@@ -1010,7 +1010,7 @@ namespace QuickMerge.UnitTest.Business
             _uniMergeWebService.Setup(x => x.GetValidPlayer(It.IsAny<long>())).Returns(playerValid);
 
             Assert.IsFalse(_validationHelper.IsPlayerValid(12, "CA000000001", out string error, 12, 13));
-            Assert.AreEqual(error, "CA000000001 Player is deceased..");
+            Assert.AreEqual(error, "CA000000001 Player is deceased.");
         }
 
         [TestMethod]

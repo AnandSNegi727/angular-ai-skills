@@ -207,7 +207,7 @@ namespace ATI.Loyalty.WebApp
         /// The event block manager
         /// </summary>
         private EventBlockManager _eventBlockManager = new EventBlockManager();
-
+        private EventManagementDal eventManagementDal = new EventManagementDal();
 
         private int SessionUserId
         {
@@ -1751,23 +1751,28 @@ namespace ATI.Loyalty.WebApp
                     {
                         txtOffer.Text = Convert.ToString(lstBlockDetails[0].OfferName);
                         OfferSearchId = Convert.ToInt64(lstBlockDetails[0].OfferID);
-                        btnAddChange.Enabled = true;
+                        bool isMasterEventActive = eventManagementDal.GetMasterEventActiveStatus(eventID);
+                        if (isMasterEventActive)
+                        {
+                            btnAddChange.Enabled = false;
+                        }
+                        else
+                        {
+                            btnAddChange.Enabled = true;
+                        }
+                        
                     }
                     else
                     {
                         btnAddChange.Enabled = false;
-                    }
-                    if (drpStatus.SelectedValue == "1")
-                    {
-                        btnAddChange.Enabled = false;
-                    }
+                    }                                      
                     BindGrid();
                 }
             }
             catch (Exception ex)
             { ErrorLoggerDAL.ErrorLog("btnWaitingList_Click", "ViewBlock", ex.Message); }
 
-        }
+        }        
 
         /// <summary>
         /// Populates the event type details.

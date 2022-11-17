@@ -180,19 +180,6 @@ namespace BUSINESS.Interfaces
                                                    Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                    String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                    Boolean? DiscCompByTier);
-        /// <summary>
-        /// Updates the configuration property detail.
-        /// </summary>
-        /// <param name="PropertID">The propert identifier.</param>
-        /// <param name="HostConnectID">The host connect identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <returns></returns>
-        bool updateConfigurationPropertyDetail(Int64 PropertID, Int64 HostConnectID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string UpdatedBy);
         
         /// <summary>
         /// Gets the regions.

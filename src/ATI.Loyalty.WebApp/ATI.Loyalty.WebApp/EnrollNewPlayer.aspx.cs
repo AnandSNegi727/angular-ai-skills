@@ -1,22 +1,26 @@
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment;
+using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
-using ATI.Loyalty.Rewards.DAL.Utilities;
-using ATI.Loyalty.Rewards.Data;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.BUSINESS;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Player_Enrollment;
-using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using Infragistics.Web.UI.LayoutControls;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -24,20 +28,14 @@ using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
+using System.Web;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Data.SqlTypes;
-using System.Web;
-using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
-using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
-using ATI.Loyalty.WebApp.Resources;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.Common.Shared.Utilities;
 using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -209,6 +207,7 @@ namespace ATI.Loyalty.WebApp
         private const string CARD_SWIPE_SERVICE_URL = "TokenworksCardReaderServiceUrl";
         private const string CARD_SWIPE_SERVICE_URL_EXTENSION = "/CardService";
         private const char BACKSLASH = '/';
+        private const string SSN_FORMAT_MSG = "SSN_FORMAT_MSG";
         #endregion
 
         #region ""      Variable        ""
@@ -1155,7 +1154,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                PlayerRestriction playerRestriction = new PlayerRestriction(); ;
+                PlayerRestriction playerRestriction = new PlayerRestriction();
                 if (Session[DEFAULTPROP] != null)
                 {
                     propertyID = Convert.ToInt64(Session[DEFAULTPROP]);
@@ -2525,6 +2524,11 @@ namespace ATI.Loyalty.WebApp
             string message = string.Empty;
             try
             {
+                var telephonesList = EnrollmentDAL.GetPhone(PlayerId, null);
+                var emailsList = EnrollmentDAL.GetEmail(PlayerId, null);
+                var socialsList = EnrollmentDAL.GetSocial(PlayerId, null);
+                var smsList = EnrollmentDAL.GetSms(PlayerId, null);
+
                 if (pnlAddress.Visible)
                 {
                     var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
@@ -2533,27 +2537,107 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (pnlEmail.Visible)
                 {
-                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                    if (emails.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 email cannot be prefered.";
+                    var emails = pnlEmail.Controls
+                                    .OfType<ucPlayerEmail>()
+                                    .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.EmailAddress.Text))
+                                    .ToList();
+                    if (emails.Any())
+                    {
+                        if (emails.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 email cannot be prefered.";
+
+                        var validEmailsStatusList = emails.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && emails.Count > emailsList.Count
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred email is required.";
+                        }
+                    }
                 }
                 if (pnlSMS.Visible)
                 {
-                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                    if (sms.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 sms cannot be prefered.";
+                    var sms = pnlSMS.Controls
+                                .OfType<ucPlayerSMS>()
+                                .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SMSNumber.Text))
+                                .ToList();
+                    if (sms.Any())
+                    {
+                        if (sms.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 sms cannot be prefered.";
+
+                        var validSMSStatusList = sms.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && sms.Count > smsList.Count
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred sms is required.";
+                        }
+                    }
                 }
                 if (pnlSocial.Visible)
                 {
-                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                    if (socials.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 social cannot be prefered.";
+                    var socials = pnlSocial.Controls
+                                        .OfType<ucPlayerSocial>()
+                                        .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SocialAccount.Text))
+                                        .ToList();
+                    if (socials.Any())
+                    {
+                        if (socials.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 social cannot be prefered.";
+
+                        var validSocialStatusList = socials.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && socials.Count > socialsList.Count
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred social is required.";
+                        }
+                    }
                 }
                 if (pnlTelephone.Visible)
                 {
-                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                    if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 telephone cannot be prefered.";
+                    var telephones = pnlTelephone.Controls
+                                            .OfType<ucPlayerTelephone>()
+                                            .Where(x=>!x.DropDownStatus.SelectedValue.IsIn("-1") 
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1") 
+                                                        || !string.IsNullOrEmpty(x.PhoneNumber.Text))
+                                            .ToList();
+                    if (telephones.Any())
+                    {
+                        if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 telephone cannot be prefered.";
+
+                        var validTelephoneStatusList = telephones.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked) 
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE]) 
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && telephones.Count > telephonesList.Count
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred telephone is required.";
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -3763,26 +3847,25 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                SessionInfo _objSessionInfo;
-                var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
-                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
-                var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
-                var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
-                var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
-
-                string universalPlayerId = string.Empty;
                 wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
-                    bool IsUpdate = false;
+                    bool isUpdate = false;
+                    SessionInfo _objSessionInfo;
+                    string universalPlayerId = string.Empty;
+                    var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
+                    var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
+                    var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
+                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
+                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
+                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
+                    var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
+                    var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
+                    var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
 
-                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
+                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
                     PlayerId = objEnrollmentSpyder.PlayerId;
 
                     if (!string.IsNullOrEmpty(universalPlayerId))
@@ -3894,7 +3977,7 @@ namespace ATI.Loyalty.WebApp
 
 
 
-                        if (IsUpdate)
+                        if (isUpdate)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
@@ -4808,8 +4891,7 @@ namespace ATI.Loyalty.WebApp
         {
             string message = string.Empty;
             string ssn = txtSSN.Text == ssnMaskedValue ? string.Empty : txtSSN.Text;
-            string SSNPattern = @"^(\d{3}\-?\d{2}\-?\d{4})$";
-            Regex regex = new Regex(SSNPattern);
+            txtSSN.ToolTip = string.Empty;
 
             txtSSN.CssClass = txtSSN.CssClass.Replace("ValidationError", "");
 
@@ -4819,10 +4901,11 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
+                            txtSSN.ToolTip = Localize(SSN_FORMAT_MSG);
                         }
                     }
                     else
@@ -4839,17 +4922,18 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
+                            txtSSN.ToolTip = Localize(SSN_FORMAT_MSG);
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateSSN", ENROLLNEWPLAYER, ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return message;
         }
