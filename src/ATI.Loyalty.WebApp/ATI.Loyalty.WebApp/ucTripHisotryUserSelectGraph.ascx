@@ -204,8 +204,8 @@
                                                 <div class="text-center"><%= Localize("TRIP_PROPERTY") %></div>
                                             </th>
 
-                                            <% if (_configuredDataPoints != null 
-                                                    && _configuredDataPoints.Count != 0)
+                                            <% if (_configuredDataPoints != null
+                                                      && _configuredDataPoints.Count != 0)
                                                 {
                                                     foreach (var item in _configuredDataPoints)
                                                     {%>
@@ -287,13 +287,20 @@
                                                 <div class="text-center">-</div>
                                             </td>
                                             <%-- generating rows and colums based on data points --%>
-                                            <%foreach (var dataPoint in _configuredDataPoints)
+                                            
+                                            <%
+                                                if (_configuredDataPoints != null
+                                                    && _configuredDataPoints.Count > 0)
                                                 {%>
+
+                                            <%foreach (var dataPoint in _configuredDataPoints)
+                                                    {%>
                                             <td scope='col' class="rating">
                                                 <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, tripRating, true)) %>
                                             </td>
 
-                                            <%} %>
+                                            <%} }%>
+                                            
                                         </tr>
                                         <%} %>
 
