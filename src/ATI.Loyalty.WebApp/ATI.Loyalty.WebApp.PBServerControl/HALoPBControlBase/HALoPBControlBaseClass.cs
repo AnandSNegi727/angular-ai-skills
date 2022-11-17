@@ -18,11 +18,11 @@ namespace HALoPBServerControl.HALoPBControlBase
     protected override IEnumerable<ScriptReference> GetScriptReferences()
     {
       IList<ScriptReference> scriptReferenceList = (IList<ScriptReference>) new List<ScriptReference>();
-      ScriptReference scriptReference1 = new ScriptReference("HALoPBServerControl.Js.common.jquery-1.9.1.min.js", this.GetType().Assembly.FullName);
+      ScriptReference scriptReference1 = new ScriptReference("ATI.Loyalty.WebApp.PBServerControl.Js.common.jquery-1.9.1.min.js", this.GetType().Assembly.FullName);
       scriptReferenceList.Add(scriptReference1);
-      ScriptReference scriptReference2 = new ScriptReference("HALoPBServerControl.Js.common.jquery-migrate-1.2.1.js", this.GetType().Assembly.FullName);
+      ScriptReference scriptReference2 = new ScriptReference("ATI.Loyalty.WebApp.PBServerControl.Js.common.jquery-migrate-1.2.1.js", this.GetType().Assembly.FullName);
       scriptReferenceList.Add(scriptReference2);
-      ScriptReference scriptReference3 = new ScriptReference("HALoPBServerControl.Js.common.date.js", this.GetType().Assembly.FullName);
+      ScriptReference scriptReference3 = new ScriptReference("ATI.Loyalty.WebApp.PBServerControl.Js.common.date.js", this.GetType().Assembly.FullName);
       scriptReferenceList.Add(scriptReference3);
       this.AddScriptReferences(scriptReferenceList);
       return (IEnumerable<ScriptReference>) Enumerable.ToArray<ScriptReference>((IEnumerable<ScriptReference>) scriptReferenceList);

@@ -245,7 +245,7 @@ namespace HALoPBServerControl
 
         protected override void AddScriptReferences(IList<ScriptReference> scriptReferenceList)
         {
-            ScriptReference scriptReference = new ScriptReference("HALoPBServerControl.HALoProgressBar.HALoProgressBar.js", this.GetType().Assembly.FullName);
+            ScriptReference scriptReference = new ScriptReference("ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar.HALoProgressBar.js", this.GetType().Assembly.FullName);
             scriptReferenceList.Add(scriptReference);
         }
 
