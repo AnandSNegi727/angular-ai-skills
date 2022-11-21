@@ -229,5 +229,18 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         public const string IS_CREATE_MODE = "IsCreateMode";
 
+        public const string GlobalResourceKey = "Global";
+
+        #region PIN Validation 
+
+        public const string ASCSequentialPinValidationMsgKey = "ASCSequentialPinValidationMsg";
+        public const string DESCSequentialPinValidationMsgKey = "DESCSequentialPinValidationMsg";
+        public const string SameDigitPinValidationMsgKey = "SameDigitPinValidationMsg";
+        public const string BDayCombinationPinValidationMsgKey = "BDayCombinationPinValidationMsg";
+        public const string NumericalPinValidationMsgKey = "NumericalPinValidationMsg";
+        public const string SameAsPreviousPinValidationMsg = "SameAsPreviousPinValidationMsg";
+
+        #endregion
+
     }
 }

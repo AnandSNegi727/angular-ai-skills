@@ -395,7 +395,6 @@
     <Compile Include="Utitlity\EncryptionUtilTest.cs" />
     <Compile Include="Utitlity\FormValidatorTest.cs" />
     <Compile Include="Utitlity\TemplateParserTest.cs" />
-    <Compile Include="Utitlity\ValidatePinTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">

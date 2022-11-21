@@ -489,12 +489,29 @@
   </data>
   <data name="ReportDataNotAvailable" xml:space="preserve">
     <value>Report couldn't be launched, Please contact IT.</value>
-  </data> 
+  </data>
   <data name="ReportEmailAuditMessage" xml:space="preserve">
     <value>Report Generated Successfully and E-mailed to</value>
   </data>
   <data name="ReportGenerationSuccess" xml:space="preserve">
     <value>Success</value>
   </data>
-  
+  <data name="ASCSequentialPinValidationMsg" xml:space="preserve">
+    <value>The PIN cannot be sequential. Example 0123 or 1234 or 2345</value>
+  </data>
+  <data name="BDayCombinationPinValidationMsg" xml:space="preserve">
+    <value>The PIN cannot be combination of Birth Date.</value>
+  </data>
+  <data name="DESCSequentialPinValidationMsg" xml:space="preserve">
+    <value>The PIN cannot be sequential. Example 0987 or 9876 or 8765...</value>
+  </data>
+  <data name="NumericalPinValidationMsg" xml:space="preserve">
+    <value>The PIN must be 4 digit number.</value>
+  </data>
+  <data name="SameAsPreviousPinValidationMsg" xml:space="preserve">
+    <value>The PIN cannot be the same as previous PINs</value>
+  </data>
+  <data name="SameDigitPinValidationMsg" xml:space="preserve">
+    <value>The PIN cannot be all of the same digits. Example 0000 or 1111 or 2222...</value>
+  </data>
 </root>

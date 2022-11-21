@@ -729,7 +729,6 @@
     <Compile Include="Utitlity\ProgressBar\ProgressBar.cs" />
     <Compile Include="Utitlity\StringModifier.cs" />
     <Compile Include="Utitlity\TemplateParser.cs" />
-    <Compile Include="Utitlity\ValidatePin.cs" />
     <Compile Include="Utitlity\WebAppCompManagerLogger.cs" />
     <Compile Include="ExtendedBucketModels\CompLimitsLookup.cs" />
   </ItemGroup>

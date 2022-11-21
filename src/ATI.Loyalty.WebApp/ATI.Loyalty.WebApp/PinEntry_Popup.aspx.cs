@@ -1,7 +1,9 @@
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.PlayerPin;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS;
 using BUSINESS.SyncPlayer;
 using System;
@@ -13,7 +15,7 @@ using System.Web.UI;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class PinEntry : Page
+    public partial class PinEntry : BasePage
     {
         #region Private Members
         private ATI.Loyalty.PlayerPin.PlayerPin _objPin;
@@ -310,67 +312,63 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        public string ValidatePin(string StrPin)
+        private string ValidatePin(string strPin)
         {
             ValidatePin objValidate = new ValidatePin();
-            string strMessage = "";
+            string strMessage = string.Empty;
             try
             {
-                if (StrPin.Length >= 4)
+                if (!objValidate.HasOnlyFourDigitsInPin(strPin))
+                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey).ToString();
+                else if (!objValidate.AscSeqValidation(strPin))
+                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.ASCSequentialPinValidationMsgKey).ToString();
+                else if (!objValidate.DescSeqValidation(strPin))
+                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.DESCSequentialPinValidationMsgKey).ToString();
+                else if (!objValidate.SameDigitVallidation(strPin))
+                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameDigitPinValidationMsgKey).ToString();
+                
+                if (string.IsNullOrWhiteSpace(strMessage) && PlayerID != 0)
                 {
-                    if (!objValidate.AscSeqValidation(StrPin))
-                        strMessage = "The PIN cannot be sequential. Example 0123,1234,2345";
-                    else if (!objValidate.DescSeqValidation(StrPin))
-                        strMessage = "The PIN cannot be sequential. Example 0987,9876,8765...";
-                    else if (!objValidate.SameDigitVallidation(StrPin))
-                        strMessage = "The PIN cannot be all of the same digits. Example 0000, 1111, 2222...";
-                    else if (strMessage == "")
+                    string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                    string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                    bool isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);
+                    if (!isPlayerPinValid)
                     {
-                        if (PlayerID != 0)
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameAsPreviousPinValidationMsg).ToString();
+                    }
+
+                    if (string.IsNullOrWhiteSpace(strMessage))
+                    {
+                        DataSet dsPlayerHistory = PlayerDAL.GetPlayerHistory(PlayerID);
+                        if (dsPlayerHistory.Tables.Count > 0)
                         {
-                            string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                            string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
-                            bool isPlayerPinValid;
-
-                            isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);
-
-                            if (!isPlayerPinValid)
+                            if (dsPlayerHistory.Tables[0].Rows.Count > 0)
                             {
-                                strMessage = "The PIN cannot be the same as previous PINs.";
-                            }
-
-                            if (strMessage == "")
-                            {
-                                DataSet dsPlayerHistory = PlayerDAL.GetPlayerHistory(PlayerID);
-                                if (dsPlayerHistory.Tables.Count > 0)
+                                if (dsPlayerHistory.Tables[0].Rows[0]["BirthDate"] != DBNull.Value)
                                 {
-                                    if (dsPlayerHistory.Tables[0].Rows.Count > 0)
-                                    {
-                                        if (dsPlayerHistory.Tables[0].Rows[0]["BirthDate"] != DBNull.Value)
-                                        {
-                                            if (!objValidate.BirthdayCombinationValidation(StrPin, Convert.ToDateTime(dsPlayerHistory.Tables[0].Rows[0]["BirthDate"])))
-                                                strMessage = "The PIN cannot be a combination of the players date of birth month,day or year(MMDDYY).";
-                                        }
-                                    }
+                                    if (!objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(dsPlayerHistory.Tables[0].Rows[0]["BirthDate"])))
+                                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.BDayCombinationPinValidationMsgKey).ToString();
                                 }
                             }
                         }
                     }
-                    if (strMessage != "")
-                    {
-                        if (!string.IsNullOrEmpty(_objPin.Pin) && PinEntryMode == 2 && (Session["UnlockPin"] == null || Session["UnlockPin"].ToString() != "1"))
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "OldPinEntry", "OldPinEntry();", true);
-                        else
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
-                        txtNewPin.Text = "";
-                        txtConfirmPin.Text = "";
-                    }
+                }
+                
+                if (!string.IsNullOrWhiteSpace(strMessage))
+                {
+                    if (!string.IsNullOrEmpty(_objPin.Pin) && PinEntryMode == 2 && (Session["UnlockPin"] == null || Session["UnlockPin"].ToString() != "1"))
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "OldPinEntry", "OldPinEntry();", true);
+                    else
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
+                    txtNewPin.Text = string.Empty;
+                    txtConfirmPin.Text = string.Empty;
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidatePin", "PinEntry.aspx.cs", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ValidatePin", "PinEntry.aspx.cs", ex.ToString());
             }
+
             return strMessage;
         }
 
