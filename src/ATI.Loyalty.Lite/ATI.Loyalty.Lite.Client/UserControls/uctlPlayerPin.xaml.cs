@@ -1,18 +1,11 @@
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.PlayerPin;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -106,11 +99,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, "Error in RequiredLabelAndIsOptInPerferredVisiblity. -->" + ex.Message);
             }
         }
-        public string ValidatePin()
+        private string ValidatePin()
         {
-            string StrPin = txtEnterPIN.Password;
+            string strPin = txtEnterPIN.Password;
             ValidatePin objValidate = new ValidatePin();
-            string Str_Message = "";
+            string str_Message = string.Empty;
             DateTime? playerDOB = null;
             try
             {
@@ -118,24 +111,35 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     playerDOB = ClientManager.PlayerDateOfBirthEnrollment;
                 }
-                if (!objValidate.AscSeqValidation(StrPin))
-                    Str_Message = "The Pin cannot be sequential. Example 0123,1234,2345";
-                else if (!objValidate.DescSeqValidation(StrPin))
-                    Str_Message = "The Pin cannot be sequential. Example 0987,9876,8765...";
-                else if (!objValidate.SameDigitVallidation(StrPin))
-                    Str_Message = "The Pin cannot be all of the same digits. Example 0000, 1111, 2222...";
-                if (Convert.ToDateTime(playerDOB) != DateTime.MinValue)
+
+                if (!objValidate.HasOnlyFourDigitsInPin(strPin))
                 {
-                    if (!objValidate.BirthdayCombinationValidation(StrPin, Convert.ToDateTime(playerDOB)))
-                        Str_Message = "The PIN cannot be combination of Birth Date.";
+                    str_Message = Client.Resources.Resource.NumericalPinValidationMsg;
+                }
+                else if (!objValidate.AscSeqValidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.ASCSequentialPinValidationMsg;
+                }
+                else if (!objValidate.DescSeqValidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.DESCSequentialPinValidationMsg;
+                }
+                else if (!objValidate.SameDigitVallidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.SameDigitPinValidationMsg;
+                }
+                else if (Convert.ToDateTime(playerDOB) != DateTime.MinValue 
+                    && !objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(playerDOB)))
+                {
+                    str_Message = Client.Resources.Resource.BDayCombinationPinValidationMsg;
                 }
 
             }
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in ValidatePin. -->" + ex.Message);
+                ClientManager.logEvent(LogLevel.ERROR, "Error in ValidatePin. -->" + ex.ToString());
             }
-            return Str_Message;
+            return str_Message;
         }
 
         private void UctlPlayerPin_OnLoaded(object sender, RoutedEventArgs e)
