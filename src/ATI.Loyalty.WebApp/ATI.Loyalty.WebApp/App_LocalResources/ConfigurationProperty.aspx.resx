@@ -189,6 +189,12 @@
   <data name="InvalidPromoMethod" xml:space="preserve">
     <value>Promo Method selected is invalid. Choosing from Universal Controlled to Local Controlled is invalid.</value>
   </data>
+  <data name="InvalidPropertyCode" xml:space="preserve">
+    <value>Please select a valid CorpProp. '{0}' prefix is reserved for Player Card.</value>
+  </data>
+  <data name="InvalidPropertyCodeMessage" xml:space="preserve">
+    <value>Please select a valid Corp Prop Message. '{0}' prefix is reserved for Player Card.</value>
+  </data>
   <data name="ManageProperties" xml:space="preserve">
     <value>Manage Properties</value>
   </data>
