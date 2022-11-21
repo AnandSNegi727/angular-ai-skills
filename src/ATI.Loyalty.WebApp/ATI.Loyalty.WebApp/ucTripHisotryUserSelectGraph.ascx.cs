@@ -556,9 +556,15 @@ namespace ATI.Loyalty.WebApp
                     case AppConstants.LTD:
                     case AppConstants.MTD:
                     case AppConstants.YTD:
-                        if (IsValidSearch(validatePropertyRating: false)) { BuildDataPoints(); GetPlayerTrips(); }
-                        updTrips.UpdateMode = UpdatePanelUpdateMode.Conditional;
-                        updTrips.Update();
+                        if (_tripDetailedViewConfiguration != null &&
+                           !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty() &&
+                           !_tripDetailedViewConfiguration.PeriodAttributeValues.IsNullOrEmpty() &&
+                           !_tripDetailedViewConfiguration.TripConfigurationSettings.IsNullOrEmpty())
+                        {
+                            if (IsValidSearch(validatePropertyRating: false)) { BuildDataPoints(); GetPlayerTrips(); }
+                            updTrips.UpdateMode = UpdatePanelUpdateMode.Conditional;
+                            updTrips.Update();
+                        }
                         break;
 
                     default:
