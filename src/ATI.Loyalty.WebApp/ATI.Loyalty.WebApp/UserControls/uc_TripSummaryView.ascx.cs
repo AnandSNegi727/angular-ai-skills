@@ -820,7 +820,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
 
                     GetPlayerTripSummary(tripStartDate, tripEndDate, isCustomSearch);
-                    List<string> gridColumns = new List<string>();
                     if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
                     {
                         List<PlayerTripDetail> closedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();                        
@@ -835,7 +834,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             (DateTime fromDate, DateTime toDate) = GetDateRange(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1, tripStartDate, tripEndDate);
 
                             string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
-                            gridColumns.Add(columnHeader);
+                            
                             List<PlayerTripDetail> distinctCurrentTrips = null;
                             List<PlayerTripDetail> distinctTrips = closedTrips?
                                 .DistinctBy(x => x.TripNumber)
