@@ -500,7 +500,7 @@
     <value>The PIN cannot be sequential. Example 0123 or 1234 or 2345</value>
   </data>
   <data name="BDayCombinationPinValidationMsg" xml:space="preserve">
-    <value>The PIN cannot be combination of Birth Date.</value>
+    <value>Pin cannot be a combination of month, day or year of player's Birth-date.</value>
   </data>
   <data name="DESCSequentialPinValidationMsg" xml:space="preserve">
     <value>The PIN cannot be sequential. Example 0987 or 9876 or 8765...</value>
