@@ -51,6 +51,8 @@ namespace ATI.Loyalty.WebApp
         private const string CompExchangeLevelValidationMsg_Key = "CompExchangeLevelValidationMsg";
         private const string ZipCodeValidationMsg_Key = "ZipCodeValidationMsg";
         private const string PropertyInfo = "PropertyInfo";
+        private const string InvalidPropertyCode = "InvalidPropertyCode";
+        private const string InvalidPropertyCodeMessage = "InvalidPropertyCodeMessage";
         #endregion
 
         /// <summary>
@@ -85,7 +87,7 @@ namespace ATI.Loyalty.WebApp
         /// The object configuration property manager
         /// </summary>
         ConfigurationPropertyManager objConfigurationPropertyManager = new ConfigurationPropertyManager();
-
+        
         #endregion
 
         #region SET PERMISSIONS
@@ -409,6 +411,33 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
+        /// Validate if Property CorpProp & CorpProp Message is valid.
+        /// </summary>
+        /// <param name="corpProp"></param>
+        /// <param name="corpPropMessage"></param>
+        /// <returns></returns>
+        private bool IsValidPropertyCode(string corpProp, string corpPropMessage)
+        {
+            var configurationPropertyManager = new ConfigurationPropertyManager();
+            var prefixes = configurationPropertyManager.GetCardPrefix(null);
+            if(prefixes?.Exists(x => x.CardPrefix.Equals(corpProp, StringComparison.InvariantCultureIgnoreCase)) == true)
+            {
+                lblMessage.Text = string.Format(Localize(InvalidPropertyCode), corpProp);
+            }
+            else if (prefixes?.Exists(x => x.CardPrefix.Equals(corpPropMessage, StringComparison.InvariantCultureIgnoreCase)) == true)
+            {
+                lblMessage.Text = string.Format(Localize(InvalidPropertyCodeMessage), corpPropMessage);
+            }
+            else
+            {
+                lblMessage.Text = string.Empty;
+            }
+            
+            return !(prefixes?.Exists(x => x.CardPrefix.Equals(corpProp, StringComparison.InvariantCultureIgnoreCase) || x.CardPrefix.Equals(corpPropMessage, StringComparison.InvariantCultureIgnoreCase)) == true);
+        }
+        
+
+        /// <summary>
         /// Determines whether [is invalid property code] [the specified one].
         /// </summary>
         /// <param name="one">The one.</param>
@@ -464,7 +493,8 @@ namespace ATI.Loyalty.WebApp
             if (IsInvalidOffset(txtTimeZoneDiff, Globalize(GlobalResourceKeys.Offset_Key))) return false;
             if (IsInvalidCompExchangeLevel(txtCompXchLevel, Localize(CompExchangeLevel_Key))) return false;
             if (IsRequired(txtboxOasisCasinoCode, Localize(OasisCasinoCode_Key)))  return false;
-            
+            if (!IsValidPropertyCode(txtCorpProp.Text, txtCorpPropMsg.Text)) return false;
+
             return true;
         }
 

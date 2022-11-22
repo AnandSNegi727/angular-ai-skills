@@ -1,5 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Reflection;
+using Ati.Buckets.Models.BO.CardPrint;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Interfaces;
 
 namespace ATI.Loyalty.WebApp.BUSINESS
@@ -14,6 +20,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// The configuration property dal
         /// </summary>
         private readonly IConfigurationPropertyDAL _configurationPropertyDAL = null;
+        readonly IPennUnivDBDB _db = null;        
         #endregion
 
         #region constructor
@@ -23,6 +30,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public ConfigurationPropertyManager()
         {
             _configurationPropertyDAL = new ConfigurationPropertyDAL();
+            _db = new PennUnivDBDB(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>
@@ -356,5 +364,24 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         }
 
         #endregion
+
+        /// <summary>
+        /// Fetch Card Prefix Master Data
+        /// </summary>
+        /// <param name="active"></param>
+        /// <returns></returns>
+        public List<CardsPrefix> GetCardPrefix(bool? active = true)
+        {
+            List<CardsPrefix> prefixes = new List<CardsPrefix>();
+            try
+            {
+                prefixes = _db.CardPrefixGetAll(active);
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return prefixes;
+        }
     }
 }

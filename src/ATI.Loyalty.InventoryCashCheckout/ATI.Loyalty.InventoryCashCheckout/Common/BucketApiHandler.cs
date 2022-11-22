@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -11,7 +12,7 @@ namespace GiftPointsRedemptionClient.Common
     public class BucketApiHandler
     {
 		public static string ConnectionString { get; } =
-			ConfigurationManager.ConnectionStrings[Constants.HaLoCoreDb].ConnectionString;
+			ConfigurationManager.ConnectionStrings[GlobalConstants.OasisLoyaltyDB].ConnectionString;
 
 		
 

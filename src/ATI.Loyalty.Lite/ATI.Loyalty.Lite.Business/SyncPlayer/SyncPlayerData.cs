@@ -1745,7 +1745,9 @@ namespace BUSINESS.SyncPlayer
                         Active = address.Active,
                         CountryCodeID = address.CountryCodeID,
                         StateCodeID = address.StateCodeID,
-                        Primary = address.Preferred
+                        Primary = address.Preferred,
+                        OptIn = address.OptIn,
+                        Preferred = address.Preferred
                     });
                 }
             }
