@@ -17,44 +17,7 @@ namespace BUSINESS.DAL
     public class TierCommissionTypeDAL
     {
         #region TierCommissionType
-        /// <summary>
-        /// Gets the specified TierCommissionType.
-        /// </summary>
-        /// <returns>
-        /// TierCommissionType
-        /// </returns>
-        public TierCommissionType GetTierCommissionTypeByID(long ID)
-        {
-            TierCommissionType tierCommissionType = default(TierCommissionType);
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTierCommissionType]");
-                db.AddInParameter(dbCommand, "@TierCommissionTypeID", DbType.Int64, ID);
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    if (dataReader != null && dataReader.Read())
-                    {
-                        tierCommissionType = new TierCommissionType();
-                        tierCommissionType.ID = DataParser.GetSafeLong(dataReader, "ID", 0);
-                        tierCommissionType.Name = DataParser.GetSafeString(dataReader, "Name", string.Empty);
-                        tierCommissionType.Description = DataParser.GetSafeString(dataReader, "Description", string.Empty);
-                        tierCommissionType.Active = DataParser.GetSafeBool(dataReader, "Active", false);
-                        tierCommissionType.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
-                        tierCommissionType.CreatedDate = DataParser.GetSafeDateTime(dataReader, "CreatedDate", DateTime.MinValue);
-                        tierCommissionType.UpdatedBy = DataParser.GetSafeString(dataReader, "UpdatedBy", string.Empty);
-                        tierCommissionType.UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.MinValue);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetTierCommissionTypeByID", "TierCommissionTypeDAL", ex.Message);
-            }
-            return tierCommissionType;
-        }
-
+        
         public List<TierCommissionType> GetTierCommissionType(TierCommissionType objEntity)
         {
             var objReturn = new List<TierCommissionType>();

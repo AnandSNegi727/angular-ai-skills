@@ -604,22 +604,23 @@ namespace BUSINESS.SyncPlayer
             {
                 if (EmailChanged)
                 {
-                    List<UC_PL_Email> playerEmailes = playerBLL.GetPlayerEmailWithPlayerID(PlayerId).Where(x => x.ContactStatusTypeID != 4).ToList();
-                    if (playerEmailes != null && playerEmailes.Count() > 0)
+                    List<UC_PL_Email> playerEmails = playerBLL.GetPlayerEmailWithPlayerID(PlayerId).Where(x => x.ContactStatusTypeID != 4).ToList();
+                    playerEmails = playerEmails.Where(x => x.Preferred == true)?.ToList();
+                    if (playerEmails != null && playerEmails.Count() > 0)
                     {
                         var objPatronEmailList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail>();
 
-                        for (var iCount = 0; iCount < playerEmailes.Count; ++iCount)
+                        for (var iCount = 0; iCount < playerEmails.Count; ++iCount)
                         {
-                            var emailType = playerBLL.GetPlayerEmailTypeWithTypeID(playerEmailes[iCount].EmailTypeID ?? 0, propertyID);
+                            var emailType = playerBLL.GetPlayerEmailTypeWithTypeID(playerEmails[iCount].EmailTypeID ?? 0, propertyID);
 
                             if (emailType != null)
                             {
                                 var objPatronEmail = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail();
-                                objPatronEmail.emailAddress = playerEmailes[iCount].EmailAddress;
-                                objPatronEmail.emailActive = playerEmailes[iCount].Active ?? false;
-                                objPatronEmail.emailPrimary = playerEmailes[iCount].Primary ?? false;
-                                objPatronEmail.emailExclude = playerEmailes[iCount].ExcludeEmail ?? false;
+                                objPatronEmail.emailAddress = playerEmails[iCount].EmailAddress;
+                                objPatronEmail.emailActive = playerEmails[iCount].Active ?? false;
+                                objPatronEmail.emailPrimary = playerEmails[iCount].Primary ?? false;
+                                objPatronEmail.emailExclude = playerEmails[iCount].ExcludeEmail ?? false;
                                 objPatronEmail.patronEmailId = emailType.EmailType;
                                 objPatronEmailList.Add(objPatronEmail);
                             }
@@ -1744,7 +1745,9 @@ namespace BUSINESS.SyncPlayer
                         Active = address.Active,
                         CountryCodeID = address.CountryCodeID,
                         StateCodeID = address.StateCodeID,
-                        Primary = address.Preferred
+                        Primary = address.Preferred,
+                        OptIn = address.OptIn,
+                        Preferred = address.Preferred
                     });
                 }
             }

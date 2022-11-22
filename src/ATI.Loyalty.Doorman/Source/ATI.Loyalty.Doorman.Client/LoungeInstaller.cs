@@ -6,7 +6,7 @@ using System.Configuration.Install;
 using System.Linq;
 using System.Configuration;
 using System.Diagnostics;
-
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -19,7 +19,7 @@ namespace HA.HALo.Lounge.Client
         private const string swipeMode_key = "SWIPEMODE";
         private const string comPort_Key = "COMPORT";
         private const string useLegacyCard_Key = "USELEGACYCARD";
-        private const string legacyLookupDB_Key = "LEGACYLOOKUP";
+        private const string legacyLookupDB_Key = "OasisLoyaltyDB";
         private const string ColorTheme_Key = "ColorTheme";
 
         public LoungeInstaller()
@@ -80,7 +80,7 @@ namespace HA.HALo.Lounge.Client
 
                 config.SectionGroups["system.serviceModel"].Sections["client"].SectionInformation.SetRawXml(rawXML);
 
-                config.ConnectionStrings.ConnectionStrings["LegacyLookup"].ConnectionString = legacyLookup;
+                config.ConnectionStrings.ConnectionStrings[GlobalConstants.OasisLoyaltyDB].ConnectionString = legacyLookup;
 
                 //config.SectionGroups["applicationSettings"].SectionGroups["HA.HALo.Lounge.Client.Properties.Settings"].Sections["Setting"].
 

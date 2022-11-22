@@ -5,6 +5,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using GiftPointsRedemptionClient.Common;
 using System.Data.Common;
 using System.Data;
+using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient.DAL
 {
@@ -22,7 +23,7 @@ namespace GiftPointsRedemptionClient.DAL
         {
             ConfigInfo objInfo = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(GlobalConstants.OasisLoyaltyDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)

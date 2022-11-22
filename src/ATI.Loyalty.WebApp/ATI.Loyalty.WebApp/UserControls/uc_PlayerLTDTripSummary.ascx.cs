@@ -170,6 +170,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
+                if (_tripDetailedViewConfiguration != null &&
+                   _tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty() &&
+                   _tripDetailedViewConfiguration.PeriodAttributeValues.IsNullOrEmpty() &&
+                   _tripDetailedViewConfiguration.TripConfigurationSettings.IsNullOrEmpty())
+                    return;
+
                 if (!IsValidSearch()) return;
 
                 short defaultPrecision = 2;
@@ -703,21 +709,24 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void ShowHidePeriodValueControl()
         {
             dvTripPeriod.Attributes.CssStyle.Add("display", "none");
-            var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
-            if (slectedValue != null)
+            if(ddldbTripsDateRange.SelectedItem != null)
             {
-                switch (slectedValue)
+                var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
+                if (slectedValue != null)
                 {
-                    case AppConstants.LastDaysPeriodAttribute:
-                    case AppConstants.LastMonthPeriodAttribute:
-                    case AppConstants.LastTripPeriodAttribute:
-                        dvTripPeriod.Attributes.CssStyle.Add("display", "block");
-                        break;
+                    switch (slectedValue)
+                    {
+                        case AppConstants.LastDaysPeriodAttribute:
+                        case AppConstants.LastMonthPeriodAttribute:
+                        case AppConstants.LastTripPeriodAttribute:
+                            dvTripPeriod.Attributes.CssStyle.Add("display", "block");
+                            break;
 
-                    default:
-                        break;
+                        default:
+                            break;
+                    }
                 }
-            }
+            }            
         }
 
         private TripDataSearchOption GetLtdSearchOption()

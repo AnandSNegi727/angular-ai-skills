@@ -1,5 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Reflection;
+using Ati.Buckets.Models.BO.CardPrint;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Interfaces;
 
 namespace ATI.Loyalty.WebApp.BUSINESS
@@ -14,6 +20,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// The configuration property dal
         /// </summary>
         private readonly IConfigurationPropertyDAL _configurationPropertyDAL = null;
+        readonly IPennUnivDBDB _db = null;        
         #endregion
 
         #region constructor
@@ -23,6 +30,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public ConfigurationPropertyManager()
         {
             _configurationPropertyDAL = new ConfigurationPropertyDAL();
+            _db = new PennUnivDBDB(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>
@@ -296,28 +304,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
         #endregion
 
-        #region UPDATE CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Updates the configuration property detail.
-        /// </summary>
-        /// <param name="PropertID">The propert identifier.</param>
-        /// <param name="HostConnectID">The host connect identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <returns></returns>
-        public bool UpdateConfigurationPropertyDetail(Int64 PropertID, Int64 HostConnectID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string UpdatedBy)
-        {
-            bool ret = _configurationPropertyDAL.updateConfigurationPropertyDetail(PropertID, HostConnectID, HostID, HostEndPoint, HostDescription, HostDirection, HostPollEnabled, UpdatedBy);
-            return ret;
-        }
-
-        #endregion
-
         #region GET REGIONS
 
         /// <summary>
@@ -378,5 +364,24 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         }
 
         #endregion
+
+        /// <summary>
+        /// Fetch Card Prefix Master Data
+        /// </summary>
+        /// <param name="active"></param>
+        /// <returns></returns>
+        public List<CardsPrefix> GetCardPrefix(bool? active = true)
+        {
+            List<CardsPrefix> prefixes = new List<CardsPrefix>();
+            try
+            {
+                prefixes = _db.CardPrefixGetAll(active);
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return prefixes;
+        }
     }
 }

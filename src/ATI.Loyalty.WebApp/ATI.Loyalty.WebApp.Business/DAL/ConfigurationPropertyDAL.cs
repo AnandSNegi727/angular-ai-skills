@@ -632,48 +632,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
         #endregion
 
-        #region UPDATE CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Updates the configuration property detail.
-        /// </summary>
-        /// <param name="PropertID">The propert identifier.</param>
-        /// <param name="HostConnectID">The host connect identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <returns></returns>
-        public bool updateConfigurationPropertyDetail(Int64 PropertID, Int64 HostConnectID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string UpdatedBy)
-        {
-            bool ret = false;
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_HostConnect_UpdateByCode");
-                db.AddInParameter(dbCommand, "@HostConnectID", DbType.Int64, HostConnectID);
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
-                db.AddInParameter(dbCommand, "@HostEndPoint", DbType.String, HostEndPoint);
-                db.AddInParameter(dbCommand, "@HostDescription", DbType.String, HostDescription);
-                db.AddInParameter(dbCommand, "@HostDirection", DbType.String, HostDirection);
-                db.AddInParameter(dbCommand, "@HostPollEnabled", DbType.Boolean, HostPollEnabled);
-                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, UpdatedBy);
-
-                int res = db.ExecuteNonQuery(dbCommand);
-                ret = res > 0;
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("updateConfigurationPropertyDetail", "ConfigurationPropertyDAL", ex.Message);
-            }
-            return ret;
-        }
-
-        #endregion
-
         #region GET REGIONS
 
         /// <summary>

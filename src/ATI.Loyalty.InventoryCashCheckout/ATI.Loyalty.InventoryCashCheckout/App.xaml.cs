@@ -36,7 +36,7 @@ namespace GiftPointsRedemptionClient
         {
             AppDomain.CurrentDomain.UnhandledException +=
                   new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
-            ConfigurationBLL configurationBLL = new ConfigurationBLL(Shared.GlobalConstants.HaloCoreDB);
+            ConfigurationBLL configurationBLL = new ConfigurationBLL(Shared.GlobalConstants.OasisLoyaltyDB);
             PropertyId = configurationBLL.GetPropertyIdFromCode(CardSwipeConfig.CorpProp);
         }
 

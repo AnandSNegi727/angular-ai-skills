@@ -412,6 +412,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SSN should be 9 digits Number with XXX-XX-XXXX format..
+        /// </summary>
+        internal static string SSN_FORMAT_MSG {
+            get {
+                return ResourceManager.GetString("SSN_FORMAT_MSG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Temporary player can not redeem comp..
         /// </summary>
         internal static string TEMP_PLAYER_ERROR {

@@ -1301,7 +1301,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 171, 173));
+                        txtSocialSecurity.BorderBrush = Brushes.Transparent;
                     }
                 }
                 else
@@ -1310,11 +1310,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         sb.Append(",Social Security #");
                         txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 0, 0));
-                        txtSocialSecurity.ToolTip = "SSN should be 9 digit Number with XXX-XX-XXXX format.";
+                        txtSocialSecurity.ToolTip = Client.Resources.Resource.SSN_FORMAT_MSG;
                     }
                     else
                     {
-                        txtSocialSecurity.BorderBrush = new SolidColorBrush(Color.FromRgb(255, 171, 173));
+                        txtSocialSecurity.BorderBrush = Brushes.Transparent;
                     }
                 }
             }
@@ -3054,12 +3054,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void BtnCaptureIDImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
+            BitmapImage bmp = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
+            PlayerImage.Source = bmp;
             ImagePopup.Visibility = Visibility.Visible;
             ClientManager.IsIdImageScanEnabled = true;
             ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
-            ImagePopup.PlayerEnrollmentImage.Source = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
-            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);
+            ImagePopup.PlayerEnrollmentImage.Source = bmp;
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);            
+
             //ID Image scan process
             Application.Current.Dispatcher.BeginInvoke(
                     DispatcherPriority.Background,
