@@ -332,7 +332,9 @@ namespace ATI.Loyalty.WebApp
                         List<RatingDataPoints> ratingDatas = new List<RatingDataPoints>();
                         foreach (var dtValue in ratingDataPoints)
                         {
+                            if (dtValue.TotalNoOfTrips == 0) continue;
                             if (dtValue.Name.Equals(NumberofRatedDays, StringComparison.InvariantCultureIgnoreCase)) continue;
+
                             string colName;
                             string colValue;
                             (colName, colValue) = GetFormattedDataPointLabel(dtValue.Name, dtValue.Value);

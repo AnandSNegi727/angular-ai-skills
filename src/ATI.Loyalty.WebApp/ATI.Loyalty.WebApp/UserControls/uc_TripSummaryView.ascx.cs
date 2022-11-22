@@ -332,8 +332,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 hpc.Text = gridViewRow.Cells[i].Text + CommonShared.GlobalConstants.SPACE + Localize("TRIPS");
                             }
-                            var DateRange = GetDateRange(gvTripList.Columns[i].HeaderText, out string Value);
-                            hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&" + AppConstants.IS_TRIP_SUMMARY_NAVIGATION + "=true&" + AppConstants.TRIP_DATE_RANGE + "=" + DateRange + "&" + AppConstants.TRIP_PERIOD_VALUE + "=" + Value;
+                            var dateRange = GetDateRange(gvTripList.Columns[i].HeaderText, out string Value);
+                            hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&" + AppConstants.IS_TRIP_SUMMARY_NAVIGATION + "=true&" + AppConstants.TRIP_DATE_RANGE + "=" + dateRange + "&" + AppConstants.TRIP_PERIOD_VALUE + "=" + Value;
                             gridViewRow.Cells[i].Controls.Add(hpc);
                         }
                     }
@@ -366,22 +366,25 @@ namespace ATI.Loyalty.WebApp.UserControls
         private string GetDateRange(string ComparisionPeriod, out string Value)
         {
             Value = string.Empty;
-            string DateRange = string.Empty;
+            string dateRange = string.Empty;
             try
             {
 
                 if (ComparisionPeriod.Equals(AppConstants.YTD) || ComparisionPeriod.Equals(AppConstants.MTD) ||
                     ComparisionPeriod.Equals(AppConstants.LTD) || ComparisionPeriod.Equals(AppConstants.CURRENT_TRIP))
                 {
-                    DateRange = ComparisionPeriod;
+                    dateRange = ComparisionPeriod;
                 }
                 else if (ComparisionPeriod.Contains(Trip) || ComparisionPeriod.Contains(Month) || ComparisionPeriod.Contains(Localize("DAY_FIRST_LETTER_CAPITAL")))
                 {
                     string[] dateRangeArry = ComparisionPeriod.Split(' ');
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
                     {
-                        DateRange = dateRangeArry[0] + CommonShared.GlobalConstants.SPACE + dateRangeArry[2];
-                        DateRange = DateRange.Substring(DateRange.Length - 1).Equals(EliminateString) ? DateRange.Remove(DateRange.Length - 1) : DateRange;
+                        dateRange = dateRangeArry[0] + CommonShared.GlobalConstants.SPACE + dateRangeArry[2];
+                        dateRange = !dateRange.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase) 
+                                        && dateRange.Substring(dateRange.Length - 1).Equals(EliminateString)
+                            ? dateRange.Remove(dateRange.Length - 1)
+                            : dateRange;
                         Value = dateRangeArry[1];
                     }
                 }
@@ -390,7 +393,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 CommonShared.LoggingManager.WriteError(ex.ToString());
             }
-            return DateRange;
+            return dateRange;
         }
 
         /// <summary>
@@ -1442,13 +1445,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                         decimal tripRaceAmounts = 0;
                         var tripDetails = playerTripSummaryView.Where(x => x.TripNumber.Equals(tripNumber)).ToList();
                         foreach (var item in filteredRatingsToDisp)
-                        {                            
-                            var ratingData = tripDetails.Where(td => td.RatingTypeName != null && td.RatingTypeName.Equals(item.RatingTypeName,StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-                            if(ratingData != null)
+                        {
+                            var ratingData = tripDetails.Where(td => td.RatingTypeName != null && td.RatingTypeName.Equals(item.RatingTypeName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                            if (ratingData != null)
                             {
                                 if (ratingData.RatingTypeName.Equals(RatingTypesEnum.Tables.ToString(), StringComparison.InvariantCultureIgnoreCase))
                                 {
-                                    tripTableAmounts = ratingData.AverageBet == null ? 0 : countOfTrips > 1 ? (ratingData.AverageBet.Value / countOfTrips) :ratingData.AverageBet.Value ;
+                                    tripTableAmounts = ratingData.AverageBet == null ? 0 : countOfTrips > 1 ? (ratingData.AverageBet.Value / countOfTrips) : ratingData.AverageBet.Value;
                                     tableAmounts += tripTableAmounts;
                                     tripRatingCounter++;
                                     AssignAverageBetValue(playerTripDT, dataPointName, item.RatingTypeName, columnHeader, tableAmounts);
@@ -1554,7 +1557,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         }
 
-        private void AssignAverageBetValue(DataTable playerTripDT,string dataPointName,string ratingTypeName,string columnHeader,decimal amount)
+        private void AssignAverageBetValue(DataTable playerTripDT, string dataPointName, string ratingTypeName, string columnHeader, decimal amount)
         {
             DataRow[] foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{ratingTypeName}'");
             if (foundRow != null && foundRow.Length > 0)
