@@ -7933,28 +7933,32 @@ namespace ATI.Loyalty.Lite.Business
             List<BucketAwardBlackoutDetail> bucketBlackoutList = new List<BucketAwardBlackoutDetail>();
             try
             {
-                HALo.SideCar.Business.SideCarTableAdapters.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter awardBlackoutAdapter = new UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter();
-                SideCar.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdDataTable awardBlackoutDataTable = new SideCar.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdDataTable();
-                awardBlackoutAdapter.Fill(awardBlackoutDataTable, BucketAwardTypeId, PlayerID);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = null;
 
-                if (awardBlackoutDataTable != null && awardBlackoutDataTable.Rows.Count > 0)
+                dbCommand = db.GetStoredProcCommand("dbo.UC_X_BucketAwardExclusion_GetByBucketAwardTypeId");
+                if (BucketAwardTypeId != null)
+                    db.AddInParameter(dbCommand, "@BucketAwardTypeId", DbType.Int64, BucketAwardTypeId);
+                if (PlayerID != 0)
+                    db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
+
+                using (var dataSet = db.ExecuteDataSet(dbCommand))
                 {
-                    BucketAwardBlackoutDetail objBucketAwardBlackout = null;
-                    foreach (var awardBlackout in awardBlackoutDataTable)
+                    if (dataSet.HasData())
                     {
-                        objBucketAwardBlackout = new BucketAwardBlackoutDetail();
-                        objBucketAwardBlackout.Name = awardBlackout.BlackOutName;
+                        foreach (DataRow drow in dataSet.Tables[0].Rows)
+                        {
+                            BucketAwardBlackoutDetail bucketAwardBlackoutDetail = new BucketAwardBlackoutDetail();
+                            bucketAwardBlackoutDetail.Name = SafeDataUtil.SafeString(drow["BlackOutName"]);
+                            bucketAwardBlackoutDetail.StartDate = SafeDataUtil.SafeDateTime(drow["StartDate"]);
+                            bucketAwardBlackoutDetail.EndDate = SafeDataUtil.SafeDateTime(drow["EndDate"]);
+                            bucketAwardBlackoutDetail.DateRange = SafeDataUtil.SafeString(drow["DateRange"]);
+                            bucketAwardBlackoutDetail.Type = SafeDataUtil.SafeString(drow["Type"]);
+                            bucketAwardBlackoutDetail.Description = SafeDataUtil.SafeString(drow["Description"]);
+                            bucketBlackoutList.Add(bucketAwardBlackoutDetail);
 
-                        if (!awardBlackout.IsStartDateNull())
-                            objBucketAwardBlackout.StartDate = awardBlackout.StartDate;
-
-                        if (!awardBlackout.IsEndDateNull())
-                            objBucketAwardBlackout.EndDate = awardBlackout.EndDate;
-
-                        objBucketAwardBlackout.DateRange = awardBlackout.DateRange;
-                        objBucketAwardBlackout.Type = awardBlackout.Type;
-                        objBucketAwardBlackout.Description = awardBlackout.Description;
-                        bucketBlackoutList.Add(objBucketAwardBlackout);
+                        }
                     }
                 }
             }
