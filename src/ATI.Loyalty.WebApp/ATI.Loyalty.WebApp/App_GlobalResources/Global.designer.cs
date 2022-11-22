@@ -187,6 +187,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The PIN cannot be sequential. Example 0123 or 1234 or 2345.
+        /// </summary>
+        internal static string ASCSequentialPinValidationMsg {
+            get {
+                return ResourceManager.GetString("ASCSequentialPinValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to *.
         /// </summary>
         internal static string Asterisk {
@@ -201,6 +210,15 @@ namespace Resources {
         internal static string Authorization {
             get {
                 return ResourceManager.GetString("Authorization", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pin cannot be a combination of month, day or year of player&apos;s Birth-date..
+        /// </summary>
+        internal static string BDayCombinationPinValidationMsg {
+            get {
+                return ResourceManager.GetString("BDayCombinationPinValidationMsg", resourceCulture);
             }
         }
         
@@ -354,6 +372,15 @@ namespace Resources {
         internal static string Description {
             get {
                 return ResourceManager.GetString("Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The PIN cannot be sequential. Example 0987 or 9876 or 8765....
+        /// </summary>
+        internal static string DESCSequentialPinValidationMsg {
+            get {
+                return ResourceManager.GetString("DESCSequentialPinValidationMsg", resourceCulture);
             }
         }
         
@@ -691,6 +718,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The PIN must be 4 digit number..
+        /// </summary>
+        internal static string NumericalPinValidationMsg {
+            get {
+                return ResourceManager.GetString("NumericalPinValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Offset.
         /// </summary>
         internal static string Offset {
@@ -903,6 +939,24 @@ namespace Resources {
         internal static string RevenueCenterGroupMapping {
             get {
                 return ResourceManager.GetString("RevenueCenterGroupMapping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The PIN cannot be the same as previous PINs.
+        /// </summary>
+        internal static string SameAsPreviousPinValidationMsg {
+            get {
+                return ResourceManager.GetString("SameAsPreviousPinValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The PIN cannot be all of the same digits. Example 0000 or 1111 or 2222....
+        /// </summary>
+        internal static string SameDigitPinValidationMsg {
+            get {
+                return ResourceManager.GetString("SameDigitPinValidationMsg", resourceCulture);
             }
         }
         
