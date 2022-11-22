@@ -820,12 +820,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
 
                     GetPlayerTripSummary(tripStartDate, tripEndDate, isCustomSearch);
-
+                    List<string> gridColumns = new List<string>();
                     if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
                     {
-
-                        List<PlayerTripDetail> closedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();
-
+                        List<PlayerTripDetail> closedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();                        
                         playerTripsDT = AddingFixedRows(playerTripsDT);
                         int currentTripCount = 0;
                         List<PlayerTripDetail> periodicalTripDetail = new List<PlayerTripDetail>();
@@ -837,7 +835,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             (DateTime fromDate, DateTime toDate) = GetDateRange(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1, tripStartDate, tripEndDate);
 
                             string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
-
+                            gridColumns.Add(columnHeader);
                             List<PlayerTripDetail> distinctCurrentTrips = null;
                             List<PlayerTripDetail> distinctTrips = closedTrips?
                                 .DistinctBy(x => x.TripNumber)
@@ -927,12 +925,31 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 propertyRow[0][columnHeader] = $"{propCode}" + Environment.NewLine + $"{propName}";
 
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
-                                dateRow[0][columnHeader] =
-                                    tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute ?
-                                    $"{GetFormatedDateTime(distinctTrips.Min(trip => trip.TripStartDTO))} - {GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO))}"
-                                    : tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
-                                    $"{GetFormatedDateTime(distinctCurrentTrips.Min(trip => trip.TripStartDTO))} - {GetFormatedDateTime(distinctCurrentTrips.Max(trip => trip.TripEndDTO))}"
-                                    : $"{GetFormatedPropertyDateTime(fromDate)} - {GetFormatedPropertyDateTime(toDate)}";
+
+                                string closedTripsMaxDate = GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO));
+                                string propertyDate = GetFormatedPropertyDateTime(toDate);
+
+                                switch (tripPeriodDetail.TripPeriodAttributeDisplayName)
+                                {
+                                    case AppConstants.LastTripPeriodAttribute:
+                                        dateRow[0][columnHeader] = $"{GetFormatedDateTime(distinctTrips.Min(trip => trip.TripStartDTO))} " +
+                                            $"- {GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO))}";
+                                        break;
+                                        case AppConstants.CURRENT_TRIP:
+                                        dateRow[0][columnHeader] = $"{GetFormatedDateTime(distinctCurrentTrips.Min(trip => trip.TripStartDTO))}" +
+                                            $" - {GetFormatedDateTime(distinctCurrentTrips.Max(trip => trip.TripEndDTO))}";
+                                        break;
+                                    default:
+                                        DateTime maxTripEndDate = Convert.ToDateTime(GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO))).Date;
+
+                                        if (!toDate.Date.Equals(maxTripEndDate))
+                                        {
+                                            toDate = toDate.AddDays(-1);
+                                        }
+                                        dateRow[0][columnHeader] = $"{GetFormatedPropertyDateTime(fromDate)}" +
+                                            $" - {GetFormatedPropertyDateTime(toDate)}";
+                                        break;
+                                }
 
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTrips}'");
                                 NumberofTripRow[0][columnHeader] = tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
