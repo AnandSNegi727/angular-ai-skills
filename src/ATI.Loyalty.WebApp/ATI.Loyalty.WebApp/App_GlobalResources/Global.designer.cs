@@ -214,7 +214,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pin cannot be a combination of month, day or year of player&apos;s Birth-date..
+        ///   Looks up a localized string similar to Pin cannot be a combination of month or day or year of player&apos;s Birth-date..
         /// </summary>
         internal static string BDayCombinationPinValidationMsg {
             get {
