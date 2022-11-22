@@ -70,11 +70,29 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The Pin cannot be sequential. Example 0123 or 1234 or 2345.
+        /// </summary>
+        internal static string ASCSequentialPinValidationMsg {
+            get {
+                return ResourceManager.GetString("ASCSequentialPinValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cannot be selected as preferred/Opt-In for {0} status.
         /// </summary>
         internal static string BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED {
             get {
                 return ResourceManager.GetString("BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pin cannot be a combination of month or day or year of player&apos;s Birth-date..
+        /// </summary>
+        internal static string BDayCombinationPinValidationMsg {
+            get {
+                return ResourceManager.GetString("BDayCombinationPinValidationMsg", resourceCulture);
             }
         }
         
@@ -93,6 +111,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string CR_LT_PERMISSION_DENIED_ERR_MSG {
             get {
                 return ResourceManager.GetString("CR_LT_PERMISSION_DENIED_ERR_MSG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Pin cannot be sequential. Example 0987 or 9876 or 8765....
+        /// </summary>
+        internal static string DESCSequentialPinValidationMsg {
+            get {
+                return ResourceManager.GetString("DESCSequentialPinValidationMsg", resourceCulture);
             }
         }
         
@@ -313,6 +340,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The Pin must be 4 digit number..
+        /// </summary>
+        internal static string NumericalPinValidationMsg {
+            get {
+                return ResourceManager.GetString("NumericalPinValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Opt-In is required, if preferred is selected..
         /// </summary>
         internal static string OPTIN_REQUIRED {
@@ -363,6 +399,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string PrivateOfferLabel {
             get {
                 return ResourceManager.GetString("PrivateOfferLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Pin cannot be all of the same digits. Example 0000 or 1111 or 2222....
+        /// </summary>
+        internal static string SameDigitPinValidationMsg {
+            get {
+                return ResourceManager.GetString("SameDigitPinValidationMsg", resourceCulture);
             }
         }
         

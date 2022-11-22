@@ -180,7 +180,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             objPin.TransStation = string.Empty;
             objPin.TransEmployee = ClientManager.LogedInUser;
             objPin.ModifiedBy = ClientManager.LogedInUser;
-            DataSet dsPinCrUp = _clientManager.ProcessPINCreateUpdateUniverse(ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.CorpProp, objPin.Pin, ClientManager.LogedInUser, ClientManager.PropertyID, ClientManager.LogedInUser, null);
+            DataSet dsPinCrUp = _clientManager.ProcessPINCreateUpdateUniverse(ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.PropertyName, objPin.Pin, ClientManager.LogedInUser, ClientManager.PropertyID, ClientManager.LogedInUser, null);
             if (dsPinCrUp != null && dsPinCrUp.Tables.Count > 0 && dsPinCrUp.Tables[0].Rows.Count > 0)
             {
                 long transactionid = Convert.ToInt64(dsPinCrUp.Tables[0].Rows[0][0]);
@@ -272,38 +272,49 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        public string ValidatePin()
+        private string ValidatePin()
         {
-            string StrPin = NewPinTextBox.Password;
+            string strPin = NewPinTextBox.Password;
             ValidatePin objValidate = new ValidatePin();
-            string Str_Message = "";
+            string str_Message = string.Empty;
             DateTime? playerDOB = null;
             try
             {
-                if (ClientManager.objPlayerSearch.DateOfBirth != null)
+                if (ClientManager.objPlayerSearch.DateOfBirth != DateTime.MinValue)
                 {
                     playerDOB = ClientManager.objPlayerSearch.DateOfBirth;
                 }
-                if (!objValidate.AscSeqValidation(StrPin))
-                    Str_Message = "The PIN cannot be sequential. Example 0123,1234,2345";
-                else if (!objValidate.DescSeqValidation(StrPin))
-                    Str_Message = "The PIN cannot be sequential. Example 0987,9876,8765...";
-                else if (!objValidate.SameDigitVallidation(StrPin))
-                    Str_Message = "The PIN cannot be all of the same digits. Example 0000, 1111, 2222...";
-                if (Convert.ToDateTime(playerDOB) != DateTime.MinValue)
+
+                if (!objValidate.HasOnlyFourDigitsInPin(strPin))
                 {
-                    if (!objValidate.BirthdayCombinationValidation(StrPin, Convert.ToDateTime(playerDOB)))
-                        Str_Message = "The PIN cannot be combination of Birth Date.";
+                    str_Message = Client.Resources.Resource.NumericalPinValidationMsg;
                 }
-                if (Str_Message == string.Empty && Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId) > 0)
+                else if (!objValidate.AscSeqValidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.ASCSequentialPinValidationMsg;
+                }
+                else if (!objValidate.DescSeqValidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.DESCSequentialPinValidationMsg;
+                }
+                else if (!objValidate.SameDigitVallidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.SameDigitPinValidationMsg;
+                }
+                else if (!objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(playerDOB)))
+                {
+                    str_Message = Client.Resources.Resource.BDayCombinationPinValidationMsg;
+                }
+
+                if (str_Message == string.Empty && Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId) > 0)
                 {
                     bool isPlayerPinValid;
                     var _clientManager = new ClientManager();
-                    string _encryptedPIN = EncryptionUtil.Encrypt(StrPin, ClientManager.EncryptionKey);
+                    string _encryptedPIN = EncryptionUtil.Encrypt(strPin, ClientManager.EncryptionKey);
                     isPlayerPinValid = _clientManager.ProcessPINRepeatValidate(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), _encryptedPIN);
                     if (!isPlayerPinValid)
                     {
-                        Str_Message = PIN_REPEAT_VALIDATION_MESSAGE;
+                        str_Message = PIN_REPEAT_VALIDATION_MESSAGE;
                     }
                 }
             }
@@ -311,7 +322,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in ValidatePin. -->" + ex.Message);
             }
-            return Str_Message;
+            return str_Message;
         }
 
         private void NewPinTextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
