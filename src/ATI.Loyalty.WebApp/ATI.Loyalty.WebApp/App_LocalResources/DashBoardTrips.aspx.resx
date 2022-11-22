@@ -124,7 +124,7 @@
     <value>No trip ratings data exist for the player for the selected filters.</value>
   </data>
   <data name="ErrorMsg" xml:space="preserve">
-    <value>No trip ratings data exist for the player.</value>
+    <value>No Trip data exists for the player.</value>
   </data>
   <data name="FromDate" xml:space="preserve">
     <value>From Date</value>
