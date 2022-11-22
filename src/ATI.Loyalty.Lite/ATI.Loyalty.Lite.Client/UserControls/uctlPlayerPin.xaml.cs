@@ -46,7 +46,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 sb.Append(String.Format("{0}",
                     txtEnterPIN.Password != txtEnterPINAgain.Password ? ",Pins Do Not Match" : string.Empty)).ToString();
                 sb.Append(String.Format("{0}",
-                   txtEnterPIN.Password.Length != 4 ? ",PIN must be 4 digit" : string.Empty)).ToString();
+                   txtEnterPIN.Password.Length != 4 ? $",{Client.Resources.Resource.NumericalPinValidationMsg}" : string.Empty)).ToString();
                 if (sb.ToString() == "")
                 {
                     string str_msg = ValidatePin();
@@ -58,7 +58,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 sb.Append(String.Format("{0}",
                     txtEnterPIN.Password != txtEnterPINAgain.Password ? ",Pins Do Not Match" : string.Empty)).ToString();
                 sb.Append(String.Format("{0}",
-                   txtEnterPIN.Password.Length != 4 ? ",PIN must be 4 digit" : string.Empty)).ToString();
+                   txtEnterPIN.Password.Length != 4 ? $",{Client.Resources.Resource.NumericalPinValidationMsg}" : string.Empty)).ToString();
                 if (sb.ToString() == "")
                 {
                     string str_msg = ValidatePin();

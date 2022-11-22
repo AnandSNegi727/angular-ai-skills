@@ -180,7 +180,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             objPin.TransStation = string.Empty;
             objPin.TransEmployee = ClientManager.LogedInUser;
             objPin.ModifiedBy = ClientManager.LogedInUser;
-            DataSet dsPinCrUp = _clientManager.ProcessPINCreateUpdateUniverse(ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.CorpProp, objPin.Pin, ClientManager.LogedInUser, ClientManager.PropertyID, ClientManager.LogedInUser, null);
+            DataSet dsPinCrUp = _clientManager.ProcessPINCreateUpdateUniverse(ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.PropertyName, objPin.Pin, ClientManager.LogedInUser, ClientManager.PropertyID, ClientManager.LogedInUser, null);
             if (dsPinCrUp != null && dsPinCrUp.Tables.Count > 0 && dsPinCrUp.Tables[0].Rows.Count > 0)
             {
                 long transactionid = Convert.ToInt64(dsPinCrUp.Tables[0].Rows[0][0]);
