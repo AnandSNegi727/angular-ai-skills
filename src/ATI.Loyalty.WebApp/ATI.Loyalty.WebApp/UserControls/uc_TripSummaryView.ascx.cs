@@ -925,9 +925,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
 
-                                string closedTripsMaxDate = GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO));
-                                string propertyDate = GetFormatedPropertyDateTime(toDate);
-
                                 switch (tripPeriodDetail.TripPeriodAttributeDisplayName)
                                 {
                                     case AppConstants.LastTripPeriodAttribute:
