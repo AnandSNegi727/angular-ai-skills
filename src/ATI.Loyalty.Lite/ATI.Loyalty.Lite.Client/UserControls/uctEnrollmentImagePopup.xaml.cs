@@ -1,4 +1,5 @@
 ﻿using ATI.Loyalty.Lite.Client.Manager;
+using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -18,13 +19,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             this.Visibility= Visibility.Hidden;
             ClientManager.IsIdImageScanEnabled = false;
-
+            Remove();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             this.Visibility = Visibility.Hidden;
             ClientManager.IsIdImageScanEnabled = false;
+            Remove();
         }
+
+        private void Remove()
+        {
+            using(var client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]))
+            {
+                client.RemoveCardSwipe();
+            }
+        }
+
     }
 }

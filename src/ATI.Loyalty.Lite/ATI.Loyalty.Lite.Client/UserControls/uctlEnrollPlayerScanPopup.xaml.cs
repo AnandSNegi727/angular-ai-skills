@@ -1,6 +1,7 @@
 using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Windows;
@@ -30,12 +31,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             this.Visibility = Visibility.Hidden;
             ClientManager.IsScanningEnabled = false;
+            Remove();
         }
 
         private void CloseButton_OnClick(object sender, RoutedEventArgs e)
         {
             this.Visibility = Visibility.Hidden;
             ClientManager.IsScanningEnabled = false;
+            Remove();
+        }
+
+        private void Remove()
+        {
+            using (var client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]))
+            {
+                client.RemoveCardSwipe();
+            }
         }
     }
 }
