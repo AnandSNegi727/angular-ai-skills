@@ -664,7 +664,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var res = false;
 
-                            if (objPlayerEmail.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn))
+                            if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn))
                             {
                                 var email = emailsList.FirstOrDefault(em => em.ID == objPlayerEmail.ID);
 
@@ -722,7 +722,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var res = false;
 
-                            if (objPlayerPhone.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn))
+                            if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn))
                             {
                                 var phone = telephonesList.FirstOrDefault(ph => ph.ID == objPlayerPhone.ID);
 
@@ -775,7 +775,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var res = false;
 
-                            if (objContactSocial.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objContactSocial.Preferred || objContactSocial.OptIn))
+                            if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred || objContactSocial.OptIn))
                             {
                                 var social = socialsList.FirstOrDefault(sc => sc.PlayerSocialID == objContactSocial.PlayerSocialID);
                                 ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, social.ContactStatusDesc);
@@ -827,7 +827,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var res = false;
 
-                            if (objContactSMS.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objContactSMS.Preferred || objContactSMS.OptIn))
+                            if (objContactSMS.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSMS.Preferred || objContactSMS.OptIn))
                             {
                                 var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID);
                                 ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, sms.ContactStatusDesc);
@@ -1159,7 +1159,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             AuthorizerID = null
                         };
 
-                        if (objPlayerEmail.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false)))
+                        if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false)))
                         {
                             ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerEmail.ContactStatusDesc);
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1189,7 +1189,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             TransactionDate = DateTime.Now,
                             AuthorizerId = null
                         };
-                        if (objPlayerPhone.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false)))
+                        if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false)))
                         {
                             ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerPhone.ContactStatusDesc);
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1213,7 +1213,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             //OptIn = true,
                             PlayerID = ClientManager.AccountDetails.PlayerId
                         };
-                        if (objContactSocial.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objContactSocial.Preferred || objContactSocial.OptIn || objContactSocial.GlobalPreferences.GetValueOrDefault(false)))
+                        if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred || objContactSocial.OptIn || objContactSocial.GlobalPreferences.GetValueOrDefault(false)))
                         {
                             ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSocial.ContactStatusDesc);
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1237,7 +1237,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             //OptIn = true,
                             PlayerID = ClientManager.AccountDetails.PlayerId
                         };
-                        if (objContactSms.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)) && (objContactSms.Preferred || objContactSms.OptIn || objContactSms.GlobalPreferences.GetValueOrDefault(false)))
+                        if (objContactSms.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSms.Preferred || objContactSms.OptIn || objContactSms.GlobalPreferences.GetValueOrDefault(false)))
                         {
                             ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSms.ContactStatusDesc);
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1336,7 +1336,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteEmail(ide);
                         if (Email.Preferred)
                         {
-                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)));
+                            var objPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()));
                             var newPreferredInfo = objPlayerEmail.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1366,7 +1366,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeletePhone(ide);
                         if (phone.Preferred)
                         {
-                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)));
+                            var objPlayerPhone = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(p => p.ID != ide.ID && !p.BadPhone && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()));
                             var newPreferredInfo = objPlayerPhone.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if(newPreferredInfo != null)
                             {
@@ -1391,7 +1391,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteSocial(ide);
                         if (social.Preferred)
                         {
-                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)));
+                            var objPlayerSocial = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()));
                             var newPreferredInfo = objPlayerSocial.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
@@ -1415,7 +1415,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         clientmanager.DeleteSms(ide);
                         if (sms.Preferred)
                         {
-                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)));
+                            var objPlayerSMS = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(p => p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()));
                             var newPreferredInfo = objPlayerSMS.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                             if (newPreferredInfo != null)
                             {
