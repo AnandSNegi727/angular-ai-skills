@@ -493,6 +493,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
+                var addressList = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
                 var telephonesList = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
                 var emailsList = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
                 var socialsList = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
@@ -567,26 +568,57 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     #region Update Player Address Flags
                     if (stkpnlPhysical.Visibility == Visibility.Visible)
                     {
+                        var objPlayerAddressList = new List<PlayerAddress>();
                         foreach (Row item in AddressxamGrid.Rows)
                         {
                             if (item.Control != null)
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var objPlayerAddress = new PlayerAddress
+
+                                var ID = Convert.ToInt64(rdbPreferred.Tag);
+                                var objPlayerAddress = addressList.FirstOrDefault(x => x.ID == ID);
+                                if(objPlayerAddress != null)
                                 {
-                                    ID = Convert.ToInt64(rdbPreferred.Tag),
-                                    Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
-                                    UpdatedBy = split[0].ToString(),
-                                    UpdatedDate = DateTime.Now,
-                                    OptIn = Convert.ToBoolean(chkOpt.IsChecked),
-                                    Active = true,
-                                    PlayerId = ClientManager.AccountDetails.PlayerId
-                                };
-
-                                clientmanager.UpdateContactInformationAddress(objPlayerAddress);
-
+                                    objPlayerAddress.Preferred = Convert.ToBoolean(rdbPreferred.IsChecked);
+                                    objPlayerAddress.UpdatedBy = split[0].ToString();
+                                    objPlayerAddress.UpdatedDate = DateTime.Now;
+                                    objPlayerAddress.OptIn = Convert.ToBoolean(chkOpt.IsChecked);
+                                    objPlayerAddress.Active = true;
+                                    objPlayerAddress.PlayerId = ClientManager.AccountDetails.PlayerId;
+                                    objPlayerAddressList.Add(objPlayerAddress);
+                                }
                             }
+                        }
+
+                        Func<PlayerAddress, bool> validatePreferred = objPlayerAddress =>
+                        {
+                            var res = false;
+
+                            if (objPlayerAddress.BadAddress && (objPlayerAddress.Preferred || objPlayerAddress.OptIn))
+                            {
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_STATUS_CANNOT_BE_SELECTED);
+                                res = true;
+                            }
+                            return res;
+                        };
+                        if (objPlayerAddressList.Any(validatePreferred))
+                        {
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            objPlayerAddressList.ForEach(objPlayerAddress =>
+                            {
+                                clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                                if (objPlayerAddress.BadAddress)
+                                {
+                                    addressList.RemoveAll(x => x.ID == objPlayerAddress.ID);
+                                    addressList.Add(objPlayerAddress);
+                                    ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(objPlayerAddress.ID, GlobalConstants.ADDRESS, addressList, clientmanager);
+                                }
+                            });
                         }
                         bindPlayerAddress();
                     }
@@ -621,7 +653,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 objPlayerEmailList.Add(objPlayerEmail);
                             }
                         }
-
 
                         Func<PlayerEmail, bool> validatePreferred = objPlayerEmail =>
                         {
