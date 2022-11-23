@@ -491,6 +491,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         private void Savebutton_Click(object sender, RoutedEventArgs e)
         {
+            _ = SaveContactInformationGrid();
+        }
+
+        private bool SaveContactInformationGrid()
+        {
             try
             {
                 var addressList = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
@@ -504,11 +509,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     App.getMessage(DAP_PLAYER_DENY);
                     ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                    return;
+                    return false;
                 }
                 else if (this.IsContactInformationExcluded())
                 {
-                    return;
+                    return false;
                 }
 
                 lblMessage.Content = string.Empty;
@@ -550,11 +555,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                         if (!IsDeceased && type.Item.FlagTypeName.ToLower() == DECEASED_FLAG && type.IsChecked)
                         {
-                           ds =  clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, true, ClientManager.LogedInUser);
-                            if(ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                            ds = clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, true, ClientManager.LogedInUser);
+                            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                             {
-                                List<UC_ST_OutboundTransaction> lstTransactions =  PostPublisherMessage(ds, ClientManager.LoggedInUserId);
-                                if(lstTransactions != null && lstTransactions.Count > 0)
+                                List<UC_ST_OutboundTransaction> lstTransactions = PostPublisherMessage(ds, ClientManager.LoggedInUserId);
+                                if (lstTransactions != null && lstTransactions.Count > 0)
                                 {
                                     clientmanager.PublishRequestToOutbound(lstTransactions);
                                 }
@@ -578,7 +583,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                                 var ID = Convert.ToInt64(rdbPreferred.Tag);
                                 var objPlayerAddress = addressList.FirstOrDefault(x => x.ID == ID);
-                                if(objPlayerAddress != null)
+                                if (objPlayerAddress != null)
                                 {
                                     objPlayerAddress.Preferred = Convert.ToBoolean(rdbPreferred.IsChecked);
                                     objPlayerAddress.UpdatedBy = split[0].ToString();
@@ -605,7 +610,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         if (objPlayerAddressList.Any(validatePreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
+                            return false;
                         }
                         else
                         {
@@ -670,7 +675,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         if (objPlayerEmailList.Any(validatePreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
+                            return false;
                         }
                         else
                         {
@@ -708,7 +713,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Source = ClientManager.Source,
                                     AuthorizerId = null
                                 };
-                                objPlayerPhoneList.Add(objPlayerPhone);                                
+                                objPlayerPhoneList.Add(objPlayerPhone);
                             }
                         }
 
@@ -729,7 +734,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         if (objPlayerPhoneList.Any(validatePreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
+                            return false;
                         }
                         else
                         {
@@ -761,7 +766,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Status = true,
                                     PlayerID = ClientManager.AccountDetails.PlayerId
                                 };
-                                objContactSocialList.Add(objContactSocial);                                
+                                objContactSocialList.Add(objContactSocial);
                             }
                         }
 
@@ -781,7 +786,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         if (objContactSocialList.Any(validatePreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
+                            return false;
                         }
                         else
                         {
@@ -813,7 +818,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     Status = true,
                                     PlayerID = ClientManager.AccountDetails.PlayerId
                                 };
-                                objContactSMSList.Add(objContactSMS);                                
+                                objContactSMSList.Add(objContactSMS);
                             }
                         }
 
@@ -833,7 +838,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         if (objContactSMSList.Any(validatePreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
+                            return false;
                         }
                         else
                         {
@@ -855,7 +860,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             catch (Exception)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in Saving the Contact Preferences");
+                return false;
             }
+            return true;
         }
 
         /// <summary>
@@ -1093,6 +1100,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var result = lstGlobalListEntities.FirstOrDefault(x => x.Name.Equals(opt.Name));
                 if (result != null)
                 {
+                    _ = SaveContactInformationGrid();
                     if (result.Name == "rdbtnPhysicalAddress")
                     {
                         PlayerAddress lstPlayerAddress = clientmanager.GetAddress(ClientManager.AccountDetails.PlayerId, null).FirstOrDefault(x => x.ID == result.ID);
@@ -1118,8 +1126,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             UserID = ClientManager.LogedInUser,
                             TransactionDate = DateTime.Now,
                             AuthorizerID = null
-                        };
-                        clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                        }; 
+                        if (objPlayerAddress.BadAddress && (objPlayerAddress.Preferred || objPlayerAddress.OptIn || objPlayerAddress.GlobalPrefrence.GetValueOrDefault(false)))
+                        {
+                            ClientManager.Message = Client.Resources.Resource.BAD_STATUS_CANNOT_BE_SELECTED;
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                        }
                     }
                     else if (result.Name == "rdbtnEmailAddress")
                     {
@@ -1140,7 +1157,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             TransactionDate = DateTime.Now,
                             AuthorizerID = null
                         };
-                        clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+
+                        if (objPlayerEmail.ContactStatusTypeID.IsIn(4,5) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false)))
+                        {
+                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerEmail.ContactStatusDesc);
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+                        }
                     }
                     else if (result.Name == "rdbtnPhone")
                     {
@@ -1161,7 +1188,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             TransactionDate = DateTime.Now,
                             AuthorizerId = null
                         };
-                        clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                        if (objPlayerPhone.ContactStatusTypeID.IsIn(4, 5) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false)))
+                        {
+                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerPhone.ContactStatusDesc);
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                        }
                     }
                     else if (result.Name == "rdbtnSocialNetworkAccounts")
                     {
@@ -1176,7 +1212,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             //OptIn = true,
                             PlayerID = ClientManager.AccountDetails.PlayerId
                         };
-                        clientmanager.UpdateContactInfoSocial(objContactSocial);
+                        if (objContactSocial.ContactStatusTypeID.IsIn(4, 5) && (objContactSocial.Preferred || objContactSocial.OptIn || objContactSocial.GlobalPreferences.GetValueOrDefault(false)))
+                        {
+                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSocial.ContactStatusDesc);
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            clientmanager.UpdateContactInfoSocial(objContactSocial);
+                        }
                     }
                     else if (result.Name == "rdbtnSMS")
                     {
@@ -1191,7 +1236,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             //OptIn = true,
                             PlayerID = ClientManager.AccountDetails.PlayerId
                         };
-                        clientmanager.UpdateContactInfoSMS(objContactSms);
+                        if (objContactSms.ContactStatusTypeID.IsIn(4, 5) && (objContactSms.Preferred || objContactSms.OptIn || objContactSms.GlobalPreferences.GetValueOrDefault(false)))
+                        {
+                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSms.ContactStatusDesc);
+                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            return;
+                        }
+                        else
+                        {
+                            clientmanager.UpdateContactInfoSMS(objContactSms);
+                        }
                     }
                     lblMessage.Content = "Contact preference updated successfully";
                 }
