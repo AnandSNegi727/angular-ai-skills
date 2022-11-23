@@ -3143,7 +3143,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
          string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
 
-        [OperationBehavior]
+        [OperationContract]
         long GetContactStatusId(ContactStatusTypeEnum contactStatus);
     }
 }

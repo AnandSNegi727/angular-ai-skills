@@ -418,7 +418,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;
