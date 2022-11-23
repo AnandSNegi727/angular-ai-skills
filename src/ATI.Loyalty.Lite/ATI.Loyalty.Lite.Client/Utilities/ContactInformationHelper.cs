@@ -2,6 +2,7 @@
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -49,7 +50,7 @@ namespace ATI.Loyalty.Lite.Client.Utilities
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID && !x.BadEmail && !x.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID && !x.BadEmail && !x.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -71,7 +72,7 @@ namespace ATI.Loyalty.Lite.Client.Utilities
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID && !x.BadPhone && !x.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID && !x.BadPhone && !x.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -93,7 +94,7 @@ namespace ATI.Loyalty.Lite.Client.Utilities
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID && !x.BadSocial && !x.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID && !x.BadSocial && !x.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;
@@ -114,7 +115,7 @@ namespace ATI.Loyalty.Lite.Client.Utilities
                 {
                     return;
                 }
-                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID && !x.BadSMS && !x.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID && !x.BadSMS && !x.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                 if (newPreferredInfo != null)
                 {
                     newPreferredInfo.Preferred = true;

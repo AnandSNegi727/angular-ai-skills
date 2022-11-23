@@ -17,6 +17,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -356,7 +357,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     
                     if (isPreferred)
                     {
-                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(4, 5))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.PlayerSocialID != ide.PlayerSocialID && !p.BadSocial && !p.ContactStatusTypeID.IsIn(ClientManager.GetContactStatusId(ContactStatusTypeEnum.RefusedNoneProvided), ClientManager.GetContactStatusId(ContactStatusTypeEnum.Bad)))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
                         if (newPreferredInfo != null)
                         {
                             newPreferredInfo.Preferred = true;

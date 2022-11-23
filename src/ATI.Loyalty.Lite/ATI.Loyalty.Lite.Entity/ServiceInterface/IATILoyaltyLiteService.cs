@@ -29,6 +29,7 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Lite.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 {
@@ -3141,5 +3142,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
         [OperationContract]
          string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
+
+        [OperationBehavior]
+        long GetContactStatusId(ContactStatusTypeEnum contactStatus);
     }
 }
