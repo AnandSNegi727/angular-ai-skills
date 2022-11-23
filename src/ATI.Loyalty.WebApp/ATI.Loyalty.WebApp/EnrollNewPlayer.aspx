@@ -1032,16 +1032,14 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     var dialog = $find("dialogScanData");
                     dialog.hide();
                     stopIdImageScan = true;
+                    removeTokeWorksCardSwipe();
                     return false;
                 }
 
                 function ScanId() {
                     var myWindow, success = false;
                     stopIdImageScan = false;
-                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
-                    //if (navigator.appName == 'Microsoft Internet Explorer') {                    
-                    //myWindow = window.open('', '', 'width=550,height=200');
-                    //myWindow.document.write("<iframe src='" + url + "'></iframe>"); 
+                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";                   
 
                     RemoveATILoyaltyAssistIframeElement();   //Check whether iFrameATILoyaltyAssist already exist or not if yes then remove it.
                     var element = document.createElement("iframe"); //Add the iframe element and set src attribute to ATI.Loyalty.Assist Url.
@@ -1067,11 +1065,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             RemoveATILoyaltyAssistIframeElement();
                             alert("Protocol not defined");
                         }
-                    }, 5000);
-                    //}
-                    //else {
-                    //    window.location.href = url;
-                    //}
+                    }, 5000);                    
+                  
                 }
                 //End Scan ID  
 
@@ -1089,7 +1084,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
 
                 //Run Scan & Rescan functionality on single Scan/Rescan button click.
-                function ReScanId() {
+                function ReScanId() {                    
                     if (document.getElementById('<%=rescanButtonClicked.ClientID%>') != null && document.getElementById('<%=rescanButtonClicked.ClientID%>').value == '') {
                         ScanId();
                         document.getElementById('<%=rescanButtonClicked.ClientID%>').value = 'True';
@@ -1146,11 +1141,21 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 //    format: 'L'
                 //});
                 var stopIdImageScan = false;
-                function ScanImage(data) {                   
+                function ScanImage(data) {
+
+                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [SS]";                  
+
+                    RemoveATILoyaltyAssistIframeElement();   //Check whether iFrameATILoyaltyAssist already exist or not if yes then remove it.
+                    var element = document.createElement("iframe"); //Add the iframe element and set src attribute to ATI.Loyalty.Assist Url.
+                    element.setAttribute('id', 'iFrameATILoyaltyAssist');
+                    element.setAttribute('src', url);
+                    document.body.appendChild(element);
+                    element.style.display = "none";                 
+
                     PreviewImagePopUp('Capture Image');
                     stopIdImageScan = false;
                     var scannerOption = document.getElementById('<%= hdnCardImageCapture.ClientID %>').value;
-                    DLCardImageCapture(data, scannerOption);
+                    DLCardImageCapture(data, scannerOption);                   
                 }              
                 function PreviewImagePopUp(title) {
                     var lbl = document.getElementById('<%=Label7.ClientID%>');                    
@@ -1162,6 +1167,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 }
                 function ClickOk() {                   
                     stopIdImageScan = false;
+                    removeTokeWorksCardSwipe();
                     parent.hideModalPopup('captureImageModalPopup');                   
                 }
 
@@ -1190,6 +1196,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         removeTokeWorksCardSwipe();
+                                        RemoveATILoyaltyAssistIframeElement();
                                     }                    
                                 }                                
                             }

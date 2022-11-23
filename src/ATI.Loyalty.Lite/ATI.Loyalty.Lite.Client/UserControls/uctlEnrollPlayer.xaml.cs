@@ -3054,6 +3054,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void BtnCaptureIDImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
+            System.Diagnostics.Process proc = new System.Diagnostics.Process();
+            proc.EnableRaisingEvents = false;
+            proc.StartInfo.CreateNoWindow = true;
+            proc.StartInfo.UseShellExecute = false;
+            proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetLoyaltyConnectionString() + "] [" + ScandataKey + "] [SS]";
+            proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
+            if (!File.Exists(proc.StartInfo.FileName))
+            {
+                proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath64BitKey] ?? string.Empty;
+                if (!File.Exists(proc.StartInfo.FileName))
+                {
+                    ResetClearRescanBtAndPopup();
+                    MessageBox.Show("Loyalty Assist not installed.");
+                    return;
+                }
+            }
+            proc.Start();
             BitmapImage bmp = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
             PlayerImage.Source = bmp;
             ImagePopup.Visibility = Visibility.Visible;

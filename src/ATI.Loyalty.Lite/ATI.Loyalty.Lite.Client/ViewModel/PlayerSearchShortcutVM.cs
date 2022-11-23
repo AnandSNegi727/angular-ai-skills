@@ -116,6 +116,33 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  PlayersearchShortcutVM Constructor -->" + ex.ToString());
             }
         }
+
+        public string GetImageData(string scannerOptionValue)
+        {
+            string base64Value = string.Empty;
+            CardServiceClient client = null;
+
+            try
+            {
+                client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
+
+                base64Value = client.GetCardImageSwipe(scannerOptionValue);
+
+                if (!string.IsNullOrWhiteSpace(base64Value))
+                {
+                    client.RemoveCardSwipe();
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in GetImageData -->" + ex.ToString());
+            }
+
+
+
+            return base64Value;
+        }       
+
         #endregion
 
         #region Private Methods
@@ -169,33 +196,7 @@ namespace ATI.Loyalty.Lite.Client.ViewModel
                     client = null;
                 }               
             }
-        }
-
-        public string GetImageData(string scannerOptionValue)
-        {
-            string base64Value = string.Empty;
-            CardServiceClient client = null;
-
-            try
-            {
-                client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
-
-                base64Value = client.GetCardImageSwipe(scannerOptionValue);
-
-                if (!string.IsNullOrWhiteSpace(base64Value))
-                {
-                    client.RemoveCardSwipe();
-                }
-            }
-            catch (Exception ex)
-            {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in GetImageData -->" + ex.ToString());
-            }
-
-          
-
-            return base64Value;
-        }
+        }        
 
         /// <summary>
         /// Called when [property changed].
