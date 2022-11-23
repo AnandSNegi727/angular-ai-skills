@@ -349,7 +349,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 else
                     sb.Append(string.Format("{0}", string.Empty));
 
-                if (ExpiredateIsRequired)
+                if ((ExpiredateIsRequired) || (!ExpiredateIsRequired))
                     if (!FormValidator.IsValidDateTime(txtExpiryDate.Text, lbl, "Identification Expire Date"))
                         if (Convert.ToDateTime(txtExpiryDate.Text) < DateTime.Today)
                             sb.Append(string.Format("{0}", ",ID Expired"));
