@@ -1418,6 +1418,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private string ValidatePrefered()
         {
+            var addressList = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
             var telephonesList = clientManager.GetPhone(ClientManager.AccountDetails.PlayerId, null);
             var emailsList = clientManager.GetEmail(ClientManager.AccountDetails.PlayerId, null);
             var socialsList = clientManager.GetSocial(ClientManager.AccountDetails.PlayerId, null);
@@ -1425,9 +1426,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string message = string.Empty;
             if (stkpnlAddress.IsVisible)
             {
-                var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
-                if (address.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
-                    message = ",More than 1 address cannot be preferred.";
+                var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().Where(x => x.IsValidAddress()).ToList();
+
+                if (address.Any())
+                {
+                    if (address.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
+                        message = ",More than 1 address cannot be preferred.";
+                    
+                    if ((ClientManager.EnrollmentMode != EditMode
+                                && !address.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode == EditMode
+                                && address.Count > addressList.Count
+                                && !address.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))))
+                    {
+                        message += ",1 preferred email is required.";
+                    }
+                }
             }
             if (stkpnlEmailAddress.IsVisible)
             {

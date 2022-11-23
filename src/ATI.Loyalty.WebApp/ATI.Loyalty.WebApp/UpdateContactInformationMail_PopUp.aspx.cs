@@ -20,6 +20,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System.Reflection;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Utility;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -729,6 +730,10 @@ namespace ATI.Loyalty.WebApp
                     else
                         PermanetAddress = 1;
 
+                }
+                if (objPlayerAddress.Bad)
+                {
+                    ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(objPlayerAddress.ID, GlobalConstants.ADDRESS, lstPhysicalAddress);
                 }
 
                 if (AddressID > 0)

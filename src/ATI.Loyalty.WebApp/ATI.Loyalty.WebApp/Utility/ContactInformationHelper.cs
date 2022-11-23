@@ -12,12 +12,12 @@ namespace ATI.Loyalty.WebApp.Utility
 {
     public static class ContactInformationHelper
     {
-        public static void ValidateAndUpdatePreferredContactInfo<T>(long playerTypeID, string inputType, IList<T> list)
+        public static void ValidateAndUpdatePreferredContactInfo<T>(long playerTypeID, string inputType, IList<T> savedContactInfoColleciton)
         {
             var isPreferred = false;
             if (inputType.Equals(GlobalConstants.ADDRESS, StringComparison.InvariantCultureIgnoreCase))
             {
-                List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)list;
+                List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)savedContactInfoColleciton;
                 if (lstPlayerAddressCI == null)
                 {
                     return;
@@ -38,7 +38,7 @@ namespace ATI.Loyalty.WebApp.Utility
             }
             else if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
             {
-                List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)list;
+                List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)savedContactInfoColleciton;
                 if (lstPlayerEmailCI == null)
                 {
                     return;
@@ -59,7 +59,7 @@ namespace ATI.Loyalty.WebApp.Utility
             }
             else if (inputType.Equals(GlobalConstants.PHONE, StringComparison.InvariantCultureIgnoreCase))
             {
-                List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)list;
+                List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)savedContactInfoColleciton;
                 if (lstPlayerPhoneCI == null)
                 {
                     return;
@@ -80,7 +80,7 @@ namespace ATI.Loyalty.WebApp.Utility
             }
             else if (inputType.Equals(GlobalConstants.SOCIAL, StringComparison.InvariantCultureIgnoreCase))
             {
-                List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)list;
+                List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)savedContactInfoColleciton;
                 if (lstPlayerSocialCI == null)
                 {
                     return;
@@ -101,7 +101,7 @@ namespace ATI.Loyalty.WebApp.Utility
             }
             else if (inputType.Equals(GlobalConstants.SMS, StringComparison.InvariantCultureIgnoreCase))
             {
-                List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)list;
+                List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)savedContactInfoColleciton;
                 if(lstPlayerSMSCI == null)
                 {
                     return;
