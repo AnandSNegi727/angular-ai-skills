@@ -166,10 +166,10 @@
     <value>Print Card</value>
   </data>
   <data name="PrintCardOption1" xml:space="preserve">
-    <value>Option 1: Prompt for Default # of cards to printed.</value>
+    <value>Option 1: Prompt for default # of cards to be printed.</value>
   </data>
   <data name="PrintCardOption2" xml:space="preserve">
-    <value>Option 2: Prompt for user defined # of cards to printed.</value>
+    <value>Option 2: Prompt for user defined # of cards to be printed.</value>
   </data>
   <data name="PrintCardOptionValidation" xml:space="preserve">
     <value>Please select any option for print card</value>
