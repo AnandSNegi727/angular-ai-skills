@@ -104,11 +104,8 @@
 
         function enablePreference() {
             if ($('#chkpreferred').is(':checked')) {
-                $("#chkGlobalPreference").attr("disabled", false);
                 $('label[title = Preference]').css("background", "");
             } else {
-                $("#chkGlobalPreference").attr("disabled", true);
-                $("#chkGlobalPreference").attr("checked", false);
                 $('label[title = Preference]').css("background", "#DCDCDC");
             }
         }
@@ -473,6 +470,29 @@
     <script type="text/javascript" src="Scripts/webapp-master.js"></script>
 
     <script type="text/javascript">
+
+        $('#<%= chkBadMail.ClientID %>').click(function () {
+            if ($('#<%=chkBadMail.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkpreferred.ClientID %>').prop('checked', false);
+                $('#<%=ChkOptin.ClientID %>').prop('checked', false);
+                $('#<%=chkGlobalPreference.ClientID %>').prop('checked', false);
+            }
+        });
+        $('#<%= chkpreferred.ClientID %>').click(function () {
+            if ($('#<%=chkpreferred.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkBadMail.ClientID %>').prop('checked', false);
+            }
+        });
+        $('#<%= ChkOptin.ClientID %>').click(function () {
+            if ($('#<%=ChkOptin.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkBadMail.ClientID %>').prop('checked', false);
+            }
+        });
+        $('#<%= chkGlobalPreference.ClientID %>').click(function () {
+            if ($('#<%=chkGlobalPreference.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkBadMail.ClientID %>').prop('checked', false);
+            }
+        });
 
         function Cancel() {
             parent.hideModalPopup('lgCommonModalPopup1');

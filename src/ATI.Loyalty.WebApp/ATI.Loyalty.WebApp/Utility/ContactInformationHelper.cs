@@ -1,0 +1,125 @@
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace ATI.Loyalty.WebApp.Utility
+{
+    public static class ContactInformationHelper
+    {
+        public static void ValidateAndUpdatePreferredContactInfo<T>(long playerTypeID, string inputType, IList<T> list)
+        {
+            var isPreferred = false;
+            if (inputType.Equals(GlobalConstants.ADDRESS, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)list;
+                if (lstPlayerAddressCI == null)
+                {
+                    return;
+                }
+                isPreferred = lstPlayerAddressCI != null && lstPlayerAddressCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerAddressCI.Where(x => x.ID != playerTypeID && !x.Bad)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInformationMailDefault(newPreferredInfo);
+                }
+            }
+            else if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)list;
+                if (lstPlayerEmailCI == null)
+                {
+                    return;
+                }
+                isPreferred = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
+                }
+            }
+            else if (inputType.Equals(GlobalConstants.PHONE, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)list;
+                if (lstPlayerPhoneCI == null)
+                {
+                    return;
+                }
+                isPreferred = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID && !x.BadPhone && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdatePlayerPhone(newPreferredInfo);
+                }
+            }
+            else if (inputType.Equals(GlobalConstants.SOCIAL, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)list;
+                if (lstPlayerSocialCI == null)
+                {
+                    return;
+                }
+                isPreferred = lstPlayerSocialCI != null && lstPlayerSocialCI.Any(x => x.PlayerSocialID == playerTypeID && x.Status == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID && !x.BadSocial && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
+                }
+            }
+            else if (inputType.Equals(GlobalConstants.SMS, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)list;
+                if(lstPlayerSMSCI == null)
+                {
+                    return;
+                }
+                isPreferred = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == playerTypeID && x.Status == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID && !x.BadSMS && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
+                }
+            }
+        }
+    }
+}

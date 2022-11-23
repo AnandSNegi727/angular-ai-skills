@@ -584,17 +584,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     PlayerId = ClientManager.AccountDetails.PlayerId
                                 };
 
-                                if (rdbPreferred.IsChecked == true && chkOpt.IsChecked == false)
-                                {
-                                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.OPTIN_REQUIRED;
-                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                                    return;
-                                }
-                                else
-                                {
-                                    clientmanager.UpdateContactInformationAddress(objPlayerAddress);
-                                }
-                                
+                                clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+
                             }
                         }
                         bindPlayerAddress();

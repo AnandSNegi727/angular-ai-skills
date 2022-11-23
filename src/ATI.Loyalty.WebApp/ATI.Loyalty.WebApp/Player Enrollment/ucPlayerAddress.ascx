@@ -136,6 +136,22 @@
         isChecked = true;
     });
 
+    $('#<%= chkBad.ClientID %>').click(function () {
+        if ($('#<%=chkBad.ClientID%>').prop('checked') == true) {
+                $('#<%=chkOptIn.ClientID %>').prop('checked', false);
+                $('#<%=rbtPerferred.ClientID %>').prop('checked', false);
+            }
+    });
+    $('#<%= rbtPerferred.ClientID %>').click(function () {
+        if ($('#<%=rbtPerferred.ClientID%>').prop('checked') == true) {
+                $('#<%=chkBad.ClientID %>').prop('checked', false);
+            }
+    });
+    $('#<%= chkOptIn.ClientID %>').click(function () {
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
+                $('#<%=chkBad.ClientID %>').prop('checked', false);
+            }
+    });
 
     // setting value for state
 

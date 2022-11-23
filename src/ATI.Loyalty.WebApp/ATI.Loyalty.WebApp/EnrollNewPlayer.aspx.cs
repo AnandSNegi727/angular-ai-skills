@@ -2524,6 +2524,7 @@ namespace ATI.Loyalty.WebApp
             string message = string.Empty;
             try
             {
+                var addressList = EnrollmentDAL.GetAddress(PlayerId, null);
                 var telephonesList = EnrollmentDAL.GetPhone(PlayerId, null);
                 var emailsList = EnrollmentDAL.GetEmail(PlayerId, null);
                 var socialsList = EnrollmentDAL.GetSocial(PlayerId, null);
@@ -2531,9 +2532,24 @@ namespace ATI.Loyalty.WebApp
 
                 if (pnlAddress.Visible)
                 {
-                    var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                    if (address.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 address cannot be prefered.";
+                    var addresses = pnlAddress.Controls
+                                            .OfType<ucPlayerAddress>()
+                                            .Where(x=> x.IsValidAddress())
+                                            .ToList();
+                    if (addresses.Any())
+                    {
+                        if (addresses.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 address cannot be prefered.";
+
+                        if ((string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !addresses.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && addresses.Count > addressList.Count
+                                    && !addresses.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred email is required.";
+                        }
+                    }
                 }
                 if (pnlEmail.Visible)
                 {

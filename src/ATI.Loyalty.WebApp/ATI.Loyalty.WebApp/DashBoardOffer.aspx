@@ -248,12 +248,25 @@
 
                                     </div>
                                     <div class="col-2">
-                                        <div class="input-group date datePicker" id="startDate" data-target-input="nearest">
-                                                <asp:TextBox ID="txtStartDate" placeholder="<%$Resources:VALIDFROM %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
+                                        <%--<div class="input-group date datePicker" id="startDate" data-target-input="nearest">
+                                                <asp:TextBox ID="txtStartDateO" 
+                                                    placeholder="<%$Resources:VALIDFROM %>" 
+                                                    runat="server" CssClass="form-control form-control-sm datetimepicker-input" 
+                                                    MaxLength="10" AutoPostBack="false" 
+                                                    data-target="#startDate" />
                                                 <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
-                                            </div>
+                                            </div>--%>
+                                        <div class="input-group date datepicker" id="startDate">
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle" 
+                                                            runat="server" ID="txtStartDate" AutoPostBack="true" 
+                                                            placeholder="<%$Resources:VALIDFROM %>"
+                                                            OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
+                                                        <span class="input-group-addon cal">
+                                                            <i class="fa fa-calendar p-2"></i>
+                                                        </span>
+                                                    </div>
                                     </div>
                                     <div class="col-2">
                                          <div class="input-group date datePicker" id="toDate" data-target-input="nearest">
