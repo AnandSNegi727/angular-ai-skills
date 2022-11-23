@@ -40,7 +40,7 @@
 
            
             if (string1 != string2) {
-                document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "PINs Do Not Match";
+                document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "Pins Do Not Match";
             }
             else {
                 document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "";
@@ -50,7 +50,7 @@
         $('#<%= txtEnterPIN.ClientID %>').focusout(function (e) {
             var PINText = $('#<%=txtEnterPIN.ClientID%>').val();
             if ($.trim(PINText).length < 4) {
-                document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "PINs must be 4 digit";
+                document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "The Pin must be 4 digit number.";
             }
             else if ($.trim(PINText).length == 0) {
                 document.getElementById('<%=lblErrorMsg.ClientID%>').innerText = "";

@@ -82,10 +82,10 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-9-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-53-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-60-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-1-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-12-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
@@ -382,7 +382,6 @@
     <Compile Include="AppCode\TempAddressColorConverter.cs" />
     <Compile Include="AppCode\BucketTransactionTypeToBoolConverter.cs" />
     <Compile Include="AppCode\TransactionTypeToBoolConverter.cs" />
-    <Compile Include="AppCode\ValidatePin.cs" />
     <Compile Include="AppCode\VoidButtonVisibiltyConverter.cs" />
     <Compile Include="AppCode\Win32Native.cs" />
     <Compile Include="Behaviors\EventToCommandBehavior.cs" />
