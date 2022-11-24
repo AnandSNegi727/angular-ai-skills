@@ -489,8 +489,8 @@
 		<row><td>ConfigureElasticSearch</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ConfigureElasticSearch</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Edit</td><td>154</td><td>93</td><td>211</td><td>22</td><td>3</td><td>LOGSTASH_HOSTNAME</td><td>##NEW_STRING110##</td><td>EdtLogStashPort</td><td>##NEW_STRING109##</td><td/><td/><td/><td/></row>
-		<row><td>ConfigureElasticSearch</td><td>EdtLogStashPort</td><td>Edit</td><td>154</td><td>139</td><td>211</td><td>22</td><td>3</td><td>LOGSTASH_PORT</td><td>##NEW_STRING114##</td><td>Text5</td><td>##NEW_STRING113##</td><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Edit</td><td>154</td><td>93</td><td>211</td><td>22</td><td>3</td><td>LOGSTASH_HOSTNAME</td><td>##NEW_STRING110##</td><td>LogStashPortField</td><td>##NEW_STRING109##</td><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Edit</td><td>154</td><td>139</td><td>211</td><td>22</td><td>19</td><td>LOGSTASH_PORT</td><td>##NEW_STRING114##</td><td>Text5</td><td>##NEW_STRING113##</td><td/><td/><td/><td/></row>
 		<row><td>ConfigureElasticSearch</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Text7</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ConfigureElasticSearch</td><td>Text1</td><td>Text</td><td>21</td><td>10</td><td>292</td><td>14</td><td>65539</td><td>NewProperty42</td><td>##NEW_STRING103##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>ConfigureElasticSearch</td><td>Text2</td><td>Text</td><td>23</td><td>24</td><td>292</td><td>17</td><td>65539</td><td>NewProperty43</td><td>##NEW_STRING104##</td><td/><td/><td/><td/><td/><td/></row>
@@ -938,8 +938,8 @@
 		<row><td>CertificateInstall</td><td>txtPassword</td><td>Show</td><td>(SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;") AND CERTIFICATE_OPTION=2</td></row>
 		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
-		<row><td>ConfigureElasticSearch</td><td>EdtLogStashPort</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
-		<row><td>ConfigureElasticSearch</td><td>EdtLogStashPort</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
@@ -1113,7 +1113,7 @@
 		<row><td>ConfigureElasticSearch</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Next</td><td>DoAction</td><td>ValidateLogStashRequiredFields</td><td>1</td><td>1</td></row>
-		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>1</td><td>2</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>IS_ELASTICSEARCH &lt;&gt; "1" OR (IS_ELASTICSEARCH = "1" AND LOGSTASH_PORT &lt;&gt; "" AND LOGSTASH_HOSTNAME &lt;&gt; "" AND LOGSTASH_HOSTNAME &lt;&gt; "**hostname**")</td><td>2</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>MaintenanceType</td><td>Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>SetupType</td><td>NOT Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
@@ -2576,7 +2576,7 @@ End If	</td><td/><td/></row>
 On error resume next
 
 If Session.Property("IS_ELASTICSEARCH") = "1" AND (Session.Property("LOGSTASH_PORT") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "**hostname**") Then
-	MsgBox "Logstash server Hostname and Port are mandatory when ElasticSearch is enabled.", 16, "Error"
+	MsgBox "Logstash server Hostname and Port are mandatory when Elasticsearch is enabled.", 16, "Error"
 End If
 </td><td>0</td><td>Validate LogStash Required Fields</td></row>
 		<row><td>ValidateWebSiteName</td><td>38</td><td/><td>'Script Purpose : Validate Website Name
