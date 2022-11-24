@@ -1002,7 +1002,8 @@
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>DoAction</td><td>ValidateLogStashRequiredFields</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>2</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>MaintenanceType</td><td>Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>SetupType</td><td>NOT Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
@@ -1506,6 +1507,12 @@ Else
 	Session.Property("IS_CERTI_VALID") = "False"  
     MsgBox displayMessage
 End If</td><td/><td/></row>
+		<row><td>ValidateLogStashRequiredFields</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+If Session.Property("IS_ELASTICSEARCH") = "1" AND (Session.Property("LOGSTASH_PORT") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "**hostname**") Then
+	MsgBox "Logstash server Hostname and Port are mandatory when ElasticSearch is enabled.", 16, "Error"
+End If</td><td>0</td><td>Validate LogStash Required Fields</td></row>
 		<row><td>setAllUsersProfile2K</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%ALLUSERSPROFILE]</td><td/><td/></row>
 		<row><td>setUserProfileNT</td><td>51</td><td>USERPROFILE</td><td>[%USERPROFILE]</td><td/><td/></row>
 	</table>
