@@ -20,6 +20,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System.Reflection;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Utility;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -384,18 +385,20 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString[ID])))
+                if (chkBadMail.Checked && (chkpreferred.Checked || ChkOptin.Checked || chkGlobalPreference.Checked))
                 {
-                    if (!chkpreferred.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                        return false;
-                    }
-                    else if (!ChkOptin.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerOptInRequired;
-                        return false;
-                    }
+                    lblErrorMsg.Text = $"Cannot be selected as preferred/opt-in/global preference for bad status.";
+                    return false;
+                }
+
+                var lstPhysicalAddress = (List<PlayerAddress>)Session[CIAddressList];
+
+                if (!IsEditMode()
+                    && !chkpreferred.Checked
+                    && !lstPhysicalAddress.Any(x => x.Preferred.GetValueOrDefault(false)))
+                {
+                    lblErrorMsg.Text = "1 preferred address is required.";
+                    return false;
                 }
 
                 if (chkTemporaryAddress.Checked)
@@ -691,10 +694,11 @@ namespace ATI.Loyalty.WebApp
                 int TotalAddress = Convert.ToInt32(Session["listPlayerAdd"]);
                 long AddressID = 0;
                 long PermanetAddress = 0;
+                var lstPhysicalAddress = (List<PlayerAddress>)Session[CIAddressList];
                 wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                 objPlayerAddress = FillData();
 
-                if (Convert.ToInt64(hdnPlayerMailID.Value) > 0)
+                if (IsEditMode())
                 {
                     strMsg = "updated.";
                     objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
@@ -702,7 +706,9 @@ namespace ATI.Loyalty.WebApp
                     objPlayerAddress.authorizerID = null;
 
                     if ((TotalAddress == 1 && !objPlayerAddress.IsTempAddress) || TotalAddress > 1)
+                    {
                         AddressID = UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                    }
                     else
                         PermanetAddress = 1;
                 }
@@ -724,6 +730,10 @@ namespace ATI.Loyalty.WebApp
                     else
                         PermanetAddress = 1;
 
+                }
+                if (objPlayerAddress.Bad)
+                {
+                    ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(objPlayerAddress.ID, GlobalConstants.ADDRESS, lstPhysicalAddress);
                 }
 
                 if (AddressID > 0)
@@ -775,6 +785,11 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
 
+        }
+
+        private bool IsEditMode()
+        {
+            return Convert.ToInt64(hdnPlayerMailID.Value) > 0;
         }
 
         /// <summary>
@@ -1036,27 +1051,6 @@ namespace ATI.Loyalty.WebApp
             _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
-        }
-
-
-        /// <summary>
-        /// Check whether preferred required
-        /// </summary>
-        /// <param name="playerAddressId"></param>
-        /// <returns></returns>
-        private bool IsPreferredRequired(long playerAddressId)
-        {
-            bool result = true;
-            var lstPlayerAddress = (List<PlayerAddress>)Session[CIAddressList];
-            if (lstPlayerAddress != null && lstPlayerAddress.Count > 0)
-            {
-                lstPlayerAddress = lstPlayerAddress.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerAddress.Count > 0 && (playerAddressId == 0 || lstPlayerAddress[0].ID != playerAddressId))
-                {
-                    result = false;
-                }
-            }
-            return result;
         }
 
         protected void chkTemporaryAddress_CheckedChanged(object sender, EventArgs e)

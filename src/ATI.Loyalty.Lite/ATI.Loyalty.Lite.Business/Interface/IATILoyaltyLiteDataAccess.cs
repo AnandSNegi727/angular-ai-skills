@@ -5,6 +5,7 @@ using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -437,5 +438,12 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="playerId"></param>
         /// <returns></returns>
         List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
+
+        /// <summary>
+        /// Gets the id corresponding to the passed in contact status
+        /// </summary>
+        /// <param name="contactStatus">the contact status</param>
+        /// <returns>Returns the id corresponding to the passed in contact status</returns>
+        long GetContactStatusId(ContactStatusTypeEnum contactStatus);
     }
 }

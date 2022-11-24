@@ -57,7 +57,7 @@ using reflection = System.Reflection;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Business.Utilities;
-
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -10827,6 +10827,44 @@ namespace ATI.Loyalty.Lite.Service
                 _dataAccessLayer.LogError(objErr);
             }
             return output;
+        }
+
+        /// <summary>
+        /// Gets the id corresponding to the passed in contact status
+        /// </summary>
+        /// <param name="contactStatus">the contact status</param>
+        /// <returns>Returns the id corresponding to the passed in contact status</returns>
+        [OperationBehavior]
+        public long GetContactStatusId(ContactStatusTypeEnum contactStatus)
+        {
+            long output = 0;
+            try
+            {
+                output = _dataAccessLayer.GetContactStatusId(GetValidContactStatus(contactStatus));
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                _dataAccessLayer.LogError(objErr);
+            }
+            return output;
+        }
+
+        private ContactStatusTypeEnum GetValidContactStatus(ContactStatusTypeEnum contactStatus)
+        {
+            if (contactStatus.GetDisplayShortName().IsIn(ContactStatusTypeEnum.No.GetDisplayShortName(), ContactStatusTypeEnum.NoneProvided.GetDisplayShortName()))
+            {
+                contactStatus = ContactStatusTypeEnum.RefusedNoneProvided;
+            }
+
+            return contactStatus;
         }
 
         public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)

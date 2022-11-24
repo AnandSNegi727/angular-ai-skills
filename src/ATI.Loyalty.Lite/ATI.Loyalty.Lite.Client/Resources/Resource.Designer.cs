@@ -97,6 +97,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cannot be selected as preferred/opt-in/ global preference for bad status.
+        /// </summary>
+        internal static string BAD_STATUS_CANNOT_BE_SELECTED {
+            get {
+                return ResourceManager.GetString("BAD_STATUS_CANNOT_BE_SELECTED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Comp Value required..
         /// </summary>
         internal static string COMP_VALUE_REQUIRED {

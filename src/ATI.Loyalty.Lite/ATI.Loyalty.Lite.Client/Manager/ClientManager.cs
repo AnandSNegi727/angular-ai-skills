@@ -26,6 +26,7 @@ using ATI.Loyalty.Lite.Client.Connection;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.ServiceInterface;
 using ATI.Loyalty.Lite.ScreenScraper;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -11269,6 +11270,10 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
         {
             return ATILoyaltyLiteService.GetUniversalIdFromMagneticCardSwipeNumber(cardSwipe);
+        }
+        public static long GetContactStatusId(ContactStatusTypeEnum contactStatus)
+        {
+            return ATILoyaltyLiteService.GetContactStatusId(contactStatus);
         }
     }
 

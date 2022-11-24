@@ -45,10 +45,10 @@
                             <ColumnDefinition Width="150"></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" Name="stkOptPreferred" Grid.Row="0" Grid.Column="1">
-                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" Content="Opt-In" ></CheckBox>
-                            <RadioButton Name="Preferred" Margin="10 5 5 0" HorizontalAlignment="Left" Checked="Preferred_Checked"  VerticalAlignment="Center" IsChecked="True" PreviewMouseDown="Preferred_PreviewMouseDown" GroupName="optionSet1" Content="Preferred" ></RadioButton>
+                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" Content="Opt-In" Click="ValidateBadStatusCheck"></CheckBox>
+                            <RadioButton Name="Preferred" Margin="10 5 5 0" HorizontalAlignment="Left" Checked="Preferred_Checked"  VerticalAlignment="Center" IsChecked="True" PreviewMouseDown="Preferred_PreviewMouseDown" GroupName="optionSet1" Content="Preferred" Click="ValidateBadStatusCheck"></RadioButton>
                             <RadioButton GroupName="optionSet1" x:Name="rbEmpty" Visibility="Collapsed" />
-                            <CheckBox Name="chkBad" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" Content="Bad" ></CheckBox>
+                            <CheckBox Name="chkBad" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" Content="Bad" Click="chkBad_Click"></CheckBox>
                         </StackPanel>
                         <Label x:Name="lblhidnvalue" Visibility="Hidden"></Label>
                         <Label x:Name="labelDelete" Grid.Row="0" Grid.Column="3" FontSize="10px" FontWeight="Bold" Height="22" Width="80" Content="Delete" Visibility="Collapsed" HorizontalAlignment="Left" MouseLeftButtonDown="labelDelete_MouseLeftButtonDown" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="Black" Foreground="White"  HorizontalContentAlignment="Center"  />

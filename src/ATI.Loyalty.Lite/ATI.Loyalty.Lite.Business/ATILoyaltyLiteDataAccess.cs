@@ -41,6 +41,7 @@ using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -19475,6 +19476,36 @@ namespace ATI.Loyalty.Lite.Business
             return lstPlayerCardSeeds;
         }
 
-        
+        /// <summary>
+        /// Gets the id corresponding to the passed in contact status
+        /// </summary>
+        /// <param name="contactStatus">the contact status</param>
+        /// <returns>Returns the id corresponding to the passed in contact status</returns>
+        public long GetContactStatusId(ContactStatusTypeEnum contactStatus)
+        {
+            long result = 0;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            var dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_GetContactStatusId");
+            db.AddInParameter(dbCommand, "@contactStatus", DbType.String, contactStatus.GetDisplayShortName());
+            try
+            {
+                result = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+                return result;
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+
+            return result;
+        }
+
     }
 }

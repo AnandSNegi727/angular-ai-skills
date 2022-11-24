@@ -129,6 +129,9 @@
   <data name="BDayCombinationPinValidationMsg" xml:space="preserve">
     <value>Pin cannot be a combination of month or day or year of player's Birth-date.</value>
   </data>
+  <data name="BAD_STATUS_CANNOT_BE_SELECTED" xml:space="preserve">
+    <value>Cannot be selected as preferred/opt-in/ global preference for bad status</value>
+  </data>
   <data name="COMP_VALUE_REQUIRED" xml:space="preserve">
     <value>Comp Value required.</value>
   </data>

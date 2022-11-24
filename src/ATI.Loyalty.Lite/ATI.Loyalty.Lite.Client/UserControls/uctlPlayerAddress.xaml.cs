@@ -336,6 +336,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                     }
                 }
+                if (chkBad.IsChecked.GetValueOrDefault(false) && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for Bad status."));
+                }
             }
             return sb.ToString();
         }
@@ -862,6 +866,30 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                     home1.txtBox_LostFocus(null,null);
             }
+        }
+
+        private void chkBad_Click(object sender, RoutedEventArgs e)
+        {
+            chkOptin.IsChecked = Preferred.IsChecked = !chkBad.IsChecked;
+        }
+
+        private void ValidateBadStatusCheck(object sender, RoutedEventArgs e)
+        {
+            chkBad.IsChecked = !(chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false));
+        }
+
+        public bool IsValidAddress()
+        {
+            return !Convert.ToString(TypeComboBox.SelectedValue).IsIn("-1","0")
+                || !string.IsNullOrEmpty(txtAddressLine1.Text)
+                || !string.IsNullOrEmpty(txtAddressLine2.Text)
+                || !string.IsNullOrEmpty(txtCity.Text)
+                || !Convert.ToString(CountryComboBox.SelectedValue).IsIn("-1", "0")
+                || !Convert.ToString(ComboState.SelectedValue).IsIn("-1", "0")
+                || !string.IsNullOrEmpty(txtZip.Text)
+                || !string.IsNullOrEmpty(txtZipPlusFour.Text)
+                || !string.IsNullOrEmpty(txtDOBDate.Text)
+                || !string.IsNullOrEmpty(txtExpiryDate.Text);
         }
     }
 }
