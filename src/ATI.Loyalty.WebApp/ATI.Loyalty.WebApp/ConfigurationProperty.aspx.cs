@@ -224,7 +224,16 @@ namespace ATI.Loyalty.WebApp
                     //Display the parent property
                     lblParentProperty.Visible = !lblParentProperty.Visible;
                     dropDownListParentProperty.Visible = !dropDownListParentProperty.Visible;
-                    dropDownListParentProperty.SelectedValue = dsProperty.Tables[0].Rows[0]["ParentPropertyID"].ToString();
+                    try
+                    {
+                        if (dsProperty != null && dsProperty.Tables.Count > 0 && dsProperty.Tables[0].Rows.Count > 0 && dsProperty.Tables[0].Rows[0]["ParentPropertyID"] != null)
+                            dropDownListParentProperty.SelectedValue = dsProperty.Tables[0].Rows[0]["ParentPropertyID"].ToString();
+                    }
+                    catch(Exception ex)
+                    {                        
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                    }
+                    
                     dropDownListParentProperty.Enabled = false;
                 }
                 else
@@ -823,7 +832,7 @@ namespace ATI.Loyalty.WebApp
                             String.Empty, chkActive.Checked.ToString(), DateTime.Now, objSessionInfo.LoginName,
                             chkDaylightSavingEnabled.Checked, chkCompOnDAP.Checked, chkCompXchEnabled.Checked, txtCompXchLevel.Text, chkCompXchContributeForeign.Checked,
                             txtZip.Text, null, chkDiscComp.Checked, txtPropCode.Text, txtCorpProp.Text, txtCorpPropMsg.Text, null,
-                            chkChildProperty.Checked, Convert.ToInt64(dropDownListParentProperty.SelectedValue), txtboxOasisCasinoCode.Text,
+                            chkChildProperty.Checked, chkChildProperty.Checked ? Convert.ToInt64(dropDownListParentProperty.SelectedValue) : -1, txtboxOasisCasinoCode.Text,
                             promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked, out errorMessage);
                     if (result)
                     {
