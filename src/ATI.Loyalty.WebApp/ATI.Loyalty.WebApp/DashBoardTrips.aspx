@@ -186,7 +186,7 @@
                                 <div class="col col-md">
                                     <table class="table table-head-fixed text-nowrap" id="tbl-buckets">
                                         <tbody class="tr-height">
-                                            <% if (_tripCardDetails != null)
+                                            <% if (_tripCardDetails != null && _tripCardDetails.Count > 0 )
                                                 {%>
                                             <tr>
                                                 <td class="nv-link"><%= Localize("TotalTrips")%></td>

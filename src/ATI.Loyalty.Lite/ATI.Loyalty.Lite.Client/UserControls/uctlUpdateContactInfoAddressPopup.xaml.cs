@@ -135,7 +135,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     _address.UpdatedDate = Convert.ToDateTime(DateTime.Now);
                     clientManager.UpdateContactInformationAddress(_address);
                 }
-
+                if (_address.BadAddress)
+                {
+                    List<PlayerAddress> objPlayerAddress = clientManager.getPlayerAddress(ClientManager.AccountDetails.UniversalId).Where(p => !p.BadAddress).ToList();
+                    ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(_address.ID, GlobalConstants.ADDRESS, objPlayerAddress, clientManager);
+                }
                 var properties = new List<propertyIdDet>();
                 properties.Add(new propertyIdDet { PropertyID = ClientManager.PropertyID });
                 clientManager.SyncPlayerAfterUpdate(ClientManager.AccountDetails.PlayerId, ClientManager.AccountDetails.UniversalId, "", App.UserName, 0, true, true, true, true, false, true, true);
@@ -235,6 +239,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             var lbl = new Label();
             bool retVal = true;
+            var lstObjPlayerInfo = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
             if (AddressTypeComboBox.SelectedIndex == -1)
             {
                 MessageBox.Show("Address Type required");
@@ -314,18 +319,20 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
             }
-            if (IsPreferredRequired(_address.ID))
+
+            if (chkBad.IsChecked.GetValueOrDefault(false) && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false) || chkGlobalPreference.IsChecked.GetValueOrDefault(false)))
             {
-                if (!Convert.ToBoolean(chkPreferred.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
-                    retVal = false;
-                }
-                else if (!Convert.ToBoolean(chkOptin.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerOptInRequired);
-                    retVal = false;
-                }
+                var msg = Client.Resources.Resource.BAD_STATUS_CANNOT_BE_SELECTED;
+                MessageBox.Show(msg);
+                retVal = false;
+            }
+
+            if (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                && !Convert.ToBoolean(chkPreferred.IsChecked)
+                && !lstObjPlayerInfo.Any(x => x.Preferred && x.ID != _address.ID))
+            {
+                MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
+                retVal = false;
             }
 
             if (Convert.ToBoolean(chkGlobalPreference.IsChecked))
@@ -338,8 +345,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             if (chkTempAddress.IsChecked == true)
             {
-                List<PlayerAddress> lstObjPlayerInfo = new List<PlayerAddress>();
-                lstObjPlayerInfo = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
                 lstObjPlayerInfo = lstObjPlayerInfo.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue).ToList();
                 if ((lstObjPlayerInfo.Count == 0))//|| (lstObjPlayerInfo.Count == 1))
                 {
@@ -443,26 +448,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
-
-
-        /// <summary>
-        /// Check whether preferred required
-        /// </summary>
-        /// <param name="playerAddressId"></param>
-        /// <returns></returns>
-        private bool IsPreferredRequired(long playerAddressId)
+        private void chkBad_Click(object sender, RoutedEventArgs e)
         {
-            bool result = true;
-            List<PlayerAddress> lstPlayerAddress = clientManager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
-            if (lstPlayerAddress != null && lstPlayerAddress.Count > 0)
-            {
-                lstPlayerAddress = lstPlayerAddress.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerAddress.Count > 0 && (playerAddressId == 0 || lstPlayerAddress[0].ID != playerAddressId))
-                {
-                    result = false;
-                }
-            }
-            return result;
+            chkOptin.IsChecked = chkGlobalPreference.IsChecked = chkPreferred.IsChecked = !chkBad.IsChecked;
+        }
+
+        private void ValidateBadStatusCheck(object sender, RoutedEventArgs e)
+        {
+            chkBad.IsChecked = !(chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false) || chkGlobalPreference.IsChecked.GetValueOrDefault(false));
         }
     }
 }

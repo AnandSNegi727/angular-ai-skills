@@ -41,6 +41,7 @@ using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -7933,28 +7934,32 @@ namespace ATI.Loyalty.Lite.Business
             List<BucketAwardBlackoutDetail> bucketBlackoutList = new List<BucketAwardBlackoutDetail>();
             try
             {
-                HALo.SideCar.Business.SideCarTableAdapters.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter awardBlackoutAdapter = new UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter();
-                SideCar.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdDataTable awardBlackoutDataTable = new SideCar.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdDataTable();
-                awardBlackoutAdapter.Fill(awardBlackoutDataTable, BucketAwardTypeId, PlayerID);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = null;
 
-                if (awardBlackoutDataTable != null && awardBlackoutDataTable.Rows.Count > 0)
+                dbCommand = db.GetStoredProcCommand("dbo.UC_X_BucketAwardExclusion_GetByBucketAwardTypeId");
+                if (BucketAwardTypeId != null)
+                    db.AddInParameter(dbCommand, "@BucketAwardTypeId", DbType.Int64, BucketAwardTypeId);
+                if (PlayerID != 0)
+                    db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
+
+                using (var dataSet = db.ExecuteDataSet(dbCommand))
                 {
-                    BucketAwardBlackoutDetail objBucketAwardBlackout = null;
-                    foreach (var awardBlackout in awardBlackoutDataTable)
+                    if (dataSet.HasData())
                     {
-                        objBucketAwardBlackout = new BucketAwardBlackoutDetail();
-                        objBucketAwardBlackout.Name = awardBlackout.BlackOutName;
+                        foreach (DataRow drow in dataSet.Tables[0].Rows)
+                        {
+                            BucketAwardBlackoutDetail bucketAwardBlackoutDetail = new BucketAwardBlackoutDetail();
+                            bucketAwardBlackoutDetail.Name = SafeDataUtil.SafeString(drow["BlackOutName"]);
+                            bucketAwardBlackoutDetail.StartDate = SafeDataUtil.SafeDateTime(drow["StartDate"]);
+                            bucketAwardBlackoutDetail.EndDate = SafeDataUtil.SafeDateTime(drow["EndDate"]);
+                            bucketAwardBlackoutDetail.DateRange = SafeDataUtil.SafeString(drow["DateRange"]);
+                            bucketAwardBlackoutDetail.Type = SafeDataUtil.SafeString(drow["Type"]);
+                            bucketAwardBlackoutDetail.Description = SafeDataUtil.SafeString(drow["Description"]);
+                            bucketBlackoutList.Add(bucketAwardBlackoutDetail);
 
-                        if (!awardBlackout.IsStartDateNull())
-                            objBucketAwardBlackout.StartDate = awardBlackout.StartDate;
-
-                        if (!awardBlackout.IsEndDateNull())
-                            objBucketAwardBlackout.EndDate = awardBlackout.EndDate;
-
-                        objBucketAwardBlackout.DateRange = awardBlackout.DateRange;
-                        objBucketAwardBlackout.Type = awardBlackout.Type;
-                        objBucketAwardBlackout.Description = awardBlackout.Description;
-                        bucketBlackoutList.Add(objBucketAwardBlackout);
+                        }
                     }
                 }
             }
@@ -19471,6 +19476,36 @@ namespace ATI.Loyalty.Lite.Business
             return lstPlayerCardSeeds;
         }
 
-        
+        /// <summary>
+        /// Gets the id corresponding to the passed in contact status
+        /// </summary>
+        /// <param name="contactStatus">the contact status</param>
+        /// <returns>Returns the id corresponding to the passed in contact status</returns>
+        public long GetContactStatusId(ContactStatusTypeEnum contactStatus)
+        {
+            long result = 0;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            var dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_GetContactStatusId");
+            db.AddInParameter(dbCommand, "@contactStatus", DbType.String, contactStatus.GetDisplayShortName());
+            try
+            {
+                result = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+                return result;
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+
+            return result;
+        }
+
     }
 }

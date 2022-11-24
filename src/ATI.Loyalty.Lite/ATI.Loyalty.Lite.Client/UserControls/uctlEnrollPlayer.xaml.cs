@@ -1418,6 +1418,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private string ValidatePrefered()
         {
+            var addressList = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
             var telephonesList = clientManager.GetPhone(ClientManager.AccountDetails.PlayerId, null);
             var emailsList = clientManager.GetEmail(ClientManager.AccountDetails.PlayerId, null);
             var socialsList = clientManager.GetSocial(ClientManager.AccountDetails.PlayerId, null);
@@ -1425,9 +1426,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string message = string.Empty;
             if (stkpnlAddress.IsVisible)
             {
-                var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
-                if (address.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
-                    message = ",More than 1 address cannot be preferred.";
+                var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().Where(x => x.IsValidAddress()).ToList();
+
+                if (address.Any())
+                {
+                    if (address.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
+                        message = ",More than 1 address cannot be preferred.";
+                    
+                    if ((ClientManager.EnrollmentMode != EditMode
+                                && !address.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
+                        || (ClientManager.EnrollmentMode == EditMode
+                                && address.Count > addressList.Count
+                                && !address.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))))
+                    {
+                        message += ",1 preferred email is required.";
+                    }
+                }
             }
             if (stkpnlEmailAddress.IsVisible)
             {
@@ -3054,6 +3068,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void BtnCaptureIDImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
+            System.Diagnostics.Process proc = new System.Diagnostics.Process();
+            proc.EnableRaisingEvents = false;
+            proc.StartInfo.CreateNoWindow = true;
+            proc.StartInfo.UseShellExecute = false;
+            proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetLoyaltyConnectionString() + "] [" + ScandataKey + "] [SS]";
+            proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
+            if (!File.Exists(proc.StartInfo.FileName))
+            {
+                proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath64BitKey] ?? string.Empty;
+                if (!File.Exists(proc.StartInfo.FileName))
+                {
+                    ResetClearRescanBtAndPopup();
+                    MessageBox.Show("Loyalty Assist not installed.");
+                    return;
+                }
+            }
+            proc.Start();
             BitmapImage bmp = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
             PlayerImage.Source = bmp;
             ImagePopup.Visibility = Visibility.Visible;

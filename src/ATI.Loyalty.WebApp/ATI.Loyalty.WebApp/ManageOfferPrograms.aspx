@@ -51,7 +51,7 @@
                                 <div class="card-header">
                                     <h3 class="card-title">Program Type Details</h3>
                                     <div class="card-tools">
-                                        <asp:LinkButton ID="btnAddType" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Offer Type" OnClick="btnAddType_Click">
+                                        <asp:LinkButton ID="btnAddType" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Program Type" OnClick="btnAddType_Click">
                                             <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
                                     </div>

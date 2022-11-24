@@ -70,12 +70,12 @@
                                 <DatePicker x:Name="txtToDate" Height="25" Width="103" Margin="4 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Grid.Row="11" Grid.Column="1">
-                                <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold"></CheckBox>
-                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold"></CheckBox>
-                                <CheckBox Name="chkGlobalPreference" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="GlobalPreference" FontWeight="Bold"></CheckBox>
+                                <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold" Click="ValidateBadStatusCheck"></CheckBox>
+                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold" Click="ValidateBadStatusCheck"></CheckBox>
+                                <CheckBox Name="chkGlobalPreference" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="GlobalPreference" FontWeight="Bold" Click="ValidateBadStatusCheck"></CheckBox>
                                 
                             </StackPanel>
-                            <CheckBox Name="chkBad" Margin="10 5 5 0" HorizontalAlignment="Left" Grid.Row="12" Grid.Column="1" VerticalAlignment="Center" Content="Bad" FontWeight="Bold"></CheckBox>
+                            <CheckBox Name="chkBad" Margin="10 5 5 0" HorizontalAlignment="Left" Grid.Row="12" Grid.Column="1" VerticalAlignment="Center" Content="Bad" FontWeight="Bold" Click="chkBad_Click"></CheckBox>
                             <Label Name="labelMessage" Grid.Row="1" Grid.ColumnSpan="2" Grid.Column="1" Margin="6,0,0,0" Visibility="Collapsed" Content="Address"  HorizontalAlignment="Left" Foreground="DimGray" FontWeight="Bold" VerticalAlignment="Center"></Label>
                         </Grid>
                     </StackPanel>

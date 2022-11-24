@@ -42,6 +42,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlAddressType; } }
         public TextBox AddressLine1 { get { return txtAddressLine1; } }
+        public TextBox AddressLine2 { get { return txtAddressLine2; } }
+        public TextBox City { get { return txtCity; } }
+        public DropDownList Country { get { return ddlCountry; } }
+        public DropDownList State { get { return ddlState; } }
+        public TextBox ZipCode { get { return txtZipPostalCode; } }
+        public TextBox ZipPlusFour { get { return txtZipPlusFour; } }
+
         GroupPermissionInfo _objGroupPermission;
         IExclusionManager _exclusionManager;
         long _propertyId = 0;
@@ -404,6 +411,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
                 // }
 
+                if (chkBad.Checked && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for Bad status."));
+                    chkBad.CssClass += $" {Validation_Error}";
+                }
+
                 if (enroll.OtherCriterias.EnableTempAddress == true && FormValidator.IsRequired(txtFromDate, lbl, "From Date") == false && FormValidator.IsValidDateTime(txtFromDate.Text, lbl, "From Date") == false && FormValidator.IsRequired(txtToDate, lbl, "To Date") == false && FormValidator.IsValidDateTime(txtToDate.Text, lbl, "To Date") == false)
                 {
                     if (chkTemporaryAddress.Checked)
@@ -747,6 +760,19 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }               
                 enroll.CheckDuplicateCriteria(false,txtCity.Text,ddlState.SelectedValue,"Preferred");
             }
+        }
+
+        public bool IsValidAddress()
+        {
+            return !DropDownType.SelectedValue.IsIn("-1")  
+                || !string.IsNullOrEmpty(AddressLine1.Text)
+                || !string.IsNullOrEmpty(AddressLine2.Text)
+                || !string.IsNullOrEmpty(City.Text)
+                || !Country.SelectedValue.IsIn("-1")
+                || !string.IsNullOrEmpty(ZipCode.Text)
+                || !string.IsNullOrEmpty(ZipPlusFour.Text)
+                || !string.IsNullOrEmpty(FromDate.Text)
+                || !string.IsNullOrEmpty(ToDate.Text);
         }
     }
 }

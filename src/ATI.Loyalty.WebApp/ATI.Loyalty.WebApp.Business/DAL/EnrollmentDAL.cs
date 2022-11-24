@@ -18,6 +18,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
 using System.Linq;
 using System.Transactions;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -937,6 +938,7 @@ namespace ATI.Loyalty.WebApp.Business
 
             return lstObjPlayerInfo;
         }
+
         private static List<PlayerAddress> ReadAddress(IDataReader dataReader)
         {
             var lstPlayerAddressInfo = new List<PlayerAddress>();
@@ -2012,6 +2014,37 @@ namespace ATI.Loyalty.WebApp.Business
             }
 
             return ds;
+        }
+
+        public static long GetContactStatusId(ContactStatusTypeEnum contactStatus)
+        {
+            long result = 0;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            var dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_GetContactStatusId");
+            var value = GetValidContactStatus(contactStatus).GetDisplayShortName();
+            db.AddInParameter(dbCommand, "@contactStatus", DbType.String, value);
+            try
+            {
+                result = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+                return result;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("USP_UC_X_GetContactStatusId", "EnrollmentDAL", ex.Message);
+            }
+
+            return result;
+        }
+
+        private static ContactStatusTypeEnum GetValidContactStatus(ContactStatusTypeEnum contactStatus)
+        {
+            if (contactStatus.GetDisplayShortName().IsIn(ContactStatusTypeEnum.No.GetDisplayShortName(), ContactStatusTypeEnum.NoneProvided.GetDisplayShortName()))
+            {
+                contactStatus = ContactStatusTypeEnum.RefusedNoneProvided;
+            }
+
+            return contactStatus;
         }
     }
 }
