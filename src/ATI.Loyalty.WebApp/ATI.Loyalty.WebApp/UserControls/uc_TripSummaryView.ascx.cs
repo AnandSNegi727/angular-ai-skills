@@ -39,6 +39,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string ZERO_TIME_SPAN = "00:00:00";
         private const int PROPERTY_CODE_COUNT_TO_SHOW = 4;
         private const string EliminateString = "s";
+        private const int Fixed_Rows_Count = 3;
 
         private GroupPermissionInfo groupPermission = null;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
@@ -956,6 +957,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     $"{distinctTrips.Count}";
                             }
                         }
+                    }
+                    if(playerTripsDT.Rows.Count <= Fixed_Rows_Count)
+                    {
+                        // If there is only fixed rows
+                        // we will show the error message
+                        playerTripsDT = new DataTable();
                     }
                 }
                 else
