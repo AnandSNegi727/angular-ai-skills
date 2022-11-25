@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
+using System.Threading;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Business.System.Common;
@@ -13,6 +16,7 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
+using BUSINESS.SyncPlayer;
 using Entity;
 
 namespace ATI.Loyalty.WebApp
@@ -184,6 +188,7 @@ namespace ATI.Loyalty.WebApp
         /// PennUnivDB DB
         /// </summary>
         private PennUnivDBDB db = new PennUnivDBDB(GlobalConstants.LOYALTYCONNSTRING);
+        static SessionInfo objSessionInfo = new SessionInfo();
 
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -207,7 +212,7 @@ namespace ATI.Loyalty.WebApp
                         hdnIsReIssueCardPermitted.Value = Convert.ToString(_objGroupPermission.REISSUECARD);
                         StringBuilder sbPropPlay = (StringBuilder)Session[LOGINPROPERTIES];
                         playerID = Convert.ToInt64(Session[PLAYER_ID]);
-                        SessionInfo objSessionInfo = (SessionInfo)Session[USERSESSIONDATA];
+                        objSessionInfo = (SessionInfo)Session[USERSESSIONDATA];
                         IsReIssue = (Request.QueryString.AllKeys.Contains(ACTION) && Request.QueryString[ACTION] == REISSUECARD) ? true : false;
                         hdnIsReIssue.Value = IsReIssue.ToString();
                         if (ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, PLAYERCARDPRINTING))
@@ -406,6 +411,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             var playerBLL = new PlayerBLL();
                             playerBLL.GenerateNewOCR(playerID);
+                            SyncPlayerAfterUpdate(playerID, str_UniversalPlayerID);
                         }
                     }
 
@@ -423,6 +429,34 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(BTNOFCARD, SELECTPRINTCARDPOPUP, ex.Message);
+            }
+        }
+
+        private void SyncPlayerAfterUpdate(long playerID, string universalPlayerID)
+        {
+            try
+            {
+                long loginUserId;
+                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                long.TryParse(loginId, out loginUserId);
+                new Thread(() =>
+                {
+                    try
+                    {
+                        //Sending 0 propertyID so that it can send the request to own CMS as well
+                        SyncPlayerData syncPlayer = new SyncPlayerData(playerID, universalPlayerID, "", objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                        syncPlayer.SyncPlayer(loginUserId);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                    }
+                }
+                ).Start();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
     }
