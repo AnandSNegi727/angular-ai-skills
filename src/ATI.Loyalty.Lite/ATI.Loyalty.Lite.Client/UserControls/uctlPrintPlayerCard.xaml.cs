@@ -182,6 +182,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (ReIssue == "R" || (ActiveCardCount == 0 && string.IsNullOrEmpty(playerOCR)))
                 {
                     _clientManager.GenerateNewOCR(ClientManager.AccountDetails.PlayerId);
+                    _clientManager.SyncPlayerAfterUpdate(ClientManager.AccountDetails.PlayerId, ClientManager.AccountDetails.UniversalId, "", App.UserName, 0, true, true, true, true, false, true, true);
                 }
             }
             Application.Current.Dispatcher.BeginInvoke(
