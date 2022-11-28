@@ -398,6 +398,7 @@ namespace ATI.Loyalty.WebApp
             {
                 localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session["TimeZone"].ToString());
             }
+
             foreach (var playerNonComp in lstPLayerNonComp)
             {
                 playerNonComp.Amount = Convert.ToDecimal(GetFormattedAmount(null, playerNonComp.Amount, playerNonComp.DataPrecision));
@@ -411,10 +412,14 @@ namespace ATI.Loyalty.WebApp
                     playerNonComp.TransactionDateTime = playerNonComp.TransactionDTO.UtcDateTime.ToLocalTime();
                 }
 
-                if (playerNonComp.Status.Equals(TransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                if (!skipDataCall)
                 {
-                    playerNonComp.Amount = playerNonComp.Amount * -1;
-                    playerNonComp.Value = playerNonComp.Value * -1;
+                    if (playerNonComp.Status.Equals(TransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        playerNonComp.Amount = playerNonComp.Amount * -1;
+                        playerNonComp.Value = playerNonComp.Value * -1;
+                    }
+
                 }
 
                 ModifyTransactionInformation(playerNonComp);
