@@ -599,7 +599,7 @@ namespace ATI.Loyalty.WebApp
             {
                 List<TripsModelsRef.PropertyGroups> propertiesIncluded = new List<PropertyGroups>();
                 List<TripsModelsRef.PropertyGroups> propertiesNotIncluded = new List<PropertyGroups>();
-                List<TripsModelsRef.PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
+                List<TripsModelsRef.PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true, false)?.Where(x => x.Active).ToList();
 
                 propertiesNotIncluded.AddRange(propertyGroups.Where(p => p.Active));
 
