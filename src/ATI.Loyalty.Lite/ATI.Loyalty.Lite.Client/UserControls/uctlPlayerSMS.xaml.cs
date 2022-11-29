@@ -451,7 +451,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             break;
                         default:
                             {
-                                chkOptin.IsChecked = chkOptin.IsChecked;
                             }
                             break;
                     }
