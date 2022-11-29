@@ -46,7 +46,7 @@ namespace HA.HALo.Lounge.Client
             AddHandler(Keyboard.KeyDownEvent, (KeyEventHandler)HandleKeyDownEvent);
             tmr = new System.Windows.Threading.DispatcherTimer();
             tmr.Tick += new EventHandler(Tmr_Tick);
-            tmr.Interval = new TimeSpan(0, 0, 2);
+            tmr.Interval = new TimeSpan(0, 0, 5);
             tmr.Start();
             ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
             _cardServiceClient = factory.CreateChannel();
