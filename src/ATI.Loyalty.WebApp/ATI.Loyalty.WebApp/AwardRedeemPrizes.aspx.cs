@@ -1045,7 +1045,10 @@ namespace ATI.Loyalty.WebApp
                     if (Session[DEFAULT_PROPERTY] != null)
                     {
                         long propertyID = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
-                        redemptionDate = _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyID);
+                        if(propertyID > 0)
+                        {
+                            redemptionDate = _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyID);
+                        }                           
                     }                    
                 }
             }
