@@ -302,10 +302,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             chkOptin.IsChecked = false;
                         }
                         break;
-                    default:
-                        {
-                        }
-                        break;
                 }
             }
             chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
