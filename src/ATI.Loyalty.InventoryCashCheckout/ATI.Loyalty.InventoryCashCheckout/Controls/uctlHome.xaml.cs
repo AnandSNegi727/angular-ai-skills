@@ -197,14 +197,14 @@ namespace GiftPointsRedemptionClient.Controls
                         {
                             txtUniversalPlayerId.Text = string.Empty;
                             txtPlayerPIN.Password = String.Empty;
-                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+                            App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                         }
                     }
                     else
                     {
                         txtUniversalPlayerId.Text = string.Empty;
                         txtPlayerPIN.Password = String.Empty;
-                        App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+                        App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                     }
                 }
             }
@@ -219,7 +219,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 txtUniversalPlayerId.Text = string.Empty;
                 txtPlayerPIN.Password = String.Empty;
-                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+                App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
             }
         }
 
@@ -564,7 +564,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 txtUniversalPlayerId.Text = string.Empty;
                 txtPlayerPIN.Password = String.Empty;
-                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+                App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
             }
             else
             {
