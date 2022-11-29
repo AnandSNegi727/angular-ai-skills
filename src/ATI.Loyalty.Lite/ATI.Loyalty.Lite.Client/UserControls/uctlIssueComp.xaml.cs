@@ -1336,7 +1336,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             // <bucketviewId, consumptionorder>
             Dictionary<int, int> negativeAllowedBuckets = new Dictionary<int, int>();
             // <negativebalance, consumptionorder>
-            Dictionary<decimal, int> bucketNegativeLimits = new Dictionary<decimal, int>();
+            Dictionary<int, decimal> bucketNegativeLimits = new Dictionary<int, decimal>();
 
             var selectedBucketInfo = selectedBcuketView?.BucketInfo.ToList();
             try
@@ -1360,11 +1360,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var bucketLimit = ClientManager.AllBucketLimits?.SelectMany(w => w.BucketLimit?.Where(k => k.BucketId.Equals(bucketId.Key))?.Select(s => s))?.FirstOrDefault();
                             bucketMaxNegativeBalance = (bucketLimit != null) ? bucketLimit.MaxNegativeBalance : 0;
-                            bucketNegativeLimits.Add(bucketMaxNegativeBalance, bucketId.Value);
+                            bucketNegativeLimits.Add(bucketId.Value, bucketMaxNegativeBalance);
                         }
 
                     }
-                    maxNegativeAmount = bucketNegativeLimits.OrderByDescending(x => x.Value).FirstOrDefault().Key;
+                    maxNegativeAmount = bucketNegativeLimits.OrderByDescending(x => x.Key).FirstOrDefault().Key;
                 }
 
             }
