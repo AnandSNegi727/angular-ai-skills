@@ -176,6 +176,7 @@ namespace GiftPointsRedemptionClient.Controls
         private void HandleCardSwipe(CardTrackParsedEventArgs e)
         {
             DisableErrFlashTimer();
+            string invalidCardmsg= GlobalConstants.Invalid_CardSwipe_Error_Msg.ToUpper();
             CardButtonSwipeEnabled = false;
             if (CardSwipeConfig.TrackNumber == 1)
             {
@@ -197,14 +198,14 @@ namespace GiftPointsRedemptionClient.Controls
                         {
                             txtUniversalPlayerId.Text = string.Empty;
                             txtPlayerPIN.Password = String.Empty;
-                            App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                            App.ObjAwardPurchasesDetail.ErrorMessage = invalidCardmsg;
                         }
                     }
                     else
                     {
                         txtUniversalPlayerId.Text = string.Empty;
                         txtPlayerPIN.Password = String.Empty;
-                        App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                        App.ObjAwardPurchasesDetail.ErrorMessage = invalidCardmsg;
                     }
                 }
             }
@@ -219,7 +220,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 txtUniversalPlayerId.Text = string.Empty;
                 txtPlayerPIN.Password = String.Empty;
-                App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                App.ObjAwardPurchasesDetail.ErrorMessage = invalidCardmsg;
             }
         }
 
@@ -564,7 +565,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 txtUniversalPlayerId.Text = string.Empty;
                 txtPlayerPIN.Password = String.Empty;
-                App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg.ToUpper();
             }
             else
             {
