@@ -46,7 +46,7 @@ namespace HA.HALo.Lounge.Client
             AddHandler(Keyboard.KeyDownEvent, (KeyEventHandler)HandleKeyDownEvent);
             tmr = new System.Windows.Threading.DispatcherTimer();
             tmr.Tick += new EventHandler(Tmr_Tick);
-            tmr.Interval = new TimeSpan(0, 0, 5);
+            tmr.Interval = new TimeSpan(0, 0, 2);
             tmr.Start();
             ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
             _cardServiceClient = factory.CreateChannel();
@@ -127,7 +127,7 @@ namespace HA.HALo.Lounge.Client
                     else
                     {
                         txtPlayerID.Text = string.Empty;
-                        dBox.Message = Constants.SWIPE_ERROR;
+                        dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                         dBox.Visibility = System.Windows.Visibility.Visible;
                     }
                 }
@@ -149,7 +149,7 @@ namespace HA.HALo.Lounge.Client
                     else
                     {
                         txtPlayerID.Text = string.Empty;
-                        dBox.Message = Constants.SWIPE_ERROR;
+                        dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                         dBox.Visibility = System.Windows.Visibility.Visible;
                     }
                 }
@@ -546,7 +546,7 @@ namespace HA.HALo.Lounge.Client
                             if (string.IsNullOrWhiteSpace(universalID))
                             {
                                 txtPlayerID.Text = string.Empty;
-                                dBox.Message = Constants.SWIPE_ERROR;
+                                dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                                 dBox.Visibility = System.Windows.Visibility.Visible;
                             }
                             else

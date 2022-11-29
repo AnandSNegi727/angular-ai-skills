@@ -3,6 +3,7 @@ using ATI.Loyalty.Common.CardReader.Factory;
 using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
 using HA.HALo.Lounge.Client.Model;
 using HA.HALo.Lounge.Client.ViewModel;
@@ -116,7 +117,7 @@ namespace HA.HALo.Lounge.Client
                     }
                     else
                     {
-                        if (OnShowMessage != null) OnShowMessage(Constants.SWIPE_ERROR, false);
+                        if (OnShowMessage != null) OnShowMessage(GlobalConstants.Invalid_CardSwipe_Error_Msg, false);
                     }
                 }
             }
@@ -139,7 +140,7 @@ namespace HA.HALo.Lounge.Client
                     }
                     else
                     {
-                        if (OnShowMessage != null) OnShowMessage(Constants.SWIPE_ERROR, false);
+                        if (OnShowMessage != null) OnShowMessage(GlobalConstants.Invalid_CardSwipe_Error_Msg, false);
                     }
                 }
             }
@@ -519,7 +520,7 @@ namespace HA.HALo.Lounge.Client
 
                             if (string.IsNullOrWhiteSpace(universalID))
                             {
-                                if (OnShowMessage != null) OnShowMessage(Constants.SWIPE_ERROR, false);
+                                if (OnShowMessage != null) OnShowMessage(GlobalConstants.Invalid_CardSwipe_Error_Msg, false);
                             }
                             else
                             {
