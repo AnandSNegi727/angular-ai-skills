@@ -148,9 +148,9 @@ namespace ATI.Loyalty.WebApp
                                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                                     {
                                         dsBadPinTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-                                        if(dsBadPinTransaction != null && dsBadPinTransaction.Tables.Count >0)
+                                        if (dsBadPinTransaction != null && dsBadPinTransaction.Tables.Count > 0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(dsBadPinTransaction,string.Empty, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsBadPinTransaction, string.Empty, loginUserId);
                                         }
                                     }
                                 }
@@ -197,7 +197,7 @@ namespace ATI.Loyalty.WebApp
 
                                             if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                             {
-                                                publishHelper.PublishMessageToOutbound(dsTransaction,string.Empty, loginUserId);
+                                                publishHelper.PublishMessageToOutbound(dsTransaction, string.Empty, loginUserId);
                                             }
                                         }
                                     }
@@ -245,7 +245,7 @@ namespace ATI.Loyalty.WebApp
 
                                         if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(dsTransaction,string.Empty, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, string.Empty, loginUserId);
                                         }
                                     }
                                 }
@@ -291,7 +291,7 @@ namespace ATI.Loyalty.WebApp
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].Value, PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
                                         if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(dsTransaction,string.Empty, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, string.Empty, loginUserId);
                                         }
                                     }
                                 }
@@ -318,50 +318,53 @@ namespace ATI.Loyalty.WebApp
             string strMessage = string.Empty;
             try
             {
-                if (!objValidate.HasOnlyFourDigitsInPin(strPin))
-                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey).ToString();
-                else if (!objValidate.AscSeqValidation(strPin))
-                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.ASCSequentialPinValidationMsgKey).ToString();
-                else if (!objValidate.DescSeqValidation(strPin))
-                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.DESCSequentialPinValidationMsgKey).ToString();
-                else if (!objValidate.SameDigitVallidation(strPin))
-                    strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameDigitPinValidationMsgKey).ToString();
-                
-                if (string.IsNullOrWhiteSpace(strMessage) && PlayerID != 0)
+                if (!string.IsNullOrEmpty(strPin))
                 {
-                    string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                    string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
-                    bool isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);
-                    if (!isPlayerPinValid)
-                    {
-                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameAsPreviousPinValidationMsg).ToString();
-                    }
+                    if (!objValidate.HasOnlyFourDigitsInPin(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey).ToString();
+                    else if (!objValidate.AscSeqValidation(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.ASCSequentialPinValidationMsgKey).ToString();
+                    else if (!objValidate.DescSeqValidation(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.DESCSequentialPinValidationMsgKey).ToString();
+                    else if (!objValidate.SameDigitVallidation(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameDigitPinValidationMsgKey).ToString();
 
-                    if (string.IsNullOrWhiteSpace(strMessage))
+                    if (string.IsNullOrWhiteSpace(strMessage) && PlayerID != 0)
                     {
-                        DataSet dsPlayerHistory = PlayerDAL.GetPlayerHistory(PlayerID);
-                        if (dsPlayerHistory.Tables.Count > 0)
+                        string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                        string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                        bool isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);
+                        if (!isPlayerPinValid)
                         {
-                            if (dsPlayerHistory.Tables[0].Rows.Count > 0)
+                            strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameAsPreviousPinValidationMsg).ToString();
+                        }
+
+                        if (string.IsNullOrWhiteSpace(strMessage))
+                        {
+                            DataSet dsPlayerHistory = PlayerDAL.GetPlayerHistory(PlayerID);
+                            if (dsPlayerHistory.Tables.Count > 0)
                             {
-                                if (dsPlayerHistory.Tables[0].Rows[0]["BirthDate"] != DBNull.Value)
+                                if (dsPlayerHistory.Tables[0].Rows.Count > 0)
                                 {
-                                    if (!objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(dsPlayerHistory.Tables[0].Rows[0]["BirthDate"])))
-                                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.BDayCombinationPinValidationMsgKey).ToString();
+                                    if (dsPlayerHistory.Tables[0].Rows[0]["BirthDate"] != DBNull.Value)
+                                    {
+                                        if (!objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(dsPlayerHistory.Tables[0].Rows[0]["BirthDate"])))
+                                            strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.BDayCombinationPinValidationMsgKey).ToString();
+                                    }
                                 }
                             }
                         }
                     }
-                }
-                
-                if (!string.IsNullOrWhiteSpace(strMessage))
-                {
-                    if (!string.IsNullOrEmpty(_objPin.Pin) && PinEntryMode == 2 && (Session["UnlockPin"] == null || Session["UnlockPin"].ToString() != "1"))
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "OldPinEntry", "OldPinEntry();", true);
-                    else
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
-                    txtNewPin.Text = string.Empty;
-                    txtConfirmPin.Text = string.Empty;
+
+                    if (!string.IsNullOrWhiteSpace(strMessage))
+                    {
+                        if (!string.IsNullOrEmpty(_objPin.Pin) && PinEntryMode == 2 && (Session["UnlockPin"] == null || Session["UnlockPin"].ToString() != "1"))
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "OldPinEntry", "OldPinEntry();", true);
+                        else
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
+                        txtNewPin.Text = string.Empty;
+                        txtConfirmPin.Text = string.Empty;
+                    }
                 }
             }
             catch (Exception ex)
@@ -383,7 +386,7 @@ namespace ATI.Loyalty.WebApp
                 objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
                 SyncPlayerData syncPlayer = new SyncPlayerData(playerID, universalPlayerID, "", objSessionInfo.LoginName, propertyId, true, true, true, true, false, true, true);
-                syncPlayer.EnrollForeignPlayer(propertyId,loginUserId, true);
+                syncPlayer.EnrollForeignPlayer(propertyId, loginUserId, true);
             }
             catch (Exception ex)
             {
