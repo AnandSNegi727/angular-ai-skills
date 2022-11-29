@@ -328,85 +328,8 @@ namespace WebApp.UnitTest.Manager
             }
         }
 
-        /// <summary>
-        /// Executes the insert group discount mapping when valid data.
-        /// </summary>
-        [TestMethod]
-        public void Execute_InsertGroupDiscountMapping_When_ValidData()
-        {
-            //Arrange
-            _discountManagerDAL.Setup(x => x.InsertGroupDiscountMapping(It.IsAny<long>(), It.IsAny<string>()));
+        
 
-            //Act
-            _discountManager.InsertGroupDiscountMapping(2567, "1,2");
-
-            //Assert
-            _discountManagerDAL.Verify(x => x.InsertGroupDiscountMapping(It.IsAny<long>(), It.IsAny<string>()), Times.Once);
-        }
-
-        /// <summary>
-        /// Executes the insert group discount mapping throws exception.
-        /// </summary>
-        [TestMethod]
-        public void Execute_InsertGroupDiscountMapping_Throws_Exception()
-        {
-            //Arrange
-            _discountManagerDAL.Setup(x => x.InsertGroupDiscountMapping(It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception("SQL Exception"));
-
-            //Act
-            try
-            {
-
-                _discountManager.InsertGroupDiscountMapping(2567, "1,2");
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual("Moq", ex.Source);
-                Assert.AreEqual("SQL Exception", ex.Message);
-                Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            }
-        }
-
-
-        /// <summary>
-        /// Executes the get group discount mapping when valid data.
-        /// </summary>
-        [TestMethod]
-        public void Execute_GetGroupDiscountMapping_When_ValidData()
-        {
-            //Arrange
-            _discountManagerDAL.Setup(x => x.GetGroupDiscountMapping(It.IsAny<long>())).Returns(new DataTable());
-
-            //Act
-            var actual = _discountManager.GetGroupDiscountMapping(2567);
-
-            //Assert
-            Assert.IsNotNull(actual);
-            Assert.AreEqual(0, actual.Rows.Count);
-        }
-
-        /// <summary>
-        /// Executes the get group discount mapping throws exception.
-        /// </summary>
-        [TestMethod]
-        public void Execute_GetGroupDiscountMapping_Throws_Exception()
-        {
-            //Arrange
-            _discountManagerDAL.Setup(x => x.GetGroupDiscountMapping(It.IsAny<long>())).Throws(new Exception("SQL Exception"));
-
-            //Act
-            try
-            {
-                _discountManager.GetGroupDiscountMapping(2567);
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual("Moq", ex.Source);
-                Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            }
-        }
 
         /// <summary>
         /// Executes the create discount promotion when valid data.
