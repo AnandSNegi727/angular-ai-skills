@@ -2547,7 +2547,7 @@ namespace ATI.Loyalty.WebApp
                                     && addresses.Count > addressList.Count
                                     && !addresses.Any(x => x.Prefered.Checked)))
                         {
-                            message += ",1 preferred email is required.";
+                            message += string.Format(",{0}",GlobalConstants.PlayerPreferredRequired);
                         }
                     }
                 }
