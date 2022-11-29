@@ -1333,8 +1333,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!address.Any(x => Convert.ToBoolean(x.Preferred.IsChecked)))
                     message = ",Address cannot be Global Preferred until it mark as preferred.";
 
-                if (!address.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtAddressLine1.Text != string.Empty)))
-                    message = ",Address cannot be Global Preferred without address detail.";
+                else if (!address.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtAddressLine1.Text != string.Empty)))
+                    message = ",Address cannot be Global Preferred without valid address detail.";
             }
             else if ((globalPreference.Any(x => Convert.ToBoolean(x.chkEmail.IsVisible))) && (globalPreference.Any(x => Convert.ToBoolean(x.chkEmail.IsChecked))))
             {
@@ -1342,8 +1342,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!emails.Any(x => Convert.ToBoolean(x.Preferred.IsChecked)))
                     message = ",Email cannot be Global Preferred until it mark as preferred.";
 
-                if (!emails.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtEmailAddress.Text != string.Empty)))
-                    message = ",Email cannot be Global Preferred without email details.";
+                else if (!emails.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtEmailAddress.Text != string.Empty)))
+                    message = ",Email cannot be Global Preferred without valid email details.";
             }
             else if ((globalPreference.Any(x => Convert.ToBoolean(x.chkSMS.IsVisible))) && (globalPreference.Any(x => Convert.ToBoolean(x.chkSMS.IsChecked))))
             {
@@ -1351,8 +1351,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!sms.Any(x => Convert.ToBoolean(x.Preferred.IsChecked)))
                     message = ",SMS cannot be Global Preferred until it mark as preferred.";
 
-                if (!sms.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtAccount.Text != string.Empty)))
-                    message = ",SMS cannot be Global Preferred without sms details.";
+                else if (!sms.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtAccount.Text != string.Empty)))
+                    message = ",SMS cannot be Global Preferred without valid sms details.";
             }
             else if ((globalPreference.Any(x => Convert.ToBoolean(x.chkSocial.IsVisible))) && (globalPreference.Any(x => Convert.ToBoolean(x.chkSocial.IsChecked))))
             {
@@ -1360,8 +1360,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!socials.Any(x => Convert.ToBoolean(x.Preferred.IsChecked)))
                     message = ",Social cannot be Global Preferred until it mark as preferred.";
 
-                if (!socials.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtAccount.Text != string.Empty)))
-                    message = ",Social cannot be Global Preferred without social details.";
+                else if (!socials.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtAccount.Text != string.Empty)))
+                    message = ",Social cannot be Global Preferred without valid social details.";
             }
             else if ((globalPreference.Any(x => Convert.ToBoolean(x.chkTelephone.IsVisible))) && (globalPreference.Any(x => Convert.ToBoolean(x.chkTelephone.IsChecked))))
             {
@@ -1369,8 +1369,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (!telephones.Any(x => Convert.ToBoolean(x.Preferred.IsChecked)))
                     message = ",Telephone cannot be Global Preferred until it mark as preferred.";
 
-                if (!telephones.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtTelephoneNumber.Text != string.Empty)))
-                    message = ",Telephone cannot be Global Preferred without telephone details.";
+                else if (!telephones.Any(x => Convert.ToBoolean(x.Preferred.IsChecked) && x.TypeComboBox.SelectedIndex > 0 && (x.txtTelephoneNumber.Text != string.Empty)))
+                    message = ",Telephone cannot be Global Preferred without valid telephone details.";
             }
             return message;
         }
