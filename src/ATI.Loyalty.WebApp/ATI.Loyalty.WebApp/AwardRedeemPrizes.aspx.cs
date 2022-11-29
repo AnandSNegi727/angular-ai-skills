@@ -1041,13 +1041,12 @@ namespace ATI.Loyalty.WebApp
             {                
                 bool isGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
                 if (!isGamingDate)
-                {
-                    long propertyID = 1;
+                {                   
                     if (Session[DEFAULT_PROPERTY] != null)
                     {
-                        propertyID = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
-                    }
-                    redemptionDate = _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyID);
+                        long propertyID = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
+                        redemptionDate = _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyID);
+                    }                    
                 }
             }
             catch (Exception ex)
