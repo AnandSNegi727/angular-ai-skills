@@ -1,21 +1,21 @@
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL.Interface;
+using Entity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
 using System.Linq;
-using System.Transactions;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Data.TVPs;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using BUSINESS.DAL.Interface;
-using Entity;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Entity;
-using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Reflection;
+using System.Transactions;
 
 namespace BUSINESS.DAL
 {
@@ -130,14 +130,14 @@ namespace BUSINESS.DAL
                 dsEnrollment = db.ExecuteDataSet(dbCommand);
 
                 //Call sort extension method.
-                dsEnrollment = dsEnrollment.SortDataSetByColumn(GlobalConstants.NAME);                
+                dsEnrollment = dsEnrollment.SortDataSetByColumn(GlobalConstants.NAME);
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
             }
             return dsEnrollment;
-        }        
+        }
 
         public static long InsertAccountType(AccountType AccountType, List<long> PropertyIds, long MenuID)
         {
@@ -249,7 +249,7 @@ namespace BUSINESS.DAL
                                 accountType.PropertyName = DataParser.GetSafeString(dataReader, GlobalConstants.PROPERTY_NAME, string.Empty);
                                 accountType.AccountTypeMasterData = new AccountTypeMaster();
                                 accountType.AccountTypeMasterData.ID = DataParser.GetSafeLong(dataReader, GlobalConstants.TYPE_MASTER_ID, 0);
-                                accountType.IsEnrollmentDefault = DataParser.GetSafeBool(dataReader, GlobalConstants.IS_ENROLLMENT_DEFAULT, false);                                
+                                accountType.IsEnrollmentDefault = DataParser.GetSafeBool(dataReader, GlobalConstants.IS_ENROLLMENT_DEFAULT, false);
                                 enrollCriteria.AccountTypeData.Add(accountType);
                             }
                             EnrollmentTypeField enrollmentTypeField = new EnrollmentTypeField();
@@ -266,7 +266,7 @@ namespace BUSINESS.DAL
                 }
 
                 if (enrollCriteria.AccountTypeData == null && enrollCriteria.AccountTypeData.Count == 0)
-                {                    
+                {
                     DataSet ds = GetEnrollmentType(AccountTypeID, null, null, null);
                     if (ds.HasData())
                     {
@@ -615,7 +615,7 @@ namespace BUSINESS.DAL
                     using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_EnrollmentOtherCriteria_upd"))
                     {
                         db.AddInParameter(dbCommand, "@EnrollmentOtherCriteriaID", DbType.Boolean, OtherCriteria.EnrollmentOtherCriteriaID);
-                        db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);                        
+                        db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);
                         db.AddInParameter(dbCommand, "@PromptDefault", DbType.Boolean, OtherCriteria.PromptDefault);
                         db.AddInParameter(dbCommand, "@DefaultCount", DbType.Int32, OtherCriteria.DefaultCount);
                         db.AddInParameter(dbCommand, "@PromptUserDefined", DbType.Boolean, OtherCriteria.PromptUserDefined);

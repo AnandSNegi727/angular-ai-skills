@@ -1467,8 +1467,7 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.TransactionDate = DateTime.Now;
                 patronOffer.Quantity = 1;
                 patronOffer.Status = 1;
-                patronOffer.RestrictedProperties = propGroupManager.GetSortedPropertiesForOffer(patronOffer.OfferMasterId);
-
+              
                 ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {

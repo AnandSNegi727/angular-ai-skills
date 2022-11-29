@@ -245,11 +245,16 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             txtTelephoneNumber.CssClass = txtTelephoneNumber.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtTelephoneNumber.Text) && ddlType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtTelephoneNumber, lbl, "Telephone Number"))
-                    {
-                        sb.Append(string.Format("{0}", ",Telephone Number"));
-                        txtTelephoneNumber.CssClass += " ValidationError";
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "Phone Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Phone Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
+                        }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
@@ -358,28 +363,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 if (phoneNo.Length == 11 && phoneNo.Substring(0, 1) == "1")
                     phoneNo = phoneNo.Substring(1);
                 playerPhone.PhoneNumber = phoneNo;
-
-                if (!string.IsNullOrEmpty(hdnId.Value))
+                if(!string.IsNullOrEmpty(playerPhone.PhoneNumber) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    playerPhone.ID = Convert.ToInt64(hdnId.Value);
-                    playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                    playerPhone.userId = _objSessionInfo.LoginName;
-                   
-                    result = EnrollmentDAL.UpdatePhone(playerPhone);
-
-                    if (rbtPreferred.Checked)
+                    if (!string.IsNullOrEmpty(hdnId.Value))
                     {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.TelephoneId = result;
-                    }
-                }
-                else
-                {
-                    if (Convert.ToInt64(ddlType.SelectedValue) > 0)
-                    {
+                        playerPhone.ID = Convert.ToInt64(hdnId.Value);
                         playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                        playerPhone.userId = _objSessionInfo.LoginName;                        
-                        result = EnrollmentDAL.InsertPhone(playerPhone);
+                        playerPhone.userId = _objSessionInfo.LoginName;
+
+                        result = EnrollmentDAL.UpdatePhone(playerPhone);
 
                         if (rbtPreferred.Checked)
                         {
@@ -387,7 +379,22 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             enroll.TelephoneId = result;
                         }
                     }
-                }
+                    else
+                    {
+                        if (Convert.ToInt64(ddlType.SelectedValue) > 0)
+                        {
+                            playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                            playerPhone.userId = _objSessionInfo.LoginName;
+                            result = EnrollmentDAL.InsertPhone(playerPhone);
+
+                            if (rbtPreferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.TelephoneId = result;
+                            }
+                        }
+                    }
+                }             
             }
             catch (Exception ex)
             {

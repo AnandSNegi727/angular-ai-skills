@@ -168,32 +168,36 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     contact.Preferred = rbtPreferred.Checked;
                     contact.OptIn = chkOptIn.Checked;
                 }
-                if (!string.IsNullOrEmpty(hdnId.Value))
-                {                 
-                    contact.PlayerSMSID = Convert.ToInt64(hdnId.Value);
-                    contact.UpdatedBy = _objSessionInfo.LoginName;
-                    contact.UpdatedDate = DateTime.Now;                    
-                    result = EnrollmentDAL.UpdateSms(contact);
-                    if (rbtPreferred.Checked)
-                    {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.SMSId = result;
-                    }
-                }
-                else
+                if(!string.IsNullOrEmpty(txtSMS.Text) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    contact.CreatedBy = _objSessionInfo.LoginName;
-                    contact.CreatedDate = DateTime.Now;          
-                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0)
+                    if (!string.IsNullOrEmpty(hdnId.Value))
                     {
-                        result = EnrollmentDAL.InsertSms(contact);
+                        contact.PlayerSMSID = Convert.ToInt64(hdnId.Value);
+                        contact.UpdatedBy = _objSessionInfo.LoginName;
+                        contact.UpdatedDate = DateTime.Now;
+                        result = EnrollmentDAL.UpdateSms(contact);
                         if (rbtPreferred.Checked)
                         {
                             var enroll = (EnrollNewPlayer)this.Page;
                             enroll.SMSId = result;
                         }
                     }
+                    else
+                    {
+                        contact.CreatedBy = _objSessionInfo.LoginName;
+                        contact.CreatedDate = DateTime.Now;
+                        if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0)
+                        {
+                            result = EnrollmentDAL.InsertSms(contact);
+                            if (rbtPreferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.SMSId = result;
+                            }
+                        }
+                    }
                 }
+                
             }
             catch (Exception ex)
             {
@@ -286,11 +290,16 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             txtSMS.CssClass = txtSMS.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtSMS.Text) && !ddlStatus.SelectedValue.IsIn("4") && ddlSMSType.SelectedIndex > 0 && FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
-                    {
-                        sb.Append(string.Format("{0}", ",SMS Account"));
-                        txtSMS.CssClass += " ValidationError";
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "SMS Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",SMS Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
+                        }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));

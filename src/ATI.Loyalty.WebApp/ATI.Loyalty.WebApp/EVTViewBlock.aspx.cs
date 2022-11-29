@@ -1034,7 +1034,6 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.TransactionDate = DateTime.Now;
                 patronOffer.Quantity = SafeDataUtil.SafeLong(offer["Quantity"]);
                 patronOffer.Status = 1;
-                patronOffer.RestrictedProperties = propGroupManager.GetSortedPropertiesForOffer(patronOffer.OfferMasterId);
                 patronOffer.UserId = objSessionInfo.LoginName;
                 patronOffer.AuthorizerId = objSessionInfo.LoginName;
                 patronOffer.SourcePropertyId = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;

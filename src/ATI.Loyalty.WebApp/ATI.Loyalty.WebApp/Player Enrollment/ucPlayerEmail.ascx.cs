@@ -206,11 +206,17 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             txtEmailAddress.CssClass = txtEmailAddress.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtEmailAddress.Text) && ddlEmailType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address"))
-                    {
-                        sb.Append(string.Format("{0}", ",Email Address"));
-                        txtEmailAddress.CssClass += " ValidationError";
+
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "Email Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Email Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
+                        }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
@@ -290,36 +296,40 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     playerEmail.Preferred = rbtPerferred.Checked;
                     playerEmail.OptIn = chkOptIn.Checked;
                 }
-                if (!string.IsNullOrEmpty(hdnId.Value))
+                if(!string.IsNullOrEmpty(playerEmail.EmailAddress) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    playerEmail.UpdatedBy = _objSessionInfo.LoginName;
-                    playerEmail.UpdatedDate = DateTime.Now;
-                    playerEmail.ID = Convert.ToInt64(hdnId.Value);
-                    playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                    playerEmail.userId = _objSessionInfo.LoginName;                   
-                    result = EnrollmentDAL.UpdateEmail(playerEmail);
-                    if (rbtPerferred.Checked)
+                    if (!string.IsNullOrEmpty(hdnId.Value))
                     {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.EmailId = result;
-                    }
-                }
-                else
-                {
-                    playerEmail.CreatedBy = _objSessionInfo.LoginName;
-                    playerEmail.CreatedDate = DateTime.Now;
-                    playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                    playerEmail.userId = _objSessionInfo.LoginName;                
-                    if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0)
-                    {
-                        result = EnrollmentDAL.InsertEmail(playerEmail);
+                        playerEmail.UpdatedBy = _objSessionInfo.LoginName;
+                        playerEmail.UpdatedDate = DateTime.Now;
+                        playerEmail.ID = Convert.ToInt64(hdnId.Value);
+                        playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                        playerEmail.userId = _objSessionInfo.LoginName;
+                        result = EnrollmentDAL.UpdateEmail(playerEmail);
                         if (rbtPerferred.Checked)
                         {
                             var enroll = (EnrollNewPlayer)this.Page;
                             enroll.EmailId = result;
                         }
                     }
+                    else
+                    {
+                        playerEmail.CreatedBy = _objSessionInfo.LoginName;
+                        playerEmail.CreatedDate = DateTime.Now;
+                        playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                        playerEmail.userId = _objSessionInfo.LoginName;
+                        if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0)
+                        {
+                            result = EnrollmentDAL.InsertEmail(playerEmail);
+                            if (rbtPerferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.EmailId = result;
+                            }
+                        }
+                    }
                 }
+                
             }
             catch (Exception ex)
             {

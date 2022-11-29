@@ -49,16 +49,6 @@ namespace WebApp.UnitTest.Manager
         #endregion
 
         [TestMethod]
-        public void GetSortedPropertiesForOffer_Success()
-        {
-            //Act
-            var actual = _propertyGroupManager.GetSortedPropertiesForOffer(1);
-            //Assert
-            Assert.IsNotNull(actual);
-            Assert.AreEqual(true, actual.Count >= 0);
-        }
-
-        [TestMethod]
         public void GetPropertyGroups_Success()
         {
             //Act
