@@ -1364,7 +1364,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
 
                     }
-                    maxNegativeAmount = bucketNegativeLimits.OrderByDescending(x => x.Key).FirstOrDefault().Key;
+                    maxNegativeAmount = bucketNegativeLimits.OrderByDescending(x => x.Key).FirstOrDefault().Value;
                 }
 
             }
