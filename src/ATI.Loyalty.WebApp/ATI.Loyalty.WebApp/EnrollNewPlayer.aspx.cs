@@ -2519,80 +2519,89 @@ namespace ATI.Loyalty.WebApp
         public long DefaultEnrollmentValueId(EnrollmentDefaultEnums enrollmentDefaultEnums)
         {
             long defaultValue = 0;
-            foreach (var enrollmentDefault in EnrollmentDefaultList)
+            long propertyId = Convert.ToInt64(Session["DefaultProp"]);
+            if(EnrollmentDefaultList?.Any() == true)
             {
-                switch (enrollmentDefaultEnums)
+                var enrollmentDefault = EnrollmentDefaultList.Where(x => x.EnrollmentDefaultKey == enrollmentDefaultEnums.ToString());
+                if(enrollmentDefault != null)
                 {
-                    case EnrollmentDefaultEnums.EmailType:
-                        if (enrollmentDefault.Active)
-                        {
-                            DataSet emailTypeDSet = (DataSet)ViewState[GlobalConstants.EMAIL_TYPE];
-                            if (emailTypeDSet.HasData())
+                    switch (enrollmentDefaultEnums)
+                    {
+                        case EnrollmentDefaultEnums.EmailType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
                             {
-                                var rowCol = emailTypeDSet.Tables[0].AsEnumerable();
-                                var SelectedValue = (from r in rowCol
-                                                     where r.Field<System.Int64>(GlobalConstants.EMAIL_TYPE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
-                                                     select r).FirstOrDefault();
-                                if (SelectedValue != null)
+                                DataSet emailTypeDSet;
+                                emailTypeDSet = EnrollmentDAL.GetEmailTypeList(propertyId, null);
+                                if (emailTypeDSet.HasData())
                                 {
-                                    defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.EMAIL_TYPE_ID]);
+                                    var rowCol = emailTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.EMAIL_TYPE_MASTER_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.EMAIL_TYPE_ID]);
+                                    }
                                 }
                             }
-                        }
-                        break;
-                    case EnrollmentDefaultEnums.SMSType:
-                        if (enrollmentDefault.Active)
-                        {
-                            DataSet smsTypeDSet = (DataSet)ViewState[GlobalConstants.SMS_TYPE];
-                            if (smsTypeDSet.HasData())
+                            break;
+                        case EnrollmentDefaultEnums.SMSType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
                             {
-                                var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
-                                var SelectedValue = (from r in rowCol
-                                                     where r.Field<System.Int64>(GlobalConstants.SMS_TYPE_ID) == enrollmentDefault.EnrollmentDefaultValue
-                                                     select r).FirstOrDefault();
-                                if (SelectedValue != null)
-                                    defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SMS_TYPE_ID]);
-                            }
-                        }
-                        break;
-                    case EnrollmentDefaultEnums.TelephoneType:
-                        if (enrollmentDefault.Active)
-                        {
-                            DataSet telephoneTypeDSet = (DataSet)ViewState[GlobalConstants.TELEPHONE_TYPE];
-                            if (telephoneTypeDSet.HasData())
-                            {
-                                var rowCol = telephoneTypeDSet.Tables[0].AsEnumerable();
-                                var SelectedValue = (from r in rowCol
-                                                     where r.Field<Int64>(GlobalConstants.PHONE_TYPE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
-                                                     select r).FirstOrDefault();
-                                if (SelectedValue != null)
+                                DataSet smsTypeDSet;
+                                smsTypeDSet = EnrollmentDAL.GetSmsTypeList();
+                                if (smsTypeDSet.HasData())
                                 {
-                                    defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.PHONE_TYPE_ID]);
+                                    var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.SMS_TYPE_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SMS_TYPE_ID]);
                                 }
                             }
-                        }
-                        break;
-                    case EnrollmentDefaultEnums.SocialNetworkType:
-                        if (enrollmentDefault.Active)
-                        {
-                            DataSet smsTypeDSet = (DataSet)ViewState[GlobalConstants.SOCIAL_TYPE];
-                            if (smsTypeDSet.HasData())
+                            break;
+                        case EnrollmentDefaultEnums.TelephoneType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
                             {
-                                var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
-                                var SelectedValue = (from r in rowCol
-                                                     where r.Field<System.Int64>(GlobalConstants.SOCIAL_TYPE_ID) == enrollmentDefault.EnrollmentDefaultValue
-                                                     select r).FirstOrDefault();
-                                if (SelectedValue != null)
+                                DataSet telephoneTypeDSet;
+                                telephoneTypeDSet = EnrollmentDAL.GetPhoneTypeList(propertyId, null);
+                                if (telephoneTypeDSet.HasData())
                                 {
-                                    defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SOCIAL_TYPE_ID]);
+                                    var rowCol = telephoneTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<Int64>(GlobalConstants.PHONE_TYPE_MASTER_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.PHONE_TYPE_ID]);
+                                    }
                                 }
                             }
-                        }
-                        break;
+                            break;
+                        case EnrollmentDefaultEnums.SocialNetworkType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet smsTypeDSet;
+                                smsTypeDSet = EnrollmentDAL.GetSocialTypeList();
+                                if (smsTypeDSet.HasData())
+                                {
+                                    var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.SOCIAL_TYPE_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SOCIAL_TYPE_ID]);
+                                    }
+                                }
+                            }
+                            break;
 
-                    default: break;
+                        default: break;
+                    }
+
                 }
-                
             }
             return defaultValue;
         }
