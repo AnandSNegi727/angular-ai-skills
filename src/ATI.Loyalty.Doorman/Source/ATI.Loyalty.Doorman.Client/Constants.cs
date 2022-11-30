@@ -15,7 +15,6 @@ namespace HA.HALo.Lounge.Client
         public const string REQUIRED_DOMAIN = "Please Select Domain";
         public const string REQUIRED_LOCATION = "Please Select Location";
         public const string INVALID_USER = "INCORRECT PASSWORD, PLEASE TRY AGAIN";
-        public const string SWIPE_ERROR = "The card swipe data was not recognized. The card may be damaged or invalid.";
         public const string CARD_INITIALIZATION_ERROR = "Unable to initialize card reader";
 
         public const string PLAYER_IS_ARCHIVED = "Entry not allowed as the player is Archived.";

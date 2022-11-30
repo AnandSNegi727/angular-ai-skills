@@ -23,6 +23,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using System.Reflection;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Utility;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -751,7 +752,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (objPlayerAddress.Bad && (objPlayerAddress.Preferred.GetValueOrDefault(false) || objPlayerAddress.OptIn))
                         {
-                            SetMessage($"Cannot be selected as preferred/Opt-In for Bad status", false);
+                            SetMessage(Resource.BAD_STATUS_CANNOT_BE_SELECTED, false);
                             res = true;
                         }
                         return res;
@@ -809,7 +810,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         var res = false;
 
-                        if (objPlayerEmail.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn))
+                        if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn))
                         {
                             var email = emailsList.FirstOrDefault(em => em.ID == objPlayerEmail.ID);
                             SetMessage($"Cannot be selected as preferred/Opt-In for {email.ContactStatusDesc} status", false);
@@ -865,7 +866,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         var res = false;
 
-                        if (objPlayerPhone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn))
+                        if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn))
                         {
                             var phone = telephonesList.FirstOrDefault(ph => ph.ID == objPlayerPhone.ID);
                             SetMessage($"Cannot be selected as preferred/Opt-In for {phone.ContactStatusDesc} status", false);
@@ -918,7 +919,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         var res = false;
 
-                        if (objContactSocial.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn))
+                        if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn))
                         {
                             var social = socialsList.FirstOrDefault(sc => sc.PlayerSocialID == objContactSocial.PlayerSocialID);
                             SetMessage($"Cannot be selected as preferred/Opt-In for {social.ContactStatusDesc} status", false);
@@ -970,7 +971,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         var res = false;
 
-                        if (objContactSMS.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSMS.Preferred.GetValueOrDefault(false) || objContactSMS.OptIn))
+                        if (objContactSMS.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSMS.Preferred.GetValueOrDefault(false) || objContactSMS.OptIn))
                         {
                             var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID);
                             SetMessage($"Cannot be selected as preferred/Opt-In for {sms.ContactStatusDesc} status", false);
@@ -1080,138 +1081,141 @@ namespace ATI.Loyalty.WebApp
             var lstGlobalListEntities = (List<ListEntity>)ViewState["lstGlobalListEntities"];
             var result = lstGlobalListEntities.FirstOrDefault(x => x.Name.Equals(opt.ID));
 
-            SaveContactInformationGrid();
-
             if (result.Name == "optPhysicalAddress")
             {
-                PlayerAddress lstPlayerAddress = EnrollmentDAL.GetAddress(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), Convert.ToInt64(result.ID)).FirstOrDefault(x => x.ID == Convert.ToInt64(result.ID));
+                var objPlayerAddress = EnrollmentDAL.GetAddress(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), Convert.ToInt64(result.ID)).FirstOrDefault(x => x.ID == Convert.ToInt64(result.ID));
                 bool isTemporary = false;
-                if (lstPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && lstPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
+                if (objPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && objPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
                     isTemporary = true;
                 else
                     isTemporary = false;
-                var objPlayerAddress = new PlayerAddress
-                {
-                    ID = Convert.ToInt64(result.ID),
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
-                    OptIn = lstPlayerAddress.OptIn,
-                    IsTempAddress = isTemporary,
-                    PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
-                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
-                    userId = _objSessionInfo.LoginName,
-                    authorizerID = null
-                };
 
-                if (objPlayerAddress.Bad && (objPlayerAddress.Preferred.GetValueOrDefault(false) || objPlayerAddress.OptIn || objPlayerAddress.GlobalPrefrence.GetValueOrDefault(false)))
+                if (objPlayerAddress != null)
                 {
-                    SetMessage($"Cannot be selected as preferred/opt-in/global preference for Bad status", false);
-                }
-                else
-                {
-                    UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                    objPlayerAddress.ID = Convert.ToInt64(result.ID);
+                    objPlayerAddress.Primary = true;
+                    objPlayerAddress.GlobalPrefrence = true;
+                    objPlayerAddress.UpdatedBy = _objSessionInfo.LoginName;
+                    objPlayerAddress.UpdatedDate = DateTime.Now;
+                    objPlayerAddress.Active = true;
+                    objPlayerAddress.IsTempAddress = isTemporary;
+                    objPlayerAddress.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerAddress.userId = _objSessionInfo.LoginName;
+                    objPlayerAddress.authorizerID = null;
+
+                    if (objPlayerAddress.Bad && (objPlayerAddress.Preferred.GetValueOrDefault(false) || objPlayerAddress.OptIn || objPlayerAddress.GlobalPrefrence.GetValueOrDefault(false)))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for Bad status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                    }
                 }
             }
             else if (result.Name == "optEmailAddress")
             {
-                var emailAddress = EnrollmentDAL.GetEmail(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
-                var objPlayerEmail = new PlayerEmail
+                var objPlayerEmail = EnrollmentDAL.GetEmail(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+                if(objPlayerEmail != null)
                 {
-                    ID = Convert.ToInt64(result.ID),
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
-                    OptIn = emailAddress.OptIn,
-                    PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
-                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
-                    userId = _objSessionInfo.LoginName,
-                    authorizerID = null
-                };
+                    objPlayerEmail.ID = Convert.ToInt64(result.ID);
+                    objPlayerEmail.Primary = true;
+                    objPlayerEmail.GlobalPrefrence = true;
+                    objPlayerEmail.UpdatedBy = _objSessionInfo.LoginName;
+                    objPlayerEmail.UpdatedDate = DateTime.Now;
+                    objPlayerEmail.Active = true;
+                    objPlayerEmail.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    objPlayerEmail.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerEmail.userId = _objSessionInfo.LoginName;
+                    objPlayerEmail.authorizerID = null;
 
-                if (objPlayerEmail.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn) || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false))
-                {
-                    SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerEmail.ContactStatusDesc} status", false);
-                }
-                else
-                {
-                    UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
+                    if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn) || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerEmail.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
+                    }
                 }
             }
             else if (result.Name == "optPhone")
             {
-                var playerPhone = EnrollmentDAL.GetPhone(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
-                var objPlayerPhone = new PlayerPhone
+                var objPlayerPhone = EnrollmentDAL.GetPhone(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+                if(objPlayerPhone != null)
                 {
-                    ID = Convert.ToInt64(result.ID),
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
-                    OptIn = playerPhone.OptIn,
-                    PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
-                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
-                    userId = _objSessionInfo.LoginName,
-                    authorizerID = null
-                };
-                if (objPlayerPhone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn) || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false))
-                {
-                    SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerPhone.ContactStatusDesc} status", false);
-                }
-                else
-                {
-                    UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
+                    objPlayerPhone.ID = Convert.ToInt64(result.ID);
+                    objPlayerPhone.Primary = true;
+                    objPlayerPhone.GlobalPrefrence = true;
+                    objPlayerPhone.UpdatedBy = _objSessionInfo.LoginName;
+                    objPlayerPhone.UpdatedDate = DateTime.Now;
+                    objPlayerPhone.Active = true;
+                    objPlayerPhone.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    objPlayerPhone.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerPhone.userId = _objSessionInfo.LoginName;
+                    objPlayerPhone.authorizerID = null;
+
+                    if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn) || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerPhone.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
+                    }
                 }
             }
             else if (result.Name == "optSocial")
             {
-                var playerSocial = EnrollmentDAL.GetSocial(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
-                var objContactSocial = new ContactSocial
+                var objContactSocial = EnrollmentDAL.GetSocial(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+                if(objContactSocial != null)
                 {
-                    PlayerSocialID = Convert.ToInt64(result.ID),
+                    objContactSocial.PlayerSocialID = Convert.ToInt64(result.ID);
                     // Preferred = true,
-                    GlobalPreferences = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Status = true,
-                    OptIn = playerSocial.OptIn,
-                    PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
-                };
-                if (objContactSocial.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn) || objContactSocial.GlobalPreferences.GetValueOrDefault(false))
-                {
-                    SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSocial.ContactStatusDesc} status", false);
-                }
-                else
-                {
-                    UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
+                    objContactSocial.GlobalPreferences = true;
+                    objContactSocial.UpdatedBy = _objSessionInfo.LoginName;
+                    objContactSocial.UpdatedDate = DateTime.Now;
+                    objContactSocial.Status = true;
+                    objContactSocial.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+
+                    if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn) || objContactSocial.GlobalPreferences.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSocial.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
+                    }
                 }
             }
             else if (result.Name == "optSMS")
             {
-                var playerSms = EnrollmentDAL.GetSms(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
-                var objContactSms = new ContactSMS
+                var objContactSms = EnrollmentDAL.GetSms(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+
+                if(objContactSms != null)
                 {
-                    PlayerSMSID = Convert.ToInt64(result.ID),
+                    objContactSms.PlayerSMSID = Convert.ToInt64(result.ID);
                     //Preferred = true,
-                    GlobalPreferences = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Status = true,
-                    OptIn = playerSms.OptIn,
-                    PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()),
-                };
-                if (objContactSms.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSms.Preferred.GetValueOrDefault(false) || objContactSms.OptIn) || objContactSms.GlobalPreferences.GetValueOrDefault(false))
-                {
-                    SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSms.ContactStatusDesc} status", false);
-                }
-                else
-                {
-                    UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSms);
+                    objContactSms.GlobalPreferences = true;
+                    objContactSms.UpdatedBy = _objSessionInfo.LoginName;
+                    objContactSms.UpdatedDate = DateTime.Now;
+                    objContactSms.Status = true;
+                    objContactSms.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+
+                    if (objContactSms.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSms.Preferred.GetValueOrDefault(false) || objContactSms.OptIn) || objContactSms.GlobalPreferences.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSms.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSms);
+                    }
                 }
             }
 

@@ -20,6 +20,7 @@ using Entity;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -413,7 +414,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                 if (chkBad.Checked && (Prefered.Checked || OptIn.Checked))
                 {
-                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for Bad status."));
+                    sb.Append(string.Format("{0}", Resource.BAD_STATUS_CANNOT_BE_SELECTED));
                     chkBad.CssClass += $" {Validation_Error}";
                 }
 

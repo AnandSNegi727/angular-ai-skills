@@ -127,7 +127,7 @@ namespace HA.HALo.Lounge.Client
                     else
                     {
                         txtPlayerID.Text = string.Empty;
-                        dBox.Message = Constants.SWIPE_ERROR;
+                        dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                         dBox.Visibility = System.Windows.Visibility.Visible;
                     }
                 }
@@ -149,7 +149,7 @@ namespace HA.HALo.Lounge.Client
                     else
                     {
                         txtPlayerID.Text = string.Empty;
-                        dBox.Message = Constants.SWIPE_ERROR;
+                        dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                         dBox.Visibility = System.Windows.Visibility.Visible;
                     }
                 }
@@ -546,7 +546,7 @@ namespace HA.HALo.Lounge.Client
                             if (string.IsNullOrWhiteSpace(universalID))
                             {
                                 txtPlayerID.Text = string.Empty;
-                                dBox.Message = Constants.SWIPE_ERROR;
+                                dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
                                 dBox.Visibility = System.Windows.Visibility.Visible;
                             }
                             else

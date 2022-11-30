@@ -86,7 +86,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         if (txtEnterPIN.Text.Length < 4 || txtEnterPIN.Text.Length > 4)
                         {
-                            sb.Append($",{this.Globalize(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey)}");
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPIN.CssClass += " ValidationError";
                         }
                         else
@@ -105,7 +105,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         if (txtEnterPINAgain.Text.Length < 4 || txtEnterPINAgain.Text.Length > 4)
                         {
-                            sb.Append($",{this.Globalize(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey)}");
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPINAgain.CssClass += " ValidationError";
                         }
                         else
@@ -146,7 +146,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         if (txtEnterPIN.Text.Length < 4 || txtEnterPIN.Text.Length > 4)
                         {
-                            sb.Append($",{this.Globalize(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey)}");
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPIN.CssClass += " ValidationError";
                         }
                         else
@@ -165,7 +165,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         if (txtEnterPINAgain.Text.Length < 4 || txtEnterPINAgain.Text.Length > 4)
                         {
-                            sb.Append($",{this.Globalize(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey)}");
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPINAgain.CssClass += " ValidationError";
                         }
                         else
@@ -246,18 +246,21 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     playerDOB = Convert.ToDateTime(Session["PlayerDOB"].ToString());
                 }
 
-                if (!objValidate.HasOnlyFourDigitsInPin(strPin))
-                    str_Message = this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey);
-                else if (!objValidate.AscSeqValidation(strPin))
-                    str_Message = this.Globalize(AppConstants.ASCSequentialPinValidationMsgKey, AppConstants.GlobalResourceKey);
-                else if (!objValidate.DescSeqValidation(strPin))
-                    str_Message = this.Globalize(AppConstants.DESCSequentialPinValidationMsgKey, AppConstants.GlobalResourceKey);
-                else if (!objValidate.SameDigitVallidation(strPin))
-                    str_Message = this.Globalize(AppConstants.SameDigitPinValidationMsgKey, AppConstants.GlobalResourceKey);
-                else if (Convert.ToDateTime(playerDOB) != DateTime.MinValue
-                    && !objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(playerDOB)))
+                if (!string.IsNullOrEmpty(strPin))
                 {
-                    str_Message = this.Globalize(AppConstants.BDayCombinationPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    if (!objValidate.HasOnlyFourDigitsInPin(strPin))
+                        str_Message = this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (!objValidate.AscSeqValidation(strPin))
+                        str_Message = this.Globalize(AppConstants.ASCSequentialPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (!objValidate.DescSeqValidation(strPin))
+                        str_Message = this.Globalize(AppConstants.DESCSequentialPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (!objValidate.SameDigitVallidation(strPin))
+                        str_Message = this.Globalize(AppConstants.SameDigitPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (Convert.ToDateTime(playerDOB) != DateTime.MinValue
+                        && !objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(playerDOB)))
+                    {
+                        str_Message = this.Globalize(AppConstants.BDayCombinationPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    } 
                 }
             }
             catch (Exception ex)

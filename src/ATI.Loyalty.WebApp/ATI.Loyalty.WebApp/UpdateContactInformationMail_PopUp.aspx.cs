@@ -397,7 +397,7 @@ namespace ATI.Loyalty.WebApp
                     && !chkpreferred.Checked
                     && !lstPhysicalAddress.Any(x => x.Preferred.GetValueOrDefault(false)))
                 {
-                    lblErrorMsg.Text = "1 preferred address is required.";
+                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
                     return false;
                 }
 

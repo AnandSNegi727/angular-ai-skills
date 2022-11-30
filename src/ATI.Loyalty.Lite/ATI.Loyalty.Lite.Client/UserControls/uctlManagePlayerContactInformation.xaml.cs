@@ -581,15 +581,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
+                                var chkBad = GetDescendantFromName(item.Control, "chkBoxBadAddress") as CheckBox;
 
-                                var ID = Convert.ToInt64(rdbPreferred.Tag);
-                                var objPlayerAddress = addressList.FirstOrDefault(x => x.ID == ID);
+                                var id = Convert.ToInt64(rdbPreferred.Tag);
+                                var objPlayerAddress = addressList.FirstOrDefault(x => x.ID == id);
                                 if (objPlayerAddress != null)
                                 {
                                     objPlayerAddress.Preferred = Convert.ToBoolean(rdbPreferred.IsChecked);
                                     objPlayerAddress.UpdatedBy = split[0].ToString();
                                     objPlayerAddress.UpdatedDate = DateTime.Now;
                                     objPlayerAddress.OptIn = Convert.ToBoolean(chkOpt.IsChecked);
+                                    objPlayerAddress.BadAddress = Convert.ToBoolean(chkBad.IsChecked);
                                     objPlayerAddress.Active = true;
                                     objPlayerAddress.PlayerId = ClientManager.AccountDetails.PlayerId;
                                     objPlayerAddressList.Add(objPlayerAddress);
@@ -597,7 +599,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             }
                         }
 
-                        Func<PlayerAddress, bool> validatePreferred = objPlayerAddress =>
+                        Func<PlayerAddress, bool> isInvalidPreferred = objPlayerAddress =>
                         {
                             var res = false;
 
@@ -608,7 +610,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             }
                             return res;
                         };
-                        if (objPlayerAddressList.Any(validatePreferred))
+                        if (objPlayerAddressList.Any(isInvalidPreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                             return false;
@@ -641,26 +643,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
+                                var id = Convert.ToInt64(rdbPreferred.Tag);
 
-                                var objPlayerEmail = new PlayerEmail
+                                var objPlayerEmail = emailsList.FirstOrDefault(x => x.ID == id);
+                                if(objPlayerEmail != null)
                                 {
-                                    ID = Convert.ToInt64(rdbPreferred.Tag),
-                                    Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
-                                    UpdatedBy = split[0].ToString(),
-                                    UpdatedDate = DateTime.Now,
-                                    OptIn = Convert.ToBoolean(chkOpt.IsChecked),
-                                    Active = true,
-                                    PlayerId = ClientManager.AccountDetails.PlayerId,
-                                    UserID = ClientManager.LogedInUser,
-                                    TransactionDate = DateTime.Now,
-                                    Source = ClientManager.Source,
-                                    AuthorizerID = null
-                                };
+                                    objPlayerEmail.Preferred = Convert.ToBoolean(rdbPreferred.IsChecked);
+                                    objPlayerEmail.UpdatedBy = split[0].ToString();
+                                    objPlayerEmail.UpdatedDate = DateTime.Now;
+                                    objPlayerEmail.OptIn = Convert.ToBoolean(chkOpt.IsChecked);
+                                    objPlayerEmail.Active = true;
+                                    objPlayerEmail.PlayerId = ClientManager.AccountDetails.PlayerId;
+                                    objPlayerEmail.UserID = ClientManager.LogedInUser;
+                                    objPlayerEmail.TransactionDate = DateTime.Now;
+                                    objPlayerEmail.Source = ClientManager.Source;
+                                    objPlayerEmail.AuthorizerID = null;
+                                }
                                 objPlayerEmailList.Add(objPlayerEmail);
                             }
                         }
 
-                        Func<PlayerEmail, bool> validatePreferred = objPlayerEmail =>
+                        Func<PlayerEmail, bool> isInvalidPreferred = objPlayerEmail =>
                         {
                             var res = false;
 
@@ -673,7 +676,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             }
                             return res;
                         };
-                        if (objPlayerEmailList.Any(validatePreferred))
+                        if (objPlayerEmailList.Any(isInvalidPreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                             return false;
@@ -699,26 +702,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-
-                                var objPlayerPhone = new PlayerPhone
+                                var id = Convert.ToInt64(rdbPreferred.Tag);
+                                
+                                var objPlayerPhone = telephonesList.FirstOrDefault(x => x.ID == id);
+                                if(objPlayerPhone != null)
                                 {
-                                    ID = Convert.ToInt64(rdbPreferred.Tag),
-                                    Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
-                                    UpdatedBy = split[0].ToString(),
-                                    UpdatedDate = DateTime.Now,
-                                    OptIn = Convert.ToBoolean(chkOpt.IsChecked),
-                                    Active = true,
-                                    PlayerId = ClientManager.AccountDetails.PlayerId,
-                                    UserID = ClientManager.LogedInUser,
-                                    TransactionDate = DateTime.Now,
-                                    Source = ClientManager.Source,
-                                    AuthorizerId = null
+                                    objPlayerPhone.Preferred = Convert.ToBoolean(rdbPreferred.IsChecked);
+                                    objPlayerPhone.UpdatedBy = split[0].ToString();
+                                    objPlayerPhone.UpdatedDate = DateTime.Now;
+                                    objPlayerPhone.OptIn = Convert.ToBoolean(chkOpt.IsChecked);
+                                    objPlayerPhone.Active = true;
+                                    objPlayerPhone.PlayerId = ClientManager.AccountDetails.PlayerId;
+                                    objPlayerPhone.UserID = ClientManager.LogedInUser;
+                                    objPlayerPhone.TransactionDate = DateTime.Now;
+                                    objPlayerPhone.Source = ClientManager.Source;
+                                    objPlayerPhone.AuthorizerId = null;
                                 };
                                 objPlayerPhoneList.Add(objPlayerPhone);
                             }
                         }
 
-                        Func<PlayerPhone, bool> validatePreferred = objPlayerPhone =>
+                        Func<PlayerPhone, bool> isInvalidPreferred = objPlayerPhone =>
                         {
                             var res = false;
 
@@ -732,7 +736,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             return res;
                         };
 
-                        if (objPlayerPhoneList.Any(validatePreferred))
+                        if (objPlayerPhoneList.Any(isInvalidPreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                             return false;
@@ -757,21 +761,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var objContactSocial = new ContactSocial
+                                var playerSocialID = Convert.ToInt64(rdbPreferred.Tag);
+                                var objContactSocial = socialsList.FirstOrDefault(x => x.PlayerSocialID == playerSocialID);
+                                if(objContactSocial != null)
                                 {
-                                    PlayerSocialID = Convert.ToInt64(rdbPreferred.Tag),
-                                    Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
-                                    UpdatedBy = split[0].ToString(),
-                                    UpdatedDate = DateTime.Now,
-                                    OptIn = Convert.ToBoolean(chkOpt.IsChecked),
-                                    Status = true,
-                                    PlayerID = ClientManager.AccountDetails.PlayerId
+                                    objContactSocial.Preferred = Convert.ToBoolean(rdbPreferred.IsChecked);
+                                    objContactSocial.UpdatedBy = split[0].ToString();
+                                    objContactSocial.UpdatedDate = DateTime.Now;
+                                    objContactSocial.OptIn = Convert.ToBoolean(chkOpt.IsChecked);
+                                    objContactSocial.Status = true;
+                                    objContactSocial.PlayerID = ClientManager.AccountDetails.PlayerId;
                                 };
                                 objContactSocialList.Add(objContactSocial);
                             }
                         }
 
-                        Func<ContactSocial, bool> validatePreferred = objContactSocial =>
+                        Func<ContactSocial, bool> isInvalidPreferred = objContactSocial =>
                         {
                             var res = false;
 
@@ -784,7 +789,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             return res;
                         };
 
-                        if (objContactSocialList.Any(validatePreferred))
+                        if (objContactSocialList.Any(isInvalidPreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                             return false;
@@ -809,21 +814,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             {
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
-                                var objContactSMS = new ContactSMS
+                                var playerSMSID = Convert.ToInt64(rdbPreferred.Tag);
+                                var objContactSMS = smsList.FirstOrDefault(x => x.PlayerSMSID == playerSMSID);
+                                if(objContactSMS != null)
                                 {
-                                    PlayerSMSID = Convert.ToInt64(rdbPreferred.Tag),
-                                    Preferred = Convert.ToBoolean(rdbPreferred.IsChecked),
-                                    UpdatedBy = split[0].ToString(),
-                                    UpdatedDate = DateTime.Now,
-                                    OptIn = Convert.ToBoolean(chkOpt.IsChecked),
-                                    Status = true,
-                                    PlayerID = ClientManager.AccountDetails.PlayerId
+                                    objContactSMS.Preferred = Convert.ToBoolean(rdbPreferred.IsChecked);
+                                    objContactSMS.UpdatedBy = split[0].ToString();
+                                    objContactSMS.UpdatedDate = DateTime.Now;
+                                    objContactSMS.OptIn = Convert.ToBoolean(chkOpt.IsChecked);
+                                    objContactSMS.Status = true;
+                                    objContactSMS.PlayerID = ClientManager.AccountDetails.PlayerId;
                                 };
                                 objContactSMSList.Add(objContactSMS);
                             }
                         }
 
-                        Func<ContactSMS, bool> validatePreferred = objContactSMS =>
+                        Func<ContactSMS, bool> isInvalidPreferred = objContactSMS =>
                         {
                             var res = false;
 
@@ -836,7 +842,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             return res;
                         };
 
-                        if (objContactSMSList.Any(validatePreferred))
+                        if (objContactSMSList.Any(isInvalidPreferred))
                         {
                             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                             return false;
@@ -1101,151 +1107,165 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var result = lstGlobalListEntities.FirstOrDefault(x => x.Name.Equals(opt.Name));
                 if (result != null)
                 {
-                    _ = SaveContactInformationGrid();
+                    if (!SaveContactInformationGrid())
+                    {
+                        return;
+                    }
                     if (result.Name == "rdbtnPhysicalAddress")
                     {
-                        PlayerAddress lstPlayerAddress = clientmanager.GetAddress(ClientManager.AccountDetails.PlayerId, null).FirstOrDefault(x => x.ID == result.ID);
+                        var id = Convert.ToInt64(result.ID);
+                        var objPlayerAddress = clientmanager.GetAddress(ClientManager.AccountDetails.PlayerId, null).FirstOrDefault(x => x.ID == id);
                         bool isTemporary = false;
-                        if (lstPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && lstPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
+                        if (objPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && objPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
                             isTemporary = true;
                         else
                             isTemporary = false;
-                        var objPlayerAddress = new PlayerAddress
+                        if(objPlayerAddress != null)
                         {
-                            ID = Convert.ToInt64(result.ID),
-                            Primary = true,
-                            GlobalPrefrence = true,
-                            Preferred = true,
-                            UpdatedBy = split[0].ToString(),
-                            UpdatedDate = DateTime.Now,
-                            Active = true,
+                            objPlayerAddress.Primary = true;
+                            objPlayerAddress.GlobalPrefrence = true;
+                            objPlayerAddress.Preferred = true;
+                            objPlayerAddress.UpdatedBy = split[0].ToString();
+                            objPlayerAddress.UpdatedDate = DateTime.Now;
+                            objPlayerAddress.Active = true;
                             //OptIn = true,
-                            IsTempAddress = isTemporary,
-                            PlayerId = ClientManager.AccountDetails.PlayerId,
-                            PropertyId = ClientManager.PropertyID,
-                            Source = ClientManager.Source,
-                            UserID = ClientManager.LogedInUser,
-                            TransactionDate = DateTime.Now,
-                            AuthorizerID = null
-                        }; 
-                        if (objPlayerAddress.BadAddress && (objPlayerAddress.Preferred || objPlayerAddress.OptIn || objPlayerAddress.GlobalPrefrence.GetValueOrDefault(false)))
-                        {
-                            ClientManager.Message = Client.Resources.Resource.BAD_STATUS_CANNOT_BE_SELECTED;
-                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
-                        }
-                        else
-                        {
-                            clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                            objPlayerAddress.IsTempAddress = isTemporary;
+                            objPlayerAddress.PlayerId = ClientManager.AccountDetails.PlayerId;
+                            objPlayerAddress.PropertyId = ClientManager.PropertyID;
+                            objPlayerAddress.Source = ClientManager.Source;
+                            objPlayerAddress.UserID = ClientManager.LogedInUser;
+                            objPlayerAddress.TransactionDate = DateTime.Now;
+                            objPlayerAddress.AuthorizerID = null;
+                            
+                            if (objPlayerAddress.BadAddress && (objPlayerAddress.Preferred || objPlayerAddress.OptIn || objPlayerAddress.GlobalPrefrence.GetValueOrDefault(false)))
+                            {
+                                ClientManager.Message = Client.Resources.Resource.BAD_STATUS_CANNOT_BE_SELECTED;
+                                UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                return;
+                            }
+                            else
+                            {
+                                clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                            }
                         }
                     }
                     else if (result.Name == "rdbtnEmailAddress")
                     {
-                        var objPlayerEmail = new PlayerEmail
+                        var emailsList = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
+                        var id = Convert.ToInt64(result.ID);
+                        var objPlayerEmail = emailsList.FirstOrDefault(x => x.ID == id);
+                        if(objPlayerEmail != null)
                         {
-                            ID = Convert.ToInt64(result.ID),
-                            Primary = true,
-                            GlobalPrefrence = true,
-                            Preferred = true,
-                            UpdatedBy = split[0].ToString(),
-                            UpdatedDate = DateTime.Now,
-                            Active = true,
+                            objPlayerEmail.Primary = true;
+                            objPlayerEmail.GlobalPrefrence = true;
+                            objPlayerEmail.Preferred = true;
+                            objPlayerEmail.UpdatedBy = split[0].ToString();
+                            objPlayerEmail.UpdatedDate = DateTime.Now;
+                            objPlayerEmail.Active = true;
                             //OptIn = true,
-                            PlayerId = ClientManager.AccountDetails.PlayerId,
-                            PropertyID = ClientManager.PropertyID,
-                            Source = ClientManager.Source,
-                            UserID = ClientManager.LogedInUser,
-                            TransactionDate = DateTime.Now,
-                            AuthorizerID = null
-                        };
+                            objPlayerEmail.PlayerId = ClientManager.AccountDetails.PlayerId;
+                            objPlayerEmail.PropertyID = ClientManager.PropertyID;
+                            objPlayerEmail.Source = ClientManager.Source;
+                            objPlayerEmail.UserID = ClientManager.LogedInUser;
+                            objPlayerEmail.TransactionDate = DateTime.Now;
+                            objPlayerEmail.AuthorizerID = null;
 
-                        if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false)))
-                        {
-                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerEmail.ContactStatusDesc);
-                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
-                        }
-                        else
-                        {
-                            clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+                            if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred || objPlayerEmail.OptIn || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false)))
+                            {
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerEmail.ContactStatusDesc);
+                                UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                return;
+                            }
+                            else
+                            {
+                                clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+                            }
                         }
                     }
                     else if (result.Name == "rdbtnPhone")
                     {
-                        var objPlayerPhone = new PlayerPhone
+                        var telephonesList = clientmanager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
+                        var id = Convert.ToInt64(result.ID);
+                        var objPlayerPhone = telephonesList.FirstOrDefault(x => x.ID == id);
+                        if(objPlayerPhone != null)
                         {
-                            ID = Convert.ToInt64(result.ID),
-                            Primary = true,
-                            GlobalPrefrence = true,
-                            Preferred = true,
-                            UpdatedBy = split[0].ToString(),
-                            UpdatedDate = DateTime.Now,
-                            Active = true,
+                            objPlayerPhone.Primary = true;
+                            objPlayerPhone.GlobalPrefrence = true;
+                            objPlayerPhone.Preferred = true;
+                            objPlayerPhone.UpdatedBy = split[0].ToString();
+                            objPlayerPhone.UpdatedDate = DateTime.Now;
+                            objPlayerPhone.Active = true;
                             // OptIn = true,
-                            PlayerId = ClientManager.AccountDetails.PlayerId,
-                            PropertyId = ClientManager.PropertyID,
-                            Source = ClientManager.Source,
-                            UserID = ClientManager.LogedInUser,
-                            TransactionDate = DateTime.Now,
-                            AuthorizerId = null
-                        };
-                        if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false)))
-                        {
-                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerPhone.ContactStatusDesc);
-                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
-                        }
-                        else
-                        {
-                            clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                            objPlayerPhone.PlayerId = ClientManager.AccountDetails.PlayerId;
+                            objPlayerPhone.PropertyId = ClientManager.PropertyID;
+                            objPlayerPhone.Source = ClientManager.Source;
+                            objPlayerPhone.UserID = ClientManager.LogedInUser;
+                            objPlayerPhone.TransactionDate = DateTime.Now;
+                            objPlayerPhone.AuthorizerId = null;
+                            
+                            if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred || objPlayerPhone.OptIn || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false)))
+                            {
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objPlayerPhone.ContactStatusDesc);
+                                UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                return;
+                            }
+                            else
+                            {
+                                clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                            }
                         }
                     }
                     else if (result.Name == "rdbtnSocialNetworkAccounts")
                     {
-                        var objContactSocial = new ContactSocial
+                        var socialsList = clientmanager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+                        var playerSocialID = Convert.ToInt64(result.ID);
+                        var objContactSocial = socialsList.FirstOrDefault(x => x.PlayerSocialID == playerSocialID);
+                        if (objContactSocial != null)
                         {
-                            PlayerSocialID = Convert.ToInt64(result.ID),
-                            Preferred = true,
-                            GlobalPreferences = true,
-                            UpdatedBy = split[0].ToString(),
-                            UpdatedDate = DateTime.Now,
-                            Status = true,
+                            objContactSocial.Preferred = true;
+                            objContactSocial.GlobalPreferences = true;
+                            objContactSocial.UpdatedBy = split[0].ToString();
+                            objContactSocial.UpdatedDate = DateTime.Now;
+                            objContactSocial.Status = true;
                             //OptIn = true,
-                            PlayerID = ClientManager.AccountDetails.PlayerId
-                        };
-                        if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred || objContactSocial.OptIn || objContactSocial.GlobalPreferences.GetValueOrDefault(false)))
-                        {
-                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSocial.ContactStatusDesc);
-                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
-                        }
-                        else
-                        {
-                            clientmanager.UpdateContactInfoSocial(objContactSocial);
+                            objContactSocial.PlayerID = ClientManager.AccountDetails.PlayerId;
+
+                            if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred || objContactSocial.OptIn || objContactSocial.GlobalPreferences.GetValueOrDefault(false)))
+                            {
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSocial.ContactStatusDesc);
+                                UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                return;
+                            }
+                            else
+                            {
+                                clientmanager.UpdateContactInfoSocial(objContactSocial);
+                            }
                         }
                     }
                     else if (result.Name == "rdbtnSMS")
                     {
-                        var objContactSms = new ContactSMS
+                        var smsList = clientmanager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+                        var playerSMSID = Convert.ToInt64(result.ID);
+                        var objContactSms = smsList.FirstOrDefault(x => x.PlayerSMSID == playerSMSID);
+                        if (objContactSms != null)
                         {
-                            PlayerSMSID = Convert.ToInt64(result.ID),
-                            Preferred = true,
-                            GlobalPreferences = true,
-                            UpdatedBy = split[0].ToString(),
-                            UpdatedDate = DateTime.Now,
-                            Status = true,
+                            objContactSms.Preferred = true;
+                            objContactSms.GlobalPreferences = true;
+                            objContactSms.UpdatedBy = split[0].ToString();
+                            objContactSms.UpdatedDate = DateTime.Now;
+                            objContactSms.Status = true;
                             //OptIn = true,
-                            PlayerID = ClientManager.AccountDetails.PlayerId
-                        };
-                        if (objContactSms.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSms.Preferred || objContactSms.OptIn || objContactSms.GlobalPreferences.GetValueOrDefault(false)))
-                        {
-                            ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSms.ContactStatusDesc);
-                            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                            return;
-                        }
-                        else
-                        {
-                            clientmanager.UpdateContactInfoSMS(objContactSms);
+                            objContactSms.PlayerID = ClientManager.AccountDetails.PlayerId; ;
+                            if (objContactSms.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSms.Preferred || objContactSms.OptIn || objContactSms.GlobalPreferences.GetValueOrDefault(false)))
+                            {
+                                ClientManager.Message = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, objContactSms.ContactStatusDesc);
+                                UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                                return;
+                            }
+                            else
+                            {
+                                clientmanager.UpdateContactInfoSMS(objContactSms);
+                            }
                         }
                     }
                     lblMessage.Content = "Contact preference updated successfully";
