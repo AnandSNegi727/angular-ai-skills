@@ -2514,7 +2514,97 @@ namespace ATI.Loyalty.WebApp
             }
             return message;
         }
+        
 
+        public long DefaultEnrollmentValueId(EnrollmentDefaultEnums enrollmentDefaultEnums)
+        {
+            long defaultValue = 0;
+            long propertyId = Convert.ToInt64(Session["DefaultProp"]);
+            if(EnrollmentDefaultList?.Any() == true)
+            {
+                var enrollmentDefault = EnrollmentDefaultList.Where(x => x.EnrollmentDefaultKey == enrollmentDefaultEnums.ToString());
+                if(enrollmentDefault != null)
+                {
+                    switch (enrollmentDefaultEnums)
+                    {
+                        case EnrollmentDefaultEnums.EmailType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet emailTypeDSet;
+                                emailTypeDSet = EnrollmentDAL.GetEmailTypeList(propertyId, null);
+                                if (emailTypeDSet.HasData())
+                                {
+                                    var rowCol = emailTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.EMAIL_TYPE_MASTER_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.EMAIL_TYPE_ID]);
+                                    }
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.SMSType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet smsTypeDSet;
+                                smsTypeDSet = EnrollmentDAL.GetSmsTypeList();
+                                if (smsTypeDSet.HasData())
+                                {
+                                    var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.SMS_TYPE_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SMS_TYPE_ID]);
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.TelephoneType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet telephoneTypeDSet;
+                                telephoneTypeDSet = EnrollmentDAL.GetPhoneTypeList(propertyId, null);
+                                if (telephoneTypeDSet.HasData())
+                                {
+                                    var rowCol = telephoneTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<Int64>(GlobalConstants.PHONE_TYPE_MASTER_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.PHONE_TYPE_ID]);
+                                    }
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.SocialNetworkType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet smsTypeDSet;
+                                smsTypeDSet = EnrollmentDAL.GetSocialTypeList();
+                                if (smsTypeDSet.HasData())
+                                {
+                                    var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.SOCIAL_TYPE_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SOCIAL_TYPE_ID]);
+                                    }
+                                }
+                            }
+                            break;
+
+                        default: break;
+                    }
+
+                }
+            }
+            return defaultValue;
+        }
         /// <summary>
         /// Validates the prefered.
         /// </summary>
@@ -2559,13 +2649,28 @@ namespace ATI.Loyalty.WebApp
                                                         || !x.DropDownType.SelectedValue.IsIn("-1")
                                                         || !string.IsNullOrEmpty(x.EmailAddress.Text))
                                     .ToList();
+
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.EmailType);
+                    if(defaultValue != 0)
+                    {
+                        var existingDefaultEmails = emails.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if(existingDefaultEmails?.Any() == true)
+                        {
+                            var existingDefaultEmail = existingDefaultEmails.FirstOrDefault();
+                            if(existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.EmailAddress.Text) && existingDefaultEmail.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                emails = emails.Except(existingDefaultEmails).ToList();
+                            }
+                        }
+                    }
                     if (emails.Any())
                     {
                         if (emails.Where(x => x.Prefered.Checked).Count() > 1)
                             message += ",more than 1 email cannot be prefered.";
 
                         var validEmailsStatusList = emails.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
-
                         if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
                                     && !validEmailsStatusList.Any(x => x.Prefered.Checked))
@@ -2585,6 +2690,21 @@ namespace ATI.Loyalty.WebApp
                                                         || !x.DropDownType.SelectedValue.IsIn("-1")
                                                         || !string.IsNullOrEmpty(x.SMSNumber.Text))
                                 .ToList();
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.SMSType);
+                    if (defaultValue != 0)
+                    {
+                        var existingDefaultSMSes = sms.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if (existingDefaultSMSes?.Any() == true)
+                        {
+                            var existingDefaultSMS = existingDefaultSMSes.FirstOrDefault();
+                            if (existingDefaultSMS != null && string.IsNullOrEmpty(existingDefaultSMS.SMSNumber.Text) && existingDefaultSMS.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                sms = sms.Except(existingDefaultSMSes).ToList();
+                            }
+                        }
+                    }
                     if (sms.Any())
                     {
                         if (sms.Where(x => x.Prefered.Checked).Count() > 1)
@@ -2611,6 +2731,21 @@ namespace ATI.Loyalty.WebApp
                                                         || !x.DropDownType.SelectedValue.IsIn("-1")
                                                         || !string.IsNullOrEmpty(x.SocialAccount.Text))
                                         .ToList();
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.SocialNetworkType);
+                    if (defaultValue != 0)
+                    {
+                        var existingDefaultSocials = socials.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if (existingDefaultSocials?.Any() == true)
+                        {
+                            var existingDefaultSocial = existingDefaultSocials.FirstOrDefault();
+                            if (existingDefaultSocial != null && string.IsNullOrEmpty(existingDefaultSocial.SocialAccount.Text) && existingDefaultSocial.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                socials = socials.Except(existingDefaultSocials).ToList();
+                            }
+                        }
+                    }
                     if (socials.Any())
                     {
                         if (socials.Where(x => x.Prefered.Checked).Count() > 1)
@@ -2637,6 +2772,21 @@ namespace ATI.Loyalty.WebApp
                                                         || !x.DropDownType.SelectedValue.IsIn("-1") 
                                                         || !string.IsNullOrEmpty(x.PhoneNumber.Text))
                                             .ToList();
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.TelephoneType);
+                    if (defaultValue != 0)
+                    {
+                        var existingDefaultPhones = telephones.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if (existingDefaultPhones?.Any() == true)
+                        {
+                            var existingDefaultPhone = existingDefaultPhones.FirstOrDefault();
+                            if (existingDefaultPhone != null && string.IsNullOrEmpty(existingDefaultPhone.PhoneNumber.Text) && existingDefaultPhone.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                telephones = telephones.Except(existingDefaultPhones).ToList();
+                            }
+                        }
+                    }
                     if (telephones.Any())
                     {
                         if (telephones.Where(x => x.Prefered.Checked).Count() > 1)

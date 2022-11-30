@@ -166,6 +166,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     if (!string.IsNullOrEmpty(txtTelephoneNumber.Text))
                     {
+                        if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Telephone Type"))
+                        {
+                            sb.Append(string.Format("{0}", ",Telephone Type"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
                         if (txtTelephoneNumber.Text.Length < 7)
                         {
                             sb.Append(string.Format("{0}", ",Telephone Number too short"));
@@ -179,6 +187,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             sb.Append("Phone Number is not in valid format e.g. (xxx)xxx-xxxx");
                         }
+                        if (FormValidator.IsDropdownSelected(StatusComboBox, lbl, "Phone Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Phone Status"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                    }
+                    else
+                    {
+                        sb.Append(string.Format("{0}", string.Empty));
                     }
                 }
             }

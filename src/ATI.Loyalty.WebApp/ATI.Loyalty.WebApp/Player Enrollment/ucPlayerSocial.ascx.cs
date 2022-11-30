@@ -174,34 +174,37 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     contact.OptIn = chkOptIn.Checked;
                     contact.Preferred = rbtPreferred.Checked;
                 }
-                if (!string.IsNullOrEmpty(hdnId.Value))
+                if(!string.IsNullOrEmpty(contact.AccountIdentifier) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    //contact.BadSocial = chkBad.Checked;
-                    contact.PlayerSocialID = Convert.ToInt64(hdnId.Value);
-                    contact.UpdatedBy = _objSessionInfo.LoginName;
-                    contact.UpdatedDate = DateTime.Now;
-                    result = EnrollmentDAL.UpdateSocial(contact);
+                    if (!string.IsNullOrEmpty(hdnId.Value))
+                    {
+                        //contact.BadSocial = chkBad.Checked;
+                        contact.PlayerSocialID = Convert.ToInt64(hdnId.Value);
+                        contact.UpdatedBy = _objSessionInfo.LoginName;
+                        contact.UpdatedDate = DateTime.Now;
+                        result = EnrollmentDAL.UpdateSocial(contact);
 
-                    if (rbtPreferred.Checked)
-                    {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.SocialId = result;
-                    }
-                }
-                else
-                {
-                    contact.CreatedBy = _objSessionInfo.LoginName;
-                    contact.CreatedDate = DateTime.Now;
-                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0)
-                    {
-                        result = EnrollmentDAL.InsertSocial(contact);
                         if (rbtPreferred.Checked)
                         {
                             var enroll = (EnrollNewPlayer)this.Page;
                             enroll.SocialId = result;
                         }
                     }
-                }
+                    else
+                    {
+                        contact.CreatedBy = _objSessionInfo.LoginName;
+                        contact.CreatedDate = DateTime.Now;
+                        if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0)
+                        {
+                            result = EnrollmentDAL.InsertSocial(contact);
+                            if (rbtPreferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.SocialId = result;
+                            }
+                        }
+                    }
+                }           
             }
             catch (Exception ex)
             {
@@ -281,11 +284,16 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             ddlSocialType.CssClass = ddlSocialType.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtSocialAccount.Text) && ddlSocialType.SelectedIndex > 0 && !ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtSocialAccount, lbl, "Account"))
-                    {
-                        sb.Append(string.Format("{0}", ",Social Account"));
-                        txtSocialAccount.CssClass += " ValidationError";
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "Social Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Social Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
+                        }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));

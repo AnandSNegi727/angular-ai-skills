@@ -79,21 +79,6 @@ namespace BUSINESS.Manager
             PropertyGroupDal.InsertPropertyGroupProperty(propertyGroupId, propertyIDs);
         }
 
-        /// <summary>
-        /// Gets the sorted properties for offer.
-        /// </summary>
-        /// <param name="offerMasterId">The offer master identifier.</param>
-        /// <returns></returns>
-        public List<long> GetSortedPropertiesForOffer(long offerMasterId)
-        {
-            List<long> properties = new List<long>();
-            List<Property> offerProperties = _propertyGroupDal.GetPropertiesAssociatedWithOffer(offerMasterId);
-            if (offerProperties != null && offerProperties.Count > 0)
-            {
-                offerProperties.ForEach(s => properties.Add(s.PropertyId));
-            }
-            return properties;
-        }
         #endregion
     }
 }

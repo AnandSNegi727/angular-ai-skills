@@ -276,6 +276,38 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     sb.Append(string.Format("{0}",
                         FormValidator.IsRequired(txtAccount, lbl, "SMS Account") && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4") ? ",SMS Account" : string.Empty));
                 }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtAccount.Text))
+                    {
+                        if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "SMS Type"))
+                        {
+                            sb.Append(string.Format("{0}", ",SMS Type"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                        if (FormValidator.IsValidLong(txtAccount.Text, lbl, "SMS Account"))
+                        {
+                            sb.Append(string.Format("{0}", ",SMS Account"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                        if (FormValidator.IsDropdownSelected(StatusComboBox, lbl, "SMS Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",SMS Status"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                    }
+                    else
+                        sb.Append(string.Format("{0}", string.Empty));
+                }
 
             }
 

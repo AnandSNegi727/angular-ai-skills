@@ -199,39 +199,5 @@ namespace BUSINESS.DAL
                 ErrorLoggerDAL.ErrorLog("InsertPropertyGroupProperty", "PropertyGroupDal", ex.Message);
             }            
         }
-
-        /// <summary>
-        /// Gets the property group properties.
-        /// </summary>
-        /// <param name="propertyGroupId">The property group identifier.</param>
-        /// <returns></returns>
-        public List<Property> GetPropertiesAssociatedWithOffer(long offerMasterId)
-        {
-            List<Property> properties = new List<Property>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand(OFFER_PROPERTIES_PROC);
-            db.AddInParameter(dbCommand, OFFER_MASTER_ID_PARAM, DbType.Int64, offerMasterId);
-            try
-            {
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    while (dataReader.Read())
-                    {
-                        var result = new Property
-                        {
-                            PropertyId = DataParser.GetSafeLong(dataReader, PROPERTY_ID_COLUMN, 0),
-                            PropertyName = DataParser.GetSafeString(dataReader, CORP_PROP_COLUMN, string.Empty),
-                        };
-                        properties.Add(result);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            }
-            return properties;
-        }
     }
 }

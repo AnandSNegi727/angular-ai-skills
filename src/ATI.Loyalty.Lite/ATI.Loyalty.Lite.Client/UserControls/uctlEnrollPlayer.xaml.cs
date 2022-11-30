@@ -1415,7 +1415,82 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return message;
         }
+        public long DefaultEnrollmentValueId(EnrollmentDefaultEnums enrollmentDefaultEnums)
+        {
+            long defaultValue = 0;
+            long propertyId = ClientManager.PropertyID;
+            if (App.EnrollmentDefaultList?.Any() == true)
+            {
+                var enrollmentDefault = App.EnrollmentDefaultList.Where(x => x.EnrollmentDefaultKey == enrollmentDefaultEnums.ToString());
+                if (enrollmentDefault != null)
+                {
+                    switch (enrollmentDefaultEnums)
+                    {
+                        case EnrollmentDefaultEnums.EmailType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                List<ATI.Loyalty.Lite.Entity.EmailType> emailTypeList = clientManager.GetEmailTypeList(propertyId, null);
+                                if (!emailTypeList.IsNullOrEmpty())
+                                {
+                                    var SelectedItem = emailTypeList.Where(x => x.EmailTypeMasterID == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue).FirstOrDefault();
+                                    if (SelectedItem != null)
+                                    {
+                                        defaultValue = SelectedItem.EmailTypeID;
+                                    }
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.SMSType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                List<SmsType> smsTypeList = clientManager.GetSMSTypeList();
+                                if (!smsTypeList.IsNullOrEmpty())
+                                {
+                                    var SelectedItem = smsTypeList.Where(x => x.SmsTypeID == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue).FirstOrDefault();
+                                    if (SelectedItem != null)
+                                    {
+                                        defaultValue = SelectedItem.SmsTypeID;
+                                    }
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.TelephoneType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                List<PhoneType> phoneTypeList = clientManager.GetPhoneTypeList(propertyId, null);
+                                if (!phoneTypeList.IsNullOrEmpty())
+                                {
+                                    var SelectedItem = phoneTypeList.Where(x => x.PhoneTypeMasterID == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue).FirstOrDefault();
 
+                                    if (SelectedItem != null)
+                                    {
+                                        defaultValue = SelectedItem.PhoneTypeID;
+                                    }
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.SocialNetworkType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                List<SocialType> socialTypeList = clientManager.GetSocialTypeList();
+                                if (!socialTypeList.IsNullOrEmpty())
+                                {
+                                    var SelectedItem = socialTypeList.Where(x => x.SocialTypeID == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue).FirstOrDefault();
+                                    if (SelectedItem != null)
+                                    {
+                                        defaultValue = SelectedItem.SocialTypeID;
+                                    }
+                                }
+                            }
+                            break;
+
+                        default: break;
+                    }
+
+                }
+            }
+            return defaultValue;
+        }
         private string ValidatePrefered()
         {
             var addressList = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
@@ -1439,7 +1514,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 && address.Count > addressList.Count
                                 && !address.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false))))
                     {
-                        message += ",1 preferred email is required.";
+                        message += ",1 preferred address is required.";
                     }
                 }
             }
@@ -1451,7 +1526,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                     || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
                                                     || !string.IsNullOrEmpty(x.txtEmailAddress.Text))
                                         .ToList();
-                
+                //Check for enrollmnet defaults and filter out the list
+
+                long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.EmailType);
+                if (defaultValue != 0)
+                {
+                    var existingDefaultEmails = emails.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue) == defaultValue.ToString());
+                    if (existingDefaultEmails?.Any() == true)
+                    {
+                        var existingDefaultEmail = existingDefaultEmails.FirstOrDefault();
+                        if (existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.txtEmailAddress.Text) && Convert.ToString(existingDefaultEmail.StatusComboBox.SelectedValue).IsIn("-1"))
+                        {
+                            emails = emails.Except(existingDefaultEmails).ToList();
+                        }
+                    }
+                }
+
                 if (emails.Any())
                 {
                     if (emails.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
@@ -1478,6 +1568,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                     || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
                                                     || !string.IsNullOrEmpty(x.txtAccount.Text))
                                 .ToList();
+                //Check for enrollmnet defaults and filter out the list
+
+                long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.SMSType);
+                if (defaultValue != 0)
+                {
+                    var existingDefaultSMSes = sms.Where(x => Convert.ToString(x.TypeComboBox.SelectedValue) == defaultValue.ToString());
+                    if (existingDefaultSMSes?.Any() == true)
+                    {
+                        var existingDefaultSMS = existingDefaultSMSes.FirstOrDefault();
+                        if (existingDefaultSMS != null && string.IsNullOrEmpty(existingDefaultSMS.txtAccount.Text) && Convert.ToString(existingDefaultSMS.TypeComboBox.SelectedValue).IsIn("-1"))
+                        {
+                            sms = sms.Except(existingDefaultSMSes).ToList();
+                        }
+                    }
+                }
 
                 if (sms.Any())
                 {
@@ -1505,6 +1610,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                     || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
                                                     || !string.IsNullOrEmpty(x.txtAccount.Text))
                                             .ToList();
+                //Check for enrollmnet defaults and filter out the list
+
+                long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.SocialNetworkType);
+                if (defaultValue != 0)
+                {
+                    var existingDefaultSocials = socials.Where(x => Convert.ToString(x.TypeComboBox.SelectedValue) == defaultValue.ToString());
+                    if (existingDefaultSocials?.Any() == true)
+                    {
+                        var existingDefaultSocial = existingDefaultSocials.FirstOrDefault();
+                        if (existingDefaultSocial != null && string.IsNullOrEmpty(existingDefaultSocial.txtAccount.Text) && Convert.ToString(existingDefaultSocial.TypeComboBox.SelectedValue).IsIn("-1"))
+                        {
+                            socials = socials.Except(existingDefaultSocials).ToList();
+                        }
+                    }
+                }
 
                 if (socials.Any())
                 {
@@ -1532,6 +1652,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                                     || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
                                                     || !string.IsNullOrEmpty(x.txtTelephoneNumber.Text))
                                             .ToList();
+                //Check for enrollmnet defaults and filter out the list
+
+                long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.TelephoneType);
+                if (defaultValue != 0)
+                {
+                    var existingDefaultPhones = telephones.Where(x => Convert.ToString(x.TypeComboBox.SelectedValue) == defaultValue.ToString());
+                    if (existingDefaultPhones?.Any() == true)
+                    {
+                        var existingDefaultPhone = existingDefaultPhones.FirstOrDefault();
+                        if (existingDefaultPhone != null && string.IsNullOrEmpty(existingDefaultPhone.txtTelephoneNumber.Text) && Convert.ToString(existingDefaultPhone.TypeComboBox.SelectedValue).IsIn("-1"))
+                        {
+                            telephones = telephones.Except(existingDefaultPhones).ToList();
+                        }
+                    }
+                }
                 if (telephones.Any())
                 {
                     if (telephones.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
