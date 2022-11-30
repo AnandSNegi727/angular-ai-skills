@@ -972,7 +972,7 @@ namespace ATI.Loyalty.WebApp
                         EventDefinitionID = EventDefinitionId,
                         PlayerID = PlayerId,
                         RedeemedBy = _objGetSessionInfo.LoginName,
-                        RedemptionDate = DateTime.Now,
+                        RedemptionDate = GetRedemptionDate(),
                         RedemptionDetails = GetRedemptionDetails(),
                         PropertyID = Session[DEFAULT_PROPERTY] != null ? Convert.ToInt64(Session[DEFAULT_PROPERTY]) : 1,
                         RedeemedLocation = locationList.Any() ? locationList[0].PropertyName : string.Empty
@@ -1001,7 +1001,6 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-
                     if (ExceptionPairs != null)
                     {
                         Index = 0;
@@ -1028,6 +1027,36 @@ namespace ATI.Loyalty.WebApp
                 txtPrizeName.Visible = lblPrizeName.Visible = false;
                 txtPrizeMsg.Text = ex.Message;
             }
+        }
+
+        /// <summary>
+        /// Get redemption date based upon property time on basis of is gaming date variable.
+        /// </summary>
+        /// <returns></returns>
+        private DateTime GetRedemptionDate()
+        {
+            DateTime redemptionDate = DateTime.Now;
+            _timeZoneWrapper = new TimeZoneWrapper();
+            try
+            {                
+                bool isGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
+                if (!isGamingDate)
+                {                   
+                    if (Session[DEFAULT_PROPERTY] != null)
+                    {
+                        long propertyID = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
+                        if(propertyID > 0)
+                        {
+                            redemptionDate = _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyID);
+                        }                           
+                    }                    
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+            return redemptionDate;
         }
 
         private void RedeemPrize()
