@@ -200,6 +200,41 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     sb.Append(string.Format("{0}", !(StatusComboBox.Text.ToLower() == "refused" || StatusComboBox.Text.ToLower() == "none provided") && FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address") ? ",Email Address" : string.Empty));
                     sb.Append(string.Format("{0}", !string.IsNullOrEmpty(txtEmailAddress.Text) && FormValidator.IsValidRFC5322Email(txtEmailAddress.Text, lbl, "Invalid Email Address") ? ",Invalid Email Address" : string.Empty));
                 }
+                else
+                {
+                    if(!string.IsNullOrEmpty(txtEmailAddress.Text))
+                    {
+                        if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Email Type"))
+                        {
+                            sb.Append(string.Format("{0}", ",Email Type"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                        if (FormValidator.IsValidRFC5322Email(txtEmailAddress.Text, lbl, "Email Address"))
+                        {
+                            sb.Append(string.Format("{0}", ",Invalid Email Address"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+
+                        if (FormValidator.IsDropdownSelected(StatusComboBox, lbl, "Email Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Email Status"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                    }
+                    else
+                    {
+                        sb.Append(string.Format("{0}", string.Empty));
+                    }
+                }
             }
 
             if (StatusComboBox.SelectedItem != null 

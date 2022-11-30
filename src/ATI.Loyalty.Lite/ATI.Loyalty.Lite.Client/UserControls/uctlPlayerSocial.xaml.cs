@@ -202,6 +202,30 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     sb.Append(string.Format("{0}",
                     FormValidator.IsRequired(txtAccount, lbl, "Social Account") ? ",Social Account" : string.Empty));
                 }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtAccount.Text))
+                    {
+                        if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Social Type"))
+                        {
+                            sb.Append(string.Format("{0}", ",Social Type"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                        if (FormValidator.IsDropdownSelected(StatusComboBox, lbl, "Social Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Social Status"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                    }
+                    else
+                        sb.Append(string.Format("{0}", string.Empty));
+                }
             }
 
             if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
