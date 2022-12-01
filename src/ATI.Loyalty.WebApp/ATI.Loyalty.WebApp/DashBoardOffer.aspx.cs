@@ -562,7 +562,7 @@ namespace ATI.Loyalty.WebApp
             //Validate start and end date
             lblErrorMessage.Text = string.Empty;
             DateTime? validFrom = null, validTo = null;
-            string[] DATE_FORMAT = { Globalize("MM_DD_YYYY_FORMAT") };
+            string[] DATE_FORMAT = { Globalize("OFFER_DATE_FORMAT").ToLower().Replace("m", "M") };
 
             if (!string.IsNullOrEmpty(txtStartDate.Text))
             {
@@ -2579,7 +2579,7 @@ namespace ATI.Loyalty.WebApp
             string propIds = selectedProperty.Count > 0 ? string.Join(",", selectedProperty) : string.Join(",", allListItems.Select(y => Convert.ToInt64(y.Value)).ToList());
 
             DateTime? validFrom = null, validTo = null;
-            string[] DATE_FORMAT = { Globalize("MM_DD_YYYY_FORMAT") };
+            string[] DATE_FORMAT = { Globalize("OFFER_DATE_FORMAT").ToLower().Replace("m","M") };
             lblErrorString.Text = string.Empty;
 
             if (!string.IsNullOrEmpty(validFromDate.Text))

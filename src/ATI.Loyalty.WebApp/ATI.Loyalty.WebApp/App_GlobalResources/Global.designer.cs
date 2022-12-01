@@ -655,15 +655,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to mm/dd/yyyy.
-        /// </summary>
-        internal static string MM_DD_YYYY_FORMAT {
-            get {
-                return ResourceManager.GetString("MM_DD_YYYY_FORMAT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to N.
         /// </summary>
         internal static string N {
@@ -732,6 +723,15 @@ namespace Resources {
         internal static string NumericalPinValidationMsg {
             get {
                 return ResourceManager.GetString("NumericalPinValidationMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to mm/dd/yyyy.
+        /// </summary>
+        internal static string OFFER_DATE_FORMAT {
+            get {
+                return ResourceManager.GetString("OFFER_DATE_FORMAT", resourceCulture);
             }
         }
         

@@ -98,7 +98,7 @@
 
         function RenderDatePicker() {
             $("#startDate").datepicker({
-                format: '<%= Globalize("MM_DD_YYYY_FORMAT") %>',
+                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
                 endDate: "dateToday",
                 todayHighlight: false,
                 autoclose: true
@@ -121,7 +121,7 @@
             });
 
             $("#endDate").datepicker({
-                format: '<%= Globalize("MM_DD_YYYY_FORMAT") %>',
+                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
                 startDate: new Date(Date.now() + 86400000),
                 todayHighlight: false,
                 autoclose: true
@@ -142,6 +142,52 @@
                     $(this).data('stickyEndDate', null);
                 }
             });
+            $("#validFrom").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
+                endDate: "dateToday",
+                todayHighlight: false,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyStartDate', 'clear');
+                $('#validTo').datepicker('setStartDate', null);
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyStartDate', e.date);
+                }
+                else {
+                    $(this).data('stickyStartDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyStartDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyStartDate', null);
+                }
+            });
+
+            $("#validTo").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
+                startDate: new Date(Date.now() + 86400000),
+                todayHighlight: false,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyEndDate', 'clear');
+                $('#validFrom').datepicker('setEndDate', null);
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyEndDate', e.date);
+                }
+                else {
+                    $(this).data('stickyEndDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyEndDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyEndDate', null);
+                }
+            });
+
         }
 
 
@@ -352,12 +398,6 @@
 
                                     </div>
                                     <div class="col-2">
-                                        <%--<div class="input-group date datePicker" id="startDate" data-target-input="nearest">
-                                                <asp:TextBox ID="txtStartDate" placeholder="<%$Resources:VALIDFROM %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
-                                                <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
-                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                </div>
-                                            </div>--%>
                                         <div class="input-group date datepicker" id="startDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="true" placeholder="<%$Resources:VALIDFROM %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
                                                         <span class="input-group-addon cal" >
@@ -366,12 +406,6 @@
                                                     </div>
                                     </div>
                                     <div class="col-2">
-                                         <%--<div class="input-group date datePicker" id="toDate" data-target-input="nearest">
-                                                <asp:TextBox ID="txtEndDate" placeholder="<%$Resources:VALIDTO %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#toDate" />
-                                                <div class="input-group-append" data-target="#toDate" data-toggle="datetimepicker">
-                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                </div>
-                                            </div>--%>
                                         <div class="input-group date datepicker" id="endDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:VALIDTO %>" ></asp:TextBox>
                                                         <span class="input-group-addon cal">
@@ -737,20 +771,33 @@
                                         <asp:ListBox ID="lstProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
                                     </div>
                                    <div class="col-2">
-                                        <div class="input-group date datePicker" id="validFrom" data-target-input="nearest">
+                                        <%--<div class="input-group date datePicker" id="validFrom" data-target-input="nearest">
                                                 <asp:TextBox ID="validFromDate" placeholder="<%$Resources:VALIDFROM %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#validFrom" />
                                                 <div class="input-group-append" data-target="#validFrom" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
-                                            </div>
+                                            </div>--%>
+                                       <div class="input-group date datepicker" id="validFrom">
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="validFromDate" AutoPostBack="true" placeholder="<%$Resources:VALIDFROM %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
+                                                        <span class="input-group-addon cal" >
+                                                            <i class="fa fa-calendar p-2"></i>
+                                                        </span>
+                                                    </div>
                                     </div>
                                     <div class="col-2">
-                                        <div class="input-group date datePicker" id="validTo" data-target-input="nearest">
+                                        <%--<div class="input-group date datePicker" id="validTo" data-target-input="nearest">
                                                 <asp:TextBox ID="validToDate" placeholder="<%$Resources:VALIDTO %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#validTo" />
                                                 <div class="input-group-append" data-target="#validTo" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
-                                            </div>
+                                            </div>--%>
+                                        
+                                        <div class="input-group date datepicker" id="validTo">
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="validToDate" AutoPostBack="false" placeholder="<%$Resources:VALIDTO %>" ></asp:TextBox>
+                                                        <span class="input-group-addon cal">
+                                                            <i class="fa fa-calendar p-2"></i>
+                                                        </span>
+                                                    </div>
                                     </div>
                                       <div class="col-1 text-right" runat="server" id="dvFilterLabel">
                                           <asp:Label ID="lblPrivate" runat="server" Font-Bold="true"><%= Localize("IS_PRIVATE") %></asp:Label>                                                                                   
