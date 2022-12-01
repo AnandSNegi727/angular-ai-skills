@@ -98,7 +98,7 @@
 
         function RenderDatePicker() {
             $("#startDate").datepicker({
-                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= Globalize("MM_DD_YYYY_FORMAT") %>',
                 endDate: "dateToday",
                 todayHighlight: false,
                 autoclose: true
@@ -121,7 +121,7 @@
             });
 
             $("#endDate").datepicker({
-                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= Globalize("MM_DD_YYYY_FORMAT") %>',
                 startDate: new Date(Date.now() + 86400000),
                 todayHighlight: false,
                 autoclose: true
