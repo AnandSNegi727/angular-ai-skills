@@ -94,63 +94,6 @@ namespace BUSINESS.DAL
         }
 
         /// <summary>
-        /// Inserts the group discount mapping.
-        /// </summary>
-        /// <param name="DiscountID">The discount identifier.</param>
-        /// <param name="GroupIDs">The group i ds.</param>
-        public void InsertGroupDiscountMapping(long DiscountID, string GroupIDs)
-        {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
-            var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountGroupMapping_Insert]");
-            db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
-            db.AddInParameter(dbCommand, "@GroupIDs", DbType.String, GroupIDs);
-            try
-            {
-                db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InsertGroupDiscountMapping", "DiscountDal", ex.Message);
-            }
-
-        }
-
-        /// <summary>
-        /// Gets the group discount mapping.
-        /// </summary>
-        /// <param name="DiscountID">The discount identifier.</param>
-        /// <returns></returns>
-        public DataTable GetGroupDiscountMapping(long DiscountID)
-        {
-            DataSet dsGroupDiscountMapping = null;
-            DataTable dt = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
-            var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountGroupMapping_Get]");
-            db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
-
-            try
-            {
-                dsGroupDiscountMapping = db.ExecuteDataSet(dbCommand);
-                if (dsGroupDiscountMapping != null && dsGroupDiscountMapping.Tables != null && dsGroupDiscountMapping.Tables.Count > 0)
-                {
-                    dt = dsGroupDiscountMapping.Tables[0];
-                    if (dsGroupDiscountMapping != null && dsGroupDiscountMapping.Tables != null && dsGroupDiscountMapping.Tables.Count > 0)
-                    {
-                        dt = dsGroupDiscountMapping.Tables[0];
-                    }
-                }
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetGroupDiscountMapping", "DiscountsDAL", ex.Message);
-            }
-            return dt;
-        }
-
-        /// <summary>
         /// Gets the alldiscount group.
         /// </summary>
         /// <param name="TerminalGroupID">The terminal group identifier.</param>
