@@ -727,11 +727,20 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MM/dd/yyyy.
+        /// </summary>
+        internal static string OFFER_DATE_FORMAT_CS {
+            get {
+                return ResourceManager.GetString("OFFER_DATE_FORMAT_CS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to mm/dd/yyyy.
         /// </summary>
-        internal static string OFFER_DATE_FORMAT {
+        internal static string OFFER_DATE_FORMAT_JS {
             get {
-                return ResourceManager.GetString("OFFER_DATE_FORMAT", resourceCulture);
+                return ResourceManager.GetString("OFFER_DATE_FORMAT_JS", resourceCulture);
             }
         }
         

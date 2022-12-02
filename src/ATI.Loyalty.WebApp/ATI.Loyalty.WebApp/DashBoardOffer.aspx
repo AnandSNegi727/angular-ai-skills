@@ -98,7 +98,7 @@
 
         function RenderDatePicker() {
             $("#startDate").datepicker({
-                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
                 endDate: "dateToday",
                 todayHighlight: false,
                 autoclose: true
@@ -121,7 +121,7 @@
             });
 
             $("#endDate").datepicker({
-                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
                 startDate: new Date(Date.now() + 86400000),
                 todayHighlight: false,
                 autoclose: true
@@ -143,7 +143,7 @@
                 }
             });
             $("#validFrom").datepicker({
-                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
                 endDate: "dateToday",
                 todayHighlight: false,
                 autoclose: true
@@ -166,7 +166,7 @@
             });
 
             $("#validTo").datepicker({
-                format: '<%= Globalize("OFFER_DATE_FORMAT").ToLower() %>',
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
                 startDate: new Date(Date.now() + 86400000),
                 todayHighlight: false,
                 autoclose: true
