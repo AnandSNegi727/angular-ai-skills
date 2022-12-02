@@ -279,7 +279,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else if (menuDetails.MenuName.ContainsCaseCompared("ManagePlayerInterests_Popup"))
             {
-                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
+                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName) || Archived)
                 {
                     string message = RestrictedMessage(menuDetails.MenuName);
                     var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
@@ -374,9 +374,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     menuBuilder.Append(popupMenuUrl);
                 }
             }
-            else if (menuDetails.MenuName.ContainsCaseCompared("AdjustBucketValue_Popup") && !Archived)
+            else if (menuDetails.MenuName.ContainsCaseCompared("AdjustBucketValue_Popup"))
             {
-                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
+                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName) || Archived)
                 {
                     string message = RestrictedMessage(menuDetails.MenuName);
                     var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
