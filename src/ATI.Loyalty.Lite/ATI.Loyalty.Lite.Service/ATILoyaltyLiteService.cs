@@ -10867,7 +10867,7 @@ namespace ATI.Loyalty.Lite.Service
             return contactStatus;
         }
 
-        public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
+        public UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
         {
             return _cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(cardSwipe));
 

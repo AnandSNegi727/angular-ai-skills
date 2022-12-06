@@ -26,7 +26,8 @@ namespace WebApp.UnitTest.Utitlity
             bool isParsed;
             // 9 chars
             string rawData = "123456789";
-            string result = CardReader.GetUniversalPlayerID(rawData, CardTrack.Track1, out isParsed);
+            bool isCardSpwipe = false;
+            string result = CardReader.GetUniversalPlayerID(rawData, CardTrack.Track1, out isParsed,out isCardSpwipe);
             Assert.AreEqual(rawData, result);
         }
 
@@ -37,7 +38,9 @@ namespace WebApp.UnitTest.Utitlity
             bool isParsed;
             // 9 chars
             string rawData = "12345678901";
-            string result = CardReader.GetUniversalPlayerID(rawData, CardTrack.Track2, out isParsed);
+            bool isCardSpwipe = false;
+
+            string result = CardReader.GetUniversalPlayerID(rawData, CardTrack.Track2, out isParsed,out isCardSpwipe);
             Assert.AreEqual(rawData, result);
         }
 
