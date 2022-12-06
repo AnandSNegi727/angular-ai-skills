@@ -130,7 +130,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         DataTable GetAllNonUniversePropertiesGamingDate();
         List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
         string GenerateNewOCR(long playerId);
-        string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
+        UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
 
     }
 }

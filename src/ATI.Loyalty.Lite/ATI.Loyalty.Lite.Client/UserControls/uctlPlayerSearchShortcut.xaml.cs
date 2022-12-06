@@ -1,3 +1,4 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Lite.Client.BusinessLogics;
 using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
@@ -23,7 +24,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool _track2ReadStarted = false;
         private PlayerSearchShortcutVM _viewModel = null;
         private string _universalPlayerId = string.Empty;
-       private ClientManager _clientManager = null;
+        private ClientManager _clientManager = null;
 
         #endregion
 
@@ -37,7 +38,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             _viewModel = new PlayerSearchShortcutVM();
             this.DataContext = _viewModel;
-             _clientManager = new ClientManager();
+            _clientManager = new ClientManager();
 
         }
         #endregion
@@ -122,13 +123,25 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (_readComplete || _viewModel.ReadComplete)
                 {
-                    string universalPlayerId = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtPlayerId.Text));
-                    if (!string.IsNullOrEmpty(universalPlayerId) && ValidatePlayerId(universalPlayerId))
+                    UC_PL_Player player = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtPlayerId.Text));
+                    if (!string.IsNullOrEmpty(player.UniversalPlayerID) && ValidatePlayerId(player.UniversalPlayerID))
                     {
                         _viewModel.PlayerFound = true;
-                        Messenger.CardSwiped(universalPlayerId);
+                        Messenger.CardSwiped(player.UniversalPlayerID);
                         this.Visibility = Visibility.Collapsed;
                         ResetReadStatus();
+                    }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                        lblSwipeAgain.Visibility = Visible;
+                    }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && !player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.PlayerNotFound + '.';
+
                     }
                     else
                     {
@@ -172,7 +185,23 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (_readComplete || _viewModel.ReadComplete)
                 {
-                    _universalPlayerId = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtCardId.Password));
+                    UC_PL_Player player = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtCardId.Password));
+                    _universalPlayerId = player.UniversalPlayerID;
+
+                    if (string.IsNullOrEmpty(player.UniversalPlayerID) && player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                        lblSwipeAgain.Visibility = Visible;
+                    }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && !player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.PlayerNotFound + '.';
+                        lblSwipeAgain.Visibility = Visible;
+
+
+                    }
                 }
             }
             catch (Exception ex)

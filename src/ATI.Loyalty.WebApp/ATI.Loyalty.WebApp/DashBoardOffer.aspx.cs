@@ -463,6 +463,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             FillDetail();
+            upDashboardOffer.Update();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();ToggleGridPanel('0','0');", true);
         }
 
@@ -561,7 +562,7 @@ namespace ATI.Loyalty.WebApp
             //Validate start and end date
             lblErrorMessage.Text = string.Empty;
             DateTime? validFrom = null, validTo = null;
-            string[] DATE_FORMAT = { GlobalConstants.MM_DD_YYYY_DateFormat, GlobalConstants.M_DD_YYYY_DateFormat, GlobalConstants.MM_D_YYYY_DateFormat, GlobalConstants.M_D_YYYY_DateFormat };
+            var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
 
             if (!string.IsNullOrEmpty(txtStartDate.Text))
             {
@@ -631,6 +632,17 @@ namespace ATI.Loyalty.WebApp
             btnRedeemOffer.Enabled = false;
             btnViewPlayerOffer.Enabled = false;
             btnViewPlayerOffer.Enabled = false;
+            upDashboardOffer.Update();
+        }
+
+        /// <summary>
+        /// Handles the text changed event of the txtStartDate control.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void txtStartDate_OnTextChanged(object sender, EventArgs e)
+        {
+            upDashboardOffer.Update();
         }
 
         /// <summary>
@@ -2567,7 +2579,7 @@ namespace ATI.Loyalty.WebApp
             string propIds = selectedProperty.Count > 0 ? string.Join(",", selectedProperty) : string.Join(",", allListItems.Select(y => Convert.ToInt64(y.Value)).ToList());
 
             DateTime? validFrom = null, validTo = null;
-            string DATE_FORMAT = GlobalConstants.MM_DD_YYYY_DateFormat;
+            var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
             lblErrorString.Text = string.Empty;
 
             if (!string.IsNullOrEmpty(validFromDate.Text))

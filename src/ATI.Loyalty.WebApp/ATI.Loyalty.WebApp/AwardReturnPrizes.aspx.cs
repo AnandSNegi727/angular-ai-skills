@@ -224,12 +224,12 @@ namespace ATI.Loyalty.WebApp
 				{
 					bool isParsed = false, _Archived = false;
 					bool isPlayerExist = false;
-
+					bool isCardSwipe = false;
 					string uvPlayerId = string.Empty, externalPlayerID = string.Empty;
 					uvPlayerId = Utitlity.StringModifier.AdjustUniversalPlayerIdLength(txtPlayerId.Text.Trim(), out externalPlayerID);
 					ViewState[ExternalPlayerID] = externalPlayerID;
 
-					uvPlayerId = txtPlayerId.Text = CardReader.GetUniversalPlayerID(Utitlity.StringModifier.DisplayPlayerID(uvPlayerId, externalPlayerID), CardTrack.Track2, out isParsed);
+					uvPlayerId = txtPlayerId.Text = CardReader.GetUniversalPlayerID(Utitlity.StringModifier.DisplayPlayerID(uvPlayerId, externalPlayerID), CardTrack.Track2, out isParsed,out isCardSwipe);
 					ViewState[UniversalPlayerID] = uvPlayerId;
 
 					ResetControls(0);
@@ -257,7 +257,12 @@ namespace ATI.Loyalty.WebApp
 					else
 					{
 						ResetControls(1);
-						ShowAlertMessage(Localize("PLAYER_NOT_FOUND"), false);
+						string errorMsg = GlobalConstants.PlayerNotFound+'.';
+						if (isCardSwipe)
+							errorMsg = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+
+
+						ShowAlertMessage(errorMsg, false);
 					}
 				}
 			}

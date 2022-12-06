@@ -62,7 +62,6 @@ namespace ATI.Loyalty.WebApp
         private const string DEFAULT_PROP = "DefaultProp";
         private const string REDEMPTION = "Redemption";
         private const string FUNCTION_NOT_ALLOWED = "Function not allowed due to account status.";
-        private const string PLAYER_NOT_FOUND = "Player Not Found";
         private const string EMPTY_STRING = "";
         private const string AWARD_REDEEM_PRIZES = "AwardRedeemPrizes";
         private const string SEARCH_PLAYER_CLICK = "imgSearchPlayerEvents_OnClick";
@@ -1038,18 +1037,18 @@ namespace ATI.Loyalty.WebApp
             DateTime redemptionDate = DateTime.Now;
             _timeZoneWrapper = new TimeZoneWrapper();
             try
-            {                
+            {
                 bool isGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
                 if (!isGamingDate)
-                {                   
+                {
                     if (Session[DEFAULT_PROPERTY] != null)
                     {
                         long propertyID = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
-                        if(propertyID > 0)
+                        if (propertyID > 0)
                         {
                             redemptionDate = _timeZoneWrapper.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyID);
-                        }                           
-                    }                    
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -1937,7 +1936,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     bool isParsed = false, _Archived = false;
                     btnPrintShopping.Visible = false;
-
+                    bool isCardSwipe = false;
                     string uvPlayerId = string.Empty, externalPlayerID = string.Empty;
                     uvPlayerId = Utitlity.StringModifier.AdjustUniversalPlayerIdLength(txtPlayerId.Text.Trim(), out externalPlayerID);
 
@@ -1946,7 +1945,7 @@ namespace ATI.Loyalty.WebApp
                     if (txtPlayerId.Text.Length != 11 && txtPlayerId.Text.Length != 9)
                     {
                         uvPlayerId = txtPlayerId.Text = CardReader.GetUniversalPlayerID(ViewState["AdjustedPlayerID"].ToString(),
-                                                                        CardTrack.Track2, out isParsed);
+                                                                        CardTrack.Track2, out isParsed, out isCardSwipe);
                     }
                     else
                     {
@@ -1982,6 +1981,11 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
+
+                        string errorMsg = GlobalConstants.PlayerNotFound + '.';
+                        if (isCardSwipe)
+                            errorMsg = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+
                         pnlPlayerDetailHeader.Visible = false;
                         aShowBucketBalance.Visible = false;
                         lblPlayerName.Text = EMPTY_STRING;
@@ -1989,7 +1993,7 @@ namespace ATI.Loyalty.WebApp
                         lstEvents.Items.Clear();
                         lstEvents.DataSource = null;
                         lstEvents.DataBind();
-                        ShowAlertMessage(PLAYER_NOT_FOUND, false);
+                        ShowAlertMessage(errorMsg, false);
                         hidSearchPlayerId.Value = EMPTY_STRING;
                     }
                 }
