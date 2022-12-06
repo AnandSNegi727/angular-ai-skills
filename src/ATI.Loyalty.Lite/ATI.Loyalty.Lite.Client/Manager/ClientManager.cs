@@ -11267,7 +11267,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         {
             return ATILoyaltyLiteService.PlayerCardSeedsGetAll(playerId);
         }
-        public string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
+        public UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
         {
             return ATILoyaltyLiteService.GetUniversalIdFromMagneticCardSwipeNumber(cardSwipe);
         }

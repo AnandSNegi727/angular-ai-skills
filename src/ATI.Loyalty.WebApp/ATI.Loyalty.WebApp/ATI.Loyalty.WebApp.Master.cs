@@ -136,7 +136,7 @@ namespace ATI.Loyalty.WebApp
                     if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
                         ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
 
-                    
+
 
                     TierConfigManager tierConfigManager = new TierConfigManager();
 
@@ -344,7 +344,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         _AdGroupList = Convert.ToString(Session["ADGroupList"]);
                     }
-                    
+
                     MenuManager ObjMenu = new MenuManager();
                     LoggingManager.WriteInfo("Master getAccessMenu start");
                     menuDetailsInfos = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
@@ -401,7 +401,7 @@ namespace ATI.Loyalty.WebApp
             DateTime dt = DateTime.MinValue;
 
             Session["PlayerSearchSessionData"] = null;
-            
+
             bool isUniversalId = CheckIfUniversalId(txtPlayerId.Text.Trim());
 
             bool isArchivedAccount = chkArchivedAccount.Checked;
@@ -717,6 +717,9 @@ namespace ATI.Loyalty.WebApp
         {
             bool _readComplete = false;
             lblSwipeMessage.Text = string.Empty;
+
+            bool invalidSwipe = false;
+            string errorMsg = string.Empty;
             if (String.IsNullOrWhiteSpace(progressText.Text))
             {
                 lblSwipeMessage.Text = SWIPE_AGAIN_MESSAGE;
@@ -732,11 +735,12 @@ namespace ATI.Loyalty.WebApp
             {
                 if (_readComplete)
                 {
-                    CardReaderHelper cardReaderHelper = new CardReaderHelper( );
-                    string universalPlayerId = cardReaderHelper. GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(progressText.Text));
-                    if (!string.IsNullOrWhiteSpace(universalPlayerId) && IsValidPlayer(universalPlayerId))
+                    CardReaderHelper cardReaderHelper = new CardReaderHelper();
+                    UC_PL_Player player = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(progressText.Text));
+
+                    if (!string.IsNullOrWhiteSpace(player.UniversalPlayerID) && IsValidPlayer(player.UniversalPlayerID))
                     {
-                        txtPlayerId.Text = universalPlayerId;
+                        txtPlayerId.Text = player.UniversalPlayerID;
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), CLOSE_CARD_SWIPE_METHOD, CLOSE_CARD_SWIPE_JSCRIPT, true);
 
                         if (IsPlayerSearch.Value == TRUE)
@@ -747,11 +751,11 @@ namespace ATI.Loyalty.WebApp
                         {
                             EventScheduleBlockID.Value = ZERO;
 
-                            List<PlayerInfo> playerInfo = PlayerDAL.getPlayerInfo(universalPlayerId);
+                            List<PlayerInfo> playerInfo = PlayerDAL.getPlayerInfo(player.UniversalPlayerID);
                             if (playerInfo != null && playerInfo.Count > 0)
                             {
                                 lblCardSwipeName.Text = playerInfo.First().FullName;
-                                lblCardSwipeUid.Text = universalPlayerId;
+                                lblCardSwipeUid.Text = player.UniversalPlayerID;
                                 PlayerIdentity.Value = playerInfo.First().PlayerId.ToString();
 
                                 ddlEvents.Items.Clear();
@@ -769,13 +773,28 @@ namespace ATI.Loyalty.WebApp
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), OPEN_TICKET_PICK_UP_METHOD, OPEN_TICKET_PICK_UP_JSCRIPT, true);
                         updPickUpTickets.Update();
                     }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && player.IsCardSwipe)////when card is printed with a carssed which is no lonegr active                    {
+                    {
+                        invalidSwipe = true;
+                        errorMsg = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                    }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && !player.IsCardSwipe) //when card is printed with a UId that doesn't exits
+                    {
+                        invalidSwipe = true;
+                        errorMsg = GlobalConstants.PlayerNotFound + '.';
+
+                    }
                     else
+                    {
+                        invalidSwipe = true;
+                        errorMsg = SWIPE_AGAIN_MESSAGE;
+                    }
+                    if (invalidSwipe)
                     {
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, progressText.Text);
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), GET_CARD_SWIPE_METHOD, GET_CARD_SWIPE_JSCRIPT, true);
-                        lblSwipeMessage.Text = SWIPE_AGAIN_MESSAGE;
+                        lblSwipeMessage.Text = errorMsg;
                     }
-
                 }
                 else
                 {
@@ -850,9 +869,9 @@ namespace ATI.Loyalty.WebApp
                 {
                     _eventBlockManager = new EventBlockManager();
                     _lstBlockDetails = _eventBlockManager.GetEventBlockDetail(Convert.ToInt64(EventScheduleBlockID.Value));
-                   
-                    if (_lstBlockDetails != null && _lstBlockDetails.Count > 0 
-                        && _lstBlockDetails.FirstOrDefault().Available >= Convert.ToInt16(TicketsToPick.Text) 
+
+                    if (_lstBlockDetails != null && _lstBlockDetails.Count > 0
+                        && _lstBlockDetails.FirstOrDefault().Available >= Convert.ToInt16(TicketsToPick.Text)
                         && _lstBlockDetails.FirstOrDefault().MaxAllowedPerPlayer >= Convert.ToInt16(TicketsToPick.Text))
                     {
                         PickUpTickets();

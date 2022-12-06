@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
 using System;
 
 namespace BUSINESS.Utitlity
@@ -23,9 +24,10 @@ namespace BUSINESS.Utitlity
         /// <param name="rawData">Data as Generated From by Card Swiping</param>
         /// <param name="readTrack">Track1 or Track2</param>
         /// <returns></returns>
-        public static string GetUniversalPlayerID(string rawData, CardTrack readTrack, out bool IsParsed)
+        public static string GetUniversalPlayerID(string rawData, CardTrack readTrack, out bool IsParsed, out bool isCardSwipe)
         {
             string output = string.Empty;
+            isCardSwipe=false;
             try
             {
                 if (rawData.Length == 11 || rawData.Length == 9)
@@ -43,7 +45,9 @@ namespace BUSINESS.Utitlity
                         case "Track2":
 
                             CardReaderHelper cardReaderHelper = new CardReaderHelper();
-                            output = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(rawData));
+                            UC_PL_Player player = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(rawData));
+                            output = player.UniversalPlayerID;
+                            isCardSwipe = player.IsCardSwipe;
                             break;
                     }
 

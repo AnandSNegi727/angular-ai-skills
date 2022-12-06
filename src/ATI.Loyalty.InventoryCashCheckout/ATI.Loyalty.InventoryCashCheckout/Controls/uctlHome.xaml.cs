@@ -559,17 +559,23 @@ namespace GiftPointsRedemptionClient.Controls
         {
             CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
 
-            string univeId = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+            ATI.Loyalty.Common.Shared.UC_PL_Player player =  cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
 
-            if (string.IsNullOrWhiteSpace(univeId))
+            if (string.IsNullOrWhiteSpace(player.UniversalPlayerID))
             {
+                
                 txtUniversalPlayerId.Text = string.Empty;
+
                 txtPlayerPIN.Password = String.Empty;
-                App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg.ToUpper();
+                if (player.IsCardSwipe)
+                    App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg.ToUpper();
+                else
+                    App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.PlayerNotFound.ToUpper() + '.';
+
             }
             else
             {
-                txtUniversalPlayerId.Text = univeId;
+                txtUniversalPlayerId.Text = player.UniversalPlayerID;
                 txtPlayerPIN.Password = string.Empty;
                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
             }

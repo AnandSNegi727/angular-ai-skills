@@ -136,20 +136,24 @@ namespace HA.HALo.Lounge.Client
             {
                 if (e.CardTrack == CardTrack.TrackTwo)
                 {
-                    string universalID = String.Empty;
 
                     CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
 
-                    universalID = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(e.TrackData);
+                    UC_PL_Player player = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(e.TrackData);
 
-                    if (!string.IsNullOrEmpty(universalID))
+                    if (!string.IsNullOrEmpty(player.UniversalPlayerID))
                     {
-                        LoadPlayer(universalID);
+                        LoadPlayer(player.UniversalPlayerID);
                     }
                     else
                     {
                         txtPlayerID.Text = string.Empty;
-                        dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+
+                        if (player.IsCardSwipe)
+                            dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                        else
+                            dBox.Message = GlobalConstants.PlayerNotFound + '.';
+
                         dBox.Visibility = System.Windows.Visibility.Visible;
                     }
                 }
@@ -542,16 +546,21 @@ namespace HA.HALo.Lounge.Client
                         {
                             CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
 
-                            string universalID = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
-                            if (string.IsNullOrWhiteSpace(universalID))
+                            UC_PL_Player player = cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+                            if (string.IsNullOrWhiteSpace(player.UniversalPlayerID))
                             {
                                 txtPlayerID.Text = string.Empty;
-                                dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                                if (player.IsCardSwipe)
+                                    dBox.Message = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                                else
+                                    dBox.Message = GlobalConstants.PlayerNotFound + '.';
+
+
                                 dBox.Visibility = System.Windows.Visibility.Visible;
                             }
                             else
                             {
-                                LoadPlayer(universalID);
+                                LoadPlayer(player.UniversalPlayerID);
                             }
                         });
                     }

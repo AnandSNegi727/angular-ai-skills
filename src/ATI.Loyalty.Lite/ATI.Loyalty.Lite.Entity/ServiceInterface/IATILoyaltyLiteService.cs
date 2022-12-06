@@ -3141,7 +3141,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
         List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId);
         [OperationContract]
-         string GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
+         UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
 
         [OperationContract]
         long GetContactStatusId(ContactStatusTypeEnum contactStatus);
