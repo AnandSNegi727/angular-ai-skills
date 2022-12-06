@@ -514,4 +514,10 @@
   <data name="SameDigitPinValidationMsg" xml:space="preserve">
     <value>The Pin cannot be all of the same digits. Example 0000 or 1111 or 2222...</value>
   </data>
+  <data name="OFFER_DATE_FORMAT_JS" xml:space="preserve">
+    <value>mm/dd/yyyy</value>
+  </data>
+  <data name="OFFER_DATE_FORMAT_CS" xml:space="preserve">
+    <value>MM/dd/yyyy</value>
+  </data>
 </root>
