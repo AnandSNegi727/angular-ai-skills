@@ -333,6 +333,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         var trip = tripGroup.First();
                         (string propCode, string propName) = GetProperty(tripGroup.ToList());
+                        var offerRedeemed = GetOffersRedeemedValue(trip.Trip, ltdTripHistory.BucketViewDetails);
                         SingleTripHistory objsingletrip = new SingleTripHistory
                         {
                             TripNumber = trip.Trip,
@@ -344,8 +345,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                             DaysPlayed = GetNumberOfDays(tripGroup.ToList()),
                             TheoWin = FormatUtility.GetFormattedAmount(tripGroup.Sum(t => t.TheoWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
                             ActualWin = FormatUtility.GetFormattedAmount(tripGroup.Sum(t => t.ActualWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
-                            IsOfferRedmdNegtve = trip.OffersRedeemed < 0,
-                            OffersRedeemed = FormatUtility.GetFormattedAmount(trip.OffersRedeemed, defaultPrecision, trip.NonPromoOfferCurrency, IstrimExpected: true),
+                            
+                            IsOfferRedmdNegtve = offerRedeemed < 0,
+                            OffersRedeemed = FormatUtility.GetFormattedAmount(offerRedeemed, defaultPrecision, trip.NonPromoOfferCurrency, IstrimExpected: true),
 
                             TripStatus = trip.TripStatus,
                             TripType = trip.TripType,
@@ -394,6 +396,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GetPagingNumberFromList(_singleTripDetails.Count);
             }
 
+        }
+
+        private decimal GetOffersRedeemedValue(long tripNumber, List<BucketViewDetail> bucketViewDetails)
+        {
+            decimal offersRedeemed = 0;
+            if(!bucketViewDetails.IsNullOrEmpty())
+            {
+                var tripDetails = bucketViewDetails.Where(x => x.TripNumber == tripNumber);
+                if (!tripDetails.IsNullOrEmpty())
+                {
+                    offersRedeemed = tripDetails.Sum(x => x.OffersRedeemed);
+                }
+            }            
+            return offersRedeemed;
         }
 
         #endregion
