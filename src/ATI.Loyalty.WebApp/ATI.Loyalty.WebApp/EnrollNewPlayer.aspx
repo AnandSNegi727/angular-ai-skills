@@ -28,6 +28,7 @@
             function BeginRequestHandler(sender, args) {
                 xPos = 0;
                 yPos = window.pageYOffset || document.documentElement.scrollTop;
+                removeTokeWorksCardSwipe();
             }
             function EndRequestHandler(sender, args) {
                 window.setTimeout("window.scrollTo(" + xPos + "," + yPos + ")", 100);
@@ -37,6 +38,12 @@
                         eval.apply(window, [$(this).text()]);
                         $(this).attr('data-run', '1');
                     });
+
+                if ($('#hdnImagease64').val() != '' && $('#hdnImagease64').val() != '0xFF') {
+                    document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + $('#hdnImagease64').val() + '');
+                     document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + $('#hdnImagease64').val() + '');                    
+                }
+
             }
         });
 
@@ -1008,13 +1015,30 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     if (!infomationfound) {
                         setTimeout(function () {
                             checkfile('EnrollNewPlayer.aspx/GetScanData');
-                            timeout();
-                            if (!stopIdImageScan) {
-                                var scannerOption = document.getElementById('<%= hdnCardScanRescan.ClientID %>').value;
-                                DLCardImageCapture(undefined, scannerOption);
-                            }
+                            if ($('#hdnImagease64').val() == '') { CaptureImageWithoutLoop(); }
+                            timeout();                            
                         }, 5000);
                     }                    
+                }
+
+                function CaptureImageWithoutLoop() {                   
+                    var serviceUrl = document.getElementById("<%= ServiceURL.ClientID %>").value;
+                    getCardSwipeCall = true;
+                    $.ajax({
+                        type: "GET",
+                        url: serviceUrl + "/GetCardImageSwipe/CardScanRescan",
+                        cache: false,
+                        async: true,
+                        crossDomain: true,
+                        success: function (data) {
+                            if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
+                                var result = data.childNodes[0].childNodes[0].data;
+                                if (result != '0xFF') {
+                                    $('#hdnImagease64').val(result);                                                                      
+                                }
+                            }
+                        }
+                    });
                 }
 
                 function startwaiting() {
