@@ -485,7 +485,10 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if (playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
                 {
-                    playerComp.CompAmount = playerComp.CompAmount * -1;
+                    if (!skipDataCall)
+                    {
+                        playerComp.CompAmount = playerComp.CompAmount * -1;
+                    }
                 }
                 else if (playerComp.Status.ToUpper() == TransactionType.Redeem.ToString().ToUpper())
                 {
