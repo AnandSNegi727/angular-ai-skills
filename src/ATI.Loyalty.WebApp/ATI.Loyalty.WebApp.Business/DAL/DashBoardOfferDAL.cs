@@ -583,7 +583,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission)
+        public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -675,6 +675,14 @@ namespace ATI.Loyalty.WebApp.Business
                     db.AddInParameter(dbCommand, "@AssignmentSource", DbType.String, patronOffer.AssignmentSource);
                     db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, patronOffer.SourcePropertyId);
                     db.AddInParameter(dbCommand, "@AuthorizerID", DbType.String, patronOffer.AuthorizerId);
+                    db.AddInParameter(dbCommand, "@NewValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@OriginalValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@IPAddress", DbType.String, patronOffer.IPAddress);
+                    db.AddInParameter(dbCommand, "@Comments", DbType.String, patronOffer.Comments);
+                    db.AddInParameter(dbCommand, "@OverrideTypeId", DbType.Int64, Convert.ToInt64(patronOffer.OverrideTypeId));
+                    if (patronOffer.ReasonId != null && patronOffer.ReasonId != 0) db.AddInParameter(dbCommand, "@ReasonID", DbType.Int64, patronOffer.ReasonId);
+                    db.AddInParameter(dbCommand, "@PasswordUsed", DbType.Boolean, patronOffer.PasswordUsed);
+                    db.AddInParameter(dbCommand, "@SupervisorLogin", DbType.String, "");
 
                     ds = db.ExecuteDataSet(dbCommand);
                     scope.Complete();
@@ -696,7 +704,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="authorizerID"></param>
         /// <param name="assignmentSource"></param>
         /// <returns></returns>
-        public DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource)
+        public DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource,string ipAddress,string comment,long? reasonId,long overrideTypeId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database database = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -718,6 +726,15 @@ namespace ATI.Loyalty.WebApp.Business
                     db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
                     db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
                     db.AddInParameter(dbCommand, "@assignmentSource", DbType.String, assignmentSource);
+
+                    db.AddInParameter(dbCommand, "@NewValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@OriginalValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@IPAddress", DbType.String, ipAddress);
+                    db.AddInParameter(dbCommand, "@Comments", DbType.String,comment);
+                    db.AddInParameter(dbCommand, "@OverrideTypeId", DbType.Int64, Convert.ToInt64(overrideTypeId));
+                    if (reasonId != null && reasonId != 0) db.AddInParameter(dbCommand, "@ReasonID", DbType.Int64, reasonId);
+                    db.AddInParameter(dbCommand, "@PasswordUsed", DbType.Boolean,true);
+                    db.AddInParameter(dbCommand, "@SupervisorLogin", DbType.String, "");
 
                     ds = db.ExecuteDataSet(dbCommand);
                     scope.Complete();

@@ -165,7 +165,7 @@ namespace BUSINESS.Interfaces
         /// <param name="sourcePropertyID"></param>
         /// <param name="authorizerID"></param>
         /// <returns>data set containing the errors during the removal </returns>
-        DataSet USP_PlayerOfferBulk_upd(long offerMasterId,DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID,string assignmentSource);
+        DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
 
     }
 }

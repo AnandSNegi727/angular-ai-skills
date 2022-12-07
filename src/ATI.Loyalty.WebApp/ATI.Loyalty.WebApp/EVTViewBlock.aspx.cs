@@ -913,10 +913,10 @@ namespace ATI.Loyalty.WebApp
                     if (lstPlayeridsToRemoveOffer.Any())
                     {
                         DataTable dtPlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToRemoveOffer);
-                        DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock");
+                        DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock",Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer);
 
-                        if (dsResult != null && dsResult.Tables != null&& dsResult.Tables[0].Rows.Count > 0)
-                            ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult,txtOffer.Text);
+                        if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                            ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, txtOffer.Text);
                     }
 
                     if (result > 0)
@@ -1040,6 +1040,11 @@ namespace ATI.Loyalty.WebApp
                 ITimeZoneWrapper _timeZoneWrapper = new TimeZoneWrapper();
                 patronOffer.GamingDate = _timeZoneWrapper.GetPropertyGamingDate(patronOffer.SourcePropertyId.Value, DateTimeOffset.Now);
                 patronOffer.AssignmentSource = "EventBlock";
+                patronOffer.IPAddress = Request.UserHostAddress;
+                patronOffer.OverrideTypeId = (int)OverRideType.AddOffer;
+                patronOffer.Comments = Session["AuthComments"] as string;
+                patronOffer.PasswordUsed = true;
+                patronOffer.ReasonId =  FormDAL.longornull(Session["AuthReason"]);
             }
             return patronOffer;
         }
@@ -1759,19 +1764,19 @@ namespace ATI.Loyalty.WebApp
                         {
                             btnAddChange.Enabled = true;
                         }
-                        
+
                     }
                     else
                     {
                         btnAddChange.Enabled = false;
-                    }                                      
+                    }
                     BindGrid();
                 }
             }
             catch (Exception ex)
             { ErrorLoggerDAL.ErrorLog("btnWaitingList_Click", "ViewBlock", ex.Message); }
 
-        }        
+        }
 
         /// <summary>
         /// Populates the event type details.
