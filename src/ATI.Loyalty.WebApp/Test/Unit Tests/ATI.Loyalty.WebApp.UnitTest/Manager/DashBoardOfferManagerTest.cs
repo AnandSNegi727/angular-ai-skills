@@ -8,7 +8,6 @@ using BUSINESS.Manager;
 using System.Collections.Generic;
 using Entity;
 using ATI.Loyalty.Common.Data;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -303,7 +302,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetNotAssignedOffer_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new List<MasterOffer>() { new MasterOffer() { OfferTypeName = OfferTypes.Bonusing.ToString() }, new MasterOffer() { OfferTypeName = "Food Offer" } });
+            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new List<MasterOffer>() { new MasterOffer() { OfferTypeName = "Bonusing" }, new MasterOffer() { OfferTypeName = "Food Offer" } });
 
             //Act
             var actual = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1, null);
