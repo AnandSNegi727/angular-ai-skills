@@ -158,5 +158,13 @@ namespace Entity
         /// signify from which interface an offer is assigned to player
         /// </summary>
         public string AssignmentSource { get; set; }
+
+        public string IPAddress { get; set; }
+
+        public string Comments { get; set; }
+        public long OverrideTypeId { get; set; }
+        public long? ReasonId { get; set; }
+        public bool PasswordUsed { get; set; }
+
     }
 }

@@ -572,7 +572,7 @@ namespace ATI.Loyalty.WebApp
                             offerRemovetlayer.PlayerId = playerId;
                             lPlayerIds.Add(offerRemovetlayer);
                             DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
-                            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock");
+                            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer);
 
                             if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                                 ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
