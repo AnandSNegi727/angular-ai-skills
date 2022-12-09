@@ -43,6 +43,7 @@ namespace ATI.Loyalty.WebApp.Business
         private const string SKIP = "@Skip";
         private const string STATUS_LIST = "StatusList";
         private const string IS_PRIVATE = "IsPrivate";
+        private const string ExcludeKioskAndBonusing = "@ExcludeIsBonusAndKiosk";
         private const string VALIDATE_FROM_DATE_PARM = "ValidFromDate";
         private const string VALIDATE_TO_DATE_PARM = "ValidToDate";
         private const string PLAYER_OFFER_ID_PARAM = "PlayerOfferID";
@@ -220,6 +221,8 @@ namespace ATI.Loyalty.WebApp.Business
                     db.AddInParameter(dbCommand, VALIDATE_TO_DATE_PARM, DbType.DateTime, validTo.Value);
                 if (isPrivate != null)
                     db.AddInParameter(dbCommand, IS_PRIVATE, DbType.Boolean, isPrivate);
+
+                db.AddInParameter(dbCommand, ExcludeKioskAndBonusing, DbType.Boolean, true);
                 DataSet dsMasterOffers = db.ExecuteDataSet(dbCommand);
 
                 if (dsMasterOffers != null && dsMasterOffers.Tables.Count > 0)
