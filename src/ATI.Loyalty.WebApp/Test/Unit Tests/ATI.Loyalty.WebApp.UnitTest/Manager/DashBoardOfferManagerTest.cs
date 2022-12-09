@@ -297,6 +297,23 @@ namespace WebApp.UnitTest.Manager
         }
 
         /// <summary>
+        /// Executes the get not assigned offer when valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetNotAssignedOffer_When_ValidData()
+        {
+            //Arrange
+            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new List<MasterOffer>() { new MasterOffer() { OfferTypeName = OfferTypes.Bonusing.ToString() }, new MasterOffer() { OfferTypeName = "Food Offer" } });
+
+            //Act
+            var actual = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1, null);
+
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(1, actual.Count);
+        }
+
+        /// <summary>
         /// Executes the get not assigned offer when throws exception.
         /// </summary>
         [TestMethod]
