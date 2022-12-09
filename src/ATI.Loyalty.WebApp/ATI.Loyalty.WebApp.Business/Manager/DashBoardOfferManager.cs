@@ -120,10 +120,7 @@ namespace ATI.Loyalty.WebApp.Business
         public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
         {
             List<MasterOffer> offers = _dashboardOfferDAL.GetNotAssignedOffer(playerID, propertyIDs, defaultPropertyID, isPrivate, skip, top, offerName: offerName, validFrom: validFrom, validTo: validTo);
-            if (offers != null && offers.Count > 0)
-            {
-                offers = offers.Where(x => x.OfferTypeName != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();
-            }
+            
             return offers;
         }
 
