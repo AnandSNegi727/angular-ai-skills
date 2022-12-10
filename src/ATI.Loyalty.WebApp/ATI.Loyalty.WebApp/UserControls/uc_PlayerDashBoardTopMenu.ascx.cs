@@ -809,17 +809,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('{Globalize(GlobalResourceKeys.ALERT_KEY)}','','warn', '{message}');");
                 }
-                if (Archived)
+                if (Archived || _Dap)
                 {
-                    alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('CONTACT INFORMATION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkEarnings.Attributes.Add("onclick", $"showModelPopup('EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkPendingEarnings.Attributes.Add("onclick", $"showModelPopup('PENDING EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkOverflowEarnings.Attributes.Add("onclick", $"showModelPopup('OVERFLOW EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkPlayerTransaction.Attributes.Add("onclick", $"showModelPopup('PLAYER TRANSACTION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkUPTranasaction.Attributes.Add("onclick", $"showModelPopup('UP TRANSACTION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkDiscretionaryComp.Attributes.Add("onclick", $"showModelPopup('DISCRETIONARY COMP','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkRunningBalances.Attributes.Add("onclick", $"showModelPopup('RUNNING BALANCES','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkTierPointsEarnings.Attributes.Add("onclick", $"showModelPopup('TIER POINTS EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
+                    alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('CONTACT INFORMATION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");                    
                 }
 
                 #endregion

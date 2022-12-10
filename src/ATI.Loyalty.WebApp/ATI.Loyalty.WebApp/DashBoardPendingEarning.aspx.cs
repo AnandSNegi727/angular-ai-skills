@@ -1001,9 +1001,9 @@ namespace ATI.Loyalty.WebApp
             isMerge = objMergeInquiryMgr.IsPlayerMergeVictim(playerId);
 
             #region Validate Against Merge,DAP or Deceased
-            if (isMerge || isDeceased)
+            if (isMerge || isDeceased || Archived)
             {
-                _inactivePlayerMessage = GlobalConstants.PATRON_ACCOUNT_INACTIVE;
+                _inactivePlayerMessage = GlobalConstants.FUNCTIONNOTALLOWED;
                 return true;
             }
             if (ViewState["TransactionType"] != null && Session[GlobalConstants.DEFAULTPROP] != null)
