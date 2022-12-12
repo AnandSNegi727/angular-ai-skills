@@ -316,15 +316,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                 }
             }
-            else if (menuDetails.MenuName.ContainsCaseCompared("ViewBucketBalances_Popup") && !Archived)
+            else if (menuDetails.MenuName.ContainsCaseCompared("ViewBucketBalances_Popup"))
             {
-                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
-                {
-                    string message = RestrictedMessage(menuDetails.MenuName);
-                    var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
-                    menuBuilder.Append(popupMenuUrl);
-                }
-                else if (PlayerId.Equals(0))
+                if (PlayerId.Equals(0))
                 {
                     menuBuilder.Append($"<a class='nav-link' title='{childMenuToolTip}'>");
                     //menuBuilder.Append("<i class='far fa-circle nav-icon'></i>");

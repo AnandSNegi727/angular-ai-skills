@@ -326,7 +326,7 @@
                 object.value = "1.0";
                 return true;
             }
-            object.value = parseFloat(object.value).toFixed(2);
+            object.value = parseFloat(object.value).toFixed(4);
         }
         function allowOnlyDecimal(object, e) {
             var regex = new RegExp("^[0-9\.]+$");
@@ -596,7 +596,7 @@
                                                                                         <asp:Label ID="lblExtTierName" Style="font-weight: bold;" runat="server" Text='<%# EvalTierName(Eval("TierID").ToString()) %>' />
                                                                                     </td>
                                                                                     <td>
-                                                                                        <asp:TextBox ID="txtExtBasis" MaxLength="6" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);" onkeypress="return allowOnlyDecimal(this,event);" runat="server" Text='<%# Eval("Basis") %>' CssClass="form-control form-control-sm lvTier" />
+                                                                                        <asp:TextBox ID="txtExtBasis" MaxLength="7" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);" onkeypress="return allowOnlyDecimal(this,event);" runat="server" Text='<%# Eval("Basis") %>' CssClass="form-control form-control-sm lvTier" />
                                                                                     </td>
                                                                                     <td>
                                                                                         <asp:TextBox ID="txtExtMinRedemptionTransValue" runat="server" onfocusout="return DefaultValue(this,event);" onpaste="return isValidDecimal(event);" onkeypress="return allowOnlyDecimal(this,event);" Text='<%# Eval("MinRedemptionTransValue") %>' CssClass="form-control form-control-sm lvTier" />
