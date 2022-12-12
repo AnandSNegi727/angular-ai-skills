@@ -96,9 +96,11 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
+                string DateFormat = string.Empty;
                 HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
-                if (hdnDateFormat == null) return string.Empty;
-                return hdnDateFormat.Value.Replace('D', 'd');
+                if (hdnDateFormat != null)
+                    DateFormat = hdnDateFormat.Value.Replace('D', 'd');
+                return DateFormat;
             }
         }
 
@@ -232,8 +234,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     _tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
                 }
-
-                if (_tripPeriodAttributes != null && _tripPeriodAttributes.Count >= 0)
+                
+                if (!_tripPeriodAttributes.IsNullOrEmpty())
                 {
                     ddldbTripsDateRange.DataSource = _tripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD });
                     ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
@@ -540,7 +542,8 @@ namespace ATI.Loyalty.WebApp
             Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
             Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
             Session[AppConstants.TRIP_SELECTED_TripNumber] = hdnSelectedTripNumber.Value;
-            Response.Redirect($"DashBoardTrips.aspx?{Request.Url.Query}", false);
+            string RedirectionUrl = string.Format("DashBoardTrips.aspx{0}", Request.Url.Query);            
+            Response.Redirect(RedirectionUrl, false);
         }
 
         protected void BtnTripHistorySearch_Click(object sender, EventArgs e)
