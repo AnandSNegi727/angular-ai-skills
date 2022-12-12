@@ -582,13 +582,13 @@ namespace ATI.Loyalty.WebApp
             if (string.IsNullOrEmpty(txtToDate.Text))
             {
                 if (!string.IsNullOrEmpty(txtFromDate.Text))
-                    ratingSearchOption.ToDate = DateTime.Now;
+                    ratingSearchOption.ToDate = DateTime.Now.AddDays(1);
                 else
                     ratingSearchOption.ToDate = null;
             }
             else
             {
-                ratingSearchOption.ToDate = Convert.ToDateTime(txtToDate.Text);
+                ratingSearchOption.ToDate = Convert.ToDateTime(txtToDate.Text).AddDays(1);                
             }
             ratingSearchOption.IsMaxTripNumber = isMaxNumber;
             ratingSearchOption.Properties = GetAllSelectedPropertyIds();
