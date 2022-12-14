@@ -678,7 +678,7 @@ namespace ATI.Loyalty.WebApp
             {
                 var searchOptions = GetTripSearchOption();
                 _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
-                if (_playerTripDetails == null || _playerTripDetails.Count() == 0)
+                if (_playerTripDetails.IsNullOrEmpty())
                 {
                     _playerTripHistoryDetail = new List<PlayerTripHistoryDetail>(); 
                     return resultSet;
@@ -692,7 +692,7 @@ namespace ATI.Loyalty.WebApp
                     .OrderByDescending(t => t.TripNumber)?
                     .GroupBy(p => p.TripNumber);
 
-                if (playerTripGroups == null || playerTripGroups.Count() == 0)
+                if (playerTripGroups.IsNullOrEmpty())
                 {
                     _playerTripHistoryDetail = new List<PlayerTripHistoryDetail>();
                     return resultSet;
