@@ -161,7 +161,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
                 Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypeIds();
                 Session[AppConstants.TRIP_SELECTED_TripNumber] = tripNumber;
-                Response.Redirect($"DashBoardTrips.aspx?{Request.Url.Query}", false);
+                string RedirectionUrl = $"DashBoardTrips.aspx?UPlayerId={Session[CommonShared.GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[CommonShared.GlobalConstants.PLAYER_ID]}&";
+                Response.Redirect(RedirectionUrl, false);
             }
         }
 

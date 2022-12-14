@@ -544,8 +544,8 @@ namespace ATI.Loyalty.WebApp
 
             Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
             Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
-            Session[AppConstants.TRIP_SELECTED_TripNumber] = hdnSelectedTripNumber.Value;            
-            string RedirectionUrl = string.Format("DashBoardTrips.aspx{0}", Request.Url.Query);            
+            Session[AppConstants.TRIP_SELECTED_TripNumber] = hdnSelectedTripNumber.Value;
+            string RedirectionUrl = $"DashBoardTrips.aspx?UPlayerId={Session[CommonShared.GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[CommonShared.GlobalConstants.PLAYER_ID]}&";                 
             Response.Redirect(RedirectionUrl, false);
         }
 
