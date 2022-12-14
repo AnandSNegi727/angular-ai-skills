@@ -903,13 +903,7 @@ namespace ATI.Loyalty.WebApp
                     && SocialList.Count == 0 && SmsList.Count == 0)
                 {
                     SetDefaultEnrollmentType();
-                }
-
-
-                if (!string.IsNullOrWhiteSpace(hdnImagease64.Value))
-                {
-                    playerImage.ImageUrl = imgCard.ImageUrl = "data:image/jpeg;base64," + hdnImagease64.Value;
-                }
+                }             
             }
             catch (Exception ex)
             {
