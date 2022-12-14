@@ -3068,19 +3068,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                             string base64String = Convert.ToBase64String(ByteZoom, 0, ByteZoom.Length);
 
                             playerImage.ImageUrl = imgPlyrImage.ImageUrl = "data:image/jpeg;base64," + base64String;
-                            //hdnZoomPlayer.Value = ImageToBase64(bMap, System.Drawing.Imaging.ImageFormat.Png);
                             Session["PlayerBytesZoom"] = ByteZoom;
-                            //playerImage.ImageUrl = ReturnImageURL(ByteZoom);
-                            //ImgZoomPlayer.ImageUrl = "~/PlayerImageZoomHandler.aspx";
+                            playerImage.CssClass = string.Empty;
                         }
                         else if (StrImgTyp == "I")
                         {
                             Session["sessionBytesZoom"] = ByteZoom;
                             string base64String = Convert.ToBase64String(ByteZoom, 0, ByteZoom.Length);
                             playerImage.ImageUrl = imgIdentificationImg.ImageUrl = "data:image/jpeg;base64," + base64String;
+                            playerImage.CssClass = string.Empty;
                             Random r = new Random();
                             int n = r.Next();
-                            //ImgZoomCard.ImageUrl = "~/CardImageZoomHandler.aspx?num=" + n.ToString();
+                            
                         }
 
                     }
