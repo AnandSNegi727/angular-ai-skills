@@ -539,9 +539,12 @@ namespace ATI.Loyalty.WebApp
 
         protected void NavigateToTripRating(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(Request.Url.Query))
+                return;
+
             Session[AppConstants.TRIP_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
             Session[AppConstants.TRIP_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
-            Session[AppConstants.TRIP_SELECTED_TripNumber] = hdnSelectedTripNumber.Value;
+            Session[AppConstants.TRIP_SELECTED_TripNumber] = hdnSelectedTripNumber.Value;            
             string RedirectionUrl = string.Format("DashBoardTrips.aspx{0}", Request.Url.Query);            
             Response.Redirect(RedirectionUrl, false);
         }

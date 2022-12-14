@@ -152,6 +152,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void LnkTrpNmbr_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(Request.Url.Query))
+                return;
+
             if (!string.IsNullOrEmpty(hidTripNumber.Value)
                 && long.TryParse(hidTripNumber.Value, out long tripNumber))
             {
