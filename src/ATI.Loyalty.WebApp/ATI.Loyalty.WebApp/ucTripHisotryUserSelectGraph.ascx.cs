@@ -678,7 +678,11 @@ namespace ATI.Loyalty.WebApp
             {
                 var searchOptions = GetTripSearchOption();
                 _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
-                if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
+                if (_playerTripDetails.IsNullOrEmpty())
+                {
+                    _playerTripHistoryDetail = new List<PlayerTripHistoryDetail>(); 
+                    return resultSet;
+                }
 
                 _playerTripDetails = (dateRangeFilterText.Equals(AppConstants.CURRENT_TRIP))
                     ? _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList()
@@ -688,7 +692,11 @@ namespace ATI.Loyalty.WebApp
                     .OrderByDescending(t => t.TripNumber)?
                     .GroupBy(p => p.TripNumber);
 
-                if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
+                if (playerTripGroups.IsNullOrEmpty())
+                {
+                    _playerTripHistoryDetail = new List<PlayerTripHistoryDetail>();
+                    return resultSet;
+                }
 
                 if (dateRangeFilterText.Equals(AppConstants.LastTripPeriodAttribute)
                     && int.TryParse(txtTripPeriodValue.Text, out int value))
