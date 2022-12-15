@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 
-namespace HA.HALo.Lounge.Client.Utility
+namespace ATI.Loyalty.Doorman.Client.Utility
 {
    public class StringModifier
     {

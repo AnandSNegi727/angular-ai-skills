@@ -1,16 +1,16 @@
 using System;
 using System.Net;
 using ATI.Loyalty.Doorman.Client.Properties;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 
-namespace HA.HALo.Lounge.Client.Model
+namespace ATI.Loyalty.Doorman.Client.Model
 {
-    public class LoungeConfiguration
+    public class DoormanConfiguration
     {
-        private static LoungeConfiguration instance;
+        private static DoormanConfiguration instance;
         private static string lockStr = "lockStr";
 
-        private LoungeConfiguration()
+        private DoormanConfiguration()
         {
         }
 
@@ -28,7 +28,7 @@ namespace HA.HALo.Lounge.Client.Model
 
         public String HostName { get; set; }
 
-        public static LoungeConfiguration Instance()
+        public static DoormanConfiguration Instance()
         {
             if (instance == null)
             {
@@ -45,11 +45,11 @@ namespace HA.HALo.Lounge.Client.Model
 
         private static void LoadConfigData()
         {
-            instance = new LoungeConfiguration();
+            instance = new DoormanConfiguration();
             instance.IsSuccess = false;
             try
             {
-                LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient();
+                DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient();
                 instance.ConfigData = client.GetApplicationData();
                 instance.IsSuccess = instance.ConfigData.Success;
 

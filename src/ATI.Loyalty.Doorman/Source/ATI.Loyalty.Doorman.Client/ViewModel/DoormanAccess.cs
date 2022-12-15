@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Media;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Common.Enums;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
 
-namespace HA.HALo.Lounge.Client.ViewModel
+namespace ATI.Loyalty.Doorman.Client.ViewModel
 {
-    public class LoungeAccess : INotifyPropertyChanged
+    public class DoormanAccess : INotifyPropertyChanged
     {
         public void SetDefaults()
         {
@@ -366,8 +366,8 @@ namespace HA.HALo.Lounge.Client.ViewModel
             }
         }
 
-        LoungeProperty selectedPropCode;
-        public LoungeProperty SelectedPropCode
+        DoormanProperty selectedPropCode;
+        public DoormanProperty SelectedPropCode
         {
             get { return selectedPropCode; }
             set
@@ -398,7 +398,7 @@ namespace HA.HALo.Lounge.Client.ViewModel
             get
             {
                 string guestId = string.Empty;
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
                     bool result = false;
                     result = client.IsNineDigitOn();
@@ -425,7 +425,7 @@ namespace HA.HALo.Lounge.Client.ViewModel
         {
             get
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
                     bool result = client.IsNineDigitOn();
                     return !result ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;

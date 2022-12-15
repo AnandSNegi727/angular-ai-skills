@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.Lounge.Common.Constants;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Entity;
 
-namespace HA.HALo.Lounge.Client.Model
+namespace ATI.Loyalty.Doorman.Client.Model
 {
-    public class LoungeModel
+    public class DoormanModel
     {
         /// <summary>
         /// Logins the specified user name.
@@ -23,7 +23,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
                     return client.Login(userName, password, domain, locationID,IpAddress);
                 }
@@ -56,7 +56,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
                     return client.InsertOverridingLog(strIPAddress, strComments, strSupervisorLogin, strLoginUserName, strNewValue, strOriginalValue, lnPlayerID, lnPropertyID, StrCreatedBy, transactionID, reasonID, passwordUsed, overrideTypeId);
                 }
@@ -71,16 +71,16 @@ namespace HA.HALo.Lounge.Client.Model
         /// Gets the player information.
         /// </summary>
         /// <param name="playerUniversalID">The player universal identifier.</param>
-        /// <param name="loungeID">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <param name="LoggedInUser">The logged in user.</param>
         /// <returns></returns>
-        public static PlayerInfoResponse GetPlayerInfo(string playerUniversalID, long loungeID, string LoggedInUser = null)
+        public static PlayerInfoResponse GetPlayerInfo(string playerUniversalID, long doormanId, string LoggedInUser = null)
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
-                    return client.GetPlayerInfo(playerUniversalID, loungeID, LoggedInUser);
+                    return client.GetPlayerInfo(playerUniversalID, doormanId, LoggedInUser);
                 }
             }
             catch
@@ -94,15 +94,15 @@ namespace HA.HALo.Lounge.Client.Model
         /// </summary>
         /// <param name="primaryUID">The primary uid.</param>
         /// <param name="guestUID">The guest uid.</param>
-        /// <param name="loungeID">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <returns></returns>
-        public static PlayerInfoResponse GetGuestInfo(string primaryUID, string guestUID, long loungeID)
+        public static PlayerInfoResponse GetGuestInfo(string primaryUID, string guestUID, long doormanId)
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
-                    return client.GetGuestInfo(primaryUID, guestUID, loungeID);
+                    return client.GetGuestInfo(primaryUID, guestUID, doormanId);
                 }
             }
             catch
@@ -112,17 +112,17 @@ namespace HA.HALo.Lounge.Client.Model
         }
 
         /// <summary>
-        /// Redeems the lounge entry.
+        /// Redeems the Doorman entry.
         /// </summary>
         /// <param name="request">The request.</param>
         /// <returns></returns>
-        public static RedeemResponse RedeemLoungeEntry(RedeemRequest request, AdjustmentRequests adjustmentRequest)
+        public static RedeemResponse RedeemDoormanEntry(RedeemRequest request, AdjustmentRequests adjustmentRequest)
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
-                    return client.RedeemLoungeEntry(request, adjustmentRequest);
+                    return client.RedeemDoormanEntry(request, adjustmentRequest);
                 }
             }
             catch(Exception)
@@ -193,7 +193,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
                     return client.GetOVerrideType(overrideTypeId);
                 }
@@ -214,7 +214,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
                     client.VoidTrip(tripNumbers.ToArray(), overrideInfo);
                 }
@@ -228,21 +228,21 @@ namespace HA.HALo.Lounge.Client.Model
         }
 
         /// <summary>
-        /// Denies the lounge trip.
+        /// Denies the Doorman trip.
         /// </summary>
-        /// <param name="loungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <param name="playerId">The player identifier.</param>
         /// <param name="reason">The reason.</param>
         /// <param name="createdBy">The created by.</param>
         /// <returns></returns>
-        public static bool DenyLoungeTrip(long? loungeId, long? playerId, string reason, string createdBy)
+        public static bool DenyDoormanTrip(long? doormanId, long? playerId, string reason, string createdBy)
         {
             bool result = false;
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
-                    result = client.DenyLoungeTrip(loungeId, playerId, reason, createdBy);
+                    result = client.DenyDoormanTrip(doormanId, playerId, reason, createdBy);
                 }
             }
             catch
@@ -255,17 +255,17 @@ namespace HA.HALo.Lounge.Client.Model
         }
 
         ///// <summary>
-        ///// Void the lounge entry for buckets.
+        ///// Void the Doorman entry for buckets.
         ///// </summary>
         ///// <param name="request">The request.</param>
         ///// <returns></returns>
-        public static bool VoidLoungeEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo)
+        public static bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo)
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
                 {
-                  return client.VoidLoungeEntry(adjustmentRequest, overrideInfo);
+                  return client.VoidDoormanEntry(adjustmentRequest, overrideInfo);
                 }
             }
             catch (Exception)
