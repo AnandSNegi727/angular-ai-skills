@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.ServiceModel;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 
-namespace HA.HALo.Lounge.Common.ServiceContract
+namespace ATI.Loyalty.Doorman.Common.ServiceContract
 {
 
     [ServiceContract]
-    public interface ILoungeService
+    public interface IDoormanService
     {
         /// <summary>
         /// Determines whether [is registered client].
@@ -49,29 +49,29 @@ namespace HA.HALo.Lounge.Common.ServiceContract
         /// Gets the player information.
         /// </summary>
         /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="loungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <param name="LoggedInUser">The logged in user.</param>
         /// <returns></returns>
         [OperationContract]
-        PlayerInfoResponse GetPlayerInfo(string PlayerID, long loungeID, string LoggedInUser = null);
+        PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string LoggedInUser = null);
 
         /// <summary>
         /// Gets the guest information.
         /// </summary>
         /// <param name="primaryUPlayerID">The primary u player identifier.</param>
         /// <param name="guestUPlayerID">The guest u player identifier.</param>
-        /// <param name="loungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long loungeID);
+        PlayerInfoResponse GetGuestInfo(string primaryUPlayerID, string guestUPlayerID, long doormanID);
 
         /// <summary>
-        /// Redeems the lounge entry.
+        /// Redeems the Doorman entry.
         /// </summary>
         /// <param name="RedeemRequest">The redeem request.</param>
         /// <returns></returns>
         [OperationContract]
-        RedeemResponse RedeemLoungeEntry(RedeemRequest RedeemRequest, AdjustmentRequests adjustmentRequest);
+        RedeemResponse RedeemDoormanEntry(RedeemRequest RedeemRequest, AdjustmentRequests adjustmentRequest);
 
 
         /// <summary>
@@ -117,18 +117,18 @@ namespace HA.HALo.Lounge.Common.ServiceContract
         bool VoidTrip(List<long> tripNumber, OverrideLogInfo overrideInfo);
 
         /// <summary>
-        /// Denies the lounge trip.
+        /// Denies the Doorman trip.
         /// </summary>
-        /// <param name="loungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <param name="playerId">The player identifier.</param>
         /// <param name="reason">The reason.</param>
         /// <param name="createdBy">The created by.</param>
         /// <returns></returns>
         [OperationContract]
-        bool DenyLoungeTrip(long? loungeId, long? playerId, string reason, string createdBy);
+        bool DenyDoormanTrip(long? doormanId, long? playerId, string reason, string createdBy);
 
 
         [OperationContract]
-        bool VoidLoungeEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo);
+        bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo);
     }
 }

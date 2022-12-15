@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Enums
+namespace ATI.Loyalty.Doorman.Common.Enums
 {
-    public enum LoungeMessageType
+    public enum DoormanMessageType
     {
         AccountFrozen = 1,
         DontAllowPatron = 2,

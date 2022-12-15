@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Data
+namespace ATI.Loyalty.Doorman.Common.Data
 {
     public static class Constants
     {
@@ -68,9 +68,9 @@ namespace HA.HALo.Lounge.Common.Data
         public const String DontAllowSuspended = "Lounge_DontAllowSuspended";
 
         /// <summary>
-        /// The host mode halo core
+        /// The host mode Loyalty core
         /// </summary>
-        public const String HostModeHaloCore = "HALoCore";
+        public const String HostModeLoyaltyCore = "Loyalty";
 
         /// <summary>
         /// The host mode mohegan sun

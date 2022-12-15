@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Common.Enums;
+using ATI.Loyalty.Doorman.Common.Enums;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
     public class PlayerInfoResponse : BaseResponse
     {

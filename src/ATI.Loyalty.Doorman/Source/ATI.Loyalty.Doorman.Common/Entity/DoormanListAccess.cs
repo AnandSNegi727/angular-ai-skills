@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
-    public class LoungeListAccess
+    public class DoormanListAccess
     {
         public bool ListBasedAccess { get; set; }
         public bool FreeEntryWithListAccess { get; set; }

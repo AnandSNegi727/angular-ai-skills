@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Constants
+namespace ATI.Loyalty.Doorman.Common.Constants
 {
-    public static class LoungeConstants
+    public static class DoormanConstants
     {
         /// <summary>
-        /// The lounge service URI configuration name
+        /// The Doorman service URI configuration name
         /// </summary>
-        public const string LoungeServiceURIConfigName = "LoungeServiceURI";
+        public const string DoormanServiceURIConfigName = "DoormanServiceURI";
 
         /// <summary>
         /// The player activity service URL configuration name
@@ -53,14 +53,14 @@ namespace HA.HALo.Lounge.Common.Constants
         public const string SinglePropertyCorpProp = "corpprop";
 
         /// <summary>
-        /// The lounge employee identifier
+        /// The Doorman employee identifier
         /// </summary>
-        public const string LoungeEmployeeID = "LoungeEmployeeID";
+        public const string DoormanEmployeeID = "DoormanEmployeeID";
 
         /// <summary>
-        /// The lounge default purpose identifier
+        /// The Doorman default purpose identifier
         /// </summary>
-        public const string LoungeDefaultPurposeID = "LoungeDefaultPurposeID";
+        public const string DoormanDefaultPurposeID = "DoormanDefaultPurposeID";
 
         /// <summary>
         /// The s2 s money151
@@ -83,19 +83,19 @@ namespace HA.HALo.Lounge.Common.Constants
         public const string NineDigitPlayerID = "NINEDIGITPLAYERID";
 
         /// <summary>
-        /// The lounge excluded override type identifier
+        /// The Doorman excluded override type identifier
         /// </summary>
-        public const long LoungeExcludedOverrideTypeID = 10017;
+        public const long DoormanExcludedOverrideTypeID = 10017;
 
         /// <summary>
-        /// The lounge DNQ override type identifier
+        /// The Doorman DNQ override type identifier
         /// </summary>
-        public const long LoungeDNQOverrideTypeID = 10019;
+        public const long DoormanDNQOverrideTypeID = 10019;
 
         /// <summary>
-        /// The lounge guest exceed override type identifier
+        /// The Doorman guest exceed override type identifier
         /// </summary>
-        public const long LoungeGuestExceedOverrideTypeID = 10020;
+        public const long DoormanGuestExceedOverrideTypeID = 10020;
 
         /// <summary>
         /// The single transaction limit reached
@@ -108,9 +108,9 @@ namespace HA.HALo.Lounge.Common.Constants
         public const long DailyRedemptionLimitReached = -15;
 
         /// <summary>
-        /// The void lounge trip override type identifier
+        /// The void Doorman trip override type identifier
         /// </summary>
-        public const long VoidLoungeTripOverrideTypeID = 10018;
+        public const long VoidDoormanTripOverrideTypeID = 10018;
 
         /// <summary>
         /// Bucket transaction failed message code

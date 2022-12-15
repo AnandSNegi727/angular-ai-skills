@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.ComponentModel;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
-    public class LoungeProperty : INotifyPropertyChanged
+    public class DoormanProperty : INotifyPropertyChanged
     {
         string _PropCode;
         public string PropCode

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
-    public class LoungeReasonCode
+    public class DoormanReasonCode
     {
         public long? ID { get; set; }
 

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Ati.Buckets.Models.Enums;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
     public class AdjustmentRequest
     {
