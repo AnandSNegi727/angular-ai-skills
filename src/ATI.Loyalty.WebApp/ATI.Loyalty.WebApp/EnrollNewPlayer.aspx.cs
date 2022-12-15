@@ -596,6 +596,8 @@ namespace ATI.Loyalty.WebApp
             set { ViewState["DisableClendar"] = value; }
         }
 
+        public static long PropIdForScan;
+
         #region ""      Page Events     ""
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -649,6 +651,7 @@ namespace ATI.Loyalty.WebApp
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
 
                     propertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
+                    PropIdForScan = propertyID.Value;
 
                     //Fetch the Enrollment Name Configured for Kiosk and remove the same from Enrollment Type List.
                     ConfigurationBLL configBll = new ConfigurationBLL();
@@ -903,7 +906,7 @@ namespace ATI.Loyalty.WebApp
                     && SocialList.Count == 0 && SmsList.Count == 0)
                 {
                     SetDefaultEnrollmentType();
-                }             
+                }
             }
             catch (Exception ex)
             {
@@ -1125,10 +1128,10 @@ namespace ATI.Loyalty.WebApp
                         txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
                     }
                     hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
-                    lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0)? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
+                    lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0) ? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
                     btnNUmberOfCard.Enabled = OtherCriterias.DefaultCount > 0;
 
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('"+ NOTIFICATION + "');", true);
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('" + NOTIFICATION + "');", true);
                     updPnlPrintCard.Update();
                     #endregion
                 }
@@ -1409,11 +1412,11 @@ namespace ATI.Loyalty.WebApp
         private void BindEnrollmentProperty(long? selectedPropertyId)
         {
             bool isEditPatron = Request.QueryString.AllKeys.Contains(MODE) && Request.QueryString[MODE] == EDIT;
-            
+
             EnrollmentPropertyPanel.Visible = (EnrollmentTypeFields.EnrollmentTypeFieldList != null)
                 ? EnrollmentTypeFields.EnrollmentTypeFieldList.Any(x => x.FieldName.Equals(EnrollmentPropertyName)) && !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == EnrollmentPropertyName).IsNotVisible
                 : false;
-            
+
             if (EnrollmentPropertyPanel.Visible)
             {
                 PropertyNetworkRangeManager networkRangeManager = new PropertyNetworkRangeManager();
@@ -2508,16 +2511,16 @@ namespace ATI.Loyalty.WebApp
             }
             return message;
         }
-        
+
 
         public long DefaultEnrollmentValueId(EnrollmentDefaultEnums enrollmentDefaultEnums)
         {
             long defaultValue = 0;
             long propertyId = Convert.ToInt64(Session["DefaultProp"]);
-            if(EnrollmentDefaultList?.Any() == true)
+            if (EnrollmentDefaultList?.Any() == true)
             {
                 var enrollmentDefault = EnrollmentDefaultList.Where(x => x.EnrollmentDefaultKey == enrollmentDefaultEnums.ToString());
-                if(enrollmentDefault != null)
+                if (enrollmentDefault != null)
                 {
                     switch (enrollmentDefaultEnums)
                     {
@@ -2618,7 +2621,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     var addresses = pnlAddress.Controls
                                             .OfType<ucPlayerAddress>()
-                                            .Where(x=> x.IsValidAddress())
+                                            .Where(x => x.IsValidAddress())
                                             .ToList();
                     if (addresses.Any())
                     {
@@ -2631,7 +2634,7 @@ namespace ATI.Loyalty.WebApp
                                     && addresses.Count > addressList.Count
                                     && !addresses.Any(x => x.Prefered.Checked)))
                         {
-                            message += string.Format(",{0}",GlobalConstants.PlayerPreferredRequired);
+                            message += string.Format(",{0}", GlobalConstants.PlayerPreferredRequired);
                         }
                     }
                 }
@@ -2647,13 +2650,13 @@ namespace ATI.Loyalty.WebApp
                     //Check for enrollmnet defaults and filter out the list
 
                     long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.EmailType);
-                    if(defaultValue != 0)
+                    if (defaultValue != 0)
                     {
                         var existingDefaultEmails = emails.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
-                        if(existingDefaultEmails?.Any() == true)
+                        if (existingDefaultEmails?.Any() == true)
                         {
                             var existingDefaultEmail = existingDefaultEmails.FirstOrDefault();
-                            if(existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.EmailAddress.Text) && existingDefaultEmail.DropDownStatus.SelectedValue.IsIn("-1"))
+                            if (existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.EmailAddress.Text) && existingDefaultEmail.DropDownStatus.SelectedValue.IsIn("-1"))
                             {
                                 emails = emails.Except(existingDefaultEmails).ToList();
                             }
@@ -2762,8 +2765,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     var telephones = pnlTelephone.Controls
                                             .OfType<ucPlayerTelephone>()
-                                            .Where(x=>!x.DropDownStatus.SelectedValue.IsIn("-1") 
-                                                        || !x.DropDownType.SelectedValue.IsIn("-1") 
+                                            .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
                                                         || !string.IsNullOrEmpty(x.PhoneNumber.Text))
                                             .ToList();
                     //Check for enrollmnet defaults and filter out the list
@@ -2788,8 +2791,8 @@ namespace ATI.Loyalty.WebApp
 
                         var validTelephoneStatusList = telephones.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
 
-                        if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked) 
-                            || (string.IsNullOrEmpty(Request.QueryString[MODE]) 
+                        if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
                                     && !validTelephoneStatusList.Any(x => x.Prefered.Checked))
                             || (Request.QueryString[MODE].IsIn(EDIT)
                                     && telephones.Count > telephonesList.Count
@@ -4119,7 +4122,7 @@ namespace ATI.Loyalty.WebApp
 
                             #endregion
                         }
-                       
+
                         if (pnlAddress.Visible)
                             address.ForEach(x => x.Save(PlayerId));
                         if (pnlTelephone.Visible)
@@ -4643,7 +4646,7 @@ namespace ATI.Loyalty.WebApp
                         lblSocial.Visible = false;
                         rbSocial.Visible = false;
                     }
-                    
+
                     #endregion
 
                     #region ""      SMS     ""
@@ -4691,7 +4694,7 @@ namespace ATI.Loyalty.WebApp
                         lblSMS.Visible = false;
                         rbSMS.Visible = false;
                     }
-                    
+
                     #endregion
 
                     #region ""      PIN     ""
@@ -4833,7 +4836,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (isPreferred && lstPlayerEmailCI.Any(x => x.ID == id))
                             {
-                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4,5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
                                 if (newPreferredInfo != null)
                                 {
                                     newPreferredInfo.Preferred = true;
@@ -5199,8 +5202,8 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                DataSet ds = EnrollmentDAL.GetScanDataByKey(key);
-                if (ds != null && ds.Tables[0].Rows.Count > 0)
+                DataSet ds = EnrollmentDAL.GetScanDataByKey(key, PropIdForScan);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                 {
                     DataRow drow = ds.Tables[0].Rows[0];
 
@@ -5218,6 +5221,7 @@ namespace ATI.Loyalty.WebApp
                     scanData.AppendFormat("{0}|{1};", "DTYPE", drow["IDType"]);
                     scanData.AppendFormat("{0}|{1};", "SEX", drow["Gender"]);
                     scanData.AppendFormat("{0}|{1};", "STATUS", drow["Status"]);
+                    scanData.AppendFormat("{0}|{1};", "CT", drow["Country"]);//TODO
                 }
             }
             catch (Exception ex)

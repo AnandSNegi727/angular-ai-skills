@@ -1942,7 +1942,7 @@ namespace ATI.Loyalty.WebApp.Business
         }
         # endregion
 
-        public static DataSet GetScanDataByKey(string ScanDataKey)
+        public static DataSet GetScanDataByKey(string ScanDataKey,long propertyId)
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -1951,6 +1951,7 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ScanData_Get");
                 db.AddInParameter(dbCommand, "@ScanDataKey", DbType.String, ScanDataKey);
+                db.AddInParameter(dbCommand, "@PropertyID", DbType.String, propertyId);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)

@@ -230,10 +230,7 @@
                         break;
                     case "ST":
                         document.getElementById('<%= ddlState.ClientID%>').value = keypair[1];
-                        if ($('#' + document.getElementById('<%= ddlState.ClientID%>').id).attr("onchange") != null ||
-                            $('#' + document.getElementById('<%= ddlState.ClientID%>').id).attr("onchange") != 'undefined') {
-                            $('#' + document.getElementById('<%= ddlState.ClientID%>').id).change();
-                        }
+                        document.getElementById('<%=hdnState.ClientID%>').value = keypair[1];
                         break;
                     case "ZIP":
                         var zipCode = keypair[1];
@@ -243,6 +240,9 @@
                         }
                         else
                             document.getElementById('<%= txtZipPostalCode.ClientID%>').value = zipCode;
+                        break;
+                    case "CT":
+                        document.getElementById('<%= ddlCountry.ClientID%>').value = keypair[1];
                         break;
                 }
             }
