@@ -489,7 +489,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    CalculateBalance();
+                    CalculateBalance(isApplyCoversion: true);
                 }
             }
             catch (Exception ex)
@@ -572,9 +572,9 @@ namespace ATI.Loyalty.WebApp
                     int.TryParse(ddlBucket.SelectedValue, out bucketViewId);
 
                     // removing currency symbol from comp value
-                    compValue = (!string.IsNullOrEmpty(GetCurrencySymbol(bucketViewId))
-                                && (hdnCompVal.Value.IndexOf(GetCurrencySymbol(bucketViewId)) >= 0))
-                        ? compValue = hdnCompVal.Value.Replace(GetCurrencySymbol(bucketViewId), string.Empty)
+                    compValue = (!string.IsNullOrEmpty(_currencySymbol)
+                                && (hdnCompVal.Value.IndexOf(_currencySymbol) >= 0))
+                        ? hdnCompVal.Value.Replace(_currencySymbol, string.Empty)
                         : hdnCompVal.Value;
 
                     if (Convert.ToDecimal(compValue) > 0)
@@ -741,8 +741,17 @@ namespace ATI.Loyalty.WebApp
 
                 if (isSuccess)
                 {
-
-                    var formattedValue = GetFormatedBalance(_currencySymbol, compIssueInfo.CompValue, _precision);
+                    BucketInfo bucketInfo = PrimaryBucketDetail(compIssueInfo.BucketViewId);
+                    string formattedValue = string.Empty;
+                    if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                    {
+                        compIssueInfo.CompValue = compIssueInfo.CompValue * (bucketInfo.ConversionRate ?? 1);
+                        formattedValue = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compIssueInfo.CompValue, bucketInfo.DataPrecision);
+                    }
+                    else
+                    {
+                        formattedValue = GetFormatedBalance(_currencySymbol, compIssueInfo.CompValue, _precision);
+                    }
 
                     if (rdoDiscretionaryComp.Checked)
                         compMessage = string.Format(Localize($"IssueDcompSuccess"), compNumber, formattedValue);
@@ -1492,7 +1501,7 @@ namespace ATI.Loyalty.WebApp
             return propertyId;
         }
 
-        private void CalculateBalance()
+        private void CalculateBalance(bool isApplyCoversion = false)
         {
             try
             {
@@ -1532,6 +1541,20 @@ namespace ATI.Loyalty.WebApp
                     var dcompBalance = BucketApiHandler.ApiAccess.GetDcompBalance(PlayerId, ddlProperty.SelectedValue, bucketViewId.ToString());
                     bucketViewBalance = dcompBalance == null || !dcompBalance.Any() ? 0 : (decimal)dcompBalance?.FirstOrDefault()?.Balance;
                 }
+                // update compAmount with conversion rate
+                if ((!btnIssueComp.Enabled || isApplyCoversion) && compAmount > 0)
+                {
+                    BucketInfo bucketInfo = PrimaryBucketDetail(bucketViewId);
+                    if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                    {
+                        lblCompValue.Text = string.Concat(" (", GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compAmount, bucketInfo.DataPrecision), ")");
+                        compAmount = compAmount / (bucketInfo.ConversionRate ?? 1);
+                    }
+                    else
+                    {
+                        lblCompValue.Text = string.Empty;
+                    }
+                }
 
                 // calculating comp remaining balance amount
                 compRemainingAmount = bucketViewBalance - compAmount;
@@ -1557,25 +1580,21 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private BucketInfo PrimaryBucketDetail(int bucketViewId)
+        {
+            var primaryBucketId = (from bucketView in _bucketViewCollection
+                                   where bucketView.Id.Equals(bucketViewId)
+                                   from bucket in bucketView.BucketInfo
+                                   where bucket.IsPrimaryBucket
+                                   select bucket.Id)?.FirstOrDefault();
+
+            var bucketInfo = _bucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+            return bucketInfo;
+        }
+
         private List<CompItemInfo> GetCompItemList()
         {
             return CompDAL.GetCompItemsByOutletType(Convert.ToInt64(DDLCompType.SelectedValue), objSessionInfo.ADGroups);
-        }
-
-        private void SetCurrencyLabel(Label label, decimal Value)
-        {
-            label.Text = GetAsFormattedCurrency(Value);
-            label.ForeColor = Value >= 0 ? Color.Black : Color.Red;
-        }
-
-        private int GetCompCount(string SelectedCompCount)
-        {
-            int compCount;
-            if (string.IsNullOrEmpty(SelectedCompCount) || !(int.TryParse(SelectedCompCount.Trim(), out compCount)))
-            {
-                compCount = 0;
-            }
-            return compCount;
         }
 
         private string GetAsFormattedCurrency(decimal Value)
@@ -1616,36 +1635,6 @@ namespace ATI.Loyalty.WebApp
             return GetFormatedBalance(currencySymbol, amount, precisionValue);
         }
 
-        private string GetCurrencySymbol(int bucketViewId)
-        {
-            var symbol = string.Empty;
-            int currencyId = 0;
-            try
-            {
-                // getting underlying bucket of bucket view
-                var bucketInfos = _bucketViewCollection.FirstOrDefault(bv => bv.Id.Equals(bucketViewId))?.BucketInfo;
-                if (bucketInfos != null && bucketInfos.Any(b => b.IsPrimaryBucket))
-                {
-                    // getting primary bucket id
-                    var pBucketId = bucketInfos.FirstOrDefault(b => b.IsPrimaryBucket)?.Id;
-
-                    // getting currencyId of primary bucket
-                    currencyId = _bucketInfoCollection.FirstOrDefault(buc => buc.ID.Equals(pBucketId)).CurrencyID;
-                }
-
-                // getting currency symbol based on currencyId
-                if (_currencyCollection != null
-                    && _currencyCollection.Any(c => c.CurrencyID.Equals(currencyId)))
-                {
-                    symbol = _currencyCollection.FirstOrDefault(c => c.CurrencyID.Equals(currencyId))?.Symbol;
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            }
-            return symbol;
-        }
 
         private string GetFormatedBalance(string symbol, decimal balance, int precision)
         {
