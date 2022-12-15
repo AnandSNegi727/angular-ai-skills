@@ -1,15 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.HALo.Lounge.Common.Interfaces;
-using HA.HALo.Lounge.Common.Entity;
 using ATI.Loyalty.Common.Authentication.Factory;
-using HA.HALo.Lounge.Data;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Data;
+using System;
 
-namespace HA.HALo.Lounge.Business.LoginManager
+namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
-    public class HALoCoreLoginManager : LoginManager, ILoginManager
+    public class LoyaltyCoreLoginManager : LoginManager, ILoginManager
     {
         /// <summary>
         /// The user login attempt

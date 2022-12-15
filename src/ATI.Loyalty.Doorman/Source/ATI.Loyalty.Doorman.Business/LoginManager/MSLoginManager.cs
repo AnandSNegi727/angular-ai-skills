@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Common.Interfaces;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Authentication.Interfaces;
 using ATI.Loyalty.Common.Utilities;
-using HA.HALo.Lounge.Data;
-using HA.HALo.Lounge.Common.Constants;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Doorman.Common.Constants;
 
-namespace HA.HALo.Lounge.Business.LoginManager
+namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
     public class MSLoginManager : LoginManager, ILoginManager
     {
@@ -37,7 +37,7 @@ namespace HA.HALo.Lounge.Business.LoginManager
         public MSLoginManager()
         {
             SafeData data = new SafeData();
-            _employeeIDAttribute = data.SafeString(_config.GetConfigPropDetailValue(LoungeConstants.EmployeeIDAttributeConfigName));
+            _employeeIDAttribute = data.SafeString(_config.GetConfigPropDetailValue(DoormanConstants.EmployeeIDAttributeConfigName));
         }
         #endregion
 
@@ -62,7 +62,7 @@ namespace HA.HALo.Lounge.Business.LoginManager
                 {
                     string aCSCID = string.Empty;
 
-                    string activityURL = _config.GetConfigPropDetailValue(LoungeConstants.PlayerActivityServiceURLConfigName);
+                    string activityURL = _config.GetConfigPropDetailValue(DoormanConstants.PlayerActivityServiceURLConfigName);
 
                     using (ActivityService.ActivityClient client = new ActivityService.ActivityClient(BASICHTTPBINDING_ACTIVITY, activityURL))
                     {

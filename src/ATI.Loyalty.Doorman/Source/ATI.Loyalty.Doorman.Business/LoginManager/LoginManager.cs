@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Authentication.Factory;
-using HA.HALo.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Authentication.Interfaces;
 
-namespace HA.HALo.Lounge.Business.LoginManager
+namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
     public abstract class LoginManager
     {
@@ -25,19 +25,19 @@ namespace HA.HALo.Lounge.Business.LoginManager
         /// <summary>
         /// The database
         /// </summary>
-        protected HALoLoungeDBDB db = new HALoLoungeDBDB();
+        protected LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
         /// <summary>
-        /// The lounge loginpermission
+        /// The Doorman login permission
         /// </summary>
-        static String LOUNGE_LOGINPERMISSION = "LOUNGELOGIN";
+        static String Doorman_LOGINPERMISSION = "LOUNGELOGIN";
         /// <summary>
-        /// The lounge entry override
+        /// The Doorman entry override
         /// </summary>
-        static String LOUNGE_ENTRY_OVERRIDE = "LOUNGE_ENTRY_OVERRIDE";
+        static String Doorman_ENTRY_OVERRIDE = "LOUNGE_ENTRY_OVERRIDE";
         /// <summary>
-        /// The lounge voidnonplaytrip
+        /// The Doorman void non play trip
         /// </summary>
-        static String LOUNGE_VOIDNONPLAYTRIP = "LOUNGE_VOIDNONPLAYTRIP";
+        static String Doorman_VOIDNONPLAYTRIP = "LOUNGE_VOIDNONPLAYTRIP";
 
         /// <summary>
         /// The user login attempt
@@ -168,8 +168,8 @@ namespace HA.HALo.Lounge.Business.LoginManager
 
             if (permissions != null)
             {
-                // Does the list contain a login permission for lounge?
-                success = permissions.Contains(LOUNGE_LOGINPERMISSION);
+                // Does the list contain a login permission for Doorman?
+                success = permissions.Contains(Doorman_LOGINPERMISSION);
             }
 
             return success;
@@ -188,8 +188,8 @@ namespace HA.HALo.Lounge.Business.LoginManager
 
             if (permissions != null)
             {
-                // Does the list contain an override permission for lounge?
-                overridePermission = permissions.Contains(LOUNGE_ENTRY_OVERRIDE);
+                // Does the list contain an override permission for Doorman?
+                overridePermission = permissions.Contains(Doorman_ENTRY_OVERRIDE);
             }
 
             return overridePermission;
@@ -208,8 +208,8 @@ namespace HA.HALo.Lounge.Business.LoginManager
 
             if (permissions != null)
             {
-                // Does the list contain an override permission for lounge?
-                overridePermission = permissions.Contains(LOUNGE_VOIDNONPLAYTRIP);
+                // Does the list contain an override permission for Doorman?
+                overridePermission = permissions.Contains(Doorman_VOIDNONPLAYTRIP);
             }
 
             return overridePermission;

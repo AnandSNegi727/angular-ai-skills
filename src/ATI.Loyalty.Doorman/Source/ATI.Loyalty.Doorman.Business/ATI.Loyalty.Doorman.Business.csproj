@@ -267,14 +267,14 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="LoginManager\HALoCoreLoginManager.cs" />
+    <Compile Include="LoginManager\LoyaltyCoreLoginManager.cs" />
     <Compile Include="LoginManager\LoginManager.cs" />
     <Compile Include="LoginManager\MSLoginManager.cs" />
-    <Compile Include="PlayerInfoManager\HALoCorePlayerInfoManager.cs" />
+    <Compile Include="PlayerInfoManager\LoyaltyCorePlayerInfoManager.cs" />
     <Compile Include="PlayerInfoManager\MSPlayerInfoManager.cs" />
     <Compile Include="PlayerInfoManager\PlayerInfoManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="RedemptionManager\HALoCoreRedemptionManager.cs" />
+    <Compile Include="RedemptionManager\LoyaltyCoreRedemptionManager.cs" />
     <Compile Include="RedemptionManager\MSRedemptionManager.cs" />
     <Compile Include="RedemptionManager\RedemptionManager.cs" />
     <Compile Include="Service References\ActivityService\Reference.cs">
