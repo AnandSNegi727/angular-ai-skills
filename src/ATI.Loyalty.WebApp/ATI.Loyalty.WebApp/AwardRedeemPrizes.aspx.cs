@@ -823,17 +823,17 @@ namespace ATI.Loyalty.WebApp
                 decimal.TryParse(txtCost.Text, out txtCostValue);
                 decimal.TryParse(hidCost.Value, out hdnCost);
                 Int16.TryParse(ddlBucketView.SelectedValue, out bucketViewId);
+                RedeemAmt = quantity * hdnCost;
 
-                if (quantity > 0 && isChargable)
-                {
-                    RedeemAmt = quantity * hdnCost;
+                if (quantity > 0 && isChargable && RedeemAmt > 0)
+                {                    
                     DataRow dr = dt.NewRow();
                     dr["PrizeName"] = txtPrizeName.Text;
                     dr["BucketViewId"] = bucketViewId;
                     dr["RedeemableAmount"] = RedeemAmt;
                     dr["BucketViewName"] = ddlBucketView.SelectedItem.Text;
                     dt.Rows.Add(dr);
-                }
+                }                
             }
 
             if (dt != null && dt.Rows.Count > 0)

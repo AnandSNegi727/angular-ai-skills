@@ -305,7 +305,11 @@ namespace BUSINESS.DAL
                         dr["Country"] = redemptionDetail.Country;
                         dr["PhoneNumber"] = redemptionDetail.PhoneNumber;
                         dr["Email"] = redemptionDetail.Email;
-                        dr["IsChargable"] = redemptionDetail.IsChargable;
+                        if (redemptionDetail.RedemptionAmount > 0)
+                            dr["IsChargable"] = redemptionDetail.IsChargable;
+                        else
+                            dr["IsChargable"] = false;  //Set chargable if redemption amount is zero.
+
                         dr["IsDropshipable"] = redemptionDetail.IsDropshipable;
                         dt.Rows.Add(dr);
                     }
