@@ -4,11 +4,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using ATI.Loyalty.Doorman.Client.Properties;
-using HA.HALo.Lounge.Client.Model;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Client.Model;
+using ATI.Loyalty.Doorman.Client.ViewModel;
+using ATI.Loyalty.Doorman.Common.Entity;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
     /// <summary>
     /// Interaction logic for Login.xaml
@@ -47,8 +47,8 @@ namespace HA.HALo.Lounge.Client
         {
             HostName = Dns.GetHostName();
             IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
-            cboDomain.ItemsSource = LoungeConfiguration.Instance().ConfigData.ADDomains;
-            cboLocations.ItemsSource = LoungeConfiguration.Instance().ConfigData.Locations;
+            cboDomain.ItemsSource = DoormanConfiguration.Instance().ConfigData.ADDomains;
+            cboLocations.ItemsSource = DoormanConfiguration.Instance().ConfigData.Locations;
             dBox.OnDialogClose += new CloseDialogBox(dBox_OnDialogClose);
 
             txtUserID.Focus();
@@ -78,11 +78,11 @@ namespace HA.HALo.Lounge.Client
                 ctrlProcessing.Visibility = System.Windows.Visibility.Visible;
 
                 Domain selectedDomain = cboDomain.SelectedItem as Domain;
-                LoungeLocation selectedLounge = cboLocations.SelectedItem as LoungeLocation;
+                DoormanLocation selectedDoorman = cboLocations.SelectedItem as DoormanLocation;
                 
                 Dispatcher.BeginInvoke(DispatcherPriority.Background, new ThreadStart(() =>
                                {
-                                   LoginResponse response = LoungeModel.Login(txtUserID.Text.Trim(), txtPassword.Password.Trim(), selectedDomain.ADDomainName, selectedLounge.ID,IpAddress);
+                                   LoginResponse response = DoormanModel.Login(txtUserID.Text.Trim(), txtPassword.Password.Trim(), selectedDomain.ADDomainName, selectedDoorman.ID,IpAddress);
                                    ctrlProcessing.Visibility = System.Windows.Visibility.Collapsed;
                                    if (response != null && response.Success)
                                    {
@@ -90,8 +90,8 @@ namespace HA.HALo.Lounge.Client
                                        {
                                            UserID = txtUserID.Text.Trim(),
                                            Domain = selectedDomain.ADDomainName,
-                                           LocationID = selectedLounge.ID,
-                                           LocationName = selectedLounge.Name,
+                                           LocationID = selectedDoorman.ID,
+                                           LocationName = selectedDoorman.Name,
                                            IsOverridePermission = response.IsOverridePermission,
                                            ACSCID = response.ACSCID,
                                            HasOverridePermission = response.HasOverridePermission,

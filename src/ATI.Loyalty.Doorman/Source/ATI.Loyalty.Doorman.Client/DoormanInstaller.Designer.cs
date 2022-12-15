@@ -1,6 +1,6 @@
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
-    partial class LoungeInstaller
+    partial class DoormanInstaller
     {
         /// <summary>
         /// Required designer variable.

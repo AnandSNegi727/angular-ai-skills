@@ -11,10 +11,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Common.Enums;
+using ATI.Loyalty.Doorman.Client.ViewModel;
+using ATI.Loyalty.Doorman.Common.Enums;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
     public delegate void CloseDialogBox();
 
@@ -53,22 +53,22 @@ namespace HA.HALo.Lounge.Client
             }
         }
 
-        public void ShowTripInfo(LoungeAccess LoungeData, string MessageText)
+        public void ShowTripInfo(DoormanAccess doormanData, string MessageText)
         {
             TxtMessage.Text = MessageText.ToUpper();
             lblDenialMessage.Text = string.Empty;
             BdrDenialMessage.Visibility = Visibility.Collapsed;
             Close.Focus();
-            if (LoungeData.DenialReasonCode == DenialReasonCode.DNQ)
+            if (doormanData.DenialReasonCode == DenialReasonCode.DNQ)
             {
                 tripInfoOverRideScreen.Visibility = Visibility.Visible;
                 gridPlayerInfo.Visibility = Visibility.Visible;
-                tripInfoOverRideScreen.Show(LoungeData);
-                gridPlayerInfo.DataContext = LoungeData;
-                if (!string.IsNullOrEmpty(LoungeData.DenialReason))
+                tripInfoOverRideScreen.Show(doormanData);
+                gridPlayerInfo.DataContext = doormanData;
+                if (!string.IsNullOrEmpty(doormanData.DenialReason))
                 {
                     BdrDenialMessage.Visibility = Visibility.Visible;
-                    lblDenialMessage.Text = LoungeData.DenialReason;
+                    lblDenialMessage.Text = doormanData.DenialReason;
                 }
             }
             else

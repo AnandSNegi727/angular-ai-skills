@@ -376,8 +376,8 @@
     <Compile Include="ctrlTripInfo.xaml.cs">
       <DependentUpon>ctrlTripInfo.xaml</DependentUpon>
     </Compile>
-    <Compile Include="ctrlVoidLounge.xaml.cs">
-      <DependentUpon>ctrlVoidLounge.xaml</DependentUpon>
+    <Compile Include="ctrlVoidDoorman.xaml.cs">
+      <DependentUpon>ctrlVoidDoorman.xaml</DependentUpon>
     </Compile>
     <Compile Include="Service References\LoungeClient\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -398,7 +398,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="ctrlVoidLounge.xaml">
+    <Page Include="ctrlVoidDoorman.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -418,7 +418,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="LoungeAccessPanel.xaml">
+    <Page Include="DoormanAccessPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -443,24 +443,24 @@
     <Compile Include="InputOrange.xaml.cs">
       <DependentUpon>InputOrange.xaml</DependentUpon>
     </Compile>
-    <Compile Include="LoungeAccessPanel.xaml.cs">
-      <DependentUpon>LoungeAccessPanel.xaml</DependentUpon>
+    <Compile Include="DoormanAccessPanel.xaml.cs">
+      <DependentUpon>DoormanAccessPanel.xaml</DependentUpon>
     </Compile>
-    <Compile Include="LoungeInstaller.cs">
+    <Compile Include="DoormanInstaller.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="LoungeInstaller.Designer.cs">
-      <DependentUpon>LoungeInstaller.cs</DependentUpon>
+    <Compile Include="DoormanInstaller.Designer.cs">
+      <DependentUpon>DoormanInstaller.cs</DependentUpon>
     </Compile>
     <Compile Include="Model\CardSwipeConfig.cs" />
     <Compile Include="Utility\Utility.cs" />
     <Compile Include="ViewModel\LandingVM.cs" />
-    <Compile Include="Model\LoungeConfiguration.cs" />
-    <Compile Include="Model\LoungeModel.cs" />
+    <Compile Include="Model\DoormanConfiguration.cs" />
+    <Compile Include="Model\DoormanModel.cs" />
     <Compile Include="SplashScreen.xaml.cs">
       <DependentUpon>SplashScreen.xaml</DependentUpon>
     </Compile>
-    <Compile Include="ViewModel\LoungeAccess.cs" />
+    <Compile Include="ViewModel\DoormanAccess.cs" />
     <Compile Include="Landing.xaml.cs">
       <DependentUpon>Landing.xaml</DependentUpon>
     </Compile>

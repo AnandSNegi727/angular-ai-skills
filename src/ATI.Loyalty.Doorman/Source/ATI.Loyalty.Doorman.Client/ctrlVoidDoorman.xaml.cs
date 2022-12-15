@@ -1,45 +1,45 @@
 using System.Windows.Controls;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Client.ViewModel;
+using ATI.Loyalty.Doorman.Common.Entity;
 using System;
-using HA.HALo.Lounge.Client.Model;
+using ATI.Loyalty.Doorman.Client.Model;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using HA.HALo.Lounge.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Constants;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
-    public delegate void CloseVoidLoungeBox();
+    public delegate void CloseVoidDoormanBox();
     /// <summary>
     /// Interaction logic for CtrlProcessing.xaml
     /// </summary>
-    public partial class ctrlVoidLounge : UserControl
+    public partial class ctrlVoidDoorman : UserControl
     {
-        public event CloseVoidLoungeBox OnClose;
+        public event CloseVoidDoormanBox OnClose;
 
         private PlayerInfoResponse playerInfo;
-        private LoungeAccess loungeAccessObject { get; set; }
+        private DoormanAccess DoormanAccessObject { get; set; }
         private string UserId;
         private string Domain;
 
         private ObservableCollection<PlayerTrip> trips = new ObservableCollection<PlayerTrip>();
 
-        public ctrlVoidLounge()
+        public ctrlVoidDoorman()
         {
             InitializeComponent();
         }
 
-        public void Show(PlayerInfoResponse plInfo, LoungeAccess loungeAccessObj, string user, string dmn)
+        public void Show(PlayerInfoResponse plInfo, DoormanAccess doormanAccessObj, string user, string dmn)
         {
-            grdVoidLounge.IsEnabled = true;
+            grdVoidDoorman.IsEnabled = true;
             this.Visibility = System.Windows.Visibility.Visible;
             playerInfo = plInfo;
-            loungeAccessObject = loungeAccessObj;
+            DoormanAccessObject = doormanAccessObj;
             UserId = user;
             Domain = dmn;
-            gridPlayerInfo.DataContext = loungeAccessObject;
-            GrdRuleDisplay.DataContext = loungeAccessObject;
+            gridPlayerInfo.DataContext = DoormanAccessObject;
+            GrdRuleDisplay.DataContext = DoormanAccessObject;
             trips = new ObservableCollection<PlayerTrip>();
             foreach (PlayerTrip t in plInfo.NonPlayTrips)
                 trips.Add(t);
@@ -48,7 +48,7 @@ namespace HA.HALo.Lounge.Client
             TripCountLabel.Text = playerInfo.VoidTripCountText;
         }
 
-        private void btnVoidLoungeVisit_Click(object sender, System.Windows.RoutedEventArgs e)
+        private void btnVoidDoormanVisit_Click(object sender, System.Windows.RoutedEventArgs e)
         {
             List<long> tripstoVoid = trips.Where(x => x.IsVoided == true).Select(x => x.TripNumber).ToList();
 
@@ -57,11 +57,11 @@ namespace HA.HALo.Lounge.Client
                 return;
             }
 
-            //loungeAccessObject.DenialReason = string.Empty;
-            //loungeAccessObject.Trips = null;
+            //DoormanAccessObject.DenialReason = string.Empty;
+            //DoormanAccessObject.Trips = null;
 
-            CtrlOverride.Show("AUTHORIZATION REQUIRED", UserId, Domain, loungeAccessObject, null, LoungeConstants.VoidLoungeTripOverrideTypeID);
-            grdVoidLounge.IsEnabled = false;
+            CtrlOverride.Show("AUTHORIZATION REQUIRED", UserId, Domain, DoormanAccessObject, null, DoormanConstants.VoidDoormanTripOverrideTypeID);
+            grdVoidDoorman.IsEnabled = false;
         }
 
         private void btnCancel_Click(object sender, System.Windows.RoutedEventArgs e)
@@ -78,7 +78,7 @@ namespace HA.HALo.Lounge.Client
         {
             List<long> tripstoVoid = trips.Where(x => x.IsVoided == true).Select(x => x.TripNumber).ToList();
 
-            Int64 reasonId = Convert.ToInt64(((LoungeReasonCode)CtrlOverride.cboReasonCode.SelectedItem).ID);
+            Int64 reasonId = Convert.ToInt64(((DoormanReasonCode)CtrlOverride.cboReasonCode.SelectedItem).ID);
             var overrideLogInfo = new OverrideLogInfo
             {
                 IpAddress = string.Empty,
@@ -89,11 +89,11 @@ namespace HA.HALo.Lounge.Client
                 OriginalValue = string.Empty,
                 PlayerId = playerInfo.PlayerID,
                 PropertyId = 0,
-                CreatedBy = "LOUNGEAPP",
+                CreatedBy = "DOORMANAPP",
                 TransactionId = 0,
                 ReasonId = reasonId,
                 PasswordUsed = 1,
-                OverrideTypeId = LoungeConstants.VoidLoungeTripOverrideTypeID
+                OverrideTypeId = DoormanConstants.VoidDoormanTripOverrideTypeID
             };
 
             foreach (var trip in trips.Where(x => x.IsVoided == true))
@@ -102,22 +102,22 @@ namespace HA.HALo.Lounge.Client
                 {
                     AdjustmentRequests adjustmentRequest = new AdjustmentRequests()
                     {
-                        PlayerId = loungeAccessObject.PlayerID,
-                        BucketId = loungeAccessObject.BucketId,
-                        BucketViewId = loungeAccessObject.BucketViewId,
-                        UserId = loungeAccessObject.UserInfo.UserID,
-                        Password = loungeAccessObject.UserInfo.Password,
-                        Domain = loungeAccessObject.UserInfo.Domain,
+                        PlayerId = DoormanAccessObject.PlayerID,
+                        BucketId = DoormanAccessObject.BucketId,
+                        BucketViewId = DoormanAccessObject.BucketViewId,
+                        UserId = DoormanAccessObject.UserInfo.UserID,
+                        Password = DoormanAccessObject.UserInfo.Password,
+                        Domain = DoormanAccessObject.UserInfo.Domain,
                         Balance = trip.TransactionAmount,
                         TripNumber = trip.TripNumber,
                         TransactionId = trip.TransactionId
                     };
 
-                    LoungeModel.VoidLoungeEntry(adjustmentRequest, overrideLogInfo);
+                    DoormanModel.VoidDoormanEntry(adjustmentRequest, overrideLogInfo);
                 }
                 else
                 {
-                    LoungeModel.VoidTrips(tripstoVoid, overrideLogInfo);
+                    DoormanModel.VoidTrips(tripstoVoid, overrideLogInfo);
                 }
 
 
@@ -127,12 +127,12 @@ namespace HA.HALo.Lounge.Client
                 {
                     OnClose();
                 }
-                grdVoidLounge.IsEnabled = true;
+                grdVoidDoorman.IsEnabled = true;
             }
         }
             private void CtrlOverride_OnClose()
             {
-                grdVoidLounge.IsEnabled = true;
+                grdVoidDoorman.IsEnabled = true;
             }
         }
     }

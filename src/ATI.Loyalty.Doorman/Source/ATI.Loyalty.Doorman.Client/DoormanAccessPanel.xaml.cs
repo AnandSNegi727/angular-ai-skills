@@ -5,10 +5,10 @@ using ATI.Loyalty.Common.CardReader.Parser;
 using ATI.Loyalty.Common.CardReader.Serial;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
-using HA.HALo.Lounge.Client.Model;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Common.Constants;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Client.Model;
+using ATI.Loyalty.Doorman.Client.ViewModel;
+using ATI.Loyalty.Doorman.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Entity;
 using System;
 using System.Linq;
 using System.ServiceModel;
@@ -19,16 +19,16 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
     public delegate void ShowMessage(string strMessage, bool isSuccess);
     public delegate void ShowHome(bool isTrue);
     public delegate void Processing(bool isTrue);
 
     /// <summary>
-    /// Interaction logic for LoungeAccessPanel.xaml
+    /// Interaction logic for DoormanAccessPanel.xaml
     /// </summary>
-    public partial class LoungeAccessPanel : UserControl
+    public partial class DoormanAccessPanel : UserControl
     {
         #region Card Related Methods/Events/Delegates
         private ICardReader _icrReader;
@@ -44,24 +44,24 @@ namespace HA.HALo.Lounge.Client
         public event Processing OnProcesing;
         public event ShowHome OnShowHome;        
         private CancellationTokenSource _cardSwipeEnabled;
-        public LoungeAccessPanel()
+        public DoormanAccessPanel()
         {
             InitializeComponent();
-            this.Loaded += new RoutedEventHandler(LoungeAccessPanel_Loaded);
-            _handleCardSwipe = new LoungeAccessPanel.HandleCardSwipeDelegate(HandleCardSwipe);
+            this.Loaded += new RoutedEventHandler(DoormanAccessPanel_Loaded);
+            _handleCardSwipe = new DoormanAccessPanel.HandleCardSwipeDelegate(HandleCardSwipe);
             AddHandler(Keyboard.KeyDownEvent, (KeyEventHandler)HandleKeyDownEvent);
 
             ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
             _cardServiceClient = factory.CreateChannel();
         }
 
-        void LoungeAccessPanel_Loaded(object sender, RoutedEventArgs e)
+        void DoormanAccessPanel_Loaded(object sender, RoutedEventArgs e)
         {
-            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
-            if (loungeAccess != null)
+            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
+            if (doormanAccess != null)
             {
-                loungeAccess.SelectedPropCode = LoungeConfiguration.Instance().ConfigData.PropCodes.FirstOrDefault();
-                ctrlTripInfo.Show(loungeAccess);
+                doormanAccess.SelectedPropCode = DoormanConfiguration.Instance().ConfigData.PropCodes.FirstOrDefault();
+                ctrlTripInfo.Show(doormanAccess);
             }
 
             CardReaderFactory crFactory = new CardReaderFactory();
@@ -154,80 +154,80 @@ namespace HA.HALo.Lounge.Client
                 _cardSwipeEnabled.Cancel();
                 OnShowHome(true);
             }
-            grLounge.IsEnabled = true;
+            grDoorman.IsEnabled = true;
         }
 
         #region NumberPad Related Events
         private void btnNumber_Click(object sender, RoutedEventArgs e)
         {
-            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
+            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
             Button clickedButton = sender as Button;
-            if (loungeAccess != null && clickedButton != null)
+            if (doormanAccess != null && clickedButton != null)
             {
-                if (loungeAccess.KeyPlayerID == "000000000")
+                if (doormanAccess.KeyPlayerID == "000000000")
                 {
-                    loungeAccess.InputPlayerID = Convert.ToInt32(clickedButton.Tag);
+                    doormanAccess.InputPlayerID = Convert.ToInt32(clickedButton.Tag);
                 }
-                else if (loungeAccess.InputPlayerID <= 99999999)
+                else if (doormanAccess.InputPlayerID <= 99999999)
                 {
-                    loungeAccess.InputPlayerID = (loungeAccess.InputPlayerID * 10) + Convert.ToInt32(clickedButton.Tag);
+                    doormanAccess.InputPlayerID = (doormanAccess.InputPlayerID * 10) + Convert.ToInt32(clickedButton.Tag);
                 }
-                ctrlTripInfo.Show(loungeAccess);
+                ctrlTripInfo.Show(doormanAccess);
             }
         }
 
         private void btnClear_Click(object sender, RoutedEventArgs e)
         {
-            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
-            if (loungeAccess != null)
+            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
+            if (doormanAccess != null)
             {
-                loungeAccess.InputPlayerID = 0;
-                ctrlTripInfo.Show(loungeAccess);
+                doormanAccess.InputPlayerID = 0;
+                ctrlTripInfo.Show(doormanAccess);
             }
         }
 
         private void btnDown_Click(object sender, RoutedEventArgs e)
         {
-            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
-            if (loungeAccess != null && loungeAccess.SelectedPropCode != null)
+            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
+            if (doormanAccess != null && doormanAccess.SelectedPropCode != null)
             {
-                var propcodes = LoungeConfiguration.Instance().ConfigData.PropCodes;
-                int index = propcodes.FindLastIndex(x => x == loungeAccess.SelectedPropCode);
+                var propcodes = DoormanConfiguration.Instance().ConfigData.PropCodes;
+                int index = propcodes.FindLastIndex(x => x == doormanAccess.SelectedPropCode);
                 if (index > 0)
                 {
-                    loungeAccess.SelectedPropCode = propcodes[index - 1];
+                    doormanAccess.SelectedPropCode = propcodes[index - 1];
                 }
                 else
                 {
-                    loungeAccess.SelectedPropCode = propcodes[propcodes.Count - 1];
+                    doormanAccess.SelectedPropCode = propcodes[propcodes.Count - 1];
                 }
-                ctrlTripInfo.Show(loungeAccess);
+                ctrlTripInfo.Show(doormanAccess);
             }
         }
 
         private void btnUp_Click(object sender, RoutedEventArgs e)
         {
-            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
-            if (loungeAccess != null && loungeAccess.SelectedPropCode != null)
+            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
+            if (doormanAccess != null && doormanAccess.SelectedPropCode != null)
             {
-                var propcodes = LoungeConfiguration.Instance().ConfigData.PropCodes;
-                int index = propcodes.FindLastIndex(x => x == loungeAccess.SelectedPropCode);
+                var propcodes = DoormanConfiguration.Instance().ConfigData.PropCodes;
+                int index = propcodes.FindLastIndex(x => x == doormanAccess.SelectedPropCode);
                 if (index < (propcodes.Count - 1))
                 {
-                    loungeAccess.SelectedPropCode = propcodes[index + 1];
+                    doormanAccess.SelectedPropCode = propcodes[index + 1];
                 }
                 else
                 {
-                    loungeAccess.SelectedPropCode = propcodes[0];
+                    doormanAccess.SelectedPropCode = propcodes[0];
                 }
-                ctrlTripInfo.Show(loungeAccess);
+                ctrlTripInfo.Show(doormanAccess);
             }
         }
 
         private void btnEnter_Click(object sender, RoutedEventArgs e)
         {
-            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
-            FindGuest(loungeAccess.GuestInputUniversalPlayerID);
+            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
+            FindGuest(doormanAccess.GuestInputUniversalPlayerID);
         }
 
         private void btnCardedPlayer_Click(object sender, RoutedEventArgs e)
@@ -242,11 +242,11 @@ namespace HA.HALo.Lounge.Client
 
         private void FindGuest(string GuestUPlayerID)
         {            
-            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
+            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
 
-            if (loungeAccess != null)
+            if (doormanAccess != null)
             {
-                if (GuestUPlayerID == loungeAccess.UniversalPlayerID)
+                if (GuestUPlayerID == doormanAccess.UniversalPlayerID)
                 {
                     if (OnShowMessage != null) OnShowMessage(Constants.PLAYER_ALREADY_ADDED, false);
                 }
@@ -258,8 +258,8 @@ namespace HA.HALo.Lounge.Client
                         {
                             if (OnProcesing != null) OnProcesing(true);
 
-                            PlayerInfoResponse info = LoungeModel.GetGuestInfo(loungeAccess.UniversalPlayerID, GuestUPlayerID, loungeAccess.UserInfo.LocationID);
-                            string errorMessage = loungeAccess.AdmitGuest(info);
+                            PlayerInfoResponse info = DoormanModel.GetGuestInfo(doormanAccess.UniversalPlayerID, GuestUPlayerID, doormanAccess.UserInfo.LocationID);
+                            string errorMessage = doormanAccess.AdmitGuest(info);
 
                             if (!string.IsNullOrEmpty(errorMessage))
                             {
@@ -274,7 +274,7 @@ namespace HA.HALo.Lounge.Client
                         }
                     }));
                 }
-                ctrlTripInfo.Show(loungeAccess);
+                ctrlTripInfo.Show(doormanAccess);
             }
         }
         #endregion
@@ -282,20 +282,20 @@ namespace HA.HALo.Lounge.Client
         private void btnAdmitGuests_Click(object sender, RoutedEventArgs e)
         {
             if (_icrReader != null) _icrReader.Enabled = false;
-            var loungeAccess = this.DataContext as LoungeAccess;
-            if (loungeAccess != null && loungeAccess.CompedGuest > 0)
+            var doormanAccess = this.DataContext as DoormanAccess;
+            if (doormanAccess != null && doormanAccess.CompedGuest > 0)
             {
-                if (loungeAccess.UserInfo.HasOverridePermission)
+                if (doormanAccess.UserInfo.HasOverridePermission)
                 {
                     _cardSwipeEnabled.Cancel();
-                    CtrlOverride.Show("Override Required", loungeAccess.UserInfo.UserID, loungeAccess.UserInfo.Domain, loungeAccess, null, LoungeConstants.LoungeGuestExceedOverrideTypeID);
-                    grLounge.IsEnabled = false;
+                    CtrlOverride.Show("Override Required", doormanAccess.UserInfo.UserID, doormanAccess.UserInfo.Domain, doormanAccess, null, DoormanConstants.DoormanGuestExceedOverrideTypeID);
+                    grDoorman.IsEnabled = false;
                 }
                 else
                 {
                     if (OnShowMessage != null) OnShowMessage("You don't have permission to override", false);
                 }
-                ctrlTripInfo.Show(loungeAccess);
+                ctrlTripInfo.Show(doormanAccess);
             }
             else
             {
@@ -306,89 +306,89 @@ namespace HA.HALo.Lounge.Client
         public void AdmitGuest(bool addOverrideLog = false)
         {
             btnAdmitGuests.IsEnabled = false;
-            grLounge.IsEnabled = true;
+            grDoorman.IsEnabled = true;
             if (OnProcesing != null) OnProcesing(true);
 
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new ThreadStart(() =>
             {
-                LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
+                DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
 
                 #region Generate Override Log Entry to Save
                 if (addOverrideLog)
                 {
-                    Int64 reasonId = Convert.ToInt64(((LoungeReasonCode)CtrlOverride.cboReasonCode.SelectedItem).ID);
+                    Int64 reasonId = Convert.ToInt64(((DoormanReasonCode)CtrlOverride.cboReasonCode.SelectedItem).ID);
 
-                    if (loungeAccess != null)
+                    if (doormanAccess != null)
                     {
                         var overrideLogInfo = new OverrideLogInfo
                         {
                             IpAddress = string.Empty,
                             Comments = CtrlOverride.txtComment.Text,
-                            SupervisorLogin = loungeAccess.UserInfo.UserID,
-                            LoginUserName = loungeAccess.UserInfo.UserID,
+                            SupervisorLogin = doormanAccess.UserInfo.UserID,
+                            LoginUserName = doormanAccess.UserInfo.UserID,
                             NewValue = string.Empty,
                             OriginalValue = string.Empty,
-                            PlayerId = loungeAccess.PlayerID,
+                            PlayerId = doormanAccess.PlayerID,
                             PropertyId = 0,
-                            CreatedBy = "LOUNGEAPP",
+                            CreatedBy = "DOORMANAPP",
                             TransactionId = 0,
                             ReasonId = reasonId,
                             PasswordUsed = 1,
-                            OverrideTypeId = LoungeConstants.LoungeGuestExceedOverrideTypeID
+                            OverrideTypeId = DoormanConstants.DoormanGuestExceedOverrideTypeID
                         };
-                        loungeAccess.OverrideLogInfos.Add(overrideLogInfo);
+                        doormanAccess.OverrideLogInfos.Add(overrideLogInfo);
                     }
                 }
                 #endregion
 
-                if (loungeAccess != null)
+                if (doormanAccess != null)
                 {
                     RedeemRequest request = new RedeemRequest
                     {
-                        UserId = loungeAccess.UserInfo.UserID,
-                        LoungeId = loungeAccess.UserInfo.LocationID,
-                        LoungeName = loungeAccess.UserInfo.LocationName,
-                        PlayerId = loungeAccess.PlayerID,
-                        UniversalPlayerId = loungeAccess.UniversalPlayerID,
-                        ChargedGuest = loungeAccess.ChargedGuest + 1, //Charge primary guest
-                        CompedGuest = loungeAccess.CompedGuest,
-                        IsOverride = loungeAccess.IsAllowOverride,
-                        IsFreeEntry = loungeAccess.EntryPrice > 0 ? false : loungeAccess.IsFreeEntry,
-                        CompororId = loungeAccess.UserPassword,
-                        ACSCID = loungeAccess.UserInfo.ACSCID,
-                        ClientHostName = LoungeConfiguration.Instance().HostName,
-                        GuestUniversalPlayerIdCSV = String.Join(",", loungeAccess.GuestList),
-                        EntryAmount = loungeAccess.EntryPrice
+                        UserId = doormanAccess.UserInfo.UserID,
+                        DoormanId = doormanAccess.UserInfo.LocationID,
+                        DoormanName = doormanAccess.UserInfo.LocationName,
+                        PlayerId = doormanAccess.PlayerID,
+                        UniversalPlayerId = doormanAccess.UniversalPlayerID,
+                        ChargedGuest = doormanAccess.ChargedGuest + 1, //Charge primary guest
+                        CompedGuest = doormanAccess.CompedGuest,
+                        IsOverride = doormanAccess.IsAllowOverride,
+                        IsFreeEntry = doormanAccess.EntryPrice > 0 ? false : doormanAccess.IsFreeEntry,
+                        CompororId = doormanAccess.UserPassword,
+                        ACSCID = doormanAccess.UserInfo.ACSCID,
+                        ClientHostName = DoormanConfiguration.Instance().HostName,
+                        GuestUniversalPlayerIdCSV = String.Join(",", doormanAccess.GuestList),
+                        EntryAmount = doormanAccess.EntryPrice
                     };
 
                     AdjustmentRequests adjustmentRequest = new AdjustmentRequests()
                     {
-                        PlayerId = loungeAccess.PlayerID,
-                        BucketId = loungeAccess.BucketId,
-                        BucketViewId = loungeAccess.BucketViewId,
-                        UserId = loungeAccess.UserInfo.UserID,
-                        Password = loungeAccess.UserInfo.Password,
-                        Domain = loungeAccess.UserInfo.Domain
+                        PlayerId = doormanAccess.PlayerID,
+                        BucketId = doormanAccess.BucketId,
+                        BucketViewId = doormanAccess.BucketViewId,
+                        UserId = doormanAccess.UserInfo.UserID,
+                        Password = doormanAccess.UserInfo.Password,
+                        Domain = doormanAccess.UserInfo.Domain
                     };
-                    RedeemResponse response = LoungeModel.RedeemLoungeEntry(request, adjustmentRequest);
+                    RedeemResponse response = DoormanModel.RedeemDoormanEntry(request, adjustmentRequest);
 
                     if (OnProcesing != null) OnProcesing(false);
 
                     if (response != null && response.Success)
                     {
-                        foreach (OverrideLogInfo data in loungeAccess.OverrideLogInfos)
+                        foreach (OverrideLogInfo data in doormanAccess.OverrideLogInfos)
                         {
-                            LoungeModel.InsertOverridingLog(data.IpAddress, data.Comments,
+                            DoormanModel.InsertOverridingLog(data.IpAddress, data.Comments,
                                 data.SupervisorLogin, data.LoginUserName, data.NewValue, data.OriginalValue,
                                 data.PlayerId, data.PropertyId, data.CreatedBy, response.redemptionId, data.ReasonId,
                                 data.PasswordUsed, data.OverrideTypeId);
                         }
 
                         Landing landingPage = new Landing();
-                        loungeAccess.UserInfo.IsLastLoungEntryAllowed = true;
-                        loungeAccess.UserInfo.LastLoungEntryAllowed = string.Format("{0} {1}",
-                            loungeAccess.PlayerFullName, loungeAccess.UniversalPlayerID);
-                        landingPage.DataContext = loungeAccess.UserInfo;                        
+                        doormanAccess.UserInfo.IsLastDoormanEntryAllowed = true;
+                        doormanAccess.UserInfo.LastDoormanEntryAllowed = string.Format("{0} {1}",
+                            doormanAccess.PlayerFullName, doormanAccess.UniversalPlayerID);
+                        landingPage.DataContext = doormanAccess.UserInfo;                        
                         _cardSwipeEnabled.Cancel();
                         Utility.Utility.NavigateTo(landingPage);
                     }
@@ -403,10 +403,10 @@ namespace HA.HALo.Lounge.Client
                     }
 
                     if (_icrReader != null) _icrReader.Enabled = true;
-                    ctrlTripInfo.Show(loungeAccess);
+                    ctrlTripInfo.Show(doormanAccess);
                 }
             }));
-            grLounge.IsEnabled = true;
+            grDoorman.IsEnabled = true;
         }
 
         private void CtrlOverride_OnOverride()
@@ -416,7 +416,7 @@ namespace HA.HALo.Lounge.Client
 
         private void CtrlOverride_OnOnClose()
         {            
-            grLounge.IsEnabled = true;
+            grDoorman.IsEnabled = true;
             if (_icrReader != null) _icrReader.Enabled = true;
             txtCardSwipeInput.Focus();            
             HandleCardSwipeForScanner();
@@ -449,9 +449,9 @@ namespace HA.HALo.Lounge.Client
                         int playeridInt = 0;
                         if (int.TryParse(playerid, out playeridInt))
                         {
-                            LoungeAccess loungeAccess = this.DataContext as LoungeAccess;
-                            loungeAccess.SelectedPropCode.PropCode = propcode;
-                            loungeAccess.InputPlayerID = playeridInt;
+                            DoormanAccess doormanAccess = this.DataContext as DoormanAccess;
+                            doormanAccess.SelectedPropCode.PropCode = propcode;
+                            doormanAccess.InputPlayerID = playeridInt;
                             btnEnter_Click(sender, null);
                             ShowHideManualEntry();
                         }
