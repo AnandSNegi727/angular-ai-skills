@@ -5,7 +5,7 @@ using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 using ATI.Loyalty.Common.Shared;
 
-namespace QuickMerge
+namespace UniMerge
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

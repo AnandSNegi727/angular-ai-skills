@@ -105,7 +105,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string CASHBACK_POINTS = "Cashback Points";
         private const string CHOICE_CREDITS = "Choice Credits";
         private const string DEFERRED_CASHBACK = "Deferred Cashback";
-        private const string HALO_GIFT_POINTS = "HALo Gift Points";
+        private const string Loyalty_GIFT_POINTS = "Loyalty Gift Points";
         private const string PROMO = "Promo";
         private const string TRANS_ID = "@TransID";
         private const string SURVIVOR = "@Survivor";
@@ -417,7 +417,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                                 bucketNames.DeferredCashback = strDisplayName;
                                 bucketNames.ShowDeferredCashback = showBucket;
                                 break;
-                            case HALO_GIFT_POINTS:
+                            case Loyalty_GIFT_POINTS:
                                 bucketNames.InventoryCash = strDisplayName;
                                 bucketNames.ShowInventoryCash = showBucket;
                                 break;
@@ -2630,7 +2630,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("GetPropPlay", "QuickMerge.PropertyDAL", ex.ToString());
+                ErrorLog("GetPropPlay", "UniMerge.PropertyDAL", ex.ToString());
             }
 
             return properties;
@@ -2667,7 +2667,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("GetPlayerImage", "QuickMerge.PlayerDAL", ex.ToString());
+                ErrorLog("GetPlayerImage", "UniMerge.PlayerDAL", ex.ToString());
             }
 
             return playerImage;
@@ -2698,7 +2698,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("Get", "QuickMerge.ConfigDAL", ex.ToString());
+                ErrorLog("Get", "UniMerge.ConfigDAL", ex.ToString());
             }
             return objInfo;
         }
@@ -3647,7 +3647,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                             value = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
                             objInfo.AccountDigitConversion = (value.ToUpper() == "Y");
                         }
-                        if (strConfigCode.ToUpper() == "QUICKMERGEFAILMESSAGE")
+                        if (strConfigCode.ToUpper() == "UniMergeFAILMESSAGE")
                         {
                             objInfo.SurvivorPlayerNotFound = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
                             objInfo.VictimPlayerNotFound = DataParser.GetSafeString(dataReader, "ConfigValue2", string.Empty);
@@ -3662,7 +3662,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("ReaderToList", "QuickMerge.ConfigDAL", ex.ToString());
+                ErrorLog("ReaderToList", "UniMerge.ConfigDAL", ex.ToString());
             }
             return objInfo;
         }
@@ -3707,7 +3707,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             catch (Exception ex)
             {
-                ErrorLog("ConvertFromNineDigitPlayerID", "QuickMerge.PlayerDAL", ex.Message);
+                ErrorLog("ConvertFromNineDigitPlayerID", "UniMerge.PlayerDAL", ex.Message);
             }
 
             return universalPlayerId;

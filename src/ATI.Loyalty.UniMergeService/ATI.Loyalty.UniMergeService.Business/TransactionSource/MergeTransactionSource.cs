@@ -13,7 +13,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
     /// <summary>
     /// Merge Transaction Source class to get Merge Transactions from UC_PL_MergeAction.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransactionSource" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransactionSource" />
     public class MergeTransactionSource : ITransactionSource
     {
         #region Private variables

@@ -10,7 +10,7 @@ namespace OasisLoyalty.UniMergeService.Business.Threads
     /// <summary>
     /// Process Thread Class.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.IProcessThread" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.IProcessThread" />
     public class MergeProcessThread : IProcessThread
     {
         #region Private Members

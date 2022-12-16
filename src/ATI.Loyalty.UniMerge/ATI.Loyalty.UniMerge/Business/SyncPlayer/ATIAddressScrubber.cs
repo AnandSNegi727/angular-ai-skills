@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using ATI.Loyalty.Common.Shared;
-using QuickMerge.Wrappers;
+using UniMerge.Wrappers;
 
-namespace QuickMerge.Business.SyncPlayer
+namespace UniMerge.Business.SyncPlayer
 {
     public class ATIAddressScrubber
     {

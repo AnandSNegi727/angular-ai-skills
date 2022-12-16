@@ -16,7 +16,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
     /// <summary>
     /// Merge Inquiry Transaction Class
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransaction" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransaction" />
     public class MergeInquiryTransaction : ITransaction
     {
         #region Private constants 

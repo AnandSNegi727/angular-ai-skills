@@ -4,13 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using QuickMerge.DAL;
+using UniMerge.DAL;
 using System.Windows.Input;
-using QuickMerge.Controls;
+using UniMerge.Controls;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 
-namespace QuickMerge.Common
+namespace UniMerge.Common
 {
     /// <summary>
     /// 
@@ -51,7 +51,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                GetClientReference().ErrorLog("Redirect(DependencyObject,String)", "QuickMerge.MergeUtlity", ex.ToString());
+                GetClientReference().ErrorLog("Redirect(DependencyObject,String)", "UniMerge.MergeUtlity", ex.ToString());
             }
         }
 
@@ -83,7 +83,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                GetClientReference().ErrorLog("Redirect(String)", "QuickMerge.MergeUtlity", ex.ToString());
+                GetClientReference().ErrorLog("Redirect(String)", "UniMerge.MergeUtlity", ex.ToString());
             }
         }
 
@@ -106,7 +106,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                GetClientReference().ErrorLog("Redirect(String)", "QuickMerge.MergeUtlity", ex.ToString());
+                GetClientReference().ErrorLog("Redirect(String)", "UniMerge.MergeUtlity", ex.ToString());
             }
         }
 
@@ -134,7 +134,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                GetClientReference().ErrorLog("Redirect(String)", "QuickMerge.MergeUtlity", ex.ToString());
+                GetClientReference().ErrorLog("Redirect(String)", "UniMerge.MergeUtlity", ex.ToString());
             }
         }
 
@@ -159,7 +159,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                GetClientReference().ErrorLog("Redirect(String)", "QuickMerge.MergeUtlity", ex.ToString());
+                GetClientReference().ErrorLog("Redirect(String)", "UniMerge.MergeUtlity", ex.ToString());
             }
         }
 
@@ -188,7 +188,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                GetClientReference().ErrorLog("Redirect(String)", "QuickMerge.MergeUtlity", ex.ToString());
+                GetClientReference().ErrorLog("Redirect(String)", "UniMerge.MergeUtlity", ex.ToString());
             }
         }
 
@@ -218,7 +218,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                GetClientReference().ErrorLog("HidePopup", "QuickMerge.MergeUtlity", ex.ToString());
+                GetClientReference().ErrorLog("HidePopup", "UniMerge.MergeUtlity", ex.ToString());
             }
         }
 

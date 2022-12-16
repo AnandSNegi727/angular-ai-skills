@@ -1,6 +1,6 @@
 ﻿using ATI.Loyalty.Common.Business.Utilities;
 
-namespace QuickMerge.Wrappers
+namespace UniMerge.Wrappers
 {
     public class PropertyUtilsWrapper : IPropertyUtilsWrapper
     {

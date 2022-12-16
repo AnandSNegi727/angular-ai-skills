@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using QuickMerge.Common;
+using UniMerge.Common;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
@@ -13,7 +13,7 @@ using System.Data;
 using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Shared;
 
-namespace QuickMerge.Controls.SingleMerge
+namespace UniMerge.Controls.SingleMerge
 {
     /// <summary>
     /// Interaction logic for uctlSingleMerge_Step3.xaml

@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 
-namespace QuickMerge.Controls
+namespace UniMerge.Controls
 {
     /// <summary>
     /// Interaction logic for uctlContactAdmin.xaml

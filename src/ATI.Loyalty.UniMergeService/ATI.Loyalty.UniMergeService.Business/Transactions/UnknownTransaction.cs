@@ -7,7 +7,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
     /// <summary>
     /// Unknown Transaction Class.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransaction" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransaction" />
     public class UnknownTransaction : ITransaction
     {
         #region Private Variables

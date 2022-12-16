@@ -9,12 +9,12 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuickMerge.Wrappers
+namespace UniMerge.Wrappers
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="QuickMerge.Wrappers.ICSVWrapper" />
+    /// <seealso cref="UniMerge.Wrappers.ICSVWrapper" />
     public class CSVWrapper : ICSVWrapper
     {
         #region Properties       

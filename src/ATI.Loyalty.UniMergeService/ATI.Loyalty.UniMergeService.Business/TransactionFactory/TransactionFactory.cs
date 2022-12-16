@@ -8,7 +8,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
     /// <summary>
     /// Transaction Factory to generate diffrent Merge Transaction Objects.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.IGenericTransactionFactory{OasisLoyalty.UniMergeService.Shared.Entities.MergeTransactionDetail}" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.IGenericTransactionFactory{OasisLoyalty.UniMergeService.Shared.Entities.MergeTransactionDetail}" />
     public class TransactionFactory : IGenericTransactionFactory<MergeTransactionDetail>
     {
         #region Private constants

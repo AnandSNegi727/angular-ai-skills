@@ -1,7 +1,7 @@
 ﻿using ATI.Loyalty.Common.Shared;
 using System;
 
-namespace QuickMerge.Wrappers
+namespace UniMerge.Wrappers
 {
     public interface IPennUnivDBDBWrapper
     {

@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace QuickMerge.Controls.UnMerge
+namespace UniMerge.Controls.UnMerge
 {
     /// <summary>
     /// Interaction logic for uctlUmergeDetails.xaml
