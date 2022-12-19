@@ -370,10 +370,6 @@ namespace ATI.Loyalty.WebApp
         private void BindNonCompDataGrid(int skip = 0, bool skipDataCall = false)
         {
             List<PlayerNonCompTransaction> lstPLayerNonComp = new List<PlayerNonCompTransaction>();
-            if (Session["PlayerNonCompTransactions"] != null)
-            {
-                lstPLayerNonComp.AddRange((List<PlayerNonCompTransaction>)Session["PlayerNonCompTransactions"]);
-            }
             if (!skipDataCall)
             {
                 object playerTransactions = GetPlayerTransactions(skip);
@@ -411,19 +407,18 @@ namespace ATI.Loyalty.WebApp
                 {
                     playerNonComp.TransactionDateTime = playerNonComp.TransactionDTO.UtcDateTime.ToLocalTime();
                 }
-
-                if (!skipDataCall)
+                if (playerNonComp.Status.Equals(TransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase))
                 {
-                    if (playerNonComp.Status.Equals(TransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        playerNonComp.Amount = playerNonComp.Amount * -1;
-                        playerNonComp.Value = playerNonComp.Value * -1;
-                    }
-
+                    playerNonComp.Amount = playerNonComp.Amount * -1;
+                    playerNonComp.Value = playerNonComp.Value * -1;
                 }
 
                 ModifyTransactionInformation(playerNonComp);
 
+            }
+            if (Session["PlayerNonCompTransactions"] != null)
+            {
+                lstPLayerNonComp.AddRange((List<PlayerNonCompTransaction>)Session["PlayerNonCompTransactions"]);
             }
             Session["PlayerNonCompTransactions"] = lstPLayerNonComp;
             playerTransactionsGrid_NonComp.DataSource = lstPLayerNonComp;
@@ -433,10 +428,6 @@ namespace ATI.Loyalty.WebApp
         private void BindCompDataGrid(int skip = 0, bool skipDataCall = false)
         {
             List<PlayerCompTransaction> lstPLayerComp = new List<PlayerCompTransaction>();
-            if (Session["PlayerCompTransactions"] != null)
-            {
-                lstPLayerComp.AddRange((List<PlayerCompTransaction>)Session["PlayerCompTransactions"]);
-            }
             if (!skipDataCall)
             {
                 object playerTransactions = GetPlayerTransactions(skip);
@@ -485,10 +476,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if (playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
                 {
-                    if (!skipDataCall)
-                    {
-                        playerComp.CompAmount = playerComp.CompAmount * -1;
-                    }
+                    playerComp.CompAmount = playerComp.CompAmount * -1;
                 }
                 else if (playerComp.Status.ToUpper() == TransactionType.Redeem.ToString().ToUpper())
                 {
@@ -496,6 +484,10 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 ModifyTransactionInformation(playerComp);
+            }
+            if (Session["PlayerCompTransactions"] != null)
+            {
+                lstPLayerComp.AddRange((List<PlayerCompTransaction>)Session["PlayerCompTransactions"]);
             }
             Session["PlayerCompTransactions"] = lstPLayerComp;
             playerTransactionsGrid_Comp.DataSource = lstPLayerComp;
