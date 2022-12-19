@@ -1564,7 +1564,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     string message = SECONDARY_AUTHORIZATION_MESSAGE;
                     if (totalCompValue > 0 && (txtTotalCompValue.IsEnabled && (availableBucketBalance - totalCompValue) < 0))
                     {
-                        message += string.Format(ISSUE_COMP_ACCOUNT_NEGATIVE_MESSAGE, txtCompRemaining.Text);
+                        string actualRemainingBalance = !string.IsNullOrWhiteSpace(txtActualCompRemaining.Text) ? txtActualCompRemaining.Text : txtCompRemaining.Text;
+                        message += string.Format(ISSUE_COMP_ACCOUNT_NEGATIVE_MESSAGE, actualRemainingBalance);
                     }
 
                     if (totalCompValue > transactionLimit)

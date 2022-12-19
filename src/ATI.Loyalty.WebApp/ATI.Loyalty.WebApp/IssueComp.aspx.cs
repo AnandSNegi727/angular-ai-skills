@@ -1047,7 +1047,8 @@ namespace ATI.Loyalty.WebApp
             string message = SECONDARY_AUTHORIZATION_MESSAGE;
             if (totalCompValue > 0 && (!isChargeless && (availableBucketBalance - totalCompValue) < 0))
             {
-                message += $" Also the account will be taken {lblBalanceRemaining.Text} into the negative.";
+                string actualRemainingBalance = !string.IsNullOrWhiteSpace(lblActualBalanceRemaining.Text) ? lblActualBalanceRemaining.Text : lblBalanceRemaining.Text;
+                message += string.Format(Localize($"MSG_NEGATIVEACCOUNT"), actualRemainingBalance);
             }
             PlayerFunction playerFunction = new PlayerFunction()
             {
@@ -2144,6 +2145,8 @@ namespace ATI.Loyalty.WebApp
                 lblBalanceRemaining.ForeColor = Color.Black;
                 btnIssueComp.Enabled = false;
             }
+            lblActualBalanceRemaining.Text = lblActualBalanceAvailability.Text = string.Empty;
+            lblActualBalanceRemaining.ForeColor = lblActualBalanceAvailability.ForeColor = Color.Black;
         }
 
         /// <summary>
