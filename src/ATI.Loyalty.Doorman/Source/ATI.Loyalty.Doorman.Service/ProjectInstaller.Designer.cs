@@ -41,7 +41,7 @@ namespace ATI.Loyalty.Doorman.Service
             // 
             this.DoormanServiceInstaller.ServiceName = "DoormanService";
             this.DoormanServiceInstaller.StartType = System.ServiceProcess.ServiceStartMode.Automatic;
-            this.DoormanServiceInstaller.Committed += new System.Configuration.Install.InstallEventATIndler(this.DoormanServiceInstaller_Committed);
+            this.DoormanServiceInstaller.Committed += new System.Configuration.Install.InstallEventHandler(this.DoormanServiceInstaller_Committed);
             
             // 
             // ProjectInstaller

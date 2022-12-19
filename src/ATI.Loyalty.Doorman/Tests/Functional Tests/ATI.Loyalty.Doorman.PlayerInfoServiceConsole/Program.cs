@@ -86,7 +86,7 @@ namespace PlayerInfoServiceConsole
 
         private static void StartService()
         {
-            if (_host.State != CommunicationState.Opened || _host.State != CommunicationState.Openeding)
+            if (_host.State != CommunicationState.Opened || _host.State != CommunicationState.Opening)
             {
                 _host.Open();
                 Console.WriteLine("Host Openeded");

@@ -64,7 +64,7 @@ namespace ATI.Test.Loyalty.Doorman.Data
         //{
         //}
 
-        //#endregion
+        #endregion
 
 
         ///// <summary>
