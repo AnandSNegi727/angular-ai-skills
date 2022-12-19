@@ -1,4 +1,4 @@
-﻿<#@ template language="C#v3.5" debug="False" hostspecific="True"  #>
+<#@ template language="C#v3.5" debug="False" hostspecific="True"  #>
 <#@ output extension=".cs" #>
 <#@ include file="SQLServer.ttinclude" #>
 
@@ -33,7 +33,7 @@ using SubSonic.Schema;
 using SubSonic.DataProviders;
 using System.Data;
 using System.Collections.Generic;
-using HA.Mohegan.Common.Entity;
+using ATI.Mohegan.Common.Entity;
 
 using <#=ModelNamespace#>;
 
