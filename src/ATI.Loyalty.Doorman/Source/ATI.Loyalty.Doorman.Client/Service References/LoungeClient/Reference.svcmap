@@ -18,15 +18,15 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://127.0.0.1:8080/DoormanService?wsdl" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://127.0.0.1:8080/LoungeService?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="DoormanService634.xsd" MetadataType="Schema" ID="3be174d4-35e8-4195-a459-f99a82fda9a2" SourceId="1" SourceUrl="http://localhost:8080/DoormanService?xsd=xsd0" />
-    <MetadataFile FileName="DoormanService.wsdl" MetadataType="Wsdl" ID="df0a3912-db91-4fed-8a96-6c33a98a9d33" SourceId="1" SourceUrl="http://127.0.0.1:8080/DoormanService?wsdl" />
-    <MetadataFile FileName="DoormanService635.xsd" MetadataType="Schema" ID="d736b4f9-4e64-4785-a3eb-258deb2d1b55" SourceId="1" SourceUrl="http://localhost:8080/DoormanService?xsd=xsd3" />
-    <MetadataFile FileName="DoormanService636.xsd" MetadataType="Schema" ID="5f184604-8158-42cd-89e2-274783798721" SourceId="1" SourceUrl="http://localhost:8080/DoormanService?xsd=xsd4" />
-    <MetadataFile FileName="DoormanService637.xsd" MetadataType="Schema" ID="30f92aee-76a1-41ce-92d8-4a810154f107" SourceId="1" SourceUrl="http://localhost:8080/DoormanService?xsd=xsd1" />
-    <MetadataFile FileName="DoormanService639.xsd" MetadataType="Schema" ID="1a5474c5-4c65-4224-ba22-46713a85976d" SourceId="1" SourceUrl="http://localhost:8080/DoormanService?xsd=xsd2" />
+    <MetadataFile FileName="LoungeService634.xsd" MetadataType="Schema" ID="3be174d4-35e8-4195-a459-f99a82fda9a2" SourceId="1" SourceUrl="http://localhost:8080/LoungeService?xsd=xsd0" />
+    <MetadataFile FileName="LoungeService.wsdl" MetadataType="Wsdl" ID="df0a3912-db91-4fed-8a96-6c33a98a9d33" SourceId="1" SourceUrl="http://127.0.0.1:8080/LoungeService?wsdl" />
+    <MetadataFile FileName="LoungeService635.xsd" MetadataType="Schema" ID="d736b4f9-4e64-4785-a3eb-258deb2d1b55" SourceId="1" SourceUrl="http://localhost:8080/LoungeService?xsd=xsd3" />
+    <MetadataFile FileName="LoungeService636.xsd" MetadataType="Schema" ID="5f184604-8158-42cd-89e2-274783798721" SourceId="1" SourceUrl="http://localhost:8080/LoungeService?xsd=xsd4" />
+    <MetadataFile FileName="LoungeService637.xsd" MetadataType="Schema" ID="30f92aee-76a1-41ce-92d8-4a810154f107" SourceId="1" SourceUrl="http://localhost:8080/LoungeService?xsd=xsd1" />
+    <MetadataFile FileName="LoungeService639.xsd" MetadataType="Schema" ID="1a5474c5-4c65-4224-ba22-46713a85976d" SourceId="1" SourceUrl="http://localhost:8080/LoungeService?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
