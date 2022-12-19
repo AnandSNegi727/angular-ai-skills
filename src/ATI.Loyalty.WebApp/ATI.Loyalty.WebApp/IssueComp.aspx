@@ -33,6 +33,15 @@
         .text-nowrap {
             white-space: normal !important;
         }
+        .label-over-textbox {
+            margin-top: -25px;
+            margin-left: 5px;
+            float: left;
+        }
+        .text-align-right
+        {
+            text-align:end !important;
+        }
     </style>
 
     <!-- jQuery/ jQuery UI 1.11.4 -->
@@ -225,18 +234,21 @@
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             Total Comp Value
-                               <asp:TextBox ID="txtTotalCompValue" ReadOnly="true" BorderStyle="Solid" BorderWidth="1" onkeyup="javascript:ValidateText(this)" runat="server" CssClass="form-control form-control-sm" TabIndex="9"></asp:TextBox>
-                                            <asp:HiddenField ID="hdnTotalCompValue" runat="server" />
+                                            <asp:TextBox ID="txtTotalCompValue" ReadOnly="true" BorderStyle="Solid" BorderWidth="1" onkeyup="javascript:ValidateText(this)" runat="server" CssClass="form-control form-control-sm text-align-right" TabIndex="9"></asp:TextBox>
+                                            <asp:HiddenField ID="hdnTotalCompValue" runat="server" /> 
+                                            <asp:Label ID="lblActualTotalCompValue" runat="server" CssClass="label-over-textbox"></asp:Label>
                                         </div>
                                         <div class="col col-md">
                                             Balance Availability
-                               <asp:Label ID="lblBalanceAvailability" runat="server" Text="" Style="background-color: rgba(242, 242, 242, 1) !important;" CssClass="form-control form-control-sm"></asp:Label>
+                               <asp:Label ID="lblBalanceAvailability" runat="server" Text="" Style="background-color: rgba(242, 242, 242, 1) !important;" CssClass="form-control form-control-sm text-align-right"></asp:Label>
+                                            <asp:Label ID="lblActualBalanceAvailability" runat="server" CssClass="label-over-textbox"></asp:Label>
                                         </div>
                                     </div>
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             Balance Remaining
-                               <asp:Label ID="lblBalanceRemaining" runat="server" Text="" Style="background-color: rgba(242, 242, 242, 1) !important;" CssClass="form-control form-control-sm"></asp:Label>
+                               <asp:Label ID="lblBalanceRemaining" runat="server" Text="" Style="background-color: rgba(242, 242, 242, 1) !important;" CssClass="form-control form-control-sm text-align-right"></asp:Label>
+                                            <asp:Label ID="lblActualBalanceRemaining" runat="server" CssClass="label-over-textbox"></asp:Label>
                                         </div>
                                         <div class="col col-md">
                                             Issued Date

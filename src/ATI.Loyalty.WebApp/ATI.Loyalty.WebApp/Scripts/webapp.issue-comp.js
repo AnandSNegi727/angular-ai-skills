@@ -314,9 +314,9 @@ function getCurrencyString(value) {
         localeVal = Math.abs(fixedVal).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     if (fixedVal < 0) {
-        return '($' + localeVal + ')';
+        return '(' +localeVal + ')';
     } else {
-        return '$' + localeVal;
+        return localeVal;
     }
 }
 
