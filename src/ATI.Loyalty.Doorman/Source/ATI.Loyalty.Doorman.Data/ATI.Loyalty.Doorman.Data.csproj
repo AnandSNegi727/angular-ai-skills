@@ -103,7 +103,7 @@
     <Compile Include="Config.cs" />
     <Compile Include="DBClass\Classes.cs" />
     <Compile Include="DBClass\Context.cs" />
-    <Compile Include="DBClass\LoungeDB.cs" />
+    <Compile Include="DBClass\LoyaltyDoormanDB.cs" />
     <Compile Include="DBClass\StoredProcedures.cs" />
     <Compile Include="DBClass\Structs.cs" />
     <Compile Include="Logger.cs" />

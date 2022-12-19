@@ -1,1 +1,1 @@
-﻿<%@ Application Codebehind="Global.asax.cs" Inherits="HA.Mohegan.LoungeService.Global" Language="C#" %>
+<%@ Application Codebehind="Global.asax.cs" Inherits="ATI.Mohegan.DoormanService.Global" Language="C#" %>

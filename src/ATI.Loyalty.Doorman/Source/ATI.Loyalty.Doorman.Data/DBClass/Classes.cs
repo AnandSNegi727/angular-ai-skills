@@ -5,15 +5,15 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 
-namespace HA.HALo.Lounge.Data
+namespace ATI.Loyalty.Doorman.Data
 {
 
 
 
 
     /// <summary>
-    /// A class which represents the UC_X_Config table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_Config 
+    /// A class which represents the UC_X_Config table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_Config 
     /// </summary>
 
     public partial class UC_X_Config : INotifyPropertyChanging, INotifyPropertyChanged
@@ -272,8 +272,8 @@ namespace HA.HALo.Lounge.Data
     }
 
     /// <summary>
-    /// A class which represents the UC_X_ConfigDetail table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_ConfigDetail 
+    /// A class which represents the UC_X_ConfigDetail table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_ConfigDetail 
     /// </summary>
 
     public partial class UC_X_ConfigDetail : INotifyPropertyChanging, INotifyPropertyChanged
@@ -694,8 +694,8 @@ namespace HA.HALo.Lounge.Data
     }
 
     /// <summary>
-    /// A class which represents the UC_PL_Tier table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_PL_Tier 
+    /// A class which represents the UC_PL_Tier table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_PL_Tier 
     /// </summary>
 
     public partial class UC_PL_Tier : INotifyPropertyChanging, INotifyPropertyChanged
@@ -916,8 +916,8 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_PL_Player table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_PL_Player 
+    /// A class which represents the UC_PL_Player table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_PL_Player 
     /// </summary>
 
     public partial class UC_PL_Player : INotifyPropertyChanging, INotifyPropertyChanged
@@ -1298,17 +1298,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_PL_LoungeTierHist table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_PL_LoungeTierHist 
+    /// A class which represents the UC_PL_DoormanTierHist table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_PL_DoormanTierHist 
     /// </summary>
 
-    public partial class UC_PL_LoungeTierHist : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_PL_DoormanTierHist : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_PL_LoungeTierHist()
+        public UC_PL_DoormanTierHist()
         {
             OnCreated();
         }
@@ -1355,23 +1355,23 @@ namespace HA.HALo.Lounge.Data
             }
         }
 
-        partial void OnLoungePriceChanging(decimal? value);
-        partial void OnLoungePriceChanged();
+        partial void OnDoormanPriceChanging(decimal? value);
+        partial void OnDoormanPriceChanged();
 
-        private decimal? _LoungePrice;
-        public decimal? LoungePrice
+        private decimal? _doormanPrice;
+        public decimal? DoormanPrice
         {
             get
             {
-                return _LoungePrice;
+                return _doormanPrice;
             }
             set
             {
-                this.OnLoungePriceChanging(value);
+                this.OnDoormanPriceChanging(value);
                 this.SendPropertyChanging();
-                this._LoungePrice = value;
-                this.SendPropertyChanged("LoungePrice");
-                this.OnLoungePriceChanged();
+                this._doormanPrice = value;
+                this.SendPropertyChanged("DoormanPrice");
+                this.OnDoormanPriceChanged();
             }
         }
 
@@ -1500,17 +1500,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_PL_LoungeTier table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_PL_LoungeTier 
+    /// A class which represents the UC_PL_DoormanTier table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_PL_DoormanTier 
     /// </summary>
 
-    public partial class UC_PL_LoungeTier : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_PL_DoormanTier : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_PL_LoungeTier()
+        public UC_PL_DoormanTier()
         {
             OnCreated();
         }
@@ -1702,17 +1702,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_LoungeRedemptionType table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_LoungeRedemptionType 
+    /// A class which represents the UC_X_DoormanRedemptionType table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_DoormanRedemptionType 
     /// </summary>
 
-    public partial class UC_X_LoungeRedemptionType : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_X_DoormanRedemptionType : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_X_LoungeRedemptionType()
+        public UC_X_DoormanRedemptionType()
         {
             OnCreated();
         }
@@ -1884,17 +1884,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_LoungeOverrideScheduleHist table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_LoungeOverrideScheduleHist 
+    /// A class which represents the UC_X_DoormanOverrideScheduleHist table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_DoormanOverrideScheduleHist 
     /// </summary>
 
-    public partial class UC_X_LoungeOverrideScheduleHist : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_X_DoormanOverrideScheduleHist : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_X_LoungeOverrideScheduleHist()
+        public UC_X_DoormanOverrideScheduleHist()
         {
             OnCreated();
         }
@@ -1961,23 +1961,23 @@ namespace HA.HALo.Lounge.Data
             }
         }
 
-        partial void OnLoungeIDChanging(long value);
-        partial void OnLoungeIDChanged();
+        partial void OnDoormanIDChanging(long value);
+        partial void OnDoormanIDChanged();
 
-        private long _LoungeID;
-        public long LoungeID
+        private long _doormanID;
+        public long DoormanID
         {
             get
             {
-                return _LoungeID;
+                return _doormanID;
             }
             set
             {
-                this.OnLoungeIDChanging(value);
+                this.OnDoormanIDChanging(value);
                 this.SendPropertyChanging();
-                this._LoungeID = value;
-                this.SendPropertyChanged("LoungeID");
-                this.OnLoungeIDChanged();
+                this._doormanID = value;
+                this.SendPropertyChanged("DoormanID");
+                this.OnDoormanIDChanged();
             }
         }
 
@@ -2166,8 +2166,8 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_Tier table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_Tier 
+    /// A class which represents the UC_X_Tier table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_Tier 
     /// </summary>
 
     public partial class UC_X_Tier : INotifyPropertyChanging, INotifyPropertyChanged
@@ -2528,8 +2528,8 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_ReasonCodeHist table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_ReasonCodeHist 
+    /// A class which represents the UC_X_ReasonCodeHist table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_ReasonCodeHist 
     /// </summary>
 
     public partial class UC_X_ReasonCodeHist : INotifyPropertyChanging, INotifyPropertyChanged
@@ -2730,8 +2730,8 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_ReasonCode table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_ReasonCode 
+    /// A class which represents the UC_X_ReasonCode table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_ReasonCode 
     /// </summary>
 
     public partial class UC_X_ReasonCode : INotifyPropertyChanging, INotifyPropertyChanged
@@ -2932,17 +2932,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_LoungeScheduleHist table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_LoungeScheduleHist 
+    /// A class which represents the UC_X_DoormanScheduleHist table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_DoormanScheduleHist 
     /// </summary>
 
-    public partial class UC_X_LoungeScheduleHist : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_X_DoormanScheduleHist : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_X_LoungeScheduleHist()
+        public UC_X_DoormanScheduleHist()
         {
             OnCreated();
         }
@@ -2969,23 +2969,23 @@ namespace HA.HALo.Lounge.Data
             }
         }
 
-        partial void OnLoungeIDChanging(long value);
-        partial void OnLoungeIDChanged();
+        partial void OnDoormanIDChanging(long value);
+        partial void OnDoormanIDChanged();
 
-        private long _LoungeID;
-        public long LoungeID
+        private long _doormanID;
+        public long DoormanID
         {
             get
             {
-                return _LoungeID;
+                return _doormanID;
             }
             set
             {
-                this.OnLoungeIDChanging(value);
+                this.OnDoormanIDChanging(value);
                 this.SendPropertyChanging();
-                this._LoungeID = value;
-                this.SendPropertyChanged("LoungeID");
-                this.OnLoungeIDChanged();
+                this._doormanID = value;
+                this.SendPropertyChanged("DoormanID");
+                this.OnDoormanIDChanged();
             }
         }
 
@@ -3334,17 +3334,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_LoungeSchedule table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_LoungeSchedule 
+    /// A class which represents the UC_X_DoormanSchedule table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_DoormanSchedule 
     /// </summary>
 
-    public partial class UC_X_LoungeSchedule : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_X_DoormanSchedule : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_X_LoungeSchedule()
+        public UC_X_DoormanSchedule()
         {
             OnCreated();
         }
@@ -3371,23 +3371,23 @@ namespace HA.HALo.Lounge.Data
             }
         }
 
-        partial void OnLoungeIDChanging(long value);
-        partial void OnLoungeIDChanged();
+        partial void OnDoormanIDChanging(long value);
+        partial void OnDoormanIDChanged();
 
-        private long _LoungeID;
-        public long LoungeID
+        private long _doormanID;
+        public long DoormanID
         {
             get
             {
-                return _LoungeID;
+                return _doormanID;
             }
             set
             {
-                this.OnLoungeIDChanging(value);
+                this.OnDoormanIDChanging(value);
                 this.SendPropertyChanging();
-                this._LoungeID = value;
-                this.SendPropertyChanged("LoungeID");
-                this.OnLoungeIDChanged();
+                this._doormanID = value;
+                this.SendPropertyChanged("DoormanID");
+                this.OnDoormanIDChanged();
             }
         }
 
@@ -3736,17 +3736,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_LoungeOverrideSchedule table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_LoungeOverrideSchedule 
+    /// A class which represents the UC_X_DoormanOverrideSchedule table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_DoormanOverrideSchedule 
     /// </summary>
 
-    public partial class UC_X_LoungeOverrideSchedule : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_X_DoormanOverrideSchedule : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_X_LoungeOverrideSchedule()
+        public UC_X_DoormanOverrideSchedule()
         {
             OnCreated();
         }
@@ -3813,23 +3813,23 @@ namespace HA.HALo.Lounge.Data
             }
         }
 
-        partial void OnLoungeIDChanging(long value);
-        partial void OnLoungeIDChanged();
+        partial void OnDoormanIDChanging(long value);
+        partial void OnDoormanIDChanged();
 
-        private long _LoungeID;
-        public long LoungeID
+        private long _doormanID;
+        public long DoormanID
         {
             get
             {
-                return _LoungeID;
+                return _doormanID;
             }
             set
             {
-                this.OnLoungeIDChanging(value);
+                this.OnDoormanIDChanging(value);
                 this.SendPropertyChanging();
-                this._LoungeID = value;
-                this.SendPropertyChanged("LoungeID");
-                this.OnLoungeIDChanged();
+                this._doormanID = value;
+                this.SendPropertyChanged("DoormanID");
+                this.OnDoormanIDChanged();
             }
         }
 
@@ -4018,17 +4018,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_PL_LoungeRedemption table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_PL_LoungeRedemption 
+    /// A class which represents the UC_PL_DoormanRedemption table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_PL_DoormanRedemption 
     /// </summary>
 
-    public partial class UC_PL_LoungeRedemption : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_PL_DoormanRedemption : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_PL_LoungeRedemption()
+        public UC_PL_DoormanRedemption()
         {
             OnCreated();
         }
@@ -4095,23 +4095,23 @@ namespace HA.HALo.Lounge.Data
             }
         }
 
-        partial void OnLoungeIDChanging(long value);
-        partial void OnLoungeIDChanged();
+        partial void OnDoormanIDChanging(long value);
+        partial void OnDoormanIDChanged();
 
-        private long _LoungeID;
-        public long LoungeID
+        private long _doormanID;
+        public long DoormanID
         {
             get
             {
-                return _LoungeID;
+                return _doormanID;
             }
             set
             {
-                this.OnLoungeIDChanging(value);
+                this.OnDoormanIDChanging(value);
                 this.SendPropertyChanging();
-                this._LoungeID = value;
-                this.SendPropertyChanged("LoungeID");
-                this.OnLoungeIDChanged();
+                this._doormanID = value;
+                this.SendPropertyChanged("DoormanID");
+                this.OnDoormanIDChanged();
             }
         }
 
@@ -4280,17 +4280,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_PL_LoungeRedemptionOverride table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_PL_LoungeRedemptionOverride 
+    /// A class which represents the UC_PL_DoormanRedemptionOverride table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_PL_DoormanRedemptionOverride 
     /// </summary>
 
-    public partial class UC_PL_LoungeRedemptionOverride : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_PL_DoormanRedemptionOverride : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_PL_LoungeRedemptionOverride()
+        public UC_PL_DoormanRedemptionOverride()
         {
             OnCreated();
         }
@@ -4422,8 +4422,8 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_StoredProcReturnType table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_StoredProcReturnType 
+    /// A class which represents the UC_X_StoredProcReturnType table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_StoredProcReturnType 
     /// </summary>
 
     public partial class UC_X_StoredProcReturnType : INotifyPropertyChanging, INotifyPropertyChanged
@@ -4504,17 +4504,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_LoungeHist table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_LoungeHist 
+    /// A class which represents the UC_X_DoormanHist table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_DoormanHist 
     /// </summary>
 
-    public partial class UC_X_LoungeHist : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_X_DoormanHist : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_X_LoungeHist()
+        public UC_X_DoormanHist()
         {
             OnCreated();
         }
@@ -4706,17 +4706,17 @@ namespace HA.HALo.Lounge.Data
 
 
     /// <summary>
-    /// A class which represents the UC_X_Lounge table in the TestLounge Database.
-    /// This class is queryable through TestLoungeDB.UC_X_Lounge 
+    /// A class which represents the UC_X_Doorman table in the TestDoorman Database.
+    /// This class is queryable through TestDoormanDB.UC_X_Doorman 
     /// </summary>
 
-    public partial class UC_X_Lounge : INotifyPropertyChanging, INotifyPropertyChanged
+    public partial class UC_X_Doorman : INotifyPropertyChanging, INotifyPropertyChanged
     {
         partial void OnLoaded();
         partial void OnValidate(System.Data.Linq.ChangeAction action);
         partial void OnCreated();
 
-        public UC_X_Lounge()
+        public UC_X_Doorman()
         {
             OnCreated();
         }

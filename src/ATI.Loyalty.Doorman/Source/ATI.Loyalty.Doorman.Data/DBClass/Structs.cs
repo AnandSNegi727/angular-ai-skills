@@ -7,21 +7,21 @@ using System.Collections.Generic;
 using SubSonic.DataProviders;
 using System.Data;
 
-namespace HA.HALo.Lounge.Data {
+namespace ATI.Loyalty.Doorman.Data {
 
     /// <summary>
-    /// Table: UC_X_Lounge
+    /// Table: UC_X_Doorman
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_X_LoungeTable: DatabaseTable {
+    public class UC_X_DoormanTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_X_LoungeTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_X_DoormanTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_X_LoungeTable(IDataProvider provider):base("UC_X_Lounge",provider){
+        public UC_X_DoormanTable(IDataProvider provider):base("UC_X_Lounge", provider){
                 ClassName = "UC_X_Lounge";
                 SchemaName = "LNG";
                 
@@ -1704,18 +1704,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_PL_LoungeTierHist
+    /// Table: UC_PL_DoormanTierHist
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_PL_LoungeTierHistTable: DatabaseTable {
+    public class UC_PL_DoormanTierHistTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_PL_LoungeTierHistTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_PL_DoormanTierHistTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_PL_LoungeTierHistTable(IDataProvider provider):base("UC_PL_LoungeTierHist",provider){
+        public UC_PL_DoormanTierHistTable(IDataProvider provider):base("UC_PL_LoungeTierHist", provider){
                 ClassName = "UC_PL_LoungeTierHist";
                 SchemaName = "LNG";
                 
@@ -1853,24 +1853,24 @@ namespace HA.HALo.Lounge.Data {
 		    }
 
         /// <summary>
-        /// Gets the lounge price.
+        /// Gets the Doorman price.
         /// </summary>
         /// <value>
-        /// The lounge price.
+        /// The Doorman price.
         /// </value>
-        public IColumn LoungePrice{
+        public IColumn DoormanPrice{
                 get{
                     return this.GetColumn("LoungePrice");
                 }
             }
 
         /// <summary>
-        /// Gets the lounge price column.
+        /// Gets the Doorman price column.
         /// </summary>
         /// <value>
-        /// The lounge price column.
+        /// The Doorman price column.
         /// </value>
-        public static string LoungePriceColumn{
+        public static string DoormanPriceColumn{
 			      get{
         			return "LoungePrice";
       			}
@@ -2000,18 +2000,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_PL_LoungeTier
+    /// Table: UC_PL_DoormanTier
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_PL_LoungeTierTable: DatabaseTable {
+    public class UC_PL_DoormanTierTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_PL_LoungeTierTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_PL_DoormanTierTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_PL_LoungeTierTable(IDataProvider provider):base("UC_PL_LoungeTier",provider){
+        public UC_PL_DoormanTierTable(IDataProvider provider):base("UC_PL_LoungeTier", provider){
                 ClassName = "UC_PL_LoungeTier";
                 SchemaName = "LNG";
                 
@@ -2296,18 +2296,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_X_LoungeRedemptionType
+    /// Table: UC_X_DoormanRedemptionType
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_X_LoungeRedemptionTypeTable: DatabaseTable {
+    public class UC_X_DoormanRedemptionTypeTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_X_LoungeRedemptionTypeTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_X_DoormanRedemptionTypeTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_X_LoungeRedemptionTypeTable(IDataProvider provider):base("UC_X_LoungeRedemptionType",provider){
+        public UC_X_DoormanRedemptionTypeTable(IDataProvider provider):base("UC_X_LoungeRedemptionType", provider){
                 ClassName = "UC_X_LoungeRedemptionType";
                 SchemaName = "dbo";
                 
@@ -2558,18 +2558,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_X_LoungeOverrideScheduleHist
+    /// Table: UC_X_DoormanOverrideScheduleHist
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_X_LoungeOverrideScheduleHistTable: DatabaseTable {
+    public class UC_X_DoormanOverrideScheduleHistTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_X_LoungeOverrideScheduleHistTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_X_DoormanOverrideScheduleHistTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_X_LoungeOverrideScheduleHistTable(IDataProvider provider):base("UC_X_LoungeOverrideScheduleHist",provider){
+        public UC_X_DoormanOverrideScheduleHistTable(IDataProvider provider):base("UC_X_LoungeOverrideScheduleHist", provider){
                 ClassName = "UC_X_LoungeOverrideScheduleHist";
                 SchemaName = "LNG";
                 
@@ -2771,24 +2771,24 @@ namespace HA.HALo.Lounge.Data {
 		    }
 
         /// <summary>
-        /// Gets the lounge identifier.
+        /// Gets the Doorman identifier.
         /// </summary>
         /// <value>
-        /// The lounge identifier.
+        /// The Doorman identifier.
         /// </value>
-        public IColumn LoungeID{
+        public IColumn DoormanID{
                 get{
                     return this.GetColumn("LoungeID");
                 }
             }
 
         /// <summary>
-        /// Gets the lounge identifier column.
+        /// Gets the Doorman identifier column.
         /// </summary>
         /// <value>
-        /// The lounge identifier column.
+        /// The Doorman identifier column.
         /// </value>
-        public static string LoungeIDColumn{
+        public static string DoormanIDColumn{
 			      get{
         			return "LoungeID";
       			}
@@ -4150,18 +4150,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_X_LoungeScheduleHist
+    /// Table: UC_X_DoormanScheduleHist
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_X_LoungeScheduleHistTable: DatabaseTable {
+    public class UC_X_DoormanScheduleHistTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_X_LoungeScheduleHistTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_X_DoormanScheduleHistTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_X_LoungeScheduleHistTable(IDataProvider provider):base("UC_X_LoungeScheduleHist",provider){
+        public UC_X_DoormanScheduleHistTable(IDataProvider provider):base("UC_X_LoungeScheduleHist", provider){
                 ClassName = "UC_X_LoungeScheduleHist";
                 SchemaName = "LNG";
                 
@@ -4375,24 +4375,24 @@ namespace HA.HALo.Lounge.Data {
 		    }
 
         /// <summary>
-        /// Gets the lounge identifier.
+        /// Gets the Doorman identifier.
         /// </summary>
         /// <value>
-        /// The lounge identifier.
+        /// The Doorman identifier.
         /// </value>
-        public IColumn LoungeID{
+        public IColumn DoormanID{
                 get{
                     return this.GetColumn("LoungeID");
                 }
             }
 
         /// <summary>
-        /// Gets the lounge identifier column.
+        /// Gets the Doorman identifier column.
         /// </summary>
         /// <value>
-        /// The lounge identifier column.
+        /// The Doorman identifier column.
         /// </value>
-        public static string LoungeIDColumn{
+        public static string DoormanIDColumn{
 			      get{
         			return "LoungeID";
       			}
@@ -4786,18 +4786,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_X_LoungeSchedule
+    /// Table: UC_X_DoormanSchedule
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_X_LoungeScheduleTable: DatabaseTable {
+    public class UC_X_DoormanScheduleTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_X_LoungeScheduleTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_X_DoormanScheduleTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_X_LoungeScheduleTable(IDataProvider provider):base("UC_X_LoungeSchedule",provider){
+        public UC_X_DoormanScheduleTable(IDataProvider provider):base("UC_X_LoungeSchedule", provider){
                 ClassName = "UC_X_LoungeSchedule";
                 SchemaName = "LNG";
                 
@@ -5011,24 +5011,24 @@ namespace HA.HALo.Lounge.Data {
 		    }
 
         /// <summary>
-        /// Gets the lounge identifier.
+        /// Gets the Doorman identifier.
         /// </summary>
         /// <value>
-        /// The lounge identifier.
+        /// The Doorman identifier.
         /// </value>
-        public IColumn LoungeID{
+        public IColumn DoormanID{
                 get{
                     return this.GetColumn("LoungeID");
                 }
             }
 
         /// <summary>
-        /// Gets the lounge identifier column.
+        /// Gets the Doorman identifier column.
         /// </summary>
         /// <value>
-        /// The lounge identifier column.
+        /// The Doorman identifier column.
         /// </value>
-        public static string LoungeIDColumn{
+        public static string DoormanIDColumn{
 			      get{
         			return "LoungeID";
       			}
@@ -5422,18 +5422,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_X_LoungeOverrideSchedule
+    /// Table: UC_X_DoormanOverrideSchedule
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_X_LoungeOverrideScheduleTable: DatabaseTable {
+    public class UC_X_DoormanOverrideScheduleTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_X_LoungeOverrideScheduleTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_X_DoormanOverrideScheduleTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_X_LoungeOverrideScheduleTable(IDataProvider provider):base("UC_X_LoungeOverrideSchedule",provider){
+        public UC_X_DoormanOverrideScheduleTable(IDataProvider provider):base("UC_X_LoungeOverrideSchedule", provider){
                 ClassName = "UC_X_LoungeOverrideSchedule";
                 SchemaName = "LNG";
                 
@@ -5635,24 +5635,24 @@ namespace HA.HALo.Lounge.Data {
 		    }
 
         /// <summary>
-        /// Gets the lounge identifier.
+        /// Gets the Doorman identifier.
         /// </summary>
         /// <value>
-        /// The lounge identifier.
+        /// The Doorman identifier.
         /// </value>
-        public IColumn LoungeID{
+        public IColumn DoormanID{
                 get{
                     return this.GetColumn("LoungeID");
                 }
             }
 
         /// <summary>
-        /// Gets the lounge identifier column.
+        /// Gets the Doorman identifier column.
         /// </summary>
         /// <value>
-        /// The lounge identifier column.
+        /// The Doorman identifier column.
         /// </value>
-        public static string LoungeIDColumn{
+        public static string DoormanIDColumn{
 			      get{
         			return "LoungeID";
       			}
@@ -5854,18 +5854,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_PL_LoungeRedemption
+    /// Table: UC_PL_DoormanRedemption
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_PL_LoungeRedemptionTable: DatabaseTable {
+    public class UC_PL_DoormanRedemptionTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_PL_LoungeRedemptionTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_PL_DoormanRedemptionTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_PL_LoungeRedemptionTable(IDataProvider provider):base("UC_PL_LoungeRedemption",provider){
+        public UC_PL_DoormanRedemptionTable(IDataProvider provider):base("UC_PL_LoungeRedemption", provider){
                 ClassName = "UC_PL_LoungeRedemption";
                 SchemaName = "LNG";
                 
@@ -6057,24 +6057,24 @@ namespace HA.HALo.Lounge.Data {
 		    }
 
         /// <summary>
-        /// Gets the lounge identifier.
+        /// Gets the Doorman identifier.
         /// </summary>
         /// <value>
-        /// The lounge identifier.
+        /// The Doorman identifier.
         /// </value>
-        public IColumn LoungeID{
+        public IColumn DoormanID{
                 get{
                     return this.GetColumn("LoungeID");
                 }
             }
 
         /// <summary>
-        /// Gets the lounge identifier column.
+        /// Gets the Doorman identifier column.
         /// </summary>
         /// <value>
-        /// The lounge identifier column.
+        /// The Doorman identifier column.
         /// </value>
-        public static string LoungeIDColumn{
+        public static string DoormanIDColumn{
 			      get{
         			return "LoungeID";
       			}
@@ -6252,18 +6252,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_PL_LoungeRedemptionOverride
+    /// Table: UC_PL_DoormanRedemptionOverride
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_PL_LoungeRedemptionOverrideTable: DatabaseTable {
+    public class UC_PL_DoormanRedemptionOverrideTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_PL_LoungeRedemptionOverrideTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_PL_DoormanRedemptionOverrideTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_PL_LoungeRedemptionOverrideTable(IDataProvider provider):base("UC_PL_LoungeRedemptionOverride",provider){
+        public UC_PL_DoormanRedemptionOverrideTable(IDataProvider provider):base("UC_PL_LoungeRedemptionOverride", provider){
                 ClassName = "UC_PL_LoungeRedemptionOverride";
                 SchemaName = "LNG";
                 
@@ -6538,18 +6538,18 @@ namespace HA.HALo.Lounge.Data {
         }
 
     /// <summary>
-    /// Table: UC_X_LoungeHist
+    /// Table: UC_X_DoormanHist
     /// Primary Key: ID
     /// </summary>
     /// <seealso cref="SubSonic.Schema.DatabaseTable" />
 
-    public class UC_X_LoungeHistTable: DatabaseTable {
+    public class UC_X_DoormanHistTable: DatabaseTable {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UC_X_LoungeHistTable"/> class.
+        /// Initializes a new instance of the <see cref="UC_X_DoormanHistTable"/> class.
         /// </summary>
         /// <param name="provider">The provider.</param>
-        public UC_X_LoungeHistTable(IDataProvider provider):base("UC_X_LoungeHist",provider){
+        public UC_X_DoormanHistTable(IDataProvider provider):base("UC_X_LoungeHist", provider){
                 ClassName = "UC_X_LoungeHist";
                 SchemaName = "LNG";
                 

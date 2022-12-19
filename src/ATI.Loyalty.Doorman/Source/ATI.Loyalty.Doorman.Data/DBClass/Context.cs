@@ -12,13 +12,13 @@ using SubSonic.Query;
 using SubSonic.Schema;
 using System.Data.Common;
 using System.Collections.Generic;
-using HA.HALo.Lounge.Data;
-using HA.HALo.Lounge.Common.Constants;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.Lounge.Data
+namespace ATI.Loyalty.Doorman.Data
 {
-    public partial class HALoLoungeDBDB : IQuerySurface
+    public partial class LoyaltyDoormanDBDB : IQuerySurface
     {
 
         private IDataProvider _dataProvider;
@@ -32,19 +32,19 @@ namespace HA.HALo.Lounge.Data
             }
         }
 
-        public HALoLoungeDBDB() 
+        public LoyaltyDoormanDBDB() 
         {
             _dataProvider = ProviderFactory.GetProvider(GlobalConstants.OasisLoyaltyDB);
             Init();
         }
 
-        public HALoLoungeDBDB(string connectionStringName)
+        public LoyaltyDoormanDBDB(string connectionStringName)
         {
             _dataProvider = ProviderFactory.GetProvider(connectionStringName);
             Init();
         }
 
-		public HALoLoungeDBDB(string connectionString, string providerName)
+		public LoyaltyDoormanDBDB(string connectionString, string providerName)
         {
             _dataProvider = ProviderFactory.GetProvider(connectionString,providerName);
             Init();
@@ -127,21 +127,21 @@ namespace HA.HALo.Lounge.Data
         public Query<UC_X_Config> UC_X_Config { get; set; }
         public Query<UC_PL_Tier> UC_PL_Tier { get; set; }
         public Query<UC_PL_Player> UC_PL_Player { get; set; }
-        public Query<UC_PL_LoungeTierHist> UC_PL_LoungeTierHist { get; set; }
-        public Query<UC_PL_LoungeTier> UC_PL_LoungeTier { get; set; }
-        public Query<UC_X_LoungeRedemptionType> UC_X_LoungeRedemptionType { get; set; }
-        public Query<UC_X_LoungeOverrideScheduleHist> UC_X_LoungeOverrideScheduleHist { get; set; }
+        public Query<UC_PL_DoormanTierHist> UC_PL_DoormanTierHist { get; set; }
+        public Query<UC_PL_DoormanTier> UC_PL_DoormanTier { get; set; }
+        public Query<UC_X_DoormanRedemptionType> UC_X_DoormanRedemptionType { get; set; }
+        public Query<UC_X_DoormanOverrideScheduleHist> UC_X_DoormanOverrideScheduleHist { get; set; }
         public Query<UC_X_Tier> UC_X_Tier { get; set; }
         public Query<UC_X_ReasonCodeHist> UC_X_ReasonCodeHist { get; set; }
         public Query<UC_X_ReasonCode> UC_X_ReasonCode { get; set; }
-        public Query<UC_X_LoungeScheduleHist> UC_X_LoungeScheduleHist { get; set; }
-        public Query<UC_X_LoungeSchedule> UC_X_LoungeSchedule { get; set; }
-        public Query<UC_X_LoungeOverrideSchedule> UC_X_LoungeOverrideSchedule { get; set; }
-        public Query<UC_PL_LoungeRedemption> UC_PL_LoungeRedemption { get; set; }
-        public Query<UC_PL_LoungeRedemptionOverride> UC_PL_LoungeRedemptionOverride { get; set; }
+        public Query<UC_X_DoormanScheduleHist> UC_X_DoormanScheduleHist { get; set; }
+        public Query<UC_X_DoormanSchedule> UC_X_DoormanSchedule { get; set; }
+        public Query<UC_X_DoormanOverrideSchedule> UC_X_DoormanOverrideSchedule { get; set; }
+        public Query<UC_PL_DoormanRedemption> UC_PL_DoormanRedemption { get; set; }
+        public Query<UC_PL_DoormanRedemptionOverride> UC_PL_DoormanRedemptionOverride { get; set; }
         public Query<UC_X_StoredProcReturnType> UC_X_StoredProcReturnType { get; set; }
-        public Query<UC_X_LoungeHist> UC_X_LoungeHist { get; set; }
-        public Query<UC_X_Lounge> UC_X_Lounge { get; set; }
+        public Query<UC_X_DoormanHist> UC_X_DoormanHist { get; set; }
+        public Query<UC_X_Doorman> UC_X_Doorman { get; set; }
 
 			
 
@@ -248,21 +248,21 @@ namespace HA.HALo.Lounge.Data
             UC_X_Config = new Query<UC_X_Config>(provider);
             UC_PL_Tier = new Query<UC_PL_Tier>(provider);
             UC_PL_Player = new Query<UC_PL_Player>(provider);
-            UC_PL_LoungeTierHist = new Query<UC_PL_LoungeTierHist>(provider);
-            UC_PL_LoungeTier = new Query<UC_PL_LoungeTier>(provider);
-            UC_X_LoungeRedemptionType = new Query<UC_X_LoungeRedemptionType>(provider);
-            UC_X_LoungeOverrideScheduleHist = new Query<UC_X_LoungeOverrideScheduleHist>(provider);
+            UC_PL_DoormanTierHist = new Query<UC_PL_DoormanTierHist>(provider);
+            UC_PL_DoormanTier = new Query<UC_PL_DoormanTier>(provider);
+            UC_X_DoormanRedemptionType = new Query<UC_X_DoormanRedemptionType>(provider);
+            UC_X_DoormanOverrideScheduleHist = new Query<UC_X_DoormanOverrideScheduleHist>(provider);
             UC_X_Tier = new Query<UC_X_Tier>(provider);
             UC_X_ReasonCodeHist = new Query<UC_X_ReasonCodeHist>(provider);
             UC_X_ReasonCode = new Query<UC_X_ReasonCode>(provider);
-            UC_X_LoungeScheduleHist = new Query<UC_X_LoungeScheduleHist>(provider);
-            UC_X_LoungeSchedule = new Query<UC_X_LoungeSchedule>(provider);
-            UC_X_LoungeOverrideSchedule = new Query<UC_X_LoungeOverrideSchedule>(provider);
-            UC_PL_LoungeRedemption = new Query<UC_PL_LoungeRedemption>(provider);
-            UC_PL_LoungeRedemptionOverride = new Query<UC_PL_LoungeRedemptionOverride>(provider);
+            UC_X_DoormanScheduleHist = new Query<UC_X_DoormanScheduleHist>(provider);
+            UC_X_DoormanSchedule = new Query<UC_X_DoormanSchedule>(provider);
+            UC_X_DoormanOverrideSchedule = new Query<UC_X_DoormanOverrideSchedule>(provider);
+            UC_PL_DoormanRedemption = new Query<UC_PL_DoormanRedemption>(provider);
+            UC_PL_DoormanRedemptionOverride = new Query<UC_PL_DoormanRedemptionOverride>(provider);
             UC_X_StoredProcReturnType = new Query<UC_X_StoredProcReturnType>(provider);
-            UC_X_LoungeHist = new Query<UC_X_LoungeHist>(provider);
-            UC_X_Lounge = new Query<UC_X_Lounge>(provider);
+            UC_X_DoormanHist = new Query<UC_X_DoormanHist>(provider);
+            UC_X_Doorman = new Query<UC_X_Doorman>(provider);
             #endregion
 
 
@@ -272,21 +272,21 @@ namespace HA.HALo.Lounge.Data
                 _dataProvider.Schema.Tables.Add(new UC_X_ConfigTable(_dataProvider));
                 _dataProvider.Schema.Tables.Add(new UC_PL_TierTable(_dataProvider));
             	_dataProvider.Schema.Tables.Add(new UC_PL_PlayerTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_LoungeTierHistTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_LoungeTierTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_LoungeRedemptionTypeTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_LoungeOverrideScheduleHistTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanTierHistTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanTierTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanRedemptionTypeTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanOverrideScheduleHistTable(_dataProvider));
             	_dataProvider.Schema.Tables.Add(new UC_X_TierTable(_dataProvider));
             	_dataProvider.Schema.Tables.Add(new UC_X_ReasonCodeHistTable(_dataProvider));
             	_dataProvider.Schema.Tables.Add(new UC_X_ReasonCodeTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_LoungeScheduleHistTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_LoungeScheduleTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_LoungeOverrideScheduleTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_LoungeRedemptionTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_LoungeRedemptionOverrideTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanScheduleHistTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanScheduleTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanOverrideScheduleTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanRedemptionTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanRedemptionOverrideTable(_dataProvider));
             	_dataProvider.Schema.Tables.Add(new UC_X_StoredProcReturnTypeTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_LoungeHistTable(_dataProvider));
-                _dataProvider.Schema.Tables.Add(new UC_X_LoungeTable(_dataProvider));
+            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanHistTable(_dataProvider));
+                _dataProvider.Schema.Tables.Add(new UC_X_DoormanTable(_dataProvider));
             }
             #endregion
         }
