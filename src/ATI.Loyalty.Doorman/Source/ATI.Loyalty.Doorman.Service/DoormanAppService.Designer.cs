@@ -1,6 +1,6 @@
-namespace HA.HALo.Lounge.Service
+namespace ATI.Loyalty.Doorman.Service
 {
-    public partial class LoungeAppService
+    public partial class DoormanAppService
     {
         /// <summary> 
         /// Required designer variable.
@@ -29,7 +29,7 @@ namespace HA.HALo.Lounge.Service
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            this.ServiceName = "LoungeService";
+            this.ServiceName = "DoormanService";
         }
 
         #endregion

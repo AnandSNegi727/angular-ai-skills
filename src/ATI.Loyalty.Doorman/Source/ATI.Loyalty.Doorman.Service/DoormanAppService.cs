@@ -2,18 +2,18 @@ using System;
 using System.ServiceModel;
 using System.ServiceProcess;
 using ATI.Loyalty.Common.Container;
-using HA.HALo.Lounge.Business.LoginManager;
-using HA.HALo.Lounge.Business.PlayerInfoManager;
-using HA.HALo.Lounge.Business.RedemptionManager;
-using HA.HALo.Lounge.Common.Constants;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Common.Enums;
-using HA.HALo.Lounge.Common.Interfaces;
-using HA.HALo.Lounge.Data;
+using ATI.Loyalty.Doorman.Business.LoginManager;
+using ATI.Loyalty.Doorman.Business.PlayerInfoManager;
+using ATI.Loyalty.Doorman.Business.RedemptionManager;
+using ATI.Loyalty.Doorman.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Data;
 
-namespace HA.HALo.Lounge.Service
+namespace ATI.Loyalty.Doorman.Service
 {
-    public partial class LoungeAppService : ServiceBase
+    public partial class DoormanAppService : ServiceBase
     {
         private ServiceHost _host = null;
         private IConfig _config = null;
@@ -40,9 +40,9 @@ namespace HA.HALo.Lounge.Service
             }
             else
             {
-                loginManager = new HALoCoreLoginManager();
-                playerInfoManager = new HALoCorePlayerInfoManager();
-                redemptionManager = new HALoCoreRedemptionManager();
+                loginManager = new LoyaltyCoreLoginManager();
+                playerInfoManager = new LoyaltyCorePlayerInfoManager();
+                redemptionManager = new LoyaltyCoreRedemptionManager();
             }
 
             if (!Unity.IsRegistered<ILoginManager>())
@@ -53,7 +53,7 @@ namespace HA.HALo.Lounge.Service
                 Unity.RegisterInstance<IRedemptionManager>(redemptionManager);
         }
 
-        public LoungeAppService()
+        public DoormanAppService()
         {
             InitializeComponent();
         }
@@ -69,8 +69,8 @@ namespace HA.HALo.Lounge.Service
             {
                 InitComponents();
 
-                //string hostURL = _config.GetConfigValue(LoungeConstants.LoungeServiceURIConfigName);
-                string hostURL = _config.GetConfigPropDetailValue(LoungeConstants.LoungeServiceURIConfigName);
+                //string hostURL = _config.GetConfigValue(DoormanConstants.DoormanServiceURIConfigName);
+                string hostURL = _config.GetConfigPropDetailValue(DoormanConstants.DoormanServiceURIConfigName);
                 if (!string.IsNullOrWhiteSpace(hostURL))
                 {
                     if (!Uri.IsWellFormedUriString(hostURL, UriKind.Absolute))
@@ -82,7 +82,7 @@ namespace HA.HALo.Lounge.Service
                     //Create a URI to serve as the base address
                     Uri httpUrl = new Uri(hostURL);
                     //Create ServiceHost
-                    _host = new ServiceHost(typeof(LoungeService), httpUrl);
+                    _host = new ServiceHost(typeof(DoormanService), httpUrl);
                     //Start the Service
                     _host.Open();
 

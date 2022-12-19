@@ -6,10 +6,10 @@ using System.Configuration.Install;
 using System.Linq;
 using System.Configuration;
 using System.ServiceProcess;
-using HA.HALo.Lounge.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.Lounge.Service
+namespace ATI.Loyalty.Doorman.Service
 {
     [RunInstaller(true)]
     public partial class ProjectInstaller : System.Configuration.Install.Installer
@@ -63,7 +63,7 @@ namespace HA.HALo.Lounge.Service
 
             try
             {
-                string path = targetdir + "HA.HALo.Lounge.Service.exe";
+                string path = targetdir + "ATI.Loyalty.Doorman.Service.exe";
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
 
                 string connectionString = "data source=" + server + ";initial catalog=" + database + ";user id=" + userName + ";password=" + password + ";";
@@ -91,9 +91,9 @@ namespace HA.HALo.Lounge.Service
             }
         }
 
-        private void LoungeServiceInstaller_Committed(object sender, InstallEventArgs e)
+        private void DoormanServiceInstaller_Committed(object sender, InstallEventArgs e)
         {
-            ServiceController sc = new ServiceController(LoungeServiceInstaller.ServiceName);
+            ServiceController sc = new ServiceController(DoormanServiceInstaller.ServiceName);
             if (sc.Status == ServiceControllerStatus.Stopped)
             {
                 sc.Start();
@@ -104,7 +104,7 @@ namespace HA.HALo.Lounge.Service
         {
             try
             {
-                ServiceController cs = new ServiceController(LoungeServiceInstaller.ServiceName);
+                ServiceController cs = new ServiceController(DoormanServiceInstaller.ServiceName);
 
                 if (cs.Status == ServiceControllerStatus.Running | cs.Status == ServiceControllerStatus.Paused)
                 {

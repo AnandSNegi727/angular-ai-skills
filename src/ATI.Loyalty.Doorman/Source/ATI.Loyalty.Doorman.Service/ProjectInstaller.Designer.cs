@@ -1,4 +1,4 @@
-namespace HA.HALo.Lounge.Service
+namespace ATI.Loyalty.Doorman.Service
 {
     partial class ProjectInstaller
     {
@@ -29,7 +29,7 @@ namespace HA.HALo.Lounge.Service
         private void InitializeComponent()
         {
             this.serviceProcessInstaller1 = new System.ServiceProcess.ServiceProcessInstaller();
-            this.LoungeServiceInstaller = new System.ServiceProcess.ServiceInstaller();
+            this.DoormanServiceInstaller = new System.ServiceProcess.ServiceInstaller();
             // 
             // serviceProcessInstaller1
             // 
@@ -37,24 +37,24 @@ namespace HA.HALo.Lounge.Service
             this.serviceProcessInstaller1.Password = null;
             this.serviceProcessInstaller1.Username = null;
             // 
-            // LoungeServiceInstaller
+            // DoormanServiceInstaller
             // 
-            this.LoungeServiceInstaller.ServiceName = "LoungeService";
-            this.LoungeServiceInstaller.StartType = System.ServiceProcess.ServiceStartMode.Automatic;
-            this.LoungeServiceInstaller.Committed += new System.Configuration.Install.InstallEventHandler(this.LoungeServiceInstaller_Committed);
+            this.DoormanServiceInstaller.ServiceName = "DoormanService";
+            this.DoormanServiceInstaller.StartType = System.ServiceProcess.ServiceStartMode.Automatic;
+            this.DoormanServiceInstaller.Committed += new System.Configuration.Install.InstallEventATIndler(this.DoormanServiceInstaller_Committed);
             
             // 
             // ProjectInstaller
             // 
             this.Installers.AddRange(new System.Configuration.Install.Installer[] {
             this.serviceProcessInstaller1,
-            this.LoungeServiceInstaller});
+            this.DoormanServiceInstaller});
 
         }
 
         #endregion
 
         private System.ServiceProcess.ServiceProcessInstaller serviceProcessInstaller1;
-        private System.ServiceProcess.ServiceInstaller LoungeServiceInstaller;
+        private System.ServiceProcess.ServiceInstaller DoormanServiceInstaller;
     }
 }
