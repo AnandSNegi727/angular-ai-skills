@@ -90,8 +90,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConsolePlayerInfoServiceTest.cs" />
-    <Compile Include="HALoLoungeDataTest.cs" />
-    <Compile Include="HALoLoungeDBDBTest.cs" />
+    <Compile Include="LoyaltyDoormanDataTest.cs" />
+    <Compile Include="LoyaltyDoormanDBDBTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

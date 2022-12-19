@@ -1,17 +1,17 @@
-using HA.HALo.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 
-namespace HA.Test.HALo.Lounge.Data
+namespace ATI.Test.Loyalty.Doorman.Data
 {
     
     
     /// <summary>
-    ///This is a test class for HALoLoungeDBDBTest and is intended
-    ///to contain all HALoLoungeDBDBTest Unit Tests
+    ///This is a test class for LoyaltyDoormanDBDBTest and is intended
+    ///to contain all LoyaltyDoormanDBDBTest Unit Tests
     ///</summary>
     [TestClass()]
-    public class HALoLoungeDBDBTest
+    public class LoyaltyDoormanDBDBTest
     {
 
 
@@ -43,7 +43,7 @@ namespace HA.Test.HALo.Lounge.Data
         //{
         //}
         //
-        //Use ClassCleanup to run code after all tests in a class have run
+        //Use ClassCleanup to run code after all tests in a class ATIve run
         //[ClassCleanup()]
         //public static void MyClassCleanup()
         //{
@@ -55,7 +55,7 @@ namespace HA.Test.HALo.Lounge.Data
         //{
         //}
         //
-        //Use TestCleanup to run code after each test has run
+        //Use TestCleanup to run code after each test ATIs run
         //[TestCleanup()]
         //public void MyTestCleanup()
         //{
@@ -64,12 +64,12 @@ namespace HA.Test.HALo.Lounge.Data
         #endregion
 
         /// <summary>
-        ///A test for RedeemLoungeEntry
+        ///A test for RedeemDoormanEntry
         ///</summary>
         //[TestMethod()]
         //public void GetNumberFormat()
         //{
-        //    HALoLoungeDBDB db = new HALoLoungeDBDB();
+        //    LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
         //    var format = db.GetNumberFormat();
 
         //    Assert.AreEqual(format.Presentation, 'P');

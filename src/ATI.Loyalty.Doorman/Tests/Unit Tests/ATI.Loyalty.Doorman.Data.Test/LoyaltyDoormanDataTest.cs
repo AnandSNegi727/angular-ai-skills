@@ -1,19 +1,19 @@
-using HA.HALo.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 using System.Collections.Generic;
 
-namespace HA.Test.HALo.Lounge.Data
+namespace ATI.Test.Loyalty.Doorman.Data
 {
 
 
     /// <summary>
-    ///This is a test class for HALoLoungeDataTest and is intended
-    ///to contain all HALoLoungeDataTest Unit Tests
+    ///This is a test class for LoyaltyDoormanDataTest and is intended
+    ///to contain all LoyaltyDoormanDataTest Unit Tests
     ///</summary>
     [TestClass()]
-    public class HALoLoungeDataTest
+    public class LoyaltyDoormanDataTest
     {
 
 
@@ -36,43 +36,44 @@ namespace HA.Test.HALo.Lounge.Data
         }
 
         #region Additional test attributes
-        // 
+
         //You can use the following additional attributes as you write your tests:
-        //
+
+
         //Use ClassInitialize to run code before running the first test in the class
         //[ClassInitialize()]
         //public static void MyClassInitialize(TestContext testContext)
         //{
         //}
-        //
+
         //Use ClassCleanup to run code after all tests in a class have run
         //[ClassCleanup()]
         //public static void MyClassCleanup()
         //{
         //}
-        //
+
         //Use TestInitialize to run code before running each test
         //[TestInitialize()]
         //public void MyTestInitialize()
         //{
         //}
-        //
+
         //Use TestCleanup to run code after each test has run
         //[TestCleanup()]
         //public void MyTestCleanup()
         //{
         //}
-        //
-        #endregion
+
+        //#endregion
 
 
         ///// <summary>
-        /////A test for HALoLoungeData Constructor
+        /////A test for LoyaltyDoormanData Constructor
         /////</summary>
         //[TestMethod()]
-        //public void HALoLoungeDataConstructorTest()
+        //public void LoyaltyDoormanDataConstructorTest()
         //{
-        //    HALoLoungeData target = new HALoLoungeData();
+        //    LoyaltyDoormanData target = new LoyaltyDoormanData();
         //    Assert.IsNotNull(target);
         //}
 
@@ -82,7 +83,7 @@ namespace HA.Test.HALo.Lounge.Data
         //[TestMethod()]
         //public void GetApplicationDataTest()
         //{
-        //    var actual = HALoLoungeData.GetApplicationData();
+        //    var actual = LoyaltyDoormanData.GetApplicationData();
 
         //    Assert.IsTrue(actual.ADDomains.Count > 0);
         //}
@@ -96,21 +97,21 @@ namespace HA.Test.HALo.Lounge.Data
         //    string configCode = string.Empty; // TODO: Initialize to an appropriate value
         //    string expected = string.Empty; // TODO: Initialize to an appropriate value
         //    string actual;
-        //    actual = HALoLoungeData.GetConfigValue(configCode);
+        //    actual = LoyaltyDoormanData.GetConfigValue(configCode);
         //    Assert.AreEqual(expected, actual);
         //    Assert.Inconclusive("Verify the correctness of this test method.");
         //}
 
         /// <summary>
-        ///A test for GetLoungeDetail
+        ///A test for GetDoormanDetail
         ///</summary>
         //[TestMethod()]
-        //public void GetLoungeDetailTest()
+        //public void GetDoormanDetailTest()
         //{
-        //    long loungeID = 0; // TODO: Initialize to an appropriate value
-        //    List<LoungeLocation> expected = null; // TODO: Initialize to an appropriate value
-        //    List<LoungeLocation> actual;
-        //    actual = HALoLoungeData.GetLoungeDetail(loungeID);
+        //    long doormanID = 0; // TODO: Initialize to an appropriate value
+        //    List<DoormanLocation> expected = null; // TODO: Initialize to an appropriate value
+        //    List<DoormanLocation> actual;
+        //    actual = LoyaltyDoormanData.GetDoormanDetail(doormanID);
         //    Assert.AreEqual(expected, actual);
         //    Assert.Inconclusive("Verify the correctness of this test method.");
         //}
@@ -122,10 +123,10 @@ namespace HA.Test.HALo.Lounge.Data
         //public void GetPlayerInfoTest()
         //{
         //    string universalPlayerID = string.Empty; // TODO: Initialize to an appropriate value
-        //    long loungeID = 0; // TODO: Initialize to an appropriate value
+        //    long doormanID = 0; // TODO: Initialize to an appropriate value
         //    PlayerInfoResponse expected = null; // TODO: Initialize to an appropriate value
         //    PlayerInfoResponse actual;
-        //    actual = HALoLoungeData.GetPlayerInfo(universalPlayerID, loungeID);
+        //    actual = LoyaltyDoormanData.GetPlayerInfo(universalPlayerID, doormanID);
         //    Assert.AreEqual(expected, actual);
         //    Assert.Inconclusive("Verify the correctness of this test method.");
         //}
@@ -136,7 +137,7 @@ namespace HA.Test.HALo.Lounge.Data
         //[TestMethod()]
         //public void IsRegisteredClientTest()
         //{
-        //    HALoLoungeData target = new HALoLoungeData(); // TODO: Initialize to an appropriate value
+        //    LoyaltyDoormanData target = new LoyaltyDoormanData(); // TODO: Initialize to an appropriate value
         //    bool expected = false; // TODO: Initialize to an appropriate value
         //    bool actual;
         //    actual = target.IsRegisteredClient();
@@ -153,10 +154,10 @@ namespace HA.Test.HALo.Lounge.Data
         //    LogLevel logLevel = new LogLevel(); // TODO: Initialize to an appropriate value
         //    string message = string.Empty; // TODO: Initialize to an appropriate value
         //    long playerID = 0;
-        //    long loungeID = 0;
+        //    long doormanID = 0;
         //    bool expected = false; // TODO: Initialize to an appropriate value
         //    bool actual;
-        //    HALoLoungeData.LogMessage(logLevel, message, playerID, loungeID);
+        //    LoyaltyDoormanData.LogMessage(logLevel, message, playerID, doormanID);
         //}
 
         /// <summary>
@@ -165,40 +166,40 @@ namespace HA.Test.HALo.Lounge.Data
         //[TestMethod()]
         //public void LoginTest()
         //{
-        //    string UserName = string.Empty; // TODO: Initialize to an appropriate value
-        //    string Password = string.Empty; // TODO: Initialize to an appropriate value
-        //    string Domain = string.Empty; // TODO: Initialize to an appropriate value
-        //    long LocationID = 0; // TODO: Initialize to an appropriate value
+        //    string userName = string.Empty; // TODO: Initialize to an appropriate value
+        //    string password = string.Empty; // TODO: Initialize to an appropriate value
+        //    string domain = string.Empty; // TODO: Initialize to an appropriate value
+        //    long locationID = 0; // TODO: Initialize to an appropriate value
         //    LoginResponse expected = null; // TODO: Initialize to an appropriate value
         //    LoginResponse actual;
-        //    actual = HALoLoungeData.Login(UserName, Password, Domain, LocationID);
+        //    actual = LoyaltyDoormanData.Login(userName, password, domain, locationID);
         //    Assert.AreEqual(expected, actual);
         //    Assert.Inconclusive("Verify the correctness of this test method.");
         //}
 
         ///// <summary>
-        /////A test for RedeemLoungeEntry
+        /////A test for RedeemDoormanEntry
         /////</summary>
         //[TestMethod()]
-        //public void RedeemLoungeEntryTest()
+        //public void RedeemDoormanEntryTest()
         //{
         //    RedeemRequest redeemRequest = null; // TODO: Initialize to an appropriate value
         //    RedeemResponse expected = null; // TODO: Initialize to an appropriate value
         //    RedeemResponse actual;
-        //    actual = HALoLoungeData.RedeemLoungeEntry(redeemRequest);
+        //    actual = LoyaltyDoormanData.RedeemDoormanEntry(redeemRequest);
         //    Assert.AreEqual(expected, actual);
         //    Assert.Inconclusive("Verify the correctness of this test method.");
         //}
         /// <summary>
-        ///A test for RedeemLoungeEntry
+        ///A test for RedeemDoormanEntry
         ///</summary>
         //[TestMethod()]
-        //public void RedeemLoungeEntryTest()
+        //public void RedeemDoormanEntryTest()
         //{
         //    RedeemRequest redeemRequest = null; // TODO: Initialize to an appropriate value
         //    RedeemResponse expected = null; // TODO: Initialize to an appropriate value
         //    RedeemResponse actual;
-        //    actual = HALoLoungeData.RedeemLoungeEntry(redeemRequest);
+        //    actual = LoyaltyDoormanData.RedeemDoormanEntry(redeemRequest);
         //    Assert.AreEqual(expected, actual);
         //    Assert.Inconclusive("Verify the correctness of this test method.");
         //}
