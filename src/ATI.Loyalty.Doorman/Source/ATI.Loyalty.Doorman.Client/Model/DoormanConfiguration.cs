@@ -1,5 +1,6 @@
 using System;
 using System.Net;
+using ATI.Loyalty.Doorman.Client.DoormanService;
 using ATI.Loyalty.Doorman.Client.Properties;
 using ATI.Loyalty.Doorman.Common.Entity;
 
@@ -49,7 +50,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             instance.IsSuccess = false;
             try
             {
-                DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient();
+                DoormanServiceClient client = new DoormanServiceClient();
                 instance.ConfigData = client.GetApplicationData();
                 instance.IsSuccess = instance.ConfigData.Success;
 

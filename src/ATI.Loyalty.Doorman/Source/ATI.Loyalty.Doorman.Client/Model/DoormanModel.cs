@@ -1,10 +1,10 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Doorman.Client.DoormanService;
+using ATI.Loyalty.Doorman.Common.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Doorman.Common.Constants;
-using ATI.Loyalty.Doorman.Common.Entity;
 
 namespace ATI.Loyalty.Doorman.Client.Model
 {
@@ -23,7 +23,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     return client.Login(userName, password, domain, locationID,IpAddress);
                 }
@@ -56,7 +56,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     return client.InsertOverridingLog(strIPAddress, strComments, strSupervisorLogin, strLoginUserName, strNewValue, strOriginalValue, lnPlayerID, lnPropertyID, StrCreatedBy, transactionID, reasonID, passwordUsed, overrideTypeId);
                 }
@@ -78,7 +78,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     return client.GetPlayerInfo(playerUniversalID, doormanId, LoggedInUser);
                 }
@@ -100,7 +100,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     return client.GetGuestInfo(primaryUID, guestUID, doormanId);
                 }
@@ -120,7 +120,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     return client.RedeemDoormanEntry(request, adjustmentRequest);
                 }
@@ -193,7 +193,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     return client.GetOVerrideType(overrideTypeId);
                 }
@@ -214,7 +214,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     client.VoidTrip(tripNumbers.ToArray(), overrideInfo);
                 }
@@ -240,7 +240,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
             bool result = false;
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     result = client.DenyDoormanTrip(doormanId, playerId, reason, createdBy);
                 }
@@ -263,7 +263,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
         {
             try
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                   return client.VoidDoormanEntry(adjustmentRequest, overrideInfo);
                 }

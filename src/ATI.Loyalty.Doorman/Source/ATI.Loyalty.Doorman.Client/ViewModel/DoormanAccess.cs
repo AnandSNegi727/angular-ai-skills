@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Media;
+using ATI.Loyalty.Doorman.Client.DoormanService;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Enums;
 
@@ -398,7 +399,7 @@ namespace ATI.Loyalty.Doorman.Client.ViewModel
             get
             {
                 string guestId = string.Empty;
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     bool result = false;
                     result = client.IsNineDigitOn();
@@ -425,7 +426,7 @@ namespace ATI.Loyalty.Doorman.Client.ViewModel
         {
             get
             {
-                using (DoormanClient.DoormanServiceClient client = new DoormanClient.DoormanServiceClient())
+                using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     bool result = client.IsNineDigitOn();
                     return !result ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;

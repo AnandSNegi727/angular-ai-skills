@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:8080/LoungeService?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" />
-  <xs:import schemaLocation="http://localhost:8080/LoungeService?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:9917/DoormanService?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" />
+  <xs:import schemaLocation="http://localhost:9917/DoormanService?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="IsRegisteredClient">
     <xs:complexType>
       <xs:sequence />
@@ -22,7 +22,7 @@
   <xs:element name="GetApplicationDataResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="GetApplicationDataResult" nillable="true" type="q1:ApplicationData" />
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetApplicationDataResult" nillable="true" type="q1:ApplicationData" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -52,7 +52,7 @@
   <xs:element name="LoginResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="LoginResult" nillable="true" type="q2:LoginResponse" />
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="LoginResult" nillable="true" type="q2:LoginResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -60,7 +60,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="PlayerID" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="loungeID" type="xs:long" />
+        <xs:element minOccurs="0" name="doormanID" type="xs:long" />
         <xs:element minOccurs="0" name="LoggedInUser" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
@@ -68,7 +68,7 @@
   <xs:element name="GetPlayerInfoResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="GetPlayerInfoResult" nillable="true" type="q3:PlayerInfoResponse" />
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetPlayerInfoResult" nillable="true" type="q3:PlayerInfoResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -77,29 +77,29 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="primaryUPlayerID" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="guestUPlayerID" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="loungeID" type="xs:long" />
+        <xs:element minOccurs="0" name="doormanID" type="xs:long" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetGuestInfoResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="GetGuestInfoResult" nillable="true" type="q4:PlayerInfoResponse" />
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetGuestInfoResult" nillable="true" type="q4:PlayerInfoResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="RedeemLoungeEntry">
+  <xs:element name="RedeemDoormanEntry">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="RedeemRequest" nillable="true" type="q5:RedeemRequest" />
-        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="adjustmentRequest" nillable="true" type="q6:AdjustmentRequests" />
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="RedeemRequest" nillable="true" type="q5:RedeemRequest" />
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="adjustmentRequest" nillable="true" type="q6:AdjustmentRequests" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="RedeemLoungeEntryResponse">
+  <xs:element name="RedeemDoormanEntryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="RedeemLoungeEntryResult" nillable="true" type="q7:RedeemResponse" />
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="RedeemDoormanEntryResult" nillable="true" type="q7:RedeemResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -113,7 +113,7 @@
   <xs:element name="GetOVerrideTypeResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="GetOVerrideTypeResult" nillable="true" type="q8:OverrideInfo" />
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetOVerrideTypeResult" nillable="true" type="q8:OverrideInfo" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -143,25 +143,11 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetBucketDisplayName">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="bucketTypeID" type="xs:long" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetBucketDisplayNameResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="GetBucketDisplayNameResult" nillable="true" type="q9:BucketType" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
   <xs:element name="VoidTrip">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="tripNumber" nillable="true" type="q10:ArrayOflong" />
-        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" minOccurs="0" name="overrideInfo" nillable="true" type="q11:OverrideLogInfo" />
+        <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="tripNumber" nillable="true" type="q9:ArrayOflong" />
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="overrideInfo" nillable="true" type="q10:OverrideLogInfo" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -172,20 +158,35 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="DenyLoungeTrip">
+  <xs:element name="DenyDoormanTrip">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="loungeId" nillable="true" type="xs:long" />
+        <xs:element minOccurs="0" name="doormanId" nillable="true" type="xs:long" />
         <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:long" />
         <xs:element minOccurs="0" name="reason" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="createdBy" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="DenyLoungeTripResponse">
+  <xs:element name="DenyDoormanTripResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="DenyLoungeTripResult" type="xs:boolean" />
+        <xs:element minOccurs="0" name="DenyDoormanTripResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VoidDoormanEntry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="adjustmentRequest" nillable="true" type="q11:AdjustmentRequests" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="overrideInfo" nillable="true" type="q12:OverrideLogInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VoidDoormanEntryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VoidDoormanEntryResult" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
