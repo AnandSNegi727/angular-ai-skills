@@ -1541,18 +1541,18 @@ namespace ATI.Loyalty.WebApp
                     var dcompBalance = BucketApiHandler.ApiAccess.GetDcompBalance(PlayerId, ddlProperty.SelectedValue, bucketViewId.ToString());
                     bucketViewBalance = dcompBalance == null || !dcompBalance.Any() ? 0 : (decimal)dcompBalance?.FirstOrDefault()?.Balance;
                 }
+                BucketInfo bucketInfo = PrimaryBucketDetail(bucketViewId);
                 // update compAmount with conversion rate
-                if ((!btnIssueComp.Enabled || isApplyCoversion) && compAmount > 0)
+                if (!btnIssueComp.Enabled || isApplyCoversion)
                 {
-                    BucketInfo bucketInfo = PrimaryBucketDetail(bucketViewId);
                     if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
                     {
-                        lblCompValue.Text = string.Concat(" (", GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compAmount, bucketInfo.DataPrecision), ")");
+                        lblActualTotalCompValue.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compAmount, bucketInfo.DataPrecision);
                         compAmount = compAmount / (bucketInfo.ConversionRate ?? 1);
                     }
                     else
                     {
-                        lblCompValue.Text = string.Empty;
+                        lblActualTotalCompValue.Text = string.Empty;
                     }
                 }
 
@@ -1566,10 +1566,20 @@ namespace ATI.Loyalty.WebApp
                 decimal compRemainAmount = (!isCompCountValid && (compRemainingAmount <= 0)) ? 0 : compRemainingAmount;
 
                 lblBalanceRemaining.Text = GetFormattedCurrency(compRemainAmount, bucketViewId);
-                lblBalanceRemaining.ForeColor = (compRemainAmount < 0) ? Color.Red : Color.Black;
+                lblBalanceRemaining.ForeColor = lblActualBalanceRemaining.ForeColor = (compRemainAmount < 0) ? Color.Red : Color.Black;
 
                 lblBalanceAvailability.Text = GetFormattedCurrency(bucketViewBalance, bucketViewId);
-                lblBalanceAvailability.ForeColor = (bucketViewBalance < 0) ? Color.Red : Color.Black;
+                lblBalanceAvailability.ForeColor = lblActualBalanceAvailability.ForeColor = (bucketViewBalance < 0) ? Color.Red : Color.Black;
+                if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                {
+                    lblActualBalanceRemaining.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compRemainAmount * (bucketInfo.ConversionRate ?? 1), bucketInfo.DataPrecision);
+                    lblActualBalanceAvailability.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, bucketViewBalance * (bucketInfo.ConversionRate ?? 1), bucketInfo.DataPrecision);
+                }
+                else
+                {
+                    lblActualBalanceRemaining.Text = lblActualBalanceAvailability.Text = string.Empty;
+                }
+
                 hdnCompAvailability.Value = bucketViewBalance.ToString();
 
                 btnIssueComp.Enabled = (ddlCompItem.SelectedValue != "0" && isCompCountValid) ? true : false;

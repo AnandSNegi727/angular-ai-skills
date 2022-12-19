@@ -1131,6 +1131,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 txtCompRemaining.Foreground = Brushes.Black;
                 txtCompAvailable.Foreground = Brushes.Black;
                 btnIssueComp.IsEnabled = false;
+                txtActualTotalCompValue.Text = txtActualCompRemaining.Text = txtActualCompAvailable.Text = string.Empty;
             }
             if (isDropDownChanged)
             {
@@ -1180,16 +1181,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         compAmount = manualTotalCompValue;
                     }
-                    if(compAmount > 0 && bucketInfo != null)
+                    if(bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo?.ConversionCurrencySymbol))
                     {
-                        if (!string.IsNullOrWhiteSpace(bucketInfo?.ConversionCurrencySymbol))
-                        {
-                            txtActualTotalCompValue.Text = string.Concat(" (", ClientManager.GetFormatedBalance(compAmount, bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol), ")");
-                        }
-                        else
-                        {
-                            txtActualTotalCompValue.Text = string.Empty;
-                        }
+                        txtActualTotalCompValue.Text = ClientManager.GetFormatedBalance(compAmount, bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol);
                         compAmount = compAmount / (bucketInfo?.ConversionRate ?? 1);
                     }
                     else
@@ -1218,7 +1212,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     txtCompRemaining.Foreground = (compRemainAmount < 0) ? Brushes.Red : Brushes.Black;
                     txtCompAvailable.Text = ClientManager.GetFormatedBalance(bucketViewBalance, bucketInfo?.DataPrecision ?? 0, bucketInfo?.CurrencySymbol);
                     txtCompAvailable.Foreground = (bucketViewBalance < 0) ? Brushes.Red : Brushes.Black;
-
+                    if(!string.IsNullOrEmpty(bucketInfo?.ConversionCurrencySymbol))
+                    {
+                        txtActualCompRemaining.Text = ClientManager.GetFormatedBalance(compRemainAmount * (bucketInfo?.ConversionRate ?? 1), bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol);
+                        txtActualCompRemaining.Foreground = (compRemainAmount < 0) ? Brushes.Red : Brushes.Black;
+                        txtActualCompAvailable.Text = ClientManager.GetFormatedBalance(bucketViewBalance * (bucketInfo?.ConversionRate ?? 1), bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol);
+                        txtActualCompAvailable.Foreground = (bucketViewBalance < 0) ? Brushes.Red : Brushes.Black;
+                    }
+                    else
+                    {
+                        txtActualCompRemaining.Text = txtActualCompAvailable.Text = string.Empty;
+                    }
                     btnIssueComp.IsEnabled = (selectedCompItem?.ID > 0 && isCompCountValid) ? true : false;
                 }
                 if (!issueCompAllowed && !issueDiscCompAllowed)

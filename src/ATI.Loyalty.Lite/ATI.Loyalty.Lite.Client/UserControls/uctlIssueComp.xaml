@@ -87,14 +87,35 @@
                         <TextBox Margin="{StaticResource CommonMargin}" Name="txtCompCount" Height="20" IsReadOnly="False" MaxLength="9" TextChanged="TxtCompCount_OnTextChanged" Grid.Column="1" Grid.Row="7" Grid.ColumnSpan="2"></TextBox>
 
                         <TextBlock Margin="{StaticResource CommonMargin}" Name="TotalCompValue" Text="Total Comp Value" Height="20"  Grid.Column="0" Grid.Row="8"></TextBlock>
-                        <TextBox Margin="{StaticResource CommonMargin}" Name="txtTotalCompValue" Height="20" Grid.Column="1" Grid.Row="8" Grid.ColumnSpan="2" IsReadOnly="True"></TextBox>
-                        <TextBox Name="txtActualTotalCompValue" Height="18" Grid.Column="1" Grid.Row="8" Grid.ColumnSpan="2" IsReadOnly="True" Margin="0 0 11 0" HorizontalAlignment="Right" BorderThickness="0"></TextBox>
-
+                        <Grid Margin="{StaticResource CommonMargin}" Grid.Row="8" Grid.ColumnSpan="2" Grid.Column="1" >
+                            <Grid.ColumnDefinitions >
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Name="txtActualTotalCompValue" Height="20" Grid.Column="0" IsReadOnly="True" HorizontalContentAlignment="Left" BorderThickness="1 1 0 1" Padding="1 0 0 0"></TextBox>
+                            <TextBox  Name="txtTotalCompValue" Height="20" Grid.Column="1" IsReadOnly="True" HorizontalContentAlignment="Right" BorderThickness="0 1 1 1"></TextBox>
+                        </Grid>
+                        
                         <TextBlock Margin="{StaticResource CommonMargin}" Name="CompAvailability" Text="Balance Availability" Height="20" Grid.Column="0" Grid.Row="9"></TextBlock>
-                        <TextBox Margin="{StaticResource CommonMargin}" Name="txtCompAvailable" Height="20" IsReadOnly="True" Grid.Column="1" Grid.Row="9" Grid.ColumnSpan="2"></TextBox>
+                        <Grid Margin="{StaticResource CommonMargin}" Grid.Row="9" Grid.ColumnSpan="2" Grid.Column="1" >
+                            <Grid.ColumnDefinitions >
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Name="txtActualCompAvailable" Height="20" Grid.Column="0" IsReadOnly="True" HorizontalContentAlignment="Left" BorderThickness="1 1 0 1" Padding="1 0 0 0"></TextBox>
+                            <TextBox  Name="txtCompAvailable" Height="20" Grid.Column="1" IsReadOnly="True" HorizontalContentAlignment="Right" BorderThickness="0 1 1 1"></TextBox>
+                        </Grid>
+                        
 
                         <TextBlock Margin="{StaticResource CommonMargin}" Name="CompRemaining" Text="Balance Remaining" Height="20" Grid.Column="0" Grid.Row="10"></TextBlock>
-                        <TextBox Margin="{StaticResource CommonMargin}" Name="txtCompRemaining" Height="20" IsReadOnly="True" Grid.Column="1" Grid.Row="10" Grid.ColumnSpan="2"></TextBox>
+                        <Grid Margin="{StaticResource CommonMargin}" Grid.Row="10" Grid.ColumnSpan="2" Grid.Column="1" >
+                            <Grid.ColumnDefinitions >
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Name="txtActualCompRemaining" Height="20" Grid.Column="0" IsReadOnly="True" HorizontalContentAlignment="Left" BorderThickness="1 1 0 1" Padding="1 0 0 0"></TextBox>
+                            <TextBox  Name="txtCompRemaining" Height="20" Grid.Column="1" IsReadOnly="True" HorizontalContentAlignment="Right" BorderThickness="0 1 1 1"></TextBox>
+                        </Grid>
 
                         <TextBlock Margin="{StaticResource CommonMargin}" Name="IssuedDate" Text="Issued Date" Height="20" Grid.Column="0" Grid.Row="11"></TextBlock>
                         <igEditors:XamDateTimeEditor Margin="{StaticResource CommonMargin}" Height="20" Name="IssuedDateEditor" Grid.Column="1" Grid.Row="11" Grid.ColumnSpan="2"  AutoFillDate="MonthAndYear"  DropDownButtonDisplayMode="Always" Mask="{}{date}"  HorizontalAlignment="Left" Visibility="Visible" Width="318px" />
