@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:8080/LoungeService?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Enums" />
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:8080/DoormanService?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" />
   <xs:complexType name="ApplicationData">
     <xs:complexContent mixed="false">
       <xs:extension base="tns:BaseResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="ADDomains" nillable="true" type="tns:ArrayOfDomain" />
           <xs:element minOccurs="0" name="ApplicationVersion" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="Locations" nillable="true" type="tns:ArrayOfLoungeLocation" />
+          <xs:element minOccurs="0" name="Locations" nillable="true" type="tns:ArrayOfDoormanLocation" />
           <xs:element minOccurs="0" name="NineDigitPlayerID" type="xs:boolean" />
-          <xs:element minOccurs="0" name="PropCodes" nillable="true" type="tns:ArrayOfLoungeProperty" />
+          <xs:element minOccurs="0" name="PropCodes" nillable="true" type="tns:ArrayOfDoormanProperty" />
           <xs:element minOccurs="0" name="PropertyId" type="xs:long" />
-          <xs:element minOccurs="0" name="ReasonCodes" nillable="true" type="tns:ArrayOfLoungeReasonCode" />
+          <xs:element minOccurs="0" name="ReasonCodes" nillable="true" type="tns:ArrayOfDoormanReasonCode" />
           <xs:element minOccurs="0" name="TierDisplayText" nillable="true" type="xs:string" />
         </xs:sequence>
       </xs:extension>
@@ -38,13 +38,13 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Domain" nillable="true" type="tns:Domain" />
-  <xs:complexType name="ArrayOfLoungeLocation">
+  <xs:complexType name="ArrayOfDoormanLocation">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoungeLocation" nillable="true" type="tns:LoungeLocation" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DoormanLocation" nillable="true" type="tns:DoormanLocation" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfLoungeLocation" nillable="true" type="tns:ArrayOfLoungeLocation" />
-  <xs:complexType name="LoungeLocation">
+  <xs:element name="ArrayOfDoormanLocation" nillable="true" type="tns:ArrayOfDoormanLocation" />
+  <xs:complexType name="DoormanLocation">
     <xs:sequence>
       <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:long" />
@@ -53,26 +53,26 @@
       <xs:element minOccurs="0" name="RevenueCenter" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="LoungeLocation" nillable="true" type="tns:LoungeLocation" />
-  <xs:complexType name="ArrayOfLoungeProperty">
+  <xs:element name="DoormanLocation" nillable="true" type="tns:DoormanLocation" />
+  <xs:complexType name="ArrayOfDoormanProperty">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoungeProperty" nillable="true" type="tns:LoungeProperty" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DoormanProperty" nillable="true" type="tns:DoormanProperty" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfLoungeProperty" nillable="true" type="tns:ArrayOfLoungeProperty" />
-  <xs:complexType name="LoungeProperty">
+  <xs:element name="ArrayOfDoormanProperty" nillable="true" type="tns:ArrayOfDoormanProperty" />
+  <xs:complexType name="DoormanProperty">
     <xs:sequence>
       <xs:element minOccurs="0" name="PropCode" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="LoungeProperty" nillable="true" type="tns:LoungeProperty" />
-  <xs:complexType name="ArrayOfLoungeReasonCode">
+  <xs:element name="DoormanProperty" nillable="true" type="tns:DoormanProperty" />
+  <xs:complexType name="ArrayOfDoormanReasonCode">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoungeReasonCode" nillable="true" type="tns:LoungeReasonCode" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DoormanReasonCode" nillable="true" type="tns:DoormanReasonCode" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfLoungeReasonCode" nillable="true" type="tns:ArrayOfLoungeReasonCode" />
-  <xs:complexType name="LoungeReasonCode">
+  <xs:element name="ArrayOfDoormanReasonCode" nillable="true" type="tns:ArrayOfDoormanReasonCode" />
+  <xs:complexType name="DoormanReasonCode">
     <xs:sequence>
       <xs:element minOccurs="0" name="AccountID" type="xs:long" />
       <xs:element minOccurs="0" name="AccountName" nillable="true" type="xs:string" />
@@ -83,7 +83,7 @@
       <xs:element minOccurs="0" name="ID" nillable="true" type="xs:long" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="LoungeReasonCode" nillable="true" type="tns:LoungeReasonCode" />
+  <xs:element name="DoormanReasonCode" nillable="true" type="tns:DoormanReasonCode" />
   <xs:complexType name="LoginResponse">
     <xs:complexContent mixed="false">
       <xs:extension base="tns:BaseResponse">
@@ -91,8 +91,8 @@
           <xs:element minOccurs="0" name="ACSCID" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="EmployeeNumber" type="xs:int" />
           <xs:element minOccurs="0" name="EntryPrice" type="xs:long" />
-          <xs:element minOccurs="0" name="HasOverridePermission" type="xs:boolean" />
-          <xs:element minOccurs="0" name="HasVoidNonPlayTripPermission" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ATIsOverridePermission" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ATIsVoidNonPlayTripPermission" type="xs:boolean" />
           <xs:element minOccurs="0" name="IsOverridePermission" type="xs:boolean" />
           <xs:element minOccurs="0" name="failreason" type="xs:long" />
         </xs:sequence>
@@ -110,7 +110,7 @@
           <xs:element minOccurs="0" name="BucketViewDisplayName" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="BucketViewId" type="xs:int" />
           <xs:element minOccurs="0" name="DenialReason" nillable="true" type="xs:string" />
-          <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Enums" minOccurs="0" name="DenialReasonCode" type="q1:DenialReasonCode" />
+          <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" minOccurs="0" name="DenialReasonCode" type="q1:DenialReasonCode" />
           <xs:element minOccurs="0" name="EarnMessage" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="EntriesPerDay" type="xs:int" />
           <xs:element minOccurs="0" name="EntriesRedeemed" type="xs:int" />
@@ -152,7 +152,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="IsOverride" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsVoided" type="xs:boolean" />
-      <xs:element minOccurs="0" name="LoungeVisit" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DoormanVisit" type="xs:boolean" />
       <xs:element minOccurs="0" name="TierPoints" type="xs:int" />
       <xs:element minOccurs="0" name="TransactionAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="TransactionId" type="xs:long" />
@@ -165,7 +165,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="ACSCID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="ChargedGuest" type="xs:int" />
+      <xs:element minOccurs="0" name="CATIrgedGuest" type="xs:int" />
       <xs:element minOccurs="0" name="ClientHostName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CompedGuest" type="xs:int" />
       <xs:element minOccurs="0" name="CompororId" nillable="true" type="xs:string" />
@@ -176,8 +176,8 @@
       <xs:element minOccurs="0" name="IsNonGamingComped" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOverride" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsUnCardedPlayer" type="xs:boolean" />
-      <xs:element minOccurs="0" name="LoungeId" type="xs:long" />
-      <xs:element minOccurs="0" name="LoungeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DoormanId" type="xs:long" />
+      <xs:element minOccurs="0" name="DoormanName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NonGamingComped" type="xs:int" />
       <xs:element minOccurs="0" name="PlayerId" type="xs:long" />
       <xs:element minOccurs="0" name="PrimaryGuestName" nillable="true" type="xs:string" />
