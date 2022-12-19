@@ -165,9 +165,10 @@ namespace BUSINESS.DAL
         }
 
         /// <summary>Get player's last activity.</summary>        
-        /// <param name="playerId">The Player identifier.</param>
-        /// <returns></returns>
-        public DataTable FetchPlayerArchivalStatus(long playerId)
+		/// <param name="playerId">The Player identifier.</param>
+		/// <param name="defaultPropertyId">The User Default Property identifier.</param>
+		/// <returns></returns>
+		public DataTable FetchPlayerArchivalStatus(long playerId, long defaultPropertyId = 0)
         {
 
             _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
@@ -179,34 +180,7 @@ namespace BUSINESS.DAL
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(UspPlayerLastActivitySel);
                 db.AddInParameter(dbCommand, PlayerID, DbType.Int64, playerId);
-                dt = db.ExecuteDataSet(dbCommand).Tables[0];
-               
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, FetchPlayersArchivalStatus, ex.ToString());
-                throw ex;
-            }
-            _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.End" + "Player Id:" + "" + playerId);
-            return dt;
-        }
-        /// <summary>Get player's last activity.</summary>        
-        /// <param name="playerId">The Player identifier.</param>
-        /// <param name="defaultPropertyID">The User Default Property identifier.</param>
-        /// <returns></returns>
-        public DataTable FetchPlayerArchivalStatus(long playerId, long defaultPropertyID = 0)
-        {
-
-            _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
-            var dt = new DataTable();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand(UspPlayerLastActivitySel);
-                db.AddInParameter(dbCommand, PlayerID, DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, PropertyID, DbType.Int64, defaultPropertyID);
+                db.AddInParameter(dbCommand, PropertyID, DbType.Int64, defaultPropertyId);
                 dt = db.ExecuteDataSet(dbCommand).Tables[0];
 
             }

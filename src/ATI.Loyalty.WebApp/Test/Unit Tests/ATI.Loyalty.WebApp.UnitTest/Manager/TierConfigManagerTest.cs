@@ -318,7 +318,10 @@ namespace WebApp.UnitTest.Manager
 
             //Act
             _tierConfigManager.InsertTierSliceDetails(ONE, string.Empty, ONE, true, true, true, true, TWO, true, string.Empty, string.Empty, string.Empty, string.Empty, true, true);
-        }
+
+            Assert.AreEqual(1, _tierConfigManagerDAL.Invocations.Count);
+            Assert.AreEqual("insertTierConfig", _tierConfigManagerDAL.Invocations[0].Method.Name);
+		}
 
         [TestMethod]
         public void InsertTierSliceDetails_ThrowsException()
@@ -341,91 +344,92 @@ namespace WebApp.UnitTest.Manager
         [TestMethod]
         public void AddTierBonus_Success()
         {
-            ////Arrange
-            //_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>())).Returns(true);
+			//Arrange
+			_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>(), It.IsAny<int?>())).Returns(true);
 
-            ////Act
-            //bool success = _tierConfigManager.AddTierBonus(default(long), default(long), default(decimal), default(string), default(int));
+            //Act
+            bool success = _tierConfigManager.AddTierBonus(default(int), default(long), default(long), default(string), default(int));
 
-            ////Assert
-            //Assert.IsTrue(success);
+            //Assert
+            Assert.IsTrue(success);
         }
 
         [TestMethod]
         public void AddTierBonus_Error()
         {
-            ////Arrange
-            //_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>())).Returns(false);
+			//Arrange
+			_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>(), It.IsAny<int?>())).Returns(false);
+			
 
-            ////Act
-            //bool success = _tierConfigManager.AddTierBonus(default(long), default(long), default(decimal), default(string), default(int));
+			//Act
+			bool success = _tierConfigManager.AddTierBonus(default(int), default(long), default(long), default(string), default(int));
 
-            //Assert
-            //Assert.IsFalse(success);
+			//Assert
+            Assert.IsFalse(success);
         }
 
         [TestMethod]
         public void AddTierBonus_ThrowsException()
         {
-            //Arrange
-            //_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>())).Throws(new Exception("SQL Exception"));
+			//Arrange
+			_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>(), It.IsAny<int?>())).Throws(new Exception("SQL Exception"));
 
-            //// Act
-            //try
-            //{
-            //    _tierConfigManager.AddTierBonus(default(long), default(long), default(decimal), default(string), default(int));
-            //}
-            //catch (Exception ex)
-            //{
-            //    //Assert
-            //    Assert.AreEqual("Moq", ex.Source);
-            //    Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            //}
+            // Act
+            try
+            {
+                _tierConfigManager.AddTierBonus(default(int), default(long), default(long), default(string), default(int));
+			}
+            catch (Exception ex)
+            {
+                //Assert
+                Assert.AreEqual("Moq", ex.Source);
+                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+            }
         }
 
         [TestMethod]
         public void UpdateTierBonusData_Success()
         {
-            //Arrange
-            //_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>())).Returns(true);
+			//Arrange
+			_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>(), It.IsAny<int?>())).Returns(true);
 
-            ////Act
-            //bool success = _tierConfigManager.UpdateTierBonusData(default(int), default(decimal), default(string), default(int));
+            //Act
+            bool success = _tierConfigManager.UpdateTierBonusData(default(int), default(decimal), default(string), default(int));
 
-            ////Assert
-            //Assert.IsTrue(success);
+            //Assert
+            Assert.IsTrue(success);
         }
 
         [TestMethod]
         public void UpdateTierBonusData_Error()
         {
-            //Arrange
-            //_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>())).Returns(false);
+			//Arrange
+			_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>(), It.IsAny<int?>())).Returns(false);
 
-            ////Act
-            //bool success = _tierConfigManager.UpdateTierBonusData(default(int), default(decimal), default(string), default(int));
+            //Act
+            bool success = _tierConfigManager.UpdateTierBonusData(default(int), default(decimal), default(string), default(int));
 
-            ////Assert
-            //Assert.IsFalse(success);
+            //Assert
+            Assert.IsFalse(success);
         }
 
         [TestMethod]
         public void UpdateTierBonusData_ThrowsException()
         {
-            //Arrange
-            //_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>())).Throws(new Exception("SQL Exception"));
+			//Arrange
+			_tierConfigManagerDAL.Setup(x => x.SaveTierBonusData(It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<decimal?>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<char>(), It.IsAny<int?>())).Throws(new Exception("SQL Exception"));
 
-            //// Act
-            //try
-            //{
-            //    _tierConfigManager.UpdateTierBonusData(default(int), default(decimal), default(string), default(int));
-            //}
-            //catch (Exception ex)
-            //{
-            //    //Assert
-            //    Assert.AreEqual("Moq", ex.Source);
-            //    Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            //}
+            // Act
+            try
+            {
+                _tierConfigManager.UpdateTierBonusData(default(int), default(decimal), default(string), default(int));
+            }
+            catch (Exception ex)
+            {
+                //Assert
+                Assert.AreEqual("Moq", ex.Source);
+                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+            }
         }
         #endregion
     }

@@ -1,12 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Data;
-using BUSINESS.DAL;
-using ATI.Loyalty.WebApp.Entity;
-using Entity;
 using ATI.Loyalty.WebApp.Business;
+using System;
+using System.Data;
 
 namespace BUSINESS.Manager
 {
@@ -53,13 +47,10 @@ namespace BUSINESS.Manager
 		}
 
 		#endregion Method Declaration
-
-		private DataSet dsEnrollment = new DataSet();
-
+		
 		public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string typeId, string identificationId)
 		{
-			dsEnrollment = EnrollmentDAL.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address,typeId,identificationId);
-			return dsEnrollment;
+			return EnrollmentDAL.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address, typeId, identificationId);
 		}
 	}
 }

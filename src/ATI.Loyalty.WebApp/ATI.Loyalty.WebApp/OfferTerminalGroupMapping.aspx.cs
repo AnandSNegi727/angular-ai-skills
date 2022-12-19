@@ -802,7 +802,7 @@ namespace ATI.Loyalty.WebApp
             DisplayOfferRevenueCenter(offerId, "NotIncluded");
         }
 
-        private void DisplayOfferRevenueCenter(long BaseOfferID, string SearchFilter = "")
+        private void DisplayOfferRevenueCenter(long BaseOfferID, string SearchFilter)
         {
             long PropId = 0;
             PropId = Convert.ToInt64(Convert.ToInt64(ddlProperty.SelectedValue));
@@ -816,7 +816,7 @@ namespace ATI.Loyalty.WebApp
             DisplayLocation(SearchFilter);
         }
 
-        private void DisplayLocation(string SearchFilter = "")
+        private void DisplayLocation(string SearchFilter)
         {
             List<TerminalGroup> list2 = new List<TerminalGroup>();
             foreach (TerminalGroup one in _locationList)

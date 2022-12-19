@@ -81,26 +81,6 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        public DataSet GetAllPreferenceCategory()
-        {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PreferenceCategory_GetAll");               
-                _db.AddInParameter(dbCommand, "@ID", DbType.Int64, null);
-                _db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, null);
-                _db.AddInParameter(dbCommand, "@Active", DbType.Boolean, null);
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("PreferenceCategoryDAL", "GetAllPreferenceCategory", ex.Message);
-            }
-            return ds;
-        }
-
         public DataSet GetAllPreferenceCategory(long? ID = null)
         {
             var ds = new DataSet();

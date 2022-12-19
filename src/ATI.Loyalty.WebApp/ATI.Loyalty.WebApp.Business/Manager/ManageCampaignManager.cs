@@ -36,34 +36,28 @@ namespace BUSINESS.Manager
             _manageCampaignDAL = _dbop;
         }
         #endregion
-
-        DataSet dsCampaign = new DataSet();
+        
         public DataSet GetAllUserAssociatedProperties(string userName)
         {
-            dsCampaign = _manageCampaignDAL.GetAllUserAssociatedProperties(userName);
-            return dsCampaign;
-        }
+	        return _manageCampaignDAL.GetAllUserAssociatedProperties(userName);
+		}
         
         public DataSet GetCampaignCodes(string campaignCode, string campaignName, DateTime? startDate, DateTime? endDate, List<long> propertyList)
         {
-            dsCampaign = _manageCampaignDAL.GetCampaignCodes(campaignCode, campaignName, startDate, endDate, propertyList);
-            return dsCampaign;
-        }
+	        return _manageCampaignDAL.GetCampaignCodes(campaignCode, campaignName, startDate, endDate, propertyList);
+		}
         public DataSet GetSegmentByCampaign(List<long> campaignId)
         {
-            dsCampaign = _manageCampaignDAL.GetSegmentByCampaign(campaignId);
-            return dsCampaign;
-        }
+	        return _manageCampaignDAL.GetSegmentByCampaign(campaignId);
+		}
         public DataSet GetMasterOffersBySegment(List<long> CampaignId, List<long> SegmentId)
         {
-            dsCampaign = _manageCampaignDAL.GetMasterOffersBySegment(CampaignId, SegmentId);
-            return dsCampaign;
-        }
+	        return _manageCampaignDAL.GetMasterOffersBySegment(CampaignId, SegmentId);
+		}
         public DataSet GetCampaignsData(List<long> campaignId, List<long> segmentId, List<long> masterOfferId)
         {
-            dsCampaign = _manageCampaignDAL.GetCampaignsData(campaignId, segmentId, masterOfferId);
-            return dsCampaign;
-        }
+	        return _manageCampaignDAL.GetCampaignsData(campaignId, segmentId, masterOfferId);
+		}
 
         public DataSet GetPlyersBySegment(long SegmentId)
         {
@@ -77,14 +71,12 @@ namespace BUSINESS.Manager
         }
         public DataSet OfferMasterGetExpiredByAWeek(long propertyId)
         {
-            dsCampaign = _manageCampaignDAL.OfferMasterGetExpiredByAWeek(propertyId);
-            return dsCampaign;
-        }
+	        return _manageCampaignDAL.OfferMasterGetExpiredByAWeek(propertyId);
+		}
         public DataSet GetRedemptionsDetails(long? CampaignID, long? SegmentID, long? OfferMasterID)
         {
-            dsCampaign = _manageCampaignDAL.GetRedemptionsDetails(CampaignID, SegmentID, OfferMasterID);
-            return dsCampaign;
-        }
+	        return _manageCampaignDAL.GetRedemptionsDetails(CampaignID, SegmentID, OfferMasterID);
+		}
 
 
         /// <summary>
