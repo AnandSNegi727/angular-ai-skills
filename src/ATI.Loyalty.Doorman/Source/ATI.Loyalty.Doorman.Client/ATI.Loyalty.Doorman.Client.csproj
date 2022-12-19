@@ -498,7 +498,6 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="HA.HALo.Lounge.Client_TemporaryKey.pfx" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
@@ -609,8 +608,8 @@
     <Resource Include="Assets\Void_On.png" />
     <Resource Include="Assets\ButtonVoidPlay_Off.png" />
     <Resource Include="Assets\ButtonVoidPlay_On.png" />
-    <Resource Include="Assets\buttonVoidLounge_off.png" />
-    <Resource Include="Assets\buttonVoidLounge_on.png" />
+    <Resource Include="Assets\buttonVoidDoorman_off.png" />
+    <Resource Include="Assets\buttonVoidDoorman_on.png" />
     <Content Include="Assets\comboBox.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

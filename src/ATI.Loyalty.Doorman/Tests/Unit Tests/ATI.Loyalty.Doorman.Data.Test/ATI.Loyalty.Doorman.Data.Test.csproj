@@ -95,10 +95,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Source\HA.Gateways.IPlayerInfoGateway\HA.Gateways.IPlayerInfoGateway.csproj">
-      <Project>{7E434333-8724-4691-A62C-D58C48956461}</Project>
-      <Name>HA.Gateways.IPlayerInfoGateway</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
       <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
       <Name>ATI.Loyalty.Doorman.Common</Name>
