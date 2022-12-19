@@ -379,7 +379,7 @@
     <Compile Include="ctrlVoidDoorman.xaml.cs">
       <DependentUpon>ctrlVoidDoorman.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Service References\LoungeClient\Reference.cs">
+    <Compile Include="Service References\DoormanService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -500,30 +500,32 @@
     </None>
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
+    <!--<None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.LoginResponse.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.OverrideInfo.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.RedeemResponse.datasource" />-->
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.ApplicationData.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService.wsdl" />
+    <None Include="Service References\DoormanService\DoormanService.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.BucketType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService1.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.LoginResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService2.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.OverrideInfo.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService3.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.PlayerInfoResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
+    <None Include="Service References\DoormanService\DoormanService4.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.RedeemResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\background.png">
@@ -565,45 +567,12 @@
     <Content Include="Assets\buttonUp_on.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Service References\LoungeClient\LoungeService628.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService629.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService630.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService631.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService632.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService633.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService634.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService635.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService636.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService637.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService639.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\Reference.svcmap">
+    <None Include="Service References\DoormanService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\LoungeClient\configuration.svcinfo" />
-    <None Include="Service References\LoungeClient\configuration91.svcinfo" />
+    <None Include="Service References\DoormanService\configuration.svcinfo" />
+    <None Include="Service References\DoormanService\configuration91.svcinfo" />
     <Resource Include="Assets\Void_Off.png" />
     <Resource Include="Assets\Void_On.png" />
     <Resource Include="Assets\ButtonVoidPlay_Off.png" />
@@ -771,13 +740,13 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\LoungeClient\" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
       <Project>{0c5736d6-563e-4032-9465-e887764dda85}</Project>
       <Name>ATI.Loyalty.Doorman.Common</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\DoormanService\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
