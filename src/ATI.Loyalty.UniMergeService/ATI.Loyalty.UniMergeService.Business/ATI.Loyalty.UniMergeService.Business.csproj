@@ -341,6 +341,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\PlayerMergeS2SMessage151.cs" />
     <Compile Include="ConfigProvider\ServiceConfigProvider.cs" />
     <Compile Include="Interfaces\IUnmergeTransactionStatusUpdater.cs" />
     <Compile Include="Logger\UniMergeServiceLogger.cs" />
@@ -374,6 +375,7 @@
     <None Include="app.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

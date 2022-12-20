@@ -11,6 +11,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ATI.Loyalty.UniMergeService.Business.Common;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -27,6 +28,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private ITransactionStatusUpdater _transactionUpdater;
         private ILogger _logger;
         private IUniMergeServiceDAL _unimergeServiceDAL = null;
+        private PlayerMergeS2SMessage151 _playerMergeS2SMessage151 = null;
+        private const string TXT_D = "D";
         #endregion
 
         #region Constructor
@@ -40,6 +43,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
             _logger = Unity.Resolve<ILogger>();
             _unimergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
+            _playerMergeS2SMessage151 = new PlayerMergeS2SMessage151();
         }
         #endregion
 
@@ -89,7 +93,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     }
                     dataReader.Close();
                 }
-                resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
+                resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0)
+                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_D);
                 resultUnMergePlayerEBBuckets = _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
                 resultUnMergeTierPointsVictim = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.VictimPlayerId, propertyId, 0);
                 resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0, true);
