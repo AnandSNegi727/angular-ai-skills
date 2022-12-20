@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ATI.Loyalty.UniMergeService.Business.Common;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -28,7 +29,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private ITransactionStatusUpdater _transactionUpdater;
         private ILogger _logger;
         private IUniMergeServiceDAL _unimergeServiceDAL = null;
-        private PlayerMergeS2SMessage151 _playerMergeS2SMessage151 = null;
+        private IPlayerMergeS2SMessage151 _playerMergeS2SMessage151 = null;
         private const string TXT_D = "D";
         #endregion
 
@@ -43,7 +44,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
             _logger = Unity.Resolve<ILogger>();
             _unimergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _playerMergeS2SMessage151 = new PlayerMergeS2SMessage151();
+            _playerMergeS2SMessage151 = Unity.Resolve<IPlayerMergeS2SMessage151>();
         }
         #endregion
 

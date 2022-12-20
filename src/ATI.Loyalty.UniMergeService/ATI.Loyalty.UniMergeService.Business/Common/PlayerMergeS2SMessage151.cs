@@ -6,6 +6,7 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
 using Newtonsoft.Json;
 using RabbitSdk.Interfaces;
 using RabbitSdk.Models;
@@ -13,7 +14,7 @@ using System;
 
 namespace ATI.Loyalty.UniMergeService.Business.Common
 {
-    public class PlayerMergeS2SMessage151
+    public class PlayerMergeS2SMessage151 : IPlayerMergeS2SMessage151
     {
         private readonly IPennUnivDBDB _objPennUnivDBDB;
         private IBus _bus;
@@ -33,6 +34,17 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
             _bus = _factory.GetBus();
             _publisher = _bus.GetPublisher();
             _logger = Unity.Resolve<ILogger>();
+        }
+
+        public PlayerMergeS2SMessage151(IPennUnivDBDB pennUnivDBDB, IBusFactory busFactory, IBus bus, IPublisher publisher, ILogger logger)
+        {
+            _objPennUnivDBDB = pennUnivDBDB;
+            _factory = busFactory;
+            _factory.AssignPublisherConfirmCallbackToPublisher(_retryCount, BusConstant.Exchanges.Fanout.ServiceBus);
+            _bus = bus;
+            _publisher = _bus.GetPublisher();
+            _logger = logger;
+
         }
         private ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessage GetMergePlayerS2SMessage151(string survivorId, string victimPlayerId, out long messageID, long propId,string mergeAction)
         {

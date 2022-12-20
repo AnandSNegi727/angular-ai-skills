@@ -343,6 +343,7 @@
   <ItemGroup>
     <Compile Include="Common\PlayerMergeS2SMessage151.cs" />
     <Compile Include="ConfigProvider\ServiceConfigProvider.cs" />
+    <Compile Include="Interfaces\IPlayerMergeS2SMessage151.cs" />
     <Compile Include="Interfaces\IUnmergeTransactionStatusUpdater.cs" />
     <Compile Include="Logger\UniMergeServiceLogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
