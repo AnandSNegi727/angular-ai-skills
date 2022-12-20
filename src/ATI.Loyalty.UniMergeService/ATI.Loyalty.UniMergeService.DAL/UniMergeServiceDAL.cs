@@ -3647,7 +3647,7 @@ namespace OasisLoyalty.UniMergeService.DAL
                             value = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
                             objInfo.AccountDigitConversion = (value.ToUpper() == "Y");
                         }
-                        if (strConfigCode.ToUpper() == "UniMergeFAILMESSAGE")
+                        if (strConfigCode.ToUpper() == "QUICKMERGEFAILMESSAGE")
                         {
                             objInfo.SurvivorPlayerNotFound = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
                             objInfo.VictimPlayerNotFound = DataParser.GetSafeString(dataReader, "ConfigValue2", string.Empty);
