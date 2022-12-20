@@ -107,31 +107,6 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        public DataSet GetAllInterest()
-        {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetAll");
-                _db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@Active", DbType.Boolean, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@ID", DbType.Int64, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@InterestCategoryID", DbType.Int64, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@CreatedBy", DbType.AnsiString, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@UpdatedBy", DbType.AnsiString, DBNull.Value);
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InterestDAL", "GetAllInterest", ex.Message);
-            }
-            return ds;
-        }
-
         public DataSet GetAllInterest(long? ID = null)
         {
             var ds = new DataSet();

@@ -259,7 +259,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         lstMenuDetailsInfo = (List<MenuDetailsInfo>)base.Session[MENU_DETAILS];
                     }
-                    var _LMenuNames = from _MId in lstMenuDetailsInfo where _MId.ParentAccessMenuId == _AccessMenuId & _MId.HasAccess == YES select _MId;
+                    var _LMenuNames = from _MId in lstMenuDetailsInfo where _MId.ParentAccessMenuId == _AccessMenuId && _MId.HasAccess == YES select _MId;
                     if (_LMenuNames.Count() > 0)
                     {
                         foreach (var _SubMenu in _LMenuNames)

@@ -20,7 +20,7 @@ namespace BUSINESS.Manager
                 sFunctionName = "& _MId.FunctionId ==" + FunctionId;
 
             //var StopCodes = from _MId in lstStopCodeDetailsInfo where _MId.StopCode == StopCode & _MId.FunctionId == FunctionId & _MId.FunctionName == FunctionName select _MId;
-            var StopCodes = from _MId in lstStopCodeDetailsInfo where _MId.StopCode == StopCode & _MId.FunctionId == FunctionId select _MId;
+            var StopCodes = from _MId in lstStopCodeDetailsInfo where _MId.StopCode == StopCode && _MId.FunctionId == FunctionId select _MId;
 
             foreach (var _StopCodes in StopCodes)
             {
@@ -53,7 +53,7 @@ namespace BUSINESS.Manager
                 nRestrictionCode = "& _MId.RestrictionCode ==" + RestrictionCode;
 
             // var RestrictionCodes = from _MId in lstRestrictionCodeDetailsInfo where _MId.RestrictionCode == RestrictionCode & _MId.FunctionID == FunctionId & _MId.FunctionName == FunctionName & _MId.SiteId == SiteId select _MId;
-            var RestrictionCodes = from _MId in lstRestrictionCodeDetailsInfo where _MId.Description == Description & _MId.FunctionID == FunctionId & _MId.SiteId == SiteId select _MId;
+            var RestrictionCodes = from _MId in lstRestrictionCodeDetailsInfo where _MId.Description == Description && _MId.FunctionID == FunctionId && _MId.SiteId == SiteId select _MId;
 
             foreach (var _StopCodes in RestrictionCodes)
             {
