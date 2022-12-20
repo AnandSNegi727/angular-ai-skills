@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
+using UniMerge.Common;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,7 +19,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Path = System.IO.Path;
 
-namespace QuickMerge.Controls
+namespace UniMerge.Controls
 {
     /// <summary>
     /// Interaction logic for uctlBulkMerge.xaml

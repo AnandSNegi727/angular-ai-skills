@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="QuickMerge.Controls.SingleMerge.uctlSingleMerge_Step1"
+﻿<UserControl x:Class="UniMerge.Controls.SingleMerge.uctlSingleMerge_Step1"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:localControls="clr-namespace:QuickMerge.Controls"
+             xmlns:localControls="clr-namespace:UniMerge.Controls"
              mc:Ignorable="d" Width="760" Height="552"
              d:DesignHeight="300" d:DesignWidth="300">
     <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2">

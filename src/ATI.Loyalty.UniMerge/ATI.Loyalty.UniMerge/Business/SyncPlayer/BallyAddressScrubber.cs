@@ -8,7 +8,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace QuickMerge.Business.SyncPlayer
+namespace UniMerge.Business.SyncPlayer
 {
     public class BallyAddressScrubber
     {

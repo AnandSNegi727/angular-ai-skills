@@ -1,9 +1,9 @@
 ﻿using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
-using QuickMerge.Entities;
-using QuickMerge.Logging;
-using QuickMerge.Wrappers;
+using UniMerge.Common;
+using UniMerge.Entities;
+using UniMerge.Logging;
+using UniMerge.Wrappers;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,7 +14,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Input;
 
-namespace QuickMerge.ViewModel
+namespace UniMerge.ViewModel
 {
     public class UnMergeDetailVM: ViewModelBase
     {

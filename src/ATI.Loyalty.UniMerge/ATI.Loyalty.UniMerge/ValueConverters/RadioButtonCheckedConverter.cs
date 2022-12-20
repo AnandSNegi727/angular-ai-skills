@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
 
-namespace QuickMerge.ValueConverters
+namespace UniMerge.ValueConverters
 {
     public class RadioButtonCheckedConverter : IValueConverter
     {

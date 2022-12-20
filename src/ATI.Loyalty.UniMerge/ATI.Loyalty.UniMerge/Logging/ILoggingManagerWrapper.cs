@@ -1,4 +1,4 @@
-﻿namespace QuickMerge.Logging
+﻿namespace UniMerge.Logging
 {
     /// <summary>
     /// 

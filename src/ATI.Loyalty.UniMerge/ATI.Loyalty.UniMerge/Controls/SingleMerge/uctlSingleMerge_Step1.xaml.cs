@@ -2,9 +2,9 @@
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Business;
-using QuickMerge.Common;
-using QuickMerge.DAL;
+using UniMerge.Business;
+using UniMerge.Common;
+using UniMerge.DAL;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Reflection;
 
-namespace QuickMerge.Controls.SingleMerge
+namespace UniMerge.Controls.SingleMerge
 {
     /// <summary>
     /// Interaction logic for uctlSingleMerge_Step1.xaml
@@ -70,7 +70,7 @@ namespace QuickMerge.Controls.SingleMerge
             }
             catch (Exception ex)
             {               
-                _serviceClient.ErrorLog("BtnSwapAccounts_OnClick", "QuickMerge.uctlSingleMerge_Step1", ex.ToString());
+                _serviceClient.ErrorLog("BtnSwapAccounts_OnClick", "UniMerge.uctlSingleMerge_Step1", ex.ToString());
             }
         }
 
@@ -145,7 +145,7 @@ namespace QuickMerge.Controls.SingleMerge
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("BtnSearchVicitim_OnClick", "QuickMerge.uctlSingleMerge_Step1", ex.ToString());
+                _serviceClient.ErrorLog("BtnSearchVicitim_OnClick", "UniMerge.uctlSingleMerge_Step1", ex.ToString());
             }
         }
         #endregion
@@ -221,7 +221,7 @@ namespace QuickMerge.Controls.SingleMerge
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("BtnSearchSurvivor_OnClick", "QuickMerge.uctlSingleMerge_Step1", ex.ToString());
+                _serviceClient.ErrorLog("BtnSearchSurvivor_OnClick", "UniMerge.uctlSingleMerge_Step1", ex.ToString());
             }
         }
         #endregion
@@ -296,7 +296,7 @@ namespace QuickMerge.Controls.SingleMerge
                     }
                     catch (Exception ex)
                     {
-                        LoggingManager.WriteError($"BtnAction_OnClick QuickMerge.uctlSingleMerge_Step1 {ex.ToString()} ");                        
+                        LoggingManager.WriteError($"BtnAction_OnClick UniMerge.uctlSingleMerge_Step1 {ex.ToString()} ");                        
                     }
                 }
             }

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.IO;
 using System.Windows.Media.Imaging;
-using QuickMerge.DAL;
+using UniMerge.DAL;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 
-namespace QuickMerge.Common
+namespace UniMerge.Common
 {
     public class ImageUtility
     {
@@ -33,7 +33,7 @@ namespace QuickMerge.Common
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("GetBitmapImage", "QuickMerge.ImageUtility", ex.ToString());
+                _serviceClient.ErrorLog("GetBitmapImage", "UniMerge.ImageUtility", ex.ToString());
             }
 
             return myBitmapImage;

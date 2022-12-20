@@ -5,7 +5,7 @@ using System.Text;
 using System.Windows.Input;
 
 
-namespace QuickMerge.Common
+namespace UniMerge.Common
 {
     /// <summary>
     /// Implementing the Interface ICommand

@@ -9,7 +9,7 @@ namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
     /// <summary>
     /// Service Config Provider.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.IServiceConfigProvider" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.IServiceConfigProvider" />
     public class ServiceConfigProvider : IServiceConfigProvider
     {
         #region Private variables

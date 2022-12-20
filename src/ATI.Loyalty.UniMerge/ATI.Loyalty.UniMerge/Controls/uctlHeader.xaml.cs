@@ -5,9 +5,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
+using UniMerge.Common;
 
-namespace QuickMerge.Controls
+namespace UniMerge.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHeader.xaml
@@ -119,7 +119,7 @@ namespace QuickMerge.Controls
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("Window_MouseDown", "QuickMerge.MainWindow", ex.ToString());
+                _serviceClient.ErrorLog("Window_MouseDown", "UniMerge.MainWindow", ex.ToString());
             }
         }
 

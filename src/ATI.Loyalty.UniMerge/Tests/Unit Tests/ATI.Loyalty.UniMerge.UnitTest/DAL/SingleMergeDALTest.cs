@@ -2,7 +2,7 @@
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using QuickMerge.DAL;
+using UniMerge.DAL;
 using System.Data;
 
 namespace ATI.Loyalty.UniMerge.UnitTest.DAL

@@ -1,12 +1,12 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using QuickMerge.Wrappers;
+using UniMerge.Wrappers;
 using System.Collections.Generic;
-using QuickMerge.Business.SyncPlayer;
+using UniMerge.Business.SyncPlayer;
 using ATI.Loyalty.Common.Shared;
 
-namespace QuickMerge.UnitTest.Business
+namespace UniMerge.UnitTest.Business
 {
     [TestClass]
     public class ATIAddressScrubberTest
