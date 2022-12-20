@@ -7406,14 +7406,15 @@ namespace ATI.Loyalty.Lite.Service
         /// Gets the scan data by key.
         /// </summary>
         /// <param name="ScanDataKey">The scan data key.</param>
+        /// <param name="propertyId">The scan data key.</param>
         /// <returns>DataSet.</returns>
         [OperationBehavior]
-        public DataSet GetScanDataByKey(string ScanDataKey)
+        public DataSet GetScanDataByKey(string ScanDataKey, long propertyId)
         {
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey);
+                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey,propertyId);
             }
             catch (Exception ex)
             {

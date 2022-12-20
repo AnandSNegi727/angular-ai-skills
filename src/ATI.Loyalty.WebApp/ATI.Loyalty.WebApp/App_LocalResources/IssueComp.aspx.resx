@@ -189,6 +189,9 @@
   <data name="MSG_ERROR" xml:space="preserve">
     <value>Unable to issue comp</value>
   </data>
+  <data name="MSG_NEGATIVEACCOUNT" xml:space="preserve">
+    <value> Also the account will be taken {0} into the negative.</value>
+  </data>
   <data name="MSG_SELECT_BUCKET" xml:space="preserve">
     <value>Please select bucket</value>
   </data>

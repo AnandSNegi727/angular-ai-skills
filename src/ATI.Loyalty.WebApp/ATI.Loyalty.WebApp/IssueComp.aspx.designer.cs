@@ -249,6 +249,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnTotalCompValue;
 
         /// <summary>
+        /// lblActualTotalCompValue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualTotalCompValue;
+
+        /// <summary>
         /// lblBalanceAvailability control.
         /// </summary>
         /// <remarks>
@@ -258,6 +267,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblBalanceAvailability;
 
         /// <summary>
+        /// lblActualBalanceAvailability control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualBalanceAvailability;
+
+        /// <summary>
         /// lblBalanceRemaining control.
         /// </summary>
         /// <remarks>
@@ -265,6 +283,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblBalanceRemaining;
+
+        /// <summary>
+        /// lblActualBalanceRemaining control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualBalanceRemaining;
 
         /// <summary>
         /// txtIssuedDate control.

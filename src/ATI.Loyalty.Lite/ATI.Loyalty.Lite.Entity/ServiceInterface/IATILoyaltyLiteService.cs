@@ -2264,9 +2264,10 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// Gets the scan data by key.
         /// </summary>
         /// <param name="ScanDataKey">The scan data key.</param>
+        /// <param name="propertyId">The scan data key.</param>
         /// <returns></returns>
         [OperationContract]
-        DataSet GetScanDataByKey(string ScanDataKey);
+        DataSet GetScanDataByKey(string ScanDataKey,long propertyId);
 
         /// <summary>
         /// Determines whether [is time frame overlap] [the specified player identifier].
