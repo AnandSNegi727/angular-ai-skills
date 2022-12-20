@@ -54,6 +54,39 @@ namespace OasisLoyalty.UniMergeService.UnitTest.LoggerTest
                 _unimergeServiceDAL.Verify(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()), Times.Never);
             }
         }
+
+        [TestMethod]
+        public void Execute_Info()
+        {
+            //Arrange
+            _unimergeServiceDAL.Setup(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()));
+            try
+            {
+                //Act
+                _unimergeServiceLogger.Info(string.Empty, 1);
+            }
+            catch (Exception)
+            {
+                //Assert
+                _unimergeServiceDAL.Verify(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()), Times.Never);
+            }
+        }
+        [TestMethod]
+        public void Execute_Log()
+        {
+            //Arrange
+            _unimergeServiceDAL.Setup(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()));
+            try
+            {
+                //Act
+                _unimergeServiceLogger.Log(string.Empty, 1);
+            }
+            catch (Exception)
+            {
+                //Assert
+                _unimergeServiceDAL.Verify(x => x.LogToDatabase(It.IsAny<string>(), It.IsAny<MessageType>(), It.IsAny<long?>()), Times.Never);
+            }
+        }
         #endregion
 
         #region Test Cleanup
