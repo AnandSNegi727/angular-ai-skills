@@ -27,6 +27,8 @@ using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using Prometheus;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Common;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -156,6 +158,11 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
             if (!Unity.IsRegistered<IBusFactory>())
                 Unity.RegisterType<IBusFactory, BusFactory>();
+
+            if (!Unity.IsRegistered<IPlayerMergeS2SMessage151>())
+                Unity.RegisterType<IPlayerMergeS2SMessage151, PlayerMergeS2SMessage151>();
+
+
             Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL());
             Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
             Unity.CheckRegistered<ITransactionStatusUpdater>(new MergeTransactionStatusUpdater());
