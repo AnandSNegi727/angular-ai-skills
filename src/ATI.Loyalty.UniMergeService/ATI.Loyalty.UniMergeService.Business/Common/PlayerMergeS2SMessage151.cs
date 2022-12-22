@@ -36,12 +36,12 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
             _logger = Unity.Resolve<ILogger>();
         }
 
-        public PlayerMergeS2SMessage151(IPennUnivDBDB pennUnivDBDB, IBusFactory busFactory, IBus bus, IPublisher publisher, ILogger logger)
+        public PlayerMergeS2SMessage151(IPennUnivDBDB pennUnivDBDB, IBusFactory busFactory, ILogger logger)
         {
             _objPennUnivDBDB = pennUnivDBDB;
             _factory = busFactory;
             _factory.AssignPublisherConfirmCallbackToPublisher(_retryCount, BusConstant.Exchanges.Fanout.ServiceBus);
-            _bus = bus;
+            _bus = _factory.GetBus();
             _publisher = _bus.GetPublisher();
             _logger = logger;
 
