@@ -1,4 +1,5 @@
-﻿using ATI.Loyalty.Common.Bus;
+﻿using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Bus.Interface;
 using ATI.Loyalty.Common.Bus.Model;
 using ATI.Loyalty.Common.Business.Utilities;
@@ -83,17 +84,24 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
             return result;
         }
 
-        public bool SendMergeToServiceBus(string survivorId, string victimPlayerId, long propId,string mergeAction)
+        public bool SendMergeToServiceBus(string survivorId, string victimPlayerId, long propId,string mergeAction, long survivorPlayerId)
         {
             try
             {
 
                 _logger.Info("Message publish to service bus started.");
                 long messageId;
-                var payload = JsonConvert.SerializeObject(GetMergePlayerS2SMessage151(survivorId, victimPlayerId, out messageId, propId, mergeAction));
+                var payload = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessage>(GetMergePlayerS2SMessage151(survivorId, victimPlayerId, out messageId, propId, mergeAction), Loyalty.Common.Shared.BusinessObjects.S2S.S2SVersion.S2S151);
+                KioskTransactions transaction = new KioskTransactions();
+                transaction.TransactionXML = payload;
+                transaction.TransactionType = "PLAYERMERGE";
+                transaction.UniversalPlayerID = survivorId;
+                transaction.PropertyID = propId;
+                transaction.PlayerId = survivorPlayerId;
+                
                 MessageEx message = new MessageEx
                 {
-                    Payload = payload,
+                    Payload = JsonConvert.SerializeObject(transaction),
                     CorrelationId = ContextCorrelator.CurrentCorrelationId,
                     RoutingKey = BusConstant.RoutingKey.ServiceBus,
                     AppId = "unimerge.service",
@@ -105,7 +113,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
                 };
 
                 _logger.Info($"Message to be published to service bus: {payload}");
-                _publisher.Publish(BusConstant.Exchanges.Fanout.ServiceBus, message, true, true);
+                _publisher.Publish(BusConstant.Exchanges.Fanout.UniMergeService, message, true, true);
 
                 _logger.Info("Message published to service bus.");
             }

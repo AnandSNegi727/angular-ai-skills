@@ -2,6 +2,6 @@
 {
     public interface IPlayerMergeS2SMessage151
     {
-        bool SendMergeToServiceBus(string survivorId, string victimPlayerId, long propId, string mergeAction);
+        bool SendMergeToServiceBus(string survivorId, string victimPlayerId, long propId, string mergeAction, long survivorPlayerId);
     }
 }

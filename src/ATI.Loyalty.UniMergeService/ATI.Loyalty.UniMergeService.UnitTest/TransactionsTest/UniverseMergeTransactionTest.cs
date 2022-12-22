@@ -132,7 +132,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _unimergeServiceDAL.Setup(fake => fake.GetConfigDetailsByConfigCode(It.IsAny<string>())).Returns("Y");
             _unimergeServiceDAL.Setup(fake => fake.GetStopCodePropertyList(It.IsAny<long>())).Returns(new List<long> { 1, 2 });
             _unimergeServiceDAL.Setup(fake => fake.MergeErrorFlag_Mrg(It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<string>()));
-            _playerMergeS2SMessage151.Setup(fake => fake.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+            _playerMergeS2SMessage151.Setup(fake => fake.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>())).Returns(true);
             //Act
             _universeMergeTransaction = new UniverseMergeTransaction(_mergeTransactionDetail);
             bool result = _universeMergeTransaction.Process();
@@ -180,7 +180,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _unimergeServiceDAL.Setup(fake => fake.GetConfigDetailsByConfigCode(It.IsAny<string>())).Returns("Y");
             _unimergeServiceDAL.Setup(fake => fake.GetStopCodePropertyList(It.IsAny<long>())).Returns(new List<long> { 1, 2 });
             _unimergeServiceDAL.Setup(fake => fake.MergeErrorFlag_Mrg(It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<string>()));
-            _playerMergeS2SMessage151.Setup(x => x.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+            _playerMergeS2SMessage151.Setup(x => x.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>())).Returns(true);
             //Act
             _universeMergeTransaction = new UniverseMergeTransaction(_mergeTransactionDetail);
             bool result = _universeMergeTransaction.Process();
@@ -211,7 +211,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _unimergeServiceDAL.Setup(fake => fake.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
             _unimergeServiceDAL.Setup(fake => fake.GetConfigDetailsByConfigCode(It.IsAny<string>())).Returns("N");
             _unimergeServiceDAL.Setup(fake => fake.MergeErrorFlag_Mrg(It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<string>()));
-            _playerMergeS2SMessage151.Setup(x => x.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+            _playerMergeS2SMessage151.Setup(x => x.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>())).Returns(true);
             //Act
             _universeMergeTransaction = new UniverseMergeTransaction(_mergeTransactionDetail);
             bool result = _universeMergeTransaction.Process();

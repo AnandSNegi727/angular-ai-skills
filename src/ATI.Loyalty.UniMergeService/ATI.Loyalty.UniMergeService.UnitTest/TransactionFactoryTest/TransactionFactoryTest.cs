@@ -140,7 +140,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
         {
             //Arrange
             _mergeTransactionDetail.Action = TXT_U;
-            _playerMergeS2SMessage151.Setup(x=> x.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+            _playerMergeS2SMessage151.Setup(x=> x.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>())).Returns(true);
             //Act
             var transaction = _transactionFactory.Generate(_mergeTransactionDetail);
 
