@@ -1,5 +1,6 @@
 ﻿using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Bus.Interface;
+using ATI.Loyalty.Common.Bus.Model;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Data;
@@ -9,7 +10,6 @@ using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Business.Interfaces;
 using Newtonsoft.Json;
 using RabbitSdk.Interfaces;
-using RabbitSdk.Models;
 using System;
 
 namespace ATI.Loyalty.UniMergeService.Business.Common
@@ -91,14 +91,16 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
                 _logger.Info("Message publish to service bus started.");
                 long messageId;
                 var payload = JsonConvert.SerializeObject(GetMergePlayerS2SMessage151(survivorId, victimPlayerId, out messageId, propId, mergeAction));
-                var message = new Message()
+                MessageEx message = new MessageEx
                 {
                     Payload = payload,
-                    AppId = "unimerge.service",
-                    MessageType = "PLAYERMERGE",
+                    CorrelationId = ContextCorrelator.CurrentCorrelationId,
                     RoutingKey = BusConstant.RoutingKey.ServiceBus,
-                    MessageId = messageId.ToString(),
+                    AppId = "unimerge.service",
                     DeliveryMode = 1,
+                    MessageType = "PLAYERMERGE",
+                    MessageId = messageId.ToString(),
+                    RetryCount = 0,
                     ReplyTo = _factory.ResponseRoutingKey
                 };
 
