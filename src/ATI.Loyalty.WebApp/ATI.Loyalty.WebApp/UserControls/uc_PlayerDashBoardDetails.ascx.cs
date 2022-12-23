@@ -4830,6 +4830,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        protected void chkIncludeZeroBalance_CheckedChanged(object sender, EventArgs e)
+        {
+            PopulateBalances();
+            updBalanceSummary.Update();
+        }
+
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
         {
             var resultset = new List<PopupBucketBalanceInfo>();
