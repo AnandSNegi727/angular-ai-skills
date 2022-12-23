@@ -95,7 +95,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     dataReader.Close();
                 }
                 resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0)
-                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_D);
+                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_D, _data.SurvivorPlayerId);
                 resultUnMergePlayerEBBuckets = _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
                 resultUnMergeTierPointsVictim = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.VictimPlayerId, propertyId, 0);
                 resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0, true);

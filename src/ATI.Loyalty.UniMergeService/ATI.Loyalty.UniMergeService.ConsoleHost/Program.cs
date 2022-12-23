@@ -78,10 +78,7 @@ namespace OasisLoyalty.UniMergeService.ConsoleHost
                 Unity.RegisterType<IBusConfigurator, BusConfigurator>();
 
             if (!Unity.IsRegistered<IBusFactory>())
-                Unity.RegisterType<IBusFactory, BusFactory>();
-
-            if (!Unity.IsRegistered<IPlayerMergeS2SMessage151>())
-                Unity.RegisterType<IPlayerMergeS2SMessage151, PlayerMergeS2SMessage151>();
+                Unity.RegisterType<IBusFactory, BusFactory>();            
 
             Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL());
             Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
@@ -93,6 +90,8 @@ namespace OasisLoyalty.UniMergeService.ConsoleHost
             Unity.CheckRegistered<IPennUnivDBDB>(new PennUnivDBDB());
             Unity.CheckRegistered<IBalanceDAL>(new BalanceDAL(GlobalConstants.LOYALTY_DB));
             Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(GlobalConstants.LOYALTY_DB, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
+            if (!Unity.IsRegistered<IPlayerMergeS2SMessage151>())
+                Unity.RegisterType<IPlayerMergeS2SMessage151, PlayerMergeS2SMessage151>();
         }
 
         private static void InitializeCache()

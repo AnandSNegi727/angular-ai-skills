@@ -1,5 +1,7 @@
-﻿using ATI.Loyalty.Common.Bus;
+﻿using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Bus.Interface;
+using ATI.Loyalty.Common.Bus.Model;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Data;
@@ -9,7 +11,6 @@ using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Business.Interfaces;
 using Newtonsoft.Json;
 using RabbitSdk.Interfaces;
-using RabbitSdk.Models;
 using System;
 
 namespace ATI.Loyalty.UniMergeService.Business.Common
@@ -36,12 +37,12 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
             _logger = Unity.Resolve<ILogger>();
         }
 
-        public PlayerMergeS2SMessage151(IPennUnivDBDB pennUnivDBDB, IBusFactory busFactory, IBus bus, IPublisher publisher, ILogger logger)
+        public PlayerMergeS2SMessage151(IPennUnivDBDB pennUnivDBDB, IBusFactory busFactory, ILogger logger)
         {
             _objPennUnivDBDB = pennUnivDBDB;
             _factory = busFactory;
             _factory.AssignPublisherConfirmCallbackToPublisher(_retryCount, BusConstant.Exchanges.Fanout.ServiceBus);
-            _bus = bus;
+            _bus = _factory.GetBus();
             _publisher = _bus.GetPublisher();
             _logger = logger;
 
@@ -83,27 +84,36 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
             return result;
         }
 
-        public bool SendMergeToServiceBus(string survivorId, string victimPlayerId, long propId,string mergeAction)
+        public bool SendMergeToServiceBus(string survivorId, string victimPlayerId, long propId,string mergeAction, long survivorPlayerId)
         {
             try
             {
 
                 _logger.Info("Message publish to service bus started.");
                 long messageId;
-                var payload = JsonConvert.SerializeObject(GetMergePlayerS2SMessage151(survivorId, victimPlayerId, out messageId, propId, mergeAction));
-                var message = new Message()
+                var payload = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessage>(GetMergePlayerS2SMessage151(survivorId, victimPlayerId, out messageId, propId, mergeAction), Loyalty.Common.Shared.BusinessObjects.S2S.S2SVersion.S2S151);
+                KioskTransactions transaction = new KioskTransactions();
+                transaction.TransactionXML = payload;
+                transaction.TransactionType = "PLAYERMERGE";
+                transaction.UniversalPlayerID = survivorId;
+                transaction.PropertyID = propId;
+                transaction.PlayerId = survivorPlayerId;
+                
+                MessageEx message = new MessageEx
                 {
-                    Payload = payload,
-                    AppId = "unimerge.service",
-                    MessageType = "PLAYERMERGE",
+                    Payload = JsonConvert.SerializeObject(transaction),
+                    CorrelationId = ContextCorrelator.CurrentCorrelationId,
                     RoutingKey = BusConstant.RoutingKey.ServiceBus,
-                    MessageId = messageId.ToString(),
+                    AppId = "unimerge.service",
                     DeliveryMode = 1,
+                    MessageType = "PLAYERMERGE",
+                    MessageId = messageId.ToString(),
+                    RetryCount = 0,
                     ReplyTo = _factory.ResponseRoutingKey
                 };
 
                 _logger.Info($"Message to be published to service bus: {payload}");
-                _publisher.Publish(BusConstant.Exchanges.Fanout.ServiceBus, message, true, true);
+                _publisher.Publish(BusConstant.Exchanges.Fanout.UniMergeService, message, true, true);
 
                 _logger.Info("Message published to service bus.");
             }

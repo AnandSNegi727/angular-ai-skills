@@ -98,7 +98,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                 resultMergeEventBlock = _unimergeServiceDAL.MergeEventBlock(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0);
                 resultMergeTransportationManagement = _unimergeServiceDAL.MergeTransportationManagement(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0);
                 resultMergeStatus = _unimergeServiceDAL.MergeStatus(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, _data.MergeDetailID)
-                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_M);
+                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_M, _data.SurvivorPlayerId);
 
                 bool resultMergePlay = _unimergeServiceDAL.MergePlay(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 if (resultMergePlay)
