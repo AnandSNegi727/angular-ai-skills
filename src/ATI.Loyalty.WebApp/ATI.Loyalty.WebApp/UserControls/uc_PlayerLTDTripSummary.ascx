@@ -55,6 +55,10 @@
         $('#' + sender.id).siblings()[0].click();
     }
 
+    function ShowWaitAnimation() {
+        document.getElementById("pageSpinner").style.display = "block";
+    }
+
 </script>
 
 <style type="text/css">
@@ -113,11 +117,14 @@
                             </div>
 
                             <div class="col col-md col col-md mt-3 pt-1">
-                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:Button>
+                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click" OnClientClick="ShowWaitAnimation();"></asp:Button>
                             </div>
                         </div>
 
-                        <div id="dvMessage" runat="server" class="row">
+                        <div id="dvMessage" runat="server">
+                            <div class="col col-md text-center text-info mt-2" id="pageSpinner" style="display: none">
+                                <span class="spinner-border spinner-border-sm" style="width: 2rem; height: 2rem;"></span>
+                            </div>
                             <div class="col col-md text-center mb-3 mt-3">
                                 <asp:Label ID="lblMessage" runat="server"></asp:Label>
                             </div>
