@@ -7315,6 +7315,7 @@ namespace ATI.Loyalty.Lite.Business
 
                 db.AddInParameter(dbCommand, "@Skip", DbType.Int32, skip);
                 db.AddInParameter(dbCommand, "@Top", DbType.Int32, top);
+                db.AddInParameter(dbCommand, "@ExcludeIsBonusAndKiosk", DbType.Boolean, true);
 
                 using (var dataSet = db.ExecuteDataSet(dbCommand))
                 {

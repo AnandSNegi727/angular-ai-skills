@@ -2798,11 +2798,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);
-                if (allActiveOffers != null && allActiveOffers.Count > 0)
-                {
-                    allActiveOffers = allActiveOffers.Where(x => x.OfferType != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();
-                }
+                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);                
             }
             catch (Exception ex)
             {
