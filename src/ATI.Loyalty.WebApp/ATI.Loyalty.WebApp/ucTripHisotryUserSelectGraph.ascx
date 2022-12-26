@@ -135,6 +135,10 @@
         }
     }
 
+    function ShowWaitAnimation() {
+        document.getElementById("pageSpinner").style.display = "block";
+    }
+
 </script>
 <asp:UpdatePanel ID="updTrips" runat="server">
     <ContentTemplate>
@@ -171,13 +175,16 @@
                             </div>
 
                             <div class="col col-md col col-md mt-3 pt-1">
-                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:Button>
+                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click" OnClientClick="ShowWaitAnimation();"></asp:Button>
                                 <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info" Text="Trip Data" OnClick="BtnTripData_Click" />
                                 <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
                             </div>
                         </div>
 
-                        <div id="dvMessage" runat="server" class="row">
+                        <div id="dvMessage" runat="server" class="mt-2">
+                            <div class="col col-md text-center text-info" id="pageSpinner" style="display: none">
+                                <span class="spinner-border spinner-border-sm" style="width: 2rem; height: 2rem;"></span>
+                            </div>
                             <div class="col col-md text-center mb-3">
                                 <asp:Label ID="lblMessage" runat="server"></asp:Label>
                             </div>
