@@ -42,8 +42,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private IPennUnivDBDB _objPennUnivDBDB;
         private ILogger _logger = null;
         private readonly IOutboundMessagePublisher _publisher;
-        private int _pushEngineTotalPlayerMOD;
-        private int _pushEngineTotalPropertyMOD;
+        private int _deliveryTotalPlayerMOD;
+        private int _deliveryTotalPropertyMOD;
         #endregion
 
         #region Constructor
@@ -108,13 +108,13 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     if (PrometheusStats.Instance.Incoming != null)
                         PrometheusStats.Instance.Incoming.Labels(labelValues: new[] { _data.Action }).Inc();
 
-                    UC_X_Config pushEnginePlayerModConfig = ApplicationVariables.PushEnginePlayerModConfig;
-                    UC_X_Config pushEnginePropertyModConfig = ApplicationVariables.PushEnginePropertyModConfig;
+                    UC_X_Config deliveryPlayerModConfig = ApplicationVariables.PushEnginePlayerModConfig;
+                    UC_X_Config deliveryPropertyModConfig = ApplicationVariables.PushEnginePropertyModConfig;
 
-                    _pushEngineTotalPlayerMOD = SafeDataUtil.SafeInt(pushEnginePlayerModConfig.ConfigValue1);                   
-                    _pushEngineTotalPropertyMOD = SafeDataUtil.SafeInt(pushEnginePropertyModConfig.ConfigValue1);
+                    _deliveryTotalPlayerMOD = SafeDataUtil.SafeInt(deliveryPlayerModConfig.ConfigValue1);                   
+                    _deliveryTotalPropertyMOD = SafeDataUtil.SafeInt(deliveryPropertyModConfig.ConfigValue1);
 
-                    playerModValue = SafeDataUtil.SafeInt(_data.VictimPlayerId % _pushEngineTotalPlayerMOD);
+                    playerModValue = SafeDataUtil.SafeInt(_data.VictimPlayerId % _deliveryTotalPlayerMOD);
 
                     _logger.Info($"Preparing PatronStop message for playerId:{_data.VictimPlayerId}");
                     var updatePatronStop = ToUpdatePatronStopS2SMessage126(_data, out messageID);
@@ -229,7 +229,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
         private int PUSHPropertyMODValue(long propertyID)
         {
-            return (int)propertyID % _pushEngineTotalPropertyMOD;
+            return (int)propertyID % _deliveryTotalPropertyMOD;
         }
         #endregion
     }

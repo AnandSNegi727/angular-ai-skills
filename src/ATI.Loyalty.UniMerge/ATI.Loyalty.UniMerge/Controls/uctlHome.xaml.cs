@@ -1,12 +1,12 @@
 ﻿using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
+using UniMerge.Common;
 using System;
 using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace QuickMerge.Controls
+namespace UniMerge.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHome.xaml
@@ -71,7 +71,7 @@ namespace QuickMerge.Controls
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("SingleMergeButton_Click", "QuickMerge.uctlHome", ex.ToString());
+                _serviceClient.ErrorLog("SingleMergeButton_Click", "UniMerge.uctlHome", ex.ToString());
             }
         }
 
@@ -90,7 +90,7 @@ namespace QuickMerge.Controls
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("BulkMergeButton_Click", "QuickMerge.uctlHome", ex.ToString());
+                _serviceClient.ErrorLog("BulkMergeButton_Click", "UniMerge.uctlHome", ex.ToString());
             }
         }
 
@@ -109,7 +109,7 @@ namespace QuickMerge.Controls
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("UnmergeButton_Click", "QuickMerge.uctlHome", ex.ToString());
+                _serviceClient.ErrorLog("UnmergeButton_Click", "UniMerge.uctlHome", ex.ToString());
             }
         }
 

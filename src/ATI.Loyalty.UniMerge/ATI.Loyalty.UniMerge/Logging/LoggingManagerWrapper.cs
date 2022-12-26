@@ -1,11 +1,11 @@
 ﻿using ATI.Loyalty.Common.Shared;
 using System;
-namespace QuickMerge.Logging
+namespace UniMerge.Logging
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="QuickMerge.Logging.ILoggingManagerWrapper" />
+    /// <seealso cref="UniMerge.Logging.ILoggingManagerWrapper" />
     public class LoggingManagerWrapper : ILoggingManagerWrapper
     {
         /// <summary>

@@ -11,11 +11,11 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using QuickMerge.DAL;
+using UniMerge.DAL;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 
-namespace QuickMerge
+namespace UniMerge
 {
     /// <summary>
     /// Interaction logic for HistorySideBar.xaml

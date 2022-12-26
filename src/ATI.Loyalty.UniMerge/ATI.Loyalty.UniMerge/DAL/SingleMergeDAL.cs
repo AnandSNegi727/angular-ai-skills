@@ -1,6 +1,6 @@
 ﻿using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
+using UniMerge.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -8,7 +8,7 @@ using System.IO;
 using System.ServiceModel;
 using System.Windows.Media.Imaging;
 
-namespace QuickMerge.DAL
+namespace UniMerge.DAL
 {
     public class SingleMergeDAL
     {
@@ -189,7 +189,7 @@ namespace QuickMerge.DAL
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("FindPlayer", "QuickMerge.SingleMergeDAL", ex.ToString());
+                _serviceClient.ErrorLog("FindPlayer", "UniMerge.SingleMergeDAL", ex.ToString());
             }
             return info;
         }
@@ -273,7 +273,7 @@ namespace QuickMerge.DAL
             }
             catch (Exception ex)
             {
-                _serviceClient?.ErrorLog("GetInquiryStatus", "QuickMerge.SingleMergeDAL", ex.ToString());
+                _serviceClient?.ErrorLog("GetInquiryStatus", "UniMerge.SingleMergeDAL", ex.ToString());
             }
             return statusList;
         }

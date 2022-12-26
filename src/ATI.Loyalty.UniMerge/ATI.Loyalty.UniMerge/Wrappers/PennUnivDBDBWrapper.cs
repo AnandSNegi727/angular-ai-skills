@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using ATI.Loyalty.Common.Shared;
 
-namespace QuickMerge.Wrappers
+namespace UniMerge.Wrappers
 {
     public class PennUnivDBDBWrapper : IPennUnivDBDBWrapper
     {

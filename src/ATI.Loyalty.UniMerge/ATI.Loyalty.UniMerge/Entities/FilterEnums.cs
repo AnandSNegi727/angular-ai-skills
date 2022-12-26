@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuickMerge.Entities
+namespace UniMerge.Entities
 {
     /// <summary>
     /// Merge Statuses

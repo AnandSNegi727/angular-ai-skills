@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuickMerge.Common
+namespace UniMerge.Common
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="QuickMerge.Common.IMergeUtlityWrapper" />
+    /// <seealso cref="UniMerge.Common.IMergeUtlityWrapper" />
     public class MergeUtlityWrapper : IMergeUtlityWrapper
     {
         /// <summary>

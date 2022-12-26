@@ -1,4 +1,4 @@
-﻿using QuickMerge.Common;
+﻿using UniMerge.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace QuickMerge.Controls
+namespace UniMerge.Controls
 {
     /// <summary>
     /// Interaction logic for uctlMessageBox.xaml

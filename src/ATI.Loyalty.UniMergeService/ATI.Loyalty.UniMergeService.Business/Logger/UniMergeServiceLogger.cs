@@ -8,7 +8,7 @@ namespace OasisLoyalty.UniMergeService.Business.Logger
     /// <summary>
     /// Logger for UniMerge Service
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ILogger" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ILogger" />
     public class UniMergeServiceLogger : ILogger
     {
         private IUniMergeServiceDAL _dal;

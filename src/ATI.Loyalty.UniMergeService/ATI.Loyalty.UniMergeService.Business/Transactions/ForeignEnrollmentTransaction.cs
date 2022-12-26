@@ -13,7 +13,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
     /// <summary>
     /// Foreign Enrollment Transaction Class.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransaction" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransaction" />
     public class ForeignEnrollmentTransaction : ITransaction
     {
         #region Private Constants

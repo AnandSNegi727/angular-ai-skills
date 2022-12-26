@@ -4,10 +4,10 @@ using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Windows;
-using QuickMerge.Entities;
+using UniMerge.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 
-namespace QuickMerge
+namespace UniMerge
 {
     /// <summary>
     /// Interaction logic for App.xaml

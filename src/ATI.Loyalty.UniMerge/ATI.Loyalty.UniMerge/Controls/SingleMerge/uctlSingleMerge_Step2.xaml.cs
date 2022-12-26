@@ -5,16 +5,16 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using QuickMerge.Common;
+using UniMerge.Common;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 using System.Windows.Threading;
-using QuickMerge.Business;
+using UniMerge.Business;
 using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Shared;
 
-namespace QuickMerge.Controls.SingleMerge
+namespace UniMerge.Controls.SingleMerge
 {
     /// <summary>
     /// Interaction logic for uctlSingleMerge_Step2.xaml
@@ -74,7 +74,7 @@ namespace QuickMerge.Controls.SingleMerge
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("uctlSingleMerge_Step2_Loaded", "QuickMerge.uctlSingleMerge_Step2", ex.ToString());
+                _serviceClient.ErrorLog("uctlSingleMerge_Step2_Loaded", "UniMerge.uctlSingleMerge_Step2", ex.ToString());
             }
         }
 

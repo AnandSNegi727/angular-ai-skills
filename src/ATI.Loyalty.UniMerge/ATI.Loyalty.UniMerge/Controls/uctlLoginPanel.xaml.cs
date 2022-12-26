@@ -9,9 +9,9 @@ using System.Windows.Input;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
+using UniMerge.Common;
 
-namespace QuickMerge.Controls
+namespace UniMerge.Controls
 {
     /// <summary>
     /// Interaction logic for uctlLoginPanel.xaml
@@ -179,8 +179,8 @@ namespace QuickMerge.Controls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError("uctlLoginPanel_Loaded", "QuickMerge.uctlLoginPanel", ex.ToString());
-                _serviceClient.ErrorLog("uctlLoginPanel_Loaded", "QuickMerge.uctlLoginPanel", ex.ToString());
+                LoggingManager.WriteError("uctlLoginPanel_Loaded", "UniMerge.uctlLoginPanel", ex.ToString());
+                _serviceClient.ErrorLog("uctlLoginPanel_Loaded", "UniMerge.uctlLoginPanel", ex.ToString());
             }
         }
 
@@ -295,7 +295,7 @@ namespace QuickMerge.Controls
             }
             catch (Exception ex)
             {
-                _serviceClient.ErrorLog("LstDomainName_OnSelectionChanged", "QuickMerge.uctlLoginPanel", ex.ToString());
+                _serviceClient.ErrorLog("LstDomainName_OnSelectionChanged", "UniMerge.uctlLoginPanel", ex.ToString());
             }
 
         }

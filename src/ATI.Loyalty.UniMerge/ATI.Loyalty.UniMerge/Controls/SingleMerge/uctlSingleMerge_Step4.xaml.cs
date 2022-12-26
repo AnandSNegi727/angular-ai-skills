@@ -5,14 +5,14 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using QuickMerge.Common;
-using QuickMerge.DAL;
+using UniMerge.Common;
+using UniMerge.DAL;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 using ATI.Loyalty.Common.Shared;
 
-namespace QuickMerge.Controls.SingleMerge
+namespace UniMerge.Controls.SingleMerge
 {
     /// <summary>
     /// Interaction logic for uctlSingleMerge_Step4.xaml

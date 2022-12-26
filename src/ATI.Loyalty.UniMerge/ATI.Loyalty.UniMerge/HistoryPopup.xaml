@@ -1,4 +1,4 @@
-﻿<Window x:Class="QuickMerge.HistoryPopup"
+﻿<Window x:Class="UniMerge.HistoryPopup"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStartupLocation="CenterOwner"
         Title="MergeHistory" Height="460" Width="760" WindowStyle="None" ResizeMode="NoResize">

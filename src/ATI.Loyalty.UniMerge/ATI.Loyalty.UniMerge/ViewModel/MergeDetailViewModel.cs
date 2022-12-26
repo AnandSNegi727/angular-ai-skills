@@ -1,7 +1,7 @@
 ﻿using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Common;
-using QuickMerge.Logging;
+using UniMerge.Common;
+using UniMerge.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +9,12 @@ using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuickMerge.ViewModel
+namespace UniMerge.ViewModel
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="QuickMerge.Common.ViewModelBase" />
+    /// <seealso cref="UniMerge.Common.ViewModelBase" />
     public class MergeDetailViewModel : ViewModelBase
     {
         #region Private Constants

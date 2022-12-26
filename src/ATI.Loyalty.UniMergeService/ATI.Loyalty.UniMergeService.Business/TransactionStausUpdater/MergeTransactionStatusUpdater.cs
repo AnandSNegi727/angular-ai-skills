@@ -8,7 +8,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionStausUpdater
     /// <summary>
     /// Merge Transaction Status Updater Class
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.ITransactionStatusUpdater" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.ITransactionStatusUpdater" />
     public class MergeTransactionStatusUpdater : ITransactionStatusUpdater,IUnmergeTransactionStatusUpdater
     {
         #region Private Constants

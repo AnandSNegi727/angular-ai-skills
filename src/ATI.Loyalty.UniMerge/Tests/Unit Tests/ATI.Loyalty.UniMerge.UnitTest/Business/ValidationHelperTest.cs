@@ -9,13 +9,13 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using QuickMerge.Business;
-using QuickMerge.Common;
+using UniMerge.Business;
+using UniMerge.Common;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Flag;
 using ATI.Loyalty.Models.Enums.Flag;
 
-namespace QuickMerge.UnitTest.Business
+namespace UniMerge.UnitTest.Business
 {
     [TestClass]
     public class ValidationHelperTest
@@ -1139,6 +1139,39 @@ namespace QuickMerge.UnitTest.Business
             // Act and Assert
             Assert.IsTrue(_validationHelper.HasActivePbtCashAccount(victim, survivor, out string error));
             Assert.AreEqual(error, InactivePBTCashAccountErrorMessage);
+        }
+        [TestMethod]
+        public void HasFrozenOasisAccount_When_playerFrozenOasisAccountNotExists()
+        {
+            //Arrange
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+            string errorMsg = string.Empty;
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(It.IsAny<long>())).Returns(new List<string> { "Credit", "Credit Limited", "Frozen" });
+
+            //Act
+            bool result = _validationHelper.HasFrozenOasisAccount(victim, survivor,out errorMsg);
+
+            //Assert
+            Assert.IsTrue(result);
+            Assert.AreEqual(result, true);
+        }
+        
+        [TestMethod]
+        public void HasFrozenOasisAccount_When_playerFrozenOasisAccountExists()
+        {
+            //Arrange
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+            string errorMsg = string.Empty;
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(It.IsAny<long>())).Returns(new List<string> { "Credit", "Credit Limited"});
+
+            //Act
+            bool result = _validationHelper.HasFrozenOasisAccount(victim, survivor,out errorMsg);
+
+            //Assert
+            Assert.IsFalse(result);
+            Assert.AreEqual(result, false);
         }
 
         #endregion

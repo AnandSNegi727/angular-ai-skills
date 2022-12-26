@@ -6,7 +6,7 @@ namespace OasisLoyalty.UniMergeService.Business.Threads
     /// <summary>
     /// Thread Factory.
     /// </summary>
-    /// <seealso cref="HA.Common.Shared.Interfaces.IProcessThreadFactory" />
+    /// <seealso cref="ATI.Common.Shared.Interfaces.IProcessThreadFactory" />
     public class ThreadFactory : IProcessThreadFactory
     {
         #region Public Methods
