@@ -105,7 +105,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                         }
                     }
 
-                    loginResponse.EntryPrice = 0;//db.usp_UC_X_GetLoungeEntryPrice(LocationID),
+                    loginResponse.EntryPrice = 0;//db.usp_UC_X_GetDoormanEntryPrice(LocationID),
                     loginResponse.IsOverridePermission = true;  // default to true for now
                     loginResponse.Success = loginSuccess;
                     loginResponse.EmployeeNumber = employeeNumber;
