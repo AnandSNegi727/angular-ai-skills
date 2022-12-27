@@ -193,10 +193,10 @@ namespace ATI.Loyalty.WebApp
                     base.Session[PREV_ID] = Convert.ToString(Request.QueryString[MENU_ID]);
 
                     //Check DAP status for Property 86
-                    PropertyDAPPlanDAL objPropDapdal = new PropertyDAPPlanDAL();
-                    DataSet dsPropDapGrid = objPropDapdal.GetPropertyDAPbyPlayerID(PlayerId);
-                    long propertyID = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                    bool IsDefaultExist = dsPropDapGrid.Tables[0].AsEnumerable().Any(row => propertyID == row.Field<long>(PROPERTY_ID));
+                    //PropertyDAPPlanDAL objPropDapdal = new PropertyDAPPlanDAL();
+                    //DataSet dsPropDapGrid = objPropDapdal.GetPropertyDAPbyPlayerID(PlayerId);
+                    //long propertyID = Convert.ToInt64(base.Session[DEFAULT_PROP]);
+                    //bool IsDefaultExist = dsPropDapGrid.Tables[0].AsEnumerable().Any(row => propertyID == row.Field<long>(PROPERTY_ID));
 
 
                     //if (dsPropDapGrid != null)

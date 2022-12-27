@@ -21,7 +21,7 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo _objGroupPermission;
 
         private const string NAME = "Name";
-        private const string IDName = "IDName";
+        private const string IDName = "ID";
         private const string CAMPAIGN_ID = "CampaignId";
         private const string MANAGE_CAMPAIGNS = "Manage Campaigns";
         private const string CAMPAIGN = "Campaign";
