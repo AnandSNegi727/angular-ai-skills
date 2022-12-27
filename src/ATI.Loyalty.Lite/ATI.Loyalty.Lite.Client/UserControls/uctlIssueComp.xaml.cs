@@ -150,14 +150,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The outlet identifier
         /// </summary>
         long outletId = 0;
-        /// <summary>
-        /// The comp item identifier
-        /// </summary>
-        long compItemId = 0;
-        /// <summary>
-        /// The comp count
-        /// </summary>
-        int compCount = 0;
+        ///// <summary>
+        ///// The comp item identifier
+        ///// </summary>
+        //long compItemId = 0;
+        ///// <summary>
+        ///// The comp count
+        ///// </summary>
+        //int compCount = 0;
         /// <summary>
         /// The comp item desc
         /// </summary>
@@ -166,10 +166,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The status
         /// </summary>
         string status = string.Empty;
-        /// <summary>
-        /// The comp detail identifier
-        /// </summary>
-        long compDetailId = 0;
+        ///// <summary>
+        ///// The comp detail identifier
+        ///// </summary>
+        //long compDetailId = 0;
         /// <summary>
         /// Actual Comp Value
         /// </summary>
