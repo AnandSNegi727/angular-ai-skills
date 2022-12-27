@@ -566,7 +566,7 @@ namespace ATI.Loyalty.WebApp
 
 
 
-                if ((ViewState["IsPrivate"] != null && ViewState["IsPrivate"] != ddlIsPrivate.SelectedValue) || BucketAwardsStore.Count < top || !BucketAwardsStore.Any() || NotAssignedStatus != status || !Enumerable.SequenceEqual(propertyIds, PropertyList)
+                if ((ViewState["IsPrivate"] != null && ViewState["IsPrivate"].ToString() != ddlIsPrivate.SelectedValue) || BucketAwardsStore.Count < top || !BucketAwardsStore.Any() || NotAssignedStatus != status || !Enumerable.SequenceEqual(propertyIds, PropertyList)
                     || !Enumerable.SequenceEqual(bucketViewIds, BucketList) || NotAssignedBucketAward != txtFilterAwardType.Text)
                 {
                     skip = isPageChanged ? BucketAwardsStore.Count : skip;

@@ -33,7 +33,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The dap
         /// </summary>
-        static bool _Deceased = false, _TempPlayer, _IsPropertyDap = false, _IsPinLocked = false;
+        static bool _Deceased = false, _TempPlayer, _IsPinLocked = false;
         /// <summary>
         /// The is merge victim
         /// </summary>
@@ -142,7 +142,7 @@ namespace ATI.Loyalty.WebApp
                 _Deceased = false;
                 _TempPlayer = false;
                 _IsMergeVictim = false;
-                _IsPropertyDap = false;
+                //_IsPropertyDap = false;
                 _IsPinLocked = false;
 
                 if (base.Session[GROUP_PERMISSIONS] != null)
@@ -193,24 +193,24 @@ namespace ATI.Loyalty.WebApp
                     base.Session[PREV_ID] = Convert.ToString(Request.QueryString[MENU_ID]);
 
                     //Check DAP status for Property 86
-                    PropertyDAPPlanDAL objPropDapdal = new PropertyDAPPlanDAL();
-                    DataSet dsPropDapGrid = objPropDapdal.GetPropertyDAPbyPlayerID(PlayerId);
-                    long propertyID = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                    bool IsDefaultExist = dsPropDapGrid.Tables[0].AsEnumerable().Any(row => propertyID == row.Field<long>(PROPERTY_ID));
+                    //PropertyDAPPlanDAL objPropDapdal = new PropertyDAPPlanDAL();
+                    //DataSet dsPropDapGrid = objPropDapdal.GetPropertyDAPbyPlayerID(PlayerId);
+                    //long propertyID = Convert.ToInt64(base.Session[DEFAULT_PROP]);
+                    //bool IsDefaultExist = dsPropDapGrid.Tables[0].AsEnumerable().Any(row => propertyID == row.Field<long>(PROPERTY_ID));
 
 
-                    if (dsPropDapGrid != null)
-                    {
-                        if (dsPropDapGrid.Tables.Count > 0)
-                        {
-                            if (dsPropDapGrid.Tables[0].Rows.Count > 0)
-                            {
-                                if (IsDefaultExist && !_objGroupPermission.DAPPROPOVERRIDE)
-                                    _IsPropertyDap = true;
+                    //if (dsPropDapGrid != null)
+                    //{
+                    //    if (dsPropDapGrid.Tables.Count > 0)
+                    //    {
+                    //        if (dsPropDapGrid.Tables[0].Rows.Count > 0)
+                    //        {
+                    //            if (IsDefaultExist && !_objGroupPermission.DAPPROPOVERRIDE)
+                    //                _IsPropertyDap = true;
 
-                            }
-                        }
-                    }
+                    //        }
+                    //    }
+                    //}
 
                     PlayerManager objPlayerManager = new PlayerManager();
                     _Deceased = objPlayerManager.PlayerDeceased(PlayerId);

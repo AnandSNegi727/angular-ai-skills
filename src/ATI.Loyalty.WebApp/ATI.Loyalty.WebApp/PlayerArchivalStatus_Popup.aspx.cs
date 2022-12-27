@@ -86,7 +86,6 @@ namespace ATI.Loyalty.WebApp
         private const string AddressValue = "AddressValue";
         private const string IdValue = "IdValue";
         private const string DONOTARCHIVEVALUE = "Do Not Archive";
-        private ExclusionManagementManager _manager;
         private const string NoOfErrorRecords = "NoOfErrorRecords";
         #endregion
 
@@ -113,7 +112,8 @@ namespace ATI.Loyalty.WebApp
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
                     playerId = Convert.ToInt64(Session["PlayerId"].ToString());
-                    List<PlayerExclusionFlagStatus> exclusionFlagStatus = _manager.GetPatronExclusionsPlanStatus(playerId, clientTime);
+                    var manager = new ExclusionManagementManager();
+                    List<PlayerExclusionFlagStatus> exclusionFlagStatus = manager.GetPatronExclusionsPlanStatus(playerId, clientTime);
                     if (exclusionFlagStatus != null && exclusionFlagStatus.Any())
                     {
                         var playerExclusionDap = exclusionFlagStatus.Where(x => x.IsPlayerExclusion == true && x.IsLocalExclusion == false && x.IsConfigurableExclusion == false).FirstOrDefault();
@@ -396,7 +396,6 @@ namespace ATI.Loyalty.WebApp
             PlayerAchiveData playerArchive = new PlayerAchiveData();
             bool result = false;
             bool propertyResult = false;
-            bool unArchived = false;
             List<PlayerAchiveData> lstPlayerArchive = new List<PlayerAchiveData>();
             DataTable playerArchiveData = new DataTable();
             try

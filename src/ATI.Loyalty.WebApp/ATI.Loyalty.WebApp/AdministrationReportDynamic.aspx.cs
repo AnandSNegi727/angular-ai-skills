@@ -61,7 +61,7 @@ namespace ATI.Loyalty.WebApp
         private const string Name = "Name";
         private const string EndDate = "End Date";
         private const string UcData = "UcData";
-        private const string Error = "error";
+        private const string ErrorName = "error";
 
         #endregion             
 
@@ -334,7 +334,7 @@ namespace ATI.Loyalty.WebApp
                 var objUserControlJson = Newtonsoft.Json.JsonConvert.DeserializeObject<List<UserControlJSON>>(Convert.ToString(Session[UcData])).Distinct().ToList();
                 if (objUserControlJson.Count > 0)
                 {
-                    if (objUserControlJson.Where(a => a.Key.ToLower() == Error).Count() > 0)
+                    if (objUserControlJson.Where(a => a.Key.ToLower() == ErrorName).Count() > 0)
                     {
                         IsValid = false;
                     }
