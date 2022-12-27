@@ -21,7 +21,7 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo _objGroupPermission;
 
         private const string NAME = "Name";
-        private const string ID = "ID";
+        private const string IDName = "IDName";
         private const string CAMPAIGN_ID = "CampaignId";
         private const string MANAGE_CAMPAIGNS = "Manage Campaigns";
         private const string CAMPAIGN = "Campaign";
@@ -66,8 +66,8 @@ namespace ATI.Loyalty.WebApp
             else
                 btnModifyOffers.Enabled = false;
 
-            if (_objGroupPermission.MANAGEPRIVATEOFFER != null)
-                dvPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
+            
+	        dvPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
 
             if (!Page.IsPostBack)
             {
@@ -188,7 +188,7 @@ namespace ATI.Loyalty.WebApp
         {
             wddStatus.DataSource = _manager.GetCampaignStatus(null);
             wddStatus.TextField =  NAME;
-            wddStatus.ValueField = ID;
+            wddStatus.ValueField = IDName;
             wddStatus.DataBind();
             ClearStatus();
         }
