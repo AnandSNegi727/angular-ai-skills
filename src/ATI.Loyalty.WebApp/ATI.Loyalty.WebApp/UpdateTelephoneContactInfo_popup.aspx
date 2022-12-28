@@ -39,7 +39,7 @@
 
         $(document).ready(function () {
             enablePreference();
-            var phones = [{ "mask": "(###) ###-####" }, { "mask": "(###) ###-##############" }];
+            var phones = [{ "mask": "(###) ###-####" }];
             $('#txtTelephoneNumber').inputmask({
                 mask: phones,
                 greedy: false,
