@@ -11,7 +11,6 @@
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-
     <script type="text/javascript">
 
         function setPristine() {
@@ -213,12 +212,21 @@
                                                     <div class="row form-group">
                                                         <div class="col col-md">
                                                             <span id="lblCompValue" class="legendlabel">Customer Comp Value</span><span style="color: red;"> *&nbsp;&nbsp;</span><i><small>(Charged to customer on redemption)</small> </i>
-                                                            <asp:TextBox ID="txtCompValue" runat="server" onkeyup="return MaxLengthForObject(this,event,'0.00');" onpaste="return isValidDecimal(event)" onchange="javascript:setPristine()" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                  <asp:Label ID="lblCompValueCurrency" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                                </div>
+                                                                <asp:TextBox ID="txtCompValue" runat="server" onkeyup="return MaxLengthForObject(this,event,'0.00');" onpaste="return isValidDecimal(event)" onchange="javascript:setPristine()" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                            </div>
                                                         </div>
-
                                                         <div class="col col-md">
                                                             <span id="lblInternalCompVal" class="legendlabel">Internal Comp Value</span><span style="color: red;"> *</span>&nbsp;&nbsp;<i><small>(Internal cost associated with comp)</small></i>
-                                                            <asp:TextBox ID="txtInternalCompVal" runat="server" onkeyup="return MaxLengthForObject(this,event, '1.00');" onpaste="return isValidDecimal(event)" onchange="javascript:setPristine()" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                  <asp:Label ID="lblInternalCompValCurrency" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                                </div>
+                                                                <asp:TextBox ID="txtInternalCompVal" runat="server" onkeyup="return MaxLengthForObject(this,event, '1.00');" onpaste="return isValidDecimal(event)" onchange="javascript:setPristine()" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                            </div> 
                                                         </div>
                                                     </div>
 
@@ -236,7 +244,7 @@
                                         <asp:Panel ID="pnlCommand" runat="server">
                                             <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
                                             <asp:Button ID="btnCopy" runat="server" Text="Copy" CssClass="btn btn-sm btn-warning" Visible="false" OnClick="btnCopy_Click" />
-                                            <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                            <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />                                            
                                         </asp:Panel>
                                     </div>
                                 </div>
@@ -299,7 +307,26 @@
         $(function () {
             $("#ctl00_ContentPlaceHolder1_ddlBucket").change(function () {
                 console.log($(this).val());
-                $('#ctl00_ContentPlaceHolder1_hdnSelectedBucket').val($(this).val())
+                $('#ctl00_ContentPlaceHolder1_hdnSelectedBucket').val($(this).val());
+                var key = $('#ctl00_ContentPlaceHolder1_hdnSelectedBucket').val();
+                var param = "{'key': '" + key + "'}";
+                try {
+                    $.ajax({
+                        type: "POST",
+                        url: 'ManageCompItem.aspx/GetBucketCurrency',
+                        data: param,
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.d != null) {                                
+                                $('#ctl00_ContentPlaceHolder1_lblCompValueCurrency').text(data.d);
+                                $('#ctl00_ContentPlaceHolder1_lblInternalCompValCurrency').text(data.d);
+                            }
+                        }
+                    });
+                }
+                catch (e) {
+                }
             });
         });
 
@@ -310,10 +337,10 @@
                 console.log(selectedBuckets);
                 if (selectedBuckets != '') {
                     $("#ctl00_ContentPlaceHolder1_ddlBucket").val(selectedBuckets).trigger('change');
-                }
+                } 
             }
             else {
-                $("#ctl00_ContentPlaceHolder1_ddlBucket").val('').trigger('change');
+                $("#ctl00_ContentPlaceHolder1_ddlBucket").val('').trigger('change'); 
             }
         });
 
