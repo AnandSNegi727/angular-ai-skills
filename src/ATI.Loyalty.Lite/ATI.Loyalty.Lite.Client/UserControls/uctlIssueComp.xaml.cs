@@ -1738,7 +1738,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                            select bucket.Id)?.FirstOrDefault();
 
                     bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));                    
-                    var formattedValue = ClientManager.GetFormatedBalance(actualCompValue, bucketInfo?.DataPrecision ?? 0, bucketInfo.ConversionCurrencySymbol ?? bucketInfo.CurrencySymbol);
+                    var formattedValue = ClientManager.GetFormatedBalance(actualCompValue, bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol ?? bucketInfo?.CurrencySymbol ?? string.Empty);
 
                     if (RDDiscretionaryComp.IsChecked.GetValueOrDefault())
                         compMessage = string.Format(IssueDcompSuccess, compNumber, formattedValue);
