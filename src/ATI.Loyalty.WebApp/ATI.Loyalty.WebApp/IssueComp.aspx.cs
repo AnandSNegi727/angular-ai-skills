@@ -734,7 +734,7 @@ namespace ATI.Loyalty.WebApp
                 compIssueInfo.HasDapOverridePermission = groupPermission.DAPOVERRIDE;
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "ProgressBar", "ShowProgress();", true);
                 string compNumber = string.Empty;
-                long transactionId = 0;
+                long transactionId = 0; 
                 var result = BucketApiHandler.ApiAccess.IssueCompToPlayer(compIssueInfo, ref compNumber, ref transactionId);
                 isSuccess = result.Item1;
                 compMessage = result.Item2;
@@ -750,7 +750,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
-                        formattedValue = GetFormatedBalance(_currencySymbol, compIssueInfo.CompValue, _precision);
+                        formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? _currencySymbol, compIssueInfo.CompValue, _precision);
                     }
 
                     if (rdoDiscretionaryComp.Checked)
@@ -758,10 +758,21 @@ namespace ATI.Loyalty.WebApp
                     else
                         compMessage = string.Format(Localize($"IssueCompSuccess"), compNumber, formattedValue);
 
-                    long.TryParse(ddlOutlet.SelectedValue, out long outletId);
-                    long formId = 0;                   
-
-                    if (_outlets != null)
+                    long outletId = 0;
+                    if (ddlOutlet.SelectedValue != "")
+                    {
+                        long.TryParse(ddlOutlet.SelectedValue, out outletId);
+                    }
+                    else if(compIssueInfo.OutletId != null)
+                    {
+                        outletId = Convert.ToInt64(compIssueInfo.OutletId);
+                    }
+                    long formId = 0;
+                    if(compIssueInfo.FormId != null)
+                    {
+                        formId = Convert.ToInt64(compIssueInfo.FormId);
+                    }
+                    else if (_outlets != null)
                     {
                         var outletObj = _outlets.FirstOrDefault(o => o.ID == outletId);
                         formId = (outletObj != null) ? outletObj.FormId : 0;
@@ -1098,12 +1109,13 @@ namespace ATI.Loyalty.WebApp
                 // getting selected outlet
                 Int64.TryParse(ddlOutlet.SelectedValue, out long outletId);
                 bool isAutoSet = false;
-
+                long? formId = 0;
                 // checking auto settle enabled for selected outlet
                 if (_outlets != null)
                 {
                     var outlet = _outlets.FirstOrDefault(o => o.ID == outletId);
                     isAutoSet = (outlet != null) ? outlet.AutoSettle : false;
+                    formId = outlet?.FormId ?? 0;
                 }
 
                 Int64.TryParse(ddlCompItem.SelectedValue, out long compItemId);
@@ -1146,6 +1158,8 @@ namespace ATI.Loyalty.WebApp
                 compIssueInfo.AutoSet = isAutoSet;
                 compIssueInfo.UserIp = GetUserIP();
                 compIssueInfo.OverrideTypeId = (Int64)Entity.OverRideType.IssueComp;
+                compIssueInfo.OutletId = outletId;
+                compIssueInfo.FormId = formId;
 
                 if (_isEnabledFunctionAuthorization)
                 {
@@ -1593,6 +1607,17 @@ namespace ATI.Loyalty.WebApp
 
         private BucketInfo PrimaryBucketDetail(int bucketViewId)
         {
+            // Getting all active bucket view if collection is null
+            if (_bucketViewCollection == null)
+            {
+                _bucketViewCollection = BucketApiHandler.ApiAccess.GetAllBucketViews()?.Where(bv =>
+                    bv.IsActive && (!bv.PrimaryBucketViewId.HasValue || bv.PrimaryBucketViewId == 0)).ToList();
+            }
+            // get all buckets if collection is null
+            if (_bucketInfoCollection == null)
+            {
+                _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+            }
             var primaryBucketId = (from bucketView in _bucketViewCollection
                                    where bucketView.Id.Equals(bucketViewId)
                                    from bucket in bucketView.BucketInfo
