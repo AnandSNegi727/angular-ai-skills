@@ -39,12 +39,12 @@
              }
 
 
-             if (menuOption == "False") {
-                 location.href = '/PlayerDashBoard.aspx';
+             if (menuOption == "False") {                
+                 location.href = document.referrer;
              }
            
         }
-   </script>
+     </script>
 </head>
 <body>
     <form id="form1" runat="server">
