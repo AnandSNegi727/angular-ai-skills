@@ -1124,6 +1124,7 @@ namespace ATI.Loyalty.WebApp
                         hidplayer.Value = Convert.ToString(Session[STRUNIVID]);
                         hdnPlayer.Value = Convert.ToString(PlayerId);
                         #region Show Print Card PopUp
+
                         ResetPopupPanel();
                         wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                         if (OtherCriterias.PromptDefault)
