@@ -80,7 +80,7 @@ namespace ATI.Loyalty.WebApp
 
             reportVwr.ServerReport.ReportPath = reportUrl;
 
-            IReportServerCredentials irsc = new CustomReportCredentials(objConfigValues.ConfigValue1, Cryptography.DecryptString(objConfigValues.ConfigValue2), objConfigValues.ConfigValue3);
+            IReportServerCredentials irsc = new CustomReportCredentials(objConfigValues.ConfigValue1, ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.Decrypt(objConfigValues.ConfigValue2, StaticGlobalInfo.objConfigInfo.EncryptionKey), objConfigValues.ConfigValue3);
             reportVwr.ServerReport.ReportServerCredentials = irsc;
             reportVwr.ShowParameterPrompts = true;
             reportVwr.ServerReport.Refresh();
