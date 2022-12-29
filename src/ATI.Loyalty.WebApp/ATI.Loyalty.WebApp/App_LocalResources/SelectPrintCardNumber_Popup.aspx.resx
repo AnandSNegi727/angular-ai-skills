@@ -145,7 +145,7 @@
     <value>Enter the number of cards to reissue</value>
   </data>
   <data name="NumbersOfCardsToPrint" xml:space="preserve">
-    <value>Numbers of cards to print</value>
+    <value>Number of cards to print</value>
   </data>
   <data name="PrintingFinishesMessage" xml:space="preserve">
     <value>Please wait while printing finishes.</value>
