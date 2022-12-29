@@ -1319,14 +1319,14 @@ namespace ATI.Loyalty.WebApp
                     PrindCard(Convert.ToInt32(txtNumberOfCard.Text));
 
                 }
-                //Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
-                //                             StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId) + "&PlayerId=" +
-                //                             PlayerId, true);
-            }
+            }         
             catch (Exception ex)
             {
                 btnNUmberOfCard.Enabled = true;
                 ErrorLoggerDAL.ErrorLog("btnNUmberOfCard_Click", ENROLLNEWPLAYER, ex.Message);
+                Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
+                                             StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerId) + "&PlayerId=" +
+                                             PlayerId, true);
             }
         }
 
