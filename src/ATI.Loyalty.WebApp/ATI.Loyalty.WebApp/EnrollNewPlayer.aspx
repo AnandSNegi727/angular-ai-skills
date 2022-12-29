@@ -776,12 +776,13 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 </div>
             </div>
 
+            <%--Comment--%>
             <div id="divPrintCard" class="modal fade">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header  bg-info">
                             <h4 class="modal-title"></h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="PrintCardCancel();">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -827,6 +828,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 function ShowPrintCardPopup(title) {
                     $("#divPrintCard .modal-title").html(title);
                     $("#divPrintCard").modal({ backdrop: 'static', keyboard: false });
+                }
+
+                function PrintCardCancel() {
+                    window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value);
                 }
 
                 //Hide Progress Bar
