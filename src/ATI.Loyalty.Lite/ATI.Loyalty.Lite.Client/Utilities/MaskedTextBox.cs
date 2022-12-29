@@ -32,14 +32,16 @@ namespace ATI.Loyalty.Lite.Client.Utilities
 
             if (tbEntry != null && tbEntry.Text.Length > 0)
             {
+                var a = this.CaretIndex;
                 tbEntry.Text = formatNumber(tbEntry.Text, tbEntry.Mask);
+                this.CaretIndex = a;
             }
             var len = tbEntry.Text.Length - new String(tbEntry.Text.ToCharArray().Where(char.IsDigit).Take(10).ToArray()).Length;
             //if (IsNumericKeyPressed)
             //{
-                
+
             //}
-            this.CaretIndex = temp + len;
+            this.CaretIndex++;
         }
 
         public static StringBuilder FormatFor10DigitPhone(string sb)

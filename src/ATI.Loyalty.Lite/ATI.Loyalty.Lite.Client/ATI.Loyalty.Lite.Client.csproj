@@ -813,7 +813,6 @@
     <Compile Include="Utilities\CardReader.cs" />
     <Compile Include="Utilities\ContactInformationHelper.cs" />
     <Compile Include="Utilities\MaskedTextBox.cs" />
-    <Compile Include="Utilities\MaskingHelper.cs" />
     <Compile Include="Utilities\RelayCommand.cs" />
     <Compile Include="Utilities\StringModifier.cs" />
     <Compile Include="Utilities\TextBoxMask.cs" />
