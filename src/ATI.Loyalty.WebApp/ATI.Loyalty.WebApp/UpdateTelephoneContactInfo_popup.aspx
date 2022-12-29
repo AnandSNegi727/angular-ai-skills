@@ -33,11 +33,18 @@
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/inputmask/jquery.inputmask.min.js"></script>
 
     <script language="javascript" type="text/javascript">
 
         $(document).ready(function () {
             enablePreference();
+            var phones = [{ "mask": "(###) ###-####" }];
+            $('#txtTelephoneNumber').inputmask({
+                mask: phones,
+                greedy: false,
+                definitions: { '#': { validator: "[0-9]", cardinality: 1 } }
+            });
         });
 
         function enablePreference() {
