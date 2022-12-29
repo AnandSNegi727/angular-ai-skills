@@ -822,7 +822,12 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     </div>
                 </div>
             </div>
-
+            
+    <!-- jQuery -->
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/inputmask/jquery.inputmask.min.js"></script>
             <script type="text/ecmascript">
                 function ShowPrintCardPopup(title) {
                     $("#divPrintCard .modal-title").html(title);
