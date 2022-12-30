@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrintCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlContactAdmin.xaml

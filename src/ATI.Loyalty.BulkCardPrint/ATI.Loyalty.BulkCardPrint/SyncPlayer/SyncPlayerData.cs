@@ -19,11 +19,11 @@ using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
-using BatchEnrollCardPrint.DAL;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrintCardPrint.DAL;
+using BulkCardPrintCardPrint.Entities;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
-namespace BatchEnrollCardPrint.SyncPlayer
+namespace BulkCardPrintCardPrint.SyncPlayer
 {
     public class SyncPlayerData
     {
@@ -80,13 +80,13 @@ namespace BatchEnrollCardPrint.SyncPlayer
         /// </summary>
         private bool ClubChanged;
         /// <summary>
-        /// The push engine total property mod
+        /// The delivery total property mod
         /// </summary>
-        private int PushEngineTotalPropertyMOD;
+        private int DeliveryTotalPropertyMOD;
         /// <summary>
-        /// The push engine total player mod
+        /// The delivery total player mod
         /// </summary>
-        private int PushEngineTotalPlayerMOD;
+        private int DeliveryTotalPlayerMOD;
         /// <summary>
         /// Initializes a new instance of the <see cref="SyncPlayerData"/> class.
         /// </summary>
@@ -121,9 +121,9 @@ namespace BatchEnrollCardPrint.SyncPlayer
         /// Synchronizes the player.
         /// </summary>
         /// <exception cref="System.Exception">
-        /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
+        /// Delivery Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// or
-        /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
+        /// Delivery Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
         public void SyncPlayer()
         {
@@ -132,16 +132,16 @@ namespace BatchEnrollCardPrint.SyncPlayer
                 long messageID;
                 long propertyID = _propertyId;
 
-                UC_X_Config pushEnginePlayerModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PLAYERMOD);
-                if (pushEnginePlayerModConfig == null)
-                    throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
-                PushEngineTotalPlayerMOD = SafeDataUtil.SafeInt(pushEnginePlayerModConfig.ConfigValue1);
+                UC_X_Config DeliveryPlayerModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PLAYERMOD);
+                if (DeliveryPlayerModConfig == null)
+                    throw new Exception("Delivery Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+                DeliveryTotalPlayerMOD = SafeDataUtil.SafeInt(DeliveryPlayerModConfig.ConfigValue1);
 
-                UC_X_Config pushEnginePropertyModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PROPERTYMOD);
-                if (pushEnginePropertyModConfig == null)
-                    throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
-                PushEngineTotalPropertyMOD = SafeDataUtil.SafeInt(pushEnginePropertyModConfig.ConfigValue1);
-                int playerModValue = SafeDataUtil.SafeInt(PlayerId % PushEngineTotalPlayerMOD);
+                UC_X_Config DeliveryPropertyModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PROPERTYMOD);
+                if (DeliveryPropertyModConfig == null)
+                    throw new Exception("Delivery Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+                DeliveryTotalPropertyMOD = SafeDataUtil.SafeInt(DeliveryPropertyModConfig.ConfigValue1);
+                int playerModValue = SafeDataUtil.SafeInt(PlayerId % DeliveryTotalPlayerMOD);
 
                 List<UC_X_Property> otherATIPropertyList = db.usp_UC_GetOther_Player_Properties(propertyID, PlayerId, "ATI");
                 List<UC_X_Property> otherBallyPropertyList = db.usp_UC_GetOther_Player_Properties(propertyID, PlayerId, "BALLY");
@@ -153,7 +153,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
-                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", DeliveryPropertyMODValue(property.PropertyID));
                         PublishMessageToOutbound(ds, App.SessionUserId);
                     }
                     catch (Exception ex)
@@ -167,7 +167,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
-                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", DeliveryPropertyMODValue(property.PropertyID));
                         PublishMessageToOutbound(ds, App.SessionUserId);
                     }
                     catch (Exception ex)
@@ -657,13 +657,13 @@ namespace BatchEnrollCardPrint.SyncPlayer
         }
         
         /// <summary>
-        /// Pushes the property mod value.
+        /// Delivery the property mod value.
         /// </summary>
         /// <param name="propertyID">The property identifier.</param>
         /// <returns></returns>
-        public int PUSHPropertyMODValue(long propertyID)
+        public int DeliveryPropertyMODValue(long propertyID)
         {
-            return (int)propertyID % PushEngineTotalPropertyMOD;
+            return (int)propertyID % DeliveryTotalPropertyMOD;
         }
         /// <summary>
         /// To the pin create s2 s message126.
@@ -1348,7 +1348,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
         public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
         {
-            var connectionString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
+            var connectionString = ConfigurationManager.ConnectionStrings["LoyaltyDB"].ConnectionString;
             RestApiHelper resttApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {

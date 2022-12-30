@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BatchEnrollCardPrint.Utility;
+using BulkCardPrintCardPrint.Utility;
 
-namespace BatchEnrollCardPrint.Entities
+namespace BulkCardPrintCardPrint.Entities
 {
     public class PrinterInfo : BindableBase
     {

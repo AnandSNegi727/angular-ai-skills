@@ -2,7 +2,7 @@ using System;
 using System.Linq.Expressions;
 using System.Reflection;
 
-namespace BatchEnrollCardPrint.Utility
+namespace BulkCardPrintCardPrint.Utility
 {
     //Adapted from Microsoft Prism PropertySupport
 

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BatchEnrollCardPrint.Entities
+namespace BulkCardPrintCardPrint.Entities
 {
-    public class BatchEnrollResponse
+    public class BulkCardPrintResponse
     {
         public long PlayerId { get; set; }
 

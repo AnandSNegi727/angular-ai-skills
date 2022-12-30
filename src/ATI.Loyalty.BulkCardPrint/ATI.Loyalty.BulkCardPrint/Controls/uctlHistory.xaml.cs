@@ -1,14 +1,14 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using BatchEnrollCardPrint.Common;
-using BatchEnrollCardPrint.DAL;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrintCardPrint.Common;
+using BulkCardPrintCardPrint.DAL;
+using BulkCardPrintCardPrint.Entities;
 using Infragistics.Controls.Grids;
 using System.Collections.ObjectModel;
 using System.Collections.Generic;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrintCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHistory.xaml

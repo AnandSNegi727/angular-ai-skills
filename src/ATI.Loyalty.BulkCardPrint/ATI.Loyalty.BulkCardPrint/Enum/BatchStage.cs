@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BatchEnrollCardPrint.Enum
+namespace BulkCardPrintCardPrint.Enum
 {
     public enum BatchStage
     {

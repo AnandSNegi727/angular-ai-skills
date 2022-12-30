@@ -1,9 +1,9 @@
-using BatchEnrollCardPrint.Common;
+using BulkCardPrintCardPrint.Common;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrintCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHome.xaml

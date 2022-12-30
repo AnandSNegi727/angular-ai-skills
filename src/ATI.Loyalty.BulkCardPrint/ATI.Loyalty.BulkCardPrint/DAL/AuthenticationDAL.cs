@@ -3,15 +3,15 @@ using System.Configuration;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Authentication.Factory;
 using System.Data;
-using BatchEnrollCardPrint.Common;
+using BulkCardPrintCardPrint.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrintCardPrint.Entities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Data;
 
-namespace BatchEnrollCardPrint.DAL
+namespace BulkCardPrintCardPrint.DAL
 {
     public class AuthenticationDAL
     {
@@ -51,7 +51,7 @@ namespace BatchEnrollCardPrint.DAL
         /// <summary>
         /// The connectionstring
         /// </summary>
-        private const string CONNECTIONSTRING = "HALoCoreDB";
+        private const string CONNECTIONSTRING = "LoyaltyDB";
 
         /// <summary>
         /// The batchcard print permission
@@ -114,7 +114,7 @@ namespace BatchEnrollCardPrint.DAL
             catch (Exception ex)
             {
                 auth.Message = ex.Message;
-                ErrorLoggerDAL.ErrorLog("AuthorizeUser", "BatchEnrollCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("AuthorizeUser", "BulkCardPrintCardPrint.AuthenticationDAL", ex.Message);
                 authorized = false;
             }
 
@@ -133,7 +133,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetUserLoginDetail", "BatchEnrollCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetUserLoginDetail", "BulkCardPrintCardPrint.AuthenticationDAL", ex.Message);
             }
 
             return userLogin;
@@ -147,7 +147,7 @@ namespace BatchEnrollCardPrint.DAL
         public static DataSet ADGroupUserPropertyAccess(string groupList)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = null;
             DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS");
@@ -159,7 +159,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(ADGROUP_USERPROPERTY_ACCESS, "BatchEnrollCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(ADGROUP_USERPROPERTY_ACCESS, "BulkCardPrintCardPrint.AuthenticationDAL", ex.Message);
             }
 
             return DSProperty;
@@ -175,7 +175,7 @@ namespace BatchEnrollCardPrint.DAL
         public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
             try
             {

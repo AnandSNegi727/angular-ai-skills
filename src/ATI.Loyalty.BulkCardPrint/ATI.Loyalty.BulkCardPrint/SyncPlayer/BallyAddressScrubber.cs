@@ -5,7 +5,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using System;
 using System.Collections.Generic;
 
-namespace BatchEnrollCardPrint.SyncPlayer
+namespace BulkCardPrintCardPrint.SyncPlayer
 {
     public class BallyAddressScrubber
     {

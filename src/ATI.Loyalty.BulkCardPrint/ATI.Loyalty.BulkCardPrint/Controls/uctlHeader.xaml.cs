@@ -1,12 +1,12 @@
 using System;
 using System.Linq;
 using System.Windows.Threading;
-using BatchEnrollCardPrint.Common;
+using BulkCardPrintCardPrint.Common;
 using System.Windows;
 using System.Windows.Controls;
-using BatchEnrollCardPrint.DAL;
+using BulkCardPrintCardPrint.DAL;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrintCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHeader.xaml
@@ -46,7 +46,7 @@ namespace BatchEnrollCardPrint.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Window_MouseDown", "BatchEnrollCardPrint.MainWindow", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Window_MouseDown", "BulkCardPrintCardPrint.MainWindow", ex.Message);
             }
         }      
     }

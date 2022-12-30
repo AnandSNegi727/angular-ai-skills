@@ -1,13 +1,13 @@
-using BatchEnrollCardPrint.Common;
-using BatchEnrollCardPrint.DAL;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrintCardPrint.Common;
+using BulkCardPrintCardPrint.DAL;
+using BulkCardPrintCardPrint.Entities;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Linq;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrintCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlConfig.xaml

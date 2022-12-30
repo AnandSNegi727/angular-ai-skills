@@ -10,12 +10,12 @@ using System.Transactions;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Enrollment;
-using BatchEnrollCardPrint.Common;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrintCardPrint.Common;
+using BulkCardPrintCardPrint.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using static BatchEnrollCardPrint.Entities.PlayerInfo;
+using static BulkCardPrintCardPrint.Entities.PlayerInfo;
 
-namespace BatchEnrollCardPrint.DAL
+namespace BulkCardPrintCardPrint.DAL
 {
     class CardBatchDAL
     {
@@ -47,11 +47,11 @@ namespace BatchEnrollCardPrint.DAL
         /// <param name="printBatch">The print batch.</param>
         /// <returns></returns>
         /// <exception cref="System.Exception">Temporary enrollment type not available</exception>
-        public static BatchEnrollResponse RequestCustomerEnroll(PrintBatch printBatch)
+        public static BulkCardPrintResponse RequestCustomerEnroll(PrintBatch printBatch)
         {
-            BatchEnrollResponse response = new BatchEnrollResponse();
+            BulkCardPrintResponse response = new BulkCardPrintResponse();
 
-            string connectionString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
+            string connectionString = ConfigurationManager.ConnectionStrings["LoyaltyDB"].ConnectionString;
 
             //Get Account Degit Conversion config detail
             bool isAccountDigitConversionEnabled = false;
@@ -107,7 +107,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("RequestCustomerEnroll", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("RequestCustomerEnroll", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
                 response = null;
             }
             return response;
@@ -116,7 +116,7 @@ namespace BatchEnrollCardPrint.DAL
         public static long FetchEnrollmentPropertyID(long EnrollmentPropertyId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(Constants.HaLoCoreDb);
+            var db = factory.Create(Constants.LoyaltyDb);
             var dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CheckAltSpyEnrollment_Get");
             long borrowProperty = EnrollmentPropertyId;
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, EnrollmentPropertyId);
@@ -140,7 +140,7 @@ namespace BatchEnrollCardPrint.DAL
         public static void UpdatePlayerHex(long playerId, string hexValue)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update_Hex");
             if (playerId != 0)
             {
@@ -154,7 +154,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerHex", "BatchEnrollCardPrint.UpdatePlayerHex", ex.Message);
+                ErrorLoggerDAL.ErrorLog("UpdatePlayerHex", "BulkCardPrintCardPrint.UpdatePlayerHex", ex.Message);
             }
         }
 
@@ -166,7 +166,7 @@ namespace BatchEnrollCardPrint.DAL
         public static void UpdatePlayerEnrollmentPropertyId(long playerId, long EnrollmentPropertyId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_EnrollmentPropertyID_Update");
             if (playerId != 0)
             {
@@ -189,7 +189,7 @@ namespace BatchEnrollCardPrint.DAL
             Dictionary<string, string> result = new Dictionary<string, string>();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_CardPrintFormats_Get");
 
             try
@@ -208,7 +208,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetCardPrintTemplates", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetCardPrintTemplates", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
                 return null;
             }
 
@@ -218,7 +218,7 @@ namespace BatchEnrollCardPrint.DAL
         public static bool CreateCardBatchRun(CardBatchRun cardBatchRun)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatchRuns_Insert");
 
             try
@@ -252,7 +252,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatchRun", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("CreateCardBatchRun", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -262,7 +262,7 @@ namespace BatchEnrollCardPrint.DAL
         public static bool UpdateCardBatchRunStatus(long runID, string status)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatchRuns_Update");
 
             try
@@ -278,7 +278,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdateCardBatchRunStatus", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("UpdateCardBatchRunStatus", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -293,7 +293,7 @@ namespace BatchEnrollCardPrint.DAL
         public static bool CreateCardBatch(CardBatch cardBatch)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatch_Insert");
 
             try
@@ -317,7 +317,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatch", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("CreateCardBatch", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -327,7 +327,7 @@ namespace BatchEnrollCardPrint.DAL
         public static bool UpdateCardBatch(long cardBatchId, long cardsPrinted, string status)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatch_Update");
 
             try
@@ -344,7 +344,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdateCardBatch", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("UpdateCardBatch", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -365,7 +365,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             var objReturnList = new List<CardBatchRun>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CardBatchRuns_Get");
 
             try
@@ -424,7 +424,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatchRun", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("CreateCardBatchRun", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
             }
             return objReturnList;
         }
@@ -432,7 +432,7 @@ namespace BatchEnrollCardPrint.DAL
         public static bool CardPrinted(long batchId, string universalPlayerId, bool isReprint, bool isReissue, long? originalCardPrintId, long playerId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardPrint_Insert");
 
             try
@@ -455,7 +455,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatch", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("CreateCardBatch", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -466,7 +466,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             var objReturnList = new List<CardPrint>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CardPrint_Get");
 
             try
@@ -504,7 +504,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ListCardsPrintedForBatch", "BatchEnrollCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ListCardsPrintedForBatch", "BulkCardPrintCardPrint.CardBatchDAL", ex.Message);
             }
             return objReturnList;
         }
@@ -513,7 +513,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             DataSet dsResult = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_CARDPRINTINFO_GETTRACKINFO);
             try
             {
@@ -535,7 +535,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_Get");
             if (str_UniversalPlayerID != "")
             {
@@ -551,7 +551,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("getPlayerInfo", "HAPrint", ex.Message);
+                ErrorLoggerDAL.ErrorLog("getPlayerInfo", "Print", ex.Message);
             }
 
             return lstObjPlayerInfo;
@@ -586,7 +586,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ReadPlayerInfo", "HAPrint", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ReadPlayerInfo", "Print", ex.Message);
             }
             return lstPlayerInfo;
         }
@@ -595,7 +595,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             long enrollmentTypeId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_EnrollmentType_GetTemporary");
             
             try
@@ -604,7 +604,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("getEnrollmentType", "HAPrint", ex.Message);
+                ErrorLoggerDAL.ErrorLog("getEnrollmentType", "Print", ex.Message);
             }
 
             return enrollmentTypeId;
@@ -614,7 +614,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, GetAddressType(printBatch.PropertyId));
@@ -648,7 +648,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             long? addressTypeId = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_AddressType_GetAll_ByPropertyID");
 
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -676,7 +676,7 @@ namespace BatchEnrollCardPrint.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(Constants.HaLoCoreDb);
+                Database db = factory.Create(Constants.LoyaltyDb);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("USP_UC_PL_Address_Get");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, str_UniversalPlayerID);
@@ -745,7 +745,7 @@ namespace BatchEnrollCardPrint.DAL
                 long tierId = 0;
                 DataSet ds = new DataSet();
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(Constants.HaLoCoreDb);
+                Database db = factory.Create(Constants.LoyaltyDb);
                 DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_PL_Tier_GetFirst");
                 db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, lnPlayerID);
 
@@ -791,7 +791,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             DataSet ds = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_X_Tier_GetAllByFilter");
             db.AddInParameter(Dbcmd, "TierID", DbType.Int64, tierId);
             try
@@ -820,7 +820,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentConfig_GetByPropertyID");
@@ -844,7 +844,7 @@ namespace BatchEnrollCardPrint.DAL
         public static void CardPrintAcitvityLog(string playerId, string propertyId, string userName, bool isReIssue)
         {         
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_CARD_PRINT_ACTIVITY);

@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using ATI.Loyalty.Common.Shared;
 
-namespace BatchEnrollCardPrint.DAL
+namespace BulkCardPrintCardPrint.DAL
 {
     public static class ErrorLoggerDAL
     {

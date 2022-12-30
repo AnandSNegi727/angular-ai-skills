@@ -4,15 +4,15 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Configuration;
-using BatchEnrollCardPrint.DAL;
+using BulkCardPrintCardPrint.DAL;
 using System.Data;
-using BatchEnrollCardPrint.Common;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrintCardPrint.Common;
+using BulkCardPrintCardPrint.Entities;
 using System.Collections.Generic;
 using System.Net;
 using ATI.Loyalty.Common.Shared;
 
-namespace BatchEnrollCardPrint.Controls
+namespace BulkCardPrintCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlLoginPanel.xaml
@@ -59,7 +59,7 @@ namespace BatchEnrollCardPrint.Controls
         /// <summary>
         /// The utclloginpanel
         /// </summary>
-        private const string UTCLLOGINPANEL = "BatchEnrollCardPrint.uctlLoginPanel";
+        private const string UTCLLOGINPANEL = "BulkCardPrintCardPrint.uctlLoginPanel";
 
         /// <summary>
         /// Initializes a new instance of the <see cref="uctlLoginPanel"/> class.
@@ -103,7 +103,7 @@ namespace BatchEnrollCardPrint.Controls
         {
             try
             {
-                string connString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
+                string connString = ConfigurationManager.ConnectionStrings["LoyaltyDB"].ConnectionString;
                 var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
                 var domainList = domainFactory.Get();
                 if (domainList.Count > 0)

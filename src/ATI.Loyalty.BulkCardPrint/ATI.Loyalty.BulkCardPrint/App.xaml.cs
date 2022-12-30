@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Threading;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
-using BatchEnrollCardPrint.DAL;
-using BatchEnrollCardPrint.Entities;
-using BatchEnrollCardPrint.Enum;
+using BulkCardPrintCardPrint.DAL;
+using BulkCardPrintCardPrint.Entities;
+using BulkCardPrintCardPrint.Enum;
 
-namespace BatchEnrollCardPrint
+namespace BulkCardPrintCardPrint
 {
     /// <summary>
     /// Interaction logic for App.xaml

@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using BatchEnrollCardPrint.Entities;
+using BulkCardPrintCardPrint.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using BatchEnrollCardPrint.Common;
+using BulkCardPrintCardPrint.Common;
 using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Authentication;
 
-namespace BatchEnrollCardPrint.DAL
+namespace BulkCardPrintCardPrint.DAL
 {
     public class ConfigDAL
     {
@@ -16,7 +16,7 @@ namespace BatchEnrollCardPrint.DAL
             string configValue = string.Empty;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)
@@ -46,7 +46,7 @@ namespace BatchEnrollCardPrint.DAL
             bool isSpyderEnabled = false;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             db.AddInParameter(dbCommand, "@ConfigCode", DbType.String, "SpyderService");
@@ -74,7 +74,7 @@ namespace BatchEnrollCardPrint.DAL
             var objInfo = new ConfigInfo();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)
@@ -177,7 +177,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BatchEnrollCardPrint.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrintCardPrint.ConfigDAL", ex.Message);
             }
             return objInfo;
         }
@@ -185,7 +185,7 @@ namespace BatchEnrollCardPrint.DAL
         public static bool Save(ConfigInfo configInfo)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             try
             {
                 //Address
@@ -252,7 +252,7 @@ namespace BatchEnrollCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BatchEnrollCardPrint.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrintCardPrint.ConfigDAL", ex.Message);
             }
             return false;
         }
@@ -261,7 +261,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             EnrollmentOtherCriteria otherCriteria = new EnrollmentOtherCriteria();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentOtherCriteria_GET");
@@ -295,7 +295,7 @@ namespace BatchEnrollCardPrint.DAL
         {
             List<EnrollmentException> enrollmentExceptionlst = new List<EnrollmentException>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = factory.Create(Constants.LoyaltyDb);
             try
             {
 

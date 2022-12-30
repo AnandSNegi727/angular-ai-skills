@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace BatchEnrollCardPrint
+namespace BulkCardPrintCardPrint
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

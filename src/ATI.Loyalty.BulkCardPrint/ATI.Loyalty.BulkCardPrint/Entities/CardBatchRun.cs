@@ -1,6 +1,6 @@
 using System;
 
-namespace BatchEnrollCardPrint.Entities
+namespace BulkCardPrintCardPrint.Entities
 {
     public class CardBatchRun
     {
