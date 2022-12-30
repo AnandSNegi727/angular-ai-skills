@@ -74,14 +74,13 @@ namespace ATI.Loyalty.Lite.Client.Utilities
 
         public static string formatNumber(string MaskedNum, TextBoxMask phoneFormat)
         {
-            int x;
             StringBuilder sb = new StringBuilder();
 
             if (MaskedNum != null)
             {
                 for (int i = 0; i < MaskedNum.Length; i++)
                 {
-                    if (int.TryParse(MaskedNum.Substring(i, 1), out x))
+                    if (int.TryParse(MaskedNum.Substring(i, 1), out var x))
                     {
                         sb.Append(x.ToString());
                     }
