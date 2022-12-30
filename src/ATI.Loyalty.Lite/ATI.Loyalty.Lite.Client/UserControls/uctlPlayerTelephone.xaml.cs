@@ -158,7 +158,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (IsRequiredCheck)
                 {
                     sb.Append(string.Format("{0}", FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Telephone Type") ? ",Telephone Type" : string.Empty));
-                    sb.Append(string.Format("{0}", !(StatusComboBox.Text.ToLower() == "refused" || StatusComboBox.Text.ToLower() == "none provided") && FormValidator.IsRequired(txtTelephoneNumber, lbl, "Telephone Number")
+                    sb.Append(string.Format("{0}", !(StatusComboBox.Text.ToLower() == "refused" || StatusComboBox.Text.ToLower() == "none provided") && false
                         ? ",Telephone Number" : (txtTelephoneNumber.Text.Length > 0) && FormValidator.IsValidLong(txtTelephoneNumber.Text, lbl, "Telephone Number")
                         ? ",Telephone Number is Invalid" : string.Empty));
                 }
