@@ -734,7 +734,7 @@ namespace ATI.Loyalty.WebApp
                 compIssueInfo.HasDapOverridePermission = groupPermission.DAPOVERRIDE;
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "ProgressBar", "ShowProgress();", true);
                 string compNumber = string.Empty;
-                long transactionId = 0; 
+                long transactionId = 0;
                 var result = BucketApiHandler.ApiAccess.IssueCompToPlayer(compIssueInfo, ref compNumber, ref transactionId);
                 isSuccess = result.Item1;
                 compMessage = result.Item2;
@@ -752,7 +752,6 @@ namespace ATI.Loyalty.WebApp
                     {
                         formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? _currencySymbol, compIssueInfo.CompValue, _precision);
                     }
-
                     if (rdoDiscretionaryComp.Checked)
                         compMessage = string.Format(Localize($"IssueDcompSuccess"), compNumber, formattedValue);
                     else
@@ -763,12 +762,12 @@ namespace ATI.Loyalty.WebApp
                     {
                         long.TryParse(ddlOutlet.SelectedValue, out outletId);
                     }
-                    else if(compIssueInfo.OutletId != null)
+                    else if (compIssueInfo.OutletId != null)
                     {
                         outletId = Convert.ToInt64(compIssueInfo.OutletId);
                     }
                     long formId = 0;
-                    if(compIssueInfo.FormId != null)
+                    if (compIssueInfo.FormId != null)
                     {
                         formId = Convert.ToInt64(compIssueInfo.FormId);
                     }
@@ -786,7 +785,13 @@ namespace ATI.Loyalty.WebApp
                     {
                         List<BucketInfo> buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
                         bool isDcomp = buckets?.FirstOrDefault(x => x.BucketViewInfos.Any(y => y.BucketViewId == compIssueInfo.BucketViewId))?.IsPointInTime == true;
-                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId);
+                        Int64.TryParse(ddlCompItem.SelectedValue, out long compItemId);
+                        var selectedCompItem = _compItems?.FirstOrDefault(com => com.ID.Equals(compItemId));
+                        if (selectedCompItem.CustomerValue.Equals(default(decimal)))
+                        {
+                            compIssueInfo.CompValue = selectedCompItem.InternalValue * compIssueInfo.CompCount;
+                        }
+                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, _currencySymbol, compIssueInfo.CompValue.ToString());
                         Session[GlobalConstants.ISSUE_COMP_DCOMP] = true;
                     }
 
@@ -1689,10 +1694,10 @@ namespace ATI.Loyalty.WebApp
         /// <param name="strUserName">Name of the string user.</param>
         /// <param name="strAutheriser">The string autheriser.</param>
         /// <param name="StrMsg">The string MSG.</param>
-        public void PrintComp(long transactionId, string strUserName, string strAutheriser, string StrMsg, long formId, bool isDcomp, int compCount, long outletId)
+        public void PrintComp(long transactionId, string strUserName, string strAutheriser, string StrMsg, long formId, bool isDcomp, int compCount, long outletId, string currSymbol, string compValue)
         {
             string universalPlayerID = Session[Str_UniversalPlayerID].ToString();
-            string prntTemplate = universalPlayerID + "$" + transactionId + "$" + strUserName + "$" + strAutheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId;
+            string prntTemplate = universalPlayerID + "$" + transactionId + "$" + strUserName + "$" + strAutheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId + "$" + currSymbol + "$" + compValue;
             string script = $"parent.printCompSlip(' {prntTemplate} ');";
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "PrintComp", script, true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "PRINT", "printPartOfPage('divPrint','" + StrMsg + "');", true);
@@ -1780,7 +1785,7 @@ namespace ATI.Loyalty.WebApp
                 var lstOutlets = new List<Outlet>();
 
                 // getting all outlet based on outlet type and property             
-                _outlets = GetOutletsByFilter(outletTypeId, new List<long?>() { Convert.ToInt64(ddlProperty.SelectedValue) }, (char?)OutletStatusEnum.Active);               
+                _outlets = GetOutletsByFilter(outletTypeId, new List<long?>() { Convert.ToInt64(ddlProperty.SelectedValue) }, (char?)OutletStatusEnum.Active);
 
                 // getting comp limits
                 if (_compLimits == null)
@@ -2456,7 +2461,7 @@ namespace ATI.Loyalty.WebApp
 
                     bool isAutoSettle = false;
 
-                    if(!_outlets.Any(x=>x.ID== compItemSearch.OutletId))
+                    if (!_outlets.Any(x => x.ID == compItemSearch.OutletId))
                     {
                         _outlets.Add(BucketApiHandler.ApiAccess.GetOutletByID(compItemSearch.OutletId));
                     }
