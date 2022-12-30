@@ -10,38 +10,40 @@ namespace ATI.Loyalty.Lite.Client.Utilities
 {
     public class MaskedTextBox : TextBox
     {
-        private bool IsNumericKeyPressed = true; 
         public TextBoxMask Mask { get; set; }
 
         public MaskedTextBox()
         {
-            //this.KeyDown += txtPhoneNumber_KeyDown;
-            //this.KeyUp += txtPhoneNumber_KeyDown;
             this.TextChanged += new TextChangedEventHandler(MaskedTextBox_TextChanged);
-        }
-
-        private void txtPhoneNumber_KeyDown(object sender, KeyEventArgs e)
-        {
-           IsNumericKeyPressed = !(e.Key == Key.Delete || e.Key == Key.Back);
         }
 
         void MaskedTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            var temp = this.CaretIndex;
+            var caretIndex = this.CaretIndex;
             var tbEntry = sender as MaskedTextBox;
-
             if (tbEntry != null && tbEntry.Text.Length > 0)
             {
-                var a = this.CaretIndex;
                 tbEntry.Text = formatNumber(tbEntry.Text, tbEntry.Mask);
-                this.CaretIndex = a;
             }
-            var len = tbEntry.Text.Length - new String(tbEntry.Text.ToCharArray().Where(char.IsDigit).Take(10).ToArray()).Length;
-            //if (IsNumericKeyPressed)
-            //{
-
-            //}
-            this.CaretIndex++;
+            if (e.Changes.FirstOrDefault().AddedLength > 0)
+            {
+                if (caretIndex == 1 || caretIndex == 10)
+                {
+                    this.CaretIndex = e.Changes.FirstOrDefault().Offset + 2;
+                }
+                else if (caretIndex == 5)
+                {
+                    this.CaretIndex = e.Changes.FirstOrDefault().Offset + 3;
+                }
+                else
+                {
+                    this.CaretIndex = e.Changes.FirstOrDefault().Offset + 1;
+                }
+            }
+            else
+            {
+                this.CaretIndex = e.Changes.FirstOrDefault().Offset;
+            }
         }
 
         public static StringBuilder FormatFor10DigitPhone(string sb)
@@ -74,7 +76,6 @@ namespace ATI.Loyalty.Lite.Client.Utilities
         {
             int x;
             StringBuilder sb = new StringBuilder();
-            StringBuilder sb2 = new StringBuilder();
 
             if (MaskedNum != null)
             {

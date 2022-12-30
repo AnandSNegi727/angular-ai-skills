@@ -223,12 +223,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (string.IsNullOrEmpty(txtTelephoneNumber.Text) && lblTelephoneRequired.Visibility == Visibility.Visible)
             {
-                txtTelephoneNumber.ForeColor = System.Drawing.Color.Red;
-
+                txtTelephoneNumber.BorderBrush = System.Windows.Media.Brushes.Red;
             }
             else
             {
-                txtTelephoneNumber.ForeColor = System.Drawing.Color.Gray;
+                txtTelephoneNumber.BorderBrush = System.Windows.Media.Brushes.Gray;
             }
             if (TypeComboBox.SelectedIndex == 0 && lblTypeRequired.Visibility == Visibility.Visible)
             {
