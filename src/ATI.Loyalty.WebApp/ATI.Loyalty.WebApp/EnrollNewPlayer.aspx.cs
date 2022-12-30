@@ -1119,21 +1119,34 @@ namespace ATI.Loyalty.WebApp
                 hdnAction.Value = ENROLLPRINT;
                 if (Enroll())
                 {
-                    #region Show Print Card PopUp
-
-                    ResetPopupPanel();
-                    wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
-                    if (OtherCriterias.PromptDefault)
+                    try
                     {
-                        txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
-                    }
-                    hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
-                    lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0) ? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
-                    btnNUmberOfCard.Enabled = OtherCriterias.DefaultCount > 0;
+                        hidplayer.Value = Convert.ToString(Session[STRUNIVID]);
+                        hdnPlayer.Value = Convert.ToString(PlayerId);
+                        #region Show Print Card PopUp
 
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('" + NOTIFICATION + "');", true);
-                    updPnlPrintCard.Update();
-                    #endregion
+                        ResetPopupPanel();
+                        wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                        if (OtherCriterias.PromptDefault)
+                        {
+                            txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
+                        }
+                        hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
+                        lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0) ? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
+                        btnNUmberOfCard.Enabled = OtherCriterias.DefaultCount > 0;
+
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('" + NOTIFICATION + "');", true);
+                        updPnlPrintCard.Update();
+                        #endregion
+                    }
+                    catch (Exception innerEx)
+                    {
+                        Response.Redirect(PLAYERDASHBOARD +
+                                           StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerID) + AMP_PLAYERID +
+                                           PlayerId, false);
+                        ErrorLoggerDAL.ErrorLog("btnEnrollPrint_Click_PrintBlock", ENROLLNEWPLAYER, innerEx.Message);
+
+                    }
                 }
             }
             catch (Exception ex)
@@ -1306,14 +1319,14 @@ namespace ATI.Loyalty.WebApp
                     PrindCard(Convert.ToInt32(txtNumberOfCard.Text));
 
                 }
-                //Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
-                //                             StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId) + "&PlayerId=" +
-                //                             PlayerId, true);
-            }
+            }         
             catch (Exception ex)
             {
                 btnNUmberOfCard.Enabled = true;
                 ErrorLoggerDAL.ErrorLog("btnNUmberOfCard_Click", ENROLLNEWPLAYER, ex.Message);
+                Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
+                                             StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerId) + "&PlayerId=" +
+                                             PlayerId, true);
             }
         }
 
