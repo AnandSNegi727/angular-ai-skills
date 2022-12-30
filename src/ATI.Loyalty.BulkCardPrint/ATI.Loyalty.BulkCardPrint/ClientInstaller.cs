@@ -6,7 +6,7 @@ using System.Configuration;
 using System.Configuration.Install;
 using System.Linq;
 
-namespace BulkCardPrintCardPrint
+namespace BulkCardPrint
 {
     [RunInstaller(true)]
     public partial class ClientInstaller : Installer

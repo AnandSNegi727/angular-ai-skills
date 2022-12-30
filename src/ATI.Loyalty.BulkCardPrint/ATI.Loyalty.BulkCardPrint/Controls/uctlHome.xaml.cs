@@ -1,9 +1,9 @@
-using BulkCardPrintCardPrint.Common;
+using BulkCardPrint.Common;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace BulkCardPrintCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHome.xaml

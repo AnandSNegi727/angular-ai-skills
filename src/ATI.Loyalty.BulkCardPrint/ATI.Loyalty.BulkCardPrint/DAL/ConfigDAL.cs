@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using BulkCardPrintCardPrint.Common;
+using BulkCardPrint.Common;
 using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Authentication;
 
-namespace BulkCardPrintCardPrint.DAL
+namespace BulkCardPrint.DAL
 {
     public class ConfigDAL
     {
@@ -177,7 +177,7 @@ namespace BulkCardPrintCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrintCardPrint.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrint.ConfigDAL", ex.Message);
             }
             return objInfo;
         }
@@ -252,7 +252,7 @@ namespace BulkCardPrintCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrintCardPrint.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrint.ConfigDAL", ex.Message);
             }
             return false;
         }

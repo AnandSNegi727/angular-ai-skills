@@ -1,4 +1,4 @@
-using BulkCardPrintCardPrint.Common;
+using BulkCardPrint.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace BulkCardPrintCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlMessageBox.xaml

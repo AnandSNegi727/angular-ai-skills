@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BulkCardPrintCardPrint.Enum
+namespace BulkCardPrint.Enum
 {
     public enum EncoderType
     {

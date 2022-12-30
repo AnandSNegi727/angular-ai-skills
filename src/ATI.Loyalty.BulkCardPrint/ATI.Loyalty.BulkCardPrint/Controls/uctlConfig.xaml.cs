@@ -1,13 +1,13 @@
-using BulkCardPrintCardPrint.Common;
-using BulkCardPrintCardPrint.DAL;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.Common;
+using BulkCardPrint.DAL;
+using BulkCardPrint.Entities;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Linq;
 
-namespace BulkCardPrintCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlConfig.xaml

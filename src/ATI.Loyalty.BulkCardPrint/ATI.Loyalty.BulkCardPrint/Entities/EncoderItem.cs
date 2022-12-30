@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BulkCardPrintCardPrint.Enum;
+using BulkCardPrint.Enum;
 
-namespace BulkCardPrintCardPrint.Entities
+namespace BulkCardPrint.Entities
 {
     public class EncoderItem
     {

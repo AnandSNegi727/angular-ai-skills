@@ -1,13 +1,13 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using BulkCardPrintCardPrint.Common;
-using BulkCardPrintCardPrint.DAL;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.Common;
+using BulkCardPrint.DAL;
+using BulkCardPrint.Entities;
 using Infragistics.Controls.Grids;
 using System.Collections.Generic;
 
-namespace BulkCardPrintCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHistorySearch.xaml

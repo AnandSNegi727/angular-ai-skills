@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BulkCardPrintCardPrint.SyncPlayer
+namespace BulkCardPrint.SyncPlayer
 {
     public class ATIAddressScrubber
     {

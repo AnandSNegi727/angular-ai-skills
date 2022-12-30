@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace BulkCardPrintCardPrint
+namespace BulkCardPrint
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

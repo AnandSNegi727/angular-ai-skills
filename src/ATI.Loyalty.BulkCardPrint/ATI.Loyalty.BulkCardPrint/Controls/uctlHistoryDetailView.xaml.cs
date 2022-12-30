@@ -9,14 +9,14 @@ using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.CardPrinter;
 using ATI.Loyalty.PrinterTemplate;
-using BulkCardPrintCardPrint.Common;
-using BulkCardPrintCardPrint.DAL;
-using BulkCardPrintCardPrint.Entities;
-using BulkCardPrintCardPrint.Enum;
+using BulkCardPrint.Common;
+using BulkCardPrint.DAL;
+using BulkCardPrint.Entities;
+using BulkCardPrint.Enum;
 using Infragistics.Controls.Grids;
 using Infragistics.Windows;
 
-namespace BulkCardPrintCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHistoryDetailView.xaml
@@ -289,7 +289,7 @@ namespace BulkCardPrintCardPrint.Controls
                         catch (Exception ex)
                         {
                             printResult = false;
-                            ErrorLoggerDAL.ErrorLog("_PrintBatch", "BulkCardPrintCardPrint.PrintViewModel", ex.Message);
+                            ErrorLoggerDAL.ErrorLog("_PrintBatch", "BulkCardPrint.PrintViewModel", ex.Message);
                             _batchErrorMessage = ex.Message;
                             App.PrintBatch.BatchStage = BatchStage.Error;
 
@@ -298,7 +298,7 @@ namespace BulkCardPrintCardPrint.Controls
                         if (!printResult)
                         {
                             _batchErrorMessage = "Error Printing Card";
-                            ErrorLoggerDAL.ErrorLog("_PrintBatch", "BulkCardPrintCardPrint.PrintViewModel", "Error Printing Card");
+                            ErrorLoggerDAL.ErrorLog("_PrintBatch", "BulkCardPrint.PrintViewModel", "Error Printing Card");
                             App.PrintBatch.BatchStage = BatchStage.Error;
 
                         }
@@ -311,7 +311,7 @@ namespace BulkCardPrintCardPrint.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("_PrintBatch", "BulkCardPrintCardPrint.History", ex.Message);
+                ErrorLoggerDAL.ErrorLog("_PrintBatch", "BulkCardPrint.History", ex.Message);
 
                 _batchErrorMessage = "Error Populating Print Template";
                 App.PrintBatch.BatchStage = BatchStage.Error;

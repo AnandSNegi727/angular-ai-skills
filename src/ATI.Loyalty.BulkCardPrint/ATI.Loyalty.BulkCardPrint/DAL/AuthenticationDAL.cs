@@ -3,15 +3,15 @@ using System.Configuration;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Authentication.Factory;
 using System.Data;
-using BulkCardPrintCardPrint.Common;
+using BulkCardPrint.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.Entities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Data;
 
-namespace BulkCardPrintCardPrint.DAL
+namespace BulkCardPrint.DAL
 {
     public class AuthenticationDAL
     {
@@ -114,7 +114,7 @@ namespace BulkCardPrintCardPrint.DAL
             catch (Exception ex)
             {
                 auth.Message = ex.Message;
-                ErrorLoggerDAL.ErrorLog("AuthorizeUser", "BulkCardPrintCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("AuthorizeUser", "BulkCardPrint.AuthenticationDAL", ex.Message);
                 authorized = false;
             }
 
@@ -133,7 +133,7 @@ namespace BulkCardPrintCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetUserLoginDetail", "BulkCardPrintCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetUserLoginDetail", "BulkCardPrint.AuthenticationDAL", ex.Message);
             }
 
             return userLogin;
@@ -159,7 +159,7 @@ namespace BulkCardPrintCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(ADGROUP_USERPROPERTY_ACCESS, "BulkCardPrintCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(ADGROUP_USERPROPERTY_ACCESS, "BulkCardPrint.AuthenticationDAL", ex.Message);
             }
 
             return DSProperty;

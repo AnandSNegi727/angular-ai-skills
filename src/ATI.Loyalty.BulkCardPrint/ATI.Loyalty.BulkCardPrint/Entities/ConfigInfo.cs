@@ -1,6 +1,6 @@
 using System;
 
-namespace BulkCardPrintCardPrint.Entities
+namespace BulkCardPrint.Entities
 {
     public class ConfigInfo
     {

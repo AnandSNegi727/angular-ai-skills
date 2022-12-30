@@ -5,10 +5,10 @@ using System.Data;
 using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using BulkCardPrintCardPrint.Common;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.Common;
+using BulkCardPrint.Entities;
 
-namespace BulkCardPrintCardPrint.DAL
+namespace BulkCardPrint.DAL
 {
     public static class StateDAL
     {
@@ -55,7 +55,7 @@ namespace BulkCardPrintCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrintCardPrint.StateDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrint.StateDAL", ex.Message);
                 return null;
             }
             return result;

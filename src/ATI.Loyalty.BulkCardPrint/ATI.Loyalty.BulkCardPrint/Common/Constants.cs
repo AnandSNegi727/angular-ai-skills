@@ -1,4 +1,4 @@
-namespace BulkCardPrintCardPrint.Common
+namespace BulkCardPrint.Common
 {
     public static class Constants
     {

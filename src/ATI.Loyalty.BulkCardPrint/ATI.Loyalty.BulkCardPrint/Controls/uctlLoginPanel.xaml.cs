@@ -4,15 +4,15 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Configuration;
-using BulkCardPrintCardPrint.DAL;
+using BulkCardPrint.DAL;
 using System.Data;
-using BulkCardPrintCardPrint.Common;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.Common;
+using BulkCardPrint.Entities;
 using System.Collections.Generic;
 using System.Net;
 using ATI.Loyalty.Common.Shared;
 
-namespace BulkCardPrintCardPrint.Controls
+namespace BulkCardPrint.Controls
 {
     /// <summary>
     /// Interaction logic for uctlLoginPanel.xaml
@@ -59,7 +59,7 @@ namespace BulkCardPrintCardPrint.Controls
         /// <summary>
         /// The utclloginpanel
         /// </summary>
-        private const string UTCLLOGINPANEL = "BulkCardPrintCardPrint.uctlLoginPanel";
+        private const string UTCLLOGINPANEL = "BulkCardPrint.uctlLoginPanel";
 
         /// <summary>
         /// Initializes a new instance of the <see cref="uctlLoginPanel"/> class.

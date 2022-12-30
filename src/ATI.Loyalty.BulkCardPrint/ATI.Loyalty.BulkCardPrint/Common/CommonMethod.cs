@@ -1,10 +1,10 @@
 using System;
 using System.Configuration;
 using ATI.Loyalty.Common.CardPrinter;
-using BulkCardPrintCardPrint.DAL;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.DAL;
+using BulkCardPrint.Entities;
 
-namespace BulkCardPrintCardPrint.Common
+namespace BulkCardPrint.Common
 {
     public class CommonMethod
     {

@@ -1,8 +1,8 @@
 using System;
-using BulkCardPrintCardPrint.Utility;
-using BulkCardPrintCardPrint.Enum;
+using BulkCardPrint.Utility;
+using BulkCardPrint.Enum;
 
-namespace BulkCardPrintCardPrint.Entities
+namespace BulkCardPrint.Entities
 {
     public class PrintBatch
     {

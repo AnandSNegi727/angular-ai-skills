@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
 
-namespace BulkCardPrintCardPrint.Utility
+namespace BulkCardPrint.Utility
 {
     //Adapted from Microsoft Prism BindableBase
 

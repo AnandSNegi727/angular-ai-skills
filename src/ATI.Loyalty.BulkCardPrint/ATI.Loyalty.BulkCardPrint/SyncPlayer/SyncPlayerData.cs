@@ -19,11 +19,11 @@ using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
-using BulkCardPrintCardPrint.DAL;
-using BulkCardPrintCardPrint.Entities;
+using BulkCardPrint.DAL;
+using BulkCardPrint.Entities;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
-namespace BulkCardPrintCardPrint.SyncPlayer
+namespace BulkCardPrint.SyncPlayer
 {
     public class SyncPlayerData
     {

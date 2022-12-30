@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using BulkCardPrintCardPrint.DAL;
+using BulkCardPrint.DAL;
 using System.Windows.Input;
-using BulkCardPrintCardPrint.Controls;
+using BulkCardPrint.Controls;
 
-namespace BulkCardPrintCardPrint.Common
+namespace BulkCardPrint.Common
 {
     public class ControlRedirect
     {
@@ -38,7 +38,7 @@ namespace BulkCardPrintCardPrint.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Redirect(DependencyObject,String)", "BulkCardPrintCardPrint.MergeUtlity", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Redirect(DependencyObject,String)", "BulkCardPrint.MergeUtlity", ex.Message);
             }
         }
 
@@ -62,7 +62,7 @@ namespace BulkCardPrintCardPrint.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Redirect(String)", "BulkCardPrintCardPrint.MergeUtlity", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Redirect(String)", "BulkCardPrint.MergeUtlity", ex.Message);
             }
         }
 
@@ -83,7 +83,7 @@ namespace BulkCardPrintCardPrint.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Redirect(String)", "BulkCardPrintCardPrint.MergeUtlity", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Redirect(String)", "BulkCardPrint.MergeUtlity", ex.Message);
             }
         }
 
@@ -109,7 +109,7 @@ namespace BulkCardPrintCardPrint.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Redirect(String)", "BulkCardPrintCardPrint.MergeUtlity", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Redirect(String)", "BulkCardPrint.MergeUtlity", ex.Message);
             }
         }
 
