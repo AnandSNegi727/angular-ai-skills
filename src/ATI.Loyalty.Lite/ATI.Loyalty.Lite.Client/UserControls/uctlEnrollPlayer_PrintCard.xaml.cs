@@ -1,24 +1,19 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using System.Windows.Threading;
-using ATI.Loyalty.Lite.Client.Utilities;
-using System.Configuration;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -61,6 +56,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 UIHelper.RemoveComponent(this.Parent);
+                NavigateToDashboard();
             }
             catch (Exception ex)
             {
@@ -150,23 +146,26 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
                 this.Visibility = Visibility.Hidden;
-                var info = new PlayerInfo();
-                info.UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId.Trim();
-                var searchPlayer = _clientManager.searchPlayer(info);
-                ClientManager.objPlayerSearch = searchPlayer[0];
-                if (searchPlayer != null && searchPlayer.Count > 0)
-                {
-                    ClientManager.EnrollmentPlayerSearch = "enroll";
-                    var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
-                    home.DashBoardLoading(searchPlayer[0]);
-                }
+                NavigateToDashboard();
             }
             catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in btnPrint_MouseLeftButtonUp UctlPrintPlayerCard: " + ex.Message);
             }
         }
-
+        private void NavigateToDashboard()
+        {
+            var info = new PlayerInfo();
+            info.UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId.Trim();
+            var searchPlayer = _clientManager.searchPlayer(info);
+            ClientManager.objPlayerSearch = searchPlayer[0];
+            if (searchPlayer != null && searchPlayer.Count > 0)
+            {
+                ClientManager.EnrollmentPlayerSearch = "enroll";
+                var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                home.DashBoardLoading(searchPlayer[0]);
+            }
+        }
         public static FrameworkElement GetDescendantFromName(DependencyObject parent, string name)
         {
             int count = VisualTreeHelper.GetChildrenCount(parent);
