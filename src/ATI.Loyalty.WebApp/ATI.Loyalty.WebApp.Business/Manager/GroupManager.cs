@@ -1,8 +1,8 @@
 using BUSINESS.Interfaces;
-using Entity;
 using ATI.Loyalty.WebApp.Entity;
 using System.Collections.Generic;
 using System.Data;
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Business
 {    
@@ -189,7 +189,18 @@ namespace ATI.Loyalty.WebApp.Business
         public DataSet GetPlayerListByGroup(long GroupID)
         {
             return GroupDAL.GetPlayerListByGroup(GroupID);
-        } 
+        }
+
+        /// <summary>
+        /// Determines whether [is player valid] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerId">The player identifier.</param>
+        /// <param name="UniversalPlayerId">The universal player identifier.</param>
+        /// <returns></returns>
+        public PlayerValid IsPlayerValid(long? PlayerId, string UniversalPlayerId)
+        {
+            return _groupDAL.usp_playerValid_sel(PlayerId, UniversalPlayerId);
+        }
         #endregion
     }
 }

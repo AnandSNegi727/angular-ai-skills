@@ -305,18 +305,19 @@ namespace ATI.Loyalty.WebApp.Business
         public static long InsertGroupPlayer(Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
         {
             long saved;
+            int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try
                 {
-                    using (TransactionScope scope = new TransactionScope())
+                    using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, TimeSpan.FromSeconds(timeout)))
                     {
                         using (var bulkCopy = new SqlBulkCopy(strConnectionString, SqlBulkCopyOptions.FireTriggers))
                         {
                             bulkCopy.BatchSize = lstPlayer.Count;
                             bulkCopy.DestinationTableName = "UC_PL_GROUP";
-
+                            bulkCopy.BulkCopyTimeout = timeout;
                             var table = new DataTable();
                             var props =
                                 typeof(PlayerGroupUpload).GetProperties().Where(x => x.Name != "ID").ToList();
@@ -557,6 +558,76 @@ namespace ATI.Loyalty.WebApp.Business
                 ErrorLoggerDAL.ErrorLog("GetPlayerListByGroup", "PlayerGroupDAL", ex.Message);
             }
             return ds;
+        }
+
+        public PlayerValid usp_playerValid_sel(long? PlayerId, string UniversalPlayerId)
+        {
+            PlayerValid playerValid = new PlayerValid();
+            try
+            {
+                var objReturn = new PlayerGroup();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database database = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                using (DbCommand dbCommand = database.GetStoredProcCommand("dbo.usp_PlayerValid_sel"))
+                {
+                    SqlParameter parameter = new SqlParameter("@PlayerID", SqlDbType.BigInt, 250)
+                    {
+                        Direction = ParameterDirection.InputOutput,
+                        Value = PlayerId
+                    };
+                    dbCommand.Parameters.Add(parameter);
+                    SqlParameter parameterUniversalId = new SqlParameter("@UniversalPlayerID", SqlDbType.VarChar, 12)
+                    {
+                        Direction = ParameterDirection.InputOutput
+                    };
+                    if(!string.IsNullOrEmpty(UniversalPlayerId))
+                        parameterUniversalId.Value = UniversalPlayerId;
+
+                    dbCommand.Parameters.Add(parameterUniversalId);
+                    database.AddOutParameter(dbCommand, "@DAP", DbType.Boolean, 1);
+                    database.AddOutParameter(dbCommand, "@Deceased", DbType.Boolean, 1);
+                    database.AddOutParameter(dbCommand, "@Merged", DbType.Boolean, 1);
+                    database.AddOutParameter(dbCommand, "@Archived", DbType.Boolean, 1);
+                    database.ExecuteNonQuery(dbCommand);
+
+                    if (!(dbCommand.Parameters["@PlayerID"].Value is DBNull))
+                    {
+                        playerValid.PlayerId = Convert.ToInt64(dbCommand.Parameters["@PlayerID"].Value);
+                    }
+
+                    if (!(dbCommand.Parameters["@UniversalPlayerID"].Value is DBNull))
+                    {
+                        playerValid.UniversalPlayerId = Convert.ToString(dbCommand.Parameters["@UniversalPlayerID"].Value);
+                    }
+
+                    if (!(dbCommand.Parameters["@DAP"].Value is DBNull))
+                    {
+                        playerValid.Dap = Convert.ToBoolean(dbCommand.Parameters["@DAP"].Value);
+                    }
+
+                    if (!(dbCommand.Parameters["@Deceased"].Value is DBNull))
+                    {
+                        playerValid.Deceased = Convert.ToBoolean(dbCommand.Parameters["@Deceased"].Value);
+                    }
+
+                    if (!(dbCommand.Parameters["@Merged"].Value is DBNull))
+                    {
+                        playerValid.Merged = Convert.ToBoolean(dbCommand.Parameters["@Merged"].Value);
+                    }
+
+                    if (!(dbCommand.Parameters["@Archived"].Value is DBNull))
+                    {
+                        playerValid.Archived = Convert.ToBoolean(dbCommand.Parameters["@Archived"].Value);
+                    }
+                }
+                return playerValid;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("usp_playerValid_sel", "PlayerGroupDAL", ex.ToString());
+                throw;
+            }
+            
         }
     }
 }
