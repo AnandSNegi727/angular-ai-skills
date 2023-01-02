@@ -1,7 +1,7 @@
 using System;
-using BatchEnrollCardPrint.Utility;
+using BulkCardPrint.Utility;
 
-namespace BatchEnrollCardPrint.Entities
+namespace BulkCardPrint.Entities
 {
     public class SearchBatch : BindableBase
     {

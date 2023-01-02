@@ -1,4 +1,4 @@
-namespace BatchEnrollCardPrint.Entities
+namespace BulkCardPrint.Entities
 {
     public class Property
     {

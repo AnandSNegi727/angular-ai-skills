@@ -6,7 +6,7 @@ using System.Configuration;
 using System.Configuration.Install;
 using System.Linq;
 
-namespace BatchEnrollCardPrint
+namespace BulkCardPrint
 {
     [RunInstaller(true)]
     public partial class ClientInstaller : Installer
@@ -32,7 +32,7 @@ namespace BatchEnrollCardPrint
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
 
                 //Replace Connection String
-                var conn = config.ConnectionStrings.ConnectionStrings["HALoCoreDB"];
+                var conn = config.ConnectionStrings.ConnectionStrings["LoyaltyDB"];
                 conn.ConnectionString = connString;
 
                 var connPennDB = config.ConnectionStrings.ConnectionStrings["PennDB"];
