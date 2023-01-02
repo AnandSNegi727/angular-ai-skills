@@ -552,10 +552,8 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                //long PlayerID = 0;
                 Session["UploadFailedUniversalIds"] = "";
                 Session["PlayerExistsUniversalIds"] = "";
-                //var objDictionary = InvitedPlayers;
                 ConcurrentDictionary<string, PlayerGroupUpload> objDictionary = new ConcurrentDictionary<string, PlayerGroupUpload>(InvitedPlayers);
                 ConcurrentBag<string> failedUniversalIds = new ConcurrentBag<string>();
                 ConcurrentBag<string> duplicateUniversalIds = new ConcurrentBag<string>();
