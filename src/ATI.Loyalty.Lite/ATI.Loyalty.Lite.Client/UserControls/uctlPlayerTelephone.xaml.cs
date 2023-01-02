@@ -178,7 +178,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             sb.Append(string.Format("{0}", ",Telephone Number too short"));
                         }
-                        else if (txtTelephoneNumber.Text.Length > 13)
+                        else if (txtTelephoneNumber.Text.Length > 14)
                         {
                             sb.Append(string.Format("{0}", ",Telephone Number too long"));
                         }
