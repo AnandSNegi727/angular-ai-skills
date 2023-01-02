@@ -1,10 +1,8 @@
 using System;
-using System.Linq;
-using System.Windows.Threading;
-using BulkCardPrint.Common;
 using System.Windows;
 using System.Windows.Controls;
 using BulkCardPrint.DAL;
+using System.Reflection;
 
 namespace BulkCardPrint.Controls
 {
@@ -13,11 +11,6 @@ namespace BulkCardPrint.Controls
     /// </summary>
     public partial class uctlHeader : UserControl
     {
-        //readonly HistorySideBar _hSideBar = new HistorySideBar();
-        //readonly DispatcherTimer _timer = new DispatcherTimer();
-        //double _originPoint = 0;
-        //double _finalPoint = 0;
-
         public uctlHeader()
         {
             InitializeComponent();
@@ -46,7 +39,7 @@ namespace BulkCardPrint.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Window_MouseDown", "BulkCardPrint.MainWindow", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }      
     }

@@ -6,6 +6,7 @@ using BulkCardPrint.Common;
 using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Authentication;
+using System.Reflection;
 
 namespace BulkCardPrint.DAL
 {
@@ -35,7 +36,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "GetConfigValue.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "GetConfigValue.ConfigDAL", ex.Message);
             }
             return configValue;
         }
@@ -63,7 +64,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "GetConfigValue.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "GetConfigValue.ConfigDAL", ex.Message);
             }
             return isSpyderEnabled;
         }
@@ -177,7 +178,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrint.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.ConfigDAL", ex.Message);
             }
             return objInfo;
         }
@@ -252,7 +253,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrint.ConfigDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.ConfigDAL", ex.Message);
             }
             return false;
         }
@@ -286,7 +287,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetOtherCriteria", "DuplicateCriteriaDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "DuplicateCriteriaDAL", ex.Message);
             }
             return otherCriteria;
         }
@@ -314,7 +315,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlyerOffersByMasterOfferId", "ManageCampaignDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "ManageCampaignDAL", ex.Message);
             }
             return enrollmentExceptionlst;
         }

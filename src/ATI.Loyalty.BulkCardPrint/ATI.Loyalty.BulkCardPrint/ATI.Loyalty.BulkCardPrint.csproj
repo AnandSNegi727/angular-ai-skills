@@ -343,9 +343,6 @@
     <Compile Include="Entities\PrinterInfo.cs" />
     <Compile Include="Entities\Property.cs" />
     <Compile Include="Enum\EncoderType.cs" />
-    <Compile Include="SyncPlayer\ATIAddressScrubber.cs" />
-    <Compile Include="SyncPlayer\BallyAddressScrubber.cs" />
-    <Compile Include="SyncPlayer\SyncPlayerData.cs" />
     <Compile Include="Utility\BindableBase.cs" />
     <Compile Include="Utility\PropertySupport.cs" />
     <Compile Include="Utility\RelayCommand.cs" />

@@ -107,7 +107,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("RequestCustomerEnroll", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
                 response = null;
             }
             return response;
@@ -127,7 +127,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CardBatchDAL", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
             }
             return borrowProperty;
         }
@@ -154,7 +154,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerHex", "BulkCardPrint.UpdatePlayerHex", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.UpdatePlayerHex", ex.Message);
             }
         }
 
@@ -180,7 +180,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerEnrollmentPropertyId", "BulkCardPrint.CardBatchDAL", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.ToString());
             }
         }
 
@@ -208,7 +208,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetCardPrintTemplates", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
                 return null;
             }
 
@@ -252,7 +252,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatchRun", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -278,7 +278,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdateCardBatchRunStatus", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -317,7 +317,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatch", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -344,7 +344,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdateCardBatch", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -424,7 +424,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatchRun", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
             }
             return objReturnList;
         }
@@ -455,7 +455,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CreateCardBatch", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
                 return false;
             }
 
@@ -504,7 +504,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ListCardsPrintedForBatch", "BulkCardPrint.CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.CardBatchDAL", ex.Message);
             }
             return objReturnList;
         }
@@ -551,7 +551,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("getPlayerInfo", "Print", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint", ex.Message);
             }
 
             return lstObjPlayerInfo;
@@ -586,7 +586,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ReadPlayerInfo", "Print", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ReadPlayerInfo", "BulkCardPrint", ex.Message);
             }
             return lstPlayerInfo;
         }
@@ -604,7 +604,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("getEnrollmentType", "Print", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint", ex.Message);
             }
 
             return enrollmentTypeId;
@@ -639,7 +639,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("InsertAddress", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
             return addressId;
         }
@@ -661,7 +661,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetAddressTypeList", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
             return addressTypeId;
         }
@@ -724,7 +724,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayerAddress", "CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "CardBatchDAL", ex.Message);
             }
 
             return lstObjPlayerAddressInfo;
@@ -765,7 +765,7 @@ namespace BulkCardPrint.DAL
                 }
                 catch (Exception ex)
                 {
-                    ErrorLoggerDAL.ErrorLog("GetPlayerTier", "CardBatchDAL", ex.Message);
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "CardBatchDAL", ex.Message);
                 }
                 ds = GetTier(tierId);
 
@@ -800,7 +800,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetLowestTier", "CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "CardBatchDAL", ex.Message);
             }
             return ds;
         }
@@ -829,7 +829,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPropertyEnrollmentConfigDetail", "CardBatchDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "CardBatchDAL", ex.Message);
             }
 
             return ds;

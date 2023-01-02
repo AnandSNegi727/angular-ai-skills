@@ -6,6 +6,7 @@ using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using BulkCardPrint.Common;
 using BulkCardPrint.Entities;
+using System.Reflection;
 
 namespace BulkCardPrint.DAL
 {
@@ -44,7 +45,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Get", "BulkCardPrint.PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.PropertyDAL", ex.Message);
                 return null;
             }
             return result;

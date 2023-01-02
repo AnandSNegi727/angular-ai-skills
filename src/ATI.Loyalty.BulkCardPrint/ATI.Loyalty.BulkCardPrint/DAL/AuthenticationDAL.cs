@@ -10,6 +10,7 @@ using BulkCardPrint.Entities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Data;
+using System.Reflection;
 
 namespace BulkCardPrint.DAL
 {
@@ -114,7 +115,7 @@ namespace BulkCardPrint.DAL
             catch (Exception ex)
             {
                 auth.Message = ex.Message;
-                ErrorLoggerDAL.ErrorLog("AuthorizeUser", "BulkCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.AuthenticationDAL", ex.Message);
                 authorized = false;
             }
 
@@ -133,7 +134,7 @@ namespace BulkCardPrint.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetUserLoginDetail", "BulkCardPrint.AuthenticationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "BulkCardPrint.AuthenticationDAL", ex.Message);
             }
 
             return userLogin;
