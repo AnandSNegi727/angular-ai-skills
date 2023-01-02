@@ -307,14 +307,25 @@
                                                         <asp:Label runat="server" ID="lblTransType" ToolTip='<%# DataBinder.Eval(Container.DataItem, "TransactionType").ToString() ==  DataBinder.Eval(Container.DataItem, "Status").ToString() ? "N/A" : DataBinder.Eval(Container.DataItem, "Status").ToString()%>'>
                                     <%# DataBinder.Eval(Container.DataItem, "TransactionType").ToString() ==  DataBinder.Eval(Container.DataItem, "Status").ToString() ? "N/A" : DataBinder.Eval(Container.DataItem, "Status").ToString().Length > 10 ? DataBinder.Eval(Container.DataItem, "Status").ToString().Substring(0,10) + "..." : DataBinder.Eval(Container.DataItem, "Status").ToString()%>
                                                         </asp:Label>
-
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>                                                
+                                                <asp:TemplateField HeaderStyle-Width="10%">
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                               <%= Localize("COMP_VALUE_HEADER") %>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>
+                                                        <asp:Label runat="server" ID="lblActualCompValue"></asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField HeaderStyle-Width="10%">
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
-                                                                <%= Localize("COMP_AMOUNT") %>
+                                                                <%= Localize("BUCKET_AMOUNT") %>
                                                             </div>
                                                         </div>
                                                     </HeaderTemplate>
@@ -327,6 +338,9 @@
 
                                                         <asp:HiddenField runat="server" ID="hdnDataPrecision"
                                                             Value='<%# DataBinder.Eval(Container.DataItem, "DataPrecision").ToString() != null ? DataBinder.Eval(Container.DataItem, "DataPrecision").ToString(): "0" %>'></asp:HiddenField>
+
+                                                        <asp:HiddenField runat="server" ID="hdnInterfaceName"
+                                                            Value='<%# DataBinder.Eval(Container.DataItem, "InterfaceName").ToString() != null ? DataBinder.Eval(Container.DataItem, "InterfaceName").ToString(): string.Empty %>'></asp:HiddenField>
 
                                                         <asp:Label runat="server" ID="lblCompValue" ToolTip='<%# Convert.ToDecimal(DataBinder.Eval(Container.DataItem, "CompAmount")) >= 0 ? (DataBinder.Eval(Container.DataItem, "CurrencySymbol") != null ? DataBinder.Eval(Container.DataItem, "CurrencySymbol").ToString() : string.Empty) +  DataBinder.Eval(Container.DataItem, "CompAmount").ToString() : "(" +(DataBinder.Eval(Container.DataItem, "CurrencySymbol") != null ? DataBinder.Eval(Container.DataItem, "CurrencySymbol").ToString() : string.Empty) + (Convert.ToDecimal(DataBinder.Eval(Container.DataItem, "CompAmount"))*-1).ToString() + ")" %>'>
                                     <%# Convert.ToDecimal(DataBinder.Eval(Container.DataItem, "CompAmount")) >= 0 ? (DataBinder.Eval(Container.DataItem, "CurrencySymbol") != null ? DataBinder.Eval(Container.DataItem, "CurrencySymbol").ToString() : string.Empty) + (DataBinder.Eval(Container.DataItem, "CompAmount").ToString().Length > 10 ? DataBinder.Eval(Container.DataItem, "CompAmount").ToString().Substring(0,10) + "..." : DataBinder.Eval(Container.DataItem, "CompAmount").ToString()) : "(" +(DataBinder.Eval(Container.DataItem, "CurrencySymbol") != null ? DataBinder.Eval(Container.DataItem, "CurrencySymbol").ToString() : string.Empty) + ((Convert.ToDecimal(DataBinder.Eval(Container.DataItem, "CompAmount"))* -1).ToString().Length > 10 ? (Convert.ToDecimal(DataBinder.Eval(Container.DataItem, "CompAmount"))*-1).ToString().Substring(0,10) + "..." : (Convert.ToDecimal(DataBinder.Eval(Container.DataItem, "CompAmount"))*-1).ToString()) + ")" %>
@@ -713,7 +727,12 @@
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblIssuedAmount" runat="server" Text="<%$Resources:ISSUED_AMOUNT %>"></asp:Label>
-                                                        <asp:TextBox ID="txtIssuedAmount" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                         <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualIssuedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div>
+                                                            <asp:TextBox ID="txtIssuedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                        </div> 
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 text-left">
@@ -734,7 +753,12 @@
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblRedeemedAmount" runat="server" Text="<%$Resources:REDEEMED_AMOUNT %>"></asp:Label>
-                                                        <asp:TextBox ID="txtRedeemedAmount" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                         <div class="input-group mb-3">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualRedeemedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div> 
+                                                            <asp:TextBox ID="txtRedeemedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                        </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 text-left">
@@ -755,7 +779,12 @@
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblCompRemaining" runat="server" Text="<%$Resources:COMP_REMAINING %>"></asp:Label>
-                                                        <asp:TextBox ID="txtCompRemaining" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                        <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualCompRemaining" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div>
+                                                            <asp:TextBox ID="txtCompRemaining" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                        </div> 
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 text-left">
@@ -782,7 +811,13 @@
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblCostToPlayer" runat="server" Text="<%$Resources:COST_TO_PLAYER %>"></asp:Label>
-                                                        <asp:TextBox ID="txtCostToPlayer" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                        <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualCostToPlayer" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div>
+                                                            <asp:TextBox ID="txtCostToPlayer" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                        </div> 
+
                                                     </div>
                                                 </div>
                                             </div>
@@ -876,10 +911,17 @@
                                                                 <%=Localize("LBL_COST_TO_PLAYER") %>
                                                             </td>
                                                             <td>
-                                                                <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm" Enabled="false"></asp:TextBox>
+                                                                
+                                                                <div class="input-group">
+                                                                    <div class="input-group-prepend">
+                                                                        <asp:Label ID="lblActualIssueCompValue" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                                    </div>
+                                                                    <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
+                                                                </div> 
                                                                 <input type="hidden" id="hdnCurSymbol" runat="server" />
                                                                 <input type="hidden" id="hdnDataPrecision" runat="server" />
-                                                                <input type="hidden" id="hdnCompValue" runat="server" />
+                                                                <input type="hidden" id="hdnCompValue" runat="server" />                                                                
+                                                                <input type="hidden" id="hdnInterfaceName" runat="server" />
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -887,8 +929,14 @@
                                                                 <%=Localize("LBL_AMOUNT_TO_REDEEM") %>
                                                             </td>
                                                             <td style="padding-top: 20px;">
-                                                                <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" 
-                                                                    onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);"></asp:TextBox>
+                                                                <div class="input-group">
+                                                                    <div class="input-group-prepend">
+                                                                        <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                                    </div>
+                                                                    <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" 
+                                                                    onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" AutoPostBack="true" OnTextChanged="txtAmounttoRedeem_TextChanged"></asp:TextBox>
+                                                                </div> 
+
                                                             </td>
                                                         </tr>
                                                     </table>
