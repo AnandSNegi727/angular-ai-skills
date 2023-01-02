@@ -19,6 +19,9 @@ using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Common;
+using System.Collections.Concurrent;
+using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -549,92 +552,102 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                long PlayerID = 0;
+                //long PlayerID = 0;
                 Session["UploadFailedUniversalIds"] = "";
                 Session["PlayerExistsUniversalIds"] = "";
-                var objDictionary = InvitedPlayers;
+                //var objDictionary = InvitedPlayers;
+                ConcurrentDictionary<string, PlayerGroupUpload> objDictionary = new ConcurrentDictionary<string, PlayerGroupUpload>(InvitedPlayers);
+                ConcurrentBag<string> failedUniversalIds = new ConcurrentBag<string>();
+                ConcurrentBag<string> duplicateUniversalIds = new ConcurrentBag<string>();
+
                 if (!fuAddAccessList.HasFile)
                 {
                     ShowMessage(false, "Please Select A CSV File");                    
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                     return;
                 }
-
+                LoggingManager.WriteInfo("Upload Player Started");
                 if (fuAddAccessList.HasFile && fuAddAccessList.FileName.EndsWith("csv"))
                 {
                     string filePath = "~/Uploads/" + fuAddAccessList.FileName;
                     string path = Server.MapPath(filePath);
                     fuAddAccessList.SaveAs(path);
                     string[] FileLines = File.ReadAllLines(path);
+                    
                     if (objDictionary == null)
                     {
-                        objDictionary = new Dictionary<string, PlayerGroupUpload>();
+                        objDictionary = new ConcurrentDictionary<string, PlayerGroupUpload>();
                     }
-                    foreach (var line in FileLines)
-                    {
-                        bool _Dap = false, _Deceased = false, _MergeVictim = false, Archived = false; ;
-                        var columns = line.Split(',');
-                        string universalId = Convert.ToString(columns[0].Trim());
-                        PlayerID = _objManager.GetPlayerId(universalId.Trim());
-                        if (PlayerID != 0)
+                    else
+                    {                      
+                        Parallel.ForEach(FileLines, line =>
                         {
-                            bool playerExists = _objManager.IsPlayerExists(new PlayerGroup { PlayerId = PlayerID, GroupId = Convert.ToInt64(hidID.Value) });
-                            if (!playerExists)
+                            bool _Dap = false;
+                            var columns = line.Split(',');
+                            string universalId = Convert.ToString(columns[0].Trim());
+                            long PlayerID = _objManager.GetPlayerId(universalId.Trim());
+                            if (PlayerID != 0)
                             {
-                                //Commented Archival code in 2.0
-                                //PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
-                                //DataTable dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(PlayerID);
-                                //if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
-                                //{
-                                //    Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
-                                //}
-                                PlayerRestriction manageGroupRestricted = new PlayerRestriction();
-                                if (Session[DEFAULT_PROP] != null)
+                                bool playerExists = _objManager.IsPlayerExists(new PlayerGroup { PlayerId = PlayerID, GroupId = Convert.ToInt64(hidID.Value) });
+                                if (!playerExists)
                                 {
-                                    _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
-                                    manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, PlayerID, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
-                                }
-                                _Dap = manageGroupRestricted.IsRestricted;
-                                _Deceased = _objPlayerManager.PlayerDeceased(PlayerID);
-                                _MergeVictim = _objMergeAccountInquiryManager.IsPlayerMergeVictim(PlayerID);
-                                
-                                
-                                if (!_Dap && !_Deceased && !_MergeVictim && !Archived)
-                                {
-                                    if (!objDictionary.ContainsKey(universalId.Trim()))
+                                    
+                                    var validResult = _objManager.IsPlayerValid(PlayerID, universalId.Trim());
+
+                                    PlayerRestriction manageGroupRestricted = new PlayerRestriction();
+                                    if (Session[DEFAULT_PROP] != null)
                                     {
-                                        objDictionary.Add(universalId.Trim(), new PlayerGroupUpload
+                                        _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
+                                        _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
+                                        manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, PlayerID, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
+                                    }
+                                    _Dap = manageGroupRestricted.IsRestricted;
+                                   
+                                    if (!_Dap && !validResult.Deceased && !validResult.Merged && !validResult.Archived)
+                                    {
+                                        if (!objDictionary.ContainsKey(universalId.Trim()))
                                         {
-                                            PlayerID = PlayerID,
-                                            GroupID = Convert.ToInt64(hidID.Value),
-                                            AddedDate = DateTime.Now,
-                                            Active = true,
-                                            CreatedBy = _objSessionInfo.LoginName,
-                                            CreatedDate = DateTime.Now
-                                        });
+                                            objDictionary.TryAdd(universalId.Trim(), new PlayerGroupUpload
+                                            {
+                                                PlayerID = PlayerID,
+                                                GroupID = Convert.ToInt64(hidID.Value),
+                                                AddedDate = DateTime.Now,
+                                                Active = true,
+                                                CreatedBy = _objSessionInfo.LoginName,
+                                                CreatedDate = DateTime.Now
+                                            });
+                                        }
+                                    }
+                                    else
+                                    {
+                                        failedUniversalIds.Add(universalId);
                                     }
                                 }
                                 else
                                 {
-                                    Session["UploadFailedUniversalIds"] = Session["UploadFailedUniversalIds"] + ", " + universalId.Trim();
+                                    duplicateUniversalIds.Add(universalId);
                                 }
                             }
-                            else
-                            {
-                                Session["PlayerExistsUniversalIds"] = Session["PlayerExistsUniversalIds"] + ", " + universalId.Trim();
-                            }
-                        }
+                        });
                     }
+                    LoggingManager.WriteInfo("Upload Player Validation Ended");
+                    Session["UploadFailedUniversalIds"] = string.Join(",", failedUniversalIds);
+                    Session["PlayerExistsUniversalIds"] = string.Join(",", duplicateUniversalIds);
 
+                    LoggingManager.WriteInfo($"Total Invalid playerIds: {failedUniversalIds?.Count} Duplicate PlayerIds: {duplicateUniversalIds?.Count}");
+
+                    Dictionary<string, PlayerGroupUpload> universalIdPlayerGrup = new Dictionary<string, PlayerGroupUpload>();
+                    universalIdPlayerGrup = objDictionary.ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
                     if (objDictionary.Any())
                     {
                         long id = 1;
                         if (Convert.ToInt64(hidID.Value) > 0)
-                            id = _objManager.InsertGroupPlayer(objDictionary, _objSessionInfo.LoginName);
+                        {
+                            id = _objManager.InsertGroupPlayer(universalIdPlayerGrup, _objSessionInfo.LoginName);
+                        }
                         else
                         {
-                            InvitedPlayers = objDictionary;
+                            InvitedPlayers = universalIdPlayerGrup;
                         }
                         if (id == 0)
                         {
@@ -645,7 +658,7 @@ namespace ATI.Loyalty.WebApp
                         else
                         {
                             #region Ivalidate Cache
-                            InvalidateCache(objDictionary);
+                            InvalidateCache(universalIdPlayerGrup);
                             #endregion
                             if (Convert.ToString(Session["UploadFailedUniversalIds"]) != "" || Convert.ToString(Session["PlayerExistsUniversalIds"]) != "")
                             {
@@ -689,6 +702,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     ShowMessage(false, "Unsupported File Type");                   
                 }
+                LoggingManager.WriteInfo("Upload Player Finished");
             }
             catch (Exception ex)
             {
@@ -751,18 +765,10 @@ namespace ATI.Loyalty.WebApp
                             manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, playerId, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                         }
                         dap = manageGroupRestricted.IsRestricted;
-                        bool deceased = _objPlayerManager.PlayerDeceased(playerId);
-                        bool mergeVictim = _objMergeAccountInquiryManager.IsPlayerMergeVictim(playerId);
-                        bool Archived = false;
-                        //Commented Archival code in 2.0
-                        //PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
-                        //DataTable dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(playerId);
-                        //if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
-                        //{
-                        //    Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
-                        //}
 
-                        if (!dap && !deceased && !mergeVictim && !Archived)
+                        var validResult = _objManager.IsPlayerValid(playerId, txtPlayerId.Text.Trim());
+
+                        if (!dap && !validResult.Deceased && !validResult.Merged && !validResult.Archived)
                         {
                             var objDictionary = new Dictionary<string, PlayerGroupUpload>();
                             if (Convert.ToInt64(hidID.Value) <= 0 && !InvitedPlayers.ContainsKey(txtPlayerId.Text.Trim()))
