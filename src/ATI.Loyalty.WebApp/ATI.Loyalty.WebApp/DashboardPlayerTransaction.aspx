@@ -753,7 +753,7 @@
                                                 <div class="col-md-4 col-sm-4 text-left">
                                                     <div class="form-group">
                                                         <asp:Label ID="lblRedeemedAmount" runat="server" Text="<%$Resources:REDEEMED_AMOUNT %>"></asp:Label>
-                                                         <div class="input-group mb-3">
+                                                         <div class="input-group">
                                                             <div class="input-group-prepend">
                                                                 <asp:Label ID="lblActualRedeemedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                             </div> 

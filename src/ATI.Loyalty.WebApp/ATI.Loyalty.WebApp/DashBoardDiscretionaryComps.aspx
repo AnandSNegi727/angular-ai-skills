@@ -186,7 +186,7 @@
                             </div>
                             <div class="row">
                                 <div class="col GoLeft">
-                                    <uc1:uc_CustomGridview ID="DCompGridView" runat="server" OnSelectedIndexChanged="DCompGridView_OnSelectedIndexChanged" OnPageIndexChanged="DCompGridView_OnPageIndexChanged" OnRowDataBound="DCompGridView_OnRowDataBound" OnPositiveClicking="DCompGridView_RedeemClicking" OnNegetiveClicking="DCompGridView_VoidClicking" PositiveActionVisible="true" NegativeActionVisible="true" ActionVisible="false" />
+                                    <uc1:uc_CustomGridview ID="DCompGridView" runat="server" OnSelectedIndexChanged="DCompGridView_OnSelectedIndexChanged" OnPageIndexChanged="DCompGridView_OnPageIndexChanged" OnRowDataBound="DCompGridView_OnRowDataBound" OnPositiveClicking="DCompGridView_RedeemClicking" OnNegetiveClicking="DCompGridView_VoidClicking" PositiveActionVisible="true" NegativeActionVisible="true" ActionVisible="false" CheckBoxVisible="false"/>
                                     <asp:HiddenField ID="hdnTransID" runat="server" />
                                     <asp:HiddenField ID="hdnCompAmount" runat="server" />
                                     <asp:HiddenField ID="hdnDataPrecision" runat="server" />
@@ -256,7 +256,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblIssuedAmount" runat="server" Text="<%$Resources:ISSUED_AMOUNT %>"></asp:Label>
-                                                <asp:TextBox ID="txtIssuedAmount" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualIssuedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtIssuedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div> 
                                             </div>
                                         </div>
                                         <div class="col-md-4 col-sm-4 text-left">
@@ -277,7 +282,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblRedeemedAmount" runat="server" Text="<%$Resources:REDEEMED_AMOUNT %>"></asp:Label>
-                                                <asp:TextBox ID="txtRedeemedAmount" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualRedeemedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div> 
+                                                    <asp:TextBox ID="txtRedeemedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="col-md-4 col-sm-4 text-left">
@@ -298,7 +308,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblCompRemaining" runat="server" Text="<%$Resources:COMP_REMAINING %>"></asp:Label>
-                                                <asp:TextBox ID="txtCompRemaining" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualCompRemaining" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtCompRemaining" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div> 
                                             </div>
                                         </div>
                                         <div class="col-md-4 col-sm-4 text-left">
@@ -325,7 +340,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblCostToPlayer" runat="server" Text="<%$Resources:COST_TO_PLAYER %>"></asp:Label>
-                                                <asp:TextBox ID="txtCostToPlayer" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualCostToPlayer" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtCostToPlayer" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div> 
                                             </div>
                                         </div>
                                     </div>
@@ -404,7 +424,13 @@
                                                         <%=Localize("LBL_COST_TO_PLAYER") %>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm" Enabled="false"></asp:TextBox>
+                                                        <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualIssueCompValue" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div>
+                                                            <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
+                                                        </div> 
+                                                    
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -412,7 +438,14 @@
                                                         <%=Localize("LBL_AMOUNT_TO_REDEEM") %>
                                                     </td>
                                                     <td style="padding-top: 20px;">
-                                                        <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);"></asp:TextBox>
+                                                        <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div>
+                                                            <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" 
+                                                            onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" AutoPostBack="true" OnTextChanged="txtAmounttoRedeem_TextChanged"></asp:TextBox>
+                                                        </div> 
+
                                                     </td>
                                                 </tr>
                                             </table>
@@ -452,7 +485,7 @@
                             <ContentTemplate>
                                 <div class="modal-body">
                                     <div class="row">
-                                        <asp:Panel ID="pnlVoidInfo" runat="server" Width="75%" Style="margin-left: 50px;">
+                                        <asp:Panel ID="pnlVoidInfo" runat="server" Width="90%" Style="margin-left: 50px;">
                                             <table>
                                                 <tr>
                                                     <td></td>

@@ -1,28 +1,3 @@
-using Ati.Buckets.Models.BO;
-using Ati.Buckets.Models.BO.Comp;
-using Ati.Buckets.Models.BO.Outlet;
-using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.SearchOptions;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.WebApp.App_Constants;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using BUSINESS.DAL;
-using BUSINESS.Enums;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using Entity;
-using ATI.Loyalty.Rewards.DAL;
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -34,6 +9,32 @@ using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Outlet;
+using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.SearchOptions;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
+using Newtonsoft.Json;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
@@ -50,7 +51,7 @@ namespace ATI.Loyalty.WebApp
         #endregion
         private const string Dap = "DAP";
         private const string MergePlayer = "MergePlayer";
-        enum RowIndex { No = 0, TransactionID = 1, TransactionDate = 2, Bucket = 3, Property = 4, Outlet = 5, User = 6, TransactionType = 7, Status = 8, CompAmount = 9, DataPrecision = 10, CurrencySymbol = 11, Action = 12 }
+        enum RowIndex { No = 0, TransactionID = 1, TransactionDate = 2, Bucket = 3, Property = 4, Outlet = 5, User = 6, TransactionType = 7, Status = 8, CompValue = 9, CompAmount = 10, DataPrecision = 11, CurrencySymbol = 12, InterfaceName = 13, Action = 14 }
 
         private GroupPermissionInfo _objGroupPermission;
         IExclusionManager _exclusionManager;
@@ -196,6 +197,8 @@ namespace ATI.Loyalty.WebApp
                 Session["TransactionDate"] = null;
                 Session["Bucket"] = null;
                 Session["BucketViewId"] = null;
+                Session["InterfaceName"] = null;
+                Session["CompValue"] = null;
                 Session[Dap] = null;
                 hdnCurrency.Value = string.Empty;
                 BindBucketView();
@@ -219,6 +222,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.TransactionID].Visible = false;
                 e.Row.Cells[(int)RowIndex.DataPrecision].Visible = false;
                 e.Row.Cells[(int)RowIndex.CurrencySymbol].Visible = false;
+                e.Row.Cells[(int)RowIndex.InterfaceName].Visible = false;                
                 e.Row.Cells[(int)RowIndex.Action].Visible = true;
 
                 e.Row.Cells[(int)RowIndex.TransactionDate].Width = Unit.Percentage(15);
@@ -228,6 +232,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.User].Width = Unit.Percentage(10);
                 e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(10);
                 e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                e.Row.Cells[(int)RowIndex.CompValue].Width = Unit.Percentage(15);
                 e.Row.Cells[(int)RowIndex.CompAmount].Width = Unit.Percentage(15);
 
 
@@ -238,7 +243,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.User].Text = Localize("USER");
                 e.Row.Cells[(int)RowIndex.TransactionType].Text = Localize("TransactionType");
                 e.Row.Cells[(int)RowIndex.Status].Text = Localize("STATUS");
-                e.Row.Cells[(int)RowIndex.CompAmount].Text = Localize("COMP_AMOUNT");
+                e.Row.Cells[(int)RowIndex.CompValue].Text = Localize("COMP_VALUE_HEADER");
+                e.Row.Cells[(int)RowIndex.CompAmount].Text = Localize("BUCKET_AMOUNT_HEADER");
                 e.Row.Cells[(int)RowIndex.Action].Text = Localize("ACTION");
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
@@ -246,6 +252,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.TransactionID].Visible = false;
                 e.Row.Cells[(int)RowIndex.DataPrecision].Visible = false;
                 e.Row.Cells[(int)RowIndex.CurrencySymbol].Visible = false;
+                e.Row.Cells[(int)RowIndex.InterfaceName].Visible = false;
                 e.Row.Cells[(int)RowIndex.Action].Visible = false;
 
                 e.Row.Cells[(int)RowIndex.TransactionDate].Width = Unit.Percentage(15);
@@ -255,6 +262,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.User].Width = Unit.Percentage(10);
                 e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(10);
                 e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                e.Row.Cells[(int)RowIndex.CompValue].Width = Unit.Percentage(15);
                 e.Row.Cells[(int)RowIndex.CompAmount].Width = Unit.Percentage(15);
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
@@ -262,6 +270,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.TransactionID].Visible = false;
                 e.Row.Cells[(int)RowIndex.DataPrecision].Visible = false;
                 e.Row.Cells[(int)RowIndex.CurrencySymbol].Visible = false;
+                e.Row.Cells[(int)RowIndex.InterfaceName].Visible = false;
                 e.Row.Cells[(int)RowIndex.Action].Visible = true;
 
                 e.Row.Cells[(int)RowIndex.TransactionDate].Width = Unit.Percentage(15);
@@ -271,9 +280,10 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.User].Width = Unit.Percentage(10);
                 e.Row.Cells[(int)RowIndex.TransactionType].Width = Unit.Percentage(10);
                 e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                e.Row.Cells[(int)RowIndex.CompValue].Width = Unit.Percentage(15);
                 e.Row.Cells[(int)RowIndex.CompAmount].Width = Unit.Percentage(15);
 
-                e.Row.Cells[(int)RowIndex.CurrencySymbol].Text = Context.Server.HtmlDecode(e.Row.Cells[(int)RowIndex.CurrencySymbol].Text);
+                e.Row.Cells[(int)RowIndex.CurrencySymbol].Text = Context.Server.HtmlDecode(e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Trim());
 
                 e.Row.Cells[(int)RowIndex.No].ToolTip = e.Row.Cells[(int)RowIndex.No].Text;
                 e.Row.Cells[(int)RowIndex.TransactionDate].ToolTip = e.Row.Cells[(int)RowIndex.TransactionDate].Text;
@@ -282,7 +292,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Bucket].ToolTip = e.Row.Cells[(int)RowIndex.Bucket].Text;
                 e.Row.Cells[(int)RowIndex.Status].ToolTip = e.Row.Cells[(int)RowIndex.Status].Text;
                 e.Row.Cells[(int)RowIndex.TransactionID].ToolTip = e.Row.Cells[(int)RowIndex.TransactionID].Text;
-                e.Row.Cells[(int)RowIndex.CurrencySymbol].ToolTip = e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Replace("&nbsp;", "");
+                e.Row.Cells[(int)RowIndex.CurrencySymbol].ToolTip = e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Replace("&nbsp;", "").Trim();
                 e.Row.Cells[(int)RowIndex.DataPrecision].ToolTip = e.Row.Cells[(int)RowIndex.DataPrecision].Text;
                 e.Row.Cells[(int)RowIndex.User].ToolTip = e.Row.Cells[(int)RowIndex.User].Text;
                 e.Row.Cells[(int)RowIndex.TransactionType].ToolTip = e.Row.Cells[(int)RowIndex.TransactionType].Text;
@@ -320,18 +330,19 @@ namespace ATI.Loyalty.WebApp
                     e.Row.Cells[(int)RowIndex.CurrencySymbol].Text = $@"{e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Substring(0, 18)}..";
                 }
                 string compAmount = e.Row.Cells[(int)RowIndex.CompAmount].Text;
+                SetGridColumnCompValue(e);
                 if (Decimal.Parse(compAmount, CultureInfo.InvariantCulture) >= 0)
                 {
-                    e.Row.Cells[(int)RowIndex.CompAmount].Text = (e.Row.Cells[(int)RowIndex.CurrencySymbol].Text != null ? String.Format(e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Replace("&nbsp;", ""), CultureInfo.CurrentCulture) : String.Empty) + (e.Row.Cells[(int)RowIndex.CompAmount].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.CompAmount].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.CompAmount].Text);
+                    e.Row.Cells[(int)RowIndex.CompAmount].Text = (e.Row.Cells[(int)RowIndex.CurrencySymbol].Text != null ? String.Format(e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Replace("&nbsp;", "").Trim(), CultureInfo.CurrentCulture) : String.Empty) + (e.Row.Cells[(int)RowIndex.CompAmount].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.CompAmount].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.CompAmount].Text);
                     e.Row.Cells[(int)RowIndex.CompAmount].ToolTip = e.Row.Cells[(int)RowIndex.CompAmount].Text;
                 }
                 else
                 {
-                    e.Row.Cells[(int)RowIndex.CompAmount].Text = "(" + (e.Row.Cells[(int)RowIndex.CurrencySymbol].Text != null ? String.Format(e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Replace("&nbsp;", ""), CultureInfo.CurrentCulture) : String.Empty) + ((Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmount].Text) * -1).ToString().Length > 10 ? (Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmount].Text) * -1).ToString().Substring(0, 10) + "..." : (Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmount].Text) * -1).ToString()) + ")";
-                    e.Row.Cells[(int)RowIndex.CompAmount].ForeColor = Color.Red;
-                    e.Row.Cells[(int)RowIndex.CompAmount].ToolTip = e.Row.Cells[(int)RowIndex.CompAmount].Text;
+                    e.Row.Cells[(int)RowIndex.CompAmount].Text = "(" + (e.Row.Cells[(int)RowIndex.CurrencySymbol].Text != null ? String.Format(e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Replace("&nbsp;", "").Trim(), CultureInfo.CurrentCulture) : String.Empty) + ((Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmount].Text) * -1).ToString().Length > 10 ? (Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmount].Text) * -1).ToString().Substring(0, 10) + "..." : (Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmount].Text) * -1).ToString()) + ")";
+                    e.Row.Cells[(int)RowIndex.CompAmount].ForeColor = e.Row.Cells[(int)RowIndex.CompValue].ForeColor = Color.Red;
+                    e.Row.Cells[(int)RowIndex.CompAmount].ToolTip = e.Row.Cells[(int)RowIndex.CompAmount].Text;                   
                 }
-
+                
                 if (e.Row.Cells[(int)RowIndex.TransactionID].Text.Length > 10)
                 {
                     e.Row.Cells[(int)RowIndex.TransactionID].Text = $@"{e.Row.Cells[(int)RowIndex.TransactionID].Text.Substring(0, 8)}..";
@@ -382,7 +393,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
 
-        }
+        }        
 
         protected void DCompGridView_OnSelectedIndexChanged(object sender, EventArgs e)
         {
@@ -398,6 +409,8 @@ namespace ATI.Loyalty.WebApp
             Session["TransactionDate"] = null;
             Session["Bucket"] = null;
             Session["BucketViewId"] = null;
+            Session["InterfaceName"] = null;
+            Session["CompValue"] = null;
             hdnCurrency.Value = string.Empty;
             try
             {
@@ -410,6 +423,8 @@ namespace ATI.Loyalty.WebApp
                 Session["TransactionDate"] = row.Cells[(int)RowIndex.TransactionDate].ToolTip;
                 Session["Bucket"] = row.Cells[(int)RowIndex.Bucket].ToolTip;
                 Session["BucketViewId"] = GetBucketViewId(row.Cells[(int)RowIndex.Bucket].ToolTip);
+                Session["InterfaceName"] = row.Cells[(int)RowIndex.InterfaceName].Text;
+                Session["CompValue"] = row.Cells[(int)RowIndex.CompValue].ToolTip;
                 hdnCurrency.Value = row.Cells[(int)RowIndex.CurrencySymbol].ToolTip;
             }
             catch (Exception ex)
@@ -465,6 +480,7 @@ namespace ATI.Loyalty.WebApp
                 GridViewRow dcompTransaction = (GridViewRow)redeemButttom.NamingContainer;
                 Session["TransactionID"] = null;
                 Session["CompAmount"] = null;
+                Session["CompValue"] = null;
                 Session["DataPrecision"] = null;
                 Session["CurrencySymbol"] = null;
                 Session["Outlet"] = null;
@@ -472,10 +488,12 @@ namespace ATI.Loyalty.WebApp
                 Session["TransactionDate"] = null;
                 Session["Bucket"] = null;
                 Session["BucketViewId"] = null;
+                Session["InterfaceName"] = null;
                 hdnCurrency.Value = string.Empty;
 
                 Session["TransactionID"] = dcompTransaction.Cells[(int)RowIndex.TransactionID].ToolTip;
                 Session["CompAmount"] = GetCompAmountFrmToolTip(dcompTransaction.Cells[(int)RowIndex.CompAmount].ToolTip, dcompTransaction.Cells[(int)RowIndex.CurrencySymbol].ToolTip);
+                Session["CompValue"] = dcompTransaction.Cells[(int)RowIndex.CompValue].ToolTip;
                 Session["CurrencySymbol"] = dcompTransaction.Cells[(int)RowIndex.CurrencySymbol].ToolTip;
                 Session["DataPrecision"] = dcompTransaction.Cells[(int)RowIndex.DataPrecision].ToolTip;
                 Session["Outlet"] = dcompTransaction.Cells[(int)RowIndex.Outlet].ToolTip;
@@ -483,6 +501,7 @@ namespace ATI.Loyalty.WebApp
                 Session["TransactionDate"] = dcompTransaction.Cells[(int)RowIndex.TransactionDate].ToolTip;
                 Session["Bucket"] = dcompTransaction.Cells[(int)RowIndex.Bucket].ToolTip;
                 Session["BucketViewId"] = GetBucketViewId(dcompTransaction.Cells[(int)RowIndex.Bucket].ToolTip);
+                Session["InterfaceName"] = dcompTransaction.Cells[(int)RowIndex.InterfaceName].Text;
                 hdnCurrency.Value = dcompTransaction.Cells[(int)RowIndex.CurrencySymbol].ToolTip;
 
                 lblRedeemError.Text = string.Empty;
@@ -507,6 +526,17 @@ namespace ATI.Loyalty.WebApp
                         lblRedeemCompItem.Text = string.Format(Localize("MSG_REDEEM_DESCRIPTION"), detail.FirstOrDefault().CompItem, UniversalPlayerID);
                         txtrCompValue.Text = $"{currencySymbol}{Session["CompAmount"].ToString()}";
                         txtAmounttoRedeem.Text = $"{currencySymbol}{Session["CompAmount"].ToString()}";
+                        string compValue = Convert.ToString(Session["CompValue"]);
+                        string bucketName = Convert.ToString(Session["Bucket"]) ?? string.Empty;
+                        if (IsNumericBucket(bucketName) && !string.IsNullOrWhiteSpace(compValue))
+                        {
+                            lblActualIssueCompValue.Visible = lblActualAmountToRedeem.Visible = true;
+                            lblActualIssueCompValue.Text = lblActualAmountToRedeem.Text = compValue;
+                        }
+                        else
+                        {
+                            lblActualIssueCompValue.Visible = lblActualAmountToRedeem.Visible = false;
+                        }
                     }
 
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "RedeemPopup", "ShowDCompModalPopup('redeem', '" + Localize("REDEEM_DCOMP_HEADER") + "');", true);
@@ -558,7 +588,8 @@ namespace ATI.Loyalty.WebApp
                     var result = BucketApiHandler.ApiAccess.RedeemComp(redeem);
                     if (result.Item1)
                     {
-                        string message = string.Format(Localize("DcompRedeemSuccessMessage"), hdnRedeemCompItem.Value, txtAmounttoRedeem.Text, UniversalPlayerID);
+                        string bucketName = Convert.ToString(Session["Bucket"]) ?? string.Empty;
+                        string message = string.Format(Localize("DcompRedeemSuccessMessage"), hdnRedeemCompItem.Value, (IsNumericBucket(bucketName) ? lblActualAmountToRedeem.Text : txtAmounttoRedeem.Text), UniversalPlayerID);
                         ShowAlert(message, result.Item1);
                         ResetData();
                         BindDCompDataGrid();
@@ -596,6 +627,7 @@ namespace ATI.Loyalty.WebApp
                 GridViewRow dcompTransaction = (GridViewRow)voidButttom.NamingContainer;
                 Session["TransactionID"] = null;
                 Session["CompAmount"] = null;
+                Session["CompValue"] = null;
                 Session["DataPrecision"] = null;
                 Session["CurrencySymbol"] = null;
                 Session["Outlet"] = null;
@@ -607,6 +639,7 @@ namespace ATI.Loyalty.WebApp
 
                 Session["TransactionID"] = dcompTransaction.Cells[(int)RowIndex.TransactionID].ToolTip;
                 Session["CompAmount"] = GetCompAmountFrmToolTip(dcompTransaction.Cells[(int)RowIndex.CompAmount].ToolTip, dcompTransaction.Cells[(int)RowIndex.CurrencySymbol].ToolTip);
+                Session["CompValue"] = dcompTransaction.Cells[(int)RowIndex.CompValue].ToolTip; 
                 Session["CurrencySymbol"] = dcompTransaction.Cells[(int)RowIndex.CurrencySymbol].ToolTip;
                 Session["DataPrecision"] = dcompTransaction.Cells[(int)RowIndex.DataPrecision].ToolTip;
                 Session["Outlet"] = dcompTransaction.Cells[(int)RowIndex.Outlet].ToolTip;
@@ -639,9 +672,7 @@ namespace ATI.Loyalty.WebApp
                     if (detail != null && detail.Count > 0)
                     {
                         var currencySymbol = Session["CurrencySymbol"] == null ? string.Empty : Session["CurrencySymbol"].ToString();
-                        decimal.TryParse(Session["CompAmount"].ToString(), out decimal compAmount);
-                        string amount = compAmount >= 0 ? $"{currencySymbol}{compAmount.ToString()}" : $"({currencySymbol}{Math.Abs(compAmount)})";
-                        string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), detail.First().CompItem, amount, outlet, Session["Property"]);
+                        string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), detail.First().CompItem, Convert.ToString(Session["CompValue"]), outlet, Session["Property"]);
                         lblCompDesc.Text = voidDescription;
                     }
 
@@ -1066,23 +1097,81 @@ namespace ATI.Loyalty.WebApp
             txtCompNumber.Text = detail.CompNumber;
             txtIssuedDate.Text = detail.IssuedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.IssuedDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
             txtRedeemedDate.Text = detail.RedeemedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.RedeemedDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
+
+            string bucketName = Convert.ToString(Session["Bucket"]) ?? string.Empty;
+            string numericBucketCurrencySymbol = string.Empty;
+            bool isNumericBucket = IsNumericBucket(bucketName);
+            if (isNumericBucket)
+            {
+                var bucketInfo = PrimaryBucketDetail(bucketName);
+                numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                string interfaceName = Convert.ToString(Session["InterfaceName"]) ?? string.Empty;
+                bool isValidInterface = interfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
+                                                           InterfacesEnum.LoyaltyLite.GetDescription(),
+                                                           InterfacesEnum.MassImport.GetDescription());
+                lblActualIssuedAmount.Visible = lblActualRedeemedAmount.Visible = lblActualCompRemaining.Visible = lblActualCostToPlayer.Visible = true;
+                lblActualIssuedAmount.Text = lblActualRedeemedAmount.Text = lblActualCompRemaining.Text = lblActualCostToPlayer.Text = string.Empty;
+                string formattedIssuedAmount = Convert.ToString(Session["CompValue"]) ?? string.Empty;
+                if (formattedIssuedAmount == Localize("NotApplicableText"))
+                {
+                    lblActualIssuedAmount.Visible = false;
+                }
+                else
+                {
+                    lblActualIssuedAmount.Text = GetFormattedAmount(numericBucketCurrencySymbol, Math.Abs(detail.IssuedAmount * (isValidInterface ? bucketInfo.ConversionRate ?? 1 : 1)), dataPrecisionValue);
+                }
+
+                if (detail.RedeemedAmount != null)
+                {
+                    lblActualRedeemedAmount.Text = GetFormattedAmount(numericBucketCurrencySymbol, Math.Abs(detail.RedeemedAmount.Value * (isValidInterface ? bucketInfo.ConversionRate ?? 1 : 1)), dataPrecisionValue);
+                }
+                else
+                {
+                    lblActualRedeemedAmount.Visible = false;
+                }
+                string actualCompRemaining = GetRemainingComp(detail.TransactionStatus, lblActualIssuedAmount.Text);
+                if (!string.IsNullOrWhiteSpace(actualCompRemaining))
+                {
+                    lblActualCompRemaining.Text = actualCompRemaining;
+                }
+                else
+                {
+                    lblActualCompRemaining.Visible = false;
+                }
+                string actualCostToPlayer = GetCostToPlayerAmount(detail, bucketInfo.ConversionCurrencySymbol, dataPrecisionValue, isValidInterface);
+                if (!string.IsNullOrWhiteSpace(actualCostToPlayer))
+                {
+                    lblActualCostToPlayer.Text = actualCostToPlayer;
+                }
+                else
+                {
+                    lblActualCostToPlayer.Visible = false;
+                }
+                txtCompValue.RemoveCssClass("text-align-right");
+            }
+            else
+            {
+                txtCompValue.AddCssClass("text-align-right");
+                lblActualIssuedAmount.Visible = lblActualRedeemedAmount.Visible = lblActualCompRemaining.Visible = lblActualCostToPlayer.Visible = false;
+            }
+
             txtIssuedAmount.Text = (detail.TransactionStatus.Equals(TransactionType.Adjustment.ToString(), StringComparison.InvariantCultureIgnoreCase))
                 ? Session["CompAmount"].ToString()
                 : GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount), dataPrecisionValue);
 
             txtRedeemedAmount.Text = detail.RedeemedAmount != null ? GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value), dataPrecisionValue) : string.Empty;
+            txtCompRemaining.Text = GetRemainingComp(detail.TransactionStatus, txtIssuedAmount.Text);
+            txtCompValue.Text = detail.CompValue != null ? GetFormattedAmount(isNumericBucket ? numericBucketCurrencySymbol : currencySymbol, Math.Abs(detail.CompValue.Value * detail.CompCount), dataPrecisionValue) : string.Empty;
+            txtCostToPlayer.Text = GetCostToPlayerAmount(detail, currencySymbol, dataPrecisionValue);
 
             txtIssuedBy.Text = detail.IssuedBy;
             txtRedeemedBy.Text = detail.RedeemedBy;
             txtProperty_Comp.Text = detail.Property;
-            txtCompRemaining.Text = GetRemainingComp(detail.TransactionStatus, txtIssuedAmount.Text);
             txtOutletName_Comp.Text = detail.Outlet;
             txtExpirationDate.Text = detail.TransactionStatus.Equals("EXPIRED", StringComparison.InvariantCultureIgnoreCase) ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.ExpirationDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
             //txtExpirationDate.Text = detail.ExpirationDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.ExpirationDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
             txtVoidedBy.Text = detail.VoidedBy;
             txtVoidedDate.Text = detail.VoidedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(detail.VoidedDate.Value.UtcDateTime), localZone).ToString() : string.Empty;
-            txtCompValue.Text = detail.CompValue != null ? GetFormattedAmount(currencySymbol, Math.Abs(detail.CompValue.Value), dataPrecisionValue) : string.Empty;
-            txtCostToPlayer.Text = GetCostToPlayerAmount(detail, currencySymbol, dataPrecisionValue);
             txtReason_Comp.Text = detail.Reason;
             txtComments_Comp.Text = detail.Comment != null && detail.Comment.Length > 25 ? detail.Comment.Substring(0, 25) + "..." : detail.Comment;
         }
@@ -1252,20 +1341,24 @@ namespace ATI.Loyalty.WebApp
             }
             return isValid;
         }
-        private string GetCostToPlayerAmount(PlayerCompTransactionDetail detail, string currencySymbol, int dataPrecisionValue)
+
+        private string GetCostToPlayerAmount(PlayerCompTransactionDetail detail, string currencySymbol, int dataPrecisionValue, bool isConversionRequired = false)
         {
-            if (detail.TransactionStatus.ToLower() == TransactionType.Issue.ToString().ToLower())
+            string bucketName = Convert.ToString(Session["Bucket"]) ?? string.Empty;
+            var bucketInfo = PrimaryBucketDetail(bucketName);
+            if (detail.TransactionStatus.ToLower() == TransactionType.Issue.ToString().ToLower()
+                || detail.TransactionStatus.ToLower() == TransactionType.Expired.ToString().ToLower())
             {
-                return GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount), dataPrecisionValue);
+                return GetFormattedAmount(currencySymbol, Math.Abs(detail.IssuedAmount * (isConversionRequired ? bucketInfo.ConversionRate ?? 1 : 1)), dataPrecisionValue);
             }
             else if (detail.TransactionStatus.ToLower() == TransactionType.Redeem.ToString().ToLower())
             {
-                return GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value), dataPrecisionValue);
+                return GetFormattedAmount(currencySymbol, Math.Abs(detail.RedeemedAmount.Value * (isConversionRequired ? bucketInfo.ConversionRate ?? 1 : 1)), dataPrecisionValue);
             }
             else if (detail.TransactionStatus.ToLower() == TransactionType.Void.ToString().ToLower())
             {
                 var amount = detail.RedeemedAmount == null ? detail.IssuedAmount : detail.RedeemedAmount.Value;
-                return GetFormattedAmount(currencySymbol, Math.Abs(amount), dataPrecisionValue);
+                return GetFormattedAmount(currencySymbol, Math.Abs(amount * (isConversionRequired ? bucketInfo.ConversionRate ?? 1 : 1)), dataPrecisionValue);
             }
             else
             {
@@ -1274,7 +1367,7 @@ namespace ATI.Loyalty.WebApp
         }
         private string GetRemainingComp(string transactionStatus, string issuedAmount)
         {
-            string remainingComp = "0";
+            string remainingComp = string.Empty;
             try
             {
                 if (transactionStatus.Equals(TransactionType.Adjustment.ToString(), StringComparison.InvariantCultureIgnoreCase))
@@ -1360,8 +1453,8 @@ namespace ATI.Loyalty.WebApp
         }
         private void BindDCompGrid(List<PlayerCompTransaction> transactions)
         {
-            string[] columnsToBeDeleted = { "TransactionDTO", "Action", "IsDefaultBucketView", "Type", "BalanceCompAmount", "GamingDate", "TransactionInitiatorStatusName", "InterfaceName", "TransactionInitiator", "PostedBy", "ApprovedBy", "ExternalTransactionDate" };
-            String[] columns = { "TransactionID", "TransactionDateTime", "Bucket", "Property", "Outlet", "UserName", "TransactionType", "Status", "CompAmount", "DataPrecision", "CurrencySymbol" };
+            string[] columnsToBeDeleted = { "TransactionDTO", "Action", "IsDefaultBucketView", "Type", "BalanceCompAmount", "GamingDate", "TransactionInitiatorStatusName", "TransactionInitiator", "PostedBy", "ApprovedBy", "ExternalTransactionDate" };
+            String[] columns = { "TransactionID", "TransactionDateTime", "Bucket", "Property", "Outlet", "UserName", "TransactionType", "Status", "CompAmount", "DataPrecision", "CurrencySymbol", "InterfaceName" };
 
             var gridData = (from transaction in transactions
                             select new
@@ -1374,9 +1467,12 @@ namespace ATI.Loyalty.WebApp
                                 UserName = transaction.UserName,
                                 TransactionType = transaction.TransactionType,
                                 Status = transaction.Status,
+                                CompValue = Convert.ToDecimal(0),
                                 CompAmount = transaction.CompAmount,
                                 DataPrecision = transaction.DataPrecision,
-                                CurrencySymbol = transaction.CurrencySymbol
+                                CurrencySymbol = transaction.CurrencySymbol,
+                                InterfaceName = transaction.InterfaceName
+                                
                             }).ToList();
 
             DCompGridView.ClearDataSource();
@@ -1837,13 +1933,13 @@ namespace ATI.Loyalty.WebApp
 
         protected void lstProperty_SelectedIndexChanged(object sender, EventArgs e)
         {
-            ddlOutlet.Items.Clear();        
-            List<Outlet> ddlOutletList = new List<Outlet>();          
+            ddlOutlet.Items.Clear();
+            List<Outlet> ddlOutletList = new List<Outlet>();
 
             List<long> propId = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected)?.Select(x => Convert.ToInt64(x.Value)).ToList();
             if (propId.Count > 0)
             {
-                ddlOutletList = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { PropertyIds = propId.ConvertAll<long?>(i => i), Status =(char?)OutletStatusEnum.Active });
+                ddlOutletList = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { PropertyIds = propId.ConvertAll<long?>(i => i), Status = (char?)OutletStatusEnum.Active });
                 ddlOutletList = ddlOutletList.OrderBy(x => x.Name).ToList();
             }
 
@@ -1873,6 +1969,85 @@ namespace ATI.Loyalty.WebApp
             message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
             string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), message);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
+        }
+
+        private BucketInfo PrimaryBucketDetail(string bucketDisplayName)
+        {
+            var primaryBucketId = (from bucketView in _bucketViewCollection
+                                   where bucketView.DisplayName.Equals(bucketDisplayName, StringComparison.CurrentCultureIgnoreCase)
+                                   from bucket in bucketView.BucketInfo
+                                   where bucket.IsPrimaryBucket
+                                   select bucket.Id)?.FirstOrDefault();
+
+            var bucketInfo = _bucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+            if(bucketInfo == null)
+            {
+                return new BucketInfo() { ConversionCurrencySymbol = string.Empty, ConversionRate = 1, DataPrecision = 2};
+            }
+            return bucketInfo;
+        }
+
+        private bool IsNumericBucket(string bucketDisplayName)
+        {
+            var bucketViewInfo = _bucketViewCollection.Where(x => x.DisplayName.Equals(bucketDisplayName, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+            return (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric);
+        }
+
+        private void SetGridColumnCompValue(GridViewRowEventArgs e)
+        {
+            string bucketName = e.Row.Cells[(int)RowIndex.Bucket].ToolTip;
+            if(IsNumericBucket(bucketName))
+            {
+                decimal actualValue;
+                string formattedValue = string.Empty;
+                string interfaceName = e.Row.Cells[(int)RowIndex.InterfaceName].Text;
+                bool isConversionRequired = interfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
+                                                    InterfacesEnum.LoyaltyLite.GetDescription(),
+                                                    InterfacesEnum.MassImport.GetDescription());
+                decimal.TryParse(e.Row.Cells[(int)RowIndex.CompAmount].Text, out decimal compAmount);
+                bool isNegativeAmount = compAmount < 0;
+                var bucketInfo = PrimaryBucketDetail(bucketName);
+
+                actualValue = Convert.ToDecimal(isNegativeAmount ? (compAmount * (isConversionRequired? bucketInfo.ConversionRate : 1) * -1) : (compAmount * (isConversionRequired ? bucketInfo.ConversionRate : 1)));
+                formattedValue = GetFormattedAmount(bucketInfo.ConversionCurrencySymbol ?? string.Empty, actualValue, bucketInfo.DataPrecision);
+                e.Row.Cells[(int)RowIndex.CompValue].ToolTip = isNegativeAmount ? "(" + formattedValue + ")" : formattedValue;
+                formattedValue = formattedValue.Length > 10 ? formattedValue.Substring(0, 10) + "..." : formattedValue;
+                e.Row.Cells[(int)RowIndex.CompValue].Text = isNegativeAmount ? "(" + formattedValue + ")" : formattedValue;
+            }
+            else
+            {
+                e.Row.Cells[(int)RowIndex.CompValue].Text = e.Row.Cells[(int)RowIndex.CompAmount].Text;
+                e.Row.Cells[(int)RowIndex.CompValue].ToolTip = e.Row.Cells[(int)RowIndex.CompAmount].ToolTip;
+            }
+            
+        }
+
+        protected void txtAmounttoRedeem_TextChanged(object sender, EventArgs e)
+        {
+            decimal.TryParse(txtAmounttoRedeem.Text, out decimal redeemAmount);
+            string bucketName = Convert.ToString(Session["Bucket"]);
+            if (IsNumericBucket(bucketName))
+            {
+                lblActualAmountToRedeem.Visible = true;
+                var bucketInfo = PrimaryBucketDetail(bucketName);
+                string interfaceName = Convert.ToString(Session["InterfaceName"]);
+                if (!string.IsNullOrWhiteSpace(interfaceName) &&
+                     interfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
+                                        InterfacesEnum.LoyaltyLite.GetDescription(),
+                                        InterfacesEnum.MassImport.GetDescription()))
+                {
+                    lblActualAmountToRedeem.Text = GetFormattedAmount(bucketInfo.ConversionCurrencySymbol, redeemAmount * bucketInfo.ConversionRate ?? 1, bucketInfo.DataPrecision);
+                }
+                else
+                {
+                    lblActualAmountToRedeem.Text = GetFormattedAmount(bucketInfo.ConversionCurrencySymbol, redeemAmount, bucketInfo.DataPrecision);
+                }
+            }
+            else
+            {
+                lblActualAmountToRedeem.Visible = false;
+                lblActualAmountToRedeem.Text = string.Empty;
+            }
         }
     }
 }
