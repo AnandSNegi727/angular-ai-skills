@@ -640,6 +640,11 @@ namespace ATI.Loyalty.WebApp
                 ITimeZoneWrapper _timeZoneWrapper = new TimeZoneWrapper();
                 patronOffer.GamingDate = _timeZoneWrapper.GetPropertyGamingDate(patronOffer.SourcePropertyId.Value, DateTimeOffset.Now);
                 patronOffer.AssignmentSource = "EventBlock";
+                patronOffer.IPAddress = Request.UserHostAddress;
+                patronOffer.OverrideTypeId = (int)OverRideType.AddOffer;
+                patronOffer.Comments = Session["AuthComments"] as string;
+                patronOffer.PasswordUsed = true;
+                patronOffer.ReasonId = FormDAL.longornull(Session["AuthReason"]);
             }
             return patronOffer;
         }
