@@ -918,10 +918,10 @@
                                                                     </div>
                                                                     <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
                                                                 </div> 
-                                                                <input type="hidden" id="hdnCurSymbol" runat="server" />
-                                                                <input type="hidden" id="hdnDataPrecision" runat="server" />
-                                                                <input type="hidden" id="hdnCompValue" runat="server" />                                                                
-                                                                <input type="hidden" id="hdnInterfaceName" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemCurSymbol" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemDataPrecision" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemCompValue" runat="server" />                                                                
+                                                                <input type="hidden" id="hdnRedeemInterfaceName" runat="server" />
                                                             </td>
                                                         </tr>
                                                         <tr>

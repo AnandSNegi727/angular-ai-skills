@@ -379,6 +379,7 @@ namespace ATI.Loyalty.WebApp
                     if (dict.Value)
                     {
                         var bucketViewInfo = _bucketViewCollection.Where(x => x.Id == id).FirstOrDefault();
+                        ViewState["isNumericBucket"] = ViewState["numericBucketCoversionRate"] = ViewState["numericBucketCurrencySymbol"] = null;
                         if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
                         {
                             _isNumericBucket = true;
@@ -391,6 +392,12 @@ namespace ATI.Loyalty.WebApp
                                 _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
                                 _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
                             }
+                        }
+                        else
+                        {
+                            _isNumericBucket = false;
+                            _numericBucketCoversionRate = 1;
+                            _numericBucketCurrencySymbol = string.Empty;
                         }
                         CompGrid.Visible = true;
                         NonCompGrid.Visible = false;
@@ -797,10 +804,10 @@ namespace ATI.Loyalty.WebApp
                         {
                             lblActualIssueCompValue.Visible = lblActualAmountToRedeem.Visible = false;
                         }
-                        hdnCurSymbol.Value = hdnGridCurrencySymbol.Value;
-                        hdnDataPrecision.Value = hdnGridDataPrecision.Value;
-                        hdnCompValue.Value = hdnGridCompAmount.Value;
-                        hdnInterfaceName.Value = hdnGridInterfaceName.Value;
+                        hdnRedeemCurSymbol.Value = hdnGridCurrencySymbol.Value;
+                        hdnRedeemDataPrecision.Value = hdnGridDataPrecision.Value;
+                        hdnRedeemCompValue.Value = hdnGridCompAmount.Value;
+                        hdnRedeemInterfaceName.Value = hdnGridInterfaceName.Value;
                     }
 
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowCompModalPopup('redeem', '" + Localize("REDEEM_COMP_HEADER") + "');", true);
@@ -823,12 +830,12 @@ namespace ATI.Loyalty.WebApp
                 if (IsValidRedeemComp())
                 {
                     btnRedeemOK.Enabled = false;
-                    decimal.TryParse(hdnCompValue.Value, out decimal totalCompValue);
+                    decimal.TryParse(hdnRedeemCompValue.Value, out decimal totalCompValue);
                     decimal amountToRedeem = 0;
-                    if (!string.IsNullOrEmpty(hdnCurSymbol.Value)
-                        && txtAmounttoRedeem.Text.Contains(hdnCurSymbol.Value))
+                    if (!string.IsNullOrEmpty(hdnRedeemCurSymbol.Value)
+                        && txtAmounttoRedeem.Text.Contains(hdnRedeemCurSymbol.Value))
                     {
-                        decimal.TryParse(txtAmounttoRedeem.Text.Replace(hdnCurSymbol.Value, string.Empty), out amountToRedeem);
+                        decimal.TryParse(txtAmounttoRedeem.Text.Replace(hdnRedeemCurSymbol.Value, string.Empty), out amountToRedeem);
                     }
                     else
                     {
@@ -2024,11 +2031,11 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                var curSymbol = hdnCurSymbol.Value;
-                int.TryParse(hdnDataPrecision.Value, out int dataPrecision);
+                var curSymbol = hdnRedeemCurSymbol.Value;
+                int.TryParse(hdnRedeemDataPrecision.Value, out int dataPrecision);
                 var setPrecision = new NumberFormatInfo() { NumberDecimalDigits = dataPrecision };
                 string lblcompvalueMin = $"{curSymbol}{ Convert.ToDecimal(0.ToString("N", setPrecision)) }";
-                string lblMax = $"{curSymbol}{Convert.ToDecimal(hdnCompValue.Value).ToString("N", setPrecision)}";
+                string lblMax = $"{curSymbol}{Convert.ToDecimal(hdnRedeemCompValue.Value).ToString("N", setPrecision)}";
                 string errorMsg1 = "Must be a value between " + lblcompvalueMin + " and " + lblMax;
                 string errorMsg2 = string.Empty;
 
@@ -2059,15 +2066,15 @@ namespace ATI.Loyalty.WebApp
                 {
                     isError = true;
                 }
-                else if (Convert.ToDecimal(hdnCompValue.Value) < amtToRedeemValue)
+                else if (Convert.ToDecimal(hdnRedeemCompValue.Value) < amtToRedeemValue)
                 {
                     isError = true;
                 }
-                else if (Convert.ToDecimal(hdnCompValue.Value) == 0 && amtToRedeemValue != 0)
+                else if (Convert.ToDecimal(hdnRedeemCompValue.Value) == 0 && amtToRedeemValue != 0)
                 {
                     isError = true;
                 }
-                else if (Convert.ToDecimal(hdnCompValue.Value) > 0 && amtToRedeemValue <= 0)
+                else if (Convert.ToDecimal(hdnRedeemCompValue.Value) > 0 && amtToRedeemValue <= 0)
                 {
                     isError = true;
                 }
@@ -2281,12 +2288,12 @@ namespace ATI.Loyalty.WebApp
         protected void txtAmounttoRedeem_TextChanged(object sender, EventArgs e)
         {
             decimal.TryParse(txtAmounttoRedeem.Text, out decimal redeemAmount);
-            int.TryParse(hdnDataPrecision.Value, out int dataPrecision);
+            int.TryParse(hdnRedeemDataPrecision.Value, out int dataPrecision);
             if (_isNumericBucket)
             {
                 lblActualAmountToRedeem.Visible = true;
-                if (!string.IsNullOrWhiteSpace(hdnInterfaceName.Value) &&
-                hdnInterfaceName.Value.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
+                if (!string.IsNullOrWhiteSpace(hdnRedeemInterfaceName.Value) &&
+                hdnRedeemInterfaceName.Value.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
                                                 InterfacesEnum.LoyaltyLite.GetDescription(),
                                                 InterfacesEnum.MassImport.GetDescription()))
                 {

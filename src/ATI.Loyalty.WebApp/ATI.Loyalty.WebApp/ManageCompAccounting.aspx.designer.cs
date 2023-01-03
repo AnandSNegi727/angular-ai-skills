@@ -258,6 +258,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblRedeemCompItem;
 
         /// <summary>
+        /// lblActualIssueCompValue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualIssueCompValue;
+
+        /// <summary>
         /// txtrCompValue control.
         /// </summary>
         /// <remarks>
@@ -319,6 +328,24 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemTransactionId;
+
+        /// <summary>
+        /// hdnInterfaceName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnInterfaceName;
+
+        /// <summary>
+        /// lblActualAmountToRedeem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualAmountToRedeem;
 
         /// <summary>
         /// txtAmounttoRedeem control.

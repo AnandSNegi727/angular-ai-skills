@@ -153,6 +153,11 @@
                                             <asp:BoundField DataField="OutletName" HeaderText="<%$Resources:GRD_OUTLET %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-CssClass="hdpad10" />
                                             <asp:BoundField DataField="CompName" HeaderText="<%$Resources:GRD_COMP %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-CssClass="hdpad10" />
                                             <asp:BoundField DataField="IssuedBy" HeaderText="<%$Resources:GRD_ISSUED_BY %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-CssClass="hdpad10" />
+                                            <asp:TemplateField HeaderText="<%$Resources:GRD_COMP_VALUE %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" ItemStyle-Width="" HeaderStyle-CssClass="hdpad10">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="gvLblCompValue" runat="server"> </asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
                                             <asp:BoundField DataField="FormatedIssuedAmount" HeaderText="<%$Resources:GRD_ISSUED_AMOUNT %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-CssClass="hdpad10" />
                                             <asp:BoundField DataField="FormatedRedeemAmount" HeaderText="<%$Resources:GRD_REDEEMED_AMOUNT %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-CssClass="hdpad10" />
 
@@ -168,6 +173,7 @@
                                                     <asp:HiddenField ID="gvHdnCompItem" runat="server" Value='<%# Eval("CompName") %>'></asp:HiddenField>
                                                     <asp:HiddenField ID="gvHdnUniversalPlayerId" runat="server" Value='<%# Eval("UniversalPlayerId") %>'></asp:HiddenField>
                                                     <asp:HiddenField ID="gvHdnIssuedDate" runat="server" Value='<%# Eval("IssuedDate") %>'></asp:HiddenField>
+                                                    <asp:HiddenField ID="gvHdnInterfaceName" runat="server" Value='<%# Eval("InterfaceName") %>'></asp:HiddenField>
                                                 </ItemTemplate>
                                             </asp:TemplateField>
 
@@ -240,13 +246,19 @@
                                                 <%=Localize("LBL_COST_TO_PLAYER") %>
                                             </td>
                                             <td>
-                                                <asp:TextBox ID="txtrCompValue" runat="server" Width="250px" Enabled="false" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualIssueCompValue" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtrCompValue" runat="server" Width="250px" Enabled="false" CssClass="form-control form-control-sm text-align-right left-radius"></asp:TextBox>
+                                                </div> 
                                                 <input type="hidden" id="hdnCurSymbol" runat="server" />
                                                 <input type="hidden" id="hdnDataPrecision" runat="server" />
                                                 <input type="hidden" id="hdnCompValue" runat="server" />
                                                 <input type="hidden" id="hdnRedeemUnvPlayerId" runat="server" />
                                                 <input type="hidden" id="hdnRedeemPlayerId" runat="server" />
-                                                <input type="hidden" id="hdnRedeemTransactionId" runat="server" />
+                                                <input type="hidden" id="hdnRedeemTransactionId" runat="server" />                                                               
+                                                <input type="hidden" id="hdnInterfaceName" runat="server" />
                                             </td>
                                         </tr>
                                         <tr>
@@ -254,8 +266,13 @@
                                                 <%=Localize("LBL_AMOUNT_TO_REDEEM") %>
                                             </td>
                                             <td style="padding-top: 20px;">
-                                                <asp:TextBox ID="txtAmounttoRedeem" runat="server" Width="250px" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" onpaste="return allowOnlyDecimal(this,event);" 
-                                                    onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtAmounttoRedeem" runat="server" Width="250px" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" onpaste="return allowOnlyDecimal(this,event);" 
+                                                    onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" CssClass="form-control form-control-sm text-align-right left-radius" AutoPostBack="true" OnTextChanged="txtAmounttoRedeem_TextChanged"></asp:TextBox>
+                                                </div>                                                 
                                             </td>
                                         </tr>
                                     </table>

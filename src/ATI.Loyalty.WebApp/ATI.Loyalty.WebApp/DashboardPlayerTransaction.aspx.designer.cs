@@ -942,40 +942,40 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtrCompValue;
 
         /// <summary>
-        /// hdnCurSymbol control.
+        /// hdnRedeemCurSymbol control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnCurSymbol;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCurSymbol;
 
         /// <summary>
-        /// hdnDataPrecision control.
+        /// hdnRedeemDataPrecision control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnDataPrecision;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemDataPrecision;
 
         /// <summary>
-        /// hdnCompValue control.
+        /// hdnRedeemCompValue control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnCompValue;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCompValue;
 
         /// <summary>
-        /// hdnInterfaceName control.
+        /// hdnRedeemInterfaceName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnInterfaceName;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemInterfaceName;
 
         /// <summary>
         /// lblActualAmountToRedeem control.
