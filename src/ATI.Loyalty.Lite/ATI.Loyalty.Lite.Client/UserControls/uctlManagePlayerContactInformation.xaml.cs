@@ -1107,10 +1107,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var result = lstGlobalListEntities.FirstOrDefault(x => x.Name.Equals(opt.Name));
                 if (result != null)
                 {
-                    if (!SaveContactInformationGrid())
-                    {
-                        return;
-                    }
                     if (result.Name == "rdbtnPhysicalAddress")
                     {
                         var id = Convert.ToInt64(result.ID);
