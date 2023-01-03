@@ -577,7 +577,7 @@ namespace ATI.Loyalty.WebApp
                         objDictionary = new ConcurrentDictionary<string, PlayerGroupUpload>();
                     }
                     else
-                    {                      
+                    {
                         Parallel.ForEach(FileLines, line =>
                         {
                             bool _Dap = false;
@@ -589,7 +589,7 @@ namespace ATI.Loyalty.WebApp
                                 bool playerExists = _objManager.IsPlayerExists(new PlayerGroup { PlayerId = PlayerID, GroupId = Convert.ToInt64(hidID.Value) });
                                 if (!playerExists)
                                 {
-                                    
+
                                     var validResult = _objManager.IsPlayerValid(PlayerID, universalId.Trim());
 
                                     PlayerRestriction manageGroupRestricted = new PlayerRestriction();
@@ -600,7 +600,7 @@ namespace ATI.Loyalty.WebApp
                                         manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, PlayerID, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                                     }
                                     _Dap = manageGroupRestricted.IsRestricted;
-                                   
+
                                     if (!_Dap && !validResult.Deceased && !validResult.Merged && !validResult.Archived)
                                     {
                                         if (!objDictionary.ContainsKey(universalId.Trim()))
@@ -666,13 +666,11 @@ namespace ATI.Loyalty.WebApp
                                 if (Convert.ToString(Session["UploadFailedUniversalIds"]) != "")
                                 {
                                     UploadFailedUniversalIds = Convert.ToString(Session["UploadFailedUniversalIds"]);
-                                    UploadFailedUniversalIds = UploadFailedUniversalIds.Substring(1);
                                     ShowMessage(false, GlobalConstants.FUNCTIONNOTALLOWED + "<br />" + UploadFailedUniversalIds);                                    
                                 }
                                 if (Convert.ToString(Session["PlayerExistsUniversalIds"]) != "")
                                 {
                                     PlayerExistsUniversalIds = Convert.ToString(Session["PlayerExistsUniversalIds"]);
-                                    PlayerExistsUniversalIds = PlayerExistsUniversalIds.Substring(1);
                                     ShowMessage(false, "These players are already in the list" + "<br />" + PlayerExistsUniversalIds);                                    
                                 }
                                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogErrorProcessPlayer');", true);
