@@ -1142,6 +1142,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1175,6 +1176,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1208,6 +1210,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1235,6 +1238,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInfoSocial(objContactSocial);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1261,10 +1265,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInfoSMS(objContactSms);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
-                    lblMessage.Content = "Contact preference updated successfully";
                 }
             }
 
