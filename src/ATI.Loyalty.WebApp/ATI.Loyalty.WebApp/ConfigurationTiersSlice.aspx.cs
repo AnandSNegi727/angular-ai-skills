@@ -15,17 +15,18 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Helpers;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+using ATI.Loyalty.WebApp.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigurationTiersSlice : BasePage
     {
@@ -59,6 +60,8 @@ namespace HA.HALo.WebApp
         private const string REDIRECTED_MSG = "RedirectedMessage";
         private const string VIEW_TIER_CONFIG_PERMISSION = "VIEWTIERCONFIG";
         private const string CONFIGURE_TIER_DETAIL_KEY = "ConfigureTierDetail";
+        private const string ClubsInfo = "ClubsInfo";
+        private const string PropertyInfo = "PropertyInfo";
 
         public List<int> ExistingSortOrder
         {
@@ -1019,6 +1022,19 @@ namespace HA.HALo.WebApp
                     objTierConfigManager.UpdateSliceStatus(tierID, tierName, threshold, autoPromote, autoDemote, invitationOnly, visible, sortOrder, activeFlag, objSessionInfo.LoginName, atiTierId, ballyTierId, ballyTierId2, diaplayExpiration, printExpirationDate);
                     Session[REDIRECTED_MSG] = Localize("LblTierUpdatedMsg");
                 }
+
+                #region Invalidate cache
+                List<string> cacheKeys = new List<string>();
+                cacheKeys.Add(ClubsInfo);
+                try
+                {
+                    ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PropertyInfo);
+                }
+                catch (Exception ex)
+                {
+                    LoggingManager.WriteError(ex);
+                }               
+                #endregion
 
                 //Reload Data after Save
                 Response.Redirect("ConfigurationTiersSlice.aspx");

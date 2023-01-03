@@ -4,18 +4,19 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Authentication;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.BUSINESS;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
-    public partial class ConfigurationOffers : System.Web.UI.Page
+    public partial class ConfigurationOffers : BasePage
     {
         DashBoardOfferManager objOffer = new DashBoardOfferManager();
         long SessionId = 0;
@@ -24,22 +25,25 @@ namespace HA.HALo.WebApp
         UC_X_OverrideType one = new UC_X_OverrideType();
         GroupPermissionInfo _objGroupPermission;
         GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
-        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();        
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            if (!_objGroupPermission.REVENUECENTERGROUPMAPVIEW)
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
             {
-                btnTerminalGroupMapping.Visible = false;
+                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+
+                btnTerminalGroupMapping.Visible = _objGroupPermission.REVENUECENTERGROUPMAPVIEW;
+                btnViewActiveOffers.Visible = pnlOffer.Visible = _objGroupPermission.VIEWACTIVEOFFERS;
+                hdnPrivateDelete.Value = _objGroupPermission.DELETEPRIVATEOFFER ? GlobalConstants.Yes : GlobalConstants.No;
+                hdnNonPrivateDelPermission.Value = _objGroupPermission.DELETEOFFER ? GlobalConstants.Yes : GlobalConstants.No;
             }
+
             if (!_objGroupPermission.VIEWACTIVEOFFERS)
             {
-                btnViewActiveOffers.Visible = false;
-                pnlOffer.Visible = false;
                 Response.Redirect("~/OfferTerminalGroupMapping.aspx", true);
             }
+
             if (!Page.IsPostBack)
             {
                 if (Session["PlayerId"] != null)
@@ -52,8 +56,6 @@ namespace HA.HALo.WebApp
                 }
 
                 objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-
-                btnVoidOffer.Visible = objGroupPermissionInfo.DELETEOFFER;               
                 BindOfferReason();
             }
             BindActiveOffers();
@@ -65,13 +67,17 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                DataSet dsOffer = objOffer.GetActiveOfferMaster();
+                DataSet dsOffer = objOffer.GetActiveOfferMaster(!_objGroupPermission.MANAGEPRIVATEOFFER ? false : new Nullable<bool>());
 
                 if (dsOffer != null && dsOffer.Tables[0].Rows.Count > 0)
                 {
                     //wdgOffer.ClearDataSource();
                     wdgOffer.DataSource = dsOffer;
                     wdgOffer.DataBind();
+
+                    this.wdgOffer.Columns[Localize("ISPRIVATE_COLUMN")].Hidden = false;
+                    if (_objGroupPermission != null && !_objGroupPermission.MANAGEPRIVATEOFFER)
+                        this.wdgOffer.Columns[Localize("ISPRIVATE_COLUMN")].Hidden = true;
                 }
                 else
                 {
@@ -122,20 +128,17 @@ namespace HA.HALo.WebApp
                 if (dsOfferDetail.Tables[0].Rows.Count > 0)
                 {
                     Offer = dsOfferDetail.Tables[0].Rows[0];
-                    txtAvailableAmountnew.Text = "$ " + Offer[17].ToString();
-                    //string properties = Offer[18].ToString();
-                    //string[] prp = properties.Split(',').Distinct().ToArray();
-                    //int Count = 0;
-                    //var dicProperty = new Dictionary<string, string>();
-                    //foreach (var item in prp)
-                    //{
-                    //    dicProperty.Add(Count.ToString(), item);
-                    //    Count++;
-                    //}
-                    //lstProperty.DataSource = dicProperty;
-                    //lstProperty.DataTextField = "Value";
-                    //lstProperty.DataValueField = "Key";
-                    //lstProperty.DataBind();
+                    txtAvailableAmountnew.Text = "$ " + Offer[17].ToString();                    
+                    if (_objGroupPermission != null && !_objGroupPermission.MANAGEPRIVATEOFFER)
+                    {
+                        trPrivate.Visible = false;
+                    }
+                    else
+                    {
+                        
+                        trPrivate.Visible = true;
+                        txtPrivate.Text = dsOfferDetail.Tables[0].Rows[0]["IsPrivate"].ToString().Equals("false", StringComparison.InvariantCultureIgnoreCase) ? "N" : "Y";
+                    }                    
                 }
                 else
                 {
@@ -204,7 +207,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         DoVoidOffer(OverRideType.DeleteOffer.ToString());
-                       
+
                     }
                 }
             }
@@ -466,7 +469,7 @@ namespace HA.HALo.WebApp
                 selectedValue = Convert.ToInt64(ddlReason.SelectedValue);
             }
 
-            if (objOffer.USP_UC_X_OfferMaster_VoidByOfferMasterId(offerid, sourcePropertyID , objSessionInfo.LoginName, authorizerID) > 0)
+            if (objOffer.USP_UC_X_OfferMaster_VoidByOfferMasterId(offerid, sourcePropertyID, objSessionInfo.LoginName, authorizerID) > 0)
             {
                 _lnPropId = Convert.ToInt64(Session["DefaultProp"]);
                 FormDAL.InsertOverridingLog(Request.UserHostAddress, TxtAuthComment.Text.ToString(), "", objSessionInfo.LoginName, "", "", 0, _lnPropId, OverRideType.DeleteOffer, objSessionInfo.LoginName, offerid, Convert.ToInt64(ddlReason.SelectedValue), 1);

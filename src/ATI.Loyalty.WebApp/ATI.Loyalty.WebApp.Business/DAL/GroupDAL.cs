@@ -8,18 +8,19 @@ using System.Transactions;
 using System.Web.Configuration;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class GroupDAL : IGroupDal
     {
         public List<GroupDetail> GetGroups(GroupDetail objEntity)
         {
             var objReturn = new List<GroupDetail>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
             if (objEntity.Id > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
@@ -67,7 +68,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetGroupDetails(GroupDetail objEntity)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
             if (objEntity.Id > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
@@ -95,7 +97,8 @@ namespace HA.HALo.WebApp.Business
         public long InsertGroup(GroupDetail objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Insert");
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
             db.AddInParameter(dbCommand, "@GroupDescription", DbType.String, objEntity.GroupDescription);
@@ -136,7 +139,8 @@ namespace HA.HALo.WebApp.Business
         public long UpdateGroup(GroupDetail objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
@@ -180,7 +184,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet IsGroupAlreadyExists(string Name, long ID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Group_IsExistsGroup");
@@ -204,7 +209,8 @@ namespace HA.HALo.WebApp.Business
         public long UpdateGroupMultiplier(GroupMultiplier objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Multiplier_Update");
             db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.ID);
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
@@ -238,7 +244,8 @@ namespace HA.HALo.WebApp.Business
         public static GroupMultiplier GetGroupMultiplierDetail(long groupID)
         {
             GroupMultiplier result = null;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_Multiplier_Get]");
             db.AddInParameter(dbCommand, "@GroupID", DbType.Int64, groupID);
             try
@@ -275,7 +282,8 @@ namespace HA.HALo.WebApp.Business
             long playerId = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_GetPlayerByUniversalID");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalPlayerId);
                 playerId = (long)db.ExecuteScalar(dbCommand);
@@ -297,7 +305,7 @@ namespace HA.HALo.WebApp.Business
         public static long InsertGroupPlayer(Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
         {
             long saved;
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try
@@ -337,7 +345,7 @@ namespace HA.HALo.WebApp.Business
                         InsertUserTransactionData(objSqlCon, lstPlayer, userID);
                         scope.Complete();
                     }
-                   
+
                 }
                 catch (Exception ex)
                 {
@@ -393,7 +401,8 @@ namespace HA.HALo.WebApp.Business
         {
             long saved = 0;
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_PromoGroup_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@GroupID", DbType.Int64, groupId);
@@ -421,7 +430,8 @@ namespace HA.HALo.WebApp.Business
             int playerCounts = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_GetCount");
                 db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
                 playerCounts = (Int32)db.ExecuteScalar(dbCommand);
@@ -446,7 +456,8 @@ namespace HA.HALo.WebApp.Business
             bool isExists = false;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_GetCount");
                 db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.GroupId);
                 db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, objEntity.PlayerId);
@@ -470,7 +481,8 @@ namespace HA.HALo.WebApp.Business
         public static PlayerGroup GetPlayerListStatus(PlayerGroup objEntity)
         {
             var objReturn = new PlayerGroup();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_PlayerListStatus");
             if (objEntity.GroupId > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.GroupId);
@@ -510,7 +522,8 @@ namespace HA.HALo.WebApp.Business
             long saved = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_Delete");
                 db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
                 var obj = db.ExecuteNonQuery(dbCommand);
@@ -531,7 +544,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetPlayerListByGroup(long GroupID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_GROUP_GetPlayerListbyGroup]");

@@ -8,20 +8,18 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using System.Reflection;
-using HA.HALo.WebApp.CommonBase;
-using BUSINESS.Utitlity;
-using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Common.Shared.Entity;
-using Serilog;
-using DocumentFormat.OpenXml.Office2010.Excel;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ClosedXML.Excel;
+using System.IO;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class EditGroupPermissions : BasePage
     {
@@ -50,7 +48,21 @@ namespace HA.HALo.WebApp
         private const string PLAYER_ID = "PlayerId";
         private const string ACTIONS = "actions";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
-
+        private const string Table1 = "Table1";
+        private const string Content_Type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+        private const string Content_Disposition = "content-disposition";
+        private const string TemplateFileName = "UserGroupAndPermissionUploadTemplate.xlsx";
+        private const string ExportFileName = "UserGroupAndPermissionUpload.xlsx";
+        private const string Exlsheet1 = "ADGroups";
+        private const string Exlsheet2 = "GroupPermissions";
+        private const string ColUserGroup = "User Group";
+        private const string ColPermissionName = "Permission Name";
+        private const string ColCategory = "Category";
+        private const string ColDescription = "Description";
+        private const string ColEnable = "Enable(Y/N)";
+        private const string ColGlobal = "Global(Y/N)";
+        private const string ColProperty = "Property";
+        private const string AttachmentFile = "attachment;filename=";
         #endregion
 
         /// <summary>
@@ -84,7 +96,7 @@ namespace HA.HALo.WebApp
                         btnSave.Enabled = false;
                     }
                 }
-                setPermissions();              
+                setPermissions();
             }
             catch (Exception ex)
             {
@@ -243,7 +255,7 @@ namespace HA.HALo.WebApp
 
                     if (hasAccess != "")
                         hasAccess = hasAccess.Substring(0, hasAccess.Length - 1);
-                    objAccessControlManager.createFunctionGroup(Convert.ToInt64(ddlUsergrp.SelectedValue.ToString()), hasAccess, UserName);
+                    UpdateUserPermissioninBulk(objAccessControlManager, hasAccess);
                     Session["actions"] = "";
                     lblMessage.Text = (string)GetLocalResourceObject("SAVE_PERMISSION");
                     lblMessage.ForeColor = System.Drawing.Color.Green;
@@ -848,72 +860,74 @@ namespace HA.HALo.WebApp
                         lblMessage.ForeColor = System.Drawing.Color.Red;
                     }
                 }
-                    ADGroupDepartmentDAL adGroupDepartmentDal = new ADGroupDepartmentDAL();
-                    AccessControlManager objAccessControlManager = new AccessControlManager();
+                ADGroupDepartmentDAL adGroupDepartmentDal = new ADGroupDepartmentDAL();
+                AccessControlManager objAccessControlManager = new AccessControlManager();
 
-                    long sourceAdgroupId = 0;
-                    long destinationAdgroupId = 0;
-                    long.TryParse(ddlCopyFrom.SelectedValue, out sourceAdgroupId);
-                    long.TryParse(ddlCopyTo.SelectedValue, out destinationAdgroupId);
+                long sourceAdgroupId = 0;
+                long destinationAdgroupId = 0;
+                long.TryParse(ddlCopyFrom.SelectedValue, out sourceAdgroupId);
+                long.TryParse(ddlCopyTo.SelectedValue, out destinationAdgroupId);
 
-                    SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
-                    if (sourceAdgroupId > 0 && destinationAdgroupId > 0)
+                if (sourceAdgroupId > 0 && destinationAdgroupId > 0)
+                {
+                    //Save Permissions
+                    DataSet associatedPermissions = objAccessControlManager.getFunctionsForUSerGroupAll(sourceAdgroupId, objSessionInfo.GlobalPrivilege);
+                    if (associatedPermissions != null && associatedPermissions.Tables.Count > 0 && associatedPermissions.Tables[0].Rows.Count > 0)
                     {
-                        //Save Permissions
-                        DataSet associatedPermissions = objAccessControlManager.getFunctionsForUSerGroupAll(sourceAdgroupId, objSessionInfo.GlobalPrivilege);
-                        if (associatedPermissions != null && associatedPermissions.Tables.Count > 0 && associatedPermissions.Tables[0].Rows.Count > 0)
-                        {
-                            var data = associatedPermissions.Tables[0].AsEnumerable();
-                            string activePermissions = String.Join(COMMA_SEPERATOR, (from r in data where r.Field<bool>(IS_ACTIVE) == true select r.Field<long>(FUNCTION_ID)));
-                            objAccessControlManager.createFunctionGroup(destinationAdgroupId, activePermissions, UserName);
-                        }
-                        //Save Site Association
-                        string activeSiteAssociations = string.Empty;
-                        DataSet associatedSites = objAccessControlManager.getSitesforAdGroup(sourceAdgroupId, YES);
-                        StringBuilder loggedinProperties = (StringBuilder)Session[LOGIN_PROPERTIES];
-                        string[] properties = loggedinProperties.ToString().Split(',');
-                        if (associatedSites != null && associatedSites.Tables.Count > 0 && associatedSites.Tables[0].Rows.Count > 0)
-                        {
-                            var data = associatedSites.Tables[0].AsEnumerable();
-                            if (objSessionInfo.GlobalPrivilege == false)
-                            {
-                                activeSiteAssociations = String.Join(COMMA_SEPERATOR, (from r in data select r.Field<long>(PROPERTY_ID)).FirstOrDefault(x => properties.Any(z => z == x.ToString())));
-                            }
-                            else
-                            {
-                                activeSiteAssociations = String.Join(COMMA_SEPERATOR, (from r in data select r.Field<long>(PROPERTY_ID)));
-                            }
-                            long defaultSite = (from r in data where r.Field<Boolean>(DEFAULT_FLAG) == true select r.Field<long>(PROPERTY_ID)).FirstOrDefault();
-                            objAccessControlManager.createADGroupSiteList(destinationAdgroupId, activeSiteAssociations, UserName, Convert.ToInt32(defaultSite));
-                        }
-
-                        //Save Department Association
-                        DataSet dsAllDepartments = adGroupDepartmentDal.GetAllDepartment();
-                        DataSet dsSelectedDepartments = adGroupDepartmentDal.GetAllDepartmentByADGroup(sourceAdgroupId);
-                        string selectedDepartments = String.Join(COMMA_SEPERATOR, (from ds1 in dsAllDepartments.Tables[0].AsEnumerable()
-                                                                                   join ds2 in dsSelectedDepartments.Tables[0].AsEnumerable()
-                                                                                       on ds1.Field<long>(ID_Constant)
-                                                                                       equals ds2.Field<long>(DEPARTMENT_ID)
-                                                                                   select ds1.Field<long>(ID_Constant)));
-
-                        adGroupDepartmentDal.ADGroupDepartmentXref_InsAndUpdate(destinationAdgroupId, selectedDepartments, UserName);
-
-
-                        //Load Edit Permission Page
-                        ddlUsergrp.SelectedValue = destinationAdgroupId.ToString();
-                        getSelectedSites();
-                        getSites();
-                        GetDept();
-                        Btneditfns_Click(null, null);
-                        lblMessage.Text = (string)GetLocalResourceObject("Copy_Persmission_SuccessMsg") + ddlCopyTo.SelectedItem.Text;
-                        lblMessage.ForeColor = System.Drawing.Color.Green;
-                }
-                    else
-                    {
-                        lblMessage.Text = INVALID_USER_GROUP_ERROR;
-                        lblMessage.ForeColor = System.Drawing.Color.Red;
+                        var data = associatedPermissions.Tables[0].AsEnumerable();
+                        string activePermissions = String.Join(COMMA_SEPERATOR, (from r in data where r.Field<bool>(IS_ACTIVE) == true select r.Field<long>(FUNCTION_ID)));
+                        UpdateUserPermissioninBulk(objAccessControlManager, activePermissions);
                     }
+                    //Save Site Association
+                    string activeSiteAssociations = string.Empty;
+                    DataSet associatedSites = objAccessControlManager.getSitesforAdGroup(sourceAdgroupId, YES);
+                    StringBuilder loggedinProperties = (StringBuilder)Session[LOGIN_PROPERTIES];
+                    string[] properties = loggedinProperties.ToString().Split(',');
+                    if (associatedSites != null && associatedSites.Tables.Count > 0 && associatedSites.Tables[0].Rows.Count > 0)
+                    {
+                        var data = associatedSites.Tables[0].AsEnumerable();
+                        if (objSessionInfo.GlobalPrivilege == false)
+                        {
+                            activeSiteAssociations = String.Join(COMMA_SEPERATOR, (from r in data select r.Field<long>(PROPERTY_ID)).FirstOrDefault(x => properties.Any(z => z == x.ToString())));
+                        }
+                        else
+                        {
+                            activeSiteAssociations = String.Join(COMMA_SEPERATOR, (from r in data select r.Field<long>(PROPERTY_ID)));
+                        }
+                        long defaultSite = (from r in data where r.Field<Boolean>(DEFAULT_FLAG) == true select r.Field<long>(PROPERTY_ID)).FirstOrDefault();
+
+                        CreateADGroupSiteMapping(activeSiteAssociations, defaultSite, ddlCopyTo);
+                       
+                    }
+
+                    //Save Department Association
+                    DataSet dsAllDepartments = adGroupDepartmentDal.GetAllDepartment();
+                    DataSet dsSelectedDepartments = adGroupDepartmentDal.GetAllDepartmentByADGroup(sourceAdgroupId);
+                    string selectedDepartments = String.Join(COMMA_SEPERATOR, (from ds1 in dsAllDepartments.Tables[0].AsEnumerable()
+                                                                               join ds2 in dsSelectedDepartments.Tables[0].AsEnumerable()
+                                                                                   on ds1.Field<long>(ID_Constant)
+                                                                                   equals ds2.Field<long>(DEPARTMENT_ID)
+                                                                               select ds1.Field<long>(ID_Constant)));
+
+                    adGroupDepartmentDal.ADGroupDepartmentXref_InsAndUpdate(destinationAdgroupId, selectedDepartments, UserName);
+
+
+                    //Load Edit Permission Page
+                    ddlUsergrp.SelectedValue = destinationAdgroupId.ToString();
+                    getSelectedSites();
+                    getSites();
+                    GetDept();
+                    Btneditfns_Click(null, null);
+                    lblMessage.Text = (string)GetLocalResourceObject("Copy_Persmission_SuccessMsg") + ddlCopyTo.SelectedItem.Text;
+                    lblMessage.ForeColor = System.Drawing.Color.Green;
+                }
+                else
+                {
+                    lblMessage.Text = INVALID_USER_GROUP_ERROR;
+                    lblMessage.ForeColor = System.Drawing.Color.Red;
+                }
             }
             catch (Exception ex)
             {
@@ -921,6 +935,26 @@ namespace HA.HALo.WebApp
                 lblMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private void UpdateUserPermissioninBulk(AccessControlManager objAccessControlManager, string activePermissions)
+        {
+            string[] arrFunctionIds = activePermissions.Split(',');
+
+            DataTable dtPermissions = new DataTable();
+            dtPermissions.Columns.Add("ADGroupId", typeof(long));
+            dtPermissions.Columns.Add("FunctionId", typeof(long));
+            dtPermissions.Columns.Add("GlobalFlag", typeof(bool));
+
+            if (arrFunctionIds.Length > 0)
+            {
+                long userGroupId = Convert.ToInt64(ddlUsergrp.SelectedValue.ToString());
+                foreach (var id in arrFunctionIds)
+                {
+                    dtPermissions.Rows.Add(userGroupId, id, true);
+                }
+            }
+            objAccessControlManager.createFunctionGroup(dtPermissions, UserName);
         }
 
         protected void ddlCopyFrom_SelectedIndexChanged(object sender, EventArgs e)
@@ -1132,8 +1166,7 @@ namespace HA.HALo.WebApp
 
                 if (defaultValue != 0)
                 {
-                    AccessControlManager objAccessControlManager = new AccessControlManager();
-                    objAccessControlManager.createADGroupSiteList(Convert.ToInt64(ddlUsergrp.SelectedValue.ToString()), strSiteIds, UserName, defaultValue);
+                    CreateADGroupSiteMapping(strSiteIds, defaultValue, ddlUsergrp);
                     lblMessage.Text = string.Empty;
                     Session["AssignedProperties"] = strSiteIds;
                 }
@@ -1178,6 +1211,28 @@ namespace HA.HALo.WebApp
             }
 
 
+        }
+
+        private void CreateADGroupSiteMapping(string strSiteIds, long defaultValue, DropDownList ddADGroup)
+        {
+            DataTable dtADGroups = new DataTable();
+            dtADGroups.Columns.Add("PropertyID", typeof(long));
+            dtADGroups.Columns.Add("ADGroupName", typeof(string));
+            dtADGroups.Columns.Add("GlobalFlag", typeof(bool));
+            dtADGroups.Columns.Add("ADGroupId", typeof(long));
+            dtADGroups.Columns.Add("IsDefaultProperty", typeof(bool));
+            bool isdefault = false;
+            foreach (var propid in strSiteIds.Split(','))
+            {
+                if (propid.Equals(defaultValue.ToString()))
+                    isdefault = true;
+
+                dtADGroups.Rows.Add(propid, ddADGroup.SelectedItem, false, ddADGroup.SelectedValue, isdefault);
+                isdefault = false;
+            }
+
+            ConfigADGroupManager objConfigADGroupManager = new ConfigADGroupManager();
+            objConfigADGroupManager.SaveADGroupPropertyList(dtADGroups, false, UserName, false, true);
         }
 
         protected void btnCancelSites_Click(object sender, EventArgs e)
@@ -1253,8 +1308,8 @@ namespace HA.HALo.WebApp
             try
             {
                 var index = 1;
-                var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup").ToList();              
-                var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageFlexRuleList" && i.HasAccess == "Y").ToList();                
+                var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup").ToList();
+                var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageFlexRuleList" && i.HasAccess == "Y").ToList();
                 if (archivalMenulst.Count() > 1)
                 {
                     foreach (var archival in archivalMenulst)
@@ -1269,11 +1324,11 @@ namespace HA.HALo.WebApp
                 {
                     foreach (var reward in rewardRuleList)
                     {
-                         if (rewardRuleList.Count() > index)
-                             lstMenuDetailsInfo.Remove(reward);
-                         index = index + 1;
+                        if (rewardRuleList.Count() > index)
+                            lstMenuDetailsInfo.Remove(reward);
+                        index = index + 1;
                     }
-                }                           
+                }
             }
             catch (Exception ex)
             {
@@ -1448,6 +1503,105 @@ namespace HA.HALo.WebApp
             }
         }
 
+        protected void lbDownloadSampleXls_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DataSet GroupPermissions = GetPermissonsData(false);
+                CreateXLWorkbook(GroupPermissions, TemplateFileName);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+        private void CreateXLWorkbook(DataSet GroupPermissions, string fielName)
+        {
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                var sheet1 = wb.Worksheets.Add(GroupPermissions.Tables[0]);
+                sheet1.Table(Table1).ShowAutoFilter = false;
+                sheet1.Table(Table1).Theme = XLTableTheme.None;
+                sheet1.Columns().AdjustToContents();
+
+                var sheet2 = wb.Worksheets.Add(GroupPermissions.Tables[1]);
+                sheet2.Table(Table1).ShowAutoFilter = false;
+                sheet2.Table(Table1).Theme = XLTableTheme.None;
+                sheet2.Columns().AdjustToContents();
+
+                Response.Clear();
+                Response.Buffer = true;
+                Response.Charset = "";
+                Response.ContentType = Content_Type;
+                Response.AddHeader(Content_Disposition, AttachmentFile + fielName);
+                using (MemoryStream MyMemoryStream = new MemoryStream())
+                {
+                    wb.SaveAs(MyMemoryStream);
+                    MyMemoryStream.WriteTo(Response.OutputStream);
+                    Response.Flush();
+                    Response.End();
+                }
+            }
+        }
+
+        private DataSet GetPermissonsData(bool isExport)
+        {
+            AccessControlManager objAccessControlManager = new AccessControlManager();
+            SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+            DataSet ds = objAccessControlManager.getFunctionsForUSerGroupAll(Convert.ToInt64(ddlUsergrp.SelectedValue.ToString()), objSessionInfo.GlobalPrivilege, null, isExport);
+            DataTable dt = ds.Tables[0];
+            DataSet resultDS = new DataSet();
+            DataTable dtADGropus = new DataTable(Exlsheet1);
+            dtADGropus.Columns.Add(ColUserGroup, typeof(string));
+            dtADGropus.Columns.Add(ColProperty, typeof(string));
+            dtADGropus.Columns.Add(ColGlobal, typeof(string));
+            resultDS.Tables.Add(dtADGropus);
+
+            DataTable dtPermissons = new DataTable(Exlsheet2);
+            dtPermissons.Columns.Add(ColUserGroup, typeof(string));
+            dtPermissons.Columns.Add(ColPermissionName, typeof(string));
+            dtPermissons.Columns.Add(ColCategory, typeof(string));
+            dtPermissons.Columns.Add(ColDescription, typeof(string));
+            dtPermissons.Columns.Add(ColEnable, typeof(string));
+
+
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                DataView dataView = dt.DefaultView;
+                if (isExport)
+                    dataView.Sort = "UserGroup,FunctionCode";
+                else
+                    dataView.Sort = "FunctionCode";
+
+                foreach (DataRowView dr in dataView)
+                {
+                    dtPermissons.Rows.Add
+                        (
+                      isExport ? dr["UserGroup"] : null,
+                        dr["FunctionCode"],
+                        dr["Category"],
+                        dr["FunctionDesc"],
+                        isExport ? (SafeDataUtil.SafeInt(dr["IsActive"]) > 0 ? "Y" : "N") : null
+                        );
+                }
+            }
+            resultDS.Tables.Add(dtPermissons);
+            resultDS.AcceptChanges();
+            return resultDS;
+        }
+        protected void btnExportPermissions_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DataSet GroupPermissions = GetPermissonsData(true);
+                CreateXLWorkbook(GroupPermissions, ExportFileName);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+
+            }
+        }
     }
 }
 

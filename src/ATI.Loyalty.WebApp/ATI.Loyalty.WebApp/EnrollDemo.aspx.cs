@@ -5,11 +5,11 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.External.DataMagine.DataMagine;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.Common.Authentication;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class EnrollDemo : System.Web.UI.Page
     {
@@ -76,8 +76,8 @@ namespace HA.HALo.WebApp
 
         protected void btnAddPatron_Click(object sender, EventArgs e)
         {
-            Response.Redirect("HALaunch:Add / Update Patron - Add Patron||");
-            //ClientScript.RegisterStartupScript(this.Page.GetType(), "", "window.open('HALaunch:Add / Update Patron - Add Patron||','');", true);
+            Response.Redirect("ATI.Loyalty.Assist:Add / Update Patron - Add Patron||");
+            //ClientScript.RegisterStartupScript(this.Page.GetType(), "", "window.open('ATI.Loyalty.Assist:Add / Update Patron - Add Patron||','');", true);
         }
 
         protected void btnShowWebCam_Click(object sender, EventArgs e)

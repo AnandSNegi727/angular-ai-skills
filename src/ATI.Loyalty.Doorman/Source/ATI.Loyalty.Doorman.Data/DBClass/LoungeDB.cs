@@ -1,16 +1,18 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HA.HALo.Lounge.Common.Interfaces;
-using HA.Common.Container;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Utilities;
 using System.Data;
 using System.Data.Common;
 using System.Data.Sql;
 using HA.HALo.Lounge.Common.Enums;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using HA.HALo.Lounge.Common.Entity;
+using HA.HALo.Lounge.Common.Constants;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.Lounge.Data
 {
@@ -36,7 +38,8 @@ namespace HA.HALo.Lounge.Data
             {
                 Connect();
 
-                Database db = DatabaseFactory.CreateDatabase("MoheganLoungeDB");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.OasisLoyaltyDB);
                 DbCommand cmd = db.GetStoredProcCommand("lng.usp_UC_X_LoungeMessageGet");
 
                 db.AddInParameter(cmd, "loungeMessageTypeID", DbType.Int64, messageType);
@@ -71,7 +74,8 @@ namespace HA.HALo.Lounge.Data
             {
                 Connect();
 
-                Database db = DatabaseFactory.CreateDatabase("MoheganLoungeDB");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.OasisLoyaltyDB);
                 DbCommand cmd = db.GetStoredProcCommand("lng.USP_UC_PL_LoungeListAccessCheck");
 
                 db.AddInParameter(cmd, "loungeId", DbType.Int64, loungeId);

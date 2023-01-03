@@ -9,7 +9,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// DashBoardTierHistoryDAL Class
@@ -24,7 +24,8 @@ namespace HA.HALo.WebApp.Business
             _ = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_getTierStatusHistory");
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);

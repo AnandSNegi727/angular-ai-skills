@@ -1,14 +1,13 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.Data;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.Data;
-using System.Data.Common;
 using System.Data;
-using ATI.Loyalty.Common.Shared;
+using System.Data.Common;
+using System.Linq;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class DisCompDAL
     {
@@ -20,7 +19,8 @@ namespace HA.Flex.DAL
         public DisCompDAL()
         {
             logger = new LogDAL();
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
         #region ADTLevel
         public List<ADTLevel> GetADTLevelList(long? ID)

@@ -1,8 +1,9 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlUpdateContactInfoPhonePopup"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlUpdateContactInfoPhonePopup"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:utilities="clr-namespace:ATI.Loyalty.Lite.Client.Utilities"
              mc:Ignorable="d" 
              d:DesignHeight="500" d:DesignWidth="500" Width="500">
     <Grid>
@@ -39,15 +40,14 @@
                             <Label Name="labelPhoneNumber" Content="Phone Number" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0"></Label>
                             <Label Name="labelStatus" Content="Status" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0"></Label>
                             <ComboBox Name="PhoneTypeComboBox" Grid.Row="0" Grid.Column="1" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center"></ComboBox>
-                            <TextBox Name="txtPhoneNumber" Grid.Row="1" Grid.Column="1" MaxLength="15" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="NumericOnly" LostFocus="txtPhoneNumber_LostFocus"></TextBox>
+                            <utilities:MaskedTextBox x:Name="txtPhoneNumber" Mask="Phone10Digit" Grid.Row="1" Grid.Column="1" MaxLength="15" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="NumericOnly" ></utilities:MaskedTextBox>
                             <ComboBox Name="StatusComboBox" Grid.Row="2" Grid.Column="1" Height="25" Width="280" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" DropDownClosed="StatusComboBox_DropDownClosed"></ComboBox>
                             <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
-                                <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold" Click="chkOptin_Click"></CheckBox>
-                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold"></CheckBox>
+                                <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Opt-In" FontWeight="Bold" Click="chkPreferred_Click"></CheckBox>
+                                <CheckBox Name="chkPreferred" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Preferred" FontWeight="Bold" Click="chkPreferred_Click"></CheckBox>
                                 <CheckBox Name="chkGlobalPreference" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="GlobalPreference" FontWeight="Bold"></CheckBox>
 
                             </StackPanel>
-                            <CheckBox Name="chkBad" Margin="10 5 5 0" HorizontalAlignment="Left" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Content="Bad" FontWeight="Bold"></CheckBox>
                         </Grid>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="0 150 30 40">

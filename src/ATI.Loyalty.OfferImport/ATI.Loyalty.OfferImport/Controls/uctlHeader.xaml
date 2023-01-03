@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="OfferUploadUtility.Controls.uctlHeader"
+﻿<UserControl x:Class="ATI.Loyalty.OfferImport.Controls.uctlHeader"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:lang="clr-namespace:Resources;assembly=ATI.Loyalty.OfferImport.Resources"
+             xmlns:lang="clr-namespace:ATI.Loyalty.OfferImport.Resources;assembly=ATI.Loyalty.OfferImport.Resources"
              mc:Ignorable="d" Height="50" Width="400" MouseDown="UserControl_MouseDown">
     <Grid Background="{StaticResource HeaderBackground}">
         <Border>
@@ -21,7 +21,7 @@
                     <Image VerticalAlignment="Stretch" HorizontalAlignment="Right" Grid.Column="0" Name="UserVerificationBadge"/>
                     <Button VerticalAlignment="Center" Grid.Column="1" Style="{StaticResource CrossButton}" BorderBrush="Transparent" Focusable="False" BorderThickness="0" Name="CrossButton" Click="CrossButton_Click">
                         <Button.Background>
-                            <ImageBrush ImageSource="/OfferUploadUtility;component/Images/imgRedX.png" />
+                            <ImageBrush ImageSource="/ATI.Loyalty.OfferImport;component/Images/imgRedX.png" />
                         </Button.Background>
                     </Button>
                 </Grid>

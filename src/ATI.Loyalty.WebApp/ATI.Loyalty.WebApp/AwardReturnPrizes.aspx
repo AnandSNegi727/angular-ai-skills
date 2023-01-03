@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="AwardReturnPrizes.aspx.cs" Inherits="HA.HALo.WebApp.AwardReturnPrizes" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="AwardReturnPrizes.aspx.cs" Inherits="ATI.Loyalty.WebApp.AwardReturnPrizes" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -649,7 +649,7 @@
                         </div>
                     </asp:Panel>
                     <div id="dvAlertMessage" class="modal fade">
-                        <div class="modal-dialog modal-lg">
+                        <div class="modal-dialog modal-dialog-centered">
                             <div class="modal-content">
                                 <div class="modal-header alert-info">
                                     <h4 class="modal-title"></h4>
@@ -671,9 +671,9 @@
                                 </asp:UpdatePanel>
                                 <div class="modal-footer">
                                     <div class="row">
-                                        <div class="form-group text-right text-white">
-                                            <a onclick="CloseAlertPopup();" class="btn btn-sm btn-secondary"><%= Localize("OK") %> </a>
-                                        </div>
+                                           <div class=" text-right">
+                                    <input type="submit" name="BtnCancel" value=<%= Localize("CANCEL") %> onclick="CloseAlertPopup();" id="BtnCancel" class="btn btn-sm btn-secondary">
+                                </div>
                                     </div>
                                 </div>
 

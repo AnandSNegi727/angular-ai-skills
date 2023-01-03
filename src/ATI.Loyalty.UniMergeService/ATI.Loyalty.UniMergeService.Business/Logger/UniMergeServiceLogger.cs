@@ -1,7 +1,7 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
-using static OasisLoyalty.UniMergeService.Shared.Enums.Enums;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
 
 namespace OasisLoyalty.UniMergeService.Business.Logger
 {

@@ -1,25 +1,21 @@
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using System.Windows.Threading;
-using HALo.SideCar.Client.Utilities;
-using System.Configuration;
-using ATI.Loyalty.Common.Shared;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlEnrollPlayer_PrintCard.xaml
@@ -39,7 +35,11 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     txtCardPrint.Text = Convert.ToString(App.OtherCriteria.DefaultCount);
                 }
-                lblMaxNumberOfCard.Text = "Maximum [9]";
+                int maxActiveCards = App.OtherCriteria.MaxActiveCards;
+                if (maxActiveCards == 0)
+                    lblMaxNumberOfCard.Text = "No Limit";
+                else
+                    lblMaxNumberOfCard.Text = String.Format("Maximum [{0}]", maxActiveCards);
             }
             catch (Exception ex)
             {
@@ -56,6 +56,7 @@ namespace HALo.SideCar.Client.UserControls
             try
             {
                 UIHelper.RemoveComponent(this.Parent);
+                NavigateToDashboard();
             }
             catch (Exception ex)
             {
@@ -79,7 +80,7 @@ namespace HALo.SideCar.Client.UserControls
                 proc.EnableRaisingEvents = false;
                 proc.StartInfo.CreateNoWindow = true;
                 proc.StartInfo.UseShellExecute = false;
-                proc.StartInfo.Arguments = "halaunch:PRN[" + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.EnrollmentnewUniversalPlayerId.Trim() + "] [] [" + count + "]";
+                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.EnrollmentnewUniversalPlayerId.Trim() + "] [] [" + count + "] [" + App.UserName + "]";
                 proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
                 if (!File.Exists(proc.StartInfo.FileName))
                 {
@@ -102,6 +103,19 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
+                int maxActiveCards = App.OtherCriteria.MaxActiveCards;
+                int currentVal = SafeDataUtil.SafeInt(txtCardPrint.Text);
+                if (currentVal <= 0)
+                {
+                    MessageBox.Show("Please enter cardprint count greater than 0.");
+                    return;
+                }
+                if (maxActiveCards  !=0 &&maxActiveCards < currentVal)
+                {
+                    MessageBox.Show(String.Format("Number of cards to be print can't be greater than {0}", maxActiveCards));
+                    return;
+                }
+
                 if (_clientManager.ValidatePropertyConfig(ClientManager.PropertyID.ToString(), ClientManager.EnrollmentnewPlayerId, "PlayerEnrollPrinting"))
                 {
 
@@ -132,23 +146,26 @@ namespace HALo.SideCar.Client.UserControls
                 }
 
                 this.Visibility = Visibility.Hidden;
-                var info = new PlayerInfo();
-                info.UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId.Trim();
-                var searchPlayer = _clientManager.searchPlayer(info);
-                ClientManager.objPlayerSearch = searchPlayer[0];
-                if (searchPlayer != null && searchPlayer.Count > 0)
-                {
-                    ClientManager.EnrollmentPlayerSearch = "enroll";
-                    var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
-                    home.DashBoardLoading(searchPlayer[0]);
-                }
+                NavigateToDashboard();
             }
             catch (Exception ex)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in btnPrint_MouseLeftButtonUp UctlPrintPlayerCard: " + ex.Message);
             }
         }
-
+        private void NavigateToDashboard()
+        {
+            var info = new PlayerInfo();
+            info.UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId.Trim();
+            var searchPlayer = _clientManager.searchPlayer(info);
+            ClientManager.objPlayerSearch = searchPlayer[0];
+            if (searchPlayer != null && searchPlayer.Count > 0)
+            {
+                ClientManager.EnrollmentPlayerSearch = "enroll";
+                var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                home.DashBoardLoading(searchPlayer[0]);
+            }
+        }
         public static FrameworkElement GetDescendantFromName(DependencyObject parent, string name)
         {
             int count = VisualTreeHelper.GetChildrenCount(parent);

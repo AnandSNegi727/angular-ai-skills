@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using BUSINESS.Interfaces;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 

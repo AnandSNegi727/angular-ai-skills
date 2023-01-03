@@ -1,14 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.Text;
+using ATI.Loyalty.Doorman.Common;
 using Infragistics.Web.UI.EditorControls;
-using HA.Lounge.Common;
+using System;
+using System.Text;
+using System.Web.UI.WebControls;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class AddCalendar : System.Web.UI.Page
     {

@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -229,6 +229,42 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFilterAwardType;
+
+        /// <summary>
+        /// dvFilterLabel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvFilterLabel;
+
+        /// <summary>
+        /// lblPrivate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPrivate;
+
+        /// <summary>
+        /// dvPrivateFilter control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvPrivateFilter;
+
+        /// <summary>
+        /// ddlIsPrivate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlIsPrivate;
 
         /// <summary>
         /// btnGetResultAwardType control.
@@ -480,7 +516,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucMessage1;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage1;
 
         /// <summary>
         /// pnlAwardDetailModalPopup control.
@@ -706,6 +742,24 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtVoidedDate;
+
+        /// <summary>
+        /// lblPrivateField control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPrivateField;
+
+        /// <summary>
+        /// txtPrivateField control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtPrivateField;
 
         /// <summary>
         /// lblProperty control.

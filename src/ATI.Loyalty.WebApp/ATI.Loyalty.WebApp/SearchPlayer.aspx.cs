@@ -1,11 +1,11 @@
 using System;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using System.Globalization;
 using System.Web;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class SearchPlayer : System.Web.UI.Page
     {       
@@ -43,6 +43,7 @@ namespace HA.HALo.WebApp
         protected void LinkButton1_Click(object sender, EventArgs e)
         {
             Session["PlayerSearchSessionData"] = null;
+            Session["IsPlayerSearched"] = true;
             Response.Redirect(hdnurl.Value);
         }
         private DataSet ModifySearchResultWithDAPPlan(DataSet ds)

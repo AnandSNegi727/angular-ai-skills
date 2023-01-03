@@ -11,14 +11,14 @@ using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Web.UI.HtmlControls;
 using System.Xml.Linq;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Text;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerInfoSync_Popup : System.Web.UI.Page
     {
@@ -55,8 +55,7 @@ namespace HA.HALo.WebApp
                 str_UniversalPlayerID = Request.QueryString["Child"];
                 //Session["str_UniversalPlayerID"] = str_UniversalPlayerID.ToString();
                 
-                BtnSync.Visible = false;
-                imgStopSync.Visible = false;
+                BtnSync.Visible = false;                
                 if (!IsPostBack)
                 {
                     ViewState["PasswordValidity1"] = 0;
@@ -162,37 +161,10 @@ namespace HA.HALo.WebApp
         /// <param name="sender"></param>
         /// <param name="e"></param>
         protected void BtnSync_Click(object sender, EventArgs e)
-        {
-            //string propertyList = string.Empty;
-
-            //try
-            //{
-            //    if (ListSelectedProperty.Items.Count > 0)
-            //    {
-            //        foreach (ListItem li in ListSelectedProperty.Items)
-            //        {
-            //            propertyList += li.Value + ",";
-
-            //        }
-            //        if (propertyList.Length > 1)
-            //        {
-            //            propertyList = propertyList.Substring(0, propertyList.Length - 1);
-            //        }
-            //        objPlayerManager.SyncPlayer(Convert.ToInt32(Session["PlayerId"]), propertyList);
-            //    }
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    ErrorLoggerDAL.ErrorLog("BtnSync_Click", "DashBoardPlayerInfo", ex.Message);
-            //}
+        {           
             try
             {
-                EnableDisable(false);
-                imgStopSync.Visible = true;
-                //hdnSync.Value = "0";
-                Session["hdnSync"] = "0";
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "doTimerSync();", true);
+                SyncProperty();                                                
             }
             catch (Exception ex)
             {
@@ -202,41 +174,7 @@ namespace HA.HALo.WebApp
 
         }
 
-
-        protected void imgStopSync_Click(object sender, EventArgs e)
-        {
-            //hdnSync.Value = "1";
-            Session["hdnSync"] = "1";
-
-            try
-            {
-                if (ListSelectedProperty.Items.Count > 0)
-                {
-                    BtnSync.Visible = true;
-                }
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "PlayerDash", "dvProgressHide();", true);
-                EnableDisable(true);
-                ListSelectedProperty.Items.Clear();
-                GetPlayedProperty(Convert.ToInt32(Session["PlayerId"]));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("imgStopSync_Click", "DashBoardPlayerInfo", ex.Message);
-            }
-            finally
-            {
-                ListSelectedProperty.Items.Clear();
-                GetPlayedProperty(Convert.ToInt32(Session["PlayerId"]));
-            }
-        }
-        protected void hdnLnkSync_Click(object sender, EventArgs e)
-        {
-            if (Convert.ToString(Session["hdnSync"]) == "0")
-            {
-                SyncProperty();
-                // ListPropertyPlayed.ClearSelection();
-            }
-        }
+        
 
         #endregion
 
@@ -298,12 +236,12 @@ namespace HA.HALo.WebApp
                     }
                     long loginUserId;
                     var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
-                    long.TryParse(loginId, out loginUserId);
+                    long.TryParse(loginId, out loginUserId);                    
                     syncSuccess = objPlayerManager.SyncPlayer(Convert.ToString(Session["str_UniversalPlayerID"]), propertyList, loginUserId);
-
+                    
                     ListSelectedProperty.Items.Clear();
                     GetPlayedProperty(Convert.ToInt32(Session["PlayerId"]));
-                    lblStatus.Text = syncSuccess != null ? "Processed Successfully" : "This process did not complete successfully, Please contact IT.";
+                    lblStatus.Text = syncSuccess != null ? "Processed Successfully" : "This process did not complete successfully, Please contact IT.";                    
                 }
 
             }
@@ -318,18 +256,7 @@ namespace HA.HALo.WebApp
             }
         }
 
-
-        /// <summary>
-        /// Enable or disable button
-        /// </summary>
-        /// <param name="activate"></param>
-        private void EnableDisable(bool activate)
-        {           
-            if (imgStopSync.Visible == true)
-            {
-                imgStopSync.Visible = false;
-            }
-        }
+       
 
         #endregion
 

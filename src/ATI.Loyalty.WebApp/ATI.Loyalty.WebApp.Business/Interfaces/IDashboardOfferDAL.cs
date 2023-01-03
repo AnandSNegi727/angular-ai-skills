@@ -32,13 +32,13 @@ namespace BUSINESS.Interfaces
         /// <param name="PropertyIDs">The property i ds.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, bool DAPOVERRIDE, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidDateTo);
+        DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidDateTo);
 
         /// <summary>
         /// Gets the active offer master.
         /// </summary>
         /// <returns></returns>
-        DataSet GetActiveOfferMaster();
+        DataSet GetActiveOfferMaster(bool? isPrivate = null);
         /// <summary>
         /// Gets the not assigned offer.
         /// </summary>
@@ -46,7 +46,7 @@ namespace BUSINESS.Interfaces
         /// <param name="PropertyIDs">The property i ds.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, int top, int skip, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null);
+        List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int top, int skip, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null);
         /// <summary>
         /// Gets the offer detail.
         /// </summary>
@@ -82,7 +82,7 @@ namespace BUSINESS.Interfaces
         /// <param name="ValidationNumber">The validation number.</param>
         /// <param name="AuthorizerID">The authorizer identifier.</param>
         /// <returns></returns>
-        long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, string GamingDate = null, DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID = null, string authorizerID = null);
+        long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, DateTime? GamingDate=null , DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID = null, string authorizerID = null);
         /// <summary>
         /// Usps the uc pl offer remove offer from player.
         /// </summary>
@@ -136,6 +136,36 @@ namespace BUSINESS.Interfaces
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs);
+        DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs,bool hasAssignPrivateOfferPermission);
+       
+        /// <summary>
+        /// update the status of the offer assigned to player
+        /// </summary>
+        /// <param name="offerID"></param>
+        /// <param name="playerOfferId"></param>
+        /// <param name="userId"></param>
+        /// <param name="status"></param>
+        /// <param name="transactionDate"></param>
+        /// <returns></returns>
+         int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate);
+
+        /// <summary>
+        /// this method assign an offer to multiple players based on playerIds
+        /// </summary>
+        /// <param name="patronOffer"></param>
+        /// <returns></returns>
+        DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer);
+
+        /// <summary>
+        /// remove an offer assigned to multiple players
+        /// </summary>
+        /// <param name="offerMasterId"></param>
+        /// <param name="playerIds"></param>
+        /// <param name="updatedBy"></param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns>data set containing the errors during the removal </returns>
+        DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
+
     }
 }

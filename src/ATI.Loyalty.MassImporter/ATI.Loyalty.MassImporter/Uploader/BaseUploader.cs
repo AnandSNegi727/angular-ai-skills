@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Text;
 using System.Threading;
-using HA.HALo.Common.Shared;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public abstract class BaseUploader : IUploader
     {

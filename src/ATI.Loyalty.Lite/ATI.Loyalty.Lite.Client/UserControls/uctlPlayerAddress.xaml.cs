@@ -1,9 +1,9 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerAddress.xaml
@@ -49,6 +49,7 @@ namespace HALo.SideCar.Client.UserControls
         /// 
 
         private bool IsOldTempAddress = false;
+
         public uctlPlayerAddress()
         {
             InitializeComponent();
@@ -63,12 +64,26 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    stkpnl.IsEnabled = false;
+                    SetRequiredMessageVisibility(Visibility.Collapsed);
+                }
+                else
+                {
+                    stkpnl.IsEnabled = true;
+                }
 
             }
             catch (Exception)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlPlayerAddress UctlPlayerAddress_OnLoaded");
             }
+        }
+
+        private void SetRequiredMessageVisibility(Visibility visibility)
+        {
+            lblTypeRequired.Visibility = lblAddress1Required.Visibility = lblAddress2Required.Visibility = lblCityRequired.Visibility = lblCountryRequired.Visibility = lblStateRequired.Visibility = lblZipRequired.Visibility = labelMessage.Visibility = visibility;
         }
 
         /// <summary>
@@ -90,11 +105,11 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-                List<Entity.AddressType> lst = clientManager.GetAddressTypeList(propertyId, addressTypeId);
+                List<ATI.Loyalty.Lite.Entity.AddressType> lst = clientManager.GetAddressTypeList(propertyId, addressTypeId);
                 App.AddressType = lst;
                 if (lst.Count > 0)
                 {
-                    lst.Insert(0, new Entity.AddressType { AddressTypeName = "-- Select One --" });
+                    lst.Insert(0, new ATI.Loyalty.Lite.Entity.AddressType { AddressTypeName = "-- Select One --" });
                     TypeComboBox.ItemsSource = lst;
                     TypeComboBox.DisplayMemberPath = "AddressTypeName";
                     TypeComboBox.SelectedValuePath = "AddressTypeID";
@@ -262,10 +277,10 @@ namespace HALo.SideCar.Client.UserControls
                 EnrollmentTypeCriteria enrollmentTypeCriteria = App.EnrollmentTypeCriteriaList;
                 var enrollmentTypeField = enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(a => a.FieldName == "Address");
                 bool isRequiredCheck = enrollmentTypeField != null && enrollmentTypeField.IsRequired;
-                List<Entity.AddressType> address = App.AddressType;
+                List<ATI.Loyalty.Lite.Entity.AddressType> address = App.AddressType;
                 var addressMasterTypeId = address.FirstOrDefault(item => item.AddressTypeID == Convert.ToInt64(TypeComboBox.SelectedValue));
-                string[] poBoxMasterId = App.OtherCriteria.POBox.Split(',');
-                if (addressMasterTypeId != null)
+                string[] poBoxMasterId = App.OtherCriteria.POBox?.Split(',');
+                if (addressMasterTypeId != null && poBoxMasterId != null)
                 {
                     poBox = Array.Find(poBoxMasterId, x => x == Convert.ToString(addressMasterTypeId.AddressTypeMasterID));
                 }
@@ -320,6 +335,10 @@ namespace HALo.SideCar.Client.UserControls
                             sb.Append(",Address Line2 PO Box not allowed");
                         }
                     }
+                }
+                if (chkBad.IsChecked.GetValueOrDefault(false) && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for Bad status."));
                 }
             }
             return sb.ToString();
@@ -409,33 +428,17 @@ namespace HALo.SideCar.Client.UserControls
             string exclusionPlanName;
             BindAddressType(ClientManager.PropertyID, null);
             BindCountry(ClientManager.PropertyID, null);
-            BindDefaultAddressType();
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                BindDefaultAddressType();
+            }
             RequiredLabelAndIsOptInPerferredVisiblity();
-            if (ClientManager.EnrollmentMode == "edit")
+            if (ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
             {
                 PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
                 if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
                 {
                     IsCreditOrLimited = true;
-                }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
-                {
-                    if (objEnrollmentInfo.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (objEnrollmentInfo.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    stkpnl.IsEnabled = false;
-                }
-                else
-                {
-                    stkpnl.IsEnabled = true;
-                    lblHeaderMessage.Visibility = Visibility.Collapsed;
                 }
 
                 chkTempAddress.IsEnabled = txtDOBDate.IsEnabled = txtExpiryDate.IsEnabled = !UIHelper.IsRestrictedAction(Restrictions.AddTemporaryAddress, out exclusionPlanName);
@@ -563,7 +566,7 @@ namespace HALo.SideCar.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((Entity.AddressType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).AddressTypeID) > 0)
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.AddressType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).AddressTypeID) > 0)
                         {
                             playerAddress.CreatedBy = App.UserName;
                             playerAddress.CreatedDate = DateTime.Now;
@@ -717,25 +720,31 @@ namespace HALo.SideCar.Client.UserControls
                 if (tagvalue != null)
                 {
                     List<PlayerAddress> lstObjPlayerInfo = new List<PlayerAddress>();
-                    lstObjPlayerInfo = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
-                    lstObjPlayerInfo = lstObjPlayerInfo.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue && x.ID != Convert.ToInt64(tagvalue)).ToList();
-                    if (lstObjPlayerInfo.Count > 0)
+                    lstObjPlayerInfo = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null)?.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue && x.ID != Convert.ToInt64(tagvalue)).ToList();
+                    Tag = tagvalue.ToString();
+                    PlayerAddress ide = new PlayerAddress();
+                    ide.ID = Convert.ToInt64(Tag);
+                    ide.Active = false;
+                    ide.PropertyId = ClientManager.PropertyID;
+                    ide.Source = ClientManager.Source;
+                    ide.UserID = ClientManager.LogedInUser;
+                    ide.TransactionDate = DateTime.Now;
+                    ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
+
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
+                    
+                    clientManager.DeleteAddress(ide); 
+                    
+                    if (isPreferred)
                     {
-                        Tag = tagvalue.ToString();
-                        PlayerAddress ide = new PlayerAddress();
-                        ide.ID = Convert.ToInt64(Tag);
-                        ide.Active = false;
-                        ide.PropertyId = ClientManager.PropertyID;
-                        ide.Source = ClientManager.Source;
-                        ide.UserID = ClientManager.LogedInUser;
-                        ide.TransactionDate = DateTime.Now;
-                        ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
-                        clientManager.DeleteAddress(ide);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Address cannot be deleted without an existing non temp address.");
-                        return;
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID)?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        if (newPreferredInfo != null)
+                        {
+                            newPreferredInfo.Preferred = true;
+                            newPreferredInfo.TransactionDate = DateTime.Now;
+                            newPreferredInfo.UpdatedDate = DateTime.Now;
+                            clientManager.UpdateAddress(newPreferredInfo);
+                        }
                     }
                 }
                 if (ClientManager.EnrollmentMode == "edit")
@@ -769,7 +778,7 @@ namespace HALo.SideCar.Client.UserControls
         /// <param name="e">The <see cref="SelectionChangedEventArgs"/> instance containing the event data.</param>
         private void TypeComboBox_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            List<Entity.AddressType> address = App.AddressType;
+            List<ATI.Loyalty.Lite.Entity.AddressType> address = App.AddressType;
             var AddressMasterTypeId = address.FirstOrDefault(item => item.AddressTypeID == Convert.ToInt64(TypeComboBox.SelectedValue));
             string AddressType = AddressMasterTypeId.AddressTypeName;
             //string[] PoBoxMasterId = App.OtherCriteria.POBox.Split(',');
@@ -857,6 +866,30 @@ namespace HALo.SideCar.Client.UserControls
                 }
                     home1.txtBox_LostFocus(null,null);
             }
+        }
+
+        private void chkBad_Click(object sender, RoutedEventArgs e)
+        {
+            chkOptin.IsChecked = Preferred.IsChecked = !chkBad.IsChecked;
+        }
+
+        private void ValidateBadStatusCheck(object sender, RoutedEventArgs e)
+        {
+            chkBad.IsChecked = !(chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false));
+        }
+
+        public bool IsValidAddress()
+        {
+            return !Convert.ToString(TypeComboBox.SelectedValue).IsIn("-1","0")
+                || !string.IsNullOrEmpty(txtAddressLine1.Text)
+                || !string.IsNullOrEmpty(txtAddressLine2.Text)
+                || !string.IsNullOrEmpty(txtCity.Text)
+                || !Convert.ToString(CountryComboBox.SelectedValue).IsIn("-1", "0")
+                || !Convert.ToString(ComboState.SelectedValue).IsIn("-1", "0")
+                || !string.IsNullOrEmpty(txtZip.Text)
+                || !string.IsNullOrEmpty(txtZipPlusFour.Text)
+                || !string.IsNullOrEmpty(txtDOBDate.Text)
+                || !string.IsNullOrEmpty(txtExpiryDate.Text);
         }
     }
 }

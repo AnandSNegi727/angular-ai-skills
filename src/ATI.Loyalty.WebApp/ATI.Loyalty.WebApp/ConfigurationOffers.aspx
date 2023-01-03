@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ConfigurationOffers.aspx.cs"
-    Inherits="HA.HALo.WebApp.ConfigurationOffers" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.ConfigurationOffers" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
@@ -9,7 +9,8 @@
     TagPrefix="ig" %>
 
 <asp:Content ID="ConfigTiersSlice" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
-
+    <asp:HiddenField ID="hdnPrivateDelete" runat="server" />
+    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />       
      <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
@@ -32,6 +33,22 @@
 
         function reloadConfigOffer() {
             window.location.reload();
+        }
+
+        function wdgOffer_RowSelectionChanged(webDataGrid, evntArgs) {
+            
+            var column = evntArgs.getSelectedRows().getItem(0).get_cell(5).get_element().innerText;
+            var objPermission = $('#<%=hdnPrivateDelete.ClientID %>').val(); 
+            var objNonPrivatePermission = $('#<%=hdnNonPrivateDelPermission.ClientID %>').val();
+
+            if (column.toUpperCase() == "Y" && objPermission.toUpperCase() == "N") {
+                $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
+            }
+            else if (column.toUpperCase() == "N" && objNonPrivatePermission.toUpperCase() == "N")
+            {
+                $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
+            }
+            else { $('#<%=btnVoidOffer.ClientID%>').prop('disabled', false); }
         }
 
 
@@ -103,7 +120,7 @@
         <div class="col-12 col-md-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Offers - View Active Offers</h3>
+                    <h3 class="card-title"><%= Localize("MANAGE_OFFERS") %> </h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -132,21 +149,27 @@
                                     key="offerid" AutoGenerateBands="False" AutoGenerateColumns="False" EnableDataViewState="True" EnableAjax="false">
                                     <Columns>
                                         <ig:BoundDataField DataFieldName="OfferName" Key="OfferName" Width="26%">
-                                            <Header Text="Offer"></Header>
+                                            <Header Text="<%$Resources:OFFER_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="OfferCode" Key="OfferCode" Width="14%">
-                                            <Header Text="OfferCode"></Header>
+                                            <Header Text="<%$Resources:OFFERCODE_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="OfferTypeName" Key="OfferTypeName" Width="20%">
-                                            <Header Text="OfferType"></Header>
+                                            <Header Text="<%$Resources:OFFERTYPE_HEADER %>"></Header>
                                         </ig:BoundDataField>
-                                        <ig:BoundDataField DataFieldName="AvailableStartDate" Key="AvailableStartDate" Width="20%">
-                                            <Header Text="From"></Header>
+                                        <ig:BoundDataField DataFieldName="AvailableStartDate" Key="AvailableStartDate" DataFormatString="{0:MM/dd/yyyy}" Width="20%">
+                                            <Header Text="<%$Resources:FROM_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="AvailableEndDate" Key="AvailableEndDate" DataFormatString="{0:MM/dd/yyyy}"
                                             Width="20%">
-                                            <Header Text="To"></Header>
+                                            <Header Text="<%$Resources:TO_HEADER %>"></Header>
                                         </ig:BoundDataField>
+                                         <ig:TemplateDataField Key="IsPrivate" Width="10%">
+                                            <Header Text="<%$Resources:PRIVATE_COLUMN_HEADER %>"></Header>
+                                            <ItemTemplate>   
+                                                <asp:Label runat="server" ID="lblPrivate" Text='<%#Eval("IsPrivate").ToString()=="True" ? "Y" : "N"%>'></asp:Label>                                                                                        
+                                            </ItemTemplate>
+                                        </ig:TemplateDataField>
                                     </Columns>
                                     <Behaviors>
                                         <ig:Activation Enabled="true" />
@@ -155,6 +178,7 @@
                                         <ig:Filtering EnableInheritance="True">
                                         </ig:Filtering>
                                         <ig:Selection CellClickAction="Row" RowSelectType="Single" Enabled="True">
+                                            <SelectionClientEvents RowSelectionChanged="wdgOffer_RowSelectionChanged" />
                                         </ig:Selection>
                                     </Behaviors>
                                 </ig:WebDataGrid>
@@ -168,7 +192,7 @@
                                             <div style="width: 380px">
                                                 <div id="leftColumn" style="float: left; width: 175px;">
                                                     <div style="clear: both; width: 100%; text-align: center; font-weight: bold">
-                                                        Restrictions
+                                                        <%= Localize("RESTRICTIONS") %>
                                                     </div>
                                                     <div style="clear: both; height: 20px">
                                                     </div>
@@ -178,7 +202,7 @@
                                                 </div>
                                                 <div id="rightColumn" style="float: right; width: 150px;">
                                                     <div style="clear: both; width: 100%; text-align: center; font-weight: bold">
-                                                        Description
+                                                        <%= Localize("DESCRIPTIONS") %>
                                                     </div>
                                                     <div style="clear: both; height: 20px">
                                                     </div>
@@ -210,18 +234,18 @@
                                                 <table border="0" cellpadding="5" cellspacing="5" width="560px" style="margin: 5px;">
                                                     <tr>
                                                         <td colspan="4">
-                                                            <asp:Label ID="lblOfferDetail" Text="Offer Details" Style="font-weight: bold" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblOfferDetail" Text="<%$Resources:OFFER_DETAILS %>" Style="font-weight: bold" runat="server"></asp:Label>
                                                         </td>
                                                     </tr>
                                                     <tr>
                                                         <td width="20%">
-                                                            <asp:Label ID="lblOfferName" Text="Offer Name" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblOfferName" Text="<%$Resources:OFFER_NAME %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td width="30%">
                                                             <input type="text" value="<% =Offer[0] %>" readonly="readonly" />
                                                         </td>
                                                         <td>
-                                                            <asp:Label ID="Label14" Text="Status" runat="server"></asp:Label>
+                                                            <asp:Label ID="Label14" Text="<%$Resources:STATUS %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td width="30%">
                                                             <input type="text" value="<% =Offer[9] %>" readonly="readonly" />
@@ -229,86 +253,53 @@
                                                     </tr>
                                                     <tr>
                                                         <td>
-                                                            <asp:Label ID="lblstartDate" Text="Offer Start Date" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblstartDate" Text="<%$Resources:OFFER_START_DATE %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <input type="text" value="<% =Offer[3] %>" readonly="readonly" />
                                                         </td>
                                                         <td width="20%">
-                                                            <asp:Label ID="lblExpiration" Text="Expiration" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblExpiration" Text="<%$Resources:EXPIRATION %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <input type="text" value="<% =Offer[7] %>" readonly="readonly" />
                                                         </td>
                                                     </tr>
-                                                    <tr>
-                                                        <%-- <td>
-                                            <asp:Label ID="lblissueamount" Text="Issued Amount" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <asp:TextBox ID="txtIssuedAmoutnew" ReadOnly="true" runat="server"></asp:TextBox>
-                                        </td>--%>
+                                                    <tr>                                                     
                                                         <td>
-                                                            <asp:Label ID="lblAvailableAmount" Text="Available Amount" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblAvailableAmount" Text="<%$Resources:AVAILABLE_AMOUNT %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <asp:TextBox ID="txtAvailableAmountnew" ReadOnly="true" runat="server"></asp:TextBox>
                                                         </td>
                                                         <td>
-                                                            <asp:Label ID="lblUserID" Text="User ID" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblUserID" Text="<%$Resources:USER_ID %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td>
                                                             <input type="text" value="<% =Offer[10] %>" readonly="readonly" />
                                                         </td>
                                                     </tr>
-                                                    <%--<tr>
-                                      <td>
-                                            <asp:Label ID="lblQuantity" Text="Quantity" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <input type="text" value="<% =Offer[4] %>" readonly="readonly" />
-                                        </td>
-                                        <td>
-                                            <asp:Label ID="lblRedeemedDate" Text="Redeemed Date" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <input type="text" value="<% =Offer[11] %>" readonly="readonly" />
-                                        </td>
-                                    </tr>--%>
-                                                    <%--<tr>
-                                        <td>
-                                            <asp:Label ID="lblredeemedAmount" Text=" Redeemed Amount" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <asp:TextBox ID="txtRedeemedAmoutnew" ReadOnly="true" runat="server"></asp:TextBox>
-                                        </td>
-                                        <td>
-                                            <asp:Label ID="lblVoidedDate" Text="Voided Date" runat="server"></asp:Label>
-                                        </td>
-                                        <td>
-                                            <input type="text" value="<% =Offer[12] %>" readonly="readonly" />
-                                        </td>
-                                    </tr>--%>
+
+                                                    <tr runat="server" id="trPrivate">
+                                                        <td>
+                                                            <asp:Label  ID="lblPrivate" Text="<%$Resources:PRIVATE_COLUMN_HEADER %>" runat="server"></asp:Label>
+                                                        </td>
+                                                        <td>                                                            
+                                                            <asp:TextBox ID="txtPrivate" ReadOnly="true" runat="server"></asp:TextBox>
+                                                        </td>
+                                                        
+                                                    </tr>                                                  
                                                     <tr>
                                                         <td>
-                                                            <asp:Label ID="Label2" Text="Property" runat="server"></asp:Label>
+                                                            <asp:Label ID="Label2" Text="<%$Resources:PROPERTY %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td colspan="3">
                                                             <textarea cols="51" rows="5" style="width: 420px;" readonly="readonly"><% =Offer[18] %></textarea>
                                                         </td>
-                                                    </tr>
-                                                    <%-- <tr>
-                                    <td>
-                                        <asp:Label ID="lblProperty" Text="Property" runat="server"></asp:Label>
-                                    </td>
-                                    <td colspan="3">
-                                        <asp:ListBox ID="lstProperty" Width="320px" runat="server"></asp:ListBox>
-                                    </td>
-                                </tr>--%>
-
+                                                    </tr>                                         
                                                     <tr>
                                                         <td>
-                                                            <asp:Label ID="lblMemo" Text="Memo" runat="server"></asp:Label>
+                                                            <asp:Label ID="lblMemo" Text="<%$Resources:MEMO %>" runat="server"></asp:Label>
                                                         </td>
                                                         <td colspan="3">
                                                             <textarea cols="51" rows="5" style="width: 420px;" readonly="readonly"><% =Offer[13] %></textarea>
@@ -326,7 +317,7 @@
                                     <div class="modal-dialog">
                                         <div class="modal-content">
                                             <div class="modal-header bg-info">
-                                                <h4 class="modal-title">AUTHORIZATION</h4>
+                                                <h4 class="modal-title"><%= Localize("AUTHORIZATION") %></h4>
                                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
@@ -359,7 +350,7 @@
                                                                 <div class="row form-group">
                                                                     <div class="col-6 col-md-6">
                                                                         <span>Comment</span><asp:Label ID="CommentRequired" runat="server" ForeColor="Red">*</asp:Label>
-                                                                        <asp:TextBox ID="TxtAuthComment" runat="server" CssClass="form-control form-control-sm" TextMode="Password"></asp:TextBox>
+                                                                        <asp:TextBox ID="TxtAuthComment" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                                                     </div>
                                                                 </div>
                                                             </asp:Panel>
@@ -407,8 +398,8 @@
                 </div>
 
                 <div class="card-footer text-right">
-                    <asp:Button ID="btnViewOfferDetail" CssClass="btn btn-sm btn-info" runat="server" OnClick="btnViewOfferDetail_Click" Text="View Offer Details" />
-                    <asp:Button ID="btnVoidOffer" CssClass="btn btn-sm btn-danger" runat="server" OnClick="btnVoidOffer_Click" Text="Delete Offer" />
+                    <asp:Button ID="btnViewOfferDetail" CssClass="btn btn-sm btn-info" runat="server" OnClick="btnViewOfferDetail_Click" Text="<%$Resources:VIEW_OFFER_DETAILS %>" />
+                    <asp:Button ID="btnVoidOffer" CssClass="btn btn-sm btn-danger" runat="server" OnClick="btnVoidOffer_Click" Text="<%$Resources:DELETE_OFFER %>" />
 
                 </div>
             </div>

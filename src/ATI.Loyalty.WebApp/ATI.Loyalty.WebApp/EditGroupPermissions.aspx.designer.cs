@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -366,6 +366,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl tdBucketAssociation;
 
         /// <summary>
+        /// p1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel p1;
+
+        /// <summary>
         /// txtBcktPrmsnFltr control.
         /// </summary>
         /// <remarks>
@@ -418,6 +427,33 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnltdfns;
+
+        /// <summary>
+        /// btnImportPermissions control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnImportPermissions;
+
+        /// <summary>
+        /// btnExportPermissions control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnExportPermissions;
+
+        /// <summary>
+        /// lbDownloadSampleXls control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lbDownloadSampleXls;
 
         /// <summary>
         /// btnEditFunSave control.

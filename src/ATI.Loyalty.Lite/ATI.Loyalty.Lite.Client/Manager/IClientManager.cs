@@ -1,14 +1,16 @@
-using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Transactions;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Runtime.CompilerServices;
 
-namespace HALo.SideCar.Client.Manager
+namespace ATI.Loyalty.Lite.Client.Manager
 {
     public interface IClientManager
     {
@@ -125,5 +127,10 @@ namespace HALo.SideCar.Client.Manager
         List<DcompBalance> GetDcompBalances(long playerId, string propertyIds, string bucketViewIds);
         List<BucketViewAdGroup> GetAllBucketViewAdGroups();
         List<string> GetPlayerFlagNames(long playerId);
+        DataTable GetAllNonUniversePropertiesGamingDate();
+        List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
+        string GenerateNewOCR(long playerId);
+        UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);
+
     }
 }

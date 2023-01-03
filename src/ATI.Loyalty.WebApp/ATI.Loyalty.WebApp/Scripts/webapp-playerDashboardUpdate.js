@@ -203,7 +203,7 @@ function LaunchDeceasedPlayerWindow() {
 }
 
 function LaunchSAFlagWindow() {
-    launchWindow('#dialog1', 'SecondaryInformationPopup.aspx?Child=0', 'SECONDARY ADDRESS INFORMATION', 1);
+    launchWindow('#dialog1', 'SecondaryInformationPopup.aspx?Child=0', 'SEASONAL ADDRESS INFORMATION', 1);
 }
 
 function LaunchTransportationGroupWindow() {
@@ -455,27 +455,27 @@ function RedirectToAddEditEnrollment() {
 }
 
 function printCompSlip(printTemplate) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [C]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [C]");
 }
 
 function printAchieverPrizeSlip(printTemplate) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [P]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [P]");
 }
 
 function printcard(printQty) {    
     if (document.getElementById('hidStndCardPrint').value == 'N')
-        halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "$" + document.getElementById('hidPlayerName').value + "$" + document.getElementById('hidTierExpiration').value + "$" + document.getElementById('hidCanPrint').value +"] [B] [" + printQty + "]");
+        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "$" + document.getElementById('hidPlayerName').value + "$" + document.getElementById('hidTierExpiration').value + "$" + document.getElementById('hidCanPrint').value +"] [B] [" + printQty + "]");
     else {        
-        halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "]");
+        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "]");
     }
 }
 
 function reissuecard(printQty) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "] [" + document.getElementById('hidUserName').value + "] [" + document.getElementById('hidUserDefaultProp').value + "]");
 }
 
 function printticket(printTemplate) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [T]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [T]");
 }
 
 function ShowLoader() {

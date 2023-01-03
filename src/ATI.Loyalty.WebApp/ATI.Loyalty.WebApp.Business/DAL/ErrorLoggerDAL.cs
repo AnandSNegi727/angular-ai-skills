@@ -2,7 +2,7 @@ using ATI.Loyalty.Common.Shared;
 using System.Configuration;
 using System.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
 	public static class ErrorLoggerDAL
 	{

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="EnrollDemo.aspx.cs" Inherits="HA.HALo.WebApp.EnrollDemo" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="EnrollDemo.aspx.cs" Inherits="ATI.Loyalty.WebApp.EnrollDemo" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
     <link href="CSS/layout.css" rel="stylesheet" type="text/css" />
@@ -111,15 +111,15 @@
 
         function addpatron() {
             startwaiting();
-            window.location.href = "halaunch:[Add / Update Patron - Add Patron]";
+            window.location.href = "ATI.Loyalty.Assist:[Add / Update Patron - Add Patron]";
         }
 
         function patrondetail() {
-            window.location.href = "halaunch:[Patron Details] [55555]";
+            window.location.href = "ATI.Loyalty.Assist:[Patron Details] [55555]";
         }
 
         function printcard() {
-            window.location.href = "halaunch:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "]";
+            window.location.href = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "]";
         }
 
 

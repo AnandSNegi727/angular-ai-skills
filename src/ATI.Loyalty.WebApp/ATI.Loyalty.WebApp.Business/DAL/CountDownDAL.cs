@@ -2,10 +2,10 @@
 
 using System;
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
@@ -32,7 +32,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public CountDownDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion
@@ -41,7 +42,8 @@ namespace BUSINESS.DAL
         public DataSet GetCountDownList(string active, string dummy,short bucketViewId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_CountDown_GetList");
@@ -60,7 +62,8 @@ namespace BUSINESS.DAL
         {
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 var cmd = db.GetStoredProcCommand("dbo.usp_UC_X_CountDown_SortOrder");
                 db.AddInParameter(cmd, "@MoveFrom", DbType.Int64, moveFrom);
                 db.AddInParameter(cmd, "@MoveTo", DbType.Int64, moveTo);

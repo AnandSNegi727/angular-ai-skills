@@ -1,15 +1,14 @@
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
-using HALo.SideCar.Client.ViewModel;
-using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     //public delegate bool AdjustPlayerStatusdel(StatusInfo objstatus);
     /// <summary>

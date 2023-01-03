@@ -7,9 +7,10 @@ using System.Reflection;
 using System.Transactions;
 using BUSINESS.Interfaces;
 using Entity;
+using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
@@ -18,7 +19,7 @@ namespace BUSINESS.DAL
     public class ExclusionManagementDAL : IExclusionManagementDAL
     {
         #region Member Variables
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         private const string OUTPUT_PARAM = "@Success";
         private const int ExclusionTimeOut = 120; // set 2 minutes
         #endregion
@@ -27,7 +28,8 @@ namespace BUSINESS.DAL
         public static DataSet GetDAPDescription(long? propertyId, long? dapplanId)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_DAPPlan_GetAll_BydefaultProp");
             if (propertyId != null)
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -48,7 +50,8 @@ namespace BUSINESS.DAL
         public static DataSet GetAllExclusionPlan(String propertyIds)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExclusionPlan_GetbyUserProperty");
             if (propertyIds != "")
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIds);
@@ -67,7 +70,8 @@ namespace BUSINESS.DAL
         public static DataSet GetAllExclusionPlanByExclusionId(long? exclusionPlanID)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExclusionPlan_GetbyExclusionID");
             if (exclusionPlanID != null)
                 db.AddInParameter(dbCommand, "@ExclusionID", DbType.Int64, exclusionPlanID);
@@ -87,7 +91,8 @@ namespace BUSINESS.DAL
         #region regInsert
         public static long RegInsert(string playerID, string dapId, string effDate, string expDate, string strUser, string CreatedDate, string StatusCode, string PropertyID, long? sourcePropertyID, string userId, string authorizerID)
         {
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             long ret = 0;
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PUMA_Reg_Insert_Exclusion");
             db.AddInParameter(dbCommand, "@playerID", DbType.String, Convert.ToString(playerID));
@@ -124,7 +129,8 @@ namespace BUSINESS.DAL
 
         public static long RegDetailInsert(long PumaRegID, string cropprop)
         {
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             long ret = 0;
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_Puma_Reg_Detail_Insert");
             db.AddInParameter(dbCommand, "@PumaRegID", DbType.Int64, PumaRegID);
@@ -148,7 +154,8 @@ namespace BUSINESS.DAL
         public static DataSet GetDAPGriddetails(long? playerID, string universalPlayerID)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Reg_Get_Exclusion");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.Int64, universalPlayerID);
@@ -173,7 +180,8 @@ namespace BUSINESS.DAL
         public List<Restriction> GetRestrictions()
         {
             List<Restriction> restrictions = new List<Restriction>();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_Restrictions_Get");
             try
             {
@@ -211,7 +219,8 @@ namespace BUSINESS.DAL
         {
             List<Property> lstProperties = new List<Property>();
 
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "@Global", DbType.Boolean, global);
 
@@ -251,7 +260,8 @@ namespace BUSINESS.DAL
         {
             List<ExclusionPlan> lstExclusionPlan = new List<ExclusionPlan>();
             long configurableExclusionId = exclusionId.HasValue ? exclusionId.Value : 0;
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_StatusCode_Get");
             if (exclusionId > 0)
                 db.AddInParameter(dbCommand, "@ExclusionId", DbType.Int64, exclusionId);
@@ -322,7 +332,8 @@ namespace BUSINESS.DAL
             string output = string.Empty;
             string properties = exclusionPlan.propertyDetail != null && exclusionPlan.propertyDetail.Count > 0 ? string.Join(",", from property in exclusionPlan.propertyDetail orderby property.PropertyCode ascending select property.PropertyCode.ToString()) : string.Empty;
             string restrictionIds = exclusionPlan.Restrictions != null && exclusionPlan.Restrictions.Count > 0 ? string.Join(",", from restriction in exclusionPlan.Restrictions orderby restriction.Id ascending select restriction.Id.ToString()) : string.Empty;
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_StatusCode_Mrg");
             dbCommand.CommandTimeout = ExclusionTimeOut;
             if (exclusionPlan.ExclusionPlanId > 0)
@@ -365,7 +376,8 @@ namespace BUSINESS.DAL
         public long AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate, bool isEdit)
         {
             string output = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCode_Mrg");
 
             db.AddInParameter(dbCommand, "PlayerId", DbType.Int64, patronId);
@@ -381,6 +393,12 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "DefaultPropertyId", DbType.String, exclusionPlan.CreatedPropertyID.Value);
             db.AddInParameter(dbCommand, "IsEdit", DbType.Boolean, isEdit);
             db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
+            db.AddInParameter(dbCommand, "Reason", DbType.String, exclusionPlan.Comment);
+            db.AddInParameter(dbCommand, "TransactionDTO", DbType.DateTimeOffset, TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now)); // TimeZoneHelper.Instance.GetPropertyTimeZoneDate(TimeZoneHelper.Instance.GetTimeZoneByPropertyId(exclusionPlan.CreatedPropertyID.Value), DateTime.Now));
+            if (exclusionPlan.ExclusionPlanNameId != null)
+            {
+                db.AddInParameter(dbCommand, "PlanNameId", DbType.Int16, exclusionPlan.ExclusionPlanNameId);
+            }
             db.AddOutParameter(dbCommand, OUTPUT_PARAM, DbType.Int64, 0);
             try
             {
@@ -391,7 +409,7 @@ namespace BUSINESS.DAL
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-            return string.IsNullOrEmpty(output) ? 0 : Convert.ToInt64(output);
+            return string.IsNullOrEmpty(output) ? -1 : Convert.ToInt64(output);
         }
 
 
@@ -416,7 +434,8 @@ namespace BUSINESS.DAL
             { 
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    var db = (SqlDatabase)DatabaseFactory.CreateDatabase();
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    var db = (SqlDatabase)factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                     DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCodeList_Mrg");
                     dbCommand.CommandTimeout = ExclusionTimeOut;
                     db.AddInParameter(dbCommand, "ExclusionPlanId", DbType.Int64, exclusionPlan.ExclusionPlanId);
@@ -433,7 +452,7 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "PasswordUsed", DbType.Boolean, isPasswordUsed);
                     db.AddInParameter(dbCommand, "Comment", DbType.String, exclusionPlan.Comment);
                     db.AddInParameter(dbCommand, "CreatedBy", DbType.String, exclusionPlan.CreatedBy);
-                    db.AddInParameter(dbCommand, "CreatedDateTime", DbType.DateTime, DateTime.Now);
+                    db.AddInParameter(dbCommand, "CreatedDTO", DbType.DateTimeOffset, TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
                     db.AddInParameter(dbCommand, "Operation", DbType.String, operation);
                     db.AddInParameter(dbCommand, "ApprovedBy", DbType.String, exclusionPlan.Authorizer);
                     db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
@@ -472,7 +491,8 @@ namespace BUSINESS.DAL
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    var db = (SqlDatabase)DatabaseFactory.CreateDatabase();
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    var db = (SqlDatabase)factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                     //Once the DB Proc is ready will be updating the Procedure Name/Parameters below.
                     DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCodeList_Mrg");
                     dbCommand.CommandTimeout = ExclusionTimeOut;
@@ -488,9 +508,10 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "PasswordUsed", DbType.Boolean, isPasswordUsed);
                     db.AddInParameter(dbCommand, "Comment", DbType.String, exclusionPlan.Comment);
                     db.AddInParameter(dbCommand, "CreatedBy", DbType.String, exclusionPlan.CreatedBy);
-                    db.AddInParameter(dbCommand, "CreatedDateTime", DbType.DateTime, DateTime.Now);
+                    db.AddInParameter(dbCommand, "CreatedDTO", DbType.DateTimeOffset, TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
                     db.AddInParameter(dbCommand, "Operation", DbType.String, operation);
                     db.AddInParameter(dbCommand, "ApprovedBy", DbType.String, exclusionPlan.Authorizer);
+                    db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
                     DataSet ds = db.ExecuteDataSet(dbCommand);
                     dtOutput = ds != null && ds.Tables.Count > 0 ? ds.Tables[0] : dtOutput;
 
@@ -515,7 +536,8 @@ namespace BUSINESS.DAL
         public List<ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true)
         {
             List<ExclusionPlan> lstExclusionPlan = new List<ExclusionPlan>();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCode_Get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, patronId);
             db.AddInParameter(dbCommand, "@CurrentDateTime", DbType.DateTime, currentDate);
@@ -543,9 +565,11 @@ namespace BUSINESS.DAL
                                 IsConfigurableExclusion= DBUtil.Parse<bool>(row["IsConfigurableExclusion"], false),
                                 IsLocalExclusion = DBUtil.Parse<bool>(row["IsLocalExclusion"], false),
                                 ExclusionPlanDescription = DBUtil.Parse<string>(row["StatusCodeDesc"], string.Empty),
-                                ExclusionPlanNameId = DBUtil.Parse<int>(row["ExclusionPlanIds"], 0),
+                                ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
-                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty)
+                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"]),
+                                StatusCode = DBUtil.Parse<string>(row["StatusCode"], string.Empty)
                             });
                         }
                     }
@@ -562,7 +586,8 @@ namespace BUSINESS.DAL
         public List<PlayerExclusionFlagStatus> usp_UC_PL_StatusCodeFlag_Get(long PlayerId, DateTime currentDate)
         {
             List<PlayerExclusionFlagStatus> exclusionFlagStatus = new List<PlayerExclusionFlagStatus>();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCodeFlag_Get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, PlayerId);

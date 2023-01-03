@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace HA.HALo.WebApp.App_Constants
+namespace ATI.Loyalty.WebApp.App_Constants
 {
     public static class AppConstants
     {
@@ -18,8 +18,22 @@ namespace HA.HALo.WebApp.App_Constants
         internal const string Unreserve_Offer = "Unreserve Offer";
         internal const string Player_OfferId = "PlayerOfferId";
         internal const string Str_UniversalPlayerID = "str_UniversalPlayerID";
+        internal const string Lnk_EmailAddress = "lnkEmailAddress";
+        internal const string Email = "Email";
+        internal const string Lnk_Phone = "lnkPhone";
+        internal const string Telephone = "Phone";
+        internal const string Lnk_Social = "lnkSocial";
+        internal const string Social = "Social";
+        internal const string Lnk_SMS = "lnkSMS";
+        internal const string SMS = "SMS";
+        internal const string PANELTOSHOW = "PANELTOSHOW";
+        internal const string ONE = "1";
+        internal const string FOUR = "4";
+        internal const string FIVE = "5";
+        internal const string TWO = "2";
         internal const string Remove = "Remove";
         internal const string Add = "Add";
+        internal const string ID_SortOrderASC = "ID asc";
         internal const string Reserve = "Reserve";
         internal const string Unreserve = "Unreserve";
         internal const string Default_Prop = "DefaultProp";
@@ -28,7 +42,6 @@ namespace HA.HALo.WebApp.App_Constants
         internal const string Warning = "WARNING!";
         internal const string Void = "Void";
         internal const string User_SessionData = "UserSessionData";
-        internal const string Laws_Engine_Total_PlayerMod = "LAWS_ENGINE_TOTAL_PLAYERMOD";
         internal const string Description = "description";
         internal const string Assigned = "Assigned";
         internal const string Active_Upr = "ACTIVE";
@@ -37,10 +50,11 @@ namespace HA.HALo.WebApp.App_Constants
         internal const string Active = "Active";
         internal const string Zero = "0";
         internal const string One = "1";
+        internal const int NumericOne = 1;
         internal const string Two = "2";
         internal const string Three = "3";
         internal const int min_count = 0;
-        internal const long Seven = 7;
+        internal const long Seven = 7;        
         /// <summary>
         /// The promo award
         /// </summary>
@@ -135,6 +149,7 @@ namespace HA.HALo.WebApp.App_Constants
         public const string AD_GROUP = "AdGroup";
         public const string DAPOVERRIDE = "DAPOVERRIDE";
         public const string FunctionName = "FunctionName";
+        public const string PLAYER_INFO = "PlayerInfoData";
         #endregion
 
         #region Seeded Bucket
@@ -153,5 +168,79 @@ namespace HA.HALo.WebApp.App_Constants
         public const string SideBarCardArtImagePath = @"Images/CardArtImage/";
 
         #endregion
+
+        #region Trip Summary Views
+        public const string LastTripPeriodAttribute = "Last Trip";
+        public const string LastDaysPeriodAttribute = "Last Days";
+        public const string LastMonthPeriodAttribute = "Last Month";
+        public const string CURRENT_TRIP = "Current Trip";
+        public const string MTD = "MTD";
+        public const string YTD = "YTD";
+        public const string LTD = "LTD";
+        public const int ComparisionPeriodCount = 6;
+        public const int MaxDataPointsCount = 12;
+        public const string PropertySettingKey = "Property";
+        public const string RatingSettingKey = "RatingType";
+        public const string PrecisionSettingKey = "Precision";
+        public const string PeriodAttribute = "PeriodAttribute";
+        public const string RatingDataField = "RatingTypeName";
+        public const string RatingValueField = "RatingTypeID";
+        public const string TYPE = "Type";
+        public const string DataPointName = "DataPointName";
+
+        public const int MaxTripCountAllowed = 999;
+        public const int MaxDaysAllowed = 550;
+        public const int MaxMonthAllowed = 18;
+        public const int UniversalPropertyId = 21;
+        public const string ManTableRatingType = "Man.Table";
+        public const string ManSlotRatingType = "Man.Slot";
+        public const string VoidTableRatingType = "Void Table";
+        public const string OtherRatingType = "Other";
+        public const string CardSpendRatingType = "CardSpend";
+        public const string Parimutuel = "Parimutuel";
+        public const string RaceAndSports = "Race and Sports";
+    
+        public const int DetailViewMaxLastTripAllowed = 999;
+        public const int DetailViewMaxLastDaysAllowed = 550;
+        public const int DetailViewMaxLastMonthAllowed = 18;
+
+        public const int DetailViewOverrideMaxLastDaysAllowed = 1825;
+        public const int DetailViewOverrideMaxLastMonthAllowed = 60;
+
+        public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
+        public const string TRIP_SELECTED_RATING_TYPE = "TripSelectedRatingTypes";
+        public const string TRIP_SELECTED_TripNumber = "TripNumber";
+        public const string TRIP_SELECTED_PROPERTIES = "TripSelectedProperties";
+        public const string PLAYER_TRIP_SUMMARY_VIEW_CONFIG = "PlayerTripSummaryViewConfig";
+
+        public const string TRIP_DATE_RANGE = "TripDateRange";
+        public const string TRIP_PERIOD_VALUE = "TripPeriodValue";
+        public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";      
+        public const string TRIP_DATA_POINT = "TRIP_DATA_POINT";
+
+
+        public const string TOTAL = "Total";
+        public const string TRIP = "Trip";
+
+        #endregion
+
+        // TODO, setting default as USD, disscusion is under process 
+        public const string TRIPS_CURRENCY_SYMBOL = "$";
+
+        public const string IS_CREATE_MODE = "IsCreateMode";
+
+        public const string GlobalResourceKey = "Global";
+
+        #region PIN Validation 
+
+        public const string ASCSequentialPinValidationMsgKey = "ASCSequentialPinValidationMsg";
+        public const string DESCSequentialPinValidationMsgKey = "DESCSequentialPinValidationMsg";
+        public const string SameDigitPinValidationMsgKey = "SameDigitPinValidationMsg";
+        public const string BDayCombinationPinValidationMsgKey = "BDayCombinationPinValidationMsg";
+        public const string NumericalPinValidationMsgKey = "NumericalPinValidationMsg";
+        public const string SameAsPreviousPinValidationMsg = "SameAsPreviousPinValidationMsg";
+
+        #endregion
+
     }
 }

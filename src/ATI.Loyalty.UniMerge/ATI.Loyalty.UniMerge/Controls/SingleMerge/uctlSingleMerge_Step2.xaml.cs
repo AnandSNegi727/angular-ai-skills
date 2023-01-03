@@ -6,13 +6,13 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using QuickMerge.Common;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 using System.Windows.Threading;
 using QuickMerge.Business;
 using System.Windows.Media.Imaging;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace QuickMerge.Controls.SingleMerge
 {
@@ -34,6 +34,7 @@ namespace QuickMerge.Controls.SingleMerge
         #endregion
 
         #region Variable Declaration
+        private ImageUtility _imageUtility = null;
         private IUniMergeWebService _serviceClient = null;
         private static DispatcherTimer _mergeInquiryTimerStep2 = new DispatcherTimer();
         private ValidationHelper _helper;
@@ -49,6 +50,7 @@ namespace QuickMerge.Controls.SingleMerge
             InitializeComponent();
             ChannelFactory<IUniMergeWebService> factory = new ChannelFactory<IUniMergeWebService>(Common.Constants.IUniMergeService);
             _serviceClient = factory.CreateChannel();
+            _imageUtility = new ImageUtility(_serviceClient);
             _helper = new ValidationHelper();
             this.Loaded += uctlSingleMerge_Step2_Loaded;
         }
@@ -90,7 +92,7 @@ namespace QuickMerge.Controls.SingleMerge
             {
                 lstProperties.ForEach(x =>
                         x.PropertyImage = x.PropertyImageBytes != null ?
-                                            ImageUtility.GetBitmapImage(x.PropertyImageBytes) :
+                                            this._imageUtility.GetBitmapImage(x.PropertyImageBytes) :
                                             new BitmapImage(new Uri("pack://application:,,,/Images/propertyicon-default.png"))
                     );
 

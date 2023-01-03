@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlCommentPreview.xaml
@@ -16,21 +16,21 @@ namespace HALo.SideCar.Client.UserControls
             InitializeComponent();
         }
 
-        public List<Entity.CommentEntry> CommentEntry
+        public List<ATI.Loyalty.Lite.Entity.CommentEntry> CommentEntry
         {
-            get { return (List<Entity.CommentEntry>)GetValue(CommentEntryProperty); }
+            get { return (List<ATI.Loyalty.Lite.Entity.CommentEntry>)GetValue(CommentEntryProperty); }
             set { SetValue(CommentEntryProperty, value); }
         }
 
         public static readonly DependencyProperty CommentEntryProperty =
-            DependencyProperty.Register("CommentEntry", typeof(List<Entity.CommentEntry>), typeof(uctlCommentPreview), new FrameworkPropertyMetadata(new PropertyChangedCallback(OnCommentEntryChanged)));
+            DependencyProperty.Register("CommentEntry", typeof(List<ATI.Loyalty.Lite.Entity.CommentEntry>), typeof(uctlCommentPreview), new FrameworkPropertyMetadata(new PropertyChangedCallback(OnCommentEntryChanged)));
 
         private static void OnCommentEntryChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            ((uctlCommentPreview)d).LoadItem((List<HALo.SideCar.Entity.CommentEntry>)e.NewValue);
+            ((uctlCommentPreview)d).LoadItem((List<ATI.Loyalty.Lite.Entity.CommentEntry>)e.NewValue);
         }
 
-        private void LoadItem(List<HALo.SideCar.Entity.CommentEntry> entries)
+        private void LoadItem(List<ATI.Loyalty.Lite.Entity.CommentEntry> entries)
         {
             try
             {

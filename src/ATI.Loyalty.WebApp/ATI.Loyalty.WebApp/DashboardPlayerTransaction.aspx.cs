@@ -24,15 +24,15 @@ using BUSINESS.Utility;
 using Entity;
 using Excel.Log.Logger;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using Newtonsoft.Json;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -42,7 +42,7 @@ using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using TransactionType = Entity.Enums.TransactionType;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashboardPlayerTransaction : BasePage
     {
@@ -60,11 +60,11 @@ namespace HA.HALo.WebApp
         private GroupPermissionInfo objGroupPermission;
         IExclusionManager _exclusionManager;
 
-        private Flex.Data.UC_X_OverrideType _overrideType
+        private Rewards.Data.UC_X_OverrideType _overrideType
         {
             get
             {
-                return (ViewState["overrideType"] != null) ? (Flex.Data.UC_X_OverrideType)ViewState["overrideType"] : null;
+                return (ViewState["overrideType"] != null) ? (Rewards.Data.UC_X_OverrideType)ViewState["overrideType"] : null;
             }
             set
             {
@@ -177,7 +177,7 @@ namespace HA.HALo.WebApp
         private List<EbBucketInfo> _bucketInfoCollection => BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
-        
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -215,6 +215,7 @@ namespace HA.HALo.WebApp
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Return.ToString(), StatusValue = "10" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Available.ToString(), StatusValue = "11" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Rollover.ToString(), StatusValue = "12" });
+            lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Recovered.ToString(), StatusValue = "13" });
             lstStatusCollection.OrderBy(x => x.StatusDescription).ToList();
 
             lstStatus.DataSource = lstStatusCollection;
@@ -369,20 +370,16 @@ namespace HA.HALo.WebApp
         private void BindNonCompDataGrid(int skip = 0, bool skipDataCall = false)
         {
             List<PlayerNonCompTransaction> lstPLayerNonComp = new List<PlayerNonCompTransaction>();
-            if (Session["PlayerNonCompTransactions"] != null)
-            {
-                lstPLayerNonComp.AddRange((List<PlayerNonCompTransaction>)Session["PlayerNonCompTransactions"]);
-            }
             if (!skipDataCall)
             {
                 object playerTransactions = GetPlayerTransactions(skip);
                 if (playerTransactions != null)
                 {
                     List<PlayerNonCompTransaction> playerNonCompTransactions = JsonConvert.DeserializeObject<List<PlayerNonCompTransaction>>(playerTransactions.ToString());
-                    if(playerNonCompTransactions != null && playerNonCompTransactions.Any())
+                    if (playerNonCompTransactions != null && playerNonCompTransactions.Any())
                     {
                         lstPLayerNonComp.AddRange(playerNonCompTransactions);
-                    }                   
+                    }
                 }
             }
             List<EbBucketViewInfo> bucketViewInfo = Session["DefaultBucketView"] as List<EbBucketViewInfo>;
@@ -391,12 +388,13 @@ namespace HA.HALo.WebApp
             {
                 playerTransactionsGrid_NonComp.Columns[3].Visible = !info.IsDefaultBucketView;
             }
-           
+
             TimeZoneInfo localZone = null;
             if (base.Session["TimeZone"] != null)
             {
                 localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session["TimeZone"].ToString());
             }
+
             foreach (var playerNonComp in lstPLayerNonComp)
             {
                 playerNonComp.Amount = Convert.ToDecimal(GetFormattedAmount(null, playerNonComp.Amount, playerNonComp.DataPrecision));
@@ -409,15 +407,18 @@ namespace HA.HALo.WebApp
                 {
                     playerNonComp.TransactionDateTime = playerNonComp.TransactionDTO.UtcDateTime.ToLocalTime();
                 }
-
                 if (playerNonComp.Status.Equals(TransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase))
                 {
-                    playerNonComp.Amount = playerNonComp.Amount*-1;
-                    playerNonComp.Value = playerNonComp.Value*-1;
+                    playerNonComp.Amount = playerNonComp.Amount * -1;
+                    playerNonComp.Value = playerNonComp.Value * -1;
                 }
 
-                ModifyTransactionInformation(playerNonComp);                         
+                ModifyTransactionInformation(playerNonComp);
 
+            }
+            if (Session["PlayerNonCompTransactions"] != null)
+            {
+                lstPLayerNonComp.AddRange((List<PlayerNonCompTransaction>)Session["PlayerNonCompTransactions"]);
             }
             Session["PlayerNonCompTransactions"] = lstPLayerNonComp;
             playerTransactionsGrid_NonComp.DataSource = lstPLayerNonComp;
@@ -427,20 +428,16 @@ namespace HA.HALo.WebApp
         private void BindCompDataGrid(int skip = 0, bool skipDataCall = false)
         {
             List<PlayerCompTransaction> lstPLayerComp = new List<PlayerCompTransaction>();
-            if (Session["PlayerCompTransactions"] != null)
-            {
-                lstPLayerComp.AddRange((List<PlayerCompTransaction>)Session["PlayerCompTransactions"]);
-            }
             if (!skipDataCall)
             {
                 object playerTransactions = GetPlayerTransactions(skip);
                 if (playerTransactions != null)
                 {
                     List<PlayerCompTransaction> playerCompTransactions = JsonConvert.DeserializeObject<List<PlayerCompTransaction>>(playerTransactions.ToString());
-                    if(playerCompTransactions != null && playerCompTransactions.Any())
+                    if (playerCompTransactions != null && playerCompTransactions.Any())
                     {
                         lstPLayerComp.AddRange(playerCompTransactions);
-                    }                    
+                    }
                 }
             }
             List<EbBucketViewInfo> bucketViewInfo = Session["DefaultBucketView"] as List<EbBucketViewInfo>;
@@ -455,7 +452,7 @@ namespace HA.HALo.WebApp
                 {
                     playerTransactionsGrid_Comp.Columns[2].Visible = true;
                 }
-            }         
+            }
             TimeZoneInfo localZone = null;
             if (base.Session["TimeZone"] != null)
             {
@@ -477,7 +474,7 @@ namespace HA.HALo.WebApp
                 {
                     playerComp.CompAmount = Math.Abs(playerComp.CompAmount);
                 }
-                else if(playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
+                else if (playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
                 {
                     playerComp.CompAmount = playerComp.CompAmount * -1;
                 }
@@ -488,6 +485,10 @@ namespace HA.HALo.WebApp
 
                 ModifyTransactionInformation(playerComp);
             }
+            if (Session["PlayerCompTransactions"] != null)
+            {
+                lstPLayerComp.AddRange((List<PlayerCompTransaction>)Session["PlayerCompTransactions"]);
+            }
             Session["PlayerCompTransactions"] = lstPLayerComp;
             playerTransactionsGrid_Comp.DataSource = lstPLayerComp;
             playerTransactionsGrid_Comp.DataBind();
@@ -496,7 +497,7 @@ namespace HA.HALo.WebApp
         private void ModifyTransactionInformation(PlayerTransaction playerTransaction)
         {
             bool isDownloadTransactionType = !string.IsNullOrWhiteSpace(playerTransaction.TransactionType) && playerTransaction.TransactionType.ToUpper() == TransactionType.CEPIn.GetDisplayName().ToUpper();
-            if ((!string.IsNullOrWhiteSpace(playerTransaction.TransactionType) && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase)) ||                     
+            if ((!string.IsNullOrWhiteSpace(playerTransaction.TransactionType) && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase)) ||
                                                                 (!string.IsNullOrWhiteSpace(playerTransaction.InterfaceName) && playerTransaction.InterfaceName.IsIn(InterfacesEnum.Kiosk.ToString(), InterfacesEnum.MassImport.GetDescription())))
             {
                 playerTransaction.UserName = playerTransaction.InterfaceName;
@@ -507,10 +508,12 @@ namespace HA.HALo.WebApp
             }
             if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiatorStatusName))
             {
-                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType : playerTransaction.TransactionInitiator;
+                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType :
+                                                    GetTransactionType(playerTransaction);
+
                 playerTransaction.Status = isDownloadTransactionType && playerTransaction.Status.Equals(TransactionInitiatorStatusEnum.Redeem.ToString(), StringComparison.InvariantCultureIgnoreCase) ? Localize("NotApplicableText") : playerTransaction.TransactionInitiatorStatusName;
             }
-            else if(!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiator) && playerTransaction.TransactionInitiator.ToUpper() == TransactionInitiatorsEnum.TierBonus.GetDescription().ToUpper())
+            else if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiator) && playerTransaction.TransactionInitiator.ToUpper() == TransactionInitiatorsEnum.TierBonus.GetDescription().ToUpper())
             {
                 playerTransaction.TransactionType = playerTransaction.TransactionInitiator;
                 playerTransaction.Status = Localize("NotApplicableText");
@@ -519,6 +522,21 @@ namespace HA.HALo.WebApp
             {
                 playerTransaction.Status = isDownloadTransactionType ? Localize("NotApplicableText") : playerTransaction.TransactionInitiator;
             }
+        }
+
+        private string GetTransactionType(PlayerTransaction playerTransaction)
+        {
+            string transactionType = playerTransaction.TransactionInitiator;
+
+            //In case of TransactionType.Mobility
+            if (playerTransaction.InterfaceName.Equals(InterfacesEnum.Mobility.ToString(), StringComparison.InvariantCultureIgnoreCase) 
+                && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase)
+                && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase))
+            {
+                transactionType=TransactionType.Reward.ToString();
+            }
+
+            return transactionType;
         }
 
         private object GetPlayerTransactions(int skip = 0, int top = 54)
@@ -555,7 +573,7 @@ namespace HA.HALo.WebApp
             }
 
             var countStatusNoneSelected = lstStatus.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-            var countPropertyNoneSelected = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected).Count();           
+            var countPropertyNoneSelected = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected).Count();
 
             if (countStatusNoneSelected > 0)
             {
@@ -739,7 +757,7 @@ namespace HA.HALo.WebApp
         protected void btnRedeemOK_Click(object sender, EventArgs e)
         {
             try
-            {                
+            {
                 int.TryParse(ddlBucketType.SelectedValue, out int bucketViewId);
                 long.TryParse(hdnTransactionID.Value, out long transactionId);
 
@@ -1017,7 +1035,7 @@ namespace HA.HALo.WebApp
 
                 objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
 
-                var playerCompTransaction = (PlayerCompTransaction)e.Row.DataItem;                
+                var playerCompTransaction = (PlayerCompTransaction)e.Row.DataItem;
                 var interfaceEnum = DBUtil.ToEnum<InterfacesEnum>(playerCompTransaction.InterfaceName);
 
                 if (transType.Equals("Issue"))
@@ -1029,7 +1047,7 @@ namespace HA.HALo.WebApp
                             linkRedeem.Visible = true;
                             linkRedeem.RemoveCssClass("disabled");
                         }
-                        if (objGroupPermission.VOIDCOMP && interfaceEnum!=InterfacesEnum.Kiosk) //For Kiosk, Do not show Void button
+                        if (objGroupPermission.VOIDCOMP && interfaceEnum != InterfacesEnum.Kiosk) //For Kiosk, Do not show Void button
                         {
                             linkVoid.Visible = true;
                             linkVoid.RemoveCssClass("disabled");
@@ -1132,7 +1150,7 @@ namespace HA.HALo.WebApp
                     decimal actualValue;
                     string formattedValue = string.Empty;
                     bool isNegativeAmount = item.Amount < 0;
-                    if (bucketViewInfo.BucketTypeId ==  (int)BucketTypeEnum.Numeric)
+                    if (bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
                     {
                         int bucketId = bucketViewInfo.BucketInfo.FirstOrDefault()?.Id ?? 0;
                         if (bucketId > 0)
@@ -1309,13 +1327,13 @@ namespace HA.HALo.WebApp
 
         protected void OutletBtn_Click(object sender, EventArgs e)
         {
-            ddlOutlet.Items.Clear();            
-            List<Outlet> ddlOutletList = new List<Outlet>();          
+            ddlOutlet.Items.Clear();
+            List<Outlet> ddlOutletList = new List<Outlet>();
 
-            List<long> propId = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected)?.Select(x => Convert.ToInt64(x.Value)).ToList();            
+            List<long> propId = lstProperty.Items.Cast<ListItem>().Where(item => item.Selected)?.Select(x => Convert.ToInt64(x.Value)).ToList();
             if (propId.Count > 0)
             {
-                ddlOutletList = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { PropertyIds = propId.ConvertAll<long?>(i => i), Status =(char?)OutletStatusEnum.Active });
+                ddlOutletList = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { PropertyIds = propId.ConvertAll<long?>(i => i), Status = (char?)OutletStatusEnum.Active });
                 ddlOutletList = ddlOutletList.OrderBy(x => x.Name).ToList();
             }
 
@@ -1522,7 +1540,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         pnlPopupValidation.Visible = false;
-                        _overrideType = new Flex.Data.UC_X_OverrideType();
+                        _overrideType = new Rewards.Data.UC_X_OverrideType();
                     }
                 }
             }
@@ -1564,15 +1582,15 @@ namespace HA.HALo.WebApp
             return isFunctionAuthEnabled;
         }
 
-        private Flex.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
+        private Rewards.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
         {
-            var overrideType = new Flex.Data.UC_X_OverrideType();
+            var overrideType = new Rewards.Data.UC_X_OverrideType();
             try
             {
                 var overrideTypeList = (new OverrideDAL()).GetUC_X_OverrideTypeList((long)overRideType);
                 overrideType = overrideTypeList != null && overrideTypeList.Count > 0
                     ? overrideTypeList[0]
-                    : new Flex.Data.UC_X_OverrideType()
+                    : new Rewards.Data.UC_X_OverrideType()
                     {
                         ShowComment = true,
                         ShowPassword = true,
@@ -2064,7 +2082,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

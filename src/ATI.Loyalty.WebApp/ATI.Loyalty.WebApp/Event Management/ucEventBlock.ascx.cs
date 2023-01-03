@@ -14,14 +14,14 @@ using BUSINESS.Enums;
 using BUSINESS.Utility;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class ucEventBlock : System.Web.UI.UserControl
     {
@@ -29,6 +29,7 @@ namespace HA.HALo.WebApp.Event_Management
 
         private GroupPermissionInfo groupPermission = null;
         private SessionInfo _objSessionInfo;
+        private EventManagementDal eventManagementDal = new EventManagementDal();
         bool Enabletier;
         bool EnableHotelroomType;
         bool EnableReservationStart;
@@ -168,7 +169,15 @@ namespace HA.HALo.WebApp.Event_Management
                 }
                 else if (eventDetail.OfferlevelID == 3)
                 {
-                    btnAddChangeOffer.Enabled = true;
+                    bool isMasterEventActive = eventManagementDal.GetMasterEventActiveStatus(eventDetail.EventMasterID ?? 0);
+                    if(isMasterEventActive)
+                    {
+                        btnAddChangeOffer.Enabled = false;
+                    }
+                    else
+                    {
+                        btnAddChangeOffer.Enabled = true;
+                    }                    
                 }
                 else
                 {
@@ -203,11 +212,21 @@ namespace HA.HALo.WebApp.Event_Management
                     txtAddReservationStart.Visible = true;
                     txtaddReservationStartTime.Visible = true;
                 }
+                else
+                {
+                    divReserveStartTime.Visible = false;
+                    divReserveStart.Visible = false;
+                }
                 if (EnableReservationEnd)
                 {
                     lblReservationEnd.Visible = true;
                     txtAddReservationEnd.Visible = true;
                     txtaddReservationEndTime.Visible = true;
+                }
+                else
+                {
+                    divReserveEndTime.Visible = false;
+                    divReserveEnd.Visible = false;
                 }
             }
 
@@ -251,11 +270,21 @@ namespace HA.HALo.WebApp.Event_Management
                 txtAddReservationStart.Visible = true;
                 txtaddReservationStartTime.Visible = true;
             }
+            else 
+            {
+                divReserveStartTime.Visible = false;
+                divReserveStart.Visible = false;
+            }
             if (EnableReservationEnd)
             {
                 lblReservationEnd.Visible = true;
                 txtAddReservationEnd.Visible = true;
                 txtaddReservationEndTime.Visible = true;
+            }
+            else
+            {
+                divReserveEndTime.Visible = false;
+                divReserveEnd.Visible = false;
             }
 
         }
@@ -283,6 +312,7 @@ namespace HA.HALo.WebApp.Event_Management
             if (FormValidator.IsRequired(txtAddBlockName, lblAddErrorMsg, "Block Name")) return false;
             if (FormValidator.IsRequired(txtAddBlockCount, lblAddErrorMsg, "Block Count")) return false;
             if (FormValidator.IsRequired(txtAddMaxAlowed, lblAddErrorMsg, "Max # Allowed")) return false;
+            if (FormValidator.IsRequired(txtCostToPatron, lblAddErrorMsg, "Cost To Patron")) return false;
             if (FormValidator.IsDropdownSelected(ddlBucketToCharge, lblAddErrorMsg, "Bucket/Consolidated To Charge")) return false;
             if (FormValidator.IsValidEmail(txtAddNotificationEmailAddress.Text, lblAddErrorMsg, "Notification Email Address")) return false;
             if (txtAddReservationStart.Enabled && txtAddReservationEnd.Enabled && !string.IsNullOrEmpty(txtAddReservationStart.Text) && !string.IsNullOrEmpty(txtAddReservationEnd.Text))

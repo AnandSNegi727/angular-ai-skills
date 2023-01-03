@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using BalanceLookupWidgetForms.Entity;
 using System.Data.Common;
 using System.Data;
+using ATI.Loyalty.Lookup.Forms.Properties;
 
 namespace BalanceLookupWidgetForms.DAL
 {
@@ -20,7 +21,13 @@ namespace BalanceLookupWidgetForms.DAL
         /// </summary>
         static ATIDAL()
         {
-            db = DatabaseFactory.CreateDatabase("WinOasisConnection");
+            db = InitializeDB();
+        }
+
+        private static Database InitializeDB()
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            return factory.Create("WinOasisConnection");
         }
 
         /// <summary>
@@ -69,7 +76,7 @@ namespace BalanceLookupWidgetForms.DAL
         /// <returns></returns>
         public static int usp_PlayerIDByExternalID_sel(string universalPlayerId)
         {
-            var settings = new Properties.Settings();
+            var settings = new Settings();
 
             int playerId = 0;
 

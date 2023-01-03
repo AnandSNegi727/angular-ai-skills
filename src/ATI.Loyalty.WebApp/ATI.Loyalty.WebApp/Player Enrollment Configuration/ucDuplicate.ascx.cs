@@ -1,18 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
-using BUSINESS.DAL;
-using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
 using BUSINESS.Manager;
+using Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
     public partial class ucDuplicate : System.Web.UI.UserControl
     {
@@ -72,6 +67,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 duplicateCriteria.IsState = chkState.Checked;
                 duplicateCriteria.IsAddress = false;
                 duplicateCriteria.IsArchived = chkArchived.Checked;
+                duplicateCriteria.IsIdentification = chkIdentification.Checked;
                 duplicateCriteria.CreatedBy = objGetSessionInfo.LoginName;
                 List<MenuDetailsInfo> menuList = MenuDAL.getAccessMenu(Session["ADGroupList"] as string, false);
                 duplicateCriteria.MenuId = menuList?.Find(x => x.MenuName.ToUpper() == MenuName)?.AccessMenuId.ToString();
@@ -80,7 +76,9 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 if (result > 0)
                 {
                     lblMessage.Text = "Duplicate criteria saved successfully.";
+                    lblMessage.ForeColor = Color.Green;
                     lblMessage.Style["display"] = "block";
+                    Session["DuplicatePermission"] = null;
                     BindDuplicateCriteria();
                 }
             }
@@ -103,6 +101,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             chkCity.Checked = false;
             chkState.Checked = false;
             chkArchived.Checked = false;
+            chkIdentification.Checked = false;
             lblMessage.Style["display"] = "none";
             lblMessage.Text = string.Empty;
         }
@@ -120,6 +119,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 chkCity.Checked = duplicateCriteria.IsCity;
                 chkState.Checked = duplicateCriteria.IsState;
                 chkArchived.Checked = duplicateCriteria.IsArchived;
+                chkIdentification.Checked = duplicateCriteria.IsIdentification;
             }
             catch (Exception ex)
             {

@@ -14,10 +14,11 @@ using System.Windows.Shapes;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerEmail.xaml
@@ -26,6 +27,10 @@ namespace HALo.SideCar.Client.UserControls
     {
         ClientManager clientManager = new ClientManager();
         private long hdnEmailPrimaryID = 0;
+        /// <summary>
+        /// The is credit or limited
+        /// </summary>
+        private bool IsCreditOrLimited = false;
         public uctlPlayerEmail()
         {
             InitializeComponent();
@@ -35,7 +40,13 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    stkpnl.IsEnabled = false;
+                    lblTypeRequired.Visibility = Visibility.Collapsed;
+                    lblEmailTypeRequired.Visibility = Visibility.Collapsed;
+                    lblStatusRequired.Visibility = Visibility.Collapsed;
+                }
             }
             catch (Exception ex)
             {
@@ -49,9 +60,17 @@ namespace HALo.SideCar.Client.UserControls
         }
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
+            {
+                IsCreditOrLimited = true;
+            }
             BindEmailType(ClientManager.PropertyID, null);
             bindStatus();
-            SetDefaultEmailType();
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                SetDefaultEmailType();
+            }
             RequiredLabelAndIsOptInPerferredVisiblity();
         }
         public void ResetControl()
@@ -64,10 +83,10 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-                List<Entity.EmailType> lst = clientManager.GetEmailTypeList(propertyId, emailTypeId);
+                List<ATI.Loyalty.Lite.Entity.EmailType> lst = clientManager.GetEmailTypeList(propertyId, emailTypeId);
                 if (lst.Count > 0)
                 {
-                    lst.Insert(0, new Entity.EmailType { EmailTypeName = "-- Select One --" });
+                    lst.Insert(0, new ATI.Loyalty.Lite.Entity.EmailType { EmailTypeName = "-- Select One --" });
                     TypeComboBox.ItemsSource = lst;
                     TypeComboBox.DisplayMemberPath = "EmailTypeName";
                     TypeComboBox.SelectedValuePath = "EmailTypeID";
@@ -91,7 +110,7 @@ namespace HALo.SideCar.Client.UserControls
                         case EnrollmentDefaultEnums.EmailType:
                             if (enrollmentDefault.Active && TypeComboBox.ItemsSource != null)
                             {
-                                List<Entity.EmailType> emailTypeList = (List<Entity.EmailType>)TypeComboBox.ItemsSource;
+                                List<ATI.Loyalty.Lite.Entity.EmailType> emailTypeList = (List<ATI.Loyalty.Lite.Entity.EmailType>)TypeComboBox.ItemsSource;
                                 if (!emailTypeList.IsNullOrEmpty())
                                 {
                                     var SelectedItem = emailTypeList.Where(x => x.EmailTypeMasterID == enrollmentDefault.EnrollmentDefaultValue).FirstOrDefault();
@@ -116,9 +135,10 @@ namespace HALo.SideCar.Client.UserControls
 
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(x => x.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -180,7 +200,57 @@ namespace HALo.SideCar.Client.UserControls
                     sb.Append(string.Format("{0}", !(StatusComboBox.Text.ToLower() == "refused" || StatusComboBox.Text.ToLower() == "none provided") && FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address") ? ",Email Address" : string.Empty));
                     sb.Append(string.Format("{0}", !string.IsNullOrEmpty(txtEmailAddress.Text) && FormValidator.IsValidRFC5322Email(txtEmailAddress.Text, lbl, "Invalid Email Address") ? ",Invalid Email Address" : string.Empty));
                 }
+                else
+                {
+                    if(!string.IsNullOrEmpty(txtEmailAddress.Text))
+                    {
+                        if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "Email Type"))
+                        {
+                            sb.Append(string.Format("{0}", ",Email Type"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                        if (FormValidator.IsValidRFC5322Email(txtEmailAddress.Text, lbl, "Email Address"))
+                        {
+                            sb.Append(string.Format("{0}", ",Invalid Email Address"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+
+                        if (FormValidator.IsDropdownSelected(StatusComboBox, lbl, "Email Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Email Status"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                    }
+                    else
+                    {
+                        sb.Append(string.Format("{0}", string.Empty));
+                    }
+                }
             }
+
+            if (StatusComboBox.SelectedItem != null 
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") 
+                && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                sb.Append(string.Format("{0}", msg));
+            }
+            if (StatusComboBox.SelectedItem != null 
+                && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") 
+                && !string.IsNullOrEmpty(txtEmailAddress.Text))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have Email account."));
+            }
+
             _out = sb.ToString();
             return _out;
         }
@@ -278,7 +348,7 @@ namespace HALo.SideCar.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
                         {
                             playerEmail.CreatedBy = App.UserName;
                             playerEmail.CreatedDate = DateTime.Now;
@@ -323,13 +393,27 @@ namespace HALo.SideCar.Client.UserControls
 
             if (!string.IsNullOrEmpty(txtEmailAddress.Text) && System.Text.RegularExpressions.Regex.IsMatch(txtEmailAddress.Text, regexEmail))
             {
-                StatusComboBox.Text = "Yes";
-                chkOptin.IsChecked = true;
-            }
-            else
-            {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
+                switch (Convert.ToInt32(StatusComboBox.SelectedValue))
+                {
+                    case 2:
+                        {
+                            StatusComboBox.SelectedValue = "2";
+                            chkOptin.IsChecked = true;
+                        }
+                        break;
+                    case 4:
+                        {
+                            StatusComboBox.SelectedValue = "0";
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    case 5:
+                        {
+                            StatusComboBox.SelectedValue = "5";
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                }
             }
         }
         public void ResetAllControls()
@@ -347,6 +431,7 @@ namespace HALo.SideCar.Client.UserControls
                 var tagvalue = ((Label)sender).Tag;
                 if (tagvalue != null)
                 {
+                    var lstObjPlayerInfo = clientManager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
                     Tag = tagvalue.ToString();
                     PlayerEmail ide = new PlayerEmail();
                     ide.ID = Convert.ToInt64(Tag);
@@ -356,7 +441,22 @@ namespace HALo.SideCar.Client.UserControls
                     ide.UserID = ClientManager.LogedInUser;
                     ide.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
                     ide.TransactionDate = DateTime.Now;
+                    
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.ID == ide.ID && x.Preferred == true);
+                    
                     clientManager.DeleteEmail(ide);
+                    
+                    if (isPreferred)
+                    {
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p => p.ID != ide.ID && !p.BadEmail && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        if (newPreferredInfo != null)
+                        {
+                            newPreferredInfo.Preferred = true;
+                            newPreferredInfo.TransactionDate = DateTime.Now;
+                            newPreferredInfo.UpdatedDate = DateTime.Now;
+                            clientManager.UpdateEmail(newPreferredInfo);
+                        }
+                    }
                 }
                 if (ClientManager.EnrollmentMode == "edit")
                 {
@@ -380,28 +480,33 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
+        private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
+            if (StatusComboBox.SelectedItem != null)
             {
-                StatusComboBox.SelectedValue = "3";
-            }
-            if (chkOptin.IsChecked == true)
-            {
-                StatusComboBox.SelectedValue = "2";
+                if (Convert.ToString(StatusComboBox.SelectedValue) == "4")
+                {
+                    txtEmailAddress.Text = string.Empty;
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
+                else if (Convert.ToString(StatusComboBox.SelectedValue) == "5")
+                {
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
             }
         }
 
-        private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
         {
-            if( Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) ==3 || Convert.ToInt64(StatusComboBox.SelectedValue) ==4)
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
             {
-                chkOptin.IsChecked = false;
+                StatusComboBox.SelectedValue = 0;
             }
-
-            if(Convert.ToInt64(StatusComboBox.SelectedValue) ==2)
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
             {
-             chkOptin.IsChecked = true;
+                StatusComboBox.SelectedValue = 2;
             }
         }
     }

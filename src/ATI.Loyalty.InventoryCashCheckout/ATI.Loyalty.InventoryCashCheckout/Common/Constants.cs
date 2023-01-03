@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.Design.Serialization;
+using System.ComponentModel.Design.Serialization;
 
 namespace GiftPointsRedemptionClient.Common
 {
@@ -8,7 +8,6 @@ namespace GiftPointsRedemptionClient.Common
     public static class Constants
     {
         #region Database String
-        public const string HaLoCoreDb = "HALoCoreDB";
         #region Seeded Bucket
 
         public const string SeededBucket_TierPoints = "Tier Points";
@@ -26,7 +25,6 @@ namespace GiftPointsRedemptionClient.Common
         #region System Messages
         public const string MsgSwipeCard = "PLEASE SWIPE YOUR PLAYER CARD.";
         public const string MsgInputPin = "PLEASE INPUT YOUR 4 DIGIT PIN.";
-        public const string MsgReSwipeCard = "PLEASE RE-SWIPE YOUR PLAYER CARD.";
         public const string MsgReEnterPlayerId = "PLEASE RE-ENTER YOUR PLAYER ID.";
         public const string MsgEnterPlayerId = "PLEASE ENTER YOUR PLAYER ID.";
         public const string MsgPinNotVerified = "PLAYER ID AND PIN COULD NOT BE VALIDATED. PLEASE TRY AGAIN";

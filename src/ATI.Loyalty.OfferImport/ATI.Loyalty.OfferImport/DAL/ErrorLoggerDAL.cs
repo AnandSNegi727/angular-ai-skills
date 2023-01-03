@@ -1,5 +1,5 @@
 
-namespace OfferUploadUtility.DAL
+namespace ATI.Loyalty.OfferImport.DAL
 {
     public static class ErrorLoggerDal
     {

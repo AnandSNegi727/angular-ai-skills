@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Textbox.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.Filters.uc_Textbox" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Textbox.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.Filters.uc_Textbox" %>
 <style type="text/css">
     .form-control-sm-width {
         width: 50%;
@@ -83,9 +83,12 @@
 <div class="col- col-md-6">
     <div class="form-group">
         <asp:Label ID="lblParamName" runat="server"></asp:Label>
+        <asp:RequiredFieldValidator ID="ReqtxtIds" EnableClientScript="true" runat="server" Display="Dynamic" Enabled="false"
+            ControlToValidate="txtIds" CssClass="ErrorMsg"
+            ErrorMessage="<%$Resources:RequiredTextBoxErrorMessage %>"></asp:RequiredFieldValidator>
         <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" Display="Dynamic" ForeColor="Red" ControlToValidate="txtIds"
             ValidationExpression="<%$Resources:RegExAlphaNumeric %>" ErrorMessage="<%$Resources:EnterValidCharacters %>" />
-        <asp:TextBox ID="txtIds" CssClass="form-control form-control-sm form-control-sm-width" Visible="false" runat="server" onkeypress="return allowOnlyAlphaNumeric(this,event)" ToolTip="<%$Resources:ToolTipCommaSeparated %>"></asp:TextBox>
+        <asp:TextBox ID="txtIds" CssClass="form-control form-control-sm form-control-sm-width" Visible="false" runat="server"  onkeypress="return allowOnlyAlphaNumeric(this,event)" ToolTip="<%$Resources:ToolTipCommaSeparated %>"></asp:TextBox>
         <asp:TextBox ID="txtPrize" CssClass="form-control form-control-sm form-control-sm-width" Visible="false" Text="" runat="server"></asp:TextBox>
 
         <asp:TextBox ID="txtRange" CssClass="form-control form-control-sm form-control-sm-width" Visible="false" onkeypress="return onlyNumbers(event)" onchange="handleChange(this);" Text="" runat="server"></asp:TextBox>

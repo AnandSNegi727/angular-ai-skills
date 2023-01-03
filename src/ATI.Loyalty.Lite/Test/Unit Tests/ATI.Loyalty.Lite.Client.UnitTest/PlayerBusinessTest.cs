@@ -1,12 +1,12 @@
-using System;
+using ATI.Loyalty.Lite.Client;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Entity;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Manager;
+using System;
 using System.Collections.Generic;
-using HALo.SideCar.Client;
 
 namespace SideCar.Client.UnitTest
 {

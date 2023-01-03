@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HALo.SideCar.Business
+namespace ATI.Loyalty.Lite.Business
 {
     public enum LogType
     {
@@ -24,7 +24,8 @@ namespace HALo.SideCar.Business
         {
             get
             {
-                _dataBaseConnection = DatabaseFactory.CreateDatabase(Constants.SIDECAR_DATABASE_CONNECTION_KEY);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                _dataBaseConnection = factory.Create(Constants.SIDECAR_DATABASE_CONNECTION_KEY);
                 return _dataBaseConnection;
             }
         }

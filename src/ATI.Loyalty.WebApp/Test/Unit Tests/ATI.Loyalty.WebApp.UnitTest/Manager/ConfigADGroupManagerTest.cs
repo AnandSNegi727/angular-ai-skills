@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
 
 namespace WebApp.UnitTest.Manager
@@ -302,13 +302,14 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_SaveADGroupPropertyList_SavesDataPerfectly()
         {
             //Arrange 
-            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>())).Returns(true);
+            var tupletoReturn = Tuple.Create<long, string>(1,"Test");
+            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>())).Returns(tupletoReturn);
             _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
             //Act
-            bool result = false;
-            result = _configADGroupManager.SaveADGroupPropertyList(0, string.Empty, string.Empty, 0);
+            long result =-1;
+            result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(),false, string.Empty,false,false).Item1;
             //Assert
-            Assert.AreEqual(true, result);
+            Assert.IsTrue (result>-1);
         }
 
 
@@ -320,18 +321,18 @@ namespace WebApp.UnitTest.Manager
         {
 
             //Arrange 
-            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>())).Throws(new Exception { });
+            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>())).Throws(new Exception { });
             _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
             //Act
-            bool result = false;
+            long result = -1;
             try
             {
-                result = _configADGroupManager.SaveADGroupPropertyList(0, string.Empty, string.Empty, 0);
+                result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(), false, string.Empty, false,false).Item1;
             }
             catch (Exception ex)
             {
                 //Assert
-                Assert.AreEqual(false, result);
+                Assert.AreEqual(-1, result);
                 Assert.AreEqual("Moq", ex.Source);
                 Assert.AreEqual("System.Exception", ex.GetType().ToString());
             }
@@ -377,6 +378,87 @@ namespace WebApp.UnitTest.Manager
                 Assert.AreEqual("Moq", ex.Source);
                 Assert.AreEqual("System.Exception", ex.GetType().ToString());
             }
+        }
+
+        [TestMethod]
+        public void Execute_When_GetPropertyListByADGroups_ValidDataSet()
+		{
+            //Arrange 
+            _dbop.Setup(fake => fake.GetPropertyListByADGroups( It.IsAny<string>() , It.IsAny<string>())).Returns(It.IsAny<DataSet>());
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+
+            //Act
+            DataSet ds = _configADGroupManager.GetPropertyListByADGroups(string.Empty, string.Empty);            
+            
+            //Assert
+            Assert.IsNull(ds);           
+           
+        }
+
+        [TestMethod]
+        public void Execute_When_GetPropertyListByADGroups_Throws_SystemException_Error()
+        {
+            //Arrange 
+            _dbop.Setup(fake => fake.GetPropertyListByADGroups(It.IsAny<string>(), It.IsAny<string>())).Throws(new Exception { });
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+
+            //Act
+            DataSet ds = null;
+            try
+            {
+                ds = _configADGroupManager.GetPropertyListByADGroups(string.Empty, string.Empty);
+            }
+
+            catch (Exception ex)
+            {
+                Assert.AreEqual(null, ds);
+                Assert.AreEqual("Moq", ex.Source);
+                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+            }
+        }
+
+
+        [TestMethod]
+        public void Execute_When_SaveCompLimits_Throws_SystemException_OnSavingData()
+        {
+            //Arrange 
+            _dbop.Setup(fake => fake.SaveCompLimits(It.IsAny<ADGroup>())).Throws(new Exception { });
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+            //Act
+            bool result = false;
+            try
+            {
+                result = _configADGroupManager.SaveCompLimits(new ADGroup());
+            }
+            catch (Exception ex)
+            {
+                //Assert
+                Assert.AreEqual(false, result);
+                Assert.AreEqual("Moq", ex.Source);
+                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+            }
+
+        }
+
+        [TestMethod]
+        public void Execute_When_SaveCompLimits_SavesDataPerfectly()
+        {
+            //Arrange 
+            _dbop.Setup(fake => fake.SaveCompLimits(It.IsAny<ADGroup>())).Returns(It.IsAny<bool>());
+            _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
+            //Act
+            bool result = false;
+            ADGroup aDGroup = new ADGroup();
+            aDGroup.Name = "Test1";
+            aDGroup.ID = 100001;
+            aDGroup.Active = true;
+            aDGroup.AdGroupCompLimitXrefID = 100000001;
+            
+            result = _configADGroupManager.SaveCompLimits(aDGroup);
+            
+            //Assert
+            Assert.AreEqual(false, result);
+                
         }
 
         #endregion

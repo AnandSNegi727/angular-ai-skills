@@ -1,6 +1,6 @@
 using System;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     /// <summary>
     /// 
@@ -354,7 +354,7 @@ namespace HA.HALo.WebApp.Entity
             get;
             set;
         }
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewtierexpirationrules.
         /// </summary>
@@ -1558,7 +1558,7 @@ namespace HA.HALo.WebApp.Entity
         /// <value>
         ///   <c>true</c> if PLAYERBULKARCHIVE; otherwise, <c>false</c>.
         /// </value>
-        public bool PLAYERBULKARCHIVE { get; set; }       
+        public bool PLAYERBULKARCHIVE { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is ARCHIVEPLAYER.
@@ -1581,7 +1581,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if RECOVERARCHIVEDPLAYER; otherwise, <c>false</c>.
         /// </value>
         public bool RECOVERARCHIVEDPLAYER { get; set; }
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is PLAYERARCHIVELINKTYPE.
         /// </summary>
@@ -1676,7 +1676,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if viewtierhistorytab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWTIERHISTORYTAB { get; set; }
-      
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewtierpointearningstab.
         /// </summary>
@@ -1691,7 +1691,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if viewofferstab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWOFFERSTAB { get; set; }
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewcompearningstab.
         /// </summary>
@@ -1773,47 +1773,47 @@ namespace HA.HALo.WebApp.Entity
         public bool PURGEEXCEPTIONDELETE { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistview.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistview.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistview; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistview; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTVIEW { get; set; }
+        public bool REWARDSRULELISTVIEW { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistadd.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistadd.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistadd; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistadd; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTADD { get; set; }
+        public bool REWARDSRULELISTADD { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistedit.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistedit.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistedit; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistedit; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTEDIT { get; set; }
+        public bool REWARDSRULELISTEDIT { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistinactive.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardrulelistinactive.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistinactive; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardrulelistinactive; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTINACTIVE { get; set; }
+        public bool REWARDSRULELISTINACTIVE { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistindadd.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistindadd.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistindadd; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistindadd; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTINDADD { get; set; }
+        public bool REWARDSRULELISTINDADD { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistindremove.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardrulelistindremove.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistindremove; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardrulelistindremove; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTINDREMOVE { get; set; }
+        public bool REWARDSRULELISTINDREMOVE { get; set; }
 
         /// <summary>
         /// Gets or sets the REDEEMPLAYEROFFER
@@ -2242,21 +2242,21 @@ namespace HA.HALo.WebApp.Entity
         /// </value>
         public bool MANAGESOCIALTYPES { get; set; }
 
-        //Entity for Flex rule
+        //Entity for Rewards rule
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewflexrules.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewrewardsrules.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if viewflexrules; otherwise, <c>false</c>.
+        ///   <c>true</c> if viewrewardsrules; otherwise, <c>false</c>.
         /// </value>
-        public bool VIEWFLEXRULES { get; set; }
+        public bool VIEWREWARDSRULES { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewpropflexrules.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewproprewardsrules.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if viewpropflexrules; otherwise, <c>false</c>.
+        ///   <c>true</c> if viewproprewardsrules; otherwise, <c>false</c>.
         /// </value>
-        public bool VIEWPROPFLEXRULES { get; set; }
+        public bool VIEWPROPREWARDSRULES { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is buildproprules.
         /// </summary>
@@ -2286,12 +2286,12 @@ namespace HA.HALo.WebApp.Entity
         /// </value>
         public bool INACTIVATEPROPRULES { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is copyflexrules.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is copyrewardsrules.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if copyflexrules; otherwise, <c>false</c>.
+        ///   <c>true</c> if copyrewardsrules; otherwise, <c>false</c>.
         /// </value>
-        public bool COPYFLEXRULES { get; set; }
+        public bool COPYREWARDSRULES { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is showbucketawards.
         /// </summary>
@@ -3369,7 +3369,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if viewpromotransactionstab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWPROMOTRANSACTIONSTAB { get; set; }
-       
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editadjexpiration.
         /// </summary>
@@ -3602,10 +3602,10 @@ namespace HA.HALo.WebApp.Entity
         public bool SC_PINRESET { get; set; }
         public bool CONFIGUREPROFITABILITY { get; set; }
         public bool VIEWPROFITABILITYTAB { get; set; }
-        public bool SC_VIEWPROFITABILITYTAB {get;set;}
+        public bool SC_VIEWPROFITABILITYTAB { get; set; }
         public bool CONFIGURABLEEXCLUSIONVIEW { get; set; }
         public bool CONFIGURABLEEXCLUSIONADDEDIT { get; set; }
-        public bool VIEWTIERCONFIG { get; set; }       
+        public bool VIEWTIERCONFIG { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewconfiguredexclusionplayer.
@@ -3707,5 +3707,43 @@ namespace HA.HALo.WebApp.Entity
         public bool SC_CALCTHEOPCT { get; set; }
         public bool MANAGEPRIVATEOFFER { get; set; }
         public bool SEARCHADDPLAYERPRIVATEOFFER { get; set; }
+
+        /// <summary>
+        /// ALLOWS A USER TO UPLOAD A LIST OF ARCHIVED ACOUNTS TO BE RESTORED
+        /// </summary>
+        public bool MASSRECOVERARCHIVEDACCOUNTS { get; set; }
+        public bool VIEWASSIGNPLAYERPRIVATEOFFER { get; set; }
+        public bool VIEWASSIGNPRIVATEAWARD { get; set; }
+        /// <summary>
+        /// Allow user to delete player private offer
+        /// </summary>
+        public bool DELETEPLAYERPRIVATEOFFER { get; set; }
+
+        /// <summary>
+        /// Allow user to delete private offer
+        /// </summary>
+        public bool DELETEPRIVATEOFFER { get; set; }
+        public bool VOIDPRIVATEAWARD { get; set; }
+        public bool VOIDPRIVATEAWARDBATCHUPLOAD { get; set; }
+
+        /// <summary>
+        /// Allow user to view trip summary in webapp.
+        /// </summary>
+        public bool VIEWTRIPSUMMARY { get; set; }
+        /// <summary>
+        /// Allow a user to Redeem an Active Private Offer
+        /// </summary>
+        public bool REDEEMPLAYERPRIVATEOFFER { get; set; }
+        /// <summary>
+        /// Allow a user to Reserve an Active Private Offer
+        /// </summary>
+        public bool RESERVEPLAYERPRIVATEOFFER { get; set; }
+        /// <summary>
+        /// Allow current year to be present in Annual Activity Report
+        /// </summary>
+        public bool VIEWCURRENTCALENDERYEARACTIVITYREPORT { get; set; }
+        
+
+
     }
 }

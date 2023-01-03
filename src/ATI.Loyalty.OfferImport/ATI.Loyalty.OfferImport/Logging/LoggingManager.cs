@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 using ATI.Loyalty.Common.Shared;
-namespace OfferUploadUtility.Logging
+namespace ATI.Loyalty.OfferImport.Logging
 {
     public class LoggingManager
     {

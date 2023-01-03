@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.Data.Achiever;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Rewards.Data.Achiever;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ucDashboardAchiever : System.Web.UI.UserControl
     {

@@ -1,11 +1,12 @@
 using Entity;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using Ati.Buckets.Models.BO;
 
 namespace BUSINESS.Interfaces
 {
@@ -83,15 +84,7 @@ namespace BUSINESS.Interfaces
         /// <param name="playerID">The player identifier.</param>
         /// <param name="propertyID">The property identifier.</param>
         /// <returns></returns>
-        bool GetPlayerHotel_IsPlayerInHouse(long playerID, long propertyID);
-
-        /// <summary>
-        /// Gets the player flag ld details.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns></returns>
-        DataSet GetPlayerFlagLDDetails(long playerId, long PropertyID);
+        bool GetPlayerHotel_IsPlayerInHouse(long playerID, long propertyID);        
 
         /// <summary>
         /// Gets the player flag participant type details.
@@ -100,15 +93,7 @@ namespace BUSINESS.Interfaces
         /// <param name="propertyID">The property identifier.</param>
         /// <returns></returns>
         CorporateRewardInfo GetPlayerFlagParticipantTypeDetails(long playerId, long propertyID);
-
-        /// <summary>
-        /// Gets the player hotel is logged in.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="propertyID">The property identifier.</param>
-        /// <returns></returns>
-        bool GetPlayerHotel_IsLoggedIN(long playerID, long propertyID);
-
+       
         /// <summary>
         /// Gets the universal player identifier by card number.
         /// </summary>
@@ -137,6 +122,8 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         DataSet GetSyncPropertyByPropertyIdList(string PropertyIdList);
 
+        List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId);
+        List<LoyaltyInterface> GetLoyaltyInterfaces();
         /// <summary>
         /// Adjusts the tier.
         /// </summary>
@@ -212,7 +199,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
+        DataSet ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Ballies the outbound add deceased message.
@@ -225,7 +212,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
+        DataSet BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Atis the outbound remove deceased message.
@@ -236,7 +223,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
+        DataSet ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Ballies the outbound remove deceased message.
@@ -247,7 +234,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
+        DataSet BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Gets the other player properties.
@@ -259,5 +246,19 @@ namespace BUSINESS.Interfaces
         List<long> GetOtherPlayerProperties(long? PropertyID = null, long? PlayerID = null, string SysSupportedName = null);
 
         KioskUrl GetKioskUrl(string userName, string domainName);
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        bool GetPlayerRecoveryIDVerifiedFlag(long playerID);
+
+        /// <summary>
+        /// Updates the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <param name="userID">The id of user performing the action</param>
+        bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long Playerid, string userID);
     }
 }

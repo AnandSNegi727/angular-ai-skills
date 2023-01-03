@@ -5,7 +5,7 @@ using System.Text;
 using System.Runtime.Serialization;
 using System.Globalization;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class BucketAward
@@ -48,6 +48,8 @@ namespace HALo.SideCar.Entity
 
         [DataMember]
         public short BucketViewID { get; set; }
+        [DataMember]
+        public string PrivateAward { get; set; }
     }
 
     [DataContract]

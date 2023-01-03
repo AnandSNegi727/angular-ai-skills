@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using ATI.Loyalty.Common.Shared;
 using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
@@ -14,7 +15,8 @@ namespace GiftPointsRedemptionClient.DAL
     public static class AddressDal
     {
         #region Variables, Properties & Objects
-        static readonly Database Db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+        static readonly DatabaseProviderFactory factory = new DatabaseProviderFactory();
+        static readonly Database Db = factory.Create(GlobalConstants.OasisLoyaltyDB);
         #endregion
 
         /// <summary>

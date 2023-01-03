@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data.Common;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
@@ -20,7 +20,8 @@ namespace BUSINESS.DAL
         public static List<OfferDisclaimer> GetOfferDisclaimer(OfferDisclaimer objEntity)
         {
             var objReturn = new List<OfferDisclaimer>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Disclaimer_GetAll");
             if (objEntity.OfferDisclaimerId > 0)
                 db.AddInParameter(dbCommand, "@DisclaimerId", DbType.String, objEntity.OfferDisclaimerId);
@@ -61,7 +62,8 @@ namespace BUSINESS.DAL
         public static long InsertOfferDisclaimer(OfferDisclaimer objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Disclaimer_Insert");
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.OfferDisclaimerName);
             db.AddInParameter(dbCommand, "@Disclaimer", DbType.String, objEntity.OfferDisclaimerText);
@@ -95,7 +97,8 @@ namespace BUSINESS.DAL
         public static long UpdateOfferDisclaimer(OfferDisclaimer objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Disclaimer_Update");
             db.AddInParameter(dbCommand, "@DisclaimerId", DbType.String, objEntity.OfferDisclaimerId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.OfferDisclaimerName);
@@ -125,7 +128,8 @@ namespace BUSINESS.DAL
         public static DataSet GetActiveOfferDisclaimer(long disclaimerId)
         {
             DataSet dsActiveOffer = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ActiveOfferDisclaimer_Get");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, disclaimerId);
 

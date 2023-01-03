@@ -2,13 +2,12 @@ using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using BUSINESS.Manager;
 using System.Collections.Generic;
 using Entity;
 using ATI.Loyalty.Common.Data;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -45,10 +44,10 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOffer_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new DataSet());
 
             //Act
-            var actual = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, true, 1, 1, string.Empty, null, null);
+            var actual = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, 1, 1, string.Empty, null, null);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -62,13 +61,13 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOffer_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;
             try
             {
-                ds = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, true, 1, 1, string.Empty, null, null);
+                ds = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, 1, 1, string.Empty, null, null);
             }
             catch (Exception ex)
             {
@@ -168,7 +167,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetActiveOfferMaster_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster()).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Returns(new DataSet());
 
             //Act
             var actual = _dashBoardOfferManager.GetActiveOfferMaster();
@@ -185,7 +184,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetActiveOfferMaster_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster()).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;
@@ -202,22 +201,100 @@ namespace WebApp.UnitTest.Manager
             }
         }
 
-        /// <summary>
-        /// Executes the get not assigned offer when valid data.
-        /// </summary>
         [TestMethod]
-        public void Execute_GetNotAssignedOffer_When_ValidData()
-        {
+        public void Execute_GetActiveOfferMaster_When_ValidData_NonPrivateOffer()
+        {           
+            DataTable dt = new DataTable();
+            dt.Clear();
+            dt.Columns.Add("OfferId");
+            dt.Columns.Add("offertypeid");
+            dt.Columns.Add("offername");
+            dt.Columns.Add("OfferCode");
+            dt.Columns.Add("offertypename");
+            dt.Columns.Add("AvailableStartDate");
+            dt.Columns.Add("AvailableEndDate");
+            dt.Columns.Add("IsPrivate");
+            DataRow dr = dt.NewRow();
+            dr["OfferId"] = "26";
+            dr["offertypeid"] = "7";
+            dr["offername"] = "Normaloffer";
+            dr["OfferCode"] = "MCTTRDC8M";
+            dr["offertypename"] = "Hotel";
+            dr["AvailableStartDate"] = "2022-03-17 18:49:00.000";
+            dr["AvailableEndDate"] = "2022-04-14 19:41:00.000";
+            dr["IsPrivate"] = "0";
+           
+            dt.Rows.Add(dr);
+
+            DataSet ds = new DataSet();
+            ds.Tables.Add(dt);
+
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new List<MasterOffer>() { new MasterOffer() {OfferTypeName = OfferTypes.Bonusing.ToString() }, new MasterOffer() {OfferTypeName = "Food Offer" } });
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Returns(ds);
 
             //Act
-            var actual = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1);
+            var actual = _dashBoardOfferManager.GetActiveOfferMaster(false);
 
             //Assert
             Assert.IsNotNull(actual);
-            Assert.AreEqual(1, actual.Count);
+            Assert.AreEqual(1, actual.Tables.Count);
+            Assert.AreEqual("0", actual.Tables[0].Rows[0]["IsPrivate"].ToString());
         }
+
+        [TestMethod]
+        public void Execute_GetActiveOfferMaster_When_ValidData_AllOffer()
+        {
+            DataTable dt = new DataTable();
+            dt.Clear();
+            dt.Columns.Add("OfferId");
+            dt.Columns.Add("offertypeid");
+            dt.Columns.Add("offername");
+            dt.Columns.Add("OfferCode");
+            dt.Columns.Add("offertypename");
+            dt.Columns.Add("AvailableStartDate");
+            dt.Columns.Add("AvailableEndDate");
+            dt.Columns.Add("IsPrivate");
+            DataRow dr = dt.NewRow();
+            dr["OfferId"] = "26";
+            dr["offertypeid"] = "7";
+            dr["offername"] = "Normaloffer";
+            dr["OfferCode"] = "MCTTRDC8M";
+            dr["offertypename"] = "Hotel";
+            dr["AvailableStartDate"] = "2022-03-17 18:49:00.000";
+            dr["AvailableEndDate"] = "2022-04-14 19:41:00.000";
+            dr["IsPrivate"] = "0";
+
+            dt.Rows.Add(dr);
+
+            DataRow drNew = dt.NewRow();
+            drNew["OfferId"] = "32";
+            drNew["offertypeid"] = "7";
+            drNew["offername"] = "Privateoffer";
+            drNew["OfferCode"] = "MCTTRDY0G";
+            drNew["offertypename"] = "Hotel";
+            drNew["AvailableStartDate"] = "2022-03-17 18:49:00.000";
+            drNew["AvailableEndDate"] = "2022-04-14 19:41:00.000";
+            drNew["IsPrivate"] = "1";
+
+            dt.Rows.Add(drNew);
+
+            DataSet ds = new DataSet();
+            ds.Tables.Add(dt);
+
+            //Arrange
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Returns(ds);
+
+            //Act
+            var actual = _dashBoardOfferManager.GetActiveOfferMaster(null);
+
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(1, actual.Tables.Count);
+            Assert.AreEqual(2, actual.Tables[0].Rows.Count);
+            Assert.AreEqual("0", actual.Tables[0].Rows[0]["IsPrivate"].ToString());
+            Assert.AreEqual("1", actual.Tables[0].Rows[1]["IsPrivate"].ToString());
+        }
+
 
         /// <summary>
         /// Executes the get not assigned offer when throws exception.
@@ -226,13 +303,13 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetNotAssignedOffer_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>())).Throws(new Exception("SQL Exception"));
 
             //Act
             List<MasterOffer> masterOffers = null;
             try
             {
-                masterOffers = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1);
+                masterOffers = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1, false);
             }
             catch (Exception ex)
             {
@@ -332,10 +409,10 @@ namespace WebApp.UnitTest.Manager
         public void Execute_AssignedOfferByBarcode_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<bool>())).Returns(new DataSet());
 
             //Act
-            var actual = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test");
+            var actual = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test",false);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -349,13 +426,13 @@ namespace WebApp.UnitTest.Manager
         public void Execute_AssignedOfferByBarcode_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.AssignedOfferByBarcode(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<bool>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;
             try
             {
-                ds = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test");
+                ds = _dashBoardOfferManager.AssignedOfferByBarcode("test", 1, "test", 1, "test",false);
             }
             catch (Exception ex)
             {

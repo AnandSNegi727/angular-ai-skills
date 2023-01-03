@@ -1,29 +1,26 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using ATI.Loyalty.PlayerPin;
-using System.Data;
-using System.Text;
-using System.Configuration;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Shared;
-using BUSINESS.DAL;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL;
 using BUSINESS.Manager;
-using System.Reflection;
+using Entity;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
 using System.IO;
-using HA.HALo.WebApp.App_Constants;
-using System.Text.RegularExpressions;
-using ATI.Loyalty.Common.Data.Helper;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_MainSidebar : BaseUserControl
     {
@@ -36,7 +33,7 @@ namespace HA.HALo.WebApp.UserControls
         private const string BADPIN_MESSAGE = "Reset Bad PIN from player dashboard.";
         private const string RESET_PIN = "Reset Pin";
         private const string ADD_PIN = "Add Pin";
-        private const string PLAYER_PIN_INFO = "PlayerPinInfo";
+        private const string PLAYER_PIN_INFO = "ATI.Loyalty.PlayerPinInfo";
         public string MenuList = "UserSessionData";
         private const string PLAYER_ID = "PlayerId";
         private const string DEFAULT_PROP = "DefaultProp";
@@ -64,6 +61,7 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("uc_MainSidebar load start");
             _Dap = false;
             _Deceased = false;
             _TempPlayer = false;
@@ -95,7 +93,9 @@ namespace HA.HALo.WebApp.UserControls
             {
                 sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
+                LoggingManager.WriteInfo("uc_MainSidebar GetNavigationMenus start");
                 GetNavigationMenus(sessionInfo.ADGroups);
+                LoggingManager.WriteInfo("uc_MainSidebar GetNavigationMenus end");
 
                 if (base.Session[PLAYER_ID] != null)
                 {
@@ -106,29 +106,43 @@ namespace HA.HALo.WebApp.UserControls
                         #region " DAP , Deceased, TempPlayer, IsPinLocked"
 
                         PlayerManager objPlayerManager = new PlayerManager();
+                        LoggingManager.WriteInfo("uc_MainSidebar PlayerDeceased start");
                         _Deceased = objPlayerManager.PlayerDeceased(PlayerId);
+                        LoggingManager.WriteInfo("uc_MainSidebar PlayerDeceased end and IsTempPlayer start ");
+                        
                         _TempPlayer = objPlayerManager.IsTempPlayer(PlayerId);
+                        LoggingManager.WriteInfo("uc_MainSidebar IsTempPlayer end and IsPlayerPinLocked start ");
                         _IsPinLocked = objPlayerManager.IsPlayerPinLocked(PlayerId);
+
+                        LoggingManager.WriteInfo("uc_MainSidebar IsPlayerPinLocked end and IsDap start ");
                         _Dap = IsDap();
                         Session["DAP"] = _Dap;
+                        LoggingManager.WriteInfo("uc_MainSidebar IsDap end and IsArchived start ");
                         Archived = IsArchived();
+                        LoggingManager.WriteInfo("uc_MainSidebar IsArchived end ");
                         Session["Archived"] = Archived;
                         #endregion
 
                         #region "  MergeVictim Player "
                         MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
+                        LoggingManager.WriteInfo("uc_MainSidebar IsPlayerMergeVictim start ");
                         _IsMergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(PlayerId);
+
+                        LoggingManager.WriteInfo("uc_MainSidebar IsPlayerMergeVictim end ");
                         #endregion // MergeVictim Player
 
                         #region " Player Pin " 
 
-                        PlayerPin objPin = new PlayerPin
+                        ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin
                         {
-                            connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
+                            connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                             PlayerID = PlayerId,
                             EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
                         };
+
+                        LoggingManager.WriteInfo("uc_MainSidebar GetPin start ");
                         objPin.GetPin();
+                        LoggingManager.WriteInfo("uc_MainSidebar GetPin end ");
                         if (objPin != null)
                         {
                             Session[PLAYER_PIN_INFO] = objPin;
@@ -140,9 +154,11 @@ namespace HA.HALo.WebApp.UserControls
                         #endregion
                     }
                 }
+                LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar start ");
                 SetCardArtImageToMenuSideBar();
+                LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar end ");
             }
-
+            LoggingManager.WriteInfo("uc_MainSidebar load end");
 
         }
 
@@ -263,7 +279,7 @@ namespace HA.HALo.WebApp.UserControls
             }
             else if (menuDetails.MenuName.ContainsCaseCompared("ManagePlayerInterests_Popup"))
             {
-                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
+                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName) || Archived)
                 {
                     string message = RestrictedMessage(menuDetails.MenuName);
                     var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
@@ -300,15 +316,9 @@ namespace HA.HALo.WebApp.UserControls
                     }
                 }
             }
-            else if (menuDetails.MenuName.ContainsCaseCompared("ViewBucketBalances_Popup") && !Archived)
+            else if (menuDetails.MenuName.ContainsCaseCompared("ViewBucketBalances_Popup"))
             {
-                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
-                {
-                    string message = RestrictedMessage(menuDetails.MenuName);
-                    var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
-                    menuBuilder.Append(popupMenuUrl);
-                }
-                else if (PlayerId.Equals(0))
+                if (PlayerId.Equals(0))
                 {
                     menuBuilder.Append($"<a class='nav-link' title='{childMenuToolTip}'>");
                     //menuBuilder.Append("<i class='far fa-circle nav-icon'></i>");
@@ -358,9 +368,9 @@ namespace HA.HALo.WebApp.UserControls
                     menuBuilder.Append(popupMenuUrl);
                 }
             }
-            else if (menuDetails.MenuName.ContainsCaseCompared("AdjustBucketValue_Popup") && !Archived)
+            else if (menuDetails.MenuName.ContainsCaseCompared("AdjustBucketValue_Popup"))
             {
-                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
+                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName) || Archived)
                 {
                     string message = RestrictedMessage(menuDetails.MenuName);
                     var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
@@ -535,7 +545,7 @@ namespace HA.HALo.WebApp.UserControls
             }
             else if (menuDetails.MenuName.ContainsCaseCompared("playerinfosync_popup"))
             {
-                if (_Deceased || IsMenuRestricted(menuDetails.MenuName))
+                if (_Deceased || IsMenuRestricted(menuDetails.MenuName) || Archived)
                 {
                     string message = RestrictedMessage(menuDetails.MenuName);
                     var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
@@ -600,7 +610,7 @@ namespace HA.HALo.WebApp.UserControls
                                 {
                                     if (Session[PLAYER_PIN_INFO] != null)
                                     {
-                                        PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                                        ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                                         if (!String.IsNullOrWhiteSpace(objPin?.Pin))
                                         {
                                             if (Session["DisableotherFunctionsEditPatron"] == null && !PlayerId.Equals(0))
@@ -627,7 +637,7 @@ namespace HA.HALo.WebApp.UserControls
                                 }
                                 else if (Session[PLAYER_PIN_INFO] != null && !PlayerId.Equals(0))
                                 {
-                                    PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                                    ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                                     if (String.IsNullOrWhiteSpace(objPin.Pin))
                                     {
                                         var popupMenuUrl = GetModalPopupMenu($"{menuDetails.DisplayName}", menuDetails.MenuName, childMenuName, childMenuToolTip, menuDetails.AccessMenuId, isSubChild);
@@ -751,7 +761,7 @@ namespace HA.HALo.WebApp.UserControls
             {
                 menuBuilder.Append($"<a href='{menuDetails.MenuName}.aspx?Child={menuDetails.AccessMenuId}' class='nav-link' title='{childMenuToolTip}'>");
                 //menuBuilder.Append("<i class='far fa-circle nav-icon'></i>");
-                menuBuilder.Append($"<p>{menuDetails.DisplayName.Replace("Comp Dollar", HA.HALo.WebApp.Global.DisplayName.DisplayNameComps)}</p> </a>");
+                menuBuilder.Append($"<p>{menuDetails.DisplayName.Replace("Comp Dollar", ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps)}</p> </a>");
             }
             else if (menuDetails.CustomContentID != 0)
             {
@@ -962,7 +972,7 @@ namespace HA.HALo.WebApp.UserControls
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }

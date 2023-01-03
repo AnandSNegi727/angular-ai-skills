@@ -7,7 +7,7 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class AccessControlManager
     {
@@ -91,11 +91,19 @@ namespace HA.HALo.WebApp.Business
         /// <param name="blGlobalPrivilagr">if set to <c>true</c> [bl global privilagr].</param>
         /// <param name="functionCategoryId">The function category identifier.</param>
         /// <returns></returns>
-        public DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null)
+        public DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null, bool? isExport = null)
         {
-            DataSet dsADGroup = new DataSet();
-            dsADGroup = _accessControlDAL.getFunctionsForUSerGroupAll(GroupId, blGlobalPrivilagr, functionCategoryId);
-            return dsADGroup;
+            DataSet dsADGroup = _accessControlDAL.getFunctionsForUSerGroupAll(GroupId, blGlobalPrivilagr, functionCategoryId,isExport);
+          
+            DataSet ds= new DataSet();
+            if (dsADGroup != null && dsADGroup.Tables.Count > 0 && dsADGroup.Tables[0].Rows.Count>0)
+            {
+                DataView dv = dsADGroup.Tables[0].DefaultView;
+                dv.Sort = "FunctionCode";
+               ds.Tables.Add( dv.ToTable());
+
+            }
+            return ds;
         }
 
         /// <summary>
@@ -105,9 +113,9 @@ namespace HA.HALo.WebApp.Business
         /// <param name="FunctionList">The function list.</param>
         /// <param name="updatedBy">The updated by.</param>
         /// <returns></returns>
-        public bool createFunctionGroup(long GroupId, string FunctionList, string updatedBy)
+        public bool createFunctionGroup(DataTable dtFunctionGroup,string updatedBy)
         {
-            return _accessControlDAL.createFunctionGroup(GroupId, FunctionList, updatedBy);
+            return _accessControlDAL.createFunctionGroup(dtFunctionGroup, updatedBy);
         }
 
         /// <summary>
@@ -117,19 +125,6 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetFunctionCategoryList()
         {
             return _accessControlDAL.GetFunctionCategoryList();
-        }
-
-        /// <summary>
-        /// Creates the ad group site list.
-        /// </summary>
-        /// <param name="GroupId">The group identifier.</param>
-        /// <param name="FunctionList">The function list.</param>
-        /// <param name="updatedBy">The updated by.</param>
-        /// <param name="defaultsite">The defaultsite.</param>
-        /// <returns></returns>
-        public bool createADGroupSiteList(long GroupId, string FunctionList, string updatedBy, int defaultsite)
-        {
-            return _accessControlDAL.createADGroupSiteList(GroupId, FunctionList, updatedBy, defaultsite);
         }
 
         /// <summary>

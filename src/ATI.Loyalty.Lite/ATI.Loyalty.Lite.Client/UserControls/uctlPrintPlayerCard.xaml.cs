@@ -1,20 +1,22 @@
-using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 
-
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for PrintPlayerCard.xaml
@@ -26,9 +28,9 @@ namespace HALo.SideCar.Client.UserControls
         /// </summary>
         private const string CLOSE = "Close";
         /// <summary>
-        /// The halaunch
+        /// The ATI.Loyalty.Assist
         /// </summary>
-        private const string HALAUNCH = "halaunch:PRN[";        
+        private const string LoyaltyAssist = "ATI.Loyalty.Assist:PRN[";        
         /// <summary>
         /// The loyalty assist no installed
         /// </summary>
@@ -37,6 +39,22 @@ namespace HALo.SideCar.Client.UserControls
         /// The re issue
         /// </summary>
         string ReIssue = "R";
+      
+        /// <summary>
+        /// The Active Card Count
+        /// </summary>
+        int ActiveCardCount = 0;
+
+        /// <summary>
+        /// Is Max Card Enabled
+        /// </summary>
+        bool IsMaxCardEnabled = false;
+
+        /// <summary>
+        /// The Max Card Count
+        /// </summary>
+        int MaxCardCount = 0;
+      
         /// <summary>
         /// The client manager
         /// </summary>
@@ -94,56 +112,79 @@ namespace HALo.SideCar.Client.UserControls
             }
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUploadPlayerDocument UploadCancelButton_Click -->" + ex.Message);
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlPrintPlayerCard PrintCancelButton_Click -->" + ex.Message);
             }
         }
 
         /// <summary>
-        /// Handles the Click event of the BtnOne_OnMouseLeftButtonUp control.
+        /// Handles the Click event of the PrintButton control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
-        private void BtnOne_OnMouseLeftButtonUp_Click(object sender, MouseButtonEventArgs e)
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void PrintButton_Click(object sender, RoutedEventArgs e)
         {
-            PrintPlayerCard(1);
+            try
+            {
+                if (string.IsNullOrEmpty(NumberofPrintTextBox.Text))
+                {
+                    ErrorMessageLabel.Text = $"Enter the number of cards to {(ReIssue == "R" ? "reissue" : "print")}";
+                }
+                else if ((IsMaxCardEnabled && ReIssue == "R" && (MessageBox.Show("Older cards will be deactivated after reissuing player card", "Confirmation", MessageBoxButton.OKCancel) == MessageBoxResult.OK)) 
+                          || ReIssue == string.Empty || !IsMaxCardEnabled)
+                {
+                    PrintButton.Visibility = ReissueButton.Visibility = Visibility.Collapsed;
+                    PrintPlayerCard(Convert.ToInt32(NumberofPrintTextBox.Text));
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlPrintPlayerCard PrintButton_Click -->" + ex.Message);
+            }
         }
 
         /// <summary>
-        /// Handles the Click event of the BtnTwo_OnMouseLeftButtonUp control.
+        /// Handles the Click event of the ReissueButton control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
-        private void BtnTwo_OnMouseLeftButtonUp_Click(object sender, MouseButtonEventArgs e)
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void ReissueButton_Click(object sender, RoutedEventArgs e)
         {
-            PrintPlayerCard(2);
-        }
-
-        /// <summary>
-        /// Handles the Click event of the BtnThree_OnMouseLeftButtonUp_ control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
-        private void BtnThree_OnMouseLeftButtonUp__Click(object sender, MouseButtonEventArgs e)
-        {
-            PrintPlayerCard(3);
-        }
-
-        /// <summary>
-        /// Handles the Click event of the BtnFour_OnMouseLeftButtonUp_ control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
-        private void BtnFour_OnMouseLeftButtonUp__Click(object sender, MouseButtonEventArgs e)
-        {
-            PrintPlayerCard(4);
+            ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REISSUECARD");
+            if(function == null)
+            {
+                ErrorMessageLabel.Text = "You don't have permission to reissue new card.";
+            }
+            else
+            {
+                PrintButtonVisibility(true);
+            }
         }
 
         /// <summary>
         /// Prints the player card.
         /// </summary>
         /// <param name="count">The count.</param>
-        private void PrintPlayerCard(int count = 1)
+        private void PrintPlayerCard(int count)
         {
+            //Generating OCR when MaxCardEnabled and printing 1st card or reissuing card
+            if (IsMaxCardEnabled)
+            {
+                string playerOCR = string.Empty;
+                if (ActiveCardCount == 0)
+                {
+                    var lstPlayerCardSeeds = _clientManager.PlayerCardSeedsGetAll(ClientManager.AccountDetails.PlayerId);
+                    if (!lstPlayerCardSeeds.IsNullOrEmpty())
+                    {
+                        playerOCR = lstPlayerCardSeeds.Where(x => x.Active).FirstOrDefault()?.OCRNumber;
+                    }
+                }
+                if (ReIssue == "R" || (ActiveCardCount == 0 && string.IsNullOrEmpty(playerOCR)))
+                {
+                    _clientManager.GenerateNewOCR(ClientManager.AccountDetails.PlayerId);
+                    _clientManager.SyncPlayerAfterUpdate(ClientManager.AccountDetails.PlayerId, ClientManager.AccountDetails.UniversalId, "", App.UserName, 0, true, true, true, true, false, true, true);
+                }
+            }
             Application.Current.Dispatcher.BeginInvoke(
                     DispatcherPriority.Background,
                     new Action(() =>
@@ -158,9 +199,9 @@ namespace HALo.SideCar.Client.UserControls
             proc.StartInfo.CreateNoWindow = true;
             proc.StartInfo.UseShellExecute = false;
             if (ReIssue == string.Empty)
-                proc.StartInfo.Arguments = HALAUNCH + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "]";
+                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "] [" + ClientManager.LogedInUser + "]";
             else
-                proc.StartInfo.Arguments = HALAUNCH + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "] [" + ClientManager.PropertyID.ToString() + "]";
+                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "] [" + ClientManager.LogedInUser + "] [" + ClientManager.PropertyID.ToString() + "]";
             proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
             if (!File.Exists(proc.StartInfo.FileName))
             {
@@ -181,89 +222,90 @@ namespace HALo.SideCar.Client.UserControls
         /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
         private void btnPrint_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
+            PrintButtonVisibility(false);
+        }
+
+
+        /// <summary>
+        /// Prints the button visibility.
+        /// </summary>
+        /// <param name="isReIssue"></param>
+        private void PrintButtonVisibility(bool isReIssue)
+        {
             try
             {
                 if (_clientManager.ValidatePropertyConfig(ClientManager.PropertyID.ToString(),
                     ClientManager.AccountDetails.PlayerId, "PlayerCardPrinting"))
                 {
-
-                    List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
-                    lstPlayerTierInfo = _clientManager.GetPlayerTierInfo(ClientManager.AccountDetails.UniversalId.Trim());
-                    string fileName = "";
-                    string filePath = "";
-                    if (lstPlayerTierInfo.Count > 0)
+                    BindPlayerTierImage();
+                    if (isReIssue)
                     {
-                        fileName = lstPlayerTierInfo[0].TITLE + "_card.png";
-                        string[] resources = GetResourceNames();
-                        var iFound = resources.FirstOrDefault(i => i.ToUpper() == ("images/" + fileName).ToUpper());
-                        if (iFound == null)
-                        {
-                            fileName = "defaultCard.png";
-                        }
-                        filePath = "pack://application:,,,/Images/" + fileName;
+                        CurrentPlayerCardDialogTitleLabel.Text = "Reissue Card";
+                        ReissueButton.Visibility = Visibility.Collapsed;
+                        ReIssue = "R";
                     }
                     else
                     {
-                        fileName = "defaultCard.png";
-                        filePath = "pack://application:,,,/Images/" + fileName;
+                        CurrentPlayerCardDialogTitleLabel.Text = "Print/Reissue Card";
+                        ReissueButton.Visibility = Visibility.Visible;
+                        ReIssue = string.Empty;
                     }
+                    ChoosePrintTypePanel.Visibility = PrintStatusPropertyPanel.Visibility = Visibility.Collapsed;
+                    DetailPanel.Visibility = PrintButton.Visibility = Visibility.Visible;
+                    List<UC_PL_Card> cards = _clientManager.GetPlayerCardsByPlayerId(ClientManager.AccountDetails.PlayerId);
+                    if (cards != null && cards.Count > 0)
+                    {
+                        ActiveCardCount = cards[0]?.PrintCount ?? 0;
+                    }
+                    ActiveCardsValueLabel.Text = Convert.ToString(ActiveCardCount);
+                    //Checking MAXCARD Enable Status
+                    List<LoyaltyConfiguration> configs = _clientManager.SearchConfiguration(new LoyaltyConfiguration() { Code = ConfigSectionNames.ENABLEMAXCARD });
+                    var configEnableMaxCard = configs.Find(b => b.Code == ConfigSectionNames.ENABLEMAXCARD);
+                    IsMaxCardEnabled = configEnableMaxCard != null && configEnableMaxCard.ConfigValue1.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
 
-                    var image = new BitmapImage(new Uri(filePath));
-                    imgCard.Source = image;
-
-                    ReIssue = string.Empty;
-                    ChoosePrintTypePanel.Visibility = Visibility.Collapsed;
-                    DetailPanel.Visibility = Visibility.Visible;
-                    PrintButtonVisibility();
+                    if (IsMaxCardEnabled)
+                    {
+                        ActiveCardsPanel.Visibility = Visibility.Visible; 
+                        OtherCriteria otherCriteria = _clientManager.GetOtherCriteria();
+                        App.OtherCriteria = otherCriteria;
+                        MaxCardCount = App.OtherCriteria.MaxActiveCards;
+                        MaximumNumberAllowedValueLabel.Text = (App.OtherCriteria.MaxActiveCards == 0) ? "No Limit" : Convert.ToString(App.OtherCriteria.MaxActiveCards);
+                        NumberofPrintTextBox.Text = (isReIssue && App.OtherCriteria.DefaultCount > 0) ? App.OtherCriteria.DefaultCount.ToString() : string.Empty;
+                        PrintButton.IsEnabled = isReIssue && App.OtherCriteria.DefaultCount > 0;
+                    }
+                    else
+                    {
+                        NumberofPrintTextBox.Text = string.Empty;
+                        ActiveCardsPanel.Visibility = Visibility.Collapsed;
+                        PrintButton.IsEnabled = false;
+                        MaxCardCount = _clientManager.CheckPlayerDailyPrintLimit(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, isReIssue);
+                        MaximumNumberAllowedValueLabel.Text = Convert.ToString(MaxCardCount);
+                        if (MaxCardCount == 0)
+                        {
+                            DetailPanel.Visibility = Visibility.Collapsed;
+                            ChoosePrintTypePanel.Visibility = Visibility.Collapsed;
+                            PrintButton.Visibility = ReissueButton.Visibility = Visibility.Collapsed;
+                            PrintStatusLimitPanel.Visibility = Visibility.Visible;
+                        }
+                        else
+                        {
+                            PrintStatusLimitPanel.Visibility = Visibility.Collapsed;
+                        }
+                    }
+                    ErrorMessageLabel.Text = string.Empty;
                 }
                 else
                 {
+                    ChoosePrintTypePanel.Visibility = Visibility.Collapsed;
                     PrintStatusPropertyPanel.Visibility = Visibility.Visible;
                 }
-
             }
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in btnPrint_MouseLeftButtonUp UctlPrintPlayerCard: " + ex.Message);
+                ClientManager.logEvent(LogLevel.ERROR, "Error in PrintButtonVisibility: " + ex.Message);
             }
         }
 
-        /// <summary>
-        /// Prints the button visibility.
-        /// </summary>
-        private void PrintButtonVisibility()
-        {
-            bool IsReIssue = (ReIssue == string.Empty) ? false : true;
-            PrintStatusPropertyPanel.Visibility = Visibility.Collapsed;
-            int AvailableNoOfCards = _clientManager.CheckPlayerDailyPrintLimit(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, IsReIssue);
-            if (AvailableNoOfCards > 0)
-            {
-                if (AvailableNoOfCards < 4)
-                {
-                    switch (AvailableNoOfCards)
-                    {
-                        case 1:
-                            BtnFour.Visibility = Visibility.Collapsed;
-                            BtnThree.Visibility = Visibility.Collapsed;
-                            BtnTwo.Visibility = Visibility.Collapsed;
-                            break;
-                        case 2:
-                            BtnFour.Visibility = Visibility.Collapsed;
-                            BtnThree.Visibility = Visibility.Collapsed;
-                            break;
-                        case 3:
-                            BtnFour.Visibility = Visibility.Collapsed;
-                            break;
-                    }
-                }
-                PrintStatusLimitPanel.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                DetailPanel.Visibility = Visibility.Collapsed;
-                PrintStatusLimitPanel.Visibility = Visibility.Visible;
-            }
-        }
 
         /// <summary>
         /// Gets the resource names.
@@ -287,51 +329,34 @@ namespace HALo.SideCar.Client.UserControls
         /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
         private void btnPrintWithSuffix_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            try
+            PrintButtonVisibility(true);
+        }
+
+        private void BindPlayerTierImage()
+        {
+            List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
+            lstPlayerTierInfo = _clientManager.GetPlayerTierInfo(ClientManager.AccountDetails.UniversalId.Trim());
+            string fileName = "";
+            string filePath = "";
+            if (lstPlayerTierInfo.Count > 0)
             {
-                if (_clientManager.ValidatePropertyConfig(ClientManager.PropertyID.ToString(),
-                    ClientManager.AccountDetails.PlayerId, "PlayerCardPrinting"))
+                fileName = lstPlayerTierInfo[0].TITLE + "_card.png";
+                string[] resources = GetResourceNames();
+                var iFound = resources.FirstOrDefault(i => i.ToUpper() == ("images/" + fileName).ToUpper());
+                if (iFound == null)
                 {
-                    List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
-                    lstPlayerTierInfo = _clientManager.GetPlayerTierInfo(ClientManager.AccountDetails.UniversalId.Trim());
-                    string fileName = "";
-                    string filePath = "";
-                    if (lstPlayerTierInfo.Count > 0)
-                    {
-                        fileName = lstPlayerTierInfo[0].TITLE + "_card.png";
-                        string[] resources = GetResourceNames();
-                        var iFound = resources.FirstOrDefault(i => i.ToUpper() == ("images/" + fileName).ToUpper());
-                        if (iFound == null)
-                        {
-                            fileName = "defaultCard.png";
-                        }
-                        filePath = "pack://application:,,,/Images/" + fileName;
-                    }
-                    else
-                    {
-                        fileName = "defaultCard.png";
-                        filePath = "pack://application:,,,/Images/" + fileName;
-                    }
-
-                    var image = new BitmapImage(new Uri(filePath));
-                    imgCard.Source = image;
-
-                    ReIssue = "R";
-                    ChoosePrintTypePanel.Visibility = Visibility.Collapsed;
-                    DetailPanel.Visibility = Visibility.Visible;
-                    PrintButtonVisibility();
+                    fileName = "defaultCard.png";
                 }
-                else
-                {
-                    ChoosePrintTypePanel.Visibility = Visibility.Collapsed;
-                    PrintStatusPropertyPanel.Visibility = Visibility.Visible;
-                }
-
+                filePath = "pack://application:,,,/Images/" + fileName;
             }
-            catch (Exception ex)
+            else
             {
-                ClientManager.logEvent(LogLevel.ERROR, "Error in btnPrintWithSuffix_MouseLeftButtonUp UctlPrintPlayerCard: " + ex.Message);
+                fileName = "defaultCard.png";
+                filePath = "pack://application:,,,/Images/" + fileName;
             }
+
+            var image = new BitmapImage(new Uri(filePath));
+            imgCard.Source = image;
         }
 
         /// <summary>
@@ -366,6 +391,45 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlStatusHistory CloseButton_Click -->" + ex.Message);
             }
+        }
+
+        private void NumberofPrintTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (NumberofPrintTextBox.Text == "" || NumberofPrintTextBox.Text == "0")
+            {
+                ErrorMessageLabel.Text = $"Enter the number of cards to {(ReIssue == "R" ? "reissue" : "print")}";
+                PrintButton.IsEnabled = false;
+            }
+            else if (MaxCardCount > 0 && Convert.ToInt32(NumberofPrintTextBox.Text) > MaxCardCount)
+            {
+                ErrorMessageLabel.Text = $"Number of cards to be print can't be greater than {MaxCardCount}";
+                PrintButton.IsEnabled = false;
+            }
+            else if (ReIssue == string.Empty && MaxCardCount > 0 && Convert.ToInt32(NumberofPrintTextBox.Text) > (MaxCardCount - ActiveCardCount))
+            {
+                int remainingCount = MaxCardCount - ActiveCardCount;
+                if (remainingCount == 0)
+                {
+                    ErrorMessageLabel.Text = $"Please use the reissue button as print limit reached";
+                }
+                else
+                {
+                    ErrorMessageLabel.Text = $"Please use the reissue button if you want to print cards more than {remainingCount}";
+                }
+                PrintButton.IsEnabled = false;
+            }
+            else
+            {
+                ErrorMessageLabel.Text = "";
+                PrintButton.IsEnabled = true;
+            }
+        }
+
+        private void NumberofPrintTextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            string pattern = $"{@"^([-]?[\d]*[.]?[\d]{0," }{App.DecimalScalingLength}{@"})$"}";
+            var matches = Regex.Matches((sender as TextBox).Text.Insert((sender as TextBox).SelectionStart, e.Text), pattern);
+            e.Handled = !(matches != null && matches.Count == 1 && matches[0].Length > 0);
         }
     }
 }

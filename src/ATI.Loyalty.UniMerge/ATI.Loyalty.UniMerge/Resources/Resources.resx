@@ -129,6 +129,9 @@
   <data name="EMPTY_IMPORT_MESSAGE" xml:space="preserve">
     <value>Merge Failure report is empty.</value>
   </data>
+  <data name="FILENOTAVAILABLEFORDOWNLOAD" xml:space="preserve">
+    <value>File not available for download</value>
+  </data>
   <data name="IMPORT_ERROR_MESSAGE" xml:space="preserve">
     <value>Error while downloading Merge failure report.</value>
   </data>

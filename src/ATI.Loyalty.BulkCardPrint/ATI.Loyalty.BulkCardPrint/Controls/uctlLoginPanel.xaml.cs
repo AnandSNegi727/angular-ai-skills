@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,6 +10,7 @@ using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.Entities;
 using System.Collections.Generic;
 using System.Net;
+using ATI.Loyalty.Common.Shared;
 
 namespace BatchEnrollCardPrint.Controls
 {
@@ -103,7 +104,7 @@ namespace BatchEnrollCardPrint.Controls
             try
             {
                 string connString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
-                var domainFactory = new HA.Common.Authentication.Factory.DomainListFactory(connString);
+                var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
                 var domainList = domainFactory.Get();
                 if (domainList.Count > 0)
                 {
@@ -190,6 +191,13 @@ namespace BatchEnrollCardPrint.Controls
                             //get user default property id from ad group list
                             try
                             {
+                                AuthenticationDAL authenticationDal = new AuthenticationDAL();
+                                UserLoginDataStore userLogin = authenticationDal.GetUserLoginDetail(domain, userId);
+                                if (userLogin != null && userLogin.UserId > 0)
+                                {
+                                    App.SessionUserId = userLogin.UserId;
+                                }
+
                                 App.AdGroupList = groupList;
 
                                 DataSet dsProperty = AuthenticationDAL.ADGroupUserPropertyAccess(groupList);

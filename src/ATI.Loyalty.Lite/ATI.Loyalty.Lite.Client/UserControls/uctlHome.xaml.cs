@@ -18,21 +18,22 @@ using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.AppCode;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.MessageHelper;
-using HALo.SideCar.Client.Resource;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.AppCode;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.MessageHelper;
+using ATI.Loyalty.Lite.Client.Resource;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
-using static HALo.SideCar.Client.Manager.ClientManager;
+using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
+using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// 
@@ -449,6 +450,10 @@ namespace HALo.SideCar.Client.UserControls
         /// </summary>
         private const string SC_RESETPIN = "SC_PINRESET";
         private const string Merge_Error_Flag_Message = "Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.";
+        /// <summary>
+        /// The tierpoint retain column
+        /// </summary>
+        private const string TIERPOINTRETAIN_COLUMN = "Need to Retain Tier";
         #endregion
 
 
@@ -625,7 +630,7 @@ namespace HALo.SideCar.Client.UserControls
                 try
                 {
                     string details = "";
-                    string filePath = Assembly.GetExecutingAssembly().Location.Replace("HALo.SideCar.Client.exe", "userdetails.txt");
+                    string filePath = Assembly.GetExecutingAssembly().Location.Replace("ATI.Loyalty.Lite.Client.exe", "userdetails.txt");
 
                     if (File.Exists(filePath))
                     {
@@ -750,6 +755,8 @@ namespace HALo.SideCar.Client.UserControls
             {
                 this.Dispatcher.Invoke(new System.Windows.Forms.MethodInvoker(delegate ()
                 {
+                    long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                    LoadIdVerificationPopup(playerId);
                     LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                     LoadCommentPopup(ClientManager.objPlayerSearch, false);
                     DashBoardLoading(ClientManager.objPlayerSearch);
@@ -1392,7 +1399,7 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager.logEvent(LogLevel.INFO, "User logged out.");
                 string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
                 string[] split = cookie.Split(new Char[] { ',' });
-                filePath = Assembly.GetExecutingAssembly().Location.Replace("HALo.SideCar.Client.exe", "userdetails.txt");
+                filePath = Assembly.GetExecutingAssembly().Location.Replace("ATI.Loyalty.Lite.Client.exe", "userdetails.txt");
                 DockableControl.IsLoggedIn = false;
 
                 if (split.Count() > 1)
@@ -1551,7 +1558,7 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             CollapseMenu();
                             this.SetProfitabilityTabVisibility();
-                            PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
+                           ATI.Loyalty.PlayerPin.PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
                             if (objPin != null && !String.IsNullOrWhiteSpace(objPin.Pin))
                             {
                                 ADGroupFunctions function = objFunctions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_RESETPIN);
@@ -2106,24 +2113,10 @@ namespace HALo.SideCar.Client.UserControls
                             ADGroupFunctions function2 =
                                     ClientManager.allowedPermissions.Find(
                                         a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITSTANDARDACCOUNT);
-                            if (objEnrollmentInfo != null && function1 != null && function2 != null)
+                            if ((objEnrollmentInfo != null && function1 != null && function2 != null) || objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
                             {
                                 ClientManager.EnrollmentMode = "edit";
                                 Show_UserControl(UIHelper.EnrollPlayer);
-                            }
-                            else if (objEnrollmentInfo.IsCredit)
-                            {
-                                ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITCREDITACCOUNT);
-                                if (function == null)
-                                {
-                                    ClientManager.Message = "Player not authorized";
-                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                                }
-                                else
-                                {
-                                    ClientManager.EnrollmentMode = "edit";
-                                    Show_UserControl(UIHelper.EnrollPlayer);
-                                }
                             }
                             else if (objEnrollmentInfo.EnrollmentName.ToUpper() == "STANDARD")
                             {
@@ -2181,7 +2174,7 @@ namespace HALo.SideCar.Client.UserControls
                         Show_UserControl(UIHelper.DashboardProfitability);
                         break;
                     case "PLAYERARCHIVALSTATUS":
-                        if (IsDAPPlayer())
+                        if (IsDAPPlayer() || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
                         {
                             App.getMessage("DAPPlDeny");
                             UIHelper.RemoveAndLoadComponent(ModalPopUpHolderInner, UIHelper.MESSAGEBOX);
@@ -2478,6 +2471,8 @@ namespace HALo.SideCar.Client.UserControls
                             ClientManager.logEvent(LogLevel.INFO, "One Player found.");
                             ModalPopUpHolder.Visibility = Visibility.Hidden;
                             ClientManager.objPlayerSearch = searchPlayer.FirstOrDefault();
+                            long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                            LoadIdVerificationPopup(playerId);
                             LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                             LoadCommentPopup(ClientManager.objPlayerSearch);
                             DashBoardLoading(ClientManager.objPlayerSearch, true);
@@ -2598,6 +2593,15 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        private void LoadIdVerificationPopup(long playerId)
+        {
+            if (!_clientManager.RecoverIdVerified(playerId))
+            {
+                ModalPopUpHolder.Visibility = Visibility.Visible;
+                UIHelper.LoadComponent(ModalPopUpHolderInner, UIHelper.IdVerification);
+            }
+                
+        }
         /// <summary>
         /// Loads the comment popup.
         /// </summary>
@@ -2762,7 +2766,7 @@ namespace HALo.SideCar.Client.UserControls
                         }
 
                         StatusLabel.Text = objAccountDetailsInfo.Status;
-                        AccountTypeLabel.Text = ResourceFile.AccountType + objAccountDetailsInfo.EnrollmentName;
+                        AccountTypeLabel.Text = ResourceFile.EnrollmentType + objAccountDetailsInfo.EnrollmentName;
                         OccupationLabel.Text = "Occupation: " + lstPlayerInfo.Occupation;
                         List<UC_X_Property> properties = ClientManager.GetAnyProperties(PropertyID: lstPlayerInfo.EnrollmentPropertyId);
                         if (properties.Any())
@@ -2865,6 +2869,9 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             bdrInHouse.Visibility = Visibility.Collapsed;
                         }
+                        
+                        // validates and updates the ctrl visibility
+                        this.ValidateAndUpdateValidCtrlVisibility(PlayerID);
 
                         List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = ClientManager.GetPlayerBucketExceptions(PlayerID);
                         if (lstBalanceExpiration != null && lstBalanceExpiration.Any())
@@ -2929,6 +2936,7 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             DashboardTierPoints.Visibility = Visibility.Collapsed;
                             DashboardTierPointsEarnedToday.Visibility = Visibility.Collapsed;
+                            DashboardTierRetainPoints.Visibility = Visibility.Collapsed;
                         }
                         else
                         {
@@ -2940,6 +2948,14 @@ namespace HALo.SideCar.Client.UserControls
 
                             DashboardTierPoints.Visibility = Visibility.Visible;
                             DashboardTierPointsEarnedToday.Visibility = Visibility.Visible;
+
+                            string PointsToRetainTier = "0";
+                            var bucketPrecisionSymbol = GetBucketPrecisionWithSymbol();
+                            PointsToRetainTier = GetFormatedBalance(objAccountDetailsInfo.PointsToRetainTier, bucketPrecisionSymbol.Item1, bucketPrecisionSymbol.Item2);
+
+                            DashboardTierRetainPointsLabel.Text = $"{TIERPOINTRETAIN_COLUMN}:";
+                            DashboardTierRetainPointsValue.Text = (!string.IsNullOrEmpty(Convert.ToDateTime(objAccountDetailsInfo.ExpirationDate).ToString("d")) && objAccountDetailsInfo.ExpirationDate != DateTime.MinValue && objAccountDetailsInfo.ExpirationDate != DateTime.MaxValue) ? $"{PointsToRetainTier} by {objAccountDetailsInfo.ExpirationDate.ToShortDateString()}" : $"{PointsToRetainTier}";
+                            DashboardTierRetainPoints.Visibility = Visibility.Visible;
                         }
 
                         function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEW_PROMO_BALANCES);
@@ -3044,6 +3060,28 @@ namespace HALo.SideCar.Client.UserControls
 
                 ClientManager.logEvent(LogLevel.ERROR, "Error in DashBoardLoading function in uctlHome :" + ex.ToString());
             }
+        }
+
+        /// <summary>
+        ///  Validates and updates the ctrl visibility
+        /// </summary>
+        /// <param name="playerID">The player identifier</param>
+        private void ValidateAndUpdateValidCtrlVisibility(long playerID)
+        {
+            var playerFlags = ClientManager.GetPlayerExternalFlags(playerID);
+            
+            bdrWallet.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.Wallet.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
+            bdrPbtCash.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
+            bdrFO.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.Frozen.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
         }
 
         /// <summary>
@@ -3825,6 +3863,70 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.Title = GlobalConstants.MergeErrorFlag;
             ClientManager.Message = Merge_Error_Flag_Message;
             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+        }
+
+        private Tuple<short, string> GetBucketPrecisionWithSymbol()
+        {
+            var bucketInfoCollection = ClientManager.BucketInfoCollection;
+            var bucketViewInfoCollection = ClientManager.AllBucketViews;
+            int primaryBucketId = 0;
+
+            if (bucketInfoCollection != null)
+            {
+                var pointBucketViewId = bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(GlobalConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
+                var bucketViewIds = new List<int>();
+                if (pointBucketViewId != 0)
+                    bucketViewIds.Add(pointBucketViewId);
+
+                var tierPointBucketView = bucketViewInfoCollection.SingleOrDefault(b => b.Id.Equals(pointBucketViewId));
+
+                foreach (var bucket in tierPointBucketView.BucketInfo)
+                {
+                    if (bucket.IsPrimaryBucket)
+                        primaryBucketId = bucket.Id;
+                }
+
+                var bucketInfo = bucketInfoCollection.SingleOrDefault(b => b.ID == primaryBucketId);
+
+                if (bucketInfo != null)
+                {
+                    return new Tuple<short, string>(bucketInfo.DataPrecision, bucketInfo.CurrencySymbol);
+                }
+            }
+
+            return new Tuple<short, string>(0, null);
+        }
+
+        /// <summary>
+        /// Handles the Click event of the PlayerSearchButton control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        private void PlayerSearchEnter_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter) return;
+
+            PlayerSearchButton_Click(new object(), new RoutedEventArgs());
+            e.Handled = true;
+        }
+
+        /// <summary>
+        /// Handles the MouseLeftButtonUp event of the PC control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="MouseButtonEventArgs" /> instance containing the event data.</param>
+        private void PC_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.PBTCashPopup);
+        }
+
+        /// <summary>
+        /// Handles the MouseLeftButtonUp event of the FO control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="MouseButtonEventArgs" /> instance containing the event data.</param>
+        private void FO_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.FOPopUp);
         }
     }
 }

@@ -1,20 +1,19 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.IO;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using ATI.Loyalty.Common.CardPrinter;
+using ATI.Loyalty.PrinterTemplate;
 using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.DAL;
 using BatchEnrollCardPrint.Entities;
-using Infragistics.Controls.Grids;
-using System.Collections.Generic;
 using BatchEnrollCardPrint.Enum;
-using System.Threading;
-using HA.PrinterTemplate;
-using HA.Common.CardPrinter;
-using System.Data;
-using System.Drawing.Printing;
-using System.IO;
-using System.Drawing;
-using System.Collections.ObjectModel;
+using Infragistics.Controls.Grids;
 using Infragistics.Windows;
 
 namespace BatchEnrollCardPrint.Controls
@@ -84,7 +83,8 @@ namespace BatchEnrollCardPrint.Controls
 
         private void _EvaluatePermissions()
         {
-            RePrintButton.Visibility = !App.Permissions.Contains("BATCHCARDREPRINTING") ? Visibility.Collapsed : Visibility.Visible;
+            //RePrintButton.Visibility = !App.Permissions.Contains("BATCHCARDREPRINTING") ? Visibility.Collapsed : Visibility.Visible;
+            RePrintButton.Visibility = Visibility.Collapsed;
         }
 
         private void Closebutton_OnClick(object sender, RoutedEventArgs e)
@@ -268,8 +268,7 @@ namespace BatchEnrollCardPrint.Controls
                                     cpPrinter.OnPrintCardFront += PrintFront;
                                     cpPrinter.Print();
                                     printResult = cpPrinter.IsPrinterOK();
-                                    CardBatchDAL.CardPrintAcitvityLog(EncoderType.DataCard.ToString(), Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId); //  logged the card print activity
-                                    //printResult = _PrintCard_DataCard(printTemplate, App.PrinterInfo.PrinterName, result.CustomerEnrolled.Track1Number, result.CustomerEnrolled.Track2Number, "");
+                                    CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
                                     break;
                                 case EncoderType.XPSCard:
                                     XPSCardPrinterProcessor xpsPrinter = new XPSCardPrinterProcessor(track1Data, track2Data, App.PrinterInfo.PrinterName);
@@ -277,12 +276,14 @@ namespace BatchEnrollCardPrint.Controls
                                     xpsPrinter.OnPrintCardFront += PrintFront;
                                     xpsPrinter.Print();
                                     printResult = true;
-                                    CardBatchDAL.CardPrintAcitvityLog(EncoderType.DataCard.ToString(), Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId); //  logged the card print activity
-                                    //printResult = _PrintCard_DataCard(printTemplate, App.PrinterInfo.PrinterName, result.CustomerEnrolled.Track1Number, result.CustomerEnrolled.Track2Number, "");
+                                    CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
                                     break;
                                 //case EncoderType.Evolis:
                                 //    printResult = _PrintCard_Evolis(printTemplate, App.PrinterInfo.PrinterName, result.CustomerEnrolled.Track1Number, result.CustomerEnrolled.Track2Number, "");
                                 //    break;
+                                case EncoderType.OpenCard:
+                                    printResult = CommonMethod.ProcessOpenCardPrint(track1Data, track2Data, _playerInfo);
+                                    break;
                             }
                         }
                         catch (Exception ex)

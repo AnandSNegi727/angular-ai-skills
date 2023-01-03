@@ -20,14 +20,14 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardPBTAward : BasePage
     {
@@ -76,6 +76,8 @@ namespace HA.HALo.WebApp
             lstStatus.Add(new Status { StatusDescription = TransactionType.Void.ToString() });
             lstStatus.Add(new Status { StatusDescription = TransactionType.Expired.ToString() });
             lstStatus.Add(new Status { StatusDescription = TransactionType.Deleted.ToString() });
+            lstStatus.Add(new Status { StatusDescription = TransactionType.Purge.ToString() });
+            lstStatus.Add(new Status { StatusDescription = TransactionType.Recovered.ToString() });
             lstStatus.OrderBy(x => x.StatusDescription).ToList();
             lstStatus.Insert(0, new Status { StatusDescription = "--Select Transaction Type--" });
             ddlStatus.DataSource = lstStatus;
@@ -452,11 +454,13 @@ namespace HA.HALo.WebApp
                 var playerPromoTransactionsGrid = (GridView)sender;
                 var playerPromoTransactions = (PlayerPromoTransactions)e.Row.DataItem;
                 string transactionTypeName = Regex.Replace(playerPromoTransactions.TransactionTypeName, @"\s", "");
-                if (transactionTypeName.ToUpper().Equals(BucketTransactionType.NCEPOut.ToString().ToUpper(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.NCEPIn.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Void.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Expired.ToString(), StringComparison.InvariantCultureIgnoreCase) ||
-                    transactionTypeName.Equals(BucketTransactionType.Deleted.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                if (transactionTypeName.ToString().IsIn(BucketTransactionType.NCEPOut.ToString(),
+                                                        BucketTransactionType.NCEPIn.ToString(),
+                                                        BucketTransactionType.Void.ToString(),
+                                                        BucketTransactionType.Expired.ToString(),
+                                                        BucketTransactionType.Deleted.ToString(),
+                                                        BucketTransactionType.Purge.ToString(),
+                                                        BucketTransactionType.Recovered.ToString()))
                 {
                     (e.Row.FindControl("lnklblTransDateTime") as LinkButton).Visible = true;
                     (e.Row.FindControl("lblTransDateTime") as Label).Visible = false;

@@ -7,10 +7,10 @@ using System.Data.SqlClient;
 using System.Transactions;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Utilities;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using static BUSINESS.DAL.BulkBalanceExpirationDAL;
 
@@ -40,7 +40,8 @@ namespace BUSINESS
         public long GetRunId(string fileName, long interFaceId, string userId, long propId)
         {
             long runId = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_MU_OnboardingRun_Insert");
             db.AddInParameter(dbCommand, "UpdateType", DbType.Int64, interFaceId);
             db.AddInParameter(dbCommand, "FileName", DbType.String, fileName);
@@ -88,7 +89,7 @@ namespace BUSINESS
 
             try
             {
-                string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 if (!int.TryParse(ConfigurationManager.AppSettings["BulkConnectionTimeout"], out int timeout) || timeout <= 0)
                 {
                     timeout = 300;
@@ -145,7 +146,8 @@ namespace BUSINESS
         public int BulkInsertUniversalIds(DataTable dtUniversalIds, DateTimeOffset dateTimeOffset, long runId)
         {
             int id = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             using (DbConnection con = db.CreateConnection())
             {
                 try
@@ -196,7 +198,8 @@ namespace BUSINESS
         public DataSet GetErrorLogs(long? runId)
         {
             DataSet dataSet = new DataSet();
-             Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+             DatabaseProviderFactory factory = new DatabaseProviderFactory();
+             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCMUBalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
             dataSet = db.ExecuteDataSet(dbCommand);
@@ -218,7 +221,7 @@ namespace BUSINESS
                 {
                     if (dataReader != null)
                     {
-                        String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                        String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                         while (dataReader.Read())
                         {
                             bulkErrors = new BulkErrors()
@@ -246,7 +249,8 @@ namespace BUSINESS
         /// <returns></returns>
         public IDataReader GetBulkErrors(long? runId)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UCMUBalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
             return db.ExecuteReader(dbCommand);

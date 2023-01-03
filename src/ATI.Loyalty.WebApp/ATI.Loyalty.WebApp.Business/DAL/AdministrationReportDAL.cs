@@ -1,19 +1,18 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class AdministrationReportDAL
     {
         public static DataSet GetReport(string AdGroup, Int64 ReportType, string ReportName, bool? IsRestrictedPermission )
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Report_Get");
             db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, AdGroup);
             db.AddInParameter(dbCommand, "@ReportType", DbType.Int64, ReportType);
@@ -33,7 +32,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetProperty()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "@Global", DbType.Boolean, true);
             //USP_UC_PL_PropPlay_Get
@@ -55,7 +55,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetReportDescription(long ln_ReportID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Report_GetById");
             if (ln_ReportID != 0)
             {
@@ -80,7 +81,8 @@ namespace HA.HALo.WebApp.Business
 
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ReportParameter_GetByReportId");
                 db.AddInParameter(dbCommand, "@ReportID", DbType.Int64, ln_ReportID);
 
@@ -110,7 +112,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetReportType()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ReportType_GetAll");
             try
             {
@@ -121,6 +124,27 @@ namespace HA.HALo.WebApp.Business
                 throw ex;
             }
             return ds;
+        }
+        public static DataTable GetCalendarYear()
+        {
+            DataTable dt = new DataTable();
+            DataSet ds;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_RPT_CalendarYear_sel");
+            try
+            {
+                ds = db.ExecuteDataSet(dbCommand);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {                    
+                    dt = ds.Tables[0];                 
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
         }
     }
 

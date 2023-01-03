@@ -1,12 +1,6 @@
+using ATI.Loyalty.WebApp.Business;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Data;
-using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
-using Entity;
-using HA.HALo.WebApp.Business;
 
 namespace BUSINESS.Manager
 {
@@ -53,13 +47,10 @@ namespace BUSINESS.Manager
 		}
 
 		#endregion Method Declaration
-
-		private DataSet dsEnrollment = new DataSet();
-
-		public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+		
+		public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string typeId, string identificationId)
 		{
-			dsEnrollment = EnrollmentDAL.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address);
-			return dsEnrollment;
+			return EnrollmentDAL.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address, typeId, identificationId);
 		}
 	}
 }

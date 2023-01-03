@@ -5,10 +5,10 @@ using System.Text;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class TierExpirationTestDAL: ITierExpirationTestDAL
     {
@@ -20,7 +20,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool InsertTierExpirationRules(TierExpirationRuleInfo objTierExpirationRuleInfo)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_TierExpirationRule_Ins");

@@ -1,7 +1,7 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Moq;
 using System.Data;
 using System.Collections.Generic;

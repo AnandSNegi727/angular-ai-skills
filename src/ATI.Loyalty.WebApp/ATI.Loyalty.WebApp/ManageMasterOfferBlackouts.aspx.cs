@@ -4,13 +4,13 @@ using System.Web.UI;
 using BUSINESS.Manager;
 using System.Data;
 using Entity;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using System.Globalization;
 using Infragistics.Web.UI.ListControls;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageMasterOfferBlackouts : System.Web.UI.Page
     {

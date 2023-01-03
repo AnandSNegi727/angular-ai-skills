@@ -1,12 +1,10 @@
 using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Constants.Global;
 using ATI.Loyalty.Common.Shared.Entity;
-using HALo.SideCar.Client.Entities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using Infragistics.Controls.Grids;
 using System;
 using System.Collections.Generic;
@@ -14,9 +12,8 @@ using System.Data;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlManageOverflowEarning.xaml
@@ -203,7 +200,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Victim || _Deceased || _Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
             }
             else
@@ -250,7 +247,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Victim || _Deceased || _Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
             }
             else

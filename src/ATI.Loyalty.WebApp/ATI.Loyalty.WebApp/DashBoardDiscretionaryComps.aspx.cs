@@ -1,3 +1,28 @@
+using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Outlet;
+using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.SearchOptions;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
+using ATI.Loyalty.Rewards.DAL;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,39 +34,13 @@ using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO;
-using Ati.Buckets.Models.BO.Comp;
-using Ati.Buckets.Models.BO.Outlet;
-using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.SearchOptions;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.DAL;
-using BUSINESS.Enums;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using BUSINESS.Utitlity;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using Newtonsoft.Json;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using TransactionType = Entity.Enums.TransactionType;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using TransactionType = Entity.Enums.TransactionType;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardDiscretionaryComps : BasePage
     {
@@ -56,11 +55,11 @@ namespace HA.HALo.WebApp
         private GroupPermissionInfo _objGroupPermission;
         IExclusionManager _exclusionManager;
 
-        private Flex.Data.UC_X_OverrideType _overrideType
+        private Rewards.Data.UC_X_OverrideType _overrideType
         {
             get
             {
-                return (ViewState["overrideType"] != null) ? (Flex.Data.UC_X_OverrideType)ViewState["overrideType"] : null;
+                return (ViewState["overrideType"] != null) ? (Rewards.Data.UC_X_OverrideType)ViewState["overrideType"] : null;
             }
             set
             {
@@ -741,7 +740,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         pnlPopupValidation.Visible = false;
-                        _overrideType = new Flex.Data.UC_X_OverrideType();
+                        _overrideType = new Rewards.Data.UC_X_OverrideType();
                     }
                 }
             }
@@ -846,15 +845,15 @@ namespace HA.HALo.WebApp
             return bucketViewID.HasValue ? bucketViewID.Value : 0;
         }
 
-        private Flex.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
+        private Rewards.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
         {
-            var overrideType = new Flex.Data.UC_X_OverrideType();
+            var overrideType = new Rewards.Data.UC_X_OverrideType();
             try
             {
                 var overrideTypeList = (new OverrideDAL()).GetUC_X_OverrideTypeList((long)overRideType);
                 overrideType = overrideTypeList != null && overrideTypeList.Count > 0
                     ? overrideTypeList[0]
-                    : new Flex.Data.UC_X_OverrideType()
+                    : new Rewards.Data.UC_X_OverrideType()
                     {
                         ShowComment = true,
                         ShowPassword = true,
@@ -1615,6 +1614,7 @@ namespace HA.HALo.WebApp
             lstStatusCollection.Add(new Status { StatusDescription = TransactionType.Void.ToString(), StatusValue = "3" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionType.Expired.ToString(), StatusValue = "4" });
             lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Purge.ToString(), StatusValue = "5" });
+            lstStatusCollection.Add(new Status { StatusDescription = TransactionInitiatorStatusEnum.Recovered.ToString(), StatusValue = "6" });
             lstStatusCollection.OrderBy(x => x.StatusDescription).ToList();
             lstStatus.DataSource = lstStatusCollection;
             lstStatus.DataTextField = "StatusDescription";
@@ -1803,7 +1803,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

@@ -15,14 +15,14 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BucketApiEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using TransactionType = HALo.SideCar.Entity.Enums.TransactionType;
-namespace HALo.SideCar.Client.UserControls
+using TransactionType = ATI.Loyalty.Lite.Entity.Enums.TransactionType;
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerTransactions.xaml
@@ -86,12 +86,12 @@ namespace HALo.SideCar.Client.UserControls
 
             #region Get Transactions Search Option
             List<int> bucketViewID = new List<int>();
-            bucketViewID.Add(bucketViewId);           
+            bucketViewID.Add(bucketViewId);
 
             var vm = (MultiSelectSearchFiltersVM)this.DataContext;
             List<string> statusList = vm.TransactionStatusViewModel.DropDownItems.Where(x => x.IsSelected && !(string.IsNullOrEmpty(x.ItemDisplay))).Select(y => y.ItemDisplay).ToList();
             List<long> propertyIds = vm.PropertyViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
-            
+
             long? outletId = null;
             if (cmbOutlet.SelectedIndex > 0)
             {
@@ -257,7 +257,8 @@ namespace HALo.SideCar.Client.UserControls
             }
             if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiatorStatusName))
             {
-                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType : playerTransaction.TransactionInitiator;
+                playerTransaction.TransactionType = isDownloadTransactionType ? playerTransaction.TransactionType :
+                                                        GetTransactionType(playerTransaction);
                 playerTransaction.Status = playerTransaction.TransactionInitiatorStatusName;
             }
             else if (!string.IsNullOrWhiteSpace(playerTransaction.TransactionInitiator) && playerTransaction.TransactionInitiator.ToUpper() == TransactionInitiatorsEnum.TierBonus.GetDescription().ToUpper())
@@ -269,6 +270,21 @@ namespace HALo.SideCar.Client.UserControls
             {
                 playerTransaction.Status = isDownloadTransactionType ? "N/A" : playerTransaction.TransactionInitiator;
             }
+        }
+
+        private static string GetTransactionType(PlayerTransaction playerTransaction)
+        {
+            string transactionType = playerTransaction.TransactionInitiator;
+
+            //In case of TransactionType.Mobility
+            if (playerTransaction.InterfaceName.Equals(InterfacesEnum.Mobility.ToString(), StringComparison.InvariantCultureIgnoreCase)
+                && playerTransaction.TransactionInitiatorStatusName.Equals(GlobalConstants.VOID, StringComparison.InvariantCultureIgnoreCase)
+                && playerTransaction.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.CurrentCultureIgnoreCase))
+            {
+                transactionType = TransactionType.Reward.ToString();
+            }
+
+            return transactionType;
         }
 
         private string GetFormattedAmount(decimal amount, short precision, string currencySymbol)
@@ -381,7 +397,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (_selectedRow != null)
                 {
                     PlayerCompTransactionDetail transactionDetail = _clientManager.GetPlayerCompTransactionsDetail(_selectedRow.TransactionID);
-                    Entity.CompDetail tranDetail = new Entity.CompDetail
+                    ATI.Loyalty.Lite.Entity.CompDetail tranDetail = new ATI.Loyalty.Lite.Entity.CompDetail
                     {
                         Comments = transactionDetail.Comment,
                         CompItem = string.IsNullOrEmpty(transactionDetail.CompItem) ? _selectedRow.TransactionInitiator : transactionDetail.CompItem,
@@ -389,8 +405,8 @@ namespace HALo.SideCar.Client.UserControls
                         CompValue = transactionDetail.CompValue.HasValue ? GetFormattedAmount(transactionDetail.CompValue.Value, _selectedRow.DataPrecision, _selectedRow.CurrencySymbol) : string.Empty,
                         CostToPlayer = GetCostToPlayerAmount(transactionDetail, _selectedRow.CurrencySymbol, _selectedRow.DataPrecision),
                         ExpirationDate = transactionDetail.TransactionStatus.Equals("EXPIRED", StringComparison.InvariantCultureIgnoreCase) ? transactionDetail.ExpirationDate.HasValue ? transactionDetail.ExpirationDate.Value.LocalDateTime.ToString() : string.Empty : string.Empty,
-                        IssuedAmount = _selectedRow.TransactionInitiator.IsIn(TransactionType.Adjustment.ToString(),TransactionInitiatorsEnum.TierBonus.GetDescription()) 
-                                        ? _selectedRow.FormattedCompAmount 
+                        IssuedAmount = _selectedRow.TransactionInitiator.IsIn(TransactionType.Adjustment.ToString(), TransactionInitiatorsEnum.TierBonus.GetDescription())
+                                        ? _selectedRow.FormattedCompAmount
                                         : GetFormattedAmount(Math.Abs(transactionDetail.IssuedAmount), _selectedRow.DataPrecision, _selectedRow.CurrencySymbol),
                         IssuedBy = transactionDetail.IssuedBy,
                         IssuedDate = transactionDetail.IssuedDate.HasValue ? transactionDetail.IssuedDate.Value.LocalDateTime.ToShortDateString() : string.Empty,
@@ -502,7 +518,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (_Victim || _Deceased || _Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     return;
                 }
@@ -530,7 +546,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (_Victim || _Deceased || _Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     return;
                 }

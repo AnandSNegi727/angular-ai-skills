@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data.Common;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data;
 using BUSINESS.Interfaces;
@@ -29,7 +29,8 @@ namespace BUSINESS.DAL
         public static List<PropertyGroup> GetPropertyGroups(PropertyGroup objEntity, bool loadProperties)
         {
             var objReturn = new List<PropertyGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyGroup_GetAll");
             if (objEntity.Id > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
@@ -83,7 +84,8 @@ namespace BUSINESS.DAL
         private static IEnumerable<Property> GetPropertyGroupAssociatedProperties(long offerGroupPropertyId)
         {
             var objReturn = new List<Property>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyGroupProperty_GetAll");
             db.AddInParameter(dbCommand, "@PropertyGroupID", DbType.Int64, offerGroupPropertyId);
             try
@@ -116,7 +118,8 @@ namespace BUSINESS.DAL
         public static long InsertPropertyGroup(PropertyGroup objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyGroup_Insert");                                      
                 db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, objEntity.Name);            
                 db.AddInParameter(dbCommand, "@Description", DbType.AnsiString, objEntity.Description);            
@@ -149,7 +152,8 @@ namespace BUSINESS.DAL
         public static long UpdatePropertyGroup(PropertyGroup objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyGroup_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
             db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, objEntity.Name);
@@ -181,7 +185,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public static void InsertPropertyGroupProperty(long propertyGroupId, string propertyIDs)
         {           
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyGroupProperty_Insert");
             db.AddInParameter(dbCommand, "@PropertyGroupID", DbType.Int64, propertyGroupId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.AnsiString, propertyIDs);           
@@ -193,39 +198,6 @@ namespace BUSINESS.DAL
             {
                 ErrorLoggerDAL.ErrorLog("InsertPropertyGroupProperty", "PropertyGroupDal", ex.Message);
             }            
-        }
-
-        /// <summary>
-        /// Gets the property group properties.
-        /// </summary>
-        /// <param name="propertyGroupId">The property group identifier.</param>
-        /// <returns></returns>
-        public List<Property> GetPropertiesAssociatedWithOffer(long offerMasterId)
-        {
-            List<Property> properties = new List<Property>();
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand(OFFER_PROPERTIES_PROC);
-            db.AddInParameter(dbCommand, OFFER_MASTER_ID_PARAM, DbType.Int64, offerMasterId);
-            try
-            {
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    while (dataReader.Read())
-                    {
-                        var result = new Property
-                        {
-                            PropertyId = DataParser.GetSafeLong(dataReader, PROPERTY_ID_COLUMN, 0),
-                            PropertyName = DataParser.GetSafeString(dataReader, CORP_PROP_COLUMN, string.Empty),
-                        };
-                        properties.Add(result);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            }
-            return properties;
         }
     }
 }

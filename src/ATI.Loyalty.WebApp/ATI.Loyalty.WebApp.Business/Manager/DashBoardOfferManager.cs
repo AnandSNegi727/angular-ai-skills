@@ -11,7 +11,7 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.Common.Data;
 using Entity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class DashBoardOfferManager
     {
@@ -47,7 +47,7 @@ namespace HA.HALo.WebApp.Business
         {
             _dashboardOfferDAL = new DashBoardOfferDAL();
             _configBucketDAL = new ConfigBucketDetailDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>
@@ -74,9 +74,9 @@ namespace HA.HALo.WebApp.Business
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <param name="DAPOVERRIDE">if set to <c>true</c> [dapoverride].</param>
         /// <returns></returns>
-        public DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, bool DAPOVERRIDE, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidToDate)
+        public DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidToDate)
         {
-            return _dashboardOfferDAL.GetOffer(PlayerID, Status, PropertyIDs, DefaultPropertyID, DAPOVERRIDE, skip, top, offerName, ValidDateFrom, ValidToDate);
+            return _dashboardOfferDAL.GetOffer(PlayerID, Status, PropertyIDs, DefaultPropertyID, skip, top, offerName, ValidDateFrom, ValidToDate);
         }
 
         /// <summary>
@@ -99,13 +99,15 @@ namespace HA.HALo.WebApp.Business
             return _dashboardOfferDAL.GetOfferReason();
         }
 
+
         /// <summary>
         /// Gets the active offer master.
         /// </summary>
+        /// <param name="isPrivate"></param>
         /// <returns></returns>
-        public DataSet GetActiveOfferMaster()
+        public DataSet GetActiveOfferMaster(bool? isPrivate = null)
         {
-            return _dashboardOfferDAL.GetActiveOfferMaster();
+            return _dashboardOfferDAL.GetActiveOfferMaster(isPrivate);
         }
 
         /// <summary>
@@ -115,13 +117,10 @@ namespace HA.HALo.WebApp.Business
         /// <param name="propertyIDs">The property i ds.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
+        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
         {
-            List<MasterOffer> offers = _dashboardOfferDAL.GetNotAssignedOffer(playerID, propertyIDs, defaultPropertyID, skip, top, offerName: offerName,  validFrom: validFrom, validTo: validTo);
-            if (offers != null && offers.Count > 0)
-            {
-                offers = offers.Where(x => x.OfferTypeName != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();
-            }
+            List<MasterOffer> offers = _dashboardOfferDAL.GetNotAssignedOffer(playerID, propertyIDs, defaultPropertyID, isPrivate, skip, top, offerName: offerName, validFrom: validFrom, validTo: validTo);
+            
             return offers;
         }
 
@@ -154,7 +153,7 @@ namespace HA.HALo.WebApp.Business
         public long AssignOfferToPlayer(PatronOffer patronOffer)
         {
             long playerOfferId = 0;
-            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate.ToString(), patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
+            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate, patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
             return playerOfferId;
         }
 
@@ -245,9 +244,9 @@ namespace HA.HALo.WebApp.Business
         /// <param name="_lnPropId">The ln property identifier.</param>
         /// <param name="propertyIDs">The property i ds.</param>
         /// <returns></returns>
-        public DataSet AssignedOfferByBarcode(string Barcode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public DataSet AssignedOfferByBarcode(string Barcode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
-            return _dashboardOfferDAL.AssignedOfferByBarcode(Barcode, PlayerID, UserID, _lnPropId, propertyIDs);
+            return _dashboardOfferDAL.AssignedOfferByBarcode(Barcode, PlayerID, UserID, _lnPropId, propertyIDs, hasAssignPrivateOfferPermission);
         }
 
         /// <summary>
@@ -288,6 +287,46 @@ namespace HA.HALo.WebApp.Business
             // Here we add five DataRows.
             table.Rows.Add(1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "");
             return table;
+        }
+
+        /// <summary>
+        /// update the status of the offer assigned to player
+        /// </summary>
+        /// <param name="offerID"></param>
+        /// <param name="playerOfferId"></param>
+        /// <param name="playerId"></param>
+        /// <param name="userId"></param>
+        /// <param name="status"></param>
+        /// <param name="transactionDate"></param>
+        /// <returns></returns>
+
+        public int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate)
+        {
+            return _dashboardOfferDAL.USP_UC_PL_Offer_Update(offerID, playerOfferId, playerId, userId, status, transactionDate);
+        }
+
+        /// <summary>
+        /// assign an offer to multiple players
+        /// </summary>
+        /// <param name="patronOffer"></param>
+        /// <returns>dataset containg the error results during assignment if any</returns>
+        public DataSet AssignSameOffertoMultiplePatron(PatronOffer patronOffer)
+
+        {
+            return _dashboardOfferDAL.USP_PlayerOfferBulkUpload_Ins(patronOffer);
+        }
+        /// <summary>
+        ///  remove an offer from multiple players
+        /// </summary>
+        /// <param name="offerMasterId"></param>
+        /// <param name="playerIds"></param>
+        /// <param name="updatedBy"></param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns></returns>
+        public DataSet RemoveOfferFromMultiPlePlayers(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId)
+        {
+            return _dashboardOfferDAL.USP_PlayerOfferBulk_upd(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource,ipAddress,comment,reasonId,overrideTypeId);
         }
         #endregion
     }

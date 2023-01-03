@@ -1,6 +1,6 @@
-﻿using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;

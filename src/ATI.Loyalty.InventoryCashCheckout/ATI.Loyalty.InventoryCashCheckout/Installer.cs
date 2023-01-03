@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Configuration;
@@ -37,9 +37,9 @@ namespace GiftPointsRedemptionClient
 
             try
             {
-                string path = targetdir + "GiftPointsRedemptionClient.exe";
+                string path = targetdir + "ATI.Loyalty.InventoryCashCheckout.exe";
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);                
-                config.ConnectionStrings.ConnectionStrings["HALoCoreDB"].ConnectionString = connectionString;
+                config.ConnectionStrings.ConnectionStrings["OasisLoyaltyDB"].ConnectionString = connectionString;
                 config.Save();
 
             }

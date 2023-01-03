@@ -1,5 +1,5 @@
-﻿<%@ Page Title="Reprocess Multiplier" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ReprocessPointMultiplier.aspx.cs"
-    EnableEventValidation="false" Inherits="HA.HALo.WebApp.ReprocessPointMultiplier" %>
+﻿<%@ Page Title="Reprocess Multiplier" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ReprocessPointMultiplier.aspx.cs"
+    EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.ReprocessPointMultiplier" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 
 <asp:Content ID="ReprocessPointMultiplier" ContentPlaceHolderID="head" runat="server">

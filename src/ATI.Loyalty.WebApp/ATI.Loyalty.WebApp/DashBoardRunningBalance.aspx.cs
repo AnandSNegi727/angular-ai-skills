@@ -22,14 +22,14 @@ using BUSINESS.Enums;
 using BUSINESS.Utility;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardRunningBalance : BasePage
     {
@@ -559,7 +559,7 @@ namespace HA.HALo.WebApp
         }
 
         private void GetActionLabelData(string transactionType, RunningBalanceDetail runningBalanceDetail, out string text, out string tooltip)
-        {           
+        {
             //For Transaction Type Earning and Reward, Show Action as NA. Also If Transaction Type = Initiator, Show Action NA.          
             if ((transactionType.HasValue() && transactionType.IsIn(TransactionTypesEnum.Earning.GetDisplayName(), TransactionTypesEnum.Reward.GetDisplayName()))
                 || (runningBalanceDetail.TransactionInitiator.HasValue() && runningBalanceDetail.TransactionInitiator.Equals(transactionType, StringComparison.InvariantCultureIgnoreCase)))
@@ -892,8 +892,35 @@ namespace HA.HALo.WebApp
                 }
             }
 
+            ModifyTransaction(lstRunningBalanceDetail);
+
             childGrid.DataSource = lstRunningBalanceDetail;
             childGrid.DataBind();
+        }
+
+        //Right now this is handling here,
+        //will do in DB if required
+        private void ModifyTransaction(List<RunningBalanceDetail> lstRunningBalanceDetail)
+        {
+            List<decimal> amoutList = new List<decimal>();
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionType.Equals(TransactionType.Reward.ToString())
+                && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                amoutList.Add(item.BucketAmount);
+            }
+
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionType.Equals(TransactionType.Void.ToString()) && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                ModifyTransactionInitiator(item, amoutList);
+            }
+        }
+
+        private void ModifyTransactionInitiator(RunningBalanceDetail item, List<decimal> amoutList)
+        {
+            if (amoutList.Any(x => x == item.BucketAmount * -1))
+            {
+                item.TransactionInitiator = TransactionType.Reward.ToString();
+            }
         }
 
         private List<RunningBalanceDetail> GetRunningBalanceDetail(DateTime gamingDate, int skip, int top)

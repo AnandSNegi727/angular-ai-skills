@@ -3,20 +3,21 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.BO.Comp;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Data;
-using HA.Flex.DAL.Utilities;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
 using System.Web;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ManageOutlet : BasePage
 	{
@@ -400,7 +401,7 @@ namespace HA.HALo.WebApp
 			{
 				try
 				{
-					List<CompItem> comps = BucketApiHandler.ApiAccess.GetCompItems();
+					List<CompItem> comps = ApiHelper.RestApiAccess.GetCompItems();
 					if (comps.Exists(x => x.OutletID == Convert.ToInt64(hidID.Value) && x.Active == true))
 					{
 						lblMessage.Text = "Outlet cannot be marked inactive as one or more associated comp is active";
@@ -675,7 +676,7 @@ namespace HA.HALo.WebApp
 
 			if ( outletId > 0 && propId > 0 && propertyId > 0 && propId != propertyId)
 			{
-				List<CompItem> CompItems = BucketApiHandler.ApiAccess.GetCompItems()?.Where(c => c.Active && c.OutletID == outletId).ToList();
+				List<CompItem> CompItems = ApiHelper.RestApiAccess.GetCompItems()?.Where(c => c.Active && c.OutletID == outletId).ToList();
 				if (CompItems.Count > 0)
 				{
 					ShowMessage(Localize("PropertyChangeRestricted"), Globalize(GlobalResourceKeys.ALERT_KEY), Enums.ModalType.Warning);

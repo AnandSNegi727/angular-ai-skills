@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 //using System.Web.Extensions;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -90,7 +90,7 @@ namespace HA.HALo.WebApp.Business
             List<MenuDetailsInfo> lstMenuDetailsInfo = new List<MenuDetailsInfo>();
 
             lstMenuDetailsInfo = getAccessMenu(_AdGroupList, false);
-            var _LMenuNames = from _MId in lstMenuDetailsInfo where _MId.ParentAccessMenuId == 0 & _MId.HasAccess == "Y" select _MId;
+            var _LMenuNames = from _MId in lstMenuDetailsInfo where _MId.ParentAccessMenuId == 0 && _MId.HasAccess == "Y" select _MId;
             foreach (var _RootMenus in _LMenuNames)
             {
                 DrawGroupsToMenuBar(lstMenuDetailsInfo,  _RootMenus.AccessMenuId, _RootMenus.MenuName, _RootMenus.DisplayName);

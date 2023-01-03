@@ -5,7 +5,7 @@ using System.Text;
 using System.Data;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -67,18 +67,6 @@ namespace HA.HALo.WebApp.Business
             return _printCardDAL.GetCardSuffix(lnPlayerID);
         }
 
-        /// <summary>
-        /// Inserts the print card details.
-        /// </summary>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <param name="PropertyId">The property identifier.</param>
-        /// <param name="PlayerId">The player identifier.</param>
-        /// <param name="PrintCount">The print count.</param>
-        /// <returns></returns>
-        public int InsertPrintCardDetails(string CreatedBy, long PropertyId, long PlayerId, int PrintCount)
-        {
-            return _printCardDAL.InsertPrintCardDetails(CreatedBy, PropertyId, PlayerId, PrintCount);
-        }
         /// <summary>
         /// Checks the player daily print limit.
         /// </summary>

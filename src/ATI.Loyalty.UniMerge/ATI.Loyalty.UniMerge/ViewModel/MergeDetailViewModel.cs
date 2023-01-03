@@ -1,5 +1,5 @@
-﻿using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
 using QuickMerge.Logging;
 using System;

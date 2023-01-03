@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared;
@@ -15,47 +15,12 @@ namespace BUSINESS.DAL
     /// </summary>
     public class OperatorTypeDAL
     {
-        /// <summary>
-        /// Gets the specified OperatorType.
-        /// </summary>
-        /// <returns>
-        /// OperatorType
-        /// </returns>
-        public OperatorType GetOperatorTypeByID(long ID)
-        {
-            OperatorType operatorType = default(OperatorType);
-            try
-            {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorType]");
-                db.AddInParameter(dbCommand, "@OperatorTypeID", DbType.Int64, ID);
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    if (dataReader != null && dataReader.Read())
-                    {
-                        operatorType = new OperatorType();
-                        operatorType.ID = DataParser.GetSafeLong(dataReader, "ID", 0);
-                        operatorType.Name = DataParser.GetSafeString(dataReader, "Name", string.Empty);
-                        operatorType.Description = DataParser.GetSafeString(dataReader, "Description", string.Empty);
-                        operatorType.Active = DataParser.GetSafeBool(dataReader, "Active", false);
-                        operatorType.CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty);
-                        operatorType.CreatedDate = DataParser.GetSafeDateTime(dataReader, "CreatedDate", DateTime.MinValue);
-                        operatorType.UpdatedBy = DataParser.GetSafeString(dataReader, "UpdatedBy", string.Empty);
-                        operatorType.UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.MinValue);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetOperatorTypeByID", "OperatorTypeDAL", ex.Message);
-            }
-            return operatorType;
-        }
 
         public List<OperatorType> GetOperatorType(OperatorType objEntity)
         {
             var objReturn = new List<OperatorType>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorType]");
 
             if (objEntity.ID > 0)
@@ -105,7 +70,8 @@ namespace BUSINESS.DAL
             long operatorTypeID = default(long);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertOperatorType]");
                 db.AddInParameter(dbCommand, "@Name", DbType.String, operatorType.Name);
                 db.AddInParameter(dbCommand, "@Description", DbType.String, operatorType.Description);
@@ -131,7 +97,8 @@ namespace BUSINESS.DAL
             long operatorTypeID = default(long);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateOperatorType]");
                 db.AddInParameter(dbCommand, "@OperatorTypeID", DbType.Int64, operatorType.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, operatorType.Name);

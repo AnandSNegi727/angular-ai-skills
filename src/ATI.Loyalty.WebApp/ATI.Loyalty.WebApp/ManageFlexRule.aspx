@@ -1,9 +1,10 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageFlexRule.aspx.cs" Inherits="HA.HALo.WebApp.ManageFlexRule" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageFlexRule.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageRewardsRule" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-
+    <!-- Bootstrap 4 -->
+    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script type="text/javascript">
        
         function set_str_date_value(sender, args) {
@@ -549,7 +550,7 @@
                                             <asp:Button ID="btnValidate" runat="server" Text="Validate" CssClass="btn btn-sm btn-primary" OnClick="btnValidate_Click" />
                                             <asp:Button ID="btnSave" runat="server" Text="Insert" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                            <asp:ImageButton ID="btnFlexRuleCopy" runat="server" Style="margin-bottom: -10px;" ImageUrl="~/Images/icon-copy.png" OnClick="btnFlexRuleCopy_Click" ToolTip="Copy" />
+                                            <asp:ImageButton ID="btnRewardsRuleCopy" runat="server" Style="margin-bottom: -10px;" ImageUrl="~/Images/icon-copy.png" OnClick="btnRewardsRuleCopy_Click" ToolTip="Copy" />
                                         </div>
                                     </div>
                                 </div>
@@ -877,229 +878,13 @@
     <div class="WFull HFull">
 
 
-        <div class="SubHeader RevColor H26">
-            <%-- <span class="GoLeft">Add/Edit Reward Rule</span> --%>
-            <span class="GoRight CopyButtonBackGround" id ="spanFlexRuleCopy" runat="server">
-              <%-- <asp:ImageButton ID="btnFlexRuleCopy" runat="server" ImageUrl="~/Images/icon-copy.png" OnClick="btnFlexRuleCopy_Click" ToolTip = "Copy"/> --%>
+        <div class="SubHeader RevColor H26">            
+            <span class="GoRight CopyButtonBackGround" id ="spanRewardsRuleCopy" runat="server">             
             </span>
-        </div>
-
-        <%-- <asp:Panel ID="pnlFlexMain" runat="server" CssClass="GoLeft" style="width:460px; height:90px; padding:5px;"> --%>
-        <%--     <asp:Label ID="lblRuleName" Text="Name" runat="server" CssClass="GoLeft TextRight" style="width:80px;"></asp:Label> --%>
-        <%--     <asp:TextBox ID="txtRuleName" runat="server" CssClass="GoLeft" style="width:300px;"></asp:TextBox> --%>
-        <%-- --%>
-        <%--     <div class="NewLine H5"></div> --%>
-        <%--     <asp:Label ID="lblRuleDescription" Text="Description" runat="server" CssClass="GoLeft TextRight" style="width:80px;"></asp:Label> --%>
-        <%--     <asp:TextBox ID="txtRuleDescription" runat="server" CssClass="GoLeft" style="width:300px;"></asp:TextBox> --%>
-        <%--     <div class="NewLine H5"></div> --%>
-        <%--     <asp:Label ID="lblRuleFrom" Text="From" runat="server" CssClass="GoLeft TextRight" style="width:80px;"></asp:Label> --%>
-        <%--     <asp:TextBox ID="txtRuleFrom" runat="server" CssClass="GoLeft" style="width:80px;"></asp:TextBox> --%>
-        <%--         <img id="img1" runat="server" onclick="javascript:ShowCalendar(1);" alt="" --%>
-        <%--                                         src="~/Images/calendar_icon.png"  --%>
-        <%--                                         style="float:left; width: 20px;height: 20px; vertical-align:middle; " /> --%>
-        <%--                                         <ig:WebMonthCalendar ID="calFrom" runat="server"  --%>
-        <%--                                         ChangeMonthToDateClicked="true" CssClass="calendar" EnableMonthDropDown="True"  --%>
-        <%--                                         EnableWeekNumbers="true" EnableYearDropDown="True"  --%>
-        <%--                                         StyleSetName="Default" Width = "130px"> --%>
-        <%--                                         <clientevents selectionchanged="set_str_date_from" /></ig:WebMonthCalendar> --%>
-        <%--     <asp:Label ID="lblRuleTo" Text="To" runat="server" CssClass="GoLeft TextRight" style="width:20px;"></asp:Label> --%>
-        <%--     <asp:TextBox ID="txtRuleTo" runat="server" CssClass="GoLeft" style="width:80px;"></asp:TextBox> --%>
-        <%--         <img id="img2" runat="server" onclick="javascript:ShowCalendar(2);"  --%>
-        <%--                                         src="~/Images/calendar_icon.png" alt="" --%>
-        <%--                                         style="float:left; width: 20px;height: 20px; vertical-align:middle; " /> --%>
-        <%--                                         <ig:WebMonthCalendar ID="calTo" runat="server"  --%>
-        <%--                                         ChangeMonthToDateClicked="true" CssClass="calendar GoLeftCalender" EnableMonthDropDown="True"  --%>
-        <%--                                         EnableWeekNumbers="true" EnableYearDropDown="True"  --%>
-        <%--                                         StyleSetName="Default" Width = "130px"> --%>
-        <%--                                         <clientevents selectionchanged="set_str_date_to" /></ig:WebMonthCalendar> --%>
-        <%--     <asp:CheckBox ID="chkCombinable" runat="server" Text="Combinable" /> --%>
-        <%-- </asp:Panel> --%>
-
-        <%-- <asp:Panel ID="pnlWeek" runat="server" CssClass="GoLeft" style="width:240px;height:55px; border:0px solid #333333; margin-top:5px;"> --%>
-        <%--     <input id="Button1" type="button" value="M" onclick="showWeek(1)" class="btnWeek" /> --%>
-        <%--     <input id="Button2" type="button" value="T" onclick="showWeek(2)" class="btnWeek"  /> --%>
-        <%--     <input id="Button3" type="button" value="W" onclick="showWeek(3)" class="btnWeek"  /> --%>
-        <%--     <input id="Button4" type="button" value="Th" onclick="showWeek(4)" class="btnWeek"  /> --%>
-        <%--     <input id="Button5" type="button" value="F" onclick="showWeek(5)" class="btnWeek"  /> --%>
-        <%--     <input id="Button6" type="button" value="Sa" onclick="showWeek(6)" class="btnWeek"  /> --%>
-        <%--     <input id="Button7" type="button" value="Su" onclick="showWeek(7)" class="btnWeek"  /> --%>
-        <%--     <input type="button" id="btnAddDays" value="+" tabindex="24" onclick="AddDaysValues();"  class="btnWeek" /> --%>
-        <%--     <div class="P4"> --%>
-        <%--         <div id="week1"> --%>
-        <%--             <asp:Label ID="Label1" CssClass="GoLeft TextRight W20" Text="Mon" runat="server"></asp:Label> --%>
-        <%--             <input type="checkbox" id="chkMon"  class="GoLeft" onclick="chkWeek(1, 'chkMon')" /> --%>
-        <%--             <asp:Label ID="Label2" CssClass="GoLeft TextRight W40" Text="From" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtMonStart" class="GoLeft W50" />&nbsp; --%>
-        <%--             <asp:Label ID="Label3" CssClass="GoLeft TextRight W20" Text="To" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtMonEnd" class="GoLeft W50" /> --%>
-        <%--         </div> --%>
-        <%--         <div id="week2"> --%>
-        <%--             <asp:Label ID="Label4" CssClass="GoLeft TextRight W20" Text="Tue" runat="server"></asp:Label> --%>
-        <%--             <input type="checkbox" id="chkTue"  class="GoLeft" onclick="chkWeek(2, 'chkTue')" /> --%>
-        <%--             <asp:Label ID="Label5" CssClass="GoLeft TextRight W40" Text="From" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtTueStart" class="GoLeft W50" />&nbsp; --%>
-        <%--             <asp:Label ID="Label6" CssClass="GoLeft TextRight W20" Text="To" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtTueEnd" class="GoLeft W50" /> --%>
-        <%--         </div> --%>
-        <%--         <div id="week3"> --%>
-        <%--             <asp:Label ID="Label7" CssClass="GoLeft TextRight W20" Text="Wed" runat="server"></asp:Label> --%>
-        <%--             <input type="checkbox" id="chkWed"  class="GoLeft" onclick="chkWeek(3, 'chkWed')" /> --%>
-        <%--             <asp:Label ID="Label8" CssClass="GoLeft TextRight W40" Text="From" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtWedStart" class="GoLeft W50" />&nbsp; --%>
-        <%--             <asp:Label ID="Label9" CssClass="GoLeft TextRight W20" Text="To" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtWedEnd" class="GoLeft W50" /> --%>
-        <%--         </div> --%>
-        <%--         <div id="week4"> --%>
-        <%--             <asp:Label ID="Label10" CssClass="GoLeft TextRight W20" Text="Thu" runat="server"></asp:Label> --%>
-        <%--             <input type="checkbox" id="chkThu"  class="GoLeft" onclick="chkWeek(4, 'chkThu')" /> --%>
-        <%--             <asp:Label ID="Label11" CssClass="GoLeft TextRight W40" Text="From" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtThuStart" class="GoLeft W50" />&nbsp; --%>
-        <%--             <asp:Label ID="Label12" CssClass="GoLeft TextRight W20" Text="To" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtThuEnd" class="GoLeft W50" /> --%>
-        <%--         </div> --%>
-        <%--         <div id="week5"> --%>
-        <%--             <asp:Label ID="Label13" CssClass="GoLeft TextRight W20" Text="Fri" runat="server"></asp:Label> --%>
-        <%--             <input type="checkbox" id="chkFri"  class="GoLeft" onclick="chkWeek(5, 'chkFri')" /> --%>
-        <%--             <asp:Label ID="Label14" CssClass="GoLeft TextRight W40" Text="From" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtFriStart" class="GoLeft W50" />&nbsp; --%>
-        <%--             <asp:Label ID="Label15" CssClass="GoLeft TextRight W20" Text="To" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtFriEnd" class="GoLeft W50" /> --%>
-        <%--         </div> --%>
-        <%--         <div id="week6"> --%>
-        <%--             <asp:Label ID="Label16" CssClass="GoLeft TextRight W20" Text="Sat" runat="server"></asp:Label> --%>
-        <%--             <input type="checkbox" id="chkSat"  class="GoLeft" onclick="chkWeek(6, 'chkSat')" /> --%>
-        <%--             <asp:Label ID="Label17" CssClass="GoLeft TextRight W40" Text="From" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtSatStart" class="GoLeft W50" />&nbsp; --%>
-        <%--             <asp:Label ID="Label18" CssClass="GoLeft TextRight W20" Text="To" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtSatEnd" class="GoLeft W50" /> --%>
-        <%--         </div> --%>
-        <%--         <div id="week7"> --%>
-        <%--             <asp:Label ID="Label19" CssClass="GoLeft TextRight W20" Text="Sun" runat="server"></asp:Label> --%>
-        <%--             <input type="checkbox" id="chkSun"  class="GoLeft" onclick="chkWeek(7, 'chkSun')" /> --%>
-        <%--             <asp:Label ID="Label20" CssClass="GoLeft TextRight W40" Text="From" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtSunStart" class="GoLeft W50" />&nbsp; --%>
-        <%--             <asp:Label ID="Label21" CssClass="GoLeft TextRight W20" Text="To" runat="server"></asp:Label> --%>
-        <%--             <input type="text" id="txtSunEnd" class="GoLeft W50" /> --%>
-        <%--         </div> --%>
-        <%--         <div> --%>
-        <%--             <asp:Label ID="Label23" Text="Status" runat="server" CssClass="GoLeft TextLeft" style="width:40px;padding-top:5px !important"></asp:Label> --%>
-        <%--             <asp:DropDownList ID="ddlStatus" runat="server" CssClass="GoLeft H22" style="width:150px;"></asp:DropDownList> --%>
-        <%--             <asp:CheckBox ID="chkBaseRule" class="GoLeft" runat="server" Text="Base Rule" /> --%>
-        <%--         </div> --%>
-        <%--      </div> --%>
-        <%-- </asp:Panel> --%>
+        </div>       
 
         <div class="NewLine"></div>
-
-        <%-- <div class="SubHeader RevColor H26 mrgn-top10px" style="height:31px";> --%>
-        <%--     <div class="GoLeft" style="width:380px; padding-top:2px;"> --%>
-        <%--     <span class="TextLeft W350 GoLeft">Rule Criteria</span> --%>
-        <%--     </div> --%>
-        <%--      <asp:Button style="float:left; padding-top:0px; padding-right:0px; " ID="btnPre" runat="server" Text="Pre-Action" CssClass="btn small" onclick="btnPre_Click" /> --%>
-        <%--      <asp:Button style="float:left; padding-top:0px; padding-right:0px; "  ID="btnRule" runat="server"  Text="Rule" CssClass="btn small" onclick="btnRule_Click" /> --%>
-        <%--      <asp:Button style="float:left; padding-top:0px; padding-right:0px; "  ID="btnPost" runat="server"  Text="Post-Action" CssClass="btn small" onclick="btnPost_Click" /> --%>
-        <%-- </div> --%>
-        <%-- --%>
-        <%-- <asp:ListBox ID="lstLevel1" runat="server" CssClass="GoLeft WRuleLst HRuleLst" Width="100px" --%>
-        <%--         AutoPostBack="True" onselectedindexchanged="lstLevel1_SelectedIndexChanged"> --%>
-        <%--     <asp:ListItem>Property</asp:ListItem> --%>
-        <%--     <asp:ListItem>Player</asp:ListItem> --%>
-        <%--     <asp:ListItem>Gaming</asp:ListItem> --%>
-        <%-- </asp:ListBox> --%>
-        <%-- --%>
-        <%-- <asp:ListBox ID="lstLevel2" runat="server" Width="170px" CssClass="GoLeft WRuleLst HRuleLst" --%>
-        <%--         AutoPostBack="True" onselectedindexchanged="lstLevel2_SelectedIndexChanged"> --%>
-        <%-- </asp:ListBox> --%>
-        <%-- --%>
-        <%-- <asp:ListBox ID="lstLevel3" runat="server" CssClass="GoLeft WRuleLst HRuleLst" Width="130px" --%>
-        <%--         AutoPostBack="True" onselectedindexchanged="lstLevel3_SelectedIndexChanged"> --%>
-        <%-- </asp:ListBox> --%>
-        <%-- --%>
-        <%-- <asp:ListBox ID="lstLevel4" runat="server" CssClass="GoLeft WRuleLst HRuleLst"  --%>
-        <%--         AutoPostBack="True" onselectedindexchanged="lstLevel4_SelectedIndexChanged"> --%>
-        <%-- </asp:ListBox> --%>
-        <%-- <asp:TextBox ID="txtRule" runat="server" CssClass="GoLeft HRuleLst BorderNone" Width="228" Height="151" TextMode="MultiLine" Columns="28" Rows="8" TabIndex="27"> --%>
-        <%-- </asp:TextBox> --%>
-        <%-- --%>
-        <%-- --%>
-        <%-- <div class=" NewLine SubHeader RevColor H26"> --%>
-        <%--     <div class="GoLeft" style="width:300px;"> --%>
-        <%--     <span class="GoLeft">Parameters</span> --%>
-        <%--         <asp:ImageButton ID="btnAddCtrlValue" style="float:right;" --%>
-        <%--              ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px"  --%>
-        <%--              runat="server" Text="ADD" OnClientClick="return false;" Visible="false" EnableViewState="false" /> --%>
-        <%--     </div> --%>
-        <%-- </div> --%>
-        <%-- --%>
-        <%-- <asp:Panel ID="pnlCtrl" runat="server" EnableViewState="false" CssClass="GoLeft W350 HRuleCommand"> --%>
-        <%--     <asp:HiddenField ID="hidVariable" runat="server" /> --%>
-        <%--     <div><asp:Label ID="lblVariable" runat="server" CssClass="W200"></asp:Label></div> --%>
-        <%--     <div> --%>
-        <%--          <div id="dvFromBucktVw"> --%>
-        <%--             <asp:UpdatePanel ID="updBuckt" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false"> --%>
-        <%--                 <ContentTemplate> --%>
-        <%--                      <asp:DropDownList ID="ddlValue" CssClass="setDropDownHeight" Visible="false" Style="background: white;" runat="server"></asp:DropDownList> --%>
-        <%--                 </ContentTemplate> --%>
-        <%--             </asp:UpdatePanel> --%>
-        <%--         </div> --%>
-        <%--         <asp:TextBox ID="txtValue" runat="server" CssClass="W100" Visible="false"></asp:TextBox> --%>
-        <%--         <img id="imgValue" runat="server" visible="false" onclick="javascript:ShowCalendar(3);"  --%>
-        <%--                                         src="~/Images/calendar_icon.png" alt="" --%>
-        <%--                                         style="width: 20px;height: 20px; vertical-align:middle; " /> --%>
-        <%--                                         <ig:WebMonthCalendar ID="calValue" runat="server"  --%>
-        <%--                                         ChangeMonthToDateClicked="true" CssClass="calendar" EnableMonthDropDown="True"  --%>
-        <%--                                         EnableWeekNumbers="true" EnableYearDropDown="True"  --%>
-        <%--                                         StyleSetName="Default" Width = "130px"> --%>
-        <%--                                         <clientevents selectionchanged="set_str_date_value" /></ig:WebMonthCalendar> --%>
-        <%-- --%>
-        <%--         <asp:Panel ID="pnlValue2" runat="server" Visible="false"> --%>
-        <%--             <div><asp:Label ID="Label22" runat="server" CssClass="W200" Text="Adjustment Type"></asp:Label></div> --%>
-        <%--             <asp:DropDownList ID="ddlValue2" runat="server" CssClass="W200 H22"> --%>
-        <%--                 <asp:ListItem Text="Credit" Value=""></asp:ListItem> --%>
-        <%--                 <asp:ListItem Text="Debit" Value="-"></asp:ListItem> --%>
-        <%--             </asp:DropDownList> --%>
-        <%--         </asp:Panel> --%>
-        <%--     </div> --%>
-        <%--         <asp:Label ID="lblMessage" runat="server" ></asp:Label> --%>
-        <%-- </asp:Panel> --%>
-        <%-- --%>
-        <%-- <asp:Panel ID="pnlCommand" runat="server" CssClass=" GoRight mrgn-btm10px" style="width:112px;"> --%>
-        <%--      <asp:ImageButton style=" float:left"  --%>
-        <%--             ID="btnSave" runat="server"  --%>
-        <%--             ImageUrl="~/Images/Flex/buttonFlexInsert.png" onclick="btnSave_Click" /> --%>
-        <%--      <asp:ImageButton style=" float:left"  --%>
-        <%--             ID="btnValidate" runat="server"  --%>
-        <%--             ImageUrl="~/Images/Flex/buttonFlexValidate.png"  --%>
-        <%--             onclick="btnValidate_Click" /> --%>
-        <%--      <asp:ImageButton style=" float:left"  --%>
-        <%--             ID="btnCancel" runat="server"  --%>
-        <%--             ImageUrl="~/Images/Flex/buttonFlexCancel.png" onclick="btnCancel_Click"  /> --%>
-        <%-- --%>
-        <%-- </asp:Panel> --%>
-        <%-- --%>
-        <%-- <asp:Panel ID="pnlOperator" runat="server" CssClass="GoRight HRuleCommand" style="width:205px;"> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexGT.png" onclick="appendText('>'); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexGE.png" onclick="appendText('>='); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexLT.png" onclick="appendText('<'); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexLE.png" onclick="appendText('<='); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlex=.png" onclick="appendText('='); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlex(.png" onclick="appendText('('); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlex).png" onclick="appendText(')'); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexAnd.png" onclick="appendText('AND'); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexOr.png" onclick="appendText('OR'); return false;" class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexNot.png" onclick="appendText('NOT'); return false;" class="GoLeft" /> --%>
-        <%--     <asp:ImageButton ID="btnRefresh" runat='server'  --%>
-        <%--         ImageUrl="~/Images/Flex/buttonFlexRefresh.png" AlternateText="Refresh"  class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexPlus.png" onclick="appendText('+'); return false;"  class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexMinus.png" onclick="appendText('-'); return false;"  class="GoLeft" /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlex_divide.png" onclick="appendText('/'); return false;" class="GoLeft"  /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlex_aster.png" onclick="appendText('*'); return false;" class="GoLeft"  /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexUp.png" onclick="appendText('UP'); return false;" class="GoLeft"  /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexDown.png" onclick="appendText('DOWN'); return false;" class="GoLeft"  /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexReturn.png" onclick="appendText('CR'); return false;" class="GoLeft"  /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexLeft.png" width="41" onclick="appendText('BS'); return false;" class="GoLeft"  /> --%>
-        <%--     <input type="image" src="Images/Flex/buttonFlexDelete.png" onclick="appendText('DEL'); return false;" class="GoLeft"  /> --%>
-        <%-- </asp:Panel> --%>
+        
         <div class="NewLine"></div>
         <asp:HiddenField ID="hidRuleID" runat="server" />
         <asp:HiddenField ID="hidRuleName" runat="server" />
@@ -1119,26 +904,26 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body">
-                    <div class="row">
-                    </div>
-
-                    <div class="row">
-                        <div class="form-group col-12 col-md-12 text-bold">
-                            <asp:Label ID="lblConfirmText" runat="server"></asp:Label>
+                <asp:UpdatePanel runat="server" ID="UpdatePanel1">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-bold">
+                                    <asp:Label ID="lblConfirmText" runat="server"></asp:Label>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                </div>
-
-                <div class="modal-footer">
-                    <div class="row pt-2">
-                        <div class="col-12">
-                            <asp:Button CssClass="btn btn-sm btn-secondary" ID="btnNo" Text="No" runat="server" OnClick="btnNo_OnClick" />
-                            <asp:Button CssClass="btn btn-sm btn-info" ID="btnConfirm" Text="Yes" runat="server" OnClick="btnYes_OnClick" />
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-sm btn-secondary" id="btnNo" value="No" data-dismiss="modal">No</button>
+                                    <asp:Button CssClass="btn btn-sm btn-info" ID="btnConfirm" Text="Yes" runat="server" OnClick="btnYes_OnClick" />
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
             </div>
         </div>
     </div>

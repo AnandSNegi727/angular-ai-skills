@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Reflection;
 using BUSINESS.Manager;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Ati.Buckets.Models.BO;
 
 namespace BUSINESS.DAL

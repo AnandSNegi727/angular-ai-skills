@@ -5,16 +5,16 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data.SqlTypes;
 using System.Drawing;
 using Infragistics.UltraChart.Design;
 using System.Text.RegularExpressions;
 using Infragistics.Web.UI.ListControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// 

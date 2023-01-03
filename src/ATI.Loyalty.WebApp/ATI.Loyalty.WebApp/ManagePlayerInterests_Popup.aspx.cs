@@ -6,18 +6,18 @@ using System.Threading;
 using System.Web.UI.MobileControls;
 using BUSINESS.DAL;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Web.UI.HtmlControls;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using System.Collections.Generic;
 using Label = System.Web.UI.WebControls.Label;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManagePlayerInterests : System.Web.UI.Page
     {
@@ -672,7 +672,7 @@ namespace HA.HALo.WebApp
                                 PreferenceEntryDate = DateTime.Now,
                                 CreatedDate = DateTime.Now,
                                 Active = true,
-                                PreferenceID = Convert.ToInt32(hdnPreferenceID.Value),
+                                PreferenceID = Convert.ToInt64(hdnPreferenceID.Value),
                                 User = _objGetSessionInfo.LoginName,
                                 Preference = txtAddPreference.Text.ToString(),
                                 CreatedBy = _objGetSessionInfo.LoginName,
@@ -839,7 +839,7 @@ namespace HA.HALo.WebApp
                             row.Attributes["onmouseover"] = "this.style.cursor='hand';";
                             row.Attributes["onmouseout"] = "this.style.textDecoration='none';";
                             row.Attributes["onclick"] = ClientScript.GetPostBackClientHyperlink(grdAllPreferences,
-                                "Select$" + ((HiddenField)row.FindControl("hdnID")).Value, true);
+                                "SelectRow$" + ((HiddenField)row.FindControl("hdnID")).Value, true);
 
                         }
                     }
@@ -854,7 +854,7 @@ namespace HA.HALo.WebApp
                             row.Attributes["onmouseover"] = "this.style.cursor='hand';";
                             row.Attributes["onmouseout"] = "this.style.textDecoration='none';";
                             row.Attributes["onclick"] = ClientScript.GetPostBackClientHyperlink(grdSelectedPreferenceThread,
-                                "Select$" + ((HiddenField)row.FindControl("hdnPreferenceEntryID")).Value, true);
+                                "SelectRow$" + ((HiddenField)row.FindControl("hdnPreferenceEntryID")).Value, true);
                         }
                     }
                 }
@@ -880,7 +880,7 @@ namespace HA.HALo.WebApp
                             var hdnId = x.FindControl("hdnID") as HiddenField;
                             if (hdnId != null && hdnId.Value == id.ToString())
                             {
-                                x.Cells[0].BackColor = Color.LightGray;
+                                x.Cells[0].BackColor = ColorTranslator.FromHtml("#A1DCF2");
                             }
                             else
                             {
@@ -891,12 +891,20 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    grdAllPreferences.Rows.OfType<GridViewRow>().ToList().ForEach(x =>
+                    grdSelectedPreferenceThread.Rows.OfType<GridViewRow>().ToList().ForEach(x =>
                     {
+                        
                         if (x.RowType == DataControlRowType.DataRow)
                         {
-                            var hdnId = Convert.ToInt64(grdAllPreferences.DataKeys[x.RowIndex].Value);
-                            x.Cells[0].BackColor = hdnId == id ? Color.LightGray : Color.White;
+                            var hdnPreferenceEntryID = x.FindControl("hdnPreferenceEntryID") as HiddenField;
+                            if (hdnPreferenceEntryID != null && hdnPreferenceEntryID.Value == id.ToString())
+                            {
+                                x.Cells[0].BackColor = ColorTranslator.FromHtml("#A1DCF2");
+                            }
+                            else
+                            {
+                                x.Cells[0].BackColor = Color.White;
+                            }                                
                         }
                     });
                 }
@@ -1015,7 +1023,7 @@ namespace HA.HALo.WebApp
                             var hdnId = x.FindControl("hdnPreferenceEntryID") as HiddenField;
                             if (hdnId != null && hdnId.Value == id.ToString())
                             {
-                                x.Cells[0].BackColor = Color.LightGray;
+                                x.Cells[0].BackColor = ColorTranslator.FromHtml("#A1DCF2");
                                 var hdnUser = x.FindControl("hdnOrignator") as HiddenField;
                                 hdnOriginalPreferenceBy.Value = hdnId != null ? hdnUser.Value : hdnOriginalPreferenceBy.Value;
                             }
@@ -1033,7 +1041,7 @@ namespace HA.HALo.WebApp
                         if (x.RowType == DataControlRowType.DataRow)
                         {
                             var hdnId = Convert.ToInt64(grdSelectedPreferenceThread.DataKeys[x.RowIndex].Value);
-                            x.Cells[0].BackColor = hdnId == id ? Color.LightGray : Color.White;
+                            x.Cells[0].BackColor = hdnId == id ? ColorTranslator.FromHtml("#A1DCF2") : Color.White;
                         }
                     });
                 }
@@ -1056,7 +1064,7 @@ namespace HA.HALo.WebApp
             try
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetScroll", "setMessageDivScroll();", true);
-                if (e.CommandName == "Select")
+                if (e.CommandName == "SelectRow")
                 {
                     DisablelnkButtons();
                     SelectGridRow(Convert.ToInt64(e.CommandArgument));
@@ -1096,9 +1104,10 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                if (e.CommandName == "Select")
+                if (e.CommandName == "SelectRow")
                 {
                     SelectPreferenceEntryGridRow(Convert.ToInt64(e.CommandArgument));
+                    SelectGridRow(Convert.ToInt64(e.CommandArgument), false);
                     hdnPreferenceEntryID.Value = e.CommandArgument.ToString();
                     if (IsAdGroupProperty)
                     {

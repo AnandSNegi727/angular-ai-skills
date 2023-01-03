@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
@@ -17,7 +17,8 @@ namespace BUSINESS.DAL
 
 		public CommentEntryDAL()
 		{
-			_db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			_db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			_logger = new LogDAL();
 		}
 
@@ -47,7 +48,8 @@ namespace BUSINESS.DAL
 		public DataSet GetCommentEntryByComment(long CommentID)
 		{
 			var ds = new DataSet();
-			Database db = DatabaseFactory.CreateDatabase();
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 			try
 			{
 				DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CommentEntry_GetByComment");
@@ -64,7 +66,8 @@ namespace BUSINESS.DAL
 		public DataSet GetCommentEntryByKey(long ID)
 		{
 			var ds = new DataSet();
-			Database db = DatabaseFactory.CreateDatabase();
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 			try
 			{
 				DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CommentEntry_GetByKey");

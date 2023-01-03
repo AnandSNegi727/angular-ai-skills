@@ -1,22 +1,26 @@
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment;
+using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
-using HA.Flex.DAL.Utilities;
-using HA.Flex.Data;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Player_Enrollment;
-using HA.HALo.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using Infragistics.Web.UI.LayoutControls;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -24,20 +28,18 @@ using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
+using System.Web;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Data.SqlTypes;
-using System.Web;
-using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
-using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
+using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
-    public partial class EnrollNewPlayer : System.Web.UI.Page
+    public partial class EnrollNewPlayer : BasePage
     {
         #region Constants
         /// <summary>
@@ -172,10 +174,6 @@ namespace HA.HALo.WebApp
         /// </summary>
         private const string ENROLLPRINT = "EnrollPrint";
         /// <summary>
-        /// The maximum
-        /// </summary>
-        private const string MAXIMUM = "Maximum [9]";
-        /// <summary>
         /// The playerdashboard
         /// </summary>
         private const string PLAYERDASHBOARD = "PlayerDashBoard.aspx?UPlayerId=";
@@ -206,6 +204,10 @@ namespace HA.HALo.WebApp
         private const string DEFAULT_PROP = "DefaultProp";
         private const string PROPERTY_DAP = "PROPERTYDAP";
         private const string KIOSK_ENROLLMENT_TYPE = "KIOSK_ENROLLMENT_TYPE";
+        private const string CARD_SWIPE_SERVICE_URL = "TokenworksCardReaderServiceUrl";
+        private const string CARD_SWIPE_SERVICE_URL_EXTENSION = "/CardService";
+        private const char BACKSLASH = '/';
+        private const string SSN_FORMAT_MSG = "SSN_FORMAT_MSG";
         #endregion
 
         #region ""      Variable        ""
@@ -594,6 +596,8 @@ namespace HA.HALo.WebApp
             set { ViewState["DisableClendar"] = value; }
         }
 
+        public static long PropIdForScan;
+
         #region ""      Page Events     ""
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -621,6 +625,7 @@ namespace HA.HALo.WebApp
                 if (Session[USERSESSIONDATA] != null)
                 {
                     _objSessionInfoPage = (SessionInfo)Session[USERSESSIONDATA];
+                    hdnUserName.Value = _objSessionInfoPage.LoginName;
                 }
                 if (Session["PlayerID"] != null)
                 {
@@ -630,7 +635,7 @@ namespace HA.HALo.WebApp
                 if (Session["GROUPPERMISSIONS"] != null)
                 {
                     _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                    Session["CrLtPermission"] = _objGroupPermission.EDITCMSCREDITACCOUNT;
+                    Session["CrLtPermission"] = _objGroupPermission.EDITCREDITACCOUNT;
                 }
                 if (!IsPostBack)
                 {
@@ -640,16 +645,24 @@ namespace HA.HALo.WebApp
                     Session[GlobalConstants.EnrollmentPropertyString] = null;
                     DisableClendar = false;
                     hidScanDataKey.Value = Guid.NewGuid().ToString();
-                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
                     Session["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
 
                     propertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
+                    PropIdForScan = propertyID.Value;
 
                     //Fetch the Enrollment Name Configured for Kiosk and remove the same from Enrollment Type List.
                     ConfigurationBLL configBll = new ConfigurationBLL();
                     UC_X_Config kioskConfig = configBll.LoadConfigurationByName(KIOSK_ENROLLMENT_TYPE);
+
+                    hdnCardScanRescan.Value = ScannerOption.CardScanRescan.ToString();
+                    hdnCardImageCapture.Value = ScannerOption.CardImageCapture.ToString();
+
+                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
+                    if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
+                        ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
 
                     if (!Request.QueryString.AllKeys.Contains(MODE))
                     {
@@ -754,11 +767,13 @@ namespace HA.HALo.WebApp
                             EnrollmentTypeList.AcceptChanges();
                             BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
                         }
-                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && !Convert.ToBoolean(Session["IsCredit"]))
+                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && !Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
                             foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
                             {
                                 if (Convert.ToBoolean(row["Credit"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
+                                    row.Delete();
+                                else if (Convert.ToBoolean(row["Limited"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
                                     row.Delete();
                             }
                             EnrollmentTypeList.AcceptChanges();
@@ -766,10 +781,18 @@ namespace HA.HALo.WebApp
                         }
                         else
                         {
-                            BindDropDown(ddlEnrolType, null, "ID", "Name");
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "alert", "alert('Not authorized to edit player!');", true);
-                            pnlSubSection.Visible = false;
-                            EnrollmentPropertyPanel.Visible = false;
+                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                            {
+                                if (Convert.ToBoolean(row["Default"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)      //Standard
+                                    row.Delete();
+                            }
+                            EnrollmentTypeList.AcceptChanges();
+                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            btnEnrollOnly.Enabled = false;
+                            btnCancel.Enabled = false;
+                            pnlSubSection.Enabled = false;
+                            EnrollmentPropertyPanel.Enabled = false;
+                            pnlEnrolType.Enabled = false;
                         }
                         if (pnlSubSection.Visible)
                         {
@@ -795,7 +818,7 @@ namespace HA.HALo.WebApp
                         ddlEnrolType.Enabled = _objGroupPermission.ALLOWPLAYERACCOUNTTYPEUPDATE;
 
                     }
-                    if (!_objGroupPermission.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                    if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                     {
                         pnlIDScan.Enabled = false;
                         ddlEnrolType.Enabled = false;
@@ -817,6 +840,10 @@ namespace HA.HALo.WebApp
 
                     EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
                     EnrollmentDefaultList = manager.GetEnrollmentDefault();
+                    if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
+                    {
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
+                    }
 
                 }
                 if (pnlSubSection.Visible)
@@ -1090,21 +1117,36 @@ namespace HA.HALo.WebApp
                 //hdnAction is used to decide on which screen to return after clicking on No button
                 // on cancel enrollment popup.
                 hdnAction.Value = ENROLLPRINT;
-                if (Enroll() && OtherCriterias.EnablePrintCard)
+                if (Enroll())
                 {
-                    #region Show Print Card PopUp
-
-                    ResetPopupPanel();
-                    wdwNotification.Header.CaptionText = NOTIFICATION;
-                    wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
-                    if (OtherCriterias.PromptDefault)
+                    try
                     {
-                        txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
+                        hidplayer.Value = Convert.ToString(Session[STRUNIVID]);
+                        hdnPlayer.Value = Convert.ToString(PlayerId);
+                        #region Show Print Card PopUp
+
+                        ResetPopupPanel();
+                        wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                        if (OtherCriterias.PromptDefault)
+                        {
+                            txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
+                        }
+                        hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
+                        lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0) ? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
+                        btnNUmberOfCard.Enabled = OtherCriterias.DefaultCount > 0;
+
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('" + NOTIFICATION + "');", true);
+                        updPnlPrintCard.Update();
+                        #endregion
                     }
-                    lblMaxNumberOfCard.Text = MAXIMUM;
-                    pnlPrintcard.Visible = true;
-                    btnNUmberOfCard.Enabled = true;
-                    #endregion
+                    catch (Exception innerEx)
+                    {
+                        Response.Redirect(PLAYERDASHBOARD +
+                                           StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerID) + AMP_PLAYERID +
+                                           PlayerId, false);
+                        ErrorLoggerDAL.ErrorLog("btnEnrollPrint_Click_PrintBlock", ENROLLNEWPLAYER, innerEx.Message);
+
+                    }
                 }
             }
             catch (Exception ex)
@@ -1122,7 +1164,7 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                PlayerRestriction playerRestriction = new PlayerRestriction(); ;
+                PlayerRestriction playerRestriction = new PlayerRestriction();
                 if (Session[DEFAULTPROP] != null)
                 {
                     propertyID = Convert.ToInt64(Session[DEFAULTPROP]);
@@ -1143,7 +1185,7 @@ namespace HA.HALo.WebApp
                         ddlEditDapAccount.DataBind();
                         ddlEditDapAccount.Items.Insert(0, new ListItem("Select Reason", "0"));
 
-                        Flex.DAL.OverrideDAL overridedal = new Flex.DAL.OverrideDAL();
+                        Rewards.DAL.OverrideDAL overridedal = new Rewards.DAL.OverrideDAL();
                         var one = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
                         pnlReason.Visible = one.ShowReason;
                         pnlPass.Visible = one.ShowPassword;
@@ -1277,14 +1319,14 @@ namespace HA.HALo.WebApp
                     PrindCard(Convert.ToInt32(txtNumberOfCard.Text));
 
                 }
-                //Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
-                //                             StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId) + "&PlayerId=" +
-                //                             PlayerId, true);
-            }
+            }         
             catch (Exception ex)
             {
                 btnNUmberOfCard.Enabled = true;
                 ErrorLoggerDAL.ErrorLog("btnNUmberOfCard_Click", ENROLLNEWPLAYER, ex.Message);
+                Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
+                                             StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out string externalPlayerId) + "&PlayerId=" +
+                                             PlayerId, true);
             }
         }
 
@@ -1328,7 +1370,7 @@ namespace HA.HALo.WebApp
                 EnrollmentPropertyPanel.Visible = ddlEnrolType.SelectedValue != NEGONE;
 
                 pnlIDScan.Visible = ddlEnrolType.SelectedValue != NEGONE;
-                if (!_objGroupPermission.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                 {
                     pnlIDScan.Enabled = false;
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "DisableScanButtons", "DisableScanButtons();", true);
@@ -1383,7 +1425,11 @@ namespace HA.HALo.WebApp
         private void BindEnrollmentProperty(long? selectedPropertyId)
         {
             bool isEditPatron = Request.QueryString.AllKeys.Contains(MODE) && Request.QueryString[MODE] == EDIT;
-            EnrollmentPropertyPanel.Visible = EnrollmentTypeFields.EnrollmentTypeFieldList.Any(x => x.FieldName.Equals(EnrollmentPropertyName)) && !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == EnrollmentPropertyName).IsNotVisible;
+
+            EnrollmentPropertyPanel.Visible = (EnrollmentTypeFields.EnrollmentTypeFieldList != null)
+                ? EnrollmentTypeFields.EnrollmentTypeFieldList.Any(x => x.FieldName.Equals(EnrollmentPropertyName)) && !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == EnrollmentPropertyName).IsNotVisible
+                : false;
+
             if (EnrollmentPropertyPanel.Visible)
             {
                 PropertyNetworkRangeManager networkRangeManager = new PropertyNetworkRangeManager();
@@ -1491,7 +1537,7 @@ namespace HA.HALo.WebApp
                     if (pnlIdentification.Visible)
                     {
                         bool isFirst = true;
-                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCMSCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
 
                             var identifications = EnrollmentDAL.GetIdentification(PlayerId, null);
@@ -1505,7 +1551,7 @@ namespace HA.HALo.WebApp
                                     {
                                         string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue);
+                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                         ViewSSNRequired();
                                         hdnSSNId.Value = Convert.ToString(identi.ID);
                                         chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -1580,7 +1626,7 @@ namespace HA.HALo.WebApp
                     RadioButton rbAddress = (RadioButton)ucGlobalPreference.FindControl("rbAddress");
                     if (pnlAddress.Visible)
                     {
-                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCMSCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
                             var address = EnrollmentDAL.GetAddress(PlayerId, null);
                             #region Address
@@ -1876,12 +1922,12 @@ namespace HA.HALo.WebApp
                         ucPlayerIdentity.BindIdentity(Info);
 
                         lblMsgIdentity.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
-                        if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && (!_objGroupPermission.EDITCMSCREDITACCOUNT))
+                        if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && (!_objGroupPermission.EDITCREDITACCOUNT))
                         {
                             if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                                lblMsgIdentity.Text = "Credit Account. Update allowed with Permission only";
+                                lblMsgIdentity.Text = Resource.CrLtPermissionDeniedErrMsg;
                             else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                                lblMsgIdentity.Text = "Limited Account. Update allowed with Permission only";
+                                lblMsgIdentity.Text = Resource.CrLtPermissionDeniedErrMsg;
                             else
                                 lblMsgIdentity.Text = "";
                         }
@@ -1898,7 +1944,7 @@ namespace HA.HALo.WebApp
                             {
                                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                 string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue);
+                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                 ViewSSNRequired();
                                 hdnSSNId.Value = Convert.ToString(identi.ID);
                                 chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -2115,22 +2161,40 @@ namespace HA.HALo.WebApp
 
                     pnlPIN.Visible = false;
                     divPin.Visible = pnlPIN.Visible;
-                    if (!_objGroupPermission.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                    if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                     {
                         pnlPlayerIdentity.Enabled = false;
                         pnlAddress.Enabled = false;
                         pnlIdentification.Enabled = false;
                         DisableClendar = true;
+                        pnlTelephone.Enabled = false;
+                        pnlEmail.Enabled = false;
+                        pnlSocial.Enabled = false;
+                        pnlSMS.Enabled = false;
                     }
                 }
                 btnEnrollPrint.Attributes.CssStyle.Add("display", "none");
                 btnEnrollOnly.Text = "Save";
                 dvPnlSubSection.Visible = true;
+                GetPlayerImage();
 
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(EDIT, ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        private void GetPlayerImage()
+        {
+            byte[] objArray = null;
+            objArray = ImageUploadDAL.getImagefromDatabase(PlayerId, "I");
+
+            hdnImagease64.Value = objArray != null ? Convert.ToBase64String(objArray, 0, objArray.Length) : string.Empty;
+
+            if (!string.IsNullOrWhiteSpace(hdnImagease64.Value))
+            {
+                playerImage.ImageUrl = imgCard.ImageUrl = "data:image/jpeg;base64," + hdnImagease64.Value;
             }
         }
 
@@ -2256,9 +2320,9 @@ namespace HA.HALo.WebApp
                 OtherCriterias = manager.GetOtherCriteria();
                 DuplicateCriterias = manager.GetDuplicateCriteria();
                 duplicateFirstName.Value = DuplicateCriterias.IsFirstName.ToString();
-                duplicateLastName.Value =  DuplicateCriterias.IsLastName.ToString();
+                duplicateLastName.Value = DuplicateCriterias.IsLastName.ToString();
                 duplicateGender.Value = DuplicateCriterias.IsGender.ToString();
-                duplicateDateOfBirth.Value =  DuplicateCriterias.IsBirthday.ToString();
+                duplicateDateOfBirth.Value = DuplicateCriterias.IsBirthday.ToString();
                 duplicateState.Value = DuplicateCriterias.IsState.ToString();
                 duplicateCity.Value = DuplicateCriterias.IsCity.ToString();
             }
@@ -2275,7 +2339,7 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                pnlPrintcard.Visible = btnNo.Visible = btnYes.Visible = btnOk.Visible = dlMessingField.Visible = lblMissingMessage.Visible = pnlCancelNotify.Visible = pnlDuplicate.Visible = lblNotifyMessage.Visible = pnlViewPatron.Visible = false;
+                btnNo.Visible = btnYes.Visible = btnOk.Visible = dlMessingField.Visible = lblMissingMessage.Visible = pnlCancelNotify.Visible = pnlDuplicate.Visible = lblNotifyMessage.Visible = pnlViewPatron.Visible = false;
             }
             catch (Exception ex)
             {
@@ -2461,6 +2525,96 @@ namespace HA.HALo.WebApp
             return message;
         }
 
+
+        public long DefaultEnrollmentValueId(EnrollmentDefaultEnums enrollmentDefaultEnums)
+        {
+            long defaultValue = 0;
+            long propertyId = Convert.ToInt64(Session["DefaultProp"]);
+            if (EnrollmentDefaultList?.Any() == true)
+            {
+                var enrollmentDefault = EnrollmentDefaultList.Where(x => x.EnrollmentDefaultKey == enrollmentDefaultEnums.ToString());
+                if (enrollmentDefault != null)
+                {
+                    switch (enrollmentDefaultEnums)
+                    {
+                        case EnrollmentDefaultEnums.EmailType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet emailTypeDSet;
+                                emailTypeDSet = EnrollmentDAL.GetEmailTypeList(propertyId, null);
+                                if (emailTypeDSet.HasData())
+                                {
+                                    var rowCol = emailTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.EMAIL_TYPE_MASTER_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.EMAIL_TYPE_ID]);
+                                    }
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.SMSType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet smsTypeDSet;
+                                smsTypeDSet = EnrollmentDAL.GetSmsTypeList();
+                                if (smsTypeDSet.HasData())
+                                {
+                                    var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.SMS_TYPE_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SMS_TYPE_ID]);
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.TelephoneType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet telephoneTypeDSet;
+                                telephoneTypeDSet = EnrollmentDAL.GetPhoneTypeList(propertyId, null);
+                                if (telephoneTypeDSet.HasData())
+                                {
+                                    var rowCol = telephoneTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<Int64>(GlobalConstants.PHONE_TYPE_MASTER_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.PHONE_TYPE_ID]);
+                                    }
+                                }
+                            }
+                            break;
+                        case EnrollmentDefaultEnums.SocialNetworkType:
+                            if (enrollmentDefault.FirstOrDefault().Active)
+                            {
+                                DataSet smsTypeDSet;
+                                smsTypeDSet = EnrollmentDAL.GetSocialTypeList();
+                                if (smsTypeDSet.HasData())
+                                {
+                                    var rowCol = smsTypeDSet.Tables[0].AsEnumerable();
+                                    var SelectedValue = (from r in rowCol
+                                                         where r.Field<System.Int64>(GlobalConstants.SOCIAL_TYPE_ID) == enrollmentDefault.FirstOrDefault().EnrollmentDefaultValue
+                                                         select r).FirstOrDefault();
+                                    if (SelectedValue != null)
+                                    {
+                                        defaultValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.SOCIAL_TYPE_ID]);
+                                    }
+                                }
+                            }
+                            break;
+
+                        default: break;
+                    }
+
+                }
+            }
+            return defaultValue;
+        }
         /// <summary>
         /// Validates the prefered.
         /// </summary>
@@ -2470,35 +2624,196 @@ namespace HA.HALo.WebApp
             string message = string.Empty;
             try
             {
+                var addressList = EnrollmentDAL.GetAddress(PlayerId, null);
+                var telephonesList = EnrollmentDAL.GetPhone(PlayerId, null);
+                var emailsList = EnrollmentDAL.GetEmail(PlayerId, null);
+                var socialsList = EnrollmentDAL.GetSocial(PlayerId, null);
+                var smsList = EnrollmentDAL.GetSms(PlayerId, null);
+
                 if (pnlAddress.Visible)
                 {
-                    var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                    if (address.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 address cannot be prefered.";
+                    var addresses = pnlAddress.Controls
+                                            .OfType<ucPlayerAddress>()
+                                            .Where(x => x.IsValidAddress())
+                                            .ToList();
+                    if (addresses.Any())
+                    {
+                        if (addresses.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 address cannot be prefered.";
+
+                        if ((string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !addresses.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && addresses.Count > addressList.Count
+                                    && !addresses.Any(x => x.Prefered.Checked)))
+                        {
+                            message += string.Format(",{0}", GlobalConstants.PlayerPreferredRequired);
+                        }
+                    }
                 }
                 if (pnlEmail.Visible)
                 {
-                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                    if (emails.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 email cannot be prefered.";
+                    var emails = pnlEmail.Controls
+                                    .OfType<ucPlayerEmail>()
+                                    .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.EmailAddress.Text))
+                                    .ToList();
+
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.EmailType);
+                    if (defaultValue != 0)
+                    {
+                        var existingDefaultEmails = emails.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if (existingDefaultEmails?.Any() == true)
+                        {
+                            var existingDefaultEmail = existingDefaultEmails.FirstOrDefault();
+                            if (existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.EmailAddress.Text) && existingDefaultEmail.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                emails = emails.Except(existingDefaultEmails).ToList();
+                            }
+                        }
+                    }
+                    if (emails.Any())
+                    {
+                        if (emails.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 email cannot be prefered.";
+
+                        var validEmailsStatusList = emails.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+                        if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && emails.Count > emailsList.Count
+                                    && !validEmailsStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred email is required.";
+                        }
+                    }
                 }
                 if (pnlSMS.Visible)
                 {
-                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                    if (sms.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 sms cannot be prefered.";
+                    var sms = pnlSMS.Controls
+                                .OfType<ucPlayerSMS>()
+                                .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SMSNumber.Text))
+                                .ToList();
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.SMSType);
+                    if (defaultValue != 0)
+                    {
+                        var existingDefaultSMSes = sms.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if (existingDefaultSMSes?.Any() == true)
+                        {
+                            var existingDefaultSMS = existingDefaultSMSes.FirstOrDefault();
+                            if (existingDefaultSMS != null && string.IsNullOrEmpty(existingDefaultSMS.SMSNumber.Text) && existingDefaultSMS.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                sms = sms.Except(existingDefaultSMSes).ToList();
+                            }
+                        }
+                    }
+                    if (sms.Any())
+                    {
+                        if (sms.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 sms cannot be prefered.";
+
+                        var validSMSStatusList = sms.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && sms.Count > smsList.Count
+                                    && !validSMSStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred sms is required.";
+                        }
+                    }
                 }
                 if (pnlSocial.Visible)
                 {
-                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                    if (socials.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 social cannot be prefered.";
+                    var socials = pnlSocial.Controls
+                                        .OfType<ucPlayerSocial>()
+                                        .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.SocialAccount.Text))
+                                        .ToList();
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.SocialNetworkType);
+                    if (defaultValue != 0)
+                    {
+                        var existingDefaultSocials = socials.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if (existingDefaultSocials?.Any() == true)
+                        {
+                            var existingDefaultSocial = existingDefaultSocials.FirstOrDefault();
+                            if (existingDefaultSocial != null && string.IsNullOrEmpty(existingDefaultSocial.SocialAccount.Text) && existingDefaultSocial.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                socials = socials.Except(existingDefaultSocials).ToList();
+                            }
+                        }
+                    }
+                    if (socials.Any())
+                    {
+                        if (socials.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 social cannot be prefered.";
+
+                        var validSocialStatusList = socials.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && socials.Count > socialsList.Count
+                                    && !validSocialStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred social is required.";
+                        }
+                    }
                 }
                 if (pnlTelephone.Visible)
                 {
-                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                    if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
-                        message += ",more than 1 telephone cannot be prefered.";
+                    var telephones = pnlTelephone.Controls
+                                            .OfType<ucPlayerTelephone>()
+                                            .Where(x => !x.DropDownStatus.SelectedValue.IsIn("-1")
+                                                        || !x.DropDownType.SelectedValue.IsIn("-1")
+                                                        || !string.IsNullOrEmpty(x.PhoneNumber.Text))
+                                            .ToList();
+                    //Check for enrollmnet defaults and filter out the list
+
+                    long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.TelephoneType);
+                    if (defaultValue != 0)
+                    {
+                        var existingDefaultPhones = telephones.Where(x => x.DropDownType.SelectedValue == defaultValue.ToString());
+                        if (existingDefaultPhones?.Any() == true)
+                        {
+                            var existingDefaultPhone = existingDefaultPhones.FirstOrDefault();
+                            if (existingDefaultPhone != null && string.IsNullOrEmpty(existingDefaultPhone.PhoneNumber.Text) && existingDefaultPhone.DropDownStatus.SelectedValue.IsIn("-1"))
+                            {
+                                telephones = telephones.Except(existingDefaultPhones).ToList();
+                            }
+                        }
+                    }
+                    if (telephones.Any())
+                    {
+                        if (telephones.Where(x => x.Prefered.Checked).Count() > 1)
+                            message += ",more than 1 telephone cannot be prefered.";
+
+                        var validTelephoneStatusList = telephones.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked)
+                            || (string.IsNullOrEmpty(Request.QueryString[MODE])
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked))
+                            || (Request.QueryString[MODE].IsIn(EDIT)
+                                    && telephones.Count > telephonesList.Count
+                                    && !validTelephoneStatusList.Any(x => x.Prefered.Checked)))
+                        {
+                            message += ",1 preferred telephone is required.";
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -2894,7 +3209,7 @@ namespace HA.HALo.WebApp
 
                         if (PlayerId > 0 && !IsUpdate)
                         {
-                            //Add a Dominant Property for the Enrolled Player. The same is done in Laws while enrolling from Super.
+                            //Add a Dominant Property for the Enrolled Player. The same is done in PatronLogix while enrolling from Super.
                             int propertyId = Session[GlobalConstants.EnrollmentPropertyString] != null ? Convert.ToInt32(Session[GlobalConstants.EnrollmentPropertyString]) : 0;
                             _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
                         }
@@ -2929,7 +3244,7 @@ namespace HA.HALo.WebApp
                                 string hexvalue = string.Empty;
                                 if (!string.IsNullOrEmpty(txtSSN.Text) && txtSSN.Text != ssnMaskedValue)
                                 {
-                                    string ssn = txtSSN.Text.Replace("-", string.Empty);
+                                    string ssn = txtSSN.Text.Trim();
                                     string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
                                 }
@@ -2941,7 +3256,7 @@ namespace HA.HALo.WebApp
                                 playerIdentification.Primary = false;
                                 playerIdentification.ExpireDate = new DateTime(2079, 6, 6);
                                 playerIdentification.NonUSCitizen = chkNonUsCitizen.Checked;
-                                playerIdentification.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;                                
+                                playerIdentification.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;
                                 if (txtSSN.Visible && !string.IsNullOrEmpty(hdnSSNId.Value))
                                 {
                                     playerIdentification.ID = Convert.ToInt64(hdnSSNId.Value);
@@ -2950,7 +3265,7 @@ namespace HA.HALo.WebApp
                                     playerIdentification.sourcePropertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
                                     playerIdentification.userId = _objSessionInfo.LoginName;
                                     result = Convert.ToBoolean(EnrollmentDAL.UpdateIdentification(playerIdentification));
-                                }                                
+                                }
                                 else if (!string.IsNullOrEmpty(hexvalue))
                                 {
                                     // only insert ssn as id when user put it in, don't save an empty record.
@@ -2986,6 +3301,13 @@ namespace HA.HALo.WebApp
                                 global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
                         }
 
+                        if (!string.IsNullOrEmpty(hdnImagease64.Value))
+                        {
+                            byte[] playerIDImage = new byte[0];
+                            byte[] CardIDImageBytes = System.Convert.FromBase64String(hdnImagease64.Value);
+                            int resultInsert = ImageUploadDAL.ImageToDatabase(PlayerId, playerIDImage, CardIDImageBytes);
+                        }
+
                         if (pnlPIN.Visible)
                             pin.Save(PlayerId);
 
@@ -3013,7 +3335,7 @@ namespace HA.HALo.WebApp
                                                 string encryptedKey = EncryptionUtil.Encrypt(pin.PlayerPin, StaticGlobalInfo.objConfigInfo.EncryptionKey);
                                                 //Sending 0 propertyID so that it can send the request to own CMS as well
                                                 SyncPlayerData syncPlayer = new SyncPlayerData(PlayerId, UniversalPlayerId, string.Empty, _objSessionInfoPage.LoginName, 0, true, true, true, true, false, true, true);
-                                                syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]),loginUserId);
+                                                syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]), loginUserId);
                                             }
                                             catch (Exception ex)
                                             {
@@ -3075,14 +3397,24 @@ namespace HA.HALo.WebApp
             {
                 if (dBUtil.HasData(duplicateAccountDetails))
                 {
-                    duplicateAccountDetails.Tables.Add(new DataTable());
-                    duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.ACCOUNT_STATUS, typeof(string));
+                    duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.ACCOUNT_STATUS, typeof(string)); //Add Account Status Column
                     duplicateAccountDetails.Tables[0].Columns[GlobalConstants.ACCOUNT_STATUS].DefaultValue = string.Empty;
-                    duplicateAccountDetails.Tables[0].AcceptChanges();                   
+                    duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.HAS_DAP_PLAN, typeof(int)); //Add HasDapPlan Column.
+                    duplicateAccountDetails.Tables[0].Columns[GlobalConstants.HAS_DAP_PLAN].DefaultValue = 0;
+                    duplicateAccountDetails.Tables[0].AcceptChanges();
 
                     foreach (DataRow row in duplicateAccountDetails.Tables[0].Rows)
                     {
-                        row[GlobalConstants.ACCOUNT_STATUS] = CommonMethods.GetAccountStatusString(row);                        
+                        row[GlobalConstants.ACCOUNT_STATUS] = CommonMethods.GetAccountStatusString(row);
+
+                        if (dBUtil.Parse<bool>(row[GlobalConstants.IS_DAP]) || dBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION]))
+                        {
+                            row[GlobalConstants.HAS_DAP_PLAN] = 1;
+                        }
+                        else
+                        {
+                            row[GlobalConstants.HAS_DAP_PLAN] = 0;
+                        }
 
                         duplicateAccountDetails.Tables[0].AcceptChanges();
                     }
@@ -3270,7 +3602,7 @@ namespace HA.HALo.WebApp
             try
             {
                 string externalPlayerID = string.Empty;
-                Flex.DAL.OverrideDAL overrideDal = new Flex.DAL.OverrideDAL();
+                Rewards.DAL.OverrideDAL overrideDal = new Rewards.DAL.OverrideDAL();
                 overridetype = overrideDal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
                 if (overridetype.ShowPassword && overridetype.RequirePassword && (TxtAuthorisationPwd.Text == string.Empty || (overridetype.IsVisibleSecondaryUserAuthorization && overridetype.IsActiveSecondaryUserAuthorization && txtUserID.Text == string.Empty)))
                 {
@@ -3691,26 +4023,25 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                SessionInfo _objSessionInfo;
-                var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
-                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
-                var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
-                var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
-                var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
-
-                string universalPlayerId = string.Empty;
                 wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
 
                 if (Session["IsEnroll"] != null && Session["IsEnroll"].ToString() == "True")
                 {
-                    bool IsUpdate = false;
+                    bool isUpdate = false;
+                    SessionInfo _objSessionInfo;
+                    string universalPlayerId = string.Empty;
+                    var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
+                    var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
+                    var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
+                    var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
+                    var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
+                    var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
+                    var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
+                    var pin = pnlPIN.Controls.OfType<ucPlayerPin>().FirstOrDefault();
+                    var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
+                    var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
 
-                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
+                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
                     PlayerId = objEnrollmentSpyder.PlayerId;
 
                     if (!string.IsNullOrEmpty(universalPlayerId))
@@ -3779,7 +4110,7 @@ namespace HA.HALo.WebApp
                                 playerIdentification.Primary = false;
                                 playerIdentification.ExpireDate = new DateTime(2079, 6, 6);
                                 playerIdentification.NonUSCitizen = chkNonUsCitizen.Checked;
-                                
+
                                 if (txtSSN.Visible && !string.IsNullOrEmpty(hdnSSNId.Value))
                                 {
                                     playerIdentification.ID = Convert.ToInt64(hdnSSNId.Value);
@@ -3789,7 +4120,7 @@ namespace HA.HALo.WebApp
                                     playerIdentification.userId = _objSessionInfo.LoginName;
                                     playerIdentification.authorizerID = null;
                                     Convert.ToBoolean(EnrollmentDAL.UpdateIdentification(playerIdentification));
-                                }                                
+                                }
                                 else if (!string.IsNullOrEmpty(hexvalue))
                                 {
                                     playerIdentification.CreatedBy = _objSessionInfo.LoginName;
@@ -3804,12 +4135,7 @@ namespace HA.HALo.WebApp
 
                             #endregion
                         }
-                        //if (PlayerId > 0 && !IsUpdate)
-                        //{
-                        //    //Add a Dominant Property for the Enrolled Player. The same is done in Laws while enrolling from Super.
-                        //    int propertyId = Session[DEFAULTPROP] != null ? Convert.ToInt32(Session[DEFAULTPROP]) : 0;
-                        //    _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
-                        //}
+
                         if (pnlAddress.Visible)
                             address.ForEach(x => x.Save(PlayerId));
                         if (pnlTelephone.Visible)
@@ -3827,46 +4153,46 @@ namespace HA.HALo.WebApp
 
 
 
-                        if (IsUpdate)
+                        if (isUpdate)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
-                        if (pnlPIN.Visible)
-                        {
-                            if (!string.IsNullOrEmpty(Session[PLAYERPIN_CAPS].ToString()))
+                            if (pnlPIN.Visible)
                             {
-                                try
+                                if (!string.IsNullOrEmpty(Session[PLAYERPIN_CAPS].ToString()))
                                 {
-                                    long loginUserId;
-                                    var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
-                                    long.TryParse(loginId, out loginUserId);
-                                    new Thread(() =>
+                                    try
                                     {
-                                        try
+                                        long loginUserId;
+                                        var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                                        long.TryParse(loginId, out loginUserId);
+                                        new Thread(() =>
                                         {
-                                            string encryptedKey = EncryptionUtil.Encrypt(Session[PLAYERPIN_CAPS].ToString(), StaticGlobalInfo.objConfigInfo.EncryptionKey);
-                                            //Sending 0 propertyID so that it can send the request to own CMS as well
-                                            SyncPlayerData syncPlayer = new SyncPlayerData(PlayerId, UniversalPlayerId, "", _objSessionInfoPage.LoginName, 0, true, true, true, true, false, true, true);
-                                            syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]),loginUserId);
+                                            try
+                                            {
+                                                string encryptedKey = EncryptionUtil.Encrypt(Session[PLAYERPIN_CAPS].ToString(), StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                                                //Sending 0 propertyID so that it can send the request to own CMS as well
+                                                SyncPlayerData syncPlayer = new SyncPlayerData(PlayerId, UniversalPlayerId, "", _objSessionInfoPage.LoginName, 0, true, true, true, true, false, true, true);
+                                                syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]), loginUserId);
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
+                                            }
                                         }
-                                        catch (Exception ex)
-                                        {
-                                            ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
-                                        }
+                                        ).Start();
                                     }
-                                    ).Start();
-                                }
-                                catch (Exception ex)
-                                {
-                                    ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
+                                    catch (Exception ex)
+                                    {
+                                        ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
+                                    }
                                 }
                             }
                         }
-                    }
-                    else
-                    {
-                        SyncPlayerAfterEnrollment(objEnrollmentSpyder);
-                    }
+                        else
+                        {
+                            SyncPlayerAfterEnrollment(objEnrollmentSpyder);
+                        }
 
                         //If Spyder returning Universal PlayerID < 9 DIGITS - #9095 - BOYD - WebApp - Enroll New Player: Tier Image is not visible on dashboard
                         //if (UniversalPlayerId.Trim().Length < 9)
@@ -3885,26 +4211,27 @@ namespace HA.HALo.WebApp
                         hidplayer.Value = UniversalPlayerId;
                         hdnPlayer.Value = PlayerId.ToString();
 
+                        wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                         if (hdnAction.Value == ENROLLPRINT)
                         {
                             #region Show Print Card PopUp
 
                             ResetPopupPanel();
-                            wdwNotification.Header.CaptionText = NOTIFICATION;
                             if (OtherCriterias.PromptDefault)
                             {
                                 txtNumberOfCard.Text = Convert.ToString(OtherCriterias.DefaultCount);
                             }
-                            lblMaxNumberOfCard.Text = MAXIMUM;
-                            pnlPrintcard.Visible = true;
+                            hdnMaxCardCount.Value = Convert.ToString(OtherCriterias.MaxActiveCards);
+                            lblMaxNumberOfCard.Text = (OtherCriterias.MaxActiveCards == 0) ? Localize("NOLIMIT") : string.Format(Localize("MAXIMUM"), OtherCriterias.MaxActiveCards.ToString());
                             btnNUmberOfCard.Enabled = true;
 
+                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowPrintCardPopup", "ShowPrintCardPopup('" + NOTIFICATION + "');", true);
+                            updPnlPrintCard.Update();
                             #endregion
                         }
                         else
                         {
                             string externalPlayerID = string.Empty;
-                            wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                             Response.Redirect(PLAYERDASHBOARD +
                                                    StringModifier.AdjustUniversalPlayerIdLength(UniversalPlayerId, out externalPlayerID) + AMP_PLAYERID +
                                                    PlayerId, false);
@@ -3986,6 +4313,434 @@ namespace HA.HALo.WebApp
         }
 
         /// <summary>
+        /// Refreshes the contact info controls after deletion.
+        /// </summary>
+        private void DeleteRefreshContactInfoControls()
+        {
+            try
+            {
+                int index = 1;
+                Guid lastKey = Guid.NewGuid();
+
+                if (EnrollmentTypeFields != null && EnrollmentTypeFields.EnrollmentTypeFieldList != null && EnrollmentTypeFields.EnrollmentTypeFieldList.Count() > 0)
+                {
+                    #region ""      Player Identity     ""
+                    pnlPlayerIdentity.Visible = !(EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Player Identity 1").IsNotVisible && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Player Identity 2").IsNotVisible && EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Gender").IsNotVisible);
+                    #endregion
+
+                    #region ""      Identification      ""
+                    pnlIdentification.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Identification").IsNotVisible;
+                    if (pnlIdentification.Visible)
+                    {
+                        bool isFirst = true;
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+
+                            var identifications = EnrollmentDAL.GetIdentification(PlayerId, null);
+                            #region Identification
+                            if (pnlIdentification.Visible)
+                            {
+                                var identTypeIds = new Dictionary<Guid, long>();
+                                foreach (var identi in identifications)
+                                {
+                                    if (identi.IsSSN)
+                                    {
+                                        string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                                        string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
+                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
+                                        ViewSSNRequired();
+                                        hdnSSNId.Value = Convert.ToString(identi.ID);
+                                        chkNonUsCitizen.Checked = identi.NonUSCitizen;
+                                        chkNonUsCitizen_CheckedChanged(null, null);
+                                    }
+                                    else
+                                    {
+                                        tempList = IdentificationList;
+                                        tempList[lastKey] = "ucPlayerIdentification" + lastKey.ToString().Replace('-', '_');
+                                        IdentificationList = tempList;
+                                        var userCont = (ucPlayerIdentification)LoadControl("~/Player Enrollment/ucPlayerIdentification.ascx");
+                                        userCont.ID = IdentificationList[lastKey];
+                                        userCont.BindData(IdentificationList[lastKey], false, identi.PropertyId);
+                                        userCont.BindIdentification(identi);
+                                        pnlIdentification.Controls.AddAt(index, userCont);
+                                        BindIdentificationCalendar(userCont);
+                                        tempIds = IdentificationIds;
+                                        tempIds.Add(lastKey, identi.ID);
+                                        identTypeIds.Add(lastKey, identi.PropertyId);
+                                        IdentificationIds = tempIds;
+                                        userCont.ShowDelete(lastKey);
+                                        index++;
+                                        lastKey = Guid.NewGuid();
+                                        if (Session["ExpiredId"] != null && !string.IsNullOrEmpty(Convert.ToString(Session["ExpiredId"])) && Convert.ToInt64(Session["ExpiredId"]) == identi.ID)
+                                            hdnExpiryDateControl.Value = userCont.ExpireDate.ClientID;
+
+                                    }
+                                }
+                                IdentificationTypeIDList = identTypeIds;
+                                if (identifications.Where(x => !x.IsSSN).Count() == 0)
+                                    btnAdd_Click(btnIdentification, null);
+                            }
+                            #endregion
+
+                        }
+                        else
+                        {
+                            foreach (var identi in IdentificationList)
+                            {
+                                var userCont = (ucPlayerIdentification)LoadControl("~/Player Enrollment/ucPlayerIdentification.ascx");
+                                userCont.ID = identi.Value;
+                                bool HideBad = true;
+                                if (IdentificationIds.Keys.Any(x => x.Equals(identi.Key)))
+                                    HideBad = false;
+
+                                if (IdentificationTypeIDList.Any(X => X.Key == identi.Key))
+                                    userCont.BindData(identi.Value, HideBad, IdentificationTypeIDList[identi.Key]);
+                                else
+                                    userCont.BindData(identi.Value, HideBad);
+
+                                pnlIdentification.Controls.AddAt(index, userCont);
+                                BindIdentificationCalendar(userCont);
+                                if (isFirst)
+                                {
+                                    if (IdentificationIds.Keys.Any(x => x.Equals(identi.Key)))
+                                        userCont.ShowDelete(identi.Key);
+                                }
+                                else
+                                    userCont.ShowDelete(identi.Key);
+                                isFirst = false;
+                                index++;
+                            }
+                        }
+                    }
+                    #endregion
+
+                    #region ""      Address     ""
+                    index = 1;
+                    pnlAddressCard.Visible = pnlAddress.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Address").IsNotVisible;
+
+                    Label lblAddress = (Label)ucGlobalPreference.FindControl("lblAddress");
+                    RadioButton rbAddress = (RadioButton)ucGlobalPreference.FindControl("rbAddress");
+                    if (pnlAddress.Visible)
+                    {
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            var address = EnrollmentDAL.GetAddress(PlayerId, null);
+                            #region Address
+                            index = 1;
+                            lastKey = Guid.NewGuid();
+                            if (pnlAddress.Visible)
+                            {
+                                var addressPropertyIDList = new Dictionary<Guid, long>();
+                                foreach (var addr in address)
+                                {
+                                    var userContAdd = new ucPlayerAddress();
+                                    tempList = AddressList;
+                                    tempList[lastKey] = "ucPlayerAddress" + lastKey.ToString().Replace('-', '_');
+                                    AddressList = tempList;
+                                    userContAdd = (ucPlayerAddress)LoadControl("~/Player Enrollment/ucPlayerAddress.ascx");
+                                    userContAdd.ID = AddressList[lastKey];
+                                    userContAdd.BindData(false, addr.PropertyId, true);
+                                    userContAdd.BindAddress(addr);
+                                    pnlAddress.Controls.AddAt(index, userContAdd);
+                                    BindAddressCalendar(userContAdd);
+                                    userContAdd.ShowDelete(lastKey);
+                                    tempIds = AddressIds;
+                                    tempIds.Add(lastKey, addr.ID);
+                                    addressPropertyIDList.Add(lastKey, addr.PropertyId);
+                                    AddressIds = tempIds;
+                                    index++;
+                                    lastKey = Guid.NewGuid();
+                                }
+                                AddressPropertyIDList = addressPropertyIDList;
+                                if (address.Count == 0)
+                                    btnAdd_Click(btnAddress, null);
+                            }
+                            #endregion
+                        }
+                        else
+                        {
+                            index = 1;
+                            lastKey = Guid.NewGuid();
+                            if (pnlAddress.Visible)
+                            {
+                                lblAddress.Visible = true;
+                                rbAddress.Visible = true;
+                                if (AddressList.Any())
+                                {
+                                    Enumerable.Range(1, pnlAddress.Controls.Count - 1)
+                                        .ToList()
+                                        .ForEach(x => pnlAddress.Controls.RemoveAt(x));
+                                    var addressPropertyIDList = new Dictionary<Guid, long>();
+                                    var addresses = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
+                                    bool isEditMode = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT;
+                                    AddressList.Clear();
+                                    AddressIds.Clear();
+                                    foreach (var addr in addresses)
+                                    {
+                                        var userContAdd = new ucPlayerAddress();
+                                        tempList = AddressList;
+                                        tempList[lastKey] = "ucPlayerAddress" + lastKey.ToString().Replace('-', '_');
+                                        AddressList = tempList;
+                                        userContAdd = (ucPlayerAddress)LoadControl("~/Player Enrollment/ucPlayerAddress.ascx");
+                                        ((HiddenField)userContAdd.FindControl("hdnCounter")).Value = AddressList.Count.ToString();
+                                        userContAdd.ID = AddressList[lastKey];
+                                        userContAdd.BindData(false, addr.PropertyId, isEditMode);
+                                        userContAdd.BindAddress(addr);
+                                        pnlAddress.Controls.AddAt(index, userContAdd);
+                                        BindAddressCalendar(userContAdd);
+                                        userContAdd.ShowDelete(lastKey);
+                                        tempIds = AddressIds;
+                                        tempIds.Add(lastKey, addr.ID);
+                                        addressPropertyIDList.Add(lastKey, addr.PropertyId);
+                                        AddressIds = tempIds;
+                                        index++;
+                                        lastKey = Guid.NewGuid();
+                                    }
+                                    AddressPropertyIDList = addressPropertyIDList;
+                                    if (addresses.Count == 0)
+                                        btnAdd_Click(btnAddress, null);
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        lblAddress.Visible = false;
+                        rbAddress.Visible = false;
+                    }
+                    #endregion
+
+                    #region  ""       Telephone       ""
+
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    pnlTelephoneCard.Visible = pnlTelephone.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Telephone").IsNotVisible;
+                    Label lblTelephone = (Label)ucGlobalPreference.FindControl("lblTelephone");
+                    RadioButton rbTelephone = (RadioButton)ucGlobalPreference.FindControl("rbTelephone");
+                    if (pnlTelephone.Visible)
+                    {
+                        lblTelephone.Visible = true;
+                        rbTelephone.Visible = true;
+                        if (TelephoneList.Any())
+                        {
+                            Enumerable.Range(1, pnlTelephone.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlTelephone.Controls.RemoveAt(x));
+                            TelephoneList.Clear();
+                            TelephoneIds.Clear();
+                            var phoneTypeIds = new Dictionary<Guid, long>();
+                            List<PlayerPhone> telephones = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
+                            foreach (var telephone in telephones)
+                            {
+                                tempList = TelephoneList;
+                                tempList[lastKey] = "ucPlayerTelephone" + lastKey.ToString().Replace('-', '_');
+                                TelephoneList = tempList;
+                                var userCont = (ucPlayerTelephone)LoadControl("~/Player Enrollment/ucPlayerTelephone.ascx");
+                                userCont.ID = TelephoneList[lastKey];
+                                userCont.BindData(telephone.PropertyId);
+                                userCont.BindTelephone(telephone);
+                                pnlTelephone.Controls.AddAt(index, userCont);
+                                tempIds = TelephoneIds;
+                                tempIds.Add(lastKey, telephone.ID);
+                                phoneTypeIds.Add(lastKey, telephone.PropertyId);
+                                TelephoneIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+                            }
+                            PhoneTypeIDList = phoneTypeIds;
+                            if (telephones.Count == 0)
+                                btnAdd_Click(btnTelephone, null);
+                        }
+                    }
+                    else
+                    {
+                        lblTelephone.Visible = false;
+                        rbTelephone.Visible = false;
+                    }
+                    #endregion
+
+                    #region ""      Email       ""
+                    index = 1;
+                    pnlEmailCard.Visible = pnlEmail.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Email address").IsNotVisible;
+                    Label lblEmail = (Label)ucGlobalPreference.FindControl("lblEmail");
+                    RadioButton rbEmail = (RadioButton)ucGlobalPreference.FindControl("rbEmail");
+
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    if (pnlEmail.Visible)
+                    {
+                        lblEmail.Visible = true;
+                        rbEmail.Visible = true;
+                        if (EmailList.Any())
+                        {
+                            Enumerable.Range(1, pnlEmail.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlEmail.Controls.RemoveAt(x));
+                            EmailList.Clear();
+                            EmailIds.Clear();
+                            var emailTypeIds = new Dictionary<Guid, long>();
+                            List<PlayerEmail> emails = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
+                            foreach (var email in emails)
+                            {
+                                tempList = EmailList;
+                                tempList[lastKey] = "ucPlayerEmail" + lastKey.ToString().Replace('-', '_');
+                                EmailList = tempList;
+                                var userCont = (ucPlayerEmail)LoadControl("~/Player Enrollment/ucPlayerEmail.ascx");
+                                userCont.ID = EmailList[lastKey];
+                                userCont.BindData(email.PropertyId);
+                                userCont.BindEmail(email);
+                                pnlEmail.Controls.AddAt(index, userCont);
+                                tempIds = EmailIds;
+                                tempIds.Add(lastKey, email.ID);
+                                emailTypeIds.Add(lastKey, email.PropertyId);
+                                EmailIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+                            }
+                            EmailTypeIDList = emailTypeIds;
+                            if (emails.Count == 0)
+                                btnAdd_Click(btnEmail, null);
+                        }
+                    }
+                    else
+                    {
+                        lblEmail.Visible = false;
+                        rbEmail.Visible = false;
+                    }
+
+                    #endregion
+
+                    #region ""      Social      ""
+                    index = 1;
+                    pnlSocialCard.Visible = pnlSocial.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Social Network").IsNotVisible;
+                    Label lblSocial = (Label)ucGlobalPreference.FindControl("lblSocial");
+                    RadioButton rbSocial = (RadioButton)ucGlobalPreference.FindControl("rbSocial");
+                    List<ContactSocial> socials = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
+
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    if (pnlSocial.Visible)
+                    {
+                        lblSocial.Visible = true;
+                        rbSocial.Visible = true;
+                        if (SocialList.Any())
+                        {
+                            Enumerable.Range(1, pnlSocial.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlSocial.Controls.RemoveAt(x));
+                            SocialList.Clear();
+                            SocialIds.Clear();
+                            foreach (var social in socials)
+                            {
+                                tempList = SocialList;
+                                tempList[lastKey] = "ucPlayerSocial" + lastKey.ToString().Replace('-', '_');
+                                SocialList = tempList;
+                                var userCont = (ucPlayerSocial)LoadControl("~/Player Enrollment/ucPlayerSocial.ascx");
+                                userCont.ID = SocialList[lastKey];
+                                userCont.BindData(false);
+                                userCont.BindSocialPlayer(social);
+                                pnlSocial.Controls.AddAt(index, userCont);
+                                tempIds = SocialIds;
+                                tempIds.Add(lastKey, social.PlayerSocialID);
+                                SocialIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+
+                            }
+                            if (socials.Count == 0)
+                                btnAdd_Click(btnSocial, null);
+                        }
+                    }
+                    else
+                    {
+                        lblSocial.Visible = false;
+                        rbSocial.Visible = false;
+                    }
+
+                    #endregion
+
+                    #region ""      SMS     ""
+                    index = 1;
+                    pnlSMSCard.Visible = pnlSMS.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "SMS").IsNotVisible;
+                    Label lblSMS = (Label)ucGlobalPreference.FindControl("lblSMS");
+                    RadioButton rbSMS = (RadioButton)ucGlobalPreference.FindControl("rbSMS");
+                    List<ContactSMS> messages = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
+                    index = 1;
+                    lastKey = Guid.NewGuid();
+                    if (pnlSMS.Visible)
+                    {
+                        lblSMS.Visible = true;
+                        rbSMS.Visible = true;
+                        if (SmsList.Any())
+                        {
+                            Enumerable.Range(1, pnlSMS.Controls.Count - 1)
+                                .ToList()
+                                .ForEach(x => pnlSMS.Controls.RemoveAt(x));
+                            SmsList.Clear();
+                            SmsIds.Clear();
+                            foreach (var sms in messages)
+                            {
+                                tempList = SmsList;
+                                tempList[lastKey] = "ucPlayerSMS" + lastKey.ToString().Replace('-', '_');
+                                SmsList = tempList;
+                                var userCont = (ucPlayerSMS)LoadControl("~/Player Enrollment/ucPlayerSMS.ascx");
+                                userCont.ID = SmsList[lastKey];
+                                userCont.BindData(false);
+                                userCont.BindSMSPlayer(sms);
+                                pnlSMS.Controls.AddAt(index, userCont);
+                                tempIds = SmsIds;
+                                tempIds.Add(lastKey, sms.PlayerSMSID);
+                                SmsIds = tempIds;
+                                userCont.ShowDelete(lastKey);
+                                index++;
+                                lastKey = Guid.NewGuid();
+                            }
+                            if (messages.Count == 0)
+                                btnAdd_Click(btnSMS, null);
+                        }
+                    }
+                    else
+                    {
+                        lblSMS.Visible = false;
+                        rbSMS.Visible = false;
+                    }
+
+                    #endregion
+
+                    #region ""      PIN     ""
+                    if (Request.QueryString["Mode"] != "Edit")
+                    {
+                        pnlPIN.Visible = _objGroupPermission.PINADD;
+                        pnlPIN.Visible = pnlPIN.Visible && !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "PIN").IsNotVisible;
+                        divPin.Visible = pnlPIN.Visible;
+                        if (ucPlayerPin != null)
+                        {
+                            ucPlayerPin.BindData();
+                        }
+                    }
+                    else
+                    {
+                        pnlPIN.Visible = false;
+                        divPin.Visible = pnlPIN.Visible;
+                    }
+                    #endregion
+
+                    #region ""      Global Preference     ""
+                    pnlGlobalPreference.Visible = OtherCriterias.EnableContactPreference;
+                    #endregion
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("InitializeControls", ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        /// <summary>
         /// Deletes the controls.
         /// </summary>
         /// <param name="controlName">Name of the control.</param>
@@ -3996,12 +4751,12 @@ namespace HA.HALo.WebApp
             try
             {
                 Guid controlId = new Guid(control);
+                var isPreferred = false;
                 switch (controlName)
                 {
                     case "Identification":
                         if (id != 0)
                         {
-
                             EnrollmentDAL.DeleteIdentification(new PlayerIdentification
                             {
                                 ID = id,
@@ -4026,38 +4781,44 @@ namespace HA.HALo.WebApp
                     case "Address":
                         List<PlayerAddress> lstObjPlayerInfo = new List<PlayerAddress>();
                         PlayerAddress lstObjPlayerInfo1 = new PlayerAddress();
-                        lstObjPlayerInfo = EnrollmentDAL.GetAddress(PlayerId, null);
+                        lstObjPlayerInfo = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
                         if (id != 0)
                             lstObjPlayerInfo1 = lstObjPlayerInfo.FirstOrDefault(x => x.ID == id);
-                        if (lstObjPlayerInfo1.TempAddressEndDateTime == DateTime.MinValue && lstObjPlayerInfo1.TempAddressStartDateTime == DateTime.MinValue)
-                            lstObjPlayerInfo1.IsTempAddress = false;
-                        else
-                            lstObjPlayerInfo1.IsTempAddress = true;
                         lstObjPlayerInfo = lstObjPlayerInfo.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue).ToList();
-                        if ((lstObjPlayerInfo.Count > 1 || (lstObjPlayerInfo1.IsTempAddress && lstObjPlayerInfo.Count == 1) || id == 0) && (!lstObjPlayerInfo1.Preferred.GetValueOrDefault() || lstObjPlayerInfo1.Preferred == null))
+                        if (id != 0 && lstObjPlayerInfo1 != null)
                         {
-                            if (id != 0)
+                            isPreferred = lstObjPlayerInfo != null && lstObjPlayerInfo.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
+                            lstObjPlayerInfo1.IsTempAddress = !(lstObjPlayerInfo1.TempAddressEndDateTime == DateTime.MinValue && lstObjPlayerInfo1.TempAddressStartDateTime == DateTime.MinValue);
+                            EnrollmentDAL.DeleteAddress(new PlayerAddress
                             {
-                                EnrollmentDAL.DeleteAddress(new PlayerAddress
+                                ID = id,
+                                PlayerId = PlayerId,
+                                Address1 = lstObjPlayerInfo1.Address1,
+                                Address2 = lstObjPlayerInfo1.Address2,
+                                City = lstObjPlayerInfo1.City,
+                                StateCodeID = lstObjPlayerInfo1.StateCodeID,
+                                ZipCode = lstObjPlayerInfo1.ZipCode,
+                                ZipPlusFour = lstObjPlayerInfo1.ZipPlusFour,
+                                CountryCodeID = lstObjPlayerInfo1.CountryCodeID,
+                                Active = false,
+                                AddressTypeID = lstObjPlayerInfo1.AddressTypeID,
+                                IsTempAddress = lstObjPlayerInfo1.IsTempAddress,
+                                sourcePropertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null,
+                                userId = _objSessionInfoPage.LoginName,
+                                authorizerID = null
+                            });
+
+                            if (isPreferred)
+                            {
+                                var newPreferredInfo = lstObjPlayerInfo.Where(x => x.ID != id)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
                                 {
-                                    ID = id,
-                                    PlayerId = PlayerId,
-                                    Address1 = lstObjPlayerInfo1.Address1,
-                                    Address2 = lstObjPlayerInfo1.Address2,
-                                    City = lstObjPlayerInfo1.City,
-                                    StateCodeID = lstObjPlayerInfo1.StateCodeID,
-                                    ZipCode = lstObjPlayerInfo1.ZipCode,
-                                    ZipPlusFour = lstObjPlayerInfo1.ZipPlusFour,
-                                    CountryCodeID = lstObjPlayerInfo1.CountryCodeID,
-                                    Active = false,
-                                    AddressTypeID = lstObjPlayerInfo1.AddressTypeID,
-                                    IsTempAddress = lstObjPlayerInfo1.IsTempAddress,
-                                    sourcePropertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null,
-                                    userId = _objSessionInfoPage.LoginName,
-                                    authorizerID = null
-                                });
-                                SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInformationMailDefault(newPreferredInfo);
+                                }
                             }
+                            SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
                             tempIds = AddressIds;
                             if (tempIds.Keys.Any(x => x.Equals(controlId)))
@@ -4066,41 +4827,16 @@ namespace HA.HALo.WebApp
                             tempList = AddressList;
                             tempList.Remove(controlId);
                             AddressList = tempList;
-
                         }
-                        else
-                        {
-                            string errorMessages = "";
-                            if (lstObjPlayerInfo1.Preferred == true)
-                                errorMessages = ",Address cannot be deleted without an existing Preferred address.";
-                            else
-                                errorMessages = ",Address cannot be deleted without an existing non temp address.";
-                            #region ""      Show Validation PopUp       ""
-
-                            ResetPopupPanel();
-                            pnlCancelNotify.Visible = lblMissingMessage.Visible = dlMessingField.Visible = btnOk.Visible = true;
-                            if (errorMessages.Length > 1)
-                                errorMessages = errorMessages.Substring(1, errorMessages.Length - 1);
-                            dlMessingField.DataSource = errorMessages.Split(',').ToList();
-                            dlMessingField.DataBind();
-                            lblMissingMessage.Text = ENROLLMENTERROR;
-
-                            wdwNotification.Header.CaptionText = NOTIFICATION;
-                            btnEnrollOnly.Focus();
-                            wdwNotification.InitialLocation = DialogWindowPosition.Centered;
-                            wdwNotification.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
-
-
-                            #endregion
-                            //System.Web.UI.ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "AlertBox", "alert('Address cannot be deleted without an existing non temp address. ');", true);
-                        }
-                        InitializeControls();
+                        DeleteRefreshContactInfoControls();
                         if (AddressList.Count == 0)
                             btnAdd_Click(btnAddress, null);
                         break;
                     case "Email":
+                        List<PlayerEmail> lstPlayerEmailCI = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
                         if (id != 0)
                         {
+                            isPreferred = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
                             EnrollmentDAL.DeleteEmail(new PlayerEmail
                             {
                                 ID = id,
@@ -4110,22 +4846,36 @@ namespace HA.HALo.WebApp
                                 authorizerID = null
 
                             });
+
+                            if (isPreferred && lstPlayerEmailCI.Any(x => x.ID == id))
+                            {
+                                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != id && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
+                                }
+                            }
+
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
+                            tempIds = EmailIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            EmailIds = tempIds;
+                            tempList = EmailList;
+                            tempList.Remove(controlId);
+                            EmailList = tempList;
                         }
-                        tempIds = EmailIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        EmailIds = tempIds;
-                        tempList = EmailList;
-                        tempList.Remove(controlId);
-                        EmailList = tempList;
-                        InitializeControls();
+                        DeleteRefreshContactInfoControls();
                         if (EmailList.Count == 0)
                             btnAdd_Click(btnEmail, null);
                         break;
                     case "Telephone":
+                        List<PlayerPhone> lstPlayerPhoneCI = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
                         if (id != 0)
                         {
+                            isPreferred = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
                             EnrollmentDAL.DeletePhone(new PlayerPhone
                             {
                                 ID = id,
@@ -4134,48 +4884,86 @@ namespace HA.HALo.WebApp
                                 userId = _objSessionInfoPage.LoginName,
                                 authorizerID = null
                             });
+
+                            if (isPreferred && lstPlayerPhoneCI.Any(x => x.ID == id))
+                            {
+                                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != id && !x.BadPhone && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdatePlayerPhone(newPreferredInfo);
+                                }
+                            }
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
+                            tempIds = TelephoneIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            TelephoneIds = tempIds;
+                            tempList = TelephoneList;
+                            tempList.Remove(controlId);
+                            TelephoneList = tempList;
                         }
-                        tempIds = TelephoneIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        TelephoneIds = tempIds;
-                        tempList = TelephoneList;
-                        tempList.Remove(controlId);
-                        TelephoneList = tempList;
-                        InitializeControls();
+
+                        DeleteRefreshContactInfoControls();
                         if (TelephoneList.Count == 0)
                             btnAdd_Click(btnTelephone, null);
                         break;
                     case "Social":
+                        List<ContactSocial> listPlayerSocial = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
                         if (id != 0)
                         {
+                            isPreferred = listPlayerSocial != null && listPlayerSocial.Any(x => x.PlayerSocialID == id && x.Status == true && x.Preferred == true);
                             EnrollmentDAL.DeleteSocial(new ContactSocial { PlayerSocialID = id, Status = false });
+
+                            if (isPreferred && listPlayerSocial.Any(x => x.PlayerSocialID == id))
+                            {
+                                var newPreferredInfo = listPlayerSocial.Where(x => x.PlayerSocialID != id && !x.BadSocial && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
+                                }
+                            }
+                            tempIds = SocialIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            SocialIds = tempIds;
+                            tempList = SocialList;
+                            tempList.Remove(controlId);
+                            SocialList = tempList;
                         }
-                        tempIds = SocialIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        SocialIds = tempIds;
-                        tempList = SocialList;
-                        tempList.Remove(controlId);
-                        SocialList = tempList;
-                        InitializeControls();
+                        DeleteRefreshContactInfoControls();
                         if (SocialList.Count == 0)
                             btnAdd_Click(btnSocial, null);
                         break;
                     case "SMS":
+                        List<ContactSMS> lstPlayerSMSCI = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
                         if (id != 0)
                         {
+                            isPreferred = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id && x.Status == true && x.Preferred == true);
                             EnrollmentDAL.DeleteSms(new ContactSMS { PlayerSMSID = id, Status = false });
+
+                            if (isPreferred && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id))
+                            {
+                                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != id && !x.BadSMS && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                                if (newPreferredInfo != null)
+                                {
+                                    newPreferredInfo.Preferred = true;
+                                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                                    UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
+                                }
+                            }
+                            tempIds = SmsIds;
+                            if (tempIds.Keys.Any(x => x.Equals(controlId)))
+                                tempIds.Remove(controlId);
+                            SmsIds = tempIds;
+                            tempList = SmsList;
+                            tempList.Remove(controlId);
+                            SmsList = tempList;
                         }
-                        tempIds = SmsIds;
-                        if (tempIds.Keys.Any(x => x.Equals(controlId)))
-                            tempIds.Remove(controlId);
-                        SmsIds = tempIds;
-                        tempList = SmsList;
-                        tempList.Remove(controlId);
-                        SmsList = tempList;
-                        InitializeControls();
+                        DeleteRefreshContactInfoControls();
                         if (SmsList.Count == 0)
                             btnAdd_Click(btnSMS, null);
                         break;
@@ -4279,8 +5067,7 @@ namespace HA.HALo.WebApp
         {
             string message = string.Empty;
             string ssn = txtSSN.Text == ssnMaskedValue ? string.Empty : txtSSN.Text;
-            string SSNPattern = @"^(\d{3}\-?\d{2}\-?\d{4})$";
-            Regex regex = new Regex(SSNPattern);
+            txtSSN.ToolTip = string.Empty;
 
             txtSSN.CssClass = txtSSN.CssClass.Replace("ValidationError", "");
 
@@ -4290,10 +5077,11 @@ namespace HA.HALo.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
+                            txtSSN.ToolTip = Localize(SSN_FORMAT_MSG);
                         }
                     }
                     else
@@ -4310,17 +5098,18 @@ namespace HA.HALo.WebApp
                 {
                     if (!string.IsNullOrEmpty(ssn))
                     {
-                        if (!regex.IsMatch(ssn))
+                        if (!FormatUtility.IsSSNFormatValid(ssn))
                         {
                             message = ",Social Security #";
                             txtSSN.CssClass += " ValidationError";
+                            txtSSN.ToolTip = Localize(SSN_FORMAT_MSG);
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateSSN", ENROLLNEWPLAYER, ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return message;
         }
@@ -4386,7 +5175,7 @@ namespace HA.HALo.WebApp
         void PrindCard(int count)
         {
             string script = string.Empty;
-            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString);
+            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString);
             hidplayer.Value = Convert.ToString(Session[STRUNIVID]);
             hdnPlayer.Value = Convert.ToString(PlayerId);
 
@@ -4426,8 +5215,8 @@ namespace HA.HALo.WebApp
 
             try
             {
-                DataSet ds = EnrollmentDAL.GetScanDataByKey(key);
-                if (ds != null && ds.Tables[0].Rows.Count > 0)
+                DataSet ds = EnrollmentDAL.GetScanDataByKey(key, PropIdForScan);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                 {
                     DataRow drow = ds.Tables[0].Rows[0];
 
@@ -4445,6 +5234,7 @@ namespace HA.HALo.WebApp
                     scanData.AppendFormat("{0}|{1};", "DTYPE", drow["IDType"]);
                     scanData.AppendFormat("{0}|{1};", "SEX", drow["Gender"]);
                     scanData.AppendFormat("{0}|{1};", "STATUS", drow["Status"]);
+                    scanData.AppendFormat("{0}|{1};", "CT", drow["Country"]);//TODO
                 }
             }
             catch (Exception ex)
@@ -4536,7 +5326,7 @@ namespace HA.HALo.WebApp
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }
@@ -4567,8 +5357,8 @@ namespace HA.HALo.WebApp
                                     else
                                     {
                                         var SelectedValueRandom = (from r in rowCol
-                                                         where r.Field<Int64>(GlobalConstants.ACCOUNT_TYPE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
-                                                         select r).FirstOrDefault();
+                                                                   where r.Field<Int64>(GlobalConstants.ACCOUNT_TYPE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
+                                                                   select r).FirstOrDefault();
                                         if (SelectedValueRandom != null)
                                         {
                                             ddlEnrolType.SelectedValue = dBUtil.Parse<Int64>(SelectedValueRandom[GlobalConstants.ID]).ToString();
@@ -4591,23 +5381,38 @@ namespace HA.HALo.WebApp
         }
 
 
-        public void CheckDuplicateCriteria(string prefferedCity = null, string preferredStateCodeId = null, string sender = null)
+        public void CheckDuplicateCriteria(bool isIdentification = false, string prefferedCity = null, string preferredStateCodeId = null, string sender = null)
         {
             if (OtherCriterias.EnableDuplicateCheck
                 && !Request.QueryString.AllKeys.Contains(MODE)
                 && hdnCurrentElement.Value != "ctl00_ContentPlaceHolder1_btnEnrollOnly"
                 && hdnCurrentElement.Value != "ctl00_ContentPlaceHolder1_btnEnrollPrint")
             {
-                LoggingManager.WriteInfo("Duplicate criteria check is enabled.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("Duplicate criteria check is enabled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                 bool isDupeCheckDone = Session["IsDupeCheckDone"] != null && Session["IsDupeCheckDone"].ToString() == "True";
                 var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
-                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
                 var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList().OrderByDescending(i => i.Prefered.Checked).ToList();
                 PlayerInfo playerIden = playerIdentity.GetPlayerIdentiy();
                 PlayerAddress playerAdd = address.Count > 0 ? address.FirstOrDefault().GetAddress() : new PlayerAddress();
                 string add = playerAdd.Address1;
                 string firstName = playerIden.FIRSTNAME;
                 string lastName = playerIden.LASTNAME;
+
+                string identificationTypeId = string.Empty;
+                string idNumber = string.Empty;
+                bool isPrimaryChecked = false;
+                string hexValue = string.Empty;
+
+                //Product Backlog Item 574088: Enrollment Duplicate Criteria - Add Identification
+                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().FirstOrDefault();
+                PlayerIdentification identification = identifications.GetIdentification();
+                identificationTypeId = identification.IdentificationTypeId.ToString();
+                idNumber = identification.IDNumber;
+                isPrimaryChecked = identification.Primary;
+
+                string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                hexValue = EncryptionUtil.Encrypt(idNumber, encryptionKey);
+
                 DateTime? birthDate = null;
                 if (playerIden.DATEOFBIRTH != DateTime.MinValue)
                 {
@@ -4620,24 +5425,45 @@ namespace HA.HALo.WebApp
                 if (Convert.ToString(playerAdd.StateCodeID) != NEGONE)
                     state = string.IsNullOrEmpty(preferredStateCodeId) ? Convert.ToString(playerAdd.StateCodeID) : preferredStateCodeId;
 
-                if(sender == "Preferred")
+                #region Check all duplicate creteria first
+
+                if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
+                     || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
+                     || (DuplicateCriterias.IsGender && gender.Contains("Select"))
+                     || (DuplicateCriterias.IsBirthday && birthDate == null)
+                     || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName
+                        && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity
+                        && !DuplicateCriterias.IsIdentification)
+                     || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
+                     || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state))
+                     || (DuplicateCriterias.IsIdentification && string.IsNullOrEmpty(idNumber)))
+                {
+                    LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    return;
+                }
+
+                #endregion
+
+                if (sender == "Preferred")
                 {
                     if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
-           || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
-           || (DuplicateCriterias.IsGender && gender.Contains("Select"))
-           || (DuplicateCriterias.IsBirthday && birthDate == null)
-           || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity)
-           || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
-           || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state)))
+                       || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
+                       || (DuplicateCriterias.IsGender && gender.Contains("Select"))
+                       || (DuplicateCriterias.IsBirthday && birthDate == null)
+                       || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity && !DuplicateCriterias.IsIdentification)
+                       || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
+                       || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state))
+                       || (DuplicateCriterias.IsIdentification && string.IsNullOrEmpty(idNumber)))
                     {
-                        LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                        LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                         return;
                     }
                 }
-                if (!isDupeCheckDone || rescanButtonClicked.Value == "True")
+
+                if ((!isDupeCheckDone || rescanButtonClicked.Value == "True") && !isIdentification)
                 {
-                    LoggingManager.WriteInfo("Duplicate criteria check since it has not been  done.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add);
+                    LoggingManager.WriteInfo("Duplicate criteria check since it has not been  done.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
                 }
 
                 if (isDupeCheckDone && (DuplicateCriterias.IsFirstName && Session["FirstNameInput"] != null && firstName != null && Session["FirstNameInput"].ToString().Trim() != firstName.Trim() ||
@@ -4645,17 +5471,41 @@ namespace HA.HALo.WebApp
                         DuplicateCriterias.IsGender && Session["GenderInput"] != null && gender != null && Session["GenderInput"].ToString().Trim() != gender.Trim() ||
                         DuplicateCriterias.IsCity && Session["CityInput"] != null && city != null && Session["CityInput"].ToString().Trim() != city.Trim() ||
                         DuplicateCriterias.IsState && Session["StateInput"] != null && state != null && Session["StateInput"].ToString().Trim() != state.Trim() ||
-                        DuplicateCriterias.IsBirthday && Session["BirthdayInput"] != null && Session["BirthdayInput"].ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty)
+                        DuplicateCriterias.IsBirthday && Session["BirthdayInput"] != null && Session["BirthdayInput"].ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty) ||
+                        DuplicateCriterias.IsIdentification && Session["IdentificationId"] != null && !string.IsNullOrEmpty(hexValue.ToString()) && Session["IdentificationId"].ToString().Trim() != hexValue.ToString().Trim()
                          ))
                 {
-                    LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add);
+                    LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
+                }
+
+                //Check when identification type changed
+                if (isIdentification && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityTypeCheck", StringComparison.InvariantCulture))
+                {
+                    LoggingManager.WriteInfo("Duplicate criteria checking for Type identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
+                }
+                //check when Identification ID changed
+                else if (isIdentification && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityCheck", StringComparison.InvariantCulture))
+                {
+                    //duplicate popup close via cross(X)
+                    if (Session["IdentificationId"] != null
+                        && !string.IsNullOrEmpty(hexValue.ToString())
+                        && Session["IdentificationId"].ToString().Trim() == hexValue.ToString().Trim())
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        LoggingManager.WriteInfo("Duplicate criteria checking for identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                        DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
+                    }
                 }
             }
         }
 
 
-        public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add)
+        public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add, string typeId, string identificationId)
         {
 
             EnrollmentManager objEnrollmentManager = new EnrollmentManager();
@@ -4666,14 +5516,16 @@ namespace HA.HALo.WebApp
             Session["GenderInput"] = gender;
             Session["CityInput"] = city;
             Session["StateInput"] = state;
-            DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add);
+            Session["IdentificationId"] = identificationId;
+            Session["IdentificationTypeId"] = typeId;
+            DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add, typeId, identificationId);
 
             //Add Account Status Column to Duplicate Account Dataset.
             dsDuplicateAccount = AddAccountStatusColumn(dsDuplicateAccount);
 
             if (dsDuplicateAccount != null && dsDuplicateAccount.Tables.Count > 0 && dsDuplicateAccount.Tables[0].Rows.Count > 0)
             {
-                LoggingManager.WriteInfo("Duplicate accounts found.","DoDuplicateCheck", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("Duplicate accounts found.", "DoDuplicateCheck", ENROLLNEWPLAYER);
                 ResetPopupPanel();
                 pnlDuplicate.Visible = true;
                 Session["DuplicateAccountData"] = null;
@@ -4684,7 +5536,7 @@ namespace HA.HALo.WebApp
             }
             else
             {
-                LoggingManager.WriteInfo("No Duplicate accounts found.","DoDuplicateCheck", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("No Duplicate accounts found.", "DoDuplicateCheck", ENROLLNEWPLAYER);
             }
         }
 
@@ -4692,9 +5544,11 @@ namespace HA.HALo.WebApp
 
         protected void hdnLinkButton_Click(object sender, EventArgs e)
         {
-            LoggingManager.WriteInfo("Entered to check the duplicate criteria.","hdnLinkButton_Click", ENROLLNEWPLAYER);
+            LoggingManager.WriteInfo("Entered to check the duplicate criteria.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
             CheckDuplicateCriteria();
-            LoggingManager.WriteInfo("Duplicate criteria check finished.","hdnLinkButton_Click", ENROLLNEWPLAYER);
+            LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
         }
+
     }
 }
+

@@ -6,10 +6,10 @@ using System.Data;
 using System.Data.Common;
 using BUSINESS.DAL;
 using Entity;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class PlayerTransactionLogManager
     {

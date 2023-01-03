@@ -1,5 +1,5 @@
 using BUSINESS.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ namespace BUSINESS.DAL
     public class PlayerAccessLogDAL
     {
         #region Variables, Properties & Objects
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         #endregion
 
         /// <summary>
@@ -23,7 +23,8 @@ namespace BUSINESS.DAL
         /// <param name="eventPrizeCriterias"></param>
         public static void InsertPlayerAccessLog(string userName, long userProperty, string universalPlayerID)
         {
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_L_PlayerAccessLog_Insert");

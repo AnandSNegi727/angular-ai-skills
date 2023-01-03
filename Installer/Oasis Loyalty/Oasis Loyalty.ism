@@ -298,6 +298,7 @@
 		<row><td>CHKBOX_TC</td><td>1</td></row>
 		<row><td>ISCHECKFORPRODUCTUPDATES</td><td>1</td></row>
 		<row><td>ISSHOWMSILOG</td><td>1</td></row>
+		<row><td>IS_ELASTICSEARCH</td><td>1</td></row>
 		<row><td>LAUNCHPROGRAM</td><td>1</td></row>
 		<row><td>LAUNCHREADME</td><td>1</td></row>
 		<row><td>SKIPCERTI</td><td>1</td></row>
@@ -481,6 +482,25 @@
 		<row><td>CertificateInstall</td><td>lblPassword</td><td>Text</td><td>21</td><td>169</td><td>55</td><td>16</td><td>65539</td><td>NewProperty4</td><td>##NEW_STRING5##</td><td>txtCertiPath</td><td/><td/><td/><td/><td/></row>
 		<row><td>CertificateInstall</td><td>txtCertiPath</td><td>Text</td><td>21</td><td>140</td><td>234</td><td>19</td><td>65539</td><td>CERTIPFXFILEPATH</td><td>##NEW_STRING4##</td><td>RadioButtonGroup1</td><td/><td/><td/><td/><td/></row>
 		<row><td>CertificateInstall</td><td>txtPassword</td><td>Edit</td><td>82</td><td>166</td><td>118</td><td>16</td><td>2097159</td><td>CERTIFICATEPASSWORD</td><td/><td>Next</td><td>##NEW_STRING6##</td><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Edit</td><td>154</td><td>93</td><td>211</td><td>22</td><td>3</td><td>LOGSTASH_HOSTNAME</td><td>##NEW_STRING110##</td><td>LogStashPortField</td><td>##NEW_STRING109##</td><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Edit</td><td>154</td><td>139</td><td>211</td><td>22</td><td>19</td><td>LOGSTASH_PORT</td><td>##NEW_STRING114##</td><td>Text5</td><td>##NEW_STRING113##</td><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Text7</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text1</td><td>Text</td><td>21</td><td>10</td><td>292</td><td>14</td><td>65539</td><td>NewProperty42</td><td>##NEW_STRING103##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text2</td><td>Text</td><td>23</td><td>24</td><td>292</td><td>17</td><td>65539</td><td>NewProperty43</td><td>##NEW_STRING104##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Text</td><td>157</td><td>120</td><td>121</td><td>17</td><td>65539</td><td>NewProperty46</td><td>##NEW_STRING111##</td><td>TxtFileBeatPresent</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Text</td><td>19</td><td>191</td><td>306</td><td>14</td><td>65538</td><td>NewProperty48</td><td>##NEW_STRING115##</td><td>chkElasticSearch</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text8</td><td>Text</td><td>20</td><td>205</td><td>343</td><td>13</td><td>65539</td><td>NewProperty49</td><td>##NEW_STRING116##</td><td>TxtLogStashHostname</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Text</td><td>154</td><td>69</td><td>139</td><td>16</td><td>65539</td><td>NewProperty44</td><td>##NEW_STRING107##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Text</td><td>19</td><td>95</td><td>121</td><td>16</td><td>65539</td><td>NewProperty45</td><td>##NEW_STRING108##</td><td>TxtLogStashServerPort</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Text</td><td>19</td><td>141</td><td>100</td><td>18</td><td>65539</td><td>NewProperty47</td><td>##NEW_STRING112##</td><td>Cancel</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>chkElasticSearch</td><td>CheckBox</td><td>19</td><td>66</td><td>104</td><td>16</td><td>3</td><td>IS_ELASTICSEARCH</td><td>##NEW_STRING105##</td><td>EdtLogStashHostname</td><td>##NEW_STRING106##</td><td/><td/><td/><td/></row>
 		<row><td>CustomSetup</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CustomSetup</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary1</td></row>
 		<row><td>CustomSetup</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
@@ -752,6 +772,17 @@
 		<row><td>ReadyToRemove</td><td>DlgText2</td><td>Text</td><td>21</td><td>102</td><td>330</td><td>24</td><td>3</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS__IsVerifyRemoveAllDlg_RemoveProgram##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>8388611</td><td/><td>##IDS__IsVerifyRemoveAllDlg_Remove##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>SelectTransport</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgDesc</td><td>Text</td><td>23</td><td>55</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgTitle</td><td>Text</td><td>14</td><td>15</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>SelectTransport</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>26</td><td>81</td><td>302</td><td>109</td><td>16777219</td><td>TRANSPORT</td><td/><td>Next</td><td/><td/><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_BACK##</td><td>Finish</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>CheckShowMsiLog</td><td>CheckBox</td><td>151</td><td>172</td><td>10</td><td>9</td><td>2</td><td>ISSHOWMSILOG</td><td/><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
@@ -867,18 +898,18 @@
 		<row><td>SplashBitmap</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SplashBitmap</td><td>Image</td><td>Bitmap</td><td>13</td><td>12</td><td>349</td><td>211</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary5</td></row>
 		<row><td>SplashBitmap</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Edit1</td><td>Edit</td><td>136</td><td>115</td><td>181</td><td>19</td><td>7</td><td>TEXT_WEBSITE_NAME</td><td/><td>Next</td><td>##NEW_STRING78##</td><td/><td/><td/><td/></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Edit1</td><td>Edit</td><td>136</td><td>115</td><td>181</td><td>19</td><td>7</td><td>TEXT_WEBSITE_NAME</td><td/><td>Cancel</td><td>##NEW_STRING78##</td><td/><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>8</td><td>61</td><td>355</td><td>100</td><td>16777219</td><td>EXISTING_WEBSITE</td><td/><td>cmbWebsiteList</td><td/><td/><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Text1</td><td>Text</td><td>18</td><td>11</td><td>292</td><td>25</td><td>65539</td><td>NewProperty51</td><td>##NEW_STRING119##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Text2</td><td>Text</td><td>18</td><td>27</td><td>292</td><td>25</td><td>65539</td><td>NewProperty52</td><td>##NEW_STRING120##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>WebsiteConfigurationSettings</td><td>cmbWebsiteList</td><td>ComboBox</td><td>136</td><td>73</td><td>182</td><td>50</td><td>196611</td><td>IIS_WEBSITE_LIST</td><td/><td>Edit1</td><td>##NEW_STRING77##</td><td/><td/><td/><td/></row>
 	</table>
 
@@ -888,8 +919,8 @@
 		<col key="yes" def="s50">Action</col>
 		<col key="yes" def="s255">Condition</col>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Disable</td><td>IS_HTTP_PORT_DISABLED="True"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>IS_HTTP_PORT_DISABLED="False"</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>IS_CERTI_VALID="False"</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPPort</td><td>Enable</td><td>TRANSPORT=1 OR IS_HTTP_PORT_DISABLED="False"</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Disable</td><td>TRANSPORT=1 OR IS_CERTI_VALID="False"</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>HTTPS</td><td>Enable</td><td>IS_CERTI_VALID="True"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Disable</td><td>SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH="&lt;Path to certificate file&gt;"</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>Enable</td><td>SKIPCERTI=1 OR CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;" OR CERTIFICATE_OPTION=1</td></row>
@@ -905,6 +936,20 @@
 		<row><td>CertificateInstall</td><td>txtCertiPath</td><td>Enable</td><td>CERTIFICATE_OPTION=2  AND SKIPCERTI&lt;&gt;1</td></row>
 		<row><td>CertificateInstall</td><td>txtPassword</td><td>Hide</td><td>SKIPCERTI=1 OR CERTIPFXFILEPATH="&lt;Path to certificate file&gt;" OR CERTIFICATE_OPTION=1</td></row>
 		<row><td>CertificateInstall</td><td>txtPassword</td><td>Show</td><td>(SKIPCERTI&lt;&gt;1 And CERTIPFXFILEPATH&lt;&gt;"&lt;Path to certificate file&gt;") AND CERTIFICATE_OPTION=2</td></row>
+		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>CustomSetup</td><td>ChangeFolder</td><td>Hide</td><td>Installed</td></row>
 		<row><td>CustomSetup</td><td>Details</td><td>Hide</td><td>Installed</td></row>
 		<row><td>CustomSetup</td><td>InstallLabel</td><td>Hide</td><td>Installed</td></row>
@@ -1043,7 +1088,8 @@
 		<row><td>AppPoolConfigurationSettings</td><td>Next</td><td>DoAction</td><td>VerifyUserCredential</td><td>1</td><td>1</td></row>
 		<row><td>AppPoolConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>DatabaseConfigurationSettings</td><td>IS_USERNAME_VALID="True"</td><td>3</td></row>
 		<row><td>AppPoolConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>HaltInstallUserPassword</td><td>IS_USERNAME_VALID="False"</td><td>2</td></row>
-		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>CertificateInstall</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>CertificateInstall</td><td>TRANSPORT=2</td><td>1</td></row>
+		<row><td>ApplicationConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>TRANSPORT=1</td><td>2</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ConfigureDestinationDirectory</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfigurationSettings</td><td>Next</td><td>DoAction</td><td>NullValueCheckHostName</td><td>1</td><td>3</td></row>
@@ -1053,17 +1099,21 @@
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
-		<row><td>CertificateInstall</td><td>Back</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>1</td><td>1</td></row>
+		<row><td>CertificateInstall</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>CertificateInstall</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>DoAction</td><td>GetWebsiteList2</td><td>1</td><td>3</td></row>
 		<row><td>CertificateInstall</td><td>Next</td><td>DoAction</td><td>ValidateCertificateEntry</td><td>1</td><td>1</td></row>
-		<row><td>CertificateInstall</td><td>Next</td><td>NewDialog</td><td>ApplicationConfigurationSettings</td><td>1</td><td>2</td></row>
+		<row><td>CertificateInstall</td><td>Next</td><td>NewDialog</td><td>ApplicationConfigurationSettings</td><td>IS_CERTI_VALID="True"</td><td>2</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>DoAction</td><td>FileBrowse</td><td>1 </td><td>4</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>[CERTIPASS]</td><td>[CERTIPASS]</td><td>1 </td><td>5</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>[CERTIPFXFILEPATH]</td><td>[IS_BROWSE_FILEBROWSED]</td><td>1</td><td>6</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>[IS_BROWSE_FILEBROWSED]</td><td>&lt;Path to certificate file&gt;</td><td>1</td><td>3</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>[IS_BROWSE_FILEEXT]</td><td>*.cer;*.pfx;*.p7b;*.p12</td><td>1</td><td>2</td></row>
 		<row><td>CertificateInstall</td><td>browseButton</td><td>[IS_BROWSE_FILETYPE]</td><td>Certificates (*.cer;*.pfx;*.p7b;*.p12)</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>DoAction</td><td>ValidateLogStashRequiredFields</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>IS_ELASTICSEARCH &lt;&gt; "1" OR (IS_ELASTICSEARCH = "1" AND LOGSTASH_PORT &lt;&gt; "" AND LOGSTASH_HOSTNAME &lt;&gt; "" AND LOGSTASH_HOSTNAME &lt;&gt; "**hostname**")</td><td>2</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>MaintenanceType</td><td>Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>SetupType</td><td>NOT Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
@@ -1096,7 +1146,7 @@
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
 		<row><td>DestinationFolder</td><td>Next</td><td>DoAction</td><td>CreateCerticateList</td><td>1</td><td>2</td></row>
 		<row><td>DestinationFolder</td><td>Next</td><td>DoAction</td><td>GetWebsiteList2</td><td>1</td><td>1</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>1</td><td>3</td></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>3</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -1177,6 +1227,10 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType1]</td><td>Uninstalling</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType2]</td><td>uninstalled</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
+		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>WebsiteConfigurationSettings</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>ApplicationConfigurationSettings</td><td>TRANSPORT=1</td><td>2</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>CertificateInstall</td><td>IS_WEBSITE_NAME_VALID = "True" AND TRANSPORT=2</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
@@ -1213,14 +1267,14 @@
 		<row><td>SetupType</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>_IsSetupTypeMin &lt;&gt; "Custom"</td><td>1</td></row>
 		<row><td>SplashBitmap</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
 		<row><td>SplashBitmap</td><td>Next</td><td>NewDialog</td><td>InstallWelcome</td><td>1</td><td>1</td></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Back</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>FetchWebsiteCertificate</td><td>IS_CERT_PRESENT = "True"</td><td>3</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>GetExistingCertificate</td><td>1</td><td>5</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetExistingCertificateHash</td><td>IS_CERT_PRESENT = "True"</td><td>4</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>SetWebSiteName</td><td>IS_WEBSITE_NAME_VALID = "True"</td><td>2</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>DoAction</td><td>ValidateWebSiteName</td><td>1</td><td>1</td></row>
-		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>CertificateInstall</td><td>IS_WEBSITE_NAME_VALID = "True"	</td><td>6</td></row>
+		<row><td>WebsiteConfigurationSettings</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>6</td></row>
 		<row><td>WebsiteConfigurationSettings</td><td>cmbWebsiteList</td><td>ActionData</td><td>InstallWelcome</td><td> </td><td>1</td></row>
 	</table>
 
@@ -1241,6 +1295,17 @@
 		<col def="S0">Target</col>
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
+		<row><td>CheckFileBeatInstalled</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+If objFSO.FileExists("C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml") Then
+	Session.Property("FILEBEATALREADYINSTALLED") = "True"
+else
+	Session.Property("FILEBEATALREADYINSTALLED") = "False"
+End If	
+</td><td/><td/></row>
+		<row><td>CheckLogTypeExist</td><td>1</td><td>SetLogTypeOnUninstall3.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>CheckPreReq</td><td>38</td><td/><td>Err.Clear
 On Error Resume Next
 Session.Property("KBINSTALLED")="TRUE"
@@ -1494,6 +1559,16 @@ End If
 
 'End registering certificate with ip and port for ssl
 set objShell = nothing</td><td/><td/></row>
+		<row><td>CopyFileBeatymlfile</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+Set objShell = CreateObject("Wscript.shell")
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+src = Session.Property("SUPPORTDIR")&amp;"\filebeat.yml"
+target = "C:\ProgramData\Elastic\Beats\filebeat\"
+command = "Xcopy """&amp;src&amp;""" """&amp;target&amp;""" /y"
+objShell.run command, 0, True</td><td/><td/></row>
 		<row><td>CorrectINSTALLDIR</td><td>38</td><td/><td>Err.clear
 On error resume next
 
@@ -1519,6 +1594,8 @@ objShell.run "powershell -file """ &amp; FileName &amp; """ """ &amp; Session.Pr
 
 
 </td><td/><td/></row>
+		<row><td>EnableExistingLogType</td><td>1</td><td>GetLogStashHostName7.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.GetHostNameForLogStash(...)</td><td/><td/></row>
+		<row><td>EnableLogType</td><td>1</td><td>EnableExistingLogType8.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTags(...)</td><td/><td/></row>
 		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C  %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]"</td><td/><td/></row>
 		<row><td>FetchWebsiteCertificate</td><td>162</td><td>System64Folder</td><td>cmd /c netsh.exe http show sslcert ipport=0.0.0.0:[IIS_SECURE_PORT]&gt; [SUPPORTDIR]\output.txt</td><td/><td/></row>
 		<row><td>FileBrowse</td><td>65</td><td>NewBinary19</td><td>FileBrowse</td><td/><td/></row>
@@ -1601,6 +1678,8 @@ if Session.Property("CERT_EXIST") = "True"  Then
 	Session.Property("EXISTING_CERTIFICATE_LIST") = UCase(Session.Property("SUBJECTNAME")) &amp; ":" &amp; UCase(Session.Property("CERTHASH"))
 End If
 </td><td/><td/></row>
+		<row><td>GetLogStashHostName</td><td>1</td><td>GetLogStashHostName.clr</td><td/><td/><td/></row>
+		<row><td>GetProductListforEnabled</td><td>1</td><td>GetLogStashHostName4.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.GetHostNameForLogStash(...)</td><td/><td/></row>
 		<row><td>GetWebsiteList</td><td>38</td><td/><td>'Script Purpose : Get All the websites in IIS
 
 Err.Clear
@@ -1896,6 +1975,19 @@ Function GetOsBits()
       GetOsBits = "32"
    End If
 End Function</td><td/><td/></row>
+		<row><td>InstallFileBeats</td><td>38</td><td/><td>Err.Clear
+On error resume next
+
+set oshell = CreateObject("WScript.Shell")
+strCommand = "cmd /c msiexec" &amp; " /i " &amp; Chr(34) &amp; Session.Property("SUPPORTDIR") &amp; "\filebeat-7.9.3-windows-x86_64.msi" &amp; Chr(34) &amp; " /Passive" &amp; " /quiet"
+
+oshell.Run strCommand
+set oshell = nothing
+
+Dim dteWait
+dteWait = DateAdd("s", 30, Now())
+Do Until (Now() &gt; dteWait)
+Loop</td><td/><td/></row>
 		<row><td>InstallURLRewriteModule</td><td>38</td><td/><td>On Error Resume Next
 	 set oshell = CreateObject("WScript.Shell")
 	 strCommand = "msiexec.exe /i " &amp; chr(34)&amp;Session.Property("SUPPORTDIR")&amp;"\rewrite_amd64.msi"&amp;chr(34)&amp;" /qn" 
@@ -1965,6 +2057,10 @@ CheckIfInstalled=False
 End Function
 
 </td><td/><td/></row>
+		<row><td>MandatoryCertificateSelection</td><td>38</td><td/><td>Err.Clear
+On error resume next
+
+if </td><td/><td/></row>
 		<row><td>ModifyConnectionString</td><td>38</td><td/><td>'Script Purpose : Modify appsettings.json for connection string 
 
 Err.Clear
@@ -2002,6 +2098,7 @@ else
 end if
                                 
 strUpdatedText=Replace(strText,"Data Source=**DBSERVER**;Initial Catalog=**DBNAME**;User ID=**DBUSER**;Password=**DBPASSWORD**",connectionString)
+strUpdatedText=Replace(strUpdatedText,"**APPVERSION**",Session.Property("ProductVersion"))
 
 
 If Session.Property("IS_CERTI_VALID") = "True" Then
@@ -2113,6 +2210,7 @@ commandToSetRapidFailProtection = "%windir%\system32\inetsrv\appcmd.exe set conf
 commandToSetStartMode = "%windir%\system32\inetsrv\appcmd.exe set config -section:system.applicationHost/applicationPools /[name='"&amp;appPoolName&amp;"'].StartMode:AlwaysRunning"
 
 oshell.Run commandToSetStartMode, 0, True	</td><td/><td/></row>
+		<row><td>SetLogTypeOnUninstall</td><td>1</td><td>GetLogStashHostName2.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.GetHostNameForLogStash(...)</td><td/><td/></row>
 		<row><td>SetWebSiteName</td><td>38</td><td/><td>'Script Purpose : Set website name
 
 Err.Clear
@@ -2167,6 +2265,35 @@ End If
 
 </td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
+		<row><td>SplitHostname</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+strLogstashHostname = Session.Property("LOGSTASHHOSTNAME")
+strLogstashHostname=Replace(strLogstashHostname,"""","")
+
+Hostname = trim(split(strLogstashHostname, ":")(0))	
+Port = trim(split(strLogstashHostname, ":")(1))
+
+Session.Property("EXISTING_LOGSTASH_HOSTNAME") = Hostname
+Session.Property("EXISTING_LOGSTASH_PORT") = Port
+
+Session.Property("LOGSTASH_HOSTNAME") = Hostname
+Session.Property("LOGSTASH_PORT") = Port
+
+</td><td/><td/></row>
+		<row><td>StartFileBeatService</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+Set objShell = CreateObject("Wscript.shell")
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+
+If objFSO.FileExists("C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml") Then
+	command = "sc stop filebeat"
+	objShell.run command, 0, True
+End If	
+
+command1 = "sc start filebeat"
+objShell.run command1, 0, True</td><td/><td/></row>
 		<row><td>StopProcess</td><td>38</td><td/><td>on error resume next
 Dim objWMIService, objProcess, colProcess
 Dim strComputer, strProcessKill 
@@ -2238,11 +2365,28 @@ Else
 	END IF
 	
 End If</td><td>0</td><td/></row>
+		<row><td>UpdateFileBeatsYml</td><td>38</td><td/><td>Err.Clear
+On error resume next
+
+ymlFile = Session.Property("SUPPORTDIR") &amp; "\filebeat.yml"
+
+IF Session.Property("LOGSTASH_HOSTNAME") &lt;&gt; "**hostname**" then
+
+	Set objFSO = CreateObject("Scripting.FileSystemObject")
+	yml = objFSO.OpenTextFile(ymlFile).ReadAll
+	yml = Replace(yml, "@@LogstashHostname@@",""&amp;Session.Property("LOGSTASH_HOSTNAME")&amp;"")
+	yml = Replace(yml, "@@LogstashPort@@",""&amp;Session.Property("LOGSTASH_PORT")&amp;"")
+	objFSO.OpenTextFile(ymlFile, 2).Write(yml)
+	
+end if
+
+</td><td/><td/></row>
 		<row><td>UpdateProductNameForInstance</td><td>38</td><td/><td>Session.Property("ProductName") = Session.Property("IIS_APPLICATION_NAME")</td><td/><td/></row>
 		<row><td>ValidateCertificateEntry</td><td>38</td><td/><td>Err.clear
 On error resume next
 
 IsValid = True
+
 
 APPLICATION_NAME = Session.Property("APPLICATION_NAME")
 
@@ -2251,12 +2395,12 @@ If Session.Property("SKIPCERTI") &lt;&gt; "1" Then
 		certificate = Split(Session.Property("EXISTING_CERTIFICATE_LIST"), ":")
 		resString = certificate(1)  
 		If Len(resString) = 0 Then
-			'displayMessage = "Please select existing certificate or Browse to install the certificate."                            
+			displayMessage = "Please select existing certificate or Browse to install the certificate."                            
 			IsValid = False
 		End If
 	Else
 		If Session.Property("CERTIPFXFILEPATH") = "&lt;Path to certificate file&gt;" Then
-			'displayMessage = "Please select existing certificate or Browse to install the certificate."                            
+			displayMessage = "Please select existing certificate or Browse to install the certificate."                            
 			IsValid = False
 		End If
 	End If
@@ -2266,7 +2410,7 @@ If IsValid = True Then
 	Session.Property("IS_CERTI_VALID") = "True"             
 Else
 	Session.Property("IS_CERTI_VALID") = "False"  
-    'MsgBox displayMessage, 16 , APPLICATION_NAME
+    MsgBox displayMessage, 16 , APPLICATION_NAME
 End If  
 
 If Session.Property("IS_CERTI_VALID") = "False" Then
@@ -2428,6 +2572,13 @@ Else
 		Session.Property("IIS_APPLICATION_NAME") = Session.Property("IIS_ORGNL_WEB_APPLICATION_NAME")
 	End If    
 End If	</td><td/><td/></row>
+		<row><td>ValidateLogStashRequiredFields</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+If Session.Property("IS_ELASTICSEARCH") = "1" AND (Session.Property("LOGSTASH_PORT") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "**hostname**") Then
+	MsgBox "Logstash server Hostname and Port are mandatory when Elasticsearch is enabled.", 16, "Error"
+End If
+</td><td>0</td><td>Validate LogStash Required Fields</td></row>
 		<row><td>ValidateWebSiteName</td><td>38</td><td/><td>'Script Purpose : Validate Website Name
 
 Err.Clear
@@ -2661,6 +2812,7 @@ end function</td><td/><td/></row>
 		<row><td>ApplicationConfigurationSettings</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING2##</td><td>Text5</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>CancelSetup</td><td>50</td><td>50</td><td>260</td><td>85</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>No</td><td>No</td><td>No</td><td>Cancel</td><td/><td>0</td><td/></row>
 		<row><td>CertificateInstall</td><td>50</td><td>50</td><td>374</td><td>268</td><td>3</td><td>##ID_STRING1##</td><td>CheckBox1</td><td>CheckBox1</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING39##</td><td>Text7</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>CustomSetup</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Tree</td><td>Next</td><td>Cancel</td><td>Custom Selection</td><td/><td>0</td><td/></row>
 		<row><td>CustomSetupTips</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Custom Setup Tips</td><td/><td>0</td><td/></row>
 		<row><td>CustomerInformation</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>NameEdit</td><td>Next</td><td>Cancel</td><td>Identification</td><td/><td>0</td><td/></row>
@@ -2682,6 +2834,7 @@ end function</td><td/><td/></row>
 		<row><td>PatchWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS__IsPatchDlg_PatchWizard##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Patch Panel</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToInstall</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Ready to Install</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToRemove</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>RemoveNow</td><td>RemoveNow</td><td>Cancel</td><td>Verify Remove</td><td/><td>0</td><td/></row>
+		<row><td>SelectTransport</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING40##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteError</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Finish</td><td>Finish</td><td>Finish</td><td>Fatal Error</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteSuccess</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Exit</td><td/><td>0</td><td/></row>
 		<row><td>SetupError</td><td>50</td><td>50</td><td>270</td><td>110</td><td>65543</td><td>##IDS__IsErrorDlg_InstallerInfo##</td><td>ErrorText</td><td>O</td><td>C</td><td>Error</td><td/><td>0</td><td/></row>
@@ -3555,6 +3708,49 @@ end function</td><td/><td/></row>
 		<col key="yes" def="s72">Action_</col>
 		<col key="yes" def="s72">Name</col>
 		<col def="S0">Value</col>
+		<row><td>CheckLogTypeExist</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>CheckLogTypeExist</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>CheckLogTypeExist</td><td>Method</td><td>IsLog_TypeExists</td></row>
+		<row><td>CheckLogTypeExist</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>CheckLogTypeExist</td><td>Param2</td><td>OasisLoyaltyWebApp</td></row>
+		<row><td>CheckLogTypeExist</td><td>Return</td><td>IS_LOGTYPE_EXIST</td></row>
+		<row><td>CheckLogTypeExist</td><td>Type</td><td>0</td></row>
+		<row><td>EnableExistingLogType</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>EnableExistingLogType</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>EnableExistingLogType</td><td>Method</td><td>UpdateYAMLFileTags</td></row>
+		<row><td>EnableExistingLogType</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>EnableExistingLogType</td><td>Param2</td><td>[GET_PRODUCT_LIST]</td></row>
+		<row><td>EnableExistingLogType</td><td>Param3</td><td>True</td></row>
+		<row><td>EnableExistingLogType</td><td>Return</td><td>-</td></row>
+		<row><td>EnableExistingLogType</td><td>Type</td><td>0</td></row>
+		<row><td>EnableLogType</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>EnableLogType</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>EnableLogType</td><td>Method</td><td>UpdateYAMLFileTag</td></row>
+		<row><td>EnableLogType</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>EnableLogType</td><td>Param2</td><td>OasisLoyaltyWebApp</td></row>
+		<row><td>EnableLogType</td><td>Param3</td><td>True</td></row>
+		<row><td>EnableLogType</td><td>Return</td><td>-</td></row>
+		<row><td>EnableLogType</td><td>Type</td><td>0</td></row>
+		<row><td>GetLogStashHostName</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>GetLogStashHostName</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>GetLogStashHostName</td><td>Method</td><td>GetHostNameForLogStash</td></row>
+		<row><td>GetLogStashHostName</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>GetLogStashHostName</td><td>Return</td><td>LOGSTASHHOSTNAME</td></row>
+		<row><td>GetLogStashHostName</td><td>Type</td><td>0</td></row>
+		<row><td>GetProductListforEnabled</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>GetProductListforEnabled</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>GetProductListforEnabled</td><td>Method</td><td>GetProductsListEnabledForLogging</td></row>
+		<row><td>GetProductListforEnabled</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>GetProductListforEnabled</td><td>Return</td><td>GET_PRODUCT_LIST</td></row>
+		<row><td>GetProductListforEnabled</td><td>Type</td><td>0</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Method</td><td>UpdateYAMLFileTag</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Param2</td><td>OasisLoyaltyWebApp</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Param3</td><td>False</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Return</td><td>-</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Type</td><td>0</td></row>
 	</table>
 
 	<table name="ISComCatalogAttribute">
@@ -4031,7 +4227,9 @@ end function</td><td/><td/></row>
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
 		<row><td>PATH_TO_BIN_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\UniversalGateway\Source\HA.HALo.Gateway.S2SMessageServiceBinding\bin</td><td/><td>2</td></row>
 		<row><td>PATH_TO_DESKTOP_FILES</td><td>C:\Users\dayamaa\Desktop</td><td/><td>2</td></row>
-		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\UI\WebApp\Publish</td><td/><td>2</td></row>
+		<row><td>PATH_TO_FILEBEATYAMLPAR_FILES</td><td>&lt;ISProjectFolder&gt;Support\FileBeatYAMLParser</td><td/><td>2</td></row>
+		<row><td>PATH_TO_FILEBEAT_YAML</td><td>&lt;ISProjectFolder&gt;..\..\Filebeat\ExtendedBuckets\Installer\Support\Filebeat</td><td/><td>2</td></row>
+		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\src\ATI.Loyalty.WebApp\Publish</td><td/><td>2</td></row>
 		<row><td>PATH_TO_PUMA_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\UI\WebApp\PUMA</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
@@ -4332,6 +4530,9 @@ end function</td><td/><td/></row>
 		<col def="S50">Language</col>
 		<col def="I2">Splash</col>
 		<col def="S0">Path</col>
+		<row><td>SetupFile1</td><td>FileBeatYAMLParser.dll</td><td/><td>0</td><td>0</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>SetupFile2</td><td>filebeat.yml</td><td/><td>0</td><td>0</td><td>&lt;PATH_TO_FILEBEAT_YAML&gt;\filebeat.yml</td></row>
+		<row><td>SetupFile3</td><td>filebeat-7.9.3-windows-x86_64.msi</td><td/><td>0</td><td>0</td><td>&lt;ProgramFilesFolder&gt;\InstallShield\2014 SAB\SetupPrerequisites\WindowsServer2012R2\filebeat-7.9.3-windows-x86_64.msi</td></row>
 		<row><td>SetupFile4</td><td>ListCertificate.ps1</td><td/><td>0</td><td>0</td><td>&lt;ISProjectFolder&gt;\Support\ListCertificate.ps1</td></row>
 	</table>
 
@@ -4341,7 +4542,6 @@ end function</td><td/><td/></row>
 		<col def="I2">Order</col>
 		<col def="I2">ISSetupLocation</col>
 		<col def="S255">ISReleaseFlags</col>
-		<row><td>_A29164E5_9728_4DAB_ADC6_FD9E3F03414B_</td><td>Microsoft .NET Framework 4.5 Web .prq</td><td/><td/><td/></row>
 	</table>
 
 	<table name="ISStorages">
@@ -4505,9 +4705,9 @@ end function</td><td/><td/></row>
 		<row><td>IDS_COMPLUS_PROGRESSTEXT_COST</td><td>1033</td><td>Costing COM+ application: [1]</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_COMPLUS_PROGRESSTEXT_INSTALL</td><td>1033</td><td>Installing COM+ application: [1]</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_COMPLUS_PROGRESSTEXT_UNINSTALL</td><td>1033</td><td>Uninstalling COM+ application: [1]</td><td>0</td><td/><td>-1910336943</td></row>
-		<row><td>IDS_DIALOG_TEXT2_DESCRIPTION</td><td>1033</td><td>Please select an existing Website or Create a new Website.</td><td>0</td><td/><td>-660282193</td></row>
+		<row><td>IDS_DIALOG_TEXT2_DESCRIPTION</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>1688911154</td></row>
 		<row><td>IDS_DIALOG_TEXT_DESCRIPTION_EXTERIOR</td><td>1033</td><td>{&amp;TahomaBold10}Dialog Bold Title</td><td>0</td><td/><td>-1910336943</td></row>
-		<row><td>IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR</td><td>1033</td><td>{&amp;MSSansBold8}Website Configuration Settings</td><td>0</td><td/><td>1889852941</td></row>
+		<row><td>IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>1286250767</td></row>
 		<row><td>IDS_DIFX_AMD64</td><td>1033</td><td>[ProductName] requires an X64 processor. Click OK to exit the wizard.</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_DIFX_IA64</td><td>1033</td><td>[ProductName] requires an IA64 processor. Click OK to exit the wizard.</td><td>0</td><td/><td>-1910336943</td></row>
 		<row><td>IDS_DIFX_X86</td><td>1033</td><td>[ProductName] requires an X86 processor. Click OK to exit the wizard.</td><td>0</td><td/><td>-1910336943</td></row>
@@ -5489,7 +5689,9 @@ end function</td><td/><td/></row>
 		<row><td>ID_STRING36</td><td>1033</td><td>[IIS_WEBSITE_NAME]</td><td>0</td><td/><td>-1146491125</td></row>
 		<row><td>ID_STRING37</td><td>1033</td><td>Installing URL Rewrite..</td><td>0</td><td/><td>-752325071</td></row>
 		<row><td>ID_STRING38</td><td>1033</td><td>OASIS LOYALTY</td><td>0</td><td/><td>480887982</td></row>
+		<row><td>ID_STRING39</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>338346195</td></row>
 		<row><td>ID_STRING4</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>-970768148</td></row>
+		<row><td>ID_STRING40</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>1286213839</td></row>
 		<row><td>ID_STRING5</td><td>1033</td><td>www.aristocratgaming.com</td><td>0</td><td/><td>1495562548</td></row>
 		<row><td>ID_STRING6</td><td>1033</td><td>www.aristocratgaming.com</td><td>0</td><td/><td>1495566644</td></row>
 		<row><td>ID_STRING7</td><td>1033</td><td>www.aristocratgaming.com</td><td>0</td><td/><td>-970735028</td></row>
@@ -5501,8 +5703,26 @@ end function</td><td/><td/></row>
 		<row><td>NEW_STRING100</td><td>1033</td><td>(3) &lt;a href="[SETUPEXEDIR]"&gt;KB2999226&lt;/a&gt;</td><td>0</td><td/><td>-1641702034</td></row>
 		<row><td>NEW_STRING101</td><td>1033</td><td>(1) &lt;a href="[SETUPEXEDIR]"&gt;KB2919442&lt;/a&gt; (Optional)</td><td>0</td><td/><td>1487309325</td></row>
 		<row><td>NEW_STRING102</td><td>1033</td><td>{\TahomaBold8}Note: User should proceed with the next update if KB2919442 is not applicable.</td><td>0</td><td/><td>1487321422</td></row>
+		<row><td>NEW_STRING103</td><td>1033</td><td>{&amp;MSSansBold8}Configure Elasticsearch</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING104</td><td>1033</td><td>Enter details for Elasticsearch configuration</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING105</td><td>1033</td><td>Enable Elasticsearch</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING106</td><td>1033</td><td>Check to enable filebeat|</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING107</td><td>1033</td><td>Filebeat already present</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING108</td><td>1033</td><td>Logstash (ELK) Server Hostname</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING109</td><td>1033</td><td>Please enter hostname for Log Stash Server.|</td><td>0</td><td/><td>338307443</td></row>
 		<row><td>NEW_STRING11</td><td>1033</td><td/><td>0</td><td/><td>-970735508</td></row>
+		<row><td>NEW_STRING110</td><td>1033</td><td/><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING111</td><td>1033</td><td>FQDN is required</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING112</td><td>1033</td><td>Logstash (ELK) Server Port</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING113</td><td>1033</td><td>Please enter Port for Log Stash Server.|</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING114</td><td>1033</td><td/><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING115</td><td>1033</td><td>{&amp;TahomaBold8}Note: Hostname and port can be modified manually from filebeat.yml</td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING116</td><td>1033</td><td>{&amp;Tahoma8}Filebeat.yml path: C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml </td><td>0</td><td/><td>338307443</td></row>
+		<row><td>NEW_STRING117</td><td>1033</td><td>Http</td><td>0</td><td/><td>1688890674</td></row>
+		<row><td>NEW_STRING118</td><td>1033</td><td>Https</td><td>0</td><td/><td>1688898866</td></row>
+		<row><td>NEW_STRING119</td><td>1033</td><td>{&amp;MSSansBold8}Website Configuration Settings</td><td>0</td><td/><td>1823089779</td></row>
 		<row><td>NEW_STRING12</td><td>1033</td><td>WebSite</td><td>0</td><td/><td>-970735508</td></row>
+		<row><td>NEW_STRING120</td><td>1033</td><td>Please select an existing Website or Create a new Website.</td><td>0</td><td/><td>1823095923</td></row>
 		<row><td>NEW_STRING13</td><td>1033</td><td>WebApplication</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING14</td><td>1033</td><td>Host Name:</td><td>0</td><td/><td>-970735508</td></row>
 		<row><td>NEW_STRING15</td><td>1033</td><td>Application Name:</td><td>0</td><td/><td>-299651855</td></row>
@@ -5737,20 +5957,26 @@ end function</td><td/><td/></row>
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
 		<row><td>BindImage</td><td/><td>4300</td><td>BindImage</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
-		<row><td>ConfigureCertificate</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6606</td><td/><td/></row>
+		<row><td>CheckFileBeatInstalled</td><td>REMOVE="ALL"</td><td>1513</td><td/><td/></row>
+		<row><td>CheckLogTypeExist</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
+		<row><td>ConfigureCertificate</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6613</td><td/><td/></row>
 		<row><td>ConfigureDestinationDirectory</td><td>UILevel&lt;&gt;5 AND NOT REMOVE</td><td>1405</td><td/><td/></row>
-		<row><td>ConfigureHTTPS</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6607</td><td/><td/></row>
-		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
+		<row><td>ConfigureHTTPS</td><td>NOT REMOVE AND IS_CERTI_VALID="True"</td><td>6614</td><td/><td/></row>
+		<row><td>CopyFileBeatymlfile</td><td>IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>6605</td><td/><td/></row>
+		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6609</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
 		<row><td>CreateFolders</td><td/><td>3700</td><td>CreateFolders</td><td/></row>
 		<row><td>CreateShortcuts</td><td/><td>4500</td><td>CreateShortcuts</td><td/></row>
 		<row><td>DeleteServices</td><td>VersionNT</td><td>2000</td><td>DeleteServices</td><td/></row>
 		<row><td>DuplicateFiles</td><td/><td>4210</td><td>DuplicateFiles</td><td/></row>
-		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6609</td><td/><td/></row>
+		<row><td>EnableExistingLogType</td><td>NOT REMOVE</td><td>6606</td><td/><td/></row>
+		<row><td>EnableLogType</td><td>IS_ELASTICSEARCH=1</td><td>6607</td><td/><td/></row>
+		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6616</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
-		<row><td>ISIISCleanup</td><td/><td>6613</td><td/><td/></row>
+		<row><td>GetProductListforEnabled</td><td>NOT REMOVE</td><td>6603</td><td/><td/></row>
+		<row><td>ISIISCleanup</td><td/><td>6620</td><td/><td/></row>
 		<row><td>ISIISCosting</td><td/><td>1500</td><td/><td/></row>
 		<row><td>ISIISInstall</td><td>REMOVE&lt;&gt;"ALL"</td><td>4001</td><td/><td/></row>
 		<row><td>ISIISRollback</td><td/><td>3501</td><td/><td/></row>
@@ -5758,22 +5984,22 @@ end function</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
 		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
 		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td/><td>6602</td><td/><td/></row>
-		<row><td>ISSetupFilesCleanup</td><td/><td>6614</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td/><td>6610</td><td/><td/></row>
+		<row><td>ISSetupFilesCleanup</td><td/><td>6621</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
 		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
-		<row><td>InstallDotNetCore</td><td>NOT REMOVE</td><td>6605</td><td/><td/></row>
+		<row><td>InstallDotNetCore</td><td>NOT REMOVE</td><td>6612</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
 		<row><td>InstallODBC</td><td/><td>5400</td><td>InstallODBC</td><td/></row>
 		<row><td>InstallServices</td><td>VersionNT</td><td>5800</td><td>InstallServices</td><td/></row>
-		<row><td>InstallVCUpdate</td><td>NOT REMOVE</td><td>6604</td><td/><td/></row>
+		<row><td>InstallVCUpdate</td><td>NOT REMOVE</td><td>6611</td><td/><td/></row>
 		<row><td>InstallValidate</td><td/><td>1400</td><td>InstallValidate</td><td/></row>
 		<row><td>IsolateComponents</td><td/><td>950</td><td>IsolateComponents</td><td/></row>
 		<row><td>LaunchConditions</td><td>Not Installed</td><td>410</td><td>LaunchConditions</td><td/></row>
 		<row><td>MigrateFeatureStates</td><td/><td>1010</td><td>MigrateFeatureStates</td><td/></row>
-		<row><td>ModifyConnectionString</td><td>NOT REMOVE</td><td>6608</td><td/><td/></row>
+		<row><td>ModifyConnectionString</td><td>NOT REMOVE</td><td>6615</td><td/><td/></row>
 		<row><td>MoveFiles</td><td/><td>3800</td><td>MoveFiles</td><td/></row>
 		<row><td>MsiConfigureServices</td><td>VersionMsi &gt;= "5.00"</td><td>5850</td><td>MSI5 MsiConfigureServices</td><td/></row>
 		<row><td>MsiPublishAssemblies</td><td/><td>6250</td><td>MsiPublishAssemblies</td><td/></row>
@@ -5808,12 +6034,14 @@ end function</td><td/><td/></row>
 		<row><td>SelfUnregModules</td><td/><td>2200</td><td>SelfUnregModules</td><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td/><td>1100</td><td>SetARPINSTALLLOCATION</td><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>VersionNT = 400</td><td>970</td><td/><td/></row>
-		<row><td>SetIISProperty</td><td>NOT REMOVE</td><td>6612</td><td/><td/></row>
+		<row><td>SetIISProperty</td><td>NOT REMOVE</td><td>6619</td><td/><td/></row>
+		<row><td>SetLogTypeOnUninstall</td><td>REMOVE="ALL"</td><td>6601</td><td/><td/></row>
 		<row><td>SetODBCFolders</td><td/><td>1200</td><td>SetODBCFolders</td><td/></row>
+		<row><td>StartFileBeatService</td><td>(IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False") OR FILEBEATALREADYINSTALLED="True"</td><td>6608</td><td/><td/></row>
 		<row><td>StartServices</td><td>VersionNT</td><td>5900</td><td>StartServices</td><td/></row>
 		<row><td>StopProcess</td><td>1=1</td><td>1300</td><td/><td/></row>
 		<row><td>StopServices</td><td>VersionNT</td><td>1900</td><td>StopServices</td><td/></row>
-		<row><td>UninstallScript</td><td>REMOVE="ALL"</td><td>6610</td><td/><td/></row>
+		<row><td>UninstallScript</td><td>REMOVE="ALL"</td><td>6617</td><td/><td/></row>
 		<row><td>UnpublishComponents</td><td/><td>1700</td><td>UnpublishComponents</td><td/></row>
 		<row><td>UnpublishFeatures</td><td/><td>1800</td><td>UnpublishFeatures</td><td/></row>
 		<row><td>UnregisterClassInfo</td><td/><td>2700</td><td>UnregisterClassInfo</td><td/></row>
@@ -5823,9 +6051,10 @@ end function</td><td/><td/></row>
 		<row><td>UnregisterMIMEInfo</td><td/><td>3000</td><td>UnregisterMIMEInfo</td><td/></row>
 		<row><td>UnregisterProgIdInfo</td><td/><td>2900</td><td>UnregisterProgIdInfo</td><td/></row>
 		<row><td>UnregisterTypeLibraries</td><td/><td>2300</td><td>UnregisterTypeLibraries</td><td/></row>
+		<row><td>UpdateFileBeatsYml</td><td>NOT REMOVE</td><td>6604</td><td/><td/></row>
 		<row><td>UpdateProductNameForInstance</td><td>1=2</td><td>1525</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
-		<row><td>VerifyDBSettings</td><td>UILevel&lt;&gt;5 AND NOT REMOVE</td><td>6611</td><td/><td/></row>
+		<row><td>VerifyDBSettings</td><td>UILevel&lt;&gt;5 AND NOT REMOVE</td><td>6618</td><td/><td/></row>
 		<row><td>WriteEnvironmentStrings</td><td/><td>5200</td><td>WriteEnvironmentStrings</td><td/></row>
 		<row><td>WriteIniValues</td><td/><td>5100</td><td>WriteIniValues</td><td/></row>
 		<row><td>WriteRegistryValues</td><td/><td>5000</td><td>WriteRegistryValues</td><td/></row>
@@ -5878,15 +6107,18 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<col def="I4">ISAttributes</col>
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
+		<row><td>CheckFileBeatInstalled</td><td>NOT REMOVE</td><td>5</td><td/><td/></row>
 		<row><td>CheckPreReq</td><td>NOT REMOVE</td><td>200</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
 		<row><td>ExecuteAction</td><td/><td>1300</td><td>ExecuteAction</td><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td/><td>430</td><td>FindRelatedProducts</td><td/></row>
+		<row><td>GetLogStashHostName</td><td>FILEBEATALREADYINSTALLED="True"</td><td>102</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
 		<row><td>ISSetupFilesCleanup</td><td/><td>1301</td><td/><td/></row>
 		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
+		<row><td>InstallFileBeats</td><td>FILEBEATALREADYINSTALLED="False" AND IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>1255</td><td/><td/></row>
 		<row><td>InstallPreReq</td><td>not Installed AND KBINSTALLED="FALSE"</td><td>1207</td><td/><td/></row>
 		<row><td>InstallURLRewriteModule</td><td>NOT REMOVE~="All"</td><td>1270</td><td/><td/></row>
 		<row><td>InstallWelcome</td><td>Not Installed AND KBINSTALLED="TRUE"</td><td>1210</td><td>InstallWelcome</td><td/></row>
@@ -5904,6 +6136,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>SetupInterrupted</td><td/><td>-2</td><td>SetupInterrupted</td><td/></row>
 		<row><td>SetupProgress</td><td/><td>1240</td><td>SetupProgress</td><td/></row>
 		<row><td>SetupResume</td><td>Installed And (RESUME Or Preselected) And Not PATCH</td><td>1220</td><td>SetupResume</td><td/></row>
+		<row><td>SplitHostname</td><td>FILEBEATALREADYINSTALLED="True"</td><td>151</td><td/><td/></row>
 		<row><td>StopProcess</td><td>1=1</td><td>200</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
 		<row><td>setAllUsersProfile2K</td><td>VersionNT &gt;= 500</td><td>980</td><td/><td/></row>
@@ -6198,10 +6431,13 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>EVENT_LOG</td><td>0</td><td/></row>
 		<row><td>EVENT_SOURCE</td><td>0</td><td/></row>
 		<row><td>EXISTING_CERTIFICATE_LIST</td><td>0</td><td/></row>
+		<row><td>EXISTING_LOGSTASH_HOSTNAME</td><td/><td/></row>
+		<row><td>EXISTING_LOGSTASH_PORT</td><td/><td/></row>
 		<row><td>EXISTING_WEBSITE</td><td>1</td><td/></row>
 		<row><td>ErrorDialog</td><td>SetupError</td><td/></row>
 		<row><td>ExistingWebSite</td><td>1</td><td/></row>
 		<row><td>FINAL_APPLICATION_LINK</td><td/><td/></row>
+		<row><td>GET_PRODUCT_LIST</td><td/><td/></row>
 		<row><td>IIS_APPLICATION_NAME</td><td>OasisLoyalty</td><td/></row>
 		<row><td>IIS_APP_NAME</td><td>0</td><td/></row>
 		<row><td>IIS_APP_POOL_NAME</td><td>OasisLoyaltyAppPool</td><td/></row>
@@ -6238,8 +6474,10 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>IS_COMPLUS_PROGRESSTEXT_INSTALL</td><td>##IDS_COMPLUS_PROGRESSTEXT_INSTALL##</td><td/></row>
 		<row><td>IS_COMPLUS_PROGRESSTEXT_UNINSTALL</td><td>##IDS_COMPLUS_PROGRESSTEXT_UNINSTALL##</td><td/></row>
 		<row><td>IS_DB_VALID</td><td>"False"</td><td/></row>
+		<row><td>IS_ELASTICSEARCH</td><td/><td/></row>
 		<row><td>IS_HOSTNAME_VALID</td><td>"True"</td><td/></row>
 		<row><td>IS_HTTP_PORT_DISABLED</td><td>True</td><td/></row>
+		<row><td>IS_LOGTYPE_EXIST</td><td>True</td><td/></row>
 		<row><td>IS_PORT_VALID</td><td>"False"</td><td/></row>
 		<row><td>IS_PREVENT_DOWNGRADE_EXIT</td><td>##IDS_PREVENT_DOWNGRADE_EXIT##</td><td/></row>
 		<row><td>IS_PROGMSG_TEXTFILECHANGS_REPLACE</td><td>##IDS_PROGMSG_TEXTFILECHANGS_REPLACE##</td><td/></row>
@@ -6257,6 +6495,9 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>IS_WEBSITE_NAME_VALID</td><td>"False"</td><td/></row>
 		<row><td>InstallChoice</td><td>AR</td><td/></row>
 		<row><td>KBINSTALLED</td><td>FALSE</td><td/></row>
+		<row><td>LOGSTASHHOSTNAME</td><td/><td/></row>
+		<row><td>LOGSTASH_HOSTNAME</td><td>**hostname**</td><td/></row>
+		<row><td>LOGSTASH_PORT</td><td>5044</td><td/></row>
 		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
 		<row><td>NEW_WEBSITE</td><td>1</td><td/></row>
 		<row><td>NewProperty1</td><td>0</td><td/></row>
@@ -6295,7 +6536,18 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>NewProperty4</td><td>0</td><td/></row>
 		<row><td>NewProperty40</td><td>0</td><td/></row>
 		<row><td>NewProperty41</td><td>0</td><td/></row>
+		<row><td>NewProperty42</td><td>0</td><td/></row>
+		<row><td>NewProperty43</td><td>0</td><td/></row>
+		<row><td>NewProperty44</td><td>0</td><td/></row>
+		<row><td>NewProperty45</td><td>0</td><td/></row>
+		<row><td>NewProperty46</td><td>0</td><td/></row>
+		<row><td>NewProperty47</td><td>0</td><td/></row>
+		<row><td>NewProperty48</td><td>0</td><td/></row>
+		<row><td>NewProperty49</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
+		<row><td>NewProperty50</td><td>0</td><td/></row>
+		<row><td>NewProperty51</td><td>0</td><td/></row>
+		<row><td>NewProperty52</td><td>0</td><td/></row>
 		<row><td>NewProperty6</td><td>0</td><td/></row>
 		<row><td>NewProperty7</td><td>0</td><td/></row>
 		<row><td>NewProperty8</td><td>0</td><td/></row>
@@ -6343,9 +6595,10 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>SKIPCERTI</td><td/><td/></row>
 		<row><td>SQL_AUTH_PASSWORD</td><td/><td/></row>
 		<row><td>SQL_AUTH_USER_NAME</td><td/><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;CERTIFICATEPASSWORD;SKIPCERTI;IIS_PORT;IIS_SECURE_PORT;IIS_APP_POOL_NAME;IIS_APP_POOL_USERNAME;IIS_APP_POOL_PASSWORD;INSTALLDIR;IISROOTFOLDER;CERTIPFXFILEPATH;IIS_ORGNL_WEB_APPLICATION_NAME;DATA_SOURCE;INITIAL_CATALOG;DATABASE_SECURITY;IIS_WEBSITE_NAME;IIS_APPLICATION_NAME;IIS_HOST_NAME;IIS_WEBSITE_LIST;TEXT_WEBSITE_NAME;EXISTING_WEBSITE;IE_EXPLORER_PATH;CHKBOX_TC;ISSHOWMSILOG;CERTIFICATE_OPTION;EXISTING_CERTIFICATE_LIST;AUTHENTICATIONTYPE;SQL_AUTH_USER_NAME;SQL_AUTH_PASSWORD;IIS_VERSION;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TEXT_WEBSITE_NAME</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{4E6E5C1D-A886-4020-BC0F-8AEAFBB71082}</td><td/></row>
 		<row><td>WEBSITELIST</td><td/><td/></row>
 		<row><td>WEB_ADDRESS</td><td/><td/></row>
@@ -6385,6 +6638,8 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>EXISTING_WEBSITE</td><td>2</td><td>2</td><td>8</td><td>54</td><td>98</td><td>19</td><td>##NEW_STRING66##</td><td/><td>0</td></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>30</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING117##</td><td/><td>0</td></row>
+		<row><td>TRANSPORT</td><td>2</td><td>2</td><td>30</td><td>57</td><td>172</td><td>22</td><td>##NEW_STRING118##</td><td/><td>0</td></row>
 		<row><td>_IsSetupTypeMin</td><td>1</td><td>Typical</td><td>0</td><td>0</td><td>264</td><td>14</td><td>##IDS__IsSetupTypeMinDlg_Complete##</td><td/><td/></row>
 		<row><td>_IsSetupTypeMin</td><td>2</td><td>Custom</td><td>0</td><td>60</td><td>264</td><td>14</td><td>##IDS__IsSetupTypeMinDlg_Custom##</td><td/><td/></row>
 	</table>
@@ -6408,7 +6663,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<col def="S0">Value</col>
 		<col def="s72">Component_</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Registry1</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>ExecutableName</td><td>OasisLoyalty.Common.Utility.dll</td><td>ISRegistryComponent</td><td>0</td></row>
+		<row><td>Registry1</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>ExecutableName</td><td>ATI.Loyalty.Common.Utility.dll</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry2</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>Path</td><td>[INSTALLDIR]</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry3</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>WebApplicationName</td><td>[IIS_APPLICATION_NAME]</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry4</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>WebSiteName</td><td>[IIS_WEBSITE_NAME]</td><td>ISRegistryComponent</td><td>0</td></row>

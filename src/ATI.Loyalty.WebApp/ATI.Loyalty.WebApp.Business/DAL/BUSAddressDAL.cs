@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 
@@ -25,7 +25,8 @@ namespace BUSINESS.DAL
             Address address = default(Address);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAddress]");
                 db.AddInParameter(dbCommand, "@AddressID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -66,7 +67,8 @@ namespace BUSINESS.DAL
             long addressID = default(long);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertAddress]");
                 PopulateCommandParams(address, db, dbCommand);
                 addressID = db.ExecuteNonQuery(dbCommand);
@@ -89,7 +91,8 @@ namespace BUSINESS.DAL
             long addressID = default(long);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateAddress]");
                 PopulateCommandParams(address, db, dbCommand);
                 addressID = db.ExecuteNonQuery(dbCommand);

@@ -127,3 +127,16 @@
     border-radius: 2px;
     padding: 2px 10px;
 }
+
+.bdrClrTransparent td {
+    border-color: transparent;
+}
+
+.rowPadding td {
+    padding: 0.35rem;
+    padding-left: 0.75rem;
+}
+
+.rowHeaderPadding th {
+    padding: 0.45rem;
+}

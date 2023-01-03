@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardContactInformation.aspx.cs"
-    Inherits="HA.HALo.WebApp.DashBoardContactInformation" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.DashBoardContactInformation" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
@@ -39,7 +39,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
@@ -55,12 +55,13 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
 
         function PhonePerferredChange(self) {
+
             var wdg = $find("<%=wdgPhone.ClientID%>");
 
             for (i = 0; i < wdg.get_rows().get_length(); i++) {
@@ -71,7 +72,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
@@ -87,7 +88,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
@@ -104,7 +105,7 @@
 
                 // Get the radio button element itself
                 var radio = $(cellEl).find("input[type='radio']");
-                radio.attr("checked", false);
+                radio.prop('checked', false);
             }
             self.checked = true;
         }
@@ -145,21 +146,36 @@
                 $('#<%= btnDelete.ClientID%>').show();
                 $('#<%= btnDelete.ClientID%>').prop('disabled', false);
             }
+            var objEditCrPermission = $('#<%=hdnEditInfoPermission.ClientID %>').val();
+            var objIsCredit = $('#<%=hdnIsCredit.ClientID %>').val();
+            if (objIsCredit.toUpperCase() == "TRUE" && objEditCrPermission.toUpperCase() == "FALSE")
+            {
+                $('#<%= btnEdit.ClientID%>').prop('disabled', true);
+                $('#<%= btnDelete.ClientID%>').prop('disabled', true);
+            }
         }
 
         function Validate() {
             var objPermission = $('#<%=hdnEditContactPermission.ClientID %>').val();
-            var objEditCmsPermission = $('#<%=hdnEditCMSInfoPermission.ClientID %>').val();
+            var objEditCrPermission = $('#<%=hdnEditInfoPermission.ClientID %>').val();
             var objIsCredit = $('#<%=hdnIsCredit.ClientID %>').val();
             if (objPermission.toUpperCase() == "FALSE") {
                 $('#<%=btnEdit.ClientID%>').prop('disabled', true);
-            } else if (objIsCredit.toUpperCase() == "TRUE" && objEditCmsPermission.toUpperCase() == "FALSE") {
+                $('#<%=btnDelete.ClientID%>').prop('disabled', true);
+            } else if (objIsCredit.toUpperCase() == "TRUE" && objEditCrPermission.toUpperCase() == "FALSE") {
                 $('#<%= btnEdit.ClientID%>').prop('disabled', true);
+                $('#<%=btnDelete.ClientID%>').prop('disabled', true);
             } else
                 $('#<%= btnEdit.ClientID%>').prop('disabled', false);
+                $('#<%=btnDelete.ClientID%>').prop('disabled', false);
         }
 
         function DeleteConfirmation() {
+            var isPnlPhoneVisible = $('#<%= pnlPhone.ClientID%>').is(":visible");
+            var isPnlEmailVisible = $('#<%= pnlEmailAddress.ClientID%>').is(":visible");
+            if (isPnlPhoneVisible || isPnlEmailVisible) {
+                return true;
+            }
             if (!confirm('Are you sure you want to delete?'))
                 return false;
         }
@@ -168,10 +184,31 @@
             location.reload();
         }
 
+        function ValidateGridEditPermissions() {
+            var objPermission = $('#<%=hdnEditContactPermission.ClientID %>').val();
+            var isDisabled = objPermission.toUpperCase() == "FALSE" ? true : false;
+            $('#<%=wdgPhysicalAddress.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=WdgEmailAddress.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=wdgPhone.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=wdgSocial.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+            $('#<%=wdgSMS.ClientID %>').find("input:checkbox,input:radio").each(function () {
+                $(this).attr("disabled", isDisabled);
+            });
+        }
+
         $(document).ready(function () {
             $("body").on("click", ".close", function (e) {
                 LoadPlayerDashBoard();
             });
+            ValidateGridEditPermissions();
         });
 
 
@@ -189,9 +226,8 @@
 </asp:Content>
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hdnEditContactPermission" runat="server" />
-    <asp:HiddenField ID="hdnEditCMSInfoPermission" runat="server" />
+    <asp:HiddenField ID="hdnEditInfoPermission" runat="server" />
     <asp:HiddenField ID="hdnIsCredit" runat="server" />
-
     <div class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">

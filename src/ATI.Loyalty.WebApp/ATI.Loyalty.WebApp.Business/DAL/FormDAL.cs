@@ -4,27 +4,31 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
-using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class FormDAL
     {
        #region GetCompDetails
 
-        public static DataSet GetFormTemplate(long FormID)
+        public static DataSet GetFormTemplate(long? FormID=null)
         {
             DataSet dsFormTemplate = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);                
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Form_Get");
-                db.AddInParameter(dbCommand, "@FormId", DbType.Int64, FormID);
+                if (FormID.HasValue)
+                {
+                    db.AddInParameter(dbCommand, "@FormId", DbType.Int64, FormID.Value);
+                }
                 dsFormTemplate = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
@@ -79,7 +83,8 @@ namespace HA.HALo.WebApp.Business
         public static int InsertOverridingLog(string strIPAddress, string strComments, string strSupervisorLogin, string strLoginUserName, string strNewValue,
            string StrOriginalValue, long lnPlayerID, long lnPropertyID, OverRideType lnOverrideTypeId, string StrCreatedBy, long transactionID, long? reasonID, long? passwordUsed)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("UC_L_OverrideLog_Ins");
@@ -115,7 +120,8 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("LNG.USP_UC_X_ReasonCode_Get");
                 ds = db.ExecuteDataSet(dbCommand);
             }

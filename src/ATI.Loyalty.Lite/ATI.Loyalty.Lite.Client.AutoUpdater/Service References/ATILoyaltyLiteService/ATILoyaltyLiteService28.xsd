@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="ArrayOfPlayerCompTransaction">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerCompTransaction" nillable="true" type="tns:PlayerCompTransaction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerCompTransaction" nillable="true" type="tns:ArrayOfPlayerCompTransaction" />
+  <xs:complexType name="PlayerCompTransaction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PlayerTransaction">
+        <xs:sequence>
+          <xs:element name="_x003C_BalanceCompAmount_x003E_k__BackingField" type="xs:decimal" />
+          <xs:element name="_x003C_CompAmount_x003E_k__BackingField" type="xs:decimal" />
+          <xs:element name="_x003C_FormattedCompAmount_x003E_k__BackingField" nillable="true" type="xs:string" />
+          <xs:element name="_x003C_GamingDate_x003E_k__BackingField" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PlayerCompTransaction" nillable="true" type="tns:PlayerCompTransaction" />
+  <xs:complexType name="PlayerTransaction">
+    <xs:sequence>
+      <xs:element name="_x003C_Action_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ApprovedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Bucket_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DataPrecision_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_ExternalTransactionDate_x003E_k__BackingField" nillable="true" type="xs:dateTime" />
+      <xs:element name="_x003C_InterfaceName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsDefaultBucketView_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Outlet_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_PostedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Property_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Status_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/System" name="_x003C_TransactionDTO_x003E_k__BackingField" type="q1:DateTimeOffset" />
+      <xs:element name="_x003C_TransactionDateTime_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_TransactionID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_TransactionInitiatorStatusName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TransactionInitiator_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TransactionType_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Type_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_UserName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerTransaction" nillable="true" type="tns:PlayerTransaction" />
+  <xs:complexType name="ArrayOfPlayerCompTransactionDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerCompTransactionDetail" nillable="true" type="tns:PlayerCompTransactionDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerCompTransactionDetail" nillable="true" type="tns:ArrayOfPlayerCompTransactionDetail" />
+  <xs:complexType name="PlayerCompTransactionDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ApprovedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Comment" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompCount" type="xs:int" />
+      <xs:element minOccurs="0" name="CompItem" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompValue" nillable="true" type="xs:decimal" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="ExpirationDate" nillable="true" type="q2:DateTimeOffset" />
+      <xs:element minOccurs="0" name="ExternalIssuedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExternalRedeemedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExternalTransactionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExternalVoidedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IssuedAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="IssuedBy" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="IssuedDate" nillable="true" type="q3:DateTimeOffset" />
+      <xs:element minOccurs="0" name="Outlet" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OutletType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Property" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PropertyId" type="xs:long" />
+      <xs:element minOccurs="0" name="Reason" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RedeemedAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="RedeemedBy" nillable="true" type="xs:string" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="RedeemedDate" nillable="true" type="q4:DateTimeOffset" />
+      <xs:element minOccurs="0" name="TransactionStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VoidedBy" nillable="true" type="xs:string" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="VoidedDate" nillable="true" type="q5:DateTimeOffset" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerCompTransactionDetail" nillable="true" type="tns:PlayerCompTransactionDetail" />
+  <xs:complexType name="BalanceExpiration">
+    <xs:sequence>
+      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BucketViewIds" nillable="true" type="q6:ArrayOfshort" />
+      <xs:element minOccurs="0" name="DisplayName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InterFaceId" type="xs:short" />
+      <xs:element minOccurs="0" name="PlayerId" type="xs:long" />
+      <xs:element minOccurs="0" name="PropertyId" type="xs:long" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BalanceExpiration" nillable="true" type="tns:BalanceExpiration" />
+  <xs:complexType name="ArrayOfPlayerPromoTransactions">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerPromoTransactions" nillable="true" type="tns:PlayerPromoTransactions" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerPromoTransactions" nillable="true" type="tns:ArrayOfPlayerPromoTransactions" />
+  <xs:complexType name="PlayerPromoTransactions">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CurrencySymbol" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataPrecision" type="xs:short" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="ExpirationDTO" nillable="true" type="q7:DateTimeOffset" />
+      <xs:element minOccurs="0" name="ExpirationDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="InterfaceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MachineID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Originator" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Property" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PropertyGroupID" type="xs:int" />
+      <xs:element minOccurs="0" name="Source" nillable="true" type="xs:string" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="TransactionDTO" type="q8:DateTimeOffset" />
+      <xs:element minOccurs="0" name="TransactionDateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransactionID" type="xs:long" />
+      <xs:element minOccurs="0" name="TransactionTypeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerPromoTransactions" nillable="true" type="tns:PlayerPromoTransactions" />
+  <xs:complexType name="ArrayOfPlayerPromoTransactionDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerPromoTransactionDetail" nillable="true" type="tns:PlayerPromoTransactionDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerPromoTransactionDetail" nillable="true" type="tns:ArrayOfPlayerPromoTransactionDetail" />
+  <xs:complexType name="PlayerPromoTransactionDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CurrencySymbol" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataPrecision" type="xs:short" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="ExpirationDTO" nillable="true" type="q9:DateTimeOffset" />
+      <xs:element minOccurs="0" name="ExpirationDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Property" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PropertyGroupID" type="xs:int" />
+      <xs:element minOccurs="0" name="Source" nillable="true" type="xs:string" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="TransactionDTO" type="q10:DateTimeOffset" />
+      <xs:element minOccurs="0" name="TransactionDateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransactionType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerPromoTransactionDetail" nillable="true" type="tns:PlayerPromoTransactionDetail" />
+  <xs:complexType name="ArrayOfBalanceExpiration">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BalanceExpiration" nillable="true" type="tns:BalanceExpiration" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBalanceExpiration" nillable="true" type="tns:ArrayOfBalanceExpiration" />
+  <xs:complexType name="ArrayOfRunningBalance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RunningBalance" nillable="true" type="tns:RunningBalance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRunningBalance" nillable="true" type="tns:ArrayOfRunningBalance" />
+  <xs:complexType name="RunningBalance">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketBalance_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_BucketNetChange_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_CurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DataPrecision_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_FormattedBucketBalance_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormattedBucketNetChange_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormattedTierPointBalance_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormattedTierPointNetChange_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_GamingDate_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_RunningBalanceDetails_x003E_k__BackingField" nillable="true" type="tns:ArrayOfRunningBalanceDetail" />
+      <xs:element name="_x003C_TierPointBalance_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_TierPointNetChange_x003E_k__BackingField" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RunningBalance" nillable="true" type="tns:RunningBalance" />
+  <xs:complexType name="ArrayOfRunningBalanceDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RunningBalanceDetail" nillable="true" type="tns:RunningBalanceDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRunningBalanceDetail" nillable="true" type="tns:ArrayOfRunningBalanceDetail" />
+  <xs:complexType name="RunningBalanceDetail">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketAmount_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_BucketName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_BucketRunningTotal_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_CurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DataPrecision_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_FormattedBucketAmount_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormattedBucketRunningTotal_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormattedTierPointAmount_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormattedTierPointRunningTotal_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_GamingDate_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_Originator_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TierPointAmount_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_TierPointRunningTotal_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/System" name="_x003C_TransactionDTO_x003E_k__BackingField" type="q11:DateTimeOffset" />
+      <xs:element name="_x003C_TransactionDateTime_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_TransactionId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_TransactionInitiator_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TransactionTypeName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TransactionType_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RunningBalanceDetail" nillable="true" type="tns:RunningBalanceDetail" />
+  <xs:complexType name="ArrayOfPlayerNonCompTransaction">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerNonCompTransaction" nillable="true" type="tns:PlayerNonCompTransaction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerNonCompTransaction" nillable="true" type="tns:ArrayOfPlayerNonCompTransaction" />
+  <xs:complexType name="PlayerNonCompTransaction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PlayerTransaction">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+          <xs:element minOccurs="0" name="FormattedAmount" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FormattedValue" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="GamingDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Value" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PlayerNonCompTransaction" nillable="true" type="tns:PlayerNonCompTransaction" />
+  <xs:complexType name="PlayerNonCompTransactionDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Comment" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Reason" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerNonCompTransactionDetail" nillable="true" type="tns:PlayerNonCompTransactionDetail" />
+</xs:schema>

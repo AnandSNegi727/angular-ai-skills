@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
+using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HALo.BulkUpdateUtility.DAL
+namespace ATI.Loyalty.BulkUpdateUtility.DAL
 {
     public class RollOutDAL
     {
@@ -11,7 +12,8 @@ namespace HALo.BulkUpdateUtility.DAL
 
         static RollOutDAL()
         {
-            Db = DatabaseFactory.CreateDatabase("HALoCoreDB");
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Db = factory.Create(GlobalConstants.LOYALTY_DB);
         }
 
         public static long RollBackAddress(long runId)

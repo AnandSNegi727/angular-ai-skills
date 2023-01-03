@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
 using Infragistics.Controls.Grids;
 using System.Linq;
 using System.Globalization;
@@ -14,12 +14,12 @@ using Infragistics.Windows.DataPresenter;
 using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.Enums;
-using HALo.SideCar.Entity.Enums;
+using ATI.Loyalty.Lite.Entity.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Collections.Concurrent;
 using ATI.Loyalty.Common.Shared;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlChoiceCompTransactions.xaml
@@ -108,6 +108,8 @@ namespace HALo.SideCar.Client.UserControls
                                 runningBalanceDetail.TransactionTypeName = TransactionInitiatorsEnum.TierBonus.GetDescription();
                             }
                         }
+
+                        ModifyTransaction(balance.RunningBalanceDetails);
                     }
                 }
 
@@ -119,6 +121,31 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlManageOverflowEarnings BindGrid -->" + e.ToString());
                 throw;
+            }
+        }
+
+        //Right now this is handling here,
+        //will do in DB if required
+        private void ModifyTransaction(List<RunningBalanceDetail> lstRunningBalanceDetail)
+        {
+            List<decimal> amoutList = new List<decimal>();
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionTypeName.Equals(TransactionType.Reward.ToString())
+                && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                amoutList.Add(item.BucketAmount);
+            }
+
+            foreach (var item in lstRunningBalanceDetail.Where(x => x.TransactionType.Equals(TransactionType.Void.ToString()) && x.Originator.Equals(InterfacesEnum.Mobility.ToString())))
+            {
+                ModifyTransactionInitiator(item, amoutList);
+            }
+        }
+
+        private void ModifyTransactionInitiator(RunningBalanceDetail item, List<decimal> amoutList)
+        {
+            if (amoutList.Any(x => x == item.BucketAmount * -1))
+            {
+                item.TransactionInitiator = TransactionType.Reward.ToString();
             }
         }
         private string GetTransactionTypeValue(RunningBalanceDetail runningBalanceDetail)

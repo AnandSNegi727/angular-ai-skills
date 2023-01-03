@@ -2,9 +2,9 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Threading;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlMessageBox.xaml
@@ -55,7 +55,7 @@ namespace HALo.SideCar.Client.UserControls
                 //YesButton.Focus();
                 Grid gd = (Grid)this.Parent;
                 gd.Visibility = Visibility.Visible;
-                MessageTextBlock.Text = ClientManager.Message;
+                MessageTextFunctionNotAllowedBlock.Text = ClientManager.Message;
                 DialogTitleLabel.Text = ClientManager.Title;
                 if (!string.IsNullOrEmpty(ClientManager.PromotionStatusTitle))
                 {

@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.GridControls;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using Infragistics.WebUI.Shared.Util;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Web;
 using System.Web.UI;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
     public partial class CorporateRewardsBalanceRundownScreen : System.Web.UI.Page
@@ -217,7 +217,7 @@ namespace HA.HALo.WebApp
                                 txtEarningAmount.Text = objRewardEarningDetail.Amount.ToString("F2");
                                 txtEarningGamingDate.Text = string.Format("{0:yyyy/MM/dd HH:mm:ss}", objRewardEarningDetail.GamingDate);
                                 txtEarningTransDateTime.Text = string.Format("{0:yyyy/MM/dd HH:mm:ss}", objRewardEarningDetail.TransactionDateTime);
-                                txtFlexRuleID.Text = objRewardEarningDetail.FlexRuleId.ToString();
+                                txtRewardsRuleID.Text = objRewardEarningDetail.RewardsRuleId.ToString();
                             }
                             break;
                         case "Adjustment":

@@ -1,5 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ManagePlayerInterests_Popup.aspx.cs"
-    Inherits="HA.HALo.WebApp.ManagePlayerInterests" %>
+    Inherits="ATI.Loyalty.WebApp.ManagePlayerInterests" %>
 
 <%@ Register TagPrefix="ig" Namespace="Infragistics.Web.UI.EditorControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -226,8 +226,7 @@
         }
 
         .table td, .table th {
-            padding: .35rem !important;
-            background-color: inherit !important;
+            padding: .35rem !important;            
         }
 
         p {

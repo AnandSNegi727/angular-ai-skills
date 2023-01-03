@@ -1,23 +1,24 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Shared;
-using HALo.BulkUpdateUtility.DAL;
-using Resources;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.MassImporter.Resources;
+using MassImporter = ATI.Loyalty.MassImporter;
 
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     /// <summary>
     /// Interaction logic for LoginPanel.xaml
     /// </summary>
     public partial class LoginPanel : UserControl
     {   
-        private const string DB_CONNECTION_STRING = "HALoCoreDB";
+        private const string DB_CONNECTION_STRING = GlobalConstants.LOYALTY_DB;
         private string errorString = string.Empty;
         public event EventHandler LoginSuccessful;
 
@@ -31,10 +32,10 @@ namespace HALo.BulkUpdateUtility
             UserNameTextBox.Text = "";
             UserPasswordBox.Password = "";
 
-            RememberUserIdCheckBox.IsChecked = Properties.Settings.Default.RememberUser;
-            if (Properties.Settings.Default.RememberUser)
+            RememberUserIdCheckBox.IsChecked = MassImporter.Properties.Settings.Default.RememberUser;
+            if (MassImporter.Properties.Settings.Default.RememberUser)
             {
-                UserNameTextBox.Text = Properties.Settings.Default.UserID;
+                UserNameTextBox.Text = MassImporter.Properties.Settings.Default.UserID;
                 UserPasswordBox.Focus();
             }
             else
@@ -44,10 +45,10 @@ namespace HALo.BulkUpdateUtility
 
             LoadDomains();
 
-            RememberDomainCheckBox.IsChecked = Properties.Settings.Default.RememberDomain;
-            if (Properties.Settings.Default.RememberDomain)
+            RememberDomainCheckBox.IsChecked = MassImporter.Properties.Settings.Default.RememberDomain;
+            if (MassImporter.Properties.Settings.Default.RememberDomain)
             {
-                DomainComboBox.SelectedValue = Properties.Settings.Default.Domain;
+                DomainComboBox.SelectedValue = MassImporter.Properties.Settings.Default.Domain;
             }
         }
 
@@ -62,7 +63,7 @@ namespace HALo.BulkUpdateUtility
             {
                 string connString = ConfigurationManager.ConnectionStrings[DB_CONNECTION_STRING].ConnectionString;
 
-                HA.Common.Authentication.Factory.DomainListFactory domainFactory = new HA.Common.Authentication.Factory.DomainListFactory(connString);
+                ATI.Loyalty.Common.Authentication.Factory.DomainListFactory domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
 
                 var domainList = domainFactory.Get();
 
@@ -105,12 +106,12 @@ namespace HALo.BulkUpdateUtility
                     if (loginSuccess)
                     {
                         //Save Settings
-                        Properties.Settings.Default.Domain = DomainComboBox.SelectedValue as string;
-                        Properties.Settings.Default.UserID = UserNameTextBox.Text;
-                        Properties.Settings.Default.RememberUser = RememberUserIdCheckBox.IsChecked.Value;
-                        Properties.Settings.Default.RememberDomain = RememberDomainCheckBox.IsChecked.Value;
+                        MassImporter.Properties.Settings.Default.Domain = DomainComboBox.SelectedValue as string;
+                        MassImporter.Properties.Settings.Default.UserID = UserNameTextBox.Text;
+                        MassImporter.Properties.Settings.Default.RememberUser = RememberUserIdCheckBox.IsChecked.Value;
+                        MassImporter.Properties.Settings.Default.RememberDomain = RememberDomainCheckBox.IsChecked.Value;
 
-                        Properties.Settings.Default.Save();
+                        MassImporter.Properties.Settings.Default.Save();
                         App.UserDefaultPropId = defaultPropertyID;
                         App.IsRestrictTransaction = isRestrictedTransaction;
                         App.ADGroups = groupList;

@@ -528,4 +528,10 @@
   <data name="DUPLICATE_EMAIL" xml:space="preserve">
     <value>Duplicate email address.</value>
   </data>
+  <data name="CrLtPermissionDeniedErrMsg" xml:space="preserve">
+    <value>User does not have permission to edit/update Patron Data or Contact information for a Credit/Credit Limited Player</value>
+  </data>
+  <data name="BAD_STATUS_CANNOT_BE_SELECTED" xml:space="preserve">
+    <value>Cannot be selected as preferred/opt-in/ global preference for bad status</value>
+  </data>
 </root>

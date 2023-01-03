@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HALo.BulkUpdateUtility.DAL;
-using HA.Common.Utilities;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.Common.Utilities;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class OptinUploader : BaseUploader
     {

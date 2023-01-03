@@ -1,16 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
 
     public class DBCommands
     {
         public static readonly string USP_UC_RE_SEL_RULES = "flx.usp_UC_RE_SEL_Rules";
         public static readonly string USP_UC_RE_SEL_RULEDETAILS = "flx.usp_UC_RE_SEL_RuleDetails";
-        public static readonly string USP_UC_RE_GETRULECOUNT = "flx.usp_UC_RE_GetRuleCount";
         public static readonly string USP_UC_RE_SEL_VARIABLECATEGORIES = "flx.usp_UC_RE_SEL_VariableCategories";
         public static readonly string USP_UC_RE_SEL_TASKS = "flx.usp_UC_RE_SEL_Tasks";
         public static readonly string USP_UC_RE_UPD_RULESORTORDER = "flx.usp_UC_RE_UPD_RuleSortOrder";
@@ -18,9 +12,6 @@ namespace HA.Flex.DAL
         public static readonly string USP_UC_RE_SEL_VARIABLE = "flx.usp_UC_RE_SEL_Variable";
         public static readonly string USP_UC_RE_INS_RULE = "flx.usp_UC_RE_INS_Rule";
         public static readonly string USP_UC_RE_DEL_RULE = "flx.usp_UC_RE_DEL_Rule";
-        public static readonly string USP_UC_RE_COPY_RULE = "flx.usp_UC_RE_COPY_Rule";
-        public static readonly string USP_UC_RE_APP_SUBMIT_RULE = "flx.usp_UC_RE_APP_Submit_Rule";
-        public static readonly string USP_UC_RE_GETEXPRESSION = "flx.usp_UC_RE_GetExpression";
         public static readonly string USP_UC_RE_SEL_DERIVEDVARIABLECATEGORY = "flx.usp_UC_RE_SEL_DerivedVariableCategory";
         public static readonly string USP_UC_RE_SEL_VARIABLESFORVALIDATION = "flx.usp_UC_RE_SEL_VariablesForValidation";
 

@@ -6,12 +6,12 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using QuickMerge.Common;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
-using OasisLoyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 using System.Data;
 using System.Windows.Media.Imaging;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace QuickMerge.Controls.SingleMerge
 {
@@ -40,6 +40,7 @@ namespace QuickMerge.Controls.SingleMerge
         private static DispatcherTimer _mergeInquiryTimerStep3 = new DispatcherTimer();
         private IUniMergeWebService _serviceClient = null;
         private List<MergeTransactionDetail> _failedMergeTransaction;
+        private ImageUtility _imageUtility = null;
         #endregion
 
         #region Constructor
@@ -51,6 +52,7 @@ namespace QuickMerge.Controls.SingleMerge
             InitializeComponent();
             ChannelFactory<IUniMergeWebService> factory = new ChannelFactory<IUniMergeWebService>(Common.Constants.IUniMergeService);
             _serviceClient = factory.CreateChannel();
+            _imageUtility = new ImageUtility(_serviceClient);
             Loaded += uctlSingleMerge_Step3_Loaded;
         }
         #endregion
@@ -158,7 +160,7 @@ namespace QuickMerge.Controls.SingleMerge
                     pp.PropertyName = Convert.ToString(row[PROPERTY_NAME]);
                     pp.LastPlayedDate = row[LAST_PLAYED_DATE] != DBNull.Value ? Convert.ToDateTime(row[LAST_PLAYED_DATE]) : DateTime.MinValue;
                     pp.PropertyStatus = $"last played {String.Format("{0:M/d/yy}", pp.LastPlayedDate)}";
-                    pp.PropertyImage = (row[PROPERTY_IMAGE] != DBNull.Value ? ImageUtility.GetBitmapImage((byte[])row[PROPERTY_IMAGE]) :
+                    pp.PropertyImage = (row[PROPERTY_IMAGE] != DBNull.Value ? this._imageUtility.GetBitmapImage((byte[])row[PROPERTY_IMAGE]) :
                                            new BitmapImage(new Uri("pack://application:,,,/Images/propertyicon-default.png")));
                     lstProperties.Add(pp);
                 }

@@ -39,7 +39,7 @@
                         <TextBlock Name="BatchInfoTextBlock" Text="Batch Information" Grid.Row="0" Style="{StaticResource FormLabelXl}" HorizontalAlignment="Center"></TextBlock>
                         <TextBlock Name="BatchNameTextBlock" Text="Batch Name" Grid.Row="1" Grid.Column="0" Style="{StaticResource FormLabelXl}" ></TextBlock>
                         <TextBlock Name="TempCardsTextBlock" Text="# of Temp Cards" Grid.Row="2" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
-                        <TextBlock Name="PropertyTextBlock" Text="Property" Grid.Row="3" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
+                        <TextBlock Name="PropertyTextBlock" Text="Enrollment Property" Grid.Row="3" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
 
                         <TextBlock Name="PrintInfoTextBlock" Text="Print Information" Grid.Row="5" Style="{StaticResource FormLabelXl}" HorizontalAlignment="Center"></TextBlock>
                         <TextBlock Name="PrinterNameTextBlock" Text="Printer Name" Grid.Row="6" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
@@ -50,7 +50,7 @@
                         <TextBox Name="TempCardsTextBox" Grid.Row="2" Grid.Column="1" Width="70" Style="{StaticResource FormTextBox}"></TextBox>
                         <ComboBox Name="PropertyComboBox" Grid.Row="3" Grid.Column="1" Width="180" Style="{StaticResource FormComboBox}" SelectionChanged="EnocoderTypeComboBox_SelectionChanged"></ComboBox>
                         <TextBox Name="PrinterNameTextBox" Grid.Row="6" Grid.Column="1" Width="180" Style="{StaticResource FormTextBox}"></TextBox>
-                        <ComboBox Name="EnocoderTypeComboBox" Grid.Row="7" Grid.Column="1" Width="180" Style="{StaticResource FormComboBox}"></ComboBox>
+                        <ComboBox Name="EnocoderTypeComboBox" Grid.Row="7" Grid.Column="1" Width="180" Height="28" Style="{StaticResource FormComboBox}"></ComboBox>
                         <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal">
                             <TextBox Name="PrintIntervalTextBox"  Width="70" Style="{StaticResource FormTextBox}"></TextBox>
                             <TextBlock Name="secTextBlock" Text=" (Sec.)" Height="25" Grid.Column="1" VerticalAlignment="Bottom"></TextBlock>

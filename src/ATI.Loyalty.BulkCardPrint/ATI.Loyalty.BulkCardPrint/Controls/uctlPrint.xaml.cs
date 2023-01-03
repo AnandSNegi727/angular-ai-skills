@@ -1,22 +1,18 @@
-﻿using System;
-using System.Linq;
+using System;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.IO;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using ATI.Loyalty.BulkCardPrint.Properties;
+using ATI.Loyalty.Common.CardPrinter;
+using ATI.Loyalty.PrinterTemplate;
 using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.DAL;
 using BatchEnrollCardPrint.Entities;
 using BatchEnrollCardPrint.Enum;
-//using BatchEnrollCardPrint.Printing;
-//using BatchEnrollCardPrint.Printing.Common;
-using HA.Common.CardPrinter;
-using System.Data;
-using System.Drawing.Printing;
-using System.Drawing;
-using HA.PrinterTemplate;
-using System.IO;
 
 namespace BatchEnrollCardPrint.Controls
 {
@@ -53,7 +49,7 @@ namespace BatchEnrollCardPrint.Controls
             App.PropertyList = PropertyDAL.Get(App.AssociatedPropertyIDs);
             PropertyComboBox.ItemsSource = App.PropertyList;
             PropertyComboBox.SelectedValuePath = "PropertyId";
-            PropertyComboBox.DisplayMemberPath = "PropertyCode";
+            PropertyComboBox.DisplayMemberPath = "Name";
 
             EnocoderTypeComboBox.ItemsSource = App.EncoderList;
             EnocoderTypeComboBox.SelectedValuePath = "EncoderTypeID";
@@ -73,9 +69,9 @@ namespace BatchEnrollCardPrint.Controls
             ZipCodeTextBox.Text = App.PrintBatch.ConfigInfo.ZipCode;
             TempCardsTextBox.Text = Convert.ToString(App.ConfigValues.DefaultNumberToPrint);
 
-            PrinterNameTextBox.Text = Properties.Settings.Default.PrinterName;
-            PrintIntervalTextBox.Text = Properties.Settings.Default.PrintInterval;
-            EnocoderTypeComboBox.SelectedValue = Properties.Settings.Default.EncoderType;
+            PrinterNameTextBox.Text = Settings.Default.PrinterName;
+            PrintIntervalTextBox.Text = Settings.Default.PrintInterval;
+            EnocoderTypeComboBox.SelectedValue = Settings.Default.EncoderType;
         }
         private void StartPrint()
         {            
@@ -369,8 +365,10 @@ namespace BatchEnrollCardPrint.Controls
                     CardTemplate printTemplate = null;
                     try
                     {
-                        printTemplate = PrinterTemplate.ConvertXML2CardTemplate(App.PrintBatch.PrintTemplate);
-                      
+                        if ((EncoderType)App.PrinterInfo.EncoderTypeID != EncoderType.OpenCard)
+                        {
+                            printTemplate = PrinterTemplate.ConvertXML2CardTemplate(App.PrintBatch.PrintTemplate);
+                        }
                         App.UniversalPlayerID = result.UniversalPlayerId;
                     }
                     catch (Exception ex)
@@ -399,7 +397,7 @@ namespace BatchEnrollCardPrint.Controls
                                 cpPrinter.OnPrintCardFront += PrintFront;
                                 cpPrinter.Print();
                                 printResult = cpPrinter.IsPrinterOK();
-                                CardBatchDAL.CardPrintAcitvityLog(EncoderType.DataCard.ToString(), Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId); //  logged the card print activity
+                                CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
                                 break;
                             case EncoderType.XPSCard:
                                 XPSCardPrinterProcessor xpsPrinter = new XPSCardPrinterProcessor(result.Track1Number, result.Track2Number, App.PrinterInfo.PrinterName);
@@ -407,7 +405,10 @@ namespace BatchEnrollCardPrint.Controls
                                 xpsPrinter.OnPrintCardFront += PrintFront;
                                 xpsPrinter.Print();
                                 printResult = true;
-                                CardBatchDAL.CardPrintAcitvityLog(EncoderType.XPSCard.ToString(), Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId); //  logged the card print activity
+                                CardBatchDAL.CardPrintAcitvityLog(Convert.ToString(_playerInfo.PlayerProfileId), _playerInfo.EnrollmentPropertyId.ToString(), App.CurrentUserId, false); //  logged the card print activity
+                                break;
+                            case EncoderType.OpenCard:
+                                printResult = CommonMethod.ProcessOpenCardPrint(result.Track1Number, result.Track2Number, _playerInfo);
                                 break;
                         }
                     }
@@ -467,6 +468,8 @@ namespace BatchEnrollCardPrint.Controls
 
             App.dispatcher.Invoke(new Action(this.EndPrint), null);
         }
+
+       
 
         private void PrintFront(object sender, PrintPageEventArgs args)
         {
@@ -614,10 +617,10 @@ namespace BatchEnrollCardPrint.Controls
         private void StartButton_OnClick(object sender, RoutedEventArgs e)
         {
             //Save Config Value
-            Properties.Settings.Default.PrinterName = PrinterNameTextBox.Text;
-            Properties.Settings.Default.PrintInterval = PrintIntervalTextBox.Text;
-            Properties.Settings.Default.EncoderType = EnocoderTypeComboBox.SelectedValue.ToString();
-            Properties.Settings.Default.Save();
+            Settings.Default.PrinterName = PrinterNameTextBox.Text;
+            Settings.Default.PrintInterval = PrintIntervalTextBox.Text;
+            Settings.Default.EncoderType = EnocoderTypeComboBox.SelectedValue.ToString();
+            Settings.Default.Save();
 
             if (App.PrintBatch.BatchStage == BatchStage.Idle)
             { StartPrint(); }
@@ -659,6 +662,5 @@ namespace BatchEnrollCardPrint.Controls
                 App.PrintBatch.PropertyId = Convert.ToInt16(PropertyComboBox.SelectedValue);
             }
         }
-
     }
 }

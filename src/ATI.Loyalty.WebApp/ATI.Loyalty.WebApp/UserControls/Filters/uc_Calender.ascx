@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Calender.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.Filters.uc_Calender" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Calender.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.Filters.uc_Calender" %>
 <style type="text/css">
     .pnlEarningTimePeriod {
         border-color: #e6e6e6;
@@ -174,26 +174,26 @@
 
         var defaultFromDate = '<%=IsGamingDate? PropertyGamingDateTime:PropertyTransactionDateTime%>';
         $('#startDateCalender').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
             useCurrent: false,
             maxDate: new Date(defaultFromDate)
         });
 
         $('#startDateCalender2').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
              useCurrent: false,
              maxDate: new Date(defaultFromDate)
          });
 
         var defaultToDate = '<%=IsGamingDate? PropertyGamingDateTime:PropertyTransactionDateTime%>';
         $('#endDateCalender').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
             useCurrent: false,
             maxDate: new Date(defaultToDate)
         });
 
         $('#endDateCalender2').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
             useCurrent: false,
             maxDate: new Date(defaultToDate)
         });
@@ -307,19 +307,19 @@
                 items = items.filter(function (item) { return item.type !== '<%= FilterInfo.ParameterName %>'; });
             }
             var itemStartDate = {}; var itemStartTime = {}; var itemEndDate = {}; var itemEndTime = {};
-            itemStartDate['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(HA.HALo.Common.Shared.ReportAttribute.TransactionFrom) == true ? FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.TransactionFrom] : FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.DateFrom] %>';
+            itemStartDate['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(ATI.Loyalty.Common.Shared.ReportAttribute.TransactionFrom) == true ? FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.TransactionFrom] : FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.DateFrom] %>';
             itemStartDate['value'] = $('#<%= txtStartDate.ClientID %>').val();
             itemStartDate['type'] = '<%= FilterInfo.ParameterName %>';
 
-            itemStartTime['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(HA.HALo.Common.Shared.ReportAttribute.TransactionFromTime) == true ? FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.TransactionFromTime] : FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.DateFromTime] %>';
+            itemStartTime['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(ATI.Loyalty.Common.Shared.ReportAttribute.TransactionFromTime) == true ? FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.TransactionFromTime] : FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.DateFromTime] %>';
             itemStartTime['value'] = $('#<%= txtStartTime.ClientID %>').val();
             itemStartTime['type'] = '<%= FilterInfo.ParameterName %>';
 
-            itemEndDate['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(HA.HALo.Common.Shared.ReportAttribute.TransactionTo) == true ? FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.TransactionTo] : FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.DateTo] %>';
+            itemEndDate['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(ATI.Loyalty.Common.Shared.ReportAttribute.TransactionTo) == true ? FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.TransactionTo] : FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.DateTo] %>';
             itemEndDate['value'] = $('#<%= txtEndDate.ClientID %>').val();
             itemEndDate['type'] = '<%= FilterInfo.ParameterName %>';
 
-            itemEndTime['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(HA.HALo.Common.Shared.ReportAttribute.TransactionToTime) == true ? FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.TransactionToTime] : FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.DateToTime] %>';
+            itemEndTime['Key'] = '#<%= FilterInfo.Attributes.ContainsKey(ATI.Loyalty.Common.Shared.ReportAttribute.TransactionToTime) == true ? FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.TransactionToTime] : FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.DateToTime] %>';
             itemEndTime['value'] = $('#<%= txtEndTime.ClientID %>').val();
             itemEndTime['type'] = '<%= FilterInfo.ParameterName %>';
             items = items.concat(itemStartDate);

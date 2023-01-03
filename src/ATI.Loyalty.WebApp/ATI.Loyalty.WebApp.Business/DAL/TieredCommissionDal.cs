@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Text;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using Entity;
 
@@ -14,7 +14,7 @@ namespace BUSINESS.DAL
     {
         #region Private Members
 
-        private const string XcCnnString = "HALOCoreCnnString";
+        private const string XcCnnString = "LoyaltyConnString";
 
         #endregion
 
@@ -22,7 +22,8 @@ namespace BUSINESS.DAL
 
         public void InsertTierDetails(TieredCommisionStrategy tieredobj)
         {
-            var db = DatabaseFactory.CreateDatabase(XcCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(XcCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertTierCommissionDetails]");
             PopulateCommandParams(tieredobj, db, dbCommand);
             db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, tieredobj.CreatedBy);
@@ -41,7 +42,8 @@ namespace BUSINESS.DAL
         {
             DataSet dstierDetail = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(XcCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(XcCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[GetTierDetailsByTierType]");
 
             try
@@ -63,7 +65,8 @@ namespace BUSINESS.DAL
         {
             DataSet dstierTypeDetail = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(XcCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(XcCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAllCommissionType]");
 
             try
@@ -99,4 +102,3 @@ namespace BUSINESS.DAL
 
     }
 }
-

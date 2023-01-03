@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -23,7 +23,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public long LogUserSession(UserSessionInfo objUserSessionInfo)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             int ret = 0;
             long SessionID = 0;
@@ -68,7 +69,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool LogOutUserSession(UserSessionInfo objUserSessionInfo)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("USP_UC_L_SessionLog_Update");
@@ -96,7 +98,8 @@ namespace HA.HALo.WebApp.Business
         /// </returns>
         public bool isSessionAlive(string SessionId, string IPAddress, string UserGroups)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("LOG.ML_U_checkSessionAlive");
@@ -140,7 +143,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool ADGroupValidateGlobal(string groupList)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             bool flag = false;
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_ValidateGlobal");
@@ -165,7 +169,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public DataSet ADGroupUserPropertyAccess(string groupList)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS");

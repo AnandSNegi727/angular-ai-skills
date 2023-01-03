@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Threading;
@@ -6,8 +6,8 @@ using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Transactions;
 using GiftPointsRedemptionClient.Entities;
 using GiftPointsRedemptionClient.Logging;
-using HA.HALo.Common.Business.System.Configuration;
-using Shared = HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using Shared = ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient
 {
@@ -36,7 +36,7 @@ namespace GiftPointsRedemptionClient
         {
             AppDomain.CurrentDomain.UnhandledException +=
                   new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
-            ConfigurationBLL configurationBLL = new ConfigurationBLL(Shared.GlobalConstants.HaloCoreDB);
+            ConfigurationBLL configurationBLL = new ConfigurationBLL(Shared.GlobalConstants.OasisLoyaltyDB);
             PropertyId = configurationBLL.GetPropertyIdFromCode(CardSwipeConfig.CorpProp);
         }
 

@@ -1,8 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Reflection;
+using Ati.Buckets.Models.BO.CardPrint;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     /// <summary>
     /// 
@@ -14,6 +20,7 @@ namespace HA.HALo.WebApp.BUSINESS
         /// The configuration property dal
         /// </summary>
         private readonly IConfigurationPropertyDAL _configurationPropertyDAL = null;
+        readonly IPennUnivDBDB _db = null;        
         #endregion
 
         #region constructor
@@ -23,6 +30,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public ConfigurationPropertyManager()
         {
             _configurationPropertyDAL = new ConfigurationPropertyDAL();
+            _db = new PennUnivDBDB(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>
@@ -136,17 +144,6 @@ namespace HA.HALo.WebApp.BUSINESS
 
         #region GET CONFIGURATION HOST PROPERTY DETAILS
 
-        /// <summary>
-        /// Gets the configuration host property details.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet getConfigurationHostPropertyDetails()
-        {
-            DataSet dsHostProperty = new DataSet();
-            dsHostProperty = _configurationPropertyDAL.getConfigurationHostPropertyDetails();
-            return dsHostProperty;
-        }
-
         #endregion
 
         #region UPDATE CONFIGURATION PROPERTY
@@ -190,13 +187,13 @@ namespace HA.HALo.WebApp.BUSINESS
                                                             Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                             String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                             Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
             bool ret = _configurationPropertyDAL.updateConfigurationProperty(PropertID, PropertyName, Description, Region, TierPoints, Comps, Points,
                                                                             Freeplay, Timezone, TimezoneDiff, SysType, Active, UpdatedDate, UpdatedBy,
                                                                             DayLightSavingEnabled, CompOnDAP, CompXchEnabled, CompXchLevel, CompXchContributeForeign,
                                                                             ZipCode, DiscMethod, DiscComp, PropCode, CorpProp, CorpPropMsg, DiscCompByTier, ChildProperty,
-                                                                            ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino);
+                                                                            ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino, out errorMessage);
             return ret;
         }
 
@@ -240,19 +237,19 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <param name="includePromoPlayed"></param>
         /// <param name="isNonCasino"></param>
         /// <returns></returns>
-        public int AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
+        public bool AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
                                                    bool Comps, bool Points, bool Freeplay, string Timezone, string TimezoneDiff, string SysType,
                                                    string Active, DateTime CreatedDate, string CreatedBy, Boolean? DayLightSavingEnabled,
                                                    Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                    String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                    Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
-            int ret = _configurationPropertyDAL.AddConfigurationProperty(PropertID, PropertyName, Description, Region, TierPoints, Comps, Points,
+            bool ret = _configurationPropertyDAL.AddConfigurationProperty(PropertID, PropertyName, Description, Region, TierPoints, Comps, Points,
                                                                         Freeplay, Timezone, TimezoneDiff, SysType, Active, CreatedDate, CreatedBy,
                                                                         DayLightSavingEnabled, CompOnDAP, CompXchEnabled, CompXchLevel, CompXchContributeForeign,
                                                                         ZipCode, DiscMethod, DiscComp, PropCode, CorpProp, CorpPropMsg, DiscCompByTier, ChildProperty,
-                                                                        ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino);
+                                                                        ParentPropertyID, OasisCasinoCode, PBTPromoMethod, includePromoPlayed, isNonCasino, out errorMessage);
             return ret;
         }
 
@@ -302,49 +299,6 @@ namespace HA.HALo.WebApp.BUSINESS
                                                                         Freeplay, Timezone, TimezoneDiff, SysType, Active, CreatedDate, CreatedBy,
                                                                         DayLightSavingEnabled, CompOnDAP, CompXchEnabled, CompXchLevel, CompXchContributeForeign,
                                                                         ZipCode, DiscMethod, DiscComp, PropCode, CorpProp, CorpPropMsg, DiscCompByTier);
-            return ret;
-        }
-
-        #endregion
-
-        #region UPDATE CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Updates the configuration property detail.
-        /// </summary>
-        /// <param name="PropertID">The propert identifier.</param>
-        /// <param name="HostConnectID">The host connect identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <returns></returns>
-        public bool UpdateConfigurationPropertyDetail(Int64 PropertID, Int64 HostConnectID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string UpdatedBy)
-        {
-            bool ret = _configurationPropertyDAL.updateConfigurationPropertyDetail(PropertID, HostConnectID, HostID, HostEndPoint, HostDescription, HostDirection, HostPollEnabled, UpdatedBy);
-            return ret;
-        }
-
-        #endregion
-
-        #region INSERT CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Adds the configuration property detail.
-        /// </summary>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <returns></returns>
-        public int AddConfigurationPropertyDetail(Int64 PropertyID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string CreatedBy)
-        {
-            int ret = _configurationPropertyDAL.AddConfigurationPropertyDetail(PropertyID, HostID, HostEndPoint, HostDescription, HostDirection, HostPollEnabled, CreatedBy);
             return ret;
         }
 
@@ -410,5 +364,24 @@ namespace HA.HALo.WebApp.BUSINESS
         }
 
         #endregion
+
+        /// <summary>
+        /// Fetch Card Prefix Master Data
+        /// </summary>
+        /// <param name="active"></param>
+        /// <returns></returns>
+        public List<CardsPrefix> GetCardPrefix(bool? active = true)
+        {
+            List<CardsPrefix> prefixes = new List<CardsPrefix>();
+            try
+            {
+                prefixes = _db.CardPrefixGetAll(active);
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return prefixes;
+        }
     }
 }

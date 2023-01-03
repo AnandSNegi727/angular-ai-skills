@@ -120,8 +120,8 @@
   <data name="AccountFetched" xml:space="preserve">
     <value>Player Account details fetched.</value>
   </data>
-  <data name="AccountType" xml:space="preserve">
-    <value>Account Type: </value>
+  <data name="EnrollmentType" xml:space="preserve">
+    <value>Enrollment Type: </value>
   </data>
   <data name="Awards" xml:space="preserve">
     <value>{0} Awards:</value>

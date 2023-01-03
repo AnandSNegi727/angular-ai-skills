@@ -1,16 +1,17 @@
 using System;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
    public class PurgeExceptionDAL
     {
         public DataSet InsertPurgeException(PurgeException objEntity)
         {           
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             var iret=new DataSet();
             dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Purge_Insert]");
@@ -30,7 +31,8 @@ namespace HA.HALo.WebApp.Business
 
         public DataSet DeletePurgeException(PurgeException objEntity)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             var iret = new DataSet();
             dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Purge_Delete]");
@@ -51,7 +53,8 @@ namespace HA.HALo.WebApp.Business
             var ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Purge_GetAll]");
                 ds = db.ExecuteDataSet(dbCommand);
             }

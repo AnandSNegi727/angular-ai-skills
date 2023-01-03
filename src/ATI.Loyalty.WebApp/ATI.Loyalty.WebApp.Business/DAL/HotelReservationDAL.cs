@@ -5,7 +5,7 @@ using System.Data.Common;
 using System.Linq;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 
@@ -30,7 +30,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public HotelReservationDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -45,7 +46,8 @@ namespace BUSINESS.DAL
         public List<HotelStatusHist> GetHotelStatusHistory(long playerId)
         {
             var list = new List<HotelStatusHist>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = _db.GetStoredProcCommand("htl.usp_UC_PL_HotelStatusHist_Get");
             _db.AddInParameter(dbCommand, "@playerId", DbType.Int64, playerId);
             try
@@ -81,7 +83,8 @@ namespace BUSINESS.DAL
         public List<HotelStay> GetHotelStayAll(long playerId)
         {
             var list = new List<HotelStay>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("htl.usp_UC_PL_HotelStay_GetAll");
             db.AddInParameter(dbCommand, "@playerId", DbType.Int64, playerId);
             try
@@ -134,7 +137,8 @@ namespace BUSINESS.DAL
         public HotelStay GetHotelStay(long playerId, long hotelStayId, string reservationId)
         {
             HotelStay data = null;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("htl.usp_UC_PL_HotelStay_get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@HotelStayId", DbType.Int64, hotelStayId);
@@ -189,7 +193,8 @@ namespace BUSINESS.DAL
         public List<HotelStayTransaction> GetHotelStayTransactions(long playerId, string reservationId)
         {
             var list = new List<HotelStayTransaction>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("htl.usp_UC_PL_HotelStayTransaction_Get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@ReservationID", DbType.String, reservationId);
@@ -230,7 +235,8 @@ namespace BUSINESS.DAL
         public List<HotelFolioWindowType> GetHotelFolioWindowType()
         {
             var list = new List<HotelFolioWindowType>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = _db.GetStoredProcCommand("htl.usp_UC_X_HotelFolioWindowType_GetAll");
             _db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             try
@@ -265,7 +271,8 @@ namespace BUSINESS.DAL
         public HotelFolioWindowType GetHotelFolioWindowTypeByKey(long id)
         {
             var data = new HotelFolioWindowType();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = _db.GetStoredProcCommand("htl.usp_UC_X_HotelFolioWindowType_GetByKey");
             _db.AddInParameter(dbCommand, "@id", DbType.Int64, id);
             try
@@ -300,7 +307,8 @@ namespace BUSINESS.DAL
         public DataSet GetHotelStatusTransaction(long playerId, string reservationId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("HTL.usp_UC_PL_HotelStatusTransaction_Get");
@@ -325,7 +333,8 @@ namespace BUSINESS.DAL
         public DataSet GetHotelFolio(long playerId, string reservationId, long? folioWindowTypeId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("HTL.usp_UC_PL_HotelFolio_Get");
@@ -350,7 +359,8 @@ namespace BUSINESS.DAL
         public HotelStatus GetHotelReservationDetail(long playerId, string reservationId)
         {
             var list = new List<HotelStatus>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = _db.GetStoredProcCommand("htl.usp_UC_PL_HotelStatus_Get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@ReservationID", DbType.AnsiString, reservationId);

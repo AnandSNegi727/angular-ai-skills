@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Threading;
@@ -19,7 +19,7 @@ namespace BalanceLookupWidgetForms
             Application.SetCompatibleTextRenderingDefault(false);
 
             bool created = false;
-            _mutex = new Mutex(true, "BalanceLookupWidget-HA", out created);
+            _mutex = new Mutex(true, "ATI.Loyalty.Lookup-ATI", out created);
             if (!created)
                 MessageBox.Show("Another instance is already running.");
             else

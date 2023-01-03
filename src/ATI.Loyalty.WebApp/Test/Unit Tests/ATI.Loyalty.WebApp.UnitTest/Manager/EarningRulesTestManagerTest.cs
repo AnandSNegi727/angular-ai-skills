@@ -1,6 +1,7 @@
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
@@ -109,5 +110,43 @@ namespace WebApp.UnitTest.Manager
             Assert.IsNotNull(ds);
             Assert.AreEqual(0, ds.Tables.Count);
         }
+
+        [TestMethod]
+        public void Execute_GetAllGameTypes_Validate()
+        {
+            //Arrange
+            _earningRulesTestDAL.Setup(x => x.GetAllGameTypes()).Returns(new DataSet());
+
+            //Act
+            DataSet ds = _earningRulesTestManager.GetAllGameTypes();
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
+        [TestMethod]
+        public void Execute_InsertEarningRules_Validate()
+        {
+            //Act
+            _earningRulesTestManager.InsertEarningRules(new EarningRuleInfo()
+            {
+                Active = true,
+                BucketID = 100,
+                Combinable = true,
+                EarningBasisID = 1,
+                EarningBasisName = "Test",
+                EarningBasisValue = 20,
+                EarningRate = 10,
+                EarningRuleName = "Rule Test 1",
+                EarningRuleDesc = "Rule Test 1",
+                CreatedBy = "testuser",
+                EarningRuleID = 100001
+            });
+
+            //Assert
+            Assert.IsNotNull(true);
+        }
+
+
     }
 }

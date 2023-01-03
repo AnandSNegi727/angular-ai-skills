@@ -1,5 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" EnableEventValidation="false" CodeBehind="AdministrationReportDynamic.aspx.cs"
-    Inherits="HA.HALo.WebApp.AdministrationReportDynamic" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.AdministrationReportDynamic" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <style type="text/css">
@@ -291,12 +291,13 @@
                                 <asp:Panel ID="pnlDynamicFilters" runat="server" class="form-group row">
                                 </asp:Panel>
                                  <span runat="server" id="ReportSelectError" style="padding-left: 1px; color: red;"><%=Localize("ReportError") %></span>
+                                 <span runat="server" id="ReportDataNotAvailable" style="padding-left: 1px; color: red;"></span>
                                 <div class="row form-group">
                                     <div class="col-12 col-md-12 text-center">
                                         <asp:Label ID="lblrptDesc" Font-Bold="false" ForeColor="Red" runat="server"></asp:Label>
                                     </div>
                                     <div class="col-12 col-md-12 text-right">
-                                        <asp:Button ID="BtnNext" Visible="false" runat="server" Text="<%$Resources:Launch %>" CssClass="btn btn-info btn-sm" Height="35px" abIndex="15" OnClientClick="return validateControls();" OnClick="BtnNext_Click" />
+                                        <asp:Button ID="BtnNext" Visible="false" runat="server" Text="<%$Resources:Launch %>" CssClass="btn btn-info btn-sm" Height="35px" abIndex="15" OnClientClick="return validateControls();" OnClick="BtnNext_Click" CausesValidation="false" />
                                         <asp:Button ID="btnCancel" Visible="false" runat="server" Text="<%$Resources:Cancel %>" CssClass="btn btn-sm btn-secondary" Height="35px" abIndex="14" OnClick="btnCancel_Click" />
                                     </div>
                                 </div>
@@ -307,7 +308,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>    
     <asp:HiddenField ID="hdnPropStr" runat="server" />
     <asp:HiddenField ID="hdnSelectedProps" runat="server" />
     <asp:HiddenField ID="hdnTransactionType" runat="server" />

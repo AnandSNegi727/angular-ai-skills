@@ -4,16 +4,17 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HA.HALo.Lounge.Client"
-             xmlns:p="clr-namespace:HA.HALo.Lounge.Client.Properties" 
+             xmlns:p="clr-namespace:ATI.Loyalty.Doorman.Client.Properties" 
              >
-    <Grid Background="Black">
+    <Grid Background="#001F5F">
         <Grid  Width="1024" Height="768" >
             <Grid.RowDefinitions>
                 <RowDefinition Height="75"/>
                 <RowDefinition Height="*" />
+                <RowDefinition Height="20" />
             </Grid.RowDefinitions>
             <Image Source="pack://siteoforigin:,,,/Assets/background.png" Grid.RowSpan="2" VerticalAlignment="Top"></Image>
-            <Grid Background="Black" >
+            <Grid Background="{DynamicResource BackGroundColor}" >
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition />
@@ -30,7 +31,7 @@
                 <TextBlock Grid.Column="1" Grid.Row="0" Text="Password" Style="{StaticResource stlTbWhite}"></TextBlock>
                 <TextBlock Grid.Column="2" Grid.Row="0" Text="Domain" Style="{StaticResource stlTbWhite}"></TextBlock>
                 <TextBlock Grid.Column="3" Grid.Row="0" Text="Save" Style="{StaticResource stlTbWhite}"></TextBlock>
-                <TextBlock Grid.Column="4" Grid.Row="0" Text="Lounge Location" Style="{StaticResource stlTbWhite}"></TextBlock>
+                <TextBlock Grid.Column="4" Grid.Row="0" Text="Doorman Location" Style="{StaticResource stlTbWhite}"></TextBlock>
 
 
                 <TextBox Name="txtUserID" Grid.Column="0" Grid.Row="1" Style="{StaticResource stlTxtBox}" ></TextBox>
@@ -41,6 +42,29 @@
                 <Button Name="btnLogin" Style="{StaticResource stlBtnLogin}" Grid.Column="5" Grid.Row="0" Grid.RowSpan="2" Click="btnLogin_Click" IsDefault="True">
                 </Button>
             </Grid>
+            <Border Grid.Row="1" Margin="40">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition  />
+                    </Grid.ColumnDefinitions>
+                    <Border Background="LightGray"></Border>
+                    <Border Name="brdCard">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1.5*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height=".5*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Button Grid.Row="0" Style="{StaticResource stlBtnCarded}" Cursor="None" Name="btnCard"></Button>
+                        </Grid>
+                    </Border>
+                    <Border Grid.ColumnSpan="2" Name="bdrAdmitGuest" Visibility="Collapsed"  >
+                    </Border>
+                </Grid>
+            </Border>
+            <Border Background="{DynamicResource BackGroundColor}" Grid.Row="2"></Border>
         </Grid>
         <local:CtrlDialogBox x:Name="dBox" Visibility="Collapsed"></local:CtrlDialogBox>
         <local:CtrlProcessing x:Name="ctrlProcessing" Visibility="Collapsed"></local:CtrlProcessing>

@@ -4,10 +4,10 @@ using System.Data;
 using System.Data.Common;
 using System.Linq;
 using System.Text;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 
@@ -18,7 +18,8 @@ namespace BUSINESS.DAL
         public static List<RainmakerPropConfig> GetRainmakerProperty(long? propertyId, bool? isAll)
         {
             List<RainmakerPropConfig> lstRainMakerProp = new List<RainmakerPropConfig>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[RMK].[USP_UC_X_Property_Get]");
             if (propertyId != 0)
             {
@@ -54,7 +55,8 @@ namespace BUSINESS.DAL
         public static List<RainmakerPropConfigGroup> GetRainmakerPropertyGroup(long? groupPropertID=null,long? PropertID=null)
         {
             List<RainmakerPropConfigGroup> lstRainMakerPropConfig = new List<RainmakerPropConfigGroup>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[RMK].[USP_UC_X_PropertyGroupProperty_Get]");
             if (groupPropertID != 0)
             {
@@ -89,7 +91,8 @@ namespace BUSINESS.DAL
         public static long RainmakerPropertyInsUpd(RainmakerPropConfig objRainmakerProperty)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[RMK].[usp_UC_X_Property_InsUpd]");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, objRainmakerProperty.PropertyID);
             db.AddInParameter(dbCommand, "@GenerateExtract", DbType.Boolean, objRainmakerProperty.GenerateExtract);
@@ -115,7 +118,8 @@ namespace BUSINESS.DAL
         public static long RainmakerPropertyGroupInsUpd(RainmakerPropConfigGroup objRainmakerPropertyGroup)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[RMK].[usp_UC_X_PropertyGroup_InsUpd]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, objRainmakerPropertyGroup.ID);     
             db.AddInParameter(dbCommand, "@Name", DbType.String, objRainmakerPropertyGroup.Name);    
@@ -139,7 +143,8 @@ namespace BUSINESS.DAL
         public static List<RainmakerPropConfig> GetRainmakerPropertyList(long? GroupPropId)
         {
             List<RainmakerPropConfig> lstRainMakerProp = new List<RainmakerPropConfig>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[RMK].[USP_UC_X_PropertyGroupProperty_GetPropertyList]");
             if (GroupPropId != 0)
             {

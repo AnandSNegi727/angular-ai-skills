@@ -1,7 +1,7 @@
 using System;
 using System.Timers;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     public class DelayTimer
     {

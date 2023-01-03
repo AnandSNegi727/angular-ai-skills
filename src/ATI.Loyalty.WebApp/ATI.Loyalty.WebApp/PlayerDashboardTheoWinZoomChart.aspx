@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayerDashboardTheoWinZoomChart.aspx.cs" Inherits="HA.HALo.WebApp.PlayerDashboardTheoWinZoomChart" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayerDashboardTheoWinZoomChart.aspx.cs" Inherits="ATI.Loyalty.WebApp.PlayerDashboardTheoWinZoomChart" %>
 
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igch" %>
@@ -38,7 +38,7 @@
         </div>
 
         <div class="row ">
-            <div class="col col-md">
+            <div class="col col-md" id ="dvTheoWinGraph" runat="server">
                 <igch:UltraChart ID="TheoWinZoomChart" runat="server"
                     ChartType="PieChart3D" Transform3D-Perspective="100"
                     Transform3D-Scale="80" Transform3D-XRotation="45" Transform3D-YRotation="45"

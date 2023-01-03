@@ -1,23 +1,26 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.Web.Services;
 using System.Web.Script.Services;
-using Entity;
+using System.Web.Services;
+using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment_Configuration;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Player_Enrollment_Configuration;
+using Entity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerEnrollmentConfiguration : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session[GlobalConstants.USERSESSIONDATA] == null)
+            {
+                Response.Redirect("Login.aspx");
+            }
             if (!IsPostBack)
             {
                 divEnrollmentTypeControl.Visible = true;

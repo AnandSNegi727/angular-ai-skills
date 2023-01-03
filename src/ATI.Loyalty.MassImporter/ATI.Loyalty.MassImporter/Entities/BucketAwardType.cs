@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Net.Sockets;
 
-namespace HALo.BulkUpdateUtility.Entities
+namespace ATI.Loyalty.BulkUpdateUtility.Entities
 {
     public class BucketAwardType
     {

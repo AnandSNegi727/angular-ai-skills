@@ -219,4 +219,13 @@
   <data name="PrizeName" xml:space="preserve">
     <value>Prize Name</value>
   </data>
+  <data name="Private" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="CalendarYear" xml:space="preserve">
+    <value>Calendar Year</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
 </root>

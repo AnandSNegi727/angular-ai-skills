@@ -1,20 +1,18 @@
-using ATI.Loyalty.Common.Shared.Helpers;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.MessageHelper;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.MessageHelper;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using static System.Windows.Visibility;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerSearchShortcut.xaml
@@ -26,6 +24,8 @@ namespace HALo.SideCar.Client.UserControls
         private bool _track2ReadStarted = false;
         private PlayerSearchShortcutVM _viewModel = null;
         private string _universalPlayerId = string.Empty;
+        private ClientManager _clientManager = null;
+
         #endregion
 
         #region Constructor
@@ -38,6 +38,8 @@ namespace HALo.SideCar.Client.UserControls
 
             _viewModel = new PlayerSearchShortcutVM();
             this.DataContext = _viewModel;
+            _clientManager = new ClientManager();
+
         }
         #endregion
 
@@ -121,13 +123,25 @@ namespace HALo.SideCar.Client.UserControls
             {
                 if (_readComplete || _viewModel.ReadComplete)
                 {
-                    string universalPlayerId = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtPlayerId.Text));
-                    if (!string.IsNullOrEmpty(universalPlayerId) && ValidatePlayerId(universalPlayerId))
+                    UC_PL_Player player = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtPlayerId.Text));
+                    if (!string.IsNullOrEmpty(player.UniversalPlayerID) && ValidatePlayerId(player.UniversalPlayerID))
                     {
                         _viewModel.PlayerFound = true;
-                        Messenger.CardSwiped(universalPlayerId);
+                        Messenger.CardSwiped(player.UniversalPlayerID);
                         this.Visibility = Visibility.Collapsed;
                         ResetReadStatus();
+                    }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                        lblSwipeAgain.Visibility = Visible;
+                    }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && !player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.PlayerNotFound + '.';
+
                     }
                     else
                     {
@@ -171,7 +185,23 @@ namespace HALo.SideCar.Client.UserControls
             {
                 if (_readComplete || _viewModel.ReadComplete)
                 {
-                    _universalPlayerId = CardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtCardId.Password));
+                    UC_PL_Player player = _clientManager.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(txtCardId.Password));
+                    _universalPlayerId = player.UniversalPlayerID;
+
+                    if (string.IsNullOrEmpty(player.UniversalPlayerID) && player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.Invalid_CardSwipe_Error_Msg;
+                        lblSwipeAgain.Visibility = Visible;
+                    }
+                    else if (string.IsNullOrEmpty(player.UniversalPlayerID) && !player.IsCardSwipe)
+                    {
+                        txtPlayerId.Text = txtCardId.Password = string.Empty;
+                        lblSwipeAgain.Text = GlobalConstants.PlayerNotFound + '.';
+                        lblSwipeAgain.Visibility = Visible;
+
+
+                    }
                 }
             }
             catch (Exception ex)

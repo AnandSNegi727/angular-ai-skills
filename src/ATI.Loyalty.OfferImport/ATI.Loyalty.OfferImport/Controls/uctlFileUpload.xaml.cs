@@ -1,13 +1,13 @@
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
 using System.Data;
 using System;
-using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Resources;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for UcFileUpload.xaml - Step 4
@@ -40,7 +40,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("BrowseCSVButton_Click", "OfferUploadUtility.UcFileUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("BrowseCSVButton_Click", "ATI.Loyalty.OfferImport.UcFileUpload", ex.Message);
             }
         }
 
@@ -54,7 +54,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonBack_Click", "OfferUploadUtility.UcFileUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonBack_Click", "ATI.Loyalty.OfferImport.UcFileUpload", ex.Message);
             }
         }
 
@@ -89,7 +89,7 @@ namespace OfferUploadUtility.Controls
                 }
                 catch (Exception ex)
                 {
-                    ErrorLoggerDal.ErrorLog("ExcelAsDataSet", "OfferUploadUtility.BulkUploadUtlity", ex.Message);
+                    ErrorLoggerDal.ErrorLog("ExcelAsDataSet", "ATI.Loyalty.OfferImport.BulkUploadUtlity", ex.Message);
                     return;
                 }
                 var element = (UctlHome)BulkUploadUtlity.GetDescendantFromName(Application.Current.MainWindow, "HomeControl");
@@ -99,7 +99,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonNext_Click", "OfferUploadUtility.UcFileUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonNext_Click", "ATI.Loyalty.OfferImport.UcFileUpload", ex.Message);
             }
         }
     }

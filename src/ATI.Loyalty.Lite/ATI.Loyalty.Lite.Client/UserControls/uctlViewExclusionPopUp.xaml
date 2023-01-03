@@ -1,14 +1,14 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlViewExclusionPopUp"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlViewExclusionPopUp"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
              xmlns:igDP="http://infragistics.com/DataPresenter"
-             xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
-             xmlns:vm="clr-namespace:HALo.SideCar.Client.ViewModel"
+             xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
+             xmlns:vm="clr-namespace:ATI.Loyalty.Lite.Client.ViewModel"
              mc:Ignorable="d" 
-            Height="600" Width="750" d:DesignHeight="409">
+            Height="600" Width="800" d:DesignHeight="409">
     <UserControl.DataContext>
         <vm:ViewExclusionPopUpVM></vm:ViewExclusionPopUpVM>
     </UserControl.DataContext>
@@ -16,7 +16,7 @@
         <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
     </UserControl.Resources>
     <Grid>
-        <Border Name="DialogPanel" Height="350" Width="750"  VerticalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
+        <Border Name="DialogPanel" Height="350" Width="800"  VerticalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
             <StackPanel>
                 <StackPanel>
                     <Grid Background="{DynamicResource TitleBackGroundColor}">
@@ -27,58 +27,70 @@
                     </Grid>
                     <DataGrid IsReadOnly="True" Margin="20,20,20,0" Name="dataGridRevenue" ItemsSource="{Binding ExclusionPlans}" CanUserSortColumns="False" CanUserReorderColumns="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden"  Width="Auto" Height="200" AutoGenerateColumns="False" CanUserResizeColumns="False" CanUserResizeRows="False" >
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Type" Binding="{Binding Path=ExclusionPlanName}" Width="140" TextBlock.TextAlignment="Center">
+                            <DataGridTextColumn Header="Transaction Date" Width="140" Binding="{Binding Path=TransactionDateTime}">
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding TransactionDateTime}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Path=ExclusionPlanName}" Width="100" TextBlock.TextAlignment="Center">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding ExclusionPlanName}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Name" Binding="{Binding Path=ExclusionPlanNameString}" Width="140">
+                            <DataGridTextColumn Header="Name" Binding="{Binding Path=ExclusionPlanNameString}" Width="100">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding ExclusionPlanNameString}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Property" Binding="{Binding Path=Property}" Width="130">
+                            <DataGridTextColumn Header="Property" Binding="{Binding Path=Property}" Width="90">
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding Property}" />
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Excluded Property" Binding="{Binding Path=ExcludedPropertyNames}" Width="165">
+                            <DataGridTextColumn Header="Excluded Property" Binding="{Binding Path=ExcludedPropertyNames}" Width="130">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding ExcludedPropertyNames}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Start Date" Width="111" Binding="{Binding Path=StartDate}"></DataGridTextColumn>
-                            <DataGridTextColumn Header="End Date" Width="111" Binding="{Binding Path=EndDate}"></DataGridTextColumn>
-                            <DataGridTemplateColumn Width="*" MinWidth="50">
+                            <DataGridTextColumn Header="Start Date" Width="75" Binding="{Binding Path=StartDate}"></DataGridTextColumn>
+                            <DataGridTextColumn Header="End Date" Width="75" Binding="{Binding Path=EndDate}"></DataGridTextColumn>
+                            <DataGridTemplateColumn Width="50">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <Button Width="15" Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl},Mode=FindAncestor},Path=DataContext.ViewCommand}" CommandParameter="{Binding}"  Visibility="{Binding Path = IsViewButtonVisible,Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Button.Background>
-                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/HALo.SideCar.Client;component/Images/view-icon.png"></ImageBrush>
+                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/view-icon.png"></ImageBrush>
                                                 </Button.Background>
                                             </Button>
                                             <Button Width="15" Margin="0,0,3,0" Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl},Mode=FindAncestor},Path=DataContext.EditCommand}" CommandParameter="{Binding}"  Visibility="{Binding Path = IsEditButtonVisible,Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Button.Background>
-                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/HALo.SideCar.Client;component/Images/edit-icon.png"></ImageBrush>
+                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/edit-icon.png"></ImageBrush>
                                                 </Button.Background>
                                             </Button>
                                             <Button Width="20" Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl},Mode=FindAncestor},Path=DataContext.RemoveCommand}" CommandParameter="{Binding}"  Visibility="{Binding Path = IsRemovable,Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Button.Background>
-                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/HALo.SideCar.Client;component/Images/btnclose.png"></ImageBrush>
+                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/btnclose.png"></ImageBrush>
                                                 </Button.Background>
                                             </Button>
                                         </StackPanel>
-                                       
+
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <Button Name="btnAddExclusion" Command="{Binding Path=AddCommand}" Visibility="{Binding IsAddVisible}" Margin="500,10,0,50"  VerticalAlignment="Center" VerticalContentAlignment="Center" Foreground="White" Background="{DynamicResource TitleBackGroundColor}" Content="Add Configurable Exclusion" Height="30" Width="160"  />
+                    <Button Name="btnAddExclusion" Command="{Binding Path=AddCommand}" Visibility="{Binding IsAddVisible}" Margin="595,10,0,50"  VerticalAlignment="Center" VerticalContentAlignment="Center" Foreground="White" Background="{DynamicResource TitleBackGroundColor}" Content="Add Configurable Exclusion" Height="30" Width="160"  />
                 </StackPanel>
             </StackPanel>
         </Border>

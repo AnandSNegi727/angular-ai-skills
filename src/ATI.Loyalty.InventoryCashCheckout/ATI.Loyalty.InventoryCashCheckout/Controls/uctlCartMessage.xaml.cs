@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using System.Data;
 using System.Linq;
@@ -10,8 +10,8 @@ using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.DAL;
 using GiftPointsRedemptionClient.Entities;
 using GiftPointsRedemptionClient.Logging;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared.Helpers;
 
 namespace GiftPointsRedemptionClient.Controls
 {
@@ -310,7 +310,7 @@ namespace GiftPointsRedemptionClient.Controls
                             try
                             {
                                 int userId = 0;
-                                ConfigurationBLL _bll = new ConfigurationBLL(Constants.HaLoCoreDb);
+                                ConfigurationBLL _bll = new ConfigurationBLL(ATI.Loyalty.Common.Shared.GlobalConstants.OasisLoyaltyDB);
                                 bool userAdded = _bll.MergeUser(string.Empty, App.InventoryCashCheckout);
                                 if (userAdded)
                                 {

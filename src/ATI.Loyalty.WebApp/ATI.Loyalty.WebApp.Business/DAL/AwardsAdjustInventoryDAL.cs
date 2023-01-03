@@ -5,7 +5,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
@@ -31,7 +31,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsAdjustInventoryDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion

@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -67,6 +67,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnPanelEdit;
+
+        /// <summary>
+        /// hdnUserName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnUserName;
 
         /// <summary>
         /// duplicateFirstName control.
@@ -141,6 +150,42 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnIsDuplicateChecked;
 
         /// <summary>
+        /// hdnImagease64 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnImagease64;
+
+        /// <summary>
+        /// ServiceURL control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField ServiceURL;
+
+        /// <summary>
+        /// hdnCardScanRescan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnCardScanRescan;
+
+        /// <summary>
+        /// hdnCardImageCapture control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnCardImageCapture;
+
+        /// <summary>
         /// hdnLinkButton control.
         /// </summary>
         /// <remarks>
@@ -157,6 +202,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl headerTitle;
+
+        /// <summary>
+        /// lblMsgIdentity control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMsgIdentity;
 
         /// <summary>
         /// pnlEnrolType control.
@@ -213,6 +267,24 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Label reqEnrollmentProperty;
 
         /// <summary>
+        /// Panel5 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel Panel5;
+
+        /// <summary>
+        /// imgCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ImageButton imgCard;
+
+        /// <summary>
         /// pnlSubSection control.
         /// </summary>
         /// <remarks>
@@ -231,22 +303,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Panel pnlPlayerIdentity;
 
         /// <summary>
-        /// lblMsgIdentity control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMsgIdentity;
-
-        /// <summary>
         /// ucPlayerIdentity control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucPlayerIdentity ucPlayerIdentity;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerIdentity ucPlayerIdentity;
 
         /// <summary>
         /// pnlIdentification control.
@@ -471,7 +534,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucPlayerPin ucPlayerPin;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerPin ucPlayerPin;
 
         /// <summary>
         /// pnlGlobalPreferenceCard control.
@@ -498,7 +561,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucGlobalPreference ucGlobalPreference;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucGlobalPreference ucGlobalPreference;
 
         /// <summary>
         /// dvPnlSubSection control.
@@ -570,7 +633,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucDuplicateAccount_Popup ucDuplicateAccount;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucDuplicateAccount_Popup ucDuplicateAccount;
 
         /// <summary>
         /// pnlViewPatron control.
@@ -588,7 +651,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucPatronAccount ucPatronAccount;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucPatronAccount ucPatronAccount;
 
         /// <summary>
         /// pnlCancelNotify control.
@@ -652,51 +715,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnYes;
-
-        /// <summary>
-        /// pnlPrintcard control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlPrintcard;
-
-        /// <summary>
-        /// lblNumberOfCard control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblNumberOfCard;
-
-        /// <summary>
-        /// txtNumberOfCard control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNumberOfCard;
-
-        /// <summary>
-        /// lblMaxNumberOfCard control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMaxNumberOfCard;
-
-        /// <summary>
-        /// btnNUmberOfCard control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNUmberOfCard;
 
         /// <summary>
         /// hdnPlayer control.
@@ -1147,5 +1165,95 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel Panel4;
+
+        /// <summary>
+        /// pnlCaptureImageModalPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel pnlCaptureImageModalPopup;
+
+        /// <summary>
+        /// Label7 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label Label7;
+
+        /// <summary>
+        /// playerImage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image playerImage;
+
+        /// <summary>
+        /// updPnlPrintCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updPnlPrintCard;
+
+        /// <summary>
+        /// lblNumberOfCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblNumberOfCard;
+
+        /// <summary>
+        /// txtNumberOfCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtNumberOfCard;
+
+        /// <summary>
+        /// lblMaxNumberOfCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMaxNumberOfCard;
+
+        /// <summary>
+        /// lblMaxCardPrintException control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMaxCardPrintException;
+
+        /// <summary>
+        /// hdnMaxCardCount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnMaxCardCount;
+
+        /// <summary>
+        /// btnNUmberOfCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnNUmberOfCard;
     }
 }

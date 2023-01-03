@@ -4,10 +4,10 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlBucketAwardsDetails.xaml
@@ -74,6 +74,7 @@ namespace HALo.SideCar.Client.UserControls
                 txtAvailableAmount.Text = objBucketAwardDetails[0].AvailableAmount.HasValue ? clientmanger.GetFormatedBalance(objBucketAwardDetails[0].AvailableAmount.Value, ClientManager.CurrentSelectedBucketViewName) : string.Empty;
                 txtRedeemedProperty.Text = string.IsNullOrEmpty(objBucketAwardDetails[0].RedeemedProperty) ? string.Empty : objBucketAwardDetails[0].RedeemedProperty;
                 txtLocation.Text = string.IsNullOrEmpty(objBucketAwardDetails[0].RedeemedLocation) ? string.Empty : objBucketAwardDetails[0].RedeemedLocation;
+                txtPrivate.Text = ClientManager.CurrentSelectedPrivateAward;
                 txtDisclaimer.Text = ""; //string.IsNullOrEmpty(objBucketAwardDetails[0].Disclaimer) ? string.Empty : objBucketAwardDetails[0].Disclaimer;
                 var lstProperty = new List<String>();
                 string properties = string.IsNullOrEmpty(objBucketAwardDetails[0].Properties) ? string.Empty : objBucketAwardDetails[0].Properties;

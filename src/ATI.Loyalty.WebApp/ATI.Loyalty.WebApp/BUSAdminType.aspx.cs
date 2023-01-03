@@ -1,14 +1,14 @@
 using System;
 using System.Linq;
 using System.Web.UI;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.GridControls;
 using BUSINESS.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BUSAdminType : System.Web.UI.Page
     {

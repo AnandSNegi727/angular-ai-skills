@@ -1,12 +1,13 @@
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Dcomp;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -16,7 +17,7 @@ using System.Web;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DcompBucketParameter : BasePage
     {
@@ -109,7 +110,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    var pitParams = BucketApiHandler.ApiAccess.GetPitBucketParams(bucketViewId, propertyId);
+                    var pitParams = ApiHelper.RestApiAccess.GetPitBucketParams(bucketViewId, propertyId);
                     ddlCompBasis.SelectedValue = pitParams.CompBasisID.ToString();
                     ddlCompMethod.SelectedValue = pitParams.CompMethodID.ToString();
                     txtBasisQuantity.Text = pitParams.BasisQty.ToString();
@@ -188,7 +189,7 @@ namespace HA.HALo.WebApp
                         CreatedBy = sessionInfo.LoginName,
                         CreatedDate = DateTime.Now
                     };
-                    (bool isSuccess, string message) = BucketApiHandler.ApiAccess.AddOrUpdatePitBucketParams(pitConfigurations);
+                    (bool isSuccess, string message) = ApiHelper.RestApiAccess.AddOrUpdatePitBucketParams(pitConfigurations);
                     if (isSuccess)
                     {
                         SetMessage(false, true, Localize("SaveMessage"));

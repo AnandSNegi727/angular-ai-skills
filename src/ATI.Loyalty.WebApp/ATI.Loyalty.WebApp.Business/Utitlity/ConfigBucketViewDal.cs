@@ -1,7 +1,7 @@
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Data;
@@ -14,7 +14,8 @@ namespace BUSINESS.Utility
 	{
 		public long UpdatePrimaryBucketView(long oldPrimaryBvId, long newPrimaryBvId, long userId)
 		{
-			Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
 			long saved = 0;
 			try

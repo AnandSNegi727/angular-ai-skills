@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -48,7 +48,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.UserControls.uc_PlayerDashBoardDetails UcPlayerDashBoardDetails;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_PlayerDashBoardDetails UcPlayerDashBoardDetails;
 
         /// <summary>
         /// updPlayerDashboard control.
@@ -507,6 +507,6 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucAlert;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucAlert;
     }
 }

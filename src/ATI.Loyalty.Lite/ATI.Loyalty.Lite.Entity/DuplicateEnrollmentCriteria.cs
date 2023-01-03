@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     public class DuplicateEnrollmentCriteria
     {
@@ -16,5 +16,6 @@ namespace HALo.SideCar.Entity
         public bool IsStateRequired { get; set; }
         public bool IsAddreddRequired { get; set; }
         public bool IsDupeCheckDone { get; set; }
+        public bool IsIdentificationRequired { get; set; }
     }
 }

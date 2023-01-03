@@ -1,10 +1,10 @@
 using System;
 using System.Web.UI;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.CommonBase;
 
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class EVTManageOnetimeSchedule : BasePage
     {

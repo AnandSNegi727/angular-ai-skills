@@ -1,17 +1,20 @@
-using ATI.Loyalty.PlayerPin;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.PlayerPin;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlAddPlayerPin.xaml
@@ -59,7 +62,7 @@ namespace HALo.SideCar.Client.UserControls
 
             if (!string.IsNullOrEmpty(NewPinTextBox.Password) && !string.IsNullOrEmpty(VerifyPinTextBox.Password))
             {
-                PlayerPin objPin = new PlayerPin();
+                ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                 ClientManager clientManager = new ClientManager();
                 objPin = clientManager.GetPlayerPin(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), ClientManager.EncryptionKey);
                 if(!string.IsNullOrEmpty(objPin.Pin) && OldPinTextBox.Visibility == Visibility.Visible)
@@ -103,10 +106,17 @@ namespace HALo.SideCar.Client.UserControls
                         else
                         {
 
-                            PinCreateUpdate(objPin);
-                            ClientManager.Message = "PIN Inserted Successfully";
-                            App.PinStatus = "RESET PIN";
-                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            if(PinCreateUpdate(objPin))
+                            {
+                                ClientManager.Message = "PIN Inserted Successfully";
+                                App.PinStatus = "RESET PIN";
+                                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            }
+                            else
+                            {
+                                ClientManager.Message = "The process did not complete successfully";
+                                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            }
                         }
                     }
                 }
@@ -114,17 +124,25 @@ namespace HALo.SideCar.Client.UserControls
                 else if(string.IsNullOrEmpty(objPin.Pin) && objPin.PinID != 0 && OldPinTextBox.Visibility == Visibility.Visible)
                 {
                     string validateMessage = ValidatePin();
-                    if(!string.IsNullOrEmpty(validateMessage))
+                    if (!string.IsNullOrEmpty(validateMessage))
                     {
                         txtError.Text = validateMessage;
                         lblError.Visibility = Visibility.Visible;
-                    }   
+                    }
                     else
                     {
-                        PinCreateUpdate(objPin);
-                        ClientManager.Message = "PIN Inserted Successfully";
-                        App.PinStatus = "RESET PIN";
-                        UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        if (PinCreateUpdate(objPin))
+                        {
+                            ClientManager.Message = "PIN Inserted Successfully";
+                            App.PinStatus = "RESET PIN";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }
+                        else
+                        {
+                            ClientManager.Message = "The process did not complete successfully";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }
+                      
                     }             
                 }
                 else
@@ -137,17 +155,24 @@ namespace HALo.SideCar.Client.UserControls
                     }
                     else
                     {
-                        PinCreateUpdate(objPin);                        
-                        ClientManager.Message = "PIN Inserted Successfully";
-                        App.PinStatus = "RESET PIN";
-                        UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                    }
+                        if(PinCreateUpdate(objPin))
+                        {
+                            ClientManager.Message = "PIN Inserted Successfully";
+                            App.PinStatus = "RESET PIN";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }
+                        else
+                        {
+                            ClientManager.Message = "The process did not complete successfully";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }                                           }
                 }              
             }
         }
 
-        private void PinCreateUpdate(PlayerPin objPin)
+        private bool PinCreateUpdate(ATI.Loyalty.PlayerPin.PlayerPin objPin)
         {
+            bool result = true;
             DataSet dsTransaction = null;      
             ClientManager _clientManager = new ClientManager();
             objPin.PropertyID = ClientManager.PropertyID;
@@ -155,7 +180,7 @@ namespace HALo.SideCar.Client.UserControls
             objPin.TransStation = string.Empty;
             objPin.TransEmployee = ClientManager.LogedInUser;
             objPin.ModifiedBy = ClientManager.LogedInUser;
-            DataSet dsPinCrUp = _clientManager.ProcessPINCreateUpdateUniverse(ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.CorpProp, objPin.Pin, ClientManager.LogedInUser, ClientManager.PropertyID, ClientManager.LogedInUser, null);
+            DataSet dsPinCrUp = _clientManager.ProcessPINCreateUpdateUniverse(ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.PropertyName, objPin.Pin, ClientManager.LogedInUser, ClientManager.PropertyID, ClientManager.LogedInUser, null);
             if (dsPinCrUp != null && dsPinCrUp.Tables.Count > 0 && dsPinCrUp.Tables[0].Rows.Count > 0)
             {
                 long transactionid = Convert.ToInt64(dsPinCrUp.Tables[0].Rows[0][0]);
@@ -169,20 +194,45 @@ namespace HALo.SideCar.Client.UserControls
                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                     {
                         dsTransaction = _clientManager.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, objPin.PlayerID, playerMod, "1.0.0", "UNIVERSEPINUPDATE", "Universe", ClientManager.objPlayerSearch.UniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-
-                        if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                        List<UC_ST_OutboundTransaction> lstTransactions = new List<UC_ST_OutboundTransaction>();
+                        for (int i = 0; i < dsTransaction.Tables[0].Rows.Count; i++)
                         {
-                            if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
+                            UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
+                            transactionObject.MessageID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["MessageID"]);
+                            transactionObject.PropertyID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["PropertyID"]);
+                            transactionObject.PlayerID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["PlayerID"]);
+                            transactionObject.PlayerMod = Convert.ToInt32(dsTransaction.Tables[0].Rows[i]["PlayerMod"]);
+                            transactionObject.OutboundQueue = dsTransaction.Tables[0].Rows[i]["OutboundQueue"].ToString();
+                            transactionObject.OutboundTransactionTypeID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
+                            if (!string.IsNullOrEmpty(Convert.ToString(dsTransaction.Tables[0].Rows[i]["TransactionDateTime"])))
                             {
-                                _clientManager.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
+                                transactionObject.TransactionDateTime = Convert.ToDateTime(dsTransaction.Tables[0].Rows[i]["TransactionDateTime"]);
                             }
-                            //Push Player enrollment
-                            _clientManager.EnrollForeignPlayer(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.PropertyID);                    
+                            transactionObject.TransactionXML = dsTransaction.Tables[0].Rows[i]["TransactionXML"].ToString();
+                            transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                            if (!string.IsNullOrEmpty(Convert.ToString(dsTransaction.Tables[0].Rows[i]["CreatedDate"])))
+                            {
+                                transactionObject.CreatedDate = Convert.ToDateTime(dsTransaction.Tables[0].Rows[i]["CreatedDate"]);
+                            }
+                            transactionObject.CreatedBy = dsTransaction.Tables[0].Rows[i]["CreatedBy"].ToString();
+                            if (!string.IsNullOrEmpty(Convert.ToString(dsTransaction.Tables[0].Rows[i]["UpdatedDate"])))
+                            {
+                                transactionObject.UpdatedDate = Convert.ToDateTime(dsTransaction.Tables[0].Rows[i]["UpdatedDate"]);
+                            }
+                            transactionObject.UpdatedBy = dsTransaction.Tables[0].Rows[i]["UpdatedBy"].ToString();
+                            transactionObject.PropertyMod = Convert.ToInt32(dsTransaction.Tables[0].Rows[i]["PropertyMod"]);
+                            lstTransactions.Add(transactionObject);
+                           }
+                        if(lstTransactions != null && lstTransactions.Any())
+                        {
+                            result = _clientManager.PublishRequestToOutbound(lstTransactions);
                         }
+                        
                     }
                 }
 
             }
+            return result;
         }
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
@@ -222,38 +272,49 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        public string ValidatePin()
+        private string ValidatePin()
         {
-            string StrPin = NewPinTextBox.Password;
+            string strPin = NewPinTextBox.Password;
             ValidatePin objValidate = new ValidatePin();
-            string Str_Message = "";
+            string str_Message = string.Empty;
             DateTime? playerDOB = null;
             try
             {
-                if (ClientManager.objPlayerSearch.DateOfBirth != null)
+                if (ClientManager.objPlayerSearch.DateOfBirth != DateTime.MinValue)
                 {
                     playerDOB = ClientManager.objPlayerSearch.DateOfBirth;
                 }
-                if (!objValidate.AscSeqValidation(StrPin))
-                    Str_Message = "The PIN cannot be sequential. Example 0123,1234,2345";
-                else if (!objValidate.DescSeqValidation(StrPin))
-                    Str_Message = "The PIN cannot be sequential. Example 0987,9876,8765...";
-                else if (!objValidate.SameDigitVallidation(StrPin))
-                    Str_Message = "The PIN cannot be all of the same digits. Example 0000, 1111, 2222...";
-                if (Convert.ToDateTime(playerDOB) != DateTime.MinValue)
+
+                if (!objValidate.HasOnlyFourDigitsInPin(strPin))
                 {
-                    if (!objValidate.BirthdayCombinationValidation(StrPin, Convert.ToDateTime(playerDOB)))
-                        Str_Message = "The PIN cannot be combination of Birth Date.";
+                    str_Message = Client.Resources.Resource.NumericalPinValidationMsg;
                 }
-                if (Str_Message == string.Empty && Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId) > 0)
+                else if (!objValidate.AscSeqValidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.ASCSequentialPinValidationMsg;
+                }
+                else if (!objValidate.DescSeqValidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.DESCSequentialPinValidationMsg;
+                }
+                else if (!objValidate.SameDigitVallidation(strPin))
+                {
+                    str_Message = Client.Resources.Resource.SameDigitPinValidationMsg;
+                }
+                else if (!objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(playerDOB)))
+                {
+                    str_Message = Client.Resources.Resource.BDayCombinationPinValidationMsg;
+                }
+
+                if (str_Message == string.Empty && Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId) > 0)
                 {
                     bool isPlayerPinValid;
                     var _clientManager = new ClientManager();
-                    string _encryptedPIN = EncryptionUtil.Encrypt(StrPin, ClientManager.EncryptionKey);
+                    string _encryptedPIN = EncryptionUtil.Encrypt(strPin, ClientManager.EncryptionKey);
                     isPlayerPinValid = _clientManager.ProcessPINRepeatValidate(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), _encryptedPIN);
                     if (!isPlayerPinValid)
                     {
-                        Str_Message = PIN_REPEAT_VALIDATION_MESSAGE;
+                        str_Message = PIN_REPEAT_VALIDATION_MESSAGE;
                     }
                 }
             }
@@ -261,7 +322,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in ValidatePin. -->" + ex.Message);
             }
-            return Str_Message;
+            return str_Message;
         }
 
         private void NewPinTextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)

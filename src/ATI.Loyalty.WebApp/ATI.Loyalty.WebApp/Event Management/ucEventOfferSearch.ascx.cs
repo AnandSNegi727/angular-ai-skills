@@ -6,15 +6,16 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.EventManagement;
+using ATI.Loyalty.WebApp.EventManagement;
 using System.IO;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     /// <summary>
     /// 
@@ -34,8 +35,19 @@ namespace HA.HALo.WebApp.Event_Management
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+       
+        private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        GroupPermissionInfo _objGroupPermission;
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session[GROUP_PERMISSIONS] != null)
+            {
+                _objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
+            }
             if (!IsPostBack)
             {
                 PopulateOfferType();
@@ -83,9 +95,12 @@ namespace HA.HALo.WebApp.Event_Management
 
             EventManagementDal dal = new EventManagementDal();
             List<OfferSearchCriteria> offers = dal.GetOfferDetails(criteria);
-            if (offers != null && offers.Count > 0)
+            if (offers != null && offers.Count > 0)  
             {
-                offers = offers.Where(x => x.OfferType != OfferTypes.Bonusing.ToString() && ! x.IsKiosk).ToList();
+                offers = offers.Where(x => x.OfferType != OfferTypes.Bonusing.ToString() && ! x.IsKiosk ).ToList();
+                //add private offers to list only if user has MANAGEPRIVATEOFFER permission
+                if (!_objGroupPermission.MANAGEPRIVATEOFFER)
+                    offers = offers.Where(o => !o.IsPrivate).ToList();
             }
 
             grdCampaign.DataSource = offers;

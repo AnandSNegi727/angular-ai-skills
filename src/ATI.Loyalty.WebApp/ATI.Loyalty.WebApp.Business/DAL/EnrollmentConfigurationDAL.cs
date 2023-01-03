@@ -1,24 +1,21 @@
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL.Interface;
+using Entity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
-using System.IO;
 using System.Linq;
-using System.Web.Configuration;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Common.Shared;
+using System.Reflection;
 using System.Transactions;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Data.TVPs;
-using BUSINESS.DAL.Interface;
 
 namespace BUSINESS.DAL
 {
@@ -34,7 +31,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public EnrollmentConfigurationDAL()
         {
-            _connectionString = GlobalConstants.HALOCoreCnnString;
+            _connectionString = GlobalConstants.LOYALTYCONNSTRING;
         }
 
         /// <summary>
@@ -47,15 +44,13 @@ namespace BUSINESS.DAL
         }
         #endregion
 
-
-
-
         #region Enrollment Type
 
         public static DataSet GetAllActiveProperties()
         {
             DataSet dsProperties = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AllActiveProperty_Get");
             try
             {
@@ -71,7 +66,8 @@ namespace BUSINESS.DAL
         public static DataSet GetAccountTypeMaster(long? AccountTypeMasterID)
         {
             DataSet dsEnrollment = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccountTypeMaster_Get");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, AccountTypeMasterID);
 
@@ -89,7 +85,8 @@ namespace BUSINESS.DAL
         public static List<EnrollmentTypeField> GetEnrollmentTypeField(long? EnrollmentTypeFieldID)
         {
             List<EnrollmentTypeField> lstEnrollmentTypeField = new List<EnrollmentTypeField>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeField_Get");
@@ -120,87 +117,118 @@ namespace BUSINESS.DAL
         public static DataSet GetEnrollmentType(long? EnrollmentTypeID, string EnrollmentName, bool? Active, long? PropertyID)
         {
             DataSet dsEnrollment = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentType_Get");
-            db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, EnrollmentTypeID);
-            db.AddInParameter(dbCommand, "@Name", DbType.String, EnrollmentName);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, Active);
-            db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
-
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentType_Get");
+            db.AddInParameter(dbCommand, "@" + GlobalConstants.ENROLLMENT_TYPE_ID, DbType.Int64, EnrollmentTypeID);
+            db.AddInParameter(dbCommand, "@" + GlobalConstants.NAME, DbType.String, EnrollmentName);
+            db.AddInParameter(dbCommand, "@" + GlobalConstants.ACTIVE, DbType.Boolean, Active);
+            db.AddInParameter(dbCommand, "@" + GlobalConstants.PROPERTY_ID, DbType.Int64, PropertyID);
 
             try
             {
                 dsEnrollment = db.ExecuteDataSet(dbCommand);
+
+                //Call sort extension method.
+                dsEnrollment = dsEnrollment.SortDataSetByColumn(GlobalConstants.NAME);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEnrollmentType", "EnrollmentConfigurationDAL", ex.Message);
+                LoggingManager.WriteError(ex);
             }
             return dsEnrollment;
         }
 
-        public static long InsertAccountType(AccountType AccountType)
+        public static long InsertAccountType(AccountType AccountType, List<long> PropertyIds, long MenuID)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentType_Insert");
-
-            db.AddInParameter(dbCommand, "@AccountTypeMasterID", DbType.Int64, AccountType.AccountTypeMasterData.ID);
-            db.AddInParameter(dbCommand, "@Name", DbType.String, AccountType.Name);
-            db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, AccountType.PropertyID);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, AccountType.Active);
-            db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, AccountType.CreatedBy);
-            db.AddInParameter(dbCommand, "@" + GlobalConstants.IS_ENROLLMENT_DEFAULT, DbType.Boolean, AccountType.IsEnrollmentDefault);
-            try
+            using (TransactionScope scope = new TransactionScope())
             {
-                var obj = db.ExecuteScalar(dbCommand);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentType_Insert");
 
-                if (obj != null)
+                db.AddOutParameter(dbCommand, "@" + GlobalConstants.ACCOUNT_TYPE_ID, DbType.Int64, 0);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.ACCOUNT_TYPE_MASTER_ID, DbType.Int64, AccountType.AccountTypeMasterData.ID);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.NAME, DbType.String, AccountType.Name);
+                SqlParameter paramBucketViews = new SqlParameter("@" + GlobalConstants.PROPERTIES, GetPropertiesIdDataTable(PropertyIds));
+                paramBucketViews.SqlDbType = SqlDbType.Structured;
+                dbCommand.Parameters.Add(paramBucketViews);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.ACTIVE, DbType.Boolean, AccountType.Active);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.CREATED_BY, DbType.String, AccountType.CreatedBy);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.MENU_ID, DbType.Int64, MenuID);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.IS_ENROLLMENT_DEFAULT, DbType.Boolean, AccountType.IsEnrollmentDefault);
+                try
                 {
-                    saved = Convert.ToInt64(obj);
+                    db.ExecuteNonQuery(dbCommand);
+
+                    string AccountTypeID = db.GetParameterValue(dbCommand, GlobalConstants.ACCOUNT_TYPE_ID).ToString();
+                    if (!string.IsNullOrEmpty(AccountTypeID))
+                    {
+                        saved = Convert.ToInt64(AccountTypeID);
+                    }
+                    scope.Complete();
                 }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InsertAccountType", "EnrollmentConfigurationDAL", ex.Message);
+                catch (Exception ex)
+                {
+                    scope.Complete();
+                    LoggingManager.WriteError(ex);
+                }
             }
             return saved;
         }
 
-        public static long UpdateAccountType(AccountType AccountType)
+        public static long UpdateAccountType(AccountType AccountType, List<long> PropertyIds, long MenuID)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentType_Update");
-            db.AddInParameter(dbCommand, "@AccountTypeID", DbType.Int64, AccountType.ID);
-            db.AddInParameter(dbCommand, "@AccountTypeMasterID", DbType.Int64, AccountType.AccountTypeMasterData.ID);
-            db.AddInParameter(dbCommand, "@Name", DbType.String, AccountType.Name);
-            db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, AccountType.PropertyID);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, AccountType.Active);
-            db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, AccountType.UpdatedBy);
-            db.AddInParameter(dbCommand, "@" + GlobalConstants.IS_ENROLLMENT_DEFAULT, DbType.Boolean, AccountType.IsEnrollmentDefault);
-            try
+            using (TransactionScope scope = new TransactionScope())
             {
-                var obj = db.ExecuteScalar(dbCommand);
-                if (obj != null)
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentType_Update");
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.ACCOUNT_TYPE_ID, DbType.Int64, AccountType.ID);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.ACCOUNT_TYPE_MASTER_ID, DbType.Int64, AccountType.AccountTypeMasterData.ID);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.NAME, DbType.String, AccountType.Name);
+                SqlParameter paramBucketViews = new SqlParameter("@" + GlobalConstants.PROPERTIES, GetPropertiesIdDataTable(PropertyIds));
+                paramBucketViews.SqlDbType = SqlDbType.Structured;
+                dbCommand.Parameters.Add(paramBucketViews);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.ACTIVE, DbType.Boolean, AccountType.Active);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.UPDATED_BY, DbType.String, AccountType.UpdatedBy);
+                db.AddInParameter(dbCommand, "@" + GlobalConstants.IS_ENROLLMENT_DEFAULT, DbType.Boolean, AccountType.IsEnrollmentDefault);
+                try
                 {
-                    saved = Convert.ToInt64(obj);
+                    db.ExecuteNonQuery(dbCommand);
+                    scope.Complete();
+                    saved = AccountType.ID;
+                }
+                catch (Exception ex)
+                {
+                    scope.Complete();
+                    LoggingManager.WriteError(ex);
                 }
             }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdateAccountType", "EnrollmentConfigurationDAL", ex.Message);
-            }
             return saved;
+        }
+
+        private static DataTable GetPropertiesIdDataTable(List<long> PropertyIds)
+        {
+            DataTable dt = new DataTable(GlobalConstants.PROPERTIES);
+            dt.Columns.Add(GlobalConstants.PROPERTY_ID, typeof(short));
+
+            foreach (var propertyId in PropertyIds)
+                dt.Rows.Add(propertyId);
+
+            return dt;
         }
 
         public static EnrollmentTypeCriteria GetEnrollmentTypeCriteria(long? AccountTypeID)
         {
             EnrollmentTypeCriteria enrollCriteria = new EnrollmentTypeCriteria();
             enrollCriteria.EnrollmentTypeFieldList = new List<EnrollmentTypeField>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeCriteria_Get");
-            db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, AccountTypeID);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentTypeCriteria_Get");
+            db.AddInParameter(dbCommand, "@" + GlobalConstants.ENROLLMENT_TYPE_ID, DbType.Int64, AccountTypeID);
             try
             {
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -209,45 +237,52 @@ namespace BUSINESS.DAL
                     {
                         while (dataReader.Read())
                         {
-                            // Entry For AccountTypeData
-                            enrollCriteria.AccountTypeData = new AccountType();
-                            enrollCriteria.AccountTypeData.ID = DataParser.GetSafeLong(dataReader, "TypeID", 0);
-                            enrollCriteria.AccountTypeData.Name = DataParser.GetSafeString(dataReader, "TypeName", string.Empty);
-                            enrollCriteria.AccountTypeData.PropertyID = DataParser.GetSafeLong(dataReader, "PropertyID", 0);
-                            enrollCriteria.AccountTypeData.PropertyName = DataParser.GetSafeString(dataReader, "PropertyName", string.Empty);
-                            enrollCriteria.AccountTypeData.AccountTypeMasterData = new AccountTypeMaster();
-                            enrollCriteria.AccountTypeData.AccountTypeMasterData.ID = DataParser.GetSafeLong(dataReader, "TypeMasterID", 0);
-                            enrollCriteria.AccountTypeData.IsEnrollmentDefault = DataParser.GetSafeBool(dataReader, GlobalConstants.IS_ENROLLMENT_DEFAULT, false);
+                            // Entry For AccountTypeData                                                                                                  
+                            var propertyId = DataParser.GetSafeLong(dataReader, GlobalConstants.PROPERTY_ID, 0);
+                            var isPropertyExist = enrollCriteria.AccountTypeData.Any(x => x.PropertyID == propertyId);
+                            if (!isPropertyExist)
+                            {
+                                AccountType accountType = new AccountType();
+                                accountType.ID = DataParser.GetSafeLong(dataReader, GlobalConstants.TYPE_ID, 0);
+                                accountType.Name = DataParser.GetSafeString(dataReader, GlobalConstants.TYPE_NAME, string.Empty);
+                                accountType.PropertyID = propertyId;
+                                accountType.PropertyName = DataParser.GetSafeString(dataReader, GlobalConstants.PROPERTY_NAME, string.Empty);
+                                accountType.AccountTypeMasterData = new AccountTypeMaster();
+                                accountType.AccountTypeMasterData.ID = DataParser.GetSafeLong(dataReader, GlobalConstants.TYPE_MASTER_ID, 0);
+                                accountType.IsEnrollmentDefault = DataParser.GetSafeBool(dataReader, GlobalConstants.IS_ENROLLMENT_DEFAULT, false);
+                                enrollCriteria.AccountTypeData.Add(accountType);
+                            }
                             EnrollmentTypeField enrollmentTypeField = new EnrollmentTypeField();
-                            enrollmentTypeField.EnrollmentTypeFieldID = DataParser.GetSafeLong(dataReader, "TypeFieldID", 0);
-                            enrollmentTypeField.EnrollmentTypeCriteriaID = DataParser.GetSafeLong(dataReader, "TypeCriteriaID", 0);
-                            enrollmentTypeField.Name = DataParser.GetSafeString(dataReader, "TypeFieldName", string.Empty);
-                            enrollmentTypeField.FieldName = DataParser.GetSafeString(dataReader, "FieldName", string.Empty);
-                            enrollmentTypeField.IsRequired = DataParser.GetSafeBool(dataReader, "IsRequired", false);
-                            enrollmentTypeField.IsOptional = DataParser.GetSafeBool(dataReader, "IsOptional", false);
-                            enrollmentTypeField.IsNotVisible = DataParser.GetSafeBool(dataReader, "IsNotVisible", false);
+                            enrollmentTypeField.EnrollmentTypeFieldID = DataParser.GetSafeLong(dataReader, GlobalConstants.TYPE_FIELD_ID, 0);
+                            enrollmentTypeField.EnrollmentTypeCriteriaID = DataParser.GetSafeLong(dataReader, GlobalConstants.TYPE_CRITERIA_ID, 0);
+                            enrollmentTypeField.Name = DataParser.GetSafeString(dataReader, GlobalConstants.TYPE_FIELD_NAME, string.Empty);
+                            enrollmentTypeField.FieldName = DataParser.GetSafeString(dataReader, GlobalConstants.FIELD_NAME, string.Empty);
+                            enrollmentTypeField.IsRequired = DataParser.GetSafeBool(dataReader, GlobalConstants.IS_REQUIRED, false);
+                            enrollmentTypeField.IsOptional = DataParser.GetSafeBool(dataReader, GlobalConstants.IS_OPTIONAL, false);
+                            enrollmentTypeField.IsNotVisible = DataParser.GetSafeBool(dataReader, GlobalConstants.IS_NOT_VISIBLE, false);
                             enrollCriteria.EnrollmentTypeFieldList.Add(enrollmentTypeField);
                         }
                     }
                 }
 
-                if (enrollCriteria.AccountTypeData == null)
+                if (enrollCriteria.AccountTypeData == null && enrollCriteria.AccountTypeData.Count == 0)
                 {
                     DataSet ds = GetEnrollmentType(AccountTypeID, null, null, null);
-                    if (ds != null && ds.Tables[0].Rows.Count > 0)
+                    if (ds.HasData())
                     {
-                        enrollCriteria.AccountTypeData = new AccountType();
-                        enrollCriteria.AccountTypeData.ID = Convert.ToInt64(ds.Tables[0].Rows[0]["ID"]);
-                        enrollCriteria.AccountTypeData.Name = ds.Tables[0].Rows[0]["Name"].ToString();
-                        enrollCriteria.AccountTypeData.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[0]["PropertyID"]);
-                        enrollCriteria.AccountTypeData.AccountTypeMasterData = new AccountTypeMaster();
-                        enrollCriteria.AccountTypeData.AccountTypeMasterData.ID = Convert.ToInt64(ds.Tables[0].Rows[0]["AccountTypeMasterID"]);
+                        AccountType accountType = new AccountType();
+                        accountType.ID = Convert.ToInt64(ds.Tables[0].Rows[0][GlobalConstants.ID]);
+                        accountType.Name = ds.Tables[0].Rows[0][GlobalConstants.NAME].ToString();
+                        accountType.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[0][GlobalConstants.PROPERTY_ID]);
+                        accountType.AccountTypeMasterData = new AccountTypeMaster();
+                        accountType.AccountTypeMasterData.ID = Convert.ToInt64(ds.Tables[0].Rows[0][GlobalConstants.ACCOUNT_TYPE_MASTER_ID]);
+                        enrollCriteria.AccountTypeData.Add(accountType);
                     }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEnrollmentTypeCriteria", "EnrollmentConfigurationDAL", ex.Message);
+                LoggingManager.WriteError(ex);
             }
             return enrollCriteria;
         }
@@ -257,14 +292,17 @@ namespace BUSINESS.DAL
             long ID = 0;
             bool result = false;
 
-            long AccountTypeID = EnrollmentTypeCriteria.AccountTypeData.ID;
-            foreach (EnrollmentTypeField enrollmentTypeField in EnrollmentTypeCriteria.EnrollmentTypeFieldList)
+            foreach (var accountType in EnrollmentTypeCriteria.AccountTypeData)
             {
-                ID = InsertEnrollmentTypeField(AccountTypeID, enrollmentTypeField, EnrollmentTypeCriteria.User);
-            }
-            if (ID > 0)
-            {
-                result = true;
+                long AccountTypeID = accountType.ID;
+                foreach (EnrollmentTypeField enrollmentTypeField in EnrollmentTypeCriteria.EnrollmentTypeFieldList)
+                {
+                    ID = InsertEnrollmentTypeField(AccountTypeID, enrollmentTypeField, EnrollmentTypeCriteria.User);
+                }
+                if (ID > 0)
+                {
+                    result = true;
+                }
             }
             return result;
         }
@@ -272,7 +310,8 @@ namespace BUSINESS.DAL
         private static long InsertEnrollmentTypeField(long EnrollTypeID, EnrollmentTypeField enrollmentTypeField, string userName)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeCriteria_Insert");
 
             db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, EnrollTypeID);
@@ -302,13 +341,17 @@ namespace BUSINESS.DAL
             long ID = 0;
             bool result = false;
 
-            foreach (EnrollmentTypeField enrollmentTypeField in EnrollmentTypeCriteria.EnrollmentTypeFieldList)
+            foreach (var accountType in EnrollmentTypeCriteria.AccountTypeData)
             {
-                ID = UpdateEnrollmentTypeField(EnrollmentTypeCriteria.AccountTypeData.ID, enrollmentTypeField, EnrollmentTypeCriteria.User);
-            }
-            if (ID > 0)
-            {
-                result = true;
+                long AccountTypeID = accountType.ID;
+                foreach (EnrollmentTypeField enrollmentTypeField in EnrollmentTypeCriteria.EnrollmentTypeFieldList)
+                {
+                    ID = UpdateEnrollmentTypeField(AccountTypeID, enrollmentTypeField, EnrollmentTypeCriteria.User);
+                }
+                if (ID > 0)
+                {
+                    result = true;
+                }
             }
             return result;
         }
@@ -316,7 +359,8 @@ namespace BUSINESS.DAL
         private static long UpdateEnrollmentTypeField(long accountTypeID, EnrollmentTypeField enrollmentTypeField, string userName)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeCriteria_Update");
 
             db.AddInParameter(dbCommand, "@AccountTypeID", DbType.Int64, accountTypeID);
@@ -351,7 +395,8 @@ namespace BUSINESS.DAL
         public static DuplicateCriteria GetDuplicateCriteria()
         {
             DuplicateCriteria duplicateCriteria = new DuplicateCriteria();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentDuplicateCriteria_GET");
@@ -368,6 +413,7 @@ namespace BUSINESS.DAL
                         duplicateCriteria.IsState = DataParser.GetSafeBool(reader, "State", false);
                         duplicateCriteria.IsAddress = DataParser.GetSafeBool(reader, "Address", false);
                         duplicateCriteria.IsArchived = DataParser.GetSafeBool(reader, "Archived", false);
+                        duplicateCriteria.IsIdentification = DataParser.GetSafeBool(reader, "Identification", false);
                     }
                 }
             }
@@ -383,7 +429,8 @@ namespace BUSINESS.DAL
             long saved = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
                 using (TransactionScope scope = new TransactionScope())
                 {
@@ -398,11 +445,12 @@ namespace BUSINESS.DAL
                         db.AddInParameter(dbComd, "@State", DbType.Boolean, duplicateCriteria.IsState);
                         db.AddInParameter(dbComd, "@Address", DbType.Boolean, duplicateCriteria.IsAddress);
                         db.AddInParameter(dbComd, "@Archived", DbType.Boolean, duplicateCriteria.IsArchived);
+                        db.AddInParameter(dbComd, "@Identification", DbType.Boolean, duplicateCriteria.IsIdentification);
                         db.AddInParameter(dbComd, "@MenuID", DbType.Int64, duplicateCriteria.MenuId);
                         db.AddInParameter(dbComd, "@UserID", DbType.Int64, duplicateCriteria.UserId);
                         db.AddInParameter(dbComd, "@CreatedBy", DbType.AnsiString, duplicateCriteria.CreatedBy);
                         db.AddInParameter(dbComd, "@UpdatedBy", DbType.AnsiString, duplicateCriteria.CreatedBy);
-                        saved = database.ExecuteNonQuery(dbComd);
+                        saved = DBUtil.Parse<Int64>(database.ExecuteScalar(dbComd));
                         scope.Complete();
                     }
                 }
@@ -423,7 +471,8 @@ namespace BUSINESS.DAL
         public static List<ExceptionProperty> GetAllProperties()
         {
             List<ExceptionProperty> exceptionPropertylst = new List<ExceptionProperty>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsProperties = new DataSet();
             try
@@ -452,7 +501,8 @@ namespace BUSINESS.DAL
 
         public static DataSet GetAddressType()
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsAddressType = new DataSet();
             try
@@ -469,7 +519,8 @@ namespace BUSINESS.DAL
 
         public static DataSet GetCountryCode()
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCountry = new DataSet();
             try
@@ -487,10 +538,11 @@ namespace BUSINESS.DAL
         public static OtherCriteria GetOtherCriteria()
         {
             OtherCriteria otherCriteria = new OtherCriteria();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentOtherCriteria_GET");
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_EnrollmentOtherCriteria_GET");
                 using (var reader = db.ExecuteReader(dbCommand))
                 {
                     while (reader.Read())
@@ -510,6 +562,7 @@ namespace BUSINESS.DAL
                         otherCriteria.ExceptionCount = DataParser.GetSafeInt(reader, "ExceptionCount", 0);
                         otherCriteria.POBox = DataParser.GetSafeString(reader, "POBox", string.Empty);
                         otherCriteria.DefaultOptIn = DataParser.GetSafeBool(reader, "DefaultOptIn", false);
+                        otherCriteria.MaxActiveCards = DataParser.GetSafeInt(reader, "MaxActiveCards", 0);
                     }
                 }
             }
@@ -523,7 +576,8 @@ namespace BUSINESS.DAL
         public static List<EnrollmentException> GetEnrollmentException()
         {
             List<EnrollmentException> enrollmentExceptionlst = new List<EnrollmentException>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
 
@@ -551,35 +605,40 @@ namespace BUSINESS.DAL
 
         public static long InsertOtherCriteria(OtherCriteria OtherCriteria)
         {
-            long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentOtherCriteria_Insert");
-            db.AddInParameter(dbCommand, "@EnrollmentOtherCriteriaID", DbType.Boolean, OtherCriteria.EnrollmentOtherCriteriaID);
-            db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);
-            db.AddInParameter(dbCommand, "@EnablePrintCard", DbType.Boolean, OtherCriteria.EnablePrintCard);
-            db.AddInParameter(dbCommand, "@PromptDefault", DbType.Boolean, OtherCriteria.PromptDefault);
-            db.AddInParameter(dbCommand, "@DefaultCount", DbType.Int32, OtherCriteria.DefaultCount);
-            db.AddInParameter(dbCommand, "@PromptUserDefined", DbType.Boolean, OtherCriteria.PromptUserDefined);
-            db.AddInParameter(dbCommand, "@DisplaySSN", DbType.Boolean, OtherCriteria.DisplaySSN);
-            db.AddInParameter(dbCommand, "@EnableDuplicateCheck", DbType.Boolean, OtherCriteria.EnableDuplicateCheck);
-            db.AddInParameter(dbCommand, "@DisablePOBox", DbType.Boolean, OtherCriteria.DisablePOBoxFor);
-            db.AddInParameter(dbCommand, "@DefaultEnrollmentCountry", DbType.Int64, OtherCriteria.DefaultEnrollmentCountry);
-            db.AddInParameter(dbCommand, "@EnableTempAddress", DbType.Boolean, OtherCriteria.EnableTempAddress);
-            db.AddInParameter(dbCommand, "@MinEnrollmentAge", DbType.Int32, OtherCriteria.MinEnrollmentAge);
-            db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, OtherCriteria.CreatedBy);
-            db.AddInParameter(dbCommand, "@DefaultOptIn", DbType.Boolean, OtherCriteria.DefaultOptIn);
+            long saved = OtherCriteria.EnrollmentOtherCriteriaID; ;
             try
             {
-                var obj = db.ExecuteScalar(dbCommand);
-
-                if (obj != null)
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    saved = Convert.ToInt64(obj);
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_EnrollmentOtherCriteria_upd"))
+                    {
+                        db.AddInParameter(dbCommand, "@EnrollmentOtherCriteriaID", DbType.Boolean, OtherCriteria.EnrollmentOtherCriteriaID);
+                        db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);
+                        db.AddInParameter(dbCommand, "@PromptDefault", DbType.Boolean, OtherCriteria.PromptDefault);
+                        db.AddInParameter(dbCommand, "@DefaultCount", DbType.Int32, OtherCriteria.DefaultCount);
+                        db.AddInParameter(dbCommand, "@PromptUserDefined", DbType.Boolean, OtherCriteria.PromptUserDefined);
+                        db.AddInParameter(dbCommand, "@DisplaySSN", DbType.Boolean, OtherCriteria.DisplaySSN);
+                        db.AddInParameter(dbCommand, "@EnableDuplicateCheck", DbType.Boolean, OtherCriteria.EnableDuplicateCheck);
+                        db.AddInParameter(dbCommand, "@DisablePOBox", DbType.Boolean, OtherCriteria.DisablePOBoxFor);
+                        db.AddInParameter(dbCommand, "@DefaultEnrollmentCountry", DbType.Int64, OtherCriteria.DefaultEnrollmentCountry);
+                        db.AddInParameter(dbCommand, "@EnableTempAddress", DbType.Boolean, OtherCriteria.EnableTempAddress);
+                        db.AddInParameter(dbCommand, "@MinEnrollmentAge", DbType.Int32, OtherCriteria.MinEnrollmentAge);
+                        db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, OtherCriteria.CreatedBy);
+                        db.AddInParameter(dbCommand, "@DefaultOptIn", DbType.Boolean, OtherCriteria.DefaultOptIn);
+                        db.AddInParameter(dbCommand, "@MaxActiveCards", DbType.Int32, OtherCriteria.MaxActiveCards);
+                        db.AddInParameter(dbCommand, "@MenuID", DbType.Int64, OtherCriteria.MenuId);
+                        db.AddInParameter(dbCommand, "@UserID", DbType.Int32, OtherCriteria.UserId);
+                        db.ExecuteScalar(dbCommand);
+                        scope.Complete();
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("InsertEnrollmentType", "EnrollmentConfigurationDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentConfigurationDAL", ex.ToString());
+                saved = 0;
             }
             return saved;
         }
@@ -587,7 +646,8 @@ namespace BUSINESS.DAL
         private static long ClearException()
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentException_Clear");
 
             try
@@ -623,7 +683,8 @@ namespace BUSINESS.DAL
         private static long InsertExceptionDetails(EnrollmentException EnrollmentException, string strUserName)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentException_Insert");
 
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, EnrollmentException.PropertyID);
@@ -649,7 +710,8 @@ namespace BUSINESS.DAL
         public static long clearPOBoxProperty()
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentDisablePOBoxFor_Clear");
 
             try
@@ -683,7 +745,8 @@ namespace BUSINESS.DAL
         public static long InsertPOBoxAddressTypeDetail(long AddressTypeID)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentDisablePOBoxFor_Insert");
 
             db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, AddressTypeID);
@@ -709,7 +772,8 @@ namespace BUSINESS.DAL
 
         public static DataSet GetIdentificationType(string filterValue)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsAddressType = new DataSet();
             try
@@ -728,7 +792,8 @@ namespace BUSINESS.DAL
         public static List<IdentificationTypeField> GetIdentificationFields(long IdentificationMasterID)
         {
             List<IdentificationTypeField> lstIdentificationTypeField = new List<IdentificationTypeField>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_IdentificationType_GET");
@@ -759,7 +824,8 @@ namespace BUSINESS.DAL
         public static long InsertIdentificationCriteria(IdentificationCriteria identificationCriteria)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_IdentificationTypeCriteria_InsUpd");
 
             db.AddInParameter(dbCommand, "@IdentificationTypeMasterID", DbType.Int64, identificationCriteria.IdentificationTypeMasterID);
@@ -806,7 +872,8 @@ namespace BUSINESS.DAL
 
         public DataSet GetTelephoneType()
         {
-            Database db = DatabaseFactory.CreateDatabase(_connectionString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(_connectionString);
             DbCommand dbCommand = null;
             DataSet dsTelephoneType = new DataSet();
             try
@@ -823,7 +890,8 @@ namespace BUSINESS.DAL
 
         public DataSet GetEmailType()
         {
-            Database db = DatabaseFactory.CreateDatabase(_connectionString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(_connectionString);
             DbCommand dbCommand = null;
             DataSet dsEmailType = new DataSet();
             try
@@ -845,7 +913,8 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    Database db = DatabaseFactory.CreateDatabase(_connectionString);
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(_connectionString);
                     DbCommand dbCommand = db.GetStoredProcCommand("usp_EnrollmentDefaults_mrg");
 
                     if (!enrollmentDefaultList.IsNullOrEmpty())
@@ -875,7 +944,8 @@ namespace BUSINESS.DAL
         public List<EnrollmentDefault> GetEnrollmentDefault()
         {
             List<EnrollmentDefault> enrollmentDefaultList = new List<EnrollmentDefault>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_EnrollmentDefaults_sel");

@@ -10,7 +10,8 @@ using System.ServiceModel.Configuration;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.Flex.DAL
+
+namespace ATI.Loyalty.Rewards.DAL
 {
     public enum LogType
     {
@@ -26,7 +27,8 @@ namespace HA.Flex.DAL
 
         public LogDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public void InsertLog(LogType logType, string module, string method, string message)

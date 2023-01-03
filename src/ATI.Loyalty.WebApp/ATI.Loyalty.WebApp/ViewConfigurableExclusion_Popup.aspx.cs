@@ -11,13 +11,14 @@ using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp
+
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ViewConfigurableExclusion_Popup : BasePage
 	{
@@ -53,6 +54,7 @@ namespace HA.HALo.WebApp
 		private const string PLAN_REMOVAL_CONFIRMATION_MESSAGE_KEY = "PlanRemovalConfirmationMessage";
 		private const string PLAN_UPDATE_CONFIRMATION_MESSAGE_KEY = "PlanUpdateConfirmationMessage";
 		private const string SELECTED_EXCLUSION_PLAN_ID = "SelectedExclusionPlanID";
+		private const string SELECTED_EXCLUSION_PLAN_NAME_ID = "SelectedExclusionPlanNameId";
 		private const string SELECTED_EXCLUSION_PLAN = "SelectedExclusionPlan";
 		private const string SELECTED_START_DATE = "SelectedStartDate";
 		private const string SELECTED_END_DATE = "SelectedEndDate";
@@ -147,9 +149,10 @@ namespace HA.HALo.WebApp
 					ddlExclusionPlans.Enabled = true;
 					txtEndDate.Enabled = chkNoEndDate.Enabled = _groupPermission.EXCLUSIONMODIFYDATES;
 					hdnDateEditPermission.Value = _groupPermission.EXCLUSIONMODIFYDATES ? "1" : "0";
+					lstExclusionPlanNames.Items.Clear();
 					lstExclusionPlanNames.Visible = true;
 					txtExclusionPlanNameValue.Visible = false;
-					BindExclusionPlanNames(null);
+					divTransactionDate.Visible = false;
 					BindExclusionModal();
 					string header = Localize(ADD_CONFIGURABLE_EXCLUSION_KEY).Replace(SINGLE_QUOTE, REPLACE_SINGLE_QUOTE);
 					ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowExclusionModal('" + header + "');", true);
@@ -193,7 +196,6 @@ namespace HA.HALo.WebApp
 					{
 						hdnTimePeriod.Value = plan.TimePeriod;
 						hdnTimeValue.Value = Convert.ToString(plan.TimeValue);
-						txtComment.Text = plan.ExclusionPlanDescription;
 						if (plan.Property != null)
 						{
 							List<string> propertyIds = plan.Property.Split(',').ToList();
@@ -208,6 +210,7 @@ namespace HA.HALo.WebApp
 							txtProperties.Text = string.Join(", ", lstPropertyName).ToString();
 						}
 						SetEndDate();
+						BindExclusionPlanNames(planNames: null, playerId: Convert.ToInt64(Session[PLAYER_ID]), statusCodeId: exclusionPlanId);
 					}
 					else
 					{
@@ -253,24 +256,7 @@ namespace HA.HALo.WebApp
 					}
 					var planBeingEdited = this.ViewState[SELECTED_EXCLUSION_PLAN] as ExclusionPlan;
 					long.TryParse(ddlExclusionPlans.SelectedValue, out exclusionPlanId);
-					if (IsEdit
-						&& exclusionPlanId > 0
-						&& planBeingEdited != null
-						&& !(planBeingEdited.StartDate.Equals(startDate.ToString(GlobalConstants.MM_DD_YYYY_DateFormat))
-						&& planBeingEdited.EndDate.Equals(endDate.HasValue ? endDate.GetValueOrDefault().ToString(GlobalConstants.MM_DD_YYYY_DateFormat) : string.Empty)))
-					{
-						this.ViewState[PLAN_UPDATE_CONFIRMATION_MESSAGE_KEY] = true;
-						this.ViewState[SELECTED_EXCLUSION_PLAN_ID] = exclusionPlanId;
-						this.ViewState[SELECTED_START_DATE] = startDate;
-						this.ViewState[SELECTED_END_DATE] = endDate;
-						ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideExclusionModal();", true);
-						this.InvokeMessagePopup(ucMessage, true, true, Globalize(GlobalResourceKeys.NO_KEY), Globalize(GlobalResourceKeys.YES_KEY), string.Format(Localize(PLAN_UPDATE_CONFIRMATION_MESSAGE_KEY), planBeingEdited.ExclusionPlanName), Globalize(GlobalResourceKeys.CONFIRM_POPUP_HEADER_KEY), ModalType.Warning, isOnMasterPage: false);
-						upExclusionGrid.Update();
-					}
-					else
-					{
-						this.AddEditExclusionPlan(IsEdit, startDate, endDate, exclusionPlanId);
-					}
+					this.AddEditExclusionPlan(IsEdit, startDate, endDate, exclusionPlanId);
 				}
 			}
 			catch (Exception ex)
@@ -286,7 +272,8 @@ namespace HA.HALo.WebApp
 		/// <param name="startDate">The start date.</param>
 		/// <param name="endDate">The end date.</param>
 		/// <param name="exclusionPlanId">The exclusion plan identifier.</param>
-		private void AddEditExclusionPlan(bool IsEdit, DateTime startDate, DateTime? endDate, long exclusionPlanId)
+		/// <param name="exclusionPlanNameId">The exclusion plan name identifier.</param>
+		private void AddEditExclusionPlan(bool IsEdit, DateTime startDate, DateTime? endDate, long exclusionPlanId, short? exclusionPlanNameId = null)
 		{
 			long propertyId = 0;
 
@@ -305,9 +292,25 @@ namespace HA.HALo.WebApp
 					planNameIds.Add(planNameItem.Value);
 				}
 			}
-			string planNameIDsCsv = planNameIds.IsNullOrEmpty() ? null : string.Join(",", planNameIds);
+			string planNameIDsCsv = planNameIds.IsNullOrEmpty() ? "0" : string.Join(",", planNameIds);
+			if (Convert.ToBoolean(Session[IS_EDIT]) && exclusionPlanNameId == null && planNameIDsCsv.Length == 1)
+			{
+				exclusionPlanNameId = Convert.ToInt16(planNameIDsCsv);
+			}
 			//Introduce the Function Authorization
-			var playerFunction = new PlayerFunction() { Authorized = false, FunctionValue1 = exclusionPlanId.ToString(), FunctionValue2 = propertyId.ToString(), FunctionValue3 = txtStartDate.Text, FunctionValue4 = chkNoEndDate.Checked ? string.Empty : txtEndDate.Text, FunctionValue5 = planNameIDsCsv, PlayerID = patronId.ToString(), PlayerFunctionType = OverRideType.AddConfigExclusion };
+			var playerFunction = new PlayerFunction()
+			{
+				Authorized = false,
+				FunctionValue1 = exclusionPlanId.ToString(),
+				FunctionValue2 = propertyId.ToString(),
+				FunctionValue3 = txtStartDate.Text,
+				FunctionValue4 = chkNoEndDate.Checked ? string.Empty : txtEndDate.Text,
+				FunctionValue5 = planNameIDsCsv,
+				FunctionValue6 = txtComment.Text,
+				FunctionValue7 = Convert.ToString(exclusionPlanNameId),
+				PlayerID = patronId.ToString(),
+				PlayerFunctionType = OverRideType.AddConfigExclusion
+			};
 			string js = FormDAL.OverrideJS(OverRideType.AddConfigExclusion);
 			if (js != string.Empty)
 			{
@@ -317,7 +320,7 @@ namespace HA.HALo.WebApp
 			}
 			else
 			{
-				AssignExclusionPlanToPatron(exclusionPlanId, propertyId, patronId, startDate, endDate, planNameIDsCsv, true);
+				AssignExclusionPlanToPatron(exclusionPlanId, propertyId, patronId, startDate, endDate, planNameIDsCsv, txtComment.Text, exclusionPlanNameId, true);
 			}
 		}
 
@@ -329,7 +332,7 @@ namespace HA.HALo.WebApp
 		protected void ucMessage_Cancel(object sender, EventArgs e)
 		{
 			bool state = false;
-			this.ViewState[SELECTED_EXCLUSION_PLAN_ID] = null;
+			this.ViewState[SELECTED_EXCLUSION_PLAN_ID] = this.ViewState[SELECTED_EXCLUSION_PLAN_NAME_ID] = null;
 			if ((this.ViewState[PLAN_REMOVAL_CONFIRMATION_MESSAGE_KEY] == null
 				|| !bool.TryParse(this.ViewState[PLAN_REMOVAL_CONFIRMATION_MESSAGE_KEY].ToString(), out state))
 				&& (this.ViewState[PLAN_UPDATE_CONFIRMATION_MESSAGE_KEY] == null
@@ -364,10 +367,12 @@ namespace HA.HALo.WebApp
 			HiddenField hdnExclusionType = (HiddenField)data.FindControl("hdnExclusionType");
 			HiddenField hdnExclusion = (HiddenField)data.FindControl("hdnExclusionID");
 			this.ViewState[SELECTED_EXCLUSION_PLAN_ID] = hdnExclusion.Value;
+			HiddenField hdnExclusionPlanNameId = (HiddenField)data.FindControl("hdnExclusionPlanNameId");
+			this.ViewState[SELECTED_EXCLUSION_PLAN_NAME_ID] = hdnExclusionPlanNameId.Value;
 			if (!string.IsNullOrWhiteSpace(hdnExclusionType.Value))
 			{
 				this.ViewState[PLAN_REMOVAL_CONFIRMATION_MESSAGE_KEY] = true;
-				this.InvokeMessagePopup(ucMessage, true, true, Globalize(GlobalResourceKeys.NO_KEY), Globalize(GlobalResourceKeys.YES_KEY), string.Format(Localize(PLAN_REMOVAL_CONFIRMATION_MESSAGE_KEY), hdnExclusionType.Value), Globalize(GlobalResourceKeys.CONFIRM_POPUP_HEADER_KEY), ModalType.Warning, isOnMasterPage: false);
+				this.InvokeMessagePopup(ucMessage, true, true, Globalize(GlobalResourceKeys.NO_KEY), Globalize(GlobalResourceKeys.YES_KEY), Localize(PLAN_REMOVAL_CONFIRMATION_MESSAGE_KEY), Globalize(GlobalResourceKeys.CONFIRM_POPUP_HEADER_KEY), ModalType.Warning, isOnMasterPage: false);
 			}
 		}
 
@@ -388,21 +393,25 @@ namespace HA.HALo.WebApp
 				else
 				{
 					ExclusionError(ModalType.None, string.Empty, false);
-					long exclusionPlanid;
+					long exclusionPlanid; short exclusionPlanNameId;
 					DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
 					HiddenField hdnExclusion = (HiddenField)data.FindControl("hdnExclusionID");
 					exclusionPlanid = Convert.ToInt64(hdnExclusion.Value);
+					HiddenField hdnExclusionPlanNameId = (HiddenField)data.FindControl("hdnExclusionPlanNameId");
+					short.TryParse(hdnExclusionPlanNameId?.Value, out exclusionPlanNameId);
 					if (_groupPermission.EXCLUSIONMODIFYDATES)
 					{
 						lstExclusionPlanNames.Visible = true;
 						txtExclusionPlanNameValue.Visible = false;
 						ViewState[IS_EDIT] = true;
 						Session[IS_EDIT] = true;
-						var planNames = BindExclusionModal(exclusionPlanid);
+						var planNames = BindExclusionModal(exclusionPlanid, exclusionPlanNameId);
 						BindExclusionProperty(exclusionPlanid);
-						BindExclusionPlanNames(planNames);
+						BindExclusionPlanNames(planNames, exclusionPlanNameId);
 						ddlExclusionPlans.Enabled = false;
 						txtEndDate.Enabled = !chkNoEndDate.Checked;
+						lstExclusionPlanNames.Enabled = false;
+						divTransactionDate.Visible = false;
 						string header = Localize(EDIT_PLAYER_CONFIGURABLE_EXCLUSION_HEADER_KEY).Replace(SINGLE_QUOTE, REPLACE_SINGLE_QUOTE);
 						ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowExclusionModal('" + header + "');", true);
 						upExclusionModal.Update();
@@ -433,9 +442,10 @@ namespace HA.HALo.WebApp
 		protected void ucMessage_Yes(object sender, EventArgs e)
 		{
 			long exclusionPlanId;
+			short exclusionPlanNameId;
 			try
 			{
-				if (long.TryParse(this.ViewState[SELECTED_EXCLUSION_PLAN_ID]?.ToString(), out exclusionPlanId))
+				if (long.TryParse(this.ViewState[SELECTED_EXCLUSION_PLAN_ID]?.ToString(), out exclusionPlanId) && short.TryParse(this.ViewState[SELECTED_EXCLUSION_PLAN_NAME_ID]?.ToString(), out exclusionPlanNameId))
 				{
 					bool isRunningAction = false;
 					if (bool.TryParse(this.ViewState[PLAN_REMOVAL_CONFIRMATION_MESSAGE_KEY]?.ToString(), out isRunningAction) && isRunningAction)
@@ -447,7 +457,15 @@ namespace HA.HALo.WebApp
 						if (long.TryParse(Session[DEFAULT_PROPERTY]?.ToString(), out propertyId)
 							&& long.TryParse(Session[PLAYER_ID]?.ToString(), out patronId))
 						{
-							var playerFunction = new PlayerFunction() { Authorized = false, FunctionValue1 = exclusionPlanId.ToString(), FunctionValue2 = propertyId.ToString(), PlayerID = patronId.ToString(), PlayerFunctionType = OverRideType.RemoveConfigExclusion };
+							var playerFunction = new PlayerFunction()
+							{
+								Authorized = false,
+								FunctionValue1 = exclusionPlanId.ToString(),
+								FunctionValue2 = propertyId.ToString(),
+								FunctionValue3 = exclusionPlanNameId.ToString(),
+								PlayerID = patronId.ToString(),
+								PlayerFunctionType = OverRideType.RemoveConfigExclusion
+							};
 							string js = FormDAL.OverrideJS(OverRideType.RemoveConfigExclusion);
 							if (js != string.Empty)
 							{
@@ -459,7 +477,7 @@ namespace HA.HALo.WebApp
 							else
 							{
 								this.ClearSession();
-								this.RemovePlayerExclusion(exclusionPlanId, propertyId, patronId, _sessionInfo.LoginName);
+								this.RemovePlayerExclusion(exclusionPlanId, exclusionPlanNameId, propertyId, patronId, _sessionInfo.LoginName);
 							}
 						}
 						else if (patronId == 0)
@@ -475,7 +493,7 @@ namespace HA.HALo.WebApp
 						if (DateTime.TryParse(this.ViewState[SELECTED_START_DATE]?.ToString(), out startDate))
 						{
 							this.ViewState[SELECTED_START_DATE] = null;
-							this.AddEditExclusionPlan(true, startDate, DateTime.TryParse(this.ViewState[SELECTED_END_DATE]?.ToString(), out endDate) ? endDate : default(DateTime?), exclusionPlanId);
+							this.AddEditExclusionPlan(true, startDate, DateTime.TryParse(this.ViewState[SELECTED_END_DATE]?.ToString(), out endDate) ? endDate : default(DateTime?), exclusionPlanId, exclusionPlanNameId);
 							this.ViewState[SELECTED_END_DATE] = null;
 						}
 					}
@@ -505,12 +523,15 @@ namespace HA.HALo.WebApp
 			try
 			{
 				DateTime clientTime = DateTime.Now;
+				TimeZoneInfo localZone = null;
 				if (Session["TimeZone"] != null)
 				{
-					TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+					localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
 					clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
 				}
-				List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(patronId, clientTime, groupList, true);
+				List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(patronId, clientTime, groupList, localZone, true).
+					OrderBy(d => d.StatusCode).
+					ThenByDescending(d => d.EndDate == String.Empty ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList();
 				ViewState[PATRON_EXCLUSION_PLAN] = exclusionPlans;
 				configuredExclusionGrid.DataSource = exclusionPlans;
 				configuredExclusionGrid.DataBind();
@@ -521,8 +542,8 @@ namespace HA.HALo.WebApp
 				}
 				else
 				{
-					configuredExclusionGrid.Columns[6].Visible = (_groupPermission != null && _groupPermission.REMOVECONFIGUREDEXCLUSIONPLAYER) && exclusionPlans.Any(x => x.IsRemovable);
-					configuredExclusionGrid.Columns[7].Visible = (_groupPermission != null && _groupPermission.EXCLUSIONMODIFYDATES);
+					configuredExclusionGrid.Columns[7].Visible = (_groupPermission != null && _groupPermission.REMOVECONFIGUREDEXCLUSIONPLAYER) && exclusionPlans.Any(x => x.IsRemovable);
+					configuredExclusionGrid.Columns[8].Visible = (_groupPermission != null && _groupPermission.EXCLUSIONMODIFYDATES);
 				}
 				upExclusionGrid.Update();
 			}
@@ -652,15 +673,18 @@ namespace HA.HALo.WebApp
 		/// <param name="startDate">The start date.</param>
 		/// <param name="endDate">The end date.</param>
 		/// <param name="planNameIds">The plan name ids.</param>
+		/// <param name="comment">The comment.</param>
+		/// <param name="planNameId">The plan name identifier.</param>
 		/// <param name="isModalError">if set to <c>true</c> [is modal error].</param>
 		/// <param name="hidePopUp">if set to <c>true</c> [hide pop up].</param>
 		/// <param name="isOverrideLog">if set to <c>true</c> [is override log].</param>
-		private void AssignExclusionPlanToPatron(long exclusionPlanId, long propertyId, long patronId, DateTime startDate, DateTime? endDate, string planNameIds, bool isModalError = true, bool hidePopUp = true, bool isOverrideLog = false)
+		private void AssignExclusionPlanToPatron(long exclusionPlanId, long propertyId, long patronId, DateTime startDate, DateTime? endDate, string planNameIds,
+											 string comment, short? planNameId, bool isModalError = true, bool hidePopUp = true, bool isOverrideLog = false)
 		{
 			bool IsEdit = false;
 			if (Session[IS_EDIT] != null)
 				bool.TryParse(Session[IS_EDIT].ToString(), out IsEdit);
-			long output = this.UpdateExclusionPlan(exclusionPlanId, propertyId, patronId, startDate, endDate, DBAction.INSERT, true, _sessionInfo.LoginName, _sessionInfo.LoginName, IsEdit, planNameIds);
+			long output = this.UpdateExclusionPlan(exclusionPlanId, propertyId, patronId, startDate, endDate, DBAction.INSERT, true, _sessionInfo.LoginName, _sessionInfo.LoginName, IsEdit, planNameIds, comment, planNameId);
 			Session[IS_EDIT] = false;
 			if ((ErrorCodes)output == ErrorCodes.Error)
 			{
@@ -740,12 +764,14 @@ namespace HA.HALo.WebApp
 								endDate = parsedDate;
 							}
 
-							this.AssignExclusionPlanToPatron(exclusionPlanId, propertyId, patronId, startDate, endDate, playerFunction.FunctionValue5, false, false, true);
+							short exclusionPlanNameId;
+							this.AssignExclusionPlanToPatron(exclusionPlanId, propertyId, patronId, startDate, endDate, playerFunction.FunctionValue5, playerFunction.FunctionValue6,
+															 short.TryParse(playerFunction.FunctionValue7?.ToString(), out exclusionPlanNameId) ? exclusionPlanNameId : (short?)null, false, false, true);
 						}
 						break;
 					case OverRideType.RemoveConfigExclusion:
 						{
-							this.RemovePlayerExclusion(exclusionPlanId, propertyId, patronId, playerFunction.FunctionValue4, playerFunction.Authorized);
+							this.RemovePlayerExclusion(exclusionPlanId, short.Parse(playerFunction.FunctionValue3), propertyId, patronId, playerFunction.FunctionValue4, playerFunction.Authorized);
 						}
 						break;
 				}
@@ -781,8 +807,11 @@ namespace HA.HALo.WebApp
 		/// <param name="authorizer">The authorizer.</param>
 		/// <param name="isEdit">if set to <c>true</c> [is edit].</param>
 		/// <param name="planNameIds">The plan name ids.</param>
+		/// <param name="comment">The comment.</param>
+		/// <param name="planNameId">The plan name identifier.</param>
 		/// <returns></returns>
-		private long UpdateExclusionPlan(long? exclusionPlanId, long? propertyId, long patronId, DateTime startDate, DateTime? endDate, DBAction dbAction, bool active, string loggedInUser, string authorizer, bool isEdit, string planNameIds)
+		private long UpdateExclusionPlan(long? exclusionPlanId, long? propertyId, long patronId, DateTime startDate, DateTime? endDate, DBAction dbAction,
+										 bool active, string loggedInUser, string authorizer, bool isEdit, string planNameIds, string comment, short? planNameId)
 		{
 			ExclusionPlan plan = new ExclusionPlan()
 			{
@@ -794,7 +823,9 @@ namespace HA.HALo.WebApp
 				Source = GlobalConstants.WebApp,
 				Authorizer = authorizer,
 				Operation = ((char)dbAction).ToString(),
-				ExclusionPlanNameIds = planNameIds
+				ExclusionPlanNameIds = planNameIds,
+				Comment = comment,
+				ExclusionPlanNameId = planNameId
 			};
 			_manager = new ExclusionManagementManager();
 			return _manager.AssignExclusionToPatron(plan, patronId, startDate, endDate, isEdit);
@@ -806,10 +837,11 @@ namespace HA.HALo.WebApp
 		/// <param name="exclusionPlanid">The exclusion planid.</param>
 		/// <param name="propertyId">The property identifier.</param>
 		/// <param name="patronId">The patron identifier.</param>
+		/// <param name="planNameId">The planname  identifier.</param>
 		/// <param name="loginUser">The login user.</param>
 		/// <param name="isOverrideLog">if set to <c>true</c> [is authorized].</param>
 		/// <returns></returns>
-		private void RemovePlayerExclusion(long exclusionPlanid, long? propertyId, long patronId, string authorizer, bool isOverrideLog = false)
+		private void RemovePlayerExclusion(long exclusionPlanid, short planNameId, long? propertyId, long patronId, string authorizer, bool isOverrideLog = false)
 		{
 			if (ViewState[PATRON_EXCLUSION_PLAN] != null)
 			{
@@ -818,7 +850,8 @@ namespace HA.HALo.WebApp
 				{
 					try
 					{
-						long output = this.UpdateExclusionPlan(exclusionPlanid, propertyId, patronId, DateTime.Now, null, DBAction.DELETE, false, _sessionInfo.LoginName, authorizer, false, null);
+						long output = this.UpdateExclusionPlan(exclusionPlanid, propertyId, patronId, DateTime.Now, null, DBAction.DELETE, false, _sessionInfo.LoginName, authorizer, false,
+															   planNameId.ToString(), isOverrideLog ? Convert.ToString(Session[GlobalConstants.AUTH_COMMENT]) : "", planNameId);
 						if (output > Convert.ToInt64(ErrorCodes.Warning))
 						{
 							if (Session["str_UniversalPlayerID"] != null && propertyId.HasValue)
@@ -908,15 +941,15 @@ namespace HA.HALo.WebApp
 				else
 				{
 					long exclusionPlanid;
-					int exclusionPlanNameId;
+					short exclusionPlanNameId;
 					DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
 					HiddenField hdnExclusion = (HiddenField)data.FindControl("hdnExclusionID");
 					HiddenField hdnExclusionPlanNameId = (HiddenField)data.FindControl("hdnExclusionPlanNameId");
 					exclusionPlanid = Convert.ToInt64(hdnExclusion.Value);
-					int.TryParse(hdnExclusionPlanNameId?.Value, out exclusionPlanNameId);
+					short.TryParse(hdnExclusionPlanNameId?.Value, out exclusionPlanNameId);
 					if (_groupPermission.VIEWCONFIGUREDEXCLUSIONPLAYER)
 					{
-						var planNames = BindExclusionModal(exclusionPlanid);
+						var planNames = BindExclusionModal(exclusionPlanid, exclusionPlanNameId);
 						BindExclusionProperty(exclusionPlanid);
 						lstExclusionPlanNames.Visible = false;
 						txtExclusionPlanNameValue.Visible = true;
@@ -941,8 +974,9 @@ namespace HA.HALo.WebApp
 		/// Bind Exclusion Plan detail by ExclusionId
 		/// </summary>
 		/// <param name="ExclusionId">The exclusion identifier.</param>
+		/// <param name="ExclusionPlanNameId">The exclusion plan name identifier.</param>
 		/// <returns></returns>
-		private List<string> BindExclusionModal(long ExclusionId)
+		private List<string> BindExclusionModal(long ExclusionId, short ExclusionPlanNameId)
 		{
 			string groupList = string.Empty;
 			List<string> planNames = new List<string>();
@@ -955,21 +989,29 @@ namespace HA.HALo.WebApp
 
 			try
 			{
-				List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(patronId, DateTime.Now, groupList, true);
-				if (!exclusionPlans.IsNullOrEmpty() && exclusionPlans.Any(x => x.ExclusionPlanNameId > 0))
+				DateTime clientTime = DateTime.Now;
+				TimeZoneInfo localZone = null;
+				if (Session["TimeZone"] != null)
 				{
-					planNames.AddRange(exclusionPlans.Where(x => x.ExclusionPlanId.Equals(ExclusionId)).Select(y => y.ExclusionPlanNameId.ToString()).ToList<string>());
+					localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+					clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
 				}
-				ExclusionPlan plan = exclusionPlans.FirstOrDefault(x => x.ExclusionPlanId == ExclusionId);
-				this.ViewState[SELECTED_EXCLUSION_PLAN] = plan;
-				txtStartDate.Text = plan.StartDate;
-				txtEndDate.Text = plan.EndDate;
-				txtComment.Text = plan.Comment;
-				txtDescription.Text = plan.ExclusionPlanDescription;
-				if (string.IsNullOrEmpty(plan.EndDate))
-					chkNoEndDate.Checked = true;
-				else
-					chkNoEndDate.Checked = false;
+				List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(patronId, clientTime, groupList, localZone, true);
+				planNames.Add(ExclusionPlanNameId.ToString());
+				ExclusionPlan plan = exclusionPlans?.FirstOrDefault(x => x.ExclusionPlanId == ExclusionId && x.ExclusionPlanNameId == ExclusionPlanNameId);
+				if (plan != null)
+				{
+					this.ViewState[SELECTED_EXCLUSION_PLAN] = plan;
+					txtStartDate.Text = plan.StartDate;
+					txtEndDate.Text = plan.EndDate;
+					txtComment.Text = plan.Comment;
+					txtDescription.Text = plan.ExclusionPlanDescription;
+					txtTransactionDate.Text = Convert.ToString(plan.TransactionDateTime);
+					if (string.IsNullOrEmpty(plan.EndDate))
+						chkNoEndDate.Checked = true;
+					else
+						chkNoEndDate.Checked = false;
+				}
 			}
 			catch (Exception ex)
 			{
@@ -1020,10 +1062,12 @@ namespace HA.HALo.WebApp
 		/// </summary>
 		/// <param name="planNames">The plan names.</param>
 		/// <param name="exclusionPlanNameId">The exclusion plan name identifier.</param>
-		private void BindExclusionPlanNames(List<string> planNames, int? exclusionPlanNameId = null)
+		/// <param name="playerId">The player identifier.</param>
+		/// <param name="statusCodeId">The status code identifier.</param>
+		private void BindExclusionPlanNames(List<string> planNames, int? exclusionPlanNameId = null, long? playerId = null, long? statusCodeId = null)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
-			var allplanNames = _exclusionManager.GetExclusionPlanNames();
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
+			var allplanNames = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
 			bool isExclusionPlanNameEnable = !allplanNames.IsNullOrEmpty();
 			lstExclusionPlanNames.Enabled = isExclusionPlanNameEnable;
 
@@ -1050,7 +1094,7 @@ namespace HA.HALo.WebApp
 
 				if (exclusionPlanNameId.HasValue && !allplanNames.IsNullOrEmpty()) // View Applied Plan Case
 				{
-					string selectedName = allplanNames.FirstOrDefault(x => x.Id.Equals(exclusionPlanNameId))?.Name;
+					string selectedName = allplanNames.FirstOrDefault(x => x.Id == exclusionPlanNameId)?.Name;
 					txtExclusionPlanNameValue.Text = selectedName;
 					txtExclusionPlanNameValue.ToolTip = selectedName;
 				}
@@ -1071,9 +1115,8 @@ namespace HA.HALo.WebApp
 				ddlExclusionPlans.Enabled = txtComment.Enabled = txtDescription.Enabled = txtProperties.Enabled = txtStartDate.Enabled = txtEndDate.Enabled
 					= btnSuccessProceed.Visible = chkNoEndDate.Enabled = btnAddExclusion.Visible = lstExclusionPlanNames.Enabled
 					= txtExclusionPlanNameValue.Enabled = false;
-				dvComment.Visible = true;
-				dvDescription.Visible = true;
-				configuredExclusionGrid.Columns[7].Visible = false;
+				dvComment.Visible = dvDescription.Visible = divTransactionDate.Visible = true;
+				configuredExclusionGrid.Columns[8].Visible = false;
 				spanStartDate.Attributes.Add("class", "input-group-addon");
 				spanEndDate.Attributes.Add("class", "input-group-addon");
 				foreach (GridViewRow row in configuredExclusionGrid.Rows)
@@ -1088,7 +1131,7 @@ namespace HA.HALo.WebApp
 
 		private void ClearCache(string universalPlayerId, long propertyId)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 			_exclusionManager.RebuildPlayerRestrictions(propertyId, universalPlayerId);
 		}
 	}

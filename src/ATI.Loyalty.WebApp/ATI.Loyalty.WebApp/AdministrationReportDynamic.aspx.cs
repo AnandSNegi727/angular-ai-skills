@@ -17,14 +17,15 @@ using BUSINESS.Utility;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.UserControls.Filters;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.UserControls.Filters;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.UserControls.Filters.Validator;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
     public partial class AdministrationReportDynamic : BasePage
@@ -60,16 +61,15 @@ namespace HA.HALo.WebApp
         private const string Name = "Name";
         private const string EndDate = "End Date";
         private const string UcData = "UcData";
-        private const string Error = "error";
+        private const string ErrorName = "error";
 
-        #endregion
-        SQLCommandExecuter sQLCommandExecuterd = new SQLCommandExecuter();
+        #endregion             
 
         protected void Page_Load(object sender, EventArgs e)
         {
             BtnNext.Visible = false;
             btnCancel.Visible = false;
-            Page.Validate();
+            Page.Validate();            
 
             if (Session["IsRestrictedPermission"] != null)
             {
@@ -103,6 +103,7 @@ namespace HA.HALo.WebApp
                     ReportFilter(Convert.ToInt64(hdnSelectedProps.Value));
                 }
             }
+            ReportDataNotAvailable.InnerText = String.Empty;
         }
 
         #region[ReportFilter]
@@ -142,6 +143,8 @@ namespace HA.HALo.WebApp
         {
             try
             {
+                bool isValidatorControlPresent=false;
+                Dictionary<string, IReportUserControl> controlsToAdd = new Dictionary<string, IReportUserControl>();
                 pnlDynamicFilters.Controls.Clear();
                 foreach (var reportFilter in reportFilters)
                 {
@@ -155,14 +158,20 @@ namespace HA.HALo.WebApp
                         object dsReturn = null;
                         var controlName = (ReportControlType)Enum.Parse(typeof(ReportControlType),
                             reportFilter.Attributes[ReportAttribute.ControlType].ToString());
-                        var controlPath = ReportControls.Controls[controlName].ToString();
-
-                        if (controlPath != "")
+                        if (controlName == ReportControlType.Validator)
                         {
+                            isValidatorControlPresent = true;
+                            continue;
+
+                        }
+                        var controlPath = ReportControls.Controls[controlName].ToString();
+                      
+                        if (controlPath != "")
+                        {                            
                             //Load the control   
                             Control userControl = (Control)Page.LoadControl(BaseurlUC + controlPath);
                             ReportCommandJsonModel commandJsonModel = new ReportCommandJsonModel();
-                            IReportUserControl ucontrol = userControl as IReportUserControl;
+                            IReportUserControl ucontrol = userControl as IReportUserControl;                            
                             SessionInfo objSessionInfo = new SessionInfo();
 
                             if (ucontrol != null)
@@ -184,7 +193,7 @@ namespace HA.HALo.WebApp
                                     {
                                         objSessionInfo.LoginProperties = (StringBuilder)Session["LoginProperties"];
                                     }
-                                    dsReturn = ReportFilterCommandFactory.GetInstance(commandJsonModel, objSessionInfo).Execute(commandJsonModel, WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
+                                    dsReturn = ReportFilterCommandFactory.GetInstance(commandJsonModel, objSessionInfo).Execute(WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"])));
                                     txt = commandJsonModel.NameColumn;
                                     val = commandJsonModel.IDColumn;
                                     datasource = dsReturn;
@@ -194,6 +203,8 @@ namespace HA.HALo.WebApp
                                 {
                                     ucontrol.Bind(datasource, txt, val);
                                 }
+
+                                controlsToAdd.Add(reportFilter.ParameterName, ucontrol);
                             }
                             // Add the control to the panel  
                             pnlDynamicFilters.Controls.Add(userControl);
@@ -206,6 +217,26 @@ namespace HA.HALo.WebApp
                         BtnNext.Visible = false;
                         btnCancel.Visible = false;
                     }
+                }
+
+                if(isValidatorControlPresent)
+                {
+                    var validatorFilter = reportFilters.Where(x => x.Attributes.ContainsKey(ReportAttribute.ControlType) && 
+                                                                    x.Attributes[ReportAttribute.ControlType]==ReportControlType.Validator.ToString()).FirstOrDefault();
+                    var reportValidatorJsonModelString = validatorFilter.Attributes[ReportAttribute.Validator].ToString();
+                    ReportCommandJsonModel reportValidatorJsonModel = ReportFilterCommandFactory.JsonDeserialize<ReportCommandJsonModel>(reportValidatorJsonModelString);
+                    ReportCustomValidator reportCustomValidator = new ReportCustomValidator();                                                                                
+                    reportCustomValidator.CustomErrorMessage = Globalize("ReportDataNotAvailable");
+                    reportCustomValidator.CommandJsonModel = reportValidatorJsonModel;
+                    reportCustomValidator.DefaultPropertyId = Convert.ToInt64(Session["DefaultProp"]);
+                    reportCustomValidator.ID = "reportCustomValidatorId";
+                    
+                    foreach (var keyvaluepair in reportValidatorJsonModel.Param)
+                    {
+                        reportCustomValidator.ControlsListToValidate.Add(keyvaluepair.Value.ToString(), controlsToAdd[keyvaluepair.Key]);
+                    }
+                    pnlDynamicFilters.Controls.Add(reportCustomValidator);
+
                 }
             }
             catch (Exception ex)
@@ -293,7 +324,7 @@ namespace HA.HALo.WebApp
         }
 
         protected void BtnNext_Click(object sender, EventArgs e)
-        {
+        {            
             string reportID = lstReports.SelectedValue;
             txtReportName.Text = string.Empty;
             Session[UcData] = Convert.ToString(hdnTransactionType.Value);
@@ -303,7 +334,7 @@ namespace HA.HALo.WebApp
                 var objUserControlJson = Newtonsoft.Json.JsonConvert.DeserializeObject<List<UserControlJSON>>(Convert.ToString(Session[UcData])).Distinct().ToList();
                 if (objUserControlJson.Count > 0)
                 {
-                    if (objUserControlJson.Where(a => a.Key.ToLower() == Error).Count() > 0)
+                    if (objUserControlJson.Where(a => a.Key.ToLower() == ErrorName).Count() > 0)
                     {
                         IsValid = false;
                     }
@@ -314,7 +345,7 @@ namespace HA.HALo.WebApp
             {
                 try
                 {
-                    queryString += ((IReportUserControl)item).GetQueryString();
+                    queryString += ((IReportUserControl)item).GetQueryString();                   
                 }
                 catch(Exception ex)
                 {
@@ -325,7 +356,23 @@ namespace HA.HALo.WebApp
                     ErrorLoggerDAL.ErrorLog("BtnNext_Click", "AdministrationReport", ex.ToString());
                 }
             }
-            if (IsValid)
+            
+            Page.Validate();
+            if (!Page.IsValid)
+            {
+                var control = pnlDynamicFilters.FindControl("reportCustomValidatorId");
+                if (control != null && control is ReportCustomValidator)
+                {
+                    var customValidator = (ReportCustomValidator)control;
+                    if (customValidator.ValidationResult)
+                    {
+                        LoggingManager.WriteError("ETL jobs for requested properties are either not executed yet or errored out. usp_rpt_UniversalWinLossAnnualActivityValidations_sel in Reporting DB has returned error status. Please contact IT support");
+                        ReportDataNotAvailable.InnerText = customValidator.CustomErrorMessage;
+                    }
+                }
+            }
+            
+            if (IsValid && Page.IsValid)
             {
 
                 if (filterReportFlag == 0)
@@ -345,6 +392,7 @@ namespace HA.HALo.WebApp
                     filterFlag = 1;
                 }
                 hdnTransactionType.Value = "";
+                ReportDataNotAvailable.InnerText = String.Empty;
             }
             else
             {
@@ -366,6 +414,7 @@ namespace HA.HALo.WebApp
                 catch { }
                 txtReportName.Text = "";
                 lblrptDesc.Text = "";
+                ReportDataNotAvailable.InnerText = String.Empty;
                 DataSet dsReport = new DataSet();
                 dsReport = AdministrationReportDAL.GetReport(ADGroup, Convert.ToInt64(ddlReportType.SelectedValue), null, IsRestrictedPermission);
 
@@ -391,9 +440,10 @@ namespace HA.HALo.WebApp
             ReportFilter(Convert.ToInt64(lstReports.SelectedItem.Value));
             hdnSelectedProps.Value = lstReports.SelectedItem.Value.ToString();
             txtReportName.Text = "";
+            ReportDataNotAvailable.InnerText = String.Empty;
             Session["lstReports"] = lstReports.SelectedItem.Value.ToString();
             hdnTransactionType.Value = string.Empty;
-            ReportSelectError.Visible = false;
+            ReportSelectError.Visible = false;            
         }
 
         protected void btnAC_Click(object sender, EventArgs e)

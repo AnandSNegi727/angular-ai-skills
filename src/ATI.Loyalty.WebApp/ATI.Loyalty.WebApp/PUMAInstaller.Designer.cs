@@ -1,4 +1,4 @@
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     partial class PUMAInstaller
     {

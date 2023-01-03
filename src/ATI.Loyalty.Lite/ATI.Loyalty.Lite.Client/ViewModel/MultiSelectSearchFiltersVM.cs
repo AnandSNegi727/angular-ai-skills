@@ -5,13 +5,13 @@ using System.Linq;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using HALo.SideCar.Entity.Enums;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Lite.Entity.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class MultiSelectSearchFiltersVM : ViewModelBase
     {
@@ -168,6 +168,7 @@ namespace HALo.SideCar.Client.ViewModel
             lstStatus.Add(TransactionType.Void.ToString());
             lstStatus.Add(TransactionType.Expired.ToString());
             lstStatus.Add(TransactionInitiatorStatusEnum.Purge.ToString());
+            lstStatus.Add(TransactionInitiatorStatusEnum.Recovered.GetDescription().ToString());
 
             lstStatus.ForEach(x =>
                 items.Add(
@@ -198,6 +199,7 @@ namespace HALo.SideCar.Client.ViewModel
             lstStatus.Add(TransactionInitiatorStatusEnum.Return.ToString());
             lstStatus.Add(TransactionInitiatorStatusEnum.Available.ToString());
             lstStatus.Add(TransactionInitiatorStatusEnum.Rollover.ToString());
+            lstStatus.Add(TransactionInitiatorStatusEnum.Recovered.ToString());
 
             lstStatus.ForEach(x =>
                 items.Add(

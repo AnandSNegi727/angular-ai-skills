@@ -1,19 +1,20 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Data;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using static System.Reflection.MethodBase;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
+using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
+using System.Transactions;
+using System.Data.SqlClient;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     public class ConfigADGroupDAL : IConfigADGroupDAL
     {
@@ -28,7 +29,8 @@ namespace HA.HALo.WebApp.BUSINESS
 
         public ConfigADGroupDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
         }
 
@@ -42,7 +44,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             List<ADGroup> list = new List<ADGroup>();
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Get");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -81,7 +84,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long savedID = 0;
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Insert");
@@ -119,7 +123,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long savedID = 0;
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Update");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -154,25 +159,31 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             int deleted = 0;
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroup_Delete");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
 
             try
             {
-                using (var reader = db.ExecuteReader(dbCommand))
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    while (reader.Read())
+                    using (var reader = db.ExecuteReader(dbCommand))
+
                     {
-                        deleted = reader.GetInt32(reader.GetOrdinal("RESULT"));
+                        while (reader.Read())
+                        {
+                            deleted = reader.GetInt32(reader.GetOrdinal("RESULT"));
+                        }
                     }
+                    scope.Complete();
                 }
             }
             catch (Exception ex)
             {
                 logger.InsertLog("ConfigADGroupDAL", "UpdateADGroup", ex);
-                deleted = 0;
+                deleted = -1;
             }
 
             return deleted;
@@ -181,36 +192,55 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <summary>
         /// Saves the ad group property list.
         /// </summary>
-        /// <param name="ADGroupID">The ad group identifier.</param>
-        /// <param name="PropertyIDs">The property i ds.</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <param name="DefaultPropertyID">The default property identifier.</param>
+        /// <param name="dtADGroup">datatable containg all the ADGroups to be saved</param>
+        /// <param name="isBulk">determines whether this is a bulk operation</param>
+        /// <param name="createdBy"> user who created it</param>
+        /// <param name="isUpdate">determines if newly created or updated</param>
         /// <returns></returns>
-        public bool SaveADGroupPropertyList(long ADGroupID, string PropertyIDs, string UpdatedBy, int DefaultPropertyID)
+        public Tuple<long, string> SaveADGroupPropertyList(DataTable dtADGroup, bool isBulk, string createdBy, bool isUpdate, bool isGroupPropertyMapping)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
             logger = new LogDAL();
-            DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupSiteXref_ins");
             int ret = 0;
-
-            db.AddInParameter(dbCommand, "ADGroupId", DbType.Int64, ADGroupID);
-            db.AddInParameter(dbCommand, "SiteIds", DbType.String, PropertyIDs);
-            db.AddInParameter(dbCommand, "CreatedBy", DbType.String, UpdatedBy);
-            if (DefaultPropertyID > 0)
-            {
-                db.AddInParameter(dbCommand, "DefaultSiteId", DbType.Int32, DefaultPropertyID);
-            }
+            long identityValue = -1;
+            string errorMessage = string.Empty;
             try
             {
-                ret = db.ExecuteNonQuery(dbCommand);
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupSiteXref_ins"))
+                    {
+                        database.AddInParameter(dbCommand, "ADGroup", SqlDbType.Structured, dtADGroup);
+                        database.AddInParameter(dbCommand, "Isbulk", DbType.Boolean, isBulk);
+                        database.AddInParameter(dbCommand, "IsUpdate", DbType.Boolean, isUpdate);
+                        database.AddInParameter(dbCommand, "CreatedBy", DbType.String, createdBy);
+                        database.AddInParameter(dbCommand, "IsGroupPropertyMapping", DbType.Boolean, isGroupPropertyMapping);
+                        dbCommand.Parameters.Add(new SqlParameter { ParameterName = "@ADGroupId", Value =dtADGroup.Rows[0][3], SqlDbType = SqlDbType.BigInt, Direction = ParameterDirection.InputOutput });
+
+                        ret = database.ExecuteNonQuery(dbCommand);
+                        string output = database.GetParameterValue(dbCommand, "ADGroupId").ToString();
+
+                        if (!string.IsNullOrEmpty(output))
+                            identityValue = Convert.ToInt64(output);
+                        scope.Complete();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                errorMessage = ex.Message;
+                logger.InsertLog("ConfigADGroupDAL", "SaveADGroupPropertyList", ex);
+
             }
             catch (Exception ex)
             {
                 logger.InsertLog("ConfigADGroupDAL", "SaveADGroupPropertyList", ex);
-                return false;
+                return Tuple.Create(identityValue, errorMessage);
             }
 
-            return (ret > 0);
+            return Tuple.Create(identityValue, errorMessage);
         }
 
         /// <summary>
@@ -220,7 +250,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public List<ADGroupProperty> GetADGroupPropertyList(long ADGroupID)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             List<ADGroupProperty> adGroupPropertyList = new List<ADGroupProperty>();
 
@@ -257,7 +288,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public DataSet GetAllActiveProperties()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
 
@@ -276,7 +308,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public DataSet GetPropertyListByADGroups(string ADGroupIds, string ADGroupNames)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupPropXref_Get");
@@ -302,7 +335,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public bool SaveCompLimits(ADGroup adGroup)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_AdGroupCompLimits_mrg");
             int ret = 0;
 

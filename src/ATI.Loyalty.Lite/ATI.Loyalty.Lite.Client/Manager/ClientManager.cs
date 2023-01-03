@@ -1,17 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Configuration;
-using System.Data;
-using System.Data.SqlClient;
-using System.Diagnostics;
-using System.Globalization;
-using System.Linq;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.CardPrint;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Earnings;
@@ -30,24 +19,36 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
-using ATI.Loyalty.PlayerPin;
-using HALo.ScreenScraper;
-using HALo.SideCar.Business.Enums;
-using HALo.SideCar.Client.AppCode;
-using HALo.SideCar.Client.Common;
-using HALo.SideCar.Client.Connection;
-using HALo.SideCar.Entity;
-using HALo.SideCar.Entity.ServiceInterface;
+using ATI.Loyalty.Lite.Business.Enums;
+using ATI.Loyalty.Lite.Client.AppCode;
+using ATI.Loyalty.Lite.Client.Common;
+using ATI.Loyalty.Lite.Client.Connection;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Lite.Entity.ServiceInterface;
+using ATI.Loyalty.Lite.ScreenScraper;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using Authentication = ATI.Loyalty.Common.Authentication;
 using BO = Ati.Buckets.Models.BO;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using Model = ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
-using PropertyInfo = HALo.SideCar.Entity.PropertyInfo;
+using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
-namespace HALo.SideCar.Client.Manager
+namespace ATI.Loyalty.Lite.Client.Manager
 {
     public class ClientManager : IClientManager
     {
@@ -83,9 +84,9 @@ namespace HALo.SideCar.Client.Manager
         /// </summary>
         private const string ERROR_GET_BUCKET_BALANCE = "Error in Client Manager GetBucketBalance:: ";
         /// <summary>
-        /// The halo sidecar
+        /// The Loyalty Lite
         /// </summary>
-        private const string HALO_SIDECAR = "HALo Sidecar";
+        private const string ATI_Loyalty_Lite = "Loyalty Lite";
         /// <summary>
         /// The confirmation
         /// </summary>
@@ -186,7 +187,7 @@ namespace HALo.SideCar.Client.Manager
         /// </value>
         public static string Source
         {
-            get { return HALO_SIDECAR; }
+            get { return ATI_Loyalty_Lite; }
         }
 
         public static bool IsEnrollClicked { get; set; } = false;
@@ -197,7 +198,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_interfaceID == -1)
                 {
-                    _interfaceID = HAloService.getInterfaceId(InterfacesEnum.LoyaltyLite.Description());
+                    _interfaceID = ATILoyaltyLiteService.getInterfaceId(InterfacesEnum.LoyaltyLite.Description());
                 }
                 return _interfaceID;
             }
@@ -251,7 +252,7 @@ namespace HALo.SideCar.Client.Manager
         /// <summary>
         /// The h alo service
         /// </summary>
-        static IHALoSideCarService HAloService = ServiceClientConnection.Connection;
+        static IATILoyaltyLiteService ATILoyaltyLiteService = ServiceClientConnection.Connection;
         /// <summary>
         /// Gets or sets the void comp amount.
         /// </summary>
@@ -586,7 +587,7 @@ namespace HALo.SideCar.Client.Manager
         ///   <c>true</c> if [view discreet player enabled]; otherwise, <c>false</c>.
         /// </value>
         public static bool ViewDiscreetPlayerEnabled { get; set; } = false;
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this instance is application locked.
         /// </summary>
@@ -1099,6 +1100,13 @@ namespace HALo.SideCar.Client.Manager
         public static string PrimaryPointBucketEarnedToday { get; set; }
         public static string PrimaryPointBucketAwards { get; set; }
         public static bool IsPrimaryPointConsolidatedBucket { get; set; }
+        /// <summary>
+        /// Gets or sets the current selected Private award
+        /// </summary>
+        /// <value>
+        /// The current Private award.
+        /// </value>
+        public static string CurrentSelectedPrivateAward { get; set; }
 
         public static List<PopupBucketBalanceInfo> PrimaryPointsSubBuckets { get; set; }
 
@@ -1110,7 +1118,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_currencyCollection.IsNullOrEmpty())
                 {
-                    _currencyCollection = HAloService.GetBucketCurrencies(LoggedInUserId);
+                    _currencyCollection = ATILoyaltyLiteService.GetBucketCurrencies(LoggedInUserId);
                 }
 
                 return _currencyCollection;
@@ -1123,7 +1131,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_bucketInfoCollection.IsNullOrEmpty())
                 {
-                    _bucketInfoCollection = HAloService.GetAllExtendedBuckets(LoggedInUserId);
+                    _bucketInfoCollection = ATILoyaltyLiteService.GetAllExtendedBuckets(LoggedInUserId);
                 }
 
                 return _bucketInfoCollection;
@@ -1136,7 +1144,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_allBucketViews.IsNullOrEmpty())
                 {
-                    _allBucketViews = HAloService.GetAllBucketViews(LoggedInUserId);
+                    _allBucketViews = ATILoyaltyLiteService.GetAllBucketViews(LoggedInUserId);
                 }
 
                 return _allBucketViews;
@@ -1149,7 +1157,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_frozenBuckets.IsNullOrEmpty())
                 {
-                    _frozenBuckets = HAloService.GetPlayerFrozenBuckets(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), LoggedInUserId).ToList();
+                    _frozenBuckets = ATILoyaltyLiteService.GetPlayerFrozenBuckets(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), LoggedInUserId).ToList();
                 }
 
                 return _frozenBuckets;
@@ -1191,7 +1199,7 @@ namespace HALo.SideCar.Client.Manager
             List<Ati.Buckets.Models.BO.PlayerCompTransaction> playerTransactions = new List<Ati.Buckets.Models.BO.PlayerCompTransaction>();
             try
             {
-                playerTransactions = HAloService.PlayerTransaction(ClientManager.LoggedInUserId, playerId, playerTransactionSearch);
+                playerTransactions = ATILoyaltyLiteService.PlayerTransaction(ClientManager.LoggedInUserId, playerId, playerTransactionSearch);
                 return playerTransactions;
             }
             catch (Exception ex)
@@ -1208,7 +1216,7 @@ namespace HALo.SideCar.Client.Manager
             List<Ati.Buckets.Models.BO.PlayerCompTransactionDetail> playerTransactions = new List<Ati.Buckets.Models.BO.PlayerCompTransactionDetail>();
             try
             {
-                playerTransactions = HAloService.PlayerTransactionDetail(transactionId, ClientManager.LoggedInUserId);
+                playerTransactions = ATILoyaltyLiteService.PlayerTransactionDetail(transactionId, ClientManager.LoggedInUserId);
                 return playerTransactions;
             }
             catch (Exception ex)
@@ -1233,7 +1241,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_outlets.IsNullOrEmpty())
                 {
-                    _outlets = HAloService.GetEBOutlets(LoggedInUserId)?.Where((outlet => outlet.Active))?.ToList();
+                    _outlets = ATILoyaltyLiteService.GetEBOutlets(LoggedInUserId)?.Where((outlet => outlet.Active))?.ToList();
                 }
 
                 return _outlets;
@@ -1250,7 +1258,7 @@ namespace HALo.SideCar.Client.Manager
                     _compLimits = new List<CompLimits>();
                     foreach (var adgroup in (new ClientManager()).GetAdgroupIds())
                     {
-                        var compLimits = HAloService.GetCompLimits(LoggedInUserId, adgroup)?.CompLimitsList;
+                        var compLimits = ATILoyaltyLiteService.GetCompLimits(LoggedInUserId, adgroup)?.CompLimitsList;
                         _compLimits.AddRange(compLimits);
                     }
                 }
@@ -1266,7 +1274,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_compItems.IsNullOrEmpty())
                 {
-                    _compItems = HAloService.GetCompItems(LoggedInUserId);
+                    _compItems = ATILoyaltyLiteService.GetCompItems(LoggedInUserId);
                 }
 
                 return _compItems;
@@ -1280,7 +1288,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (_allBucketLimits.IsNullOrEmpty())
                 {
-                    _allBucketLimits = HAloService.GetAllBucketLimits(LoggedInUserId);
+                    _allBucketLimits = ATILoyaltyLiteService.GetAllBucketLimits(LoggedInUserId);
                 }
 
                 return _allBucketLimits;
@@ -1299,7 +1307,7 @@ namespace HALo.SideCar.Client.Manager
                 if (_allConfigs.IsNullOrEmpty())
                 {
                     _allConfigs = new List<UC_X_Config>();
-                    _allConfigs.AddRange(HAloService.LoadAllConfiguration());
+                    _allConfigs.AddRange(ATILoyaltyLiteService.LoadAllConfiguration());
                 }
 
                 return _allConfigs;
@@ -1427,20 +1435,26 @@ namespace HALo.SideCar.Client.Manager
             /// The pin update
             /// </summary>
             PinUpdate = 11,
-            AddConfigExclusion = 60062,
-            RemoveConfigExclusion = 60061,
+            AddConfigExclusion = 60060,
+            RemoveConfigExclusion = 60059,
             AdjustBucketBalance = 61000,
             VoidBucketBalance = 61001,
+            ManualPlayerArchive = 80001,
+            ManualPlayerRecovery = 80002
         }
         #endregion
 
         public static long ExclusionID { get; set; } = 0;
-        public static long ExclusionPlanNameID { get; set; } = 0;
+        public static short ExclusionPlanNameID { get; set; } = 0;
         public static bool IsEditExclusion { get; set; } = false;
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
 
         public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
+
+        public static bool IsIdImageScanEnabled { get; set; } = false;
+        
+        public static List<Offer> allOffer { get; set; }
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
@@ -1460,7 +1474,7 @@ namespace HALo.SideCar.Client.Manager
             List<string> returnValue = new List<string>();
             try
             {
-                returnValue = HAloService.GetMaxLengthforPlayerFirstAndLastName();
+                returnValue = ATILoyaltyLiteService.GetMaxLengthforPlayerFirstAndLastName();
             }
             catch (Exception ex)
             {
@@ -1481,7 +1495,7 @@ namespace HALo.SideCar.Client.Manager
             List<DomainInfo> Domain = new List<DomainInfo>();
             try
             {
-                Domain = HAloService.getADDomain().ToList();
+                Domain = ATILoyaltyLiteService.getADDomain().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getDomain execution successful.");
             }
             catch (Exception ex)
@@ -1512,7 +1526,7 @@ namespace HALo.SideCar.Client.Manager
                 long PWDExpInDays = 0;
                 bool isRestrictTransaction;
                 int userId = 0;
-                UserValidated = HAloService.authenticateUser(userName, password, domainName, out vAllowedProperties, out vObjFunctions, out lstADGroups, out PWDExpInDays, out isRestrictTransaction, out userId);
+                UserValidated = ATILoyaltyLiteService.authenticateUser(userName, password, domainName, out vAllowedProperties, out vObjFunctions, out lstADGroups, out PWDExpInDays, out isRestrictTransaction, out userId);
             }
             catch (Exception ex)
             {
@@ -1542,7 +1556,7 @@ namespace HALo.SideCar.Client.Manager
             sessionUserId = 0;
             try
             {
-                UserValidated = HAloService.authenticateUser(userName, password, domainName, out vAllowedProperties, out vObjFunctions, out adGroups, out PWDExpInDays, out isRestrictTransaction, out sessionUserId);
+                UserValidated = ATILoyaltyLiteService.authenticateUser(userName, password, domainName, out vAllowedProperties, out vObjFunctions, out adGroups, out PWDExpInDays, out isRestrictTransaction, out sessionUserId);
                 if (UserValidated)
                 {
                     SecondaryAuthDefaultProperty = vAllowedProperties.Find(new Predicate<propertyIdDet>((x) => { return x.DefaultFlag == true; }));
@@ -1585,7 +1599,7 @@ namespace HALo.SideCar.Client.Manager
                 List<propertyIdDet> properties;
                 int userId = 0;
 
-                UserAuthenticated = HAloService.authenticateUser(userName, password, domainName, out properties, out objFunctions, out lstADGroups, out PWDExpInDays, out isRestrictTransaction, out userId);
+                UserAuthenticated = ATILoyaltyLiteService.authenticateUser(userName, password, domainName, out properties, out objFunctions, out lstADGroups, out PWDExpInDays, out isRestrictTransaction, out userId);
                 allowedProperties = properties;
 
                 if (UserAuthenticated)
@@ -1647,7 +1661,7 @@ namespace HALo.SideCar.Client.Manager
             string PasswordChanged = string.Empty;
             try
             {
-                PasswordChanged = HAloService.ChangePassword(_Username, _OldPassword, _NewPassword, _configdetailcode);
+                PasswordChanged = ATILoyaltyLiteService.ChangePassword(_Username, _OldPassword, _NewPassword, _configdetailcode);
             }
             catch (Exception ex)
             {
@@ -1667,7 +1681,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = HAloService.getLinkReasonCodes();
+                objReasonCodeInfo = ATILoyaltyLiteService.getLinkReasonCodes();
                 logEvent(LogLevel.INFO, "Client Manager getLinkReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -1684,7 +1698,7 @@ namespace HALo.SideCar.Client.Manager
             List<CompItemSearch> lstCompItemSearch = new List<CompItemSearch>();
             try
             {
-                lstCompItemSearch = HAloService.GetCompItemDetails(compItemName, assignedProperties);
+                lstCompItemSearch = ATILoyaltyLiteService.GetCompItemDetails(compItemName, assignedProperties);
             }
             catch (Exception ex)
             {
@@ -1705,7 +1719,7 @@ namespace HALo.SideCar.Client.Manager
             try
             {
                 //TODO:
-                objReasonCodeInfo = HAloService.getOverrideReasonCodes(OverrideTypeId);
+                objReasonCodeInfo = ATILoyaltyLiteService.getOverrideReasonCodes(OverrideTypeId);
                 logEvent(LogLevel.INFO, "Client Manager getLinkReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -1763,12 +1777,12 @@ namespace HALo.SideCar.Client.Manager
         /// <param name="playerID">The player identifier.</param>
         /// <param name="encryptionID">The encryption identifier.</param>
         /// <returns></returns>
-        public PlayerPin GetPlayerPin(long playerID, string encryptionID)
+        public ATI.Loyalty.PlayerPin.PlayerPin GetPlayerPin(long playerID, string encryptionID)
         {
-            PlayerPin objPlayerPin = new PlayerPin();
+            PlayerPin.PlayerPin objPlayerPin = new PlayerPin.PlayerPin();
             try
             {
-                objPlayerPin = HAloService.GetPlayerPin(playerID, encryptionID);
+                objPlayerPin = ATILoyaltyLiteService.GetPlayerPin(playerID, encryptionID);
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerPin execution successful.");
             }
             catch (Exception ex)
@@ -1791,7 +1805,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerSearch> PlayerSearchList = new List<PlayerSearch>();
             try
             {
-                PlayerSearchList = HAloService.searchPlayer(Player).ToList();
+                PlayerSearchList = ATILoyaltyLiteService.searchPlayer(Player).ToList();
                 if (!ViewDiscreetPlayerEnabled)
                 {
                     int count = PlayerSearchList.RemoveAll(a => a.DiscreetMember == true);
@@ -1811,7 +1825,7 @@ namespace HALo.SideCar.Client.Manager
             PlayerInf Player = new PlayerInf();
             try
             {
-                Player = HAloService.GetPlayerName(universalplayerid);
+                Player = ATILoyaltyLiteService.GetPlayerName(universalplayerid);
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerName execution successful.");
             }
             catch (Exception ex)
@@ -1833,7 +1847,7 @@ namespace HALo.SideCar.Client.Manager
             List<LockTypeInfo> objLockList = new List<LockTypeInfo>();
             try
             {
-                objLockList = HAloService.getLockTypes();
+                objLockList = ATILoyaltyLiteService.getLockTypes();
                 logEvent(LogLevel.INFO, "Client Manager getLockTypes execution successful.");
             }
             catch (Exception ex)
@@ -1895,7 +1909,7 @@ namespace HALo.SideCar.Client.Manager
             List<PropertyInfo> PropertyList = new List<PropertyInfo>();
             try
             {
-                PropertyList = HAloService.getPropertyList().ToList();
+                PropertyList = ATILoyaltyLiteService.getPropertyList().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getPropertyList execution successful.");
             }
             catch (Exception ex)
@@ -1903,6 +1917,32 @@ namespace HALo.SideCar.Client.Manager
                 logEvent(LogLevel.ERROR, "Error in Client Manager getPropertyList :: " + ex.ToString());
             }
             return PropertyList;
+        }
+
+        /// <summary>
+        /// Retrieves the list of player flag related properties
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
+        public static List<PropertyPlayerFlags> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        {
+            var lstPropertyPlayerFlagInfo = new List<PropertyPlayerFlags>();
+            try
+            {
+                var ds = ATILoyaltyLiteService.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+                if (ds != null && ds.HasData(0))
+                {
+                    lstPropertyPlayerFlagInfo = ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(ds.Tables[0]);
+                    lstPropertyPlayerFlagInfo = lstPropertyPlayerFlagInfo.Where(x => x.Active).ToList();
+                }
+                logEvent(LogLevel.INFO, "Client Manager getPropertyList execution successful.");
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager getPropertyList :: " + ex.ToString());
+            }
+            return lstPropertyPlayerFlagInfo;
         }
 
         /// <summary>
@@ -1917,7 +1957,7 @@ namespace HALo.SideCar.Client.Manager
             List<TierInfo> AvailableTierList = new List<TierInfo>();
             try
             {
-                AvailableTierList = HAloService.ADGroupMaxTierAdjustmentAvailableTiers(adGroupIds);
+                AvailableTierList = ATILoyaltyLiteService.ADGroupMaxTierAdjustmentAvailableTiers(adGroupIds);
                 logEvent(LogLevel.INFO, "Client Manager ADGroupMaxTierAdjustmentAvailableTiers execution successful.");
             }
             catch (Exception ex)
@@ -1939,7 +1979,7 @@ namespace HALo.SideCar.Client.Manager
             List<TierInfo> TierList = new List<TierInfo>();
             try
             {
-                TierList = HAloService.getTierList(objTier).ToList();
+                TierList = ATILoyaltyLiteService.getTierList(objTier).ToList();
                 logEvent(LogLevel.INFO, "Client Manager getTierList execution successful.");
             }
             catch (Exception ex)
@@ -1961,7 +2001,7 @@ namespace HALo.SideCar.Client.Manager
             try
             {
                 ExecHostList =
-                    HAloService.getExecHostList().ToList();
+                    ATILoyaltyLiteService.getExecHostList().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getExecHostList execution successful.");
             }
             catch (Exception ex)
@@ -1976,7 +2016,7 @@ namespace HALo.SideCar.Client.Manager
             string res = string.Empty;
             try
             {
-                res = HAloService.PostPromoAdjustment(LoggedInUserId, requestMessage);
+                res = ATILoyaltyLiteService.PostPromoAdjustment(LoggedInUserId, requestMessage);
                 logEvent(LogLevel.INFO, string.Format(ADJUST_BUCKET_BALANCE_EXEC_SUCCESSFULL, nameof(PostPromoAdjustment)));
             }
             catch (Exception ex)
@@ -1991,7 +2031,7 @@ namespace HALo.SideCar.Client.Manager
             string res = string.Empty;
             try
             {
-                res = HAloService.PostAdjustment(LoggedInUserId, requestMessage);
+                res = ATILoyaltyLiteService.PostAdjustment(LoggedInUserId, requestMessage);
                 logEvent(LogLevel.INFO, string.Format(ADJUST_BUCKET_BALANCE_EXEC_SUCCESSFULL, nameof(PostAdjustment)));
             }
             catch (Exception ex)
@@ -2014,7 +2054,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                accountDetails = HAloService.getAccountDetails(PlayerId, UniversalPlayerId, PropertyID, ignoreCorporateRewardRestriction);
+                accountDetails = ATILoyaltyLiteService.getAccountDetails(PlayerId, UniversalPlayerId, PropertyID, ignoreCorporateRewardRestriction);
                 if (accountDetails == null)
                 {
                     logEvent(LogLevel.INFO, "Client Manager getAccountDetails accountDetails null.");
@@ -2063,7 +2103,7 @@ namespace HALo.SideCar.Client.Manager
             List<StatusInfo> StatusTypes = new List<StatusInfo>();
             try
             {
-                StatusTypes = HAloService.getStatusTypes().ToList();
+                StatusTypes = ATILoyaltyLiteService.getStatusTypes().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getStatusTypes execution successful.");
             }
             catch (Exception ex)
@@ -2078,7 +2118,7 @@ namespace HALo.SideCar.Client.Manager
             DuplicateEnrollmentCriteria enrollmentCriteria = new DuplicateEnrollmentCriteria();
             try
             {
-                enrollmentCriteria = HAloService.getDuplicateEnrollmentCriteria();
+                enrollmentCriteria = ATILoyaltyLiteService.getDuplicateEnrollmentCriteria();
                 logEvent(LogLevel.INFO, "Client Manager getDuplicateEnrollmentCriteria execution successful.");
             }
             catch (Exception ex)
@@ -2099,7 +2139,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> ReasonCodes = new List<ReasonCodeInfo>();
             try
             {
-                ReasonCodes = HAloService.getReasonCodes().ToList();
+                ReasonCodes = ATILoyaltyLiteService.getReasonCodes().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -2120,7 +2160,7 @@ namespace HALo.SideCar.Client.Manager
             List<OverrideTypeInfo> OverrideTypes = new List<OverrideTypeInfo>();
             try
             {
-                OverrideTypes = HAloService.GetOverrideTypes().ToList();
+                OverrideTypes = ATILoyaltyLiteService.GetOverrideTypes().ToList();
                 logEvent(LogLevel.INFO, "Client Manager GetOverrideTypes execution successful.");
             }
             catch (Exception ex)
@@ -2141,7 +2181,7 @@ namespace HALo.SideCar.Client.Manager
             List<ATIScreenDef> aTIScreenDefinitions = new List<ATIScreenDef>();
             try
             {
-                aTIScreenDefinitions = HAloService.getAllATIScreenDef().ToList();
+                aTIScreenDefinitions = ATILoyaltyLiteService.getAllATIScreenDef().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getAllATIScreenDef execution successful.");
             }
             catch (Exception ex)
@@ -2162,7 +2202,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketDisplayName> bucketDisplayNameDefinitions = new List<BucketDisplayName>();
             try
             {
-                bucketDisplayNameDefinitions = HAloService.GetBucketDisplayName().ToList();
+                bucketDisplayNameDefinitions = ATILoyaltyLiteService.GetBucketDisplayName().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getBucketDisplayNameDef execution successful.");
             }
             catch (Exception ex)
@@ -2177,7 +2217,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketViewInfo> result = new List<BucketViewInfo>();
             try
             {
-                result = HAloService.GetAllBucketViews(LoggedInUserId);
+                result = ATILoyaltyLiteService.GetAllBucketViews(LoggedInUserId);
             }
             catch (Exception ex)
             {
@@ -2198,7 +2238,7 @@ namespace HALo.SideCar.Client.Manager
             string tierDisplayName = string.Empty;
             try
             {
-                tierDisplayName = HAloService.getTierDisplayName();
+                tierDisplayName = ATILoyaltyLiteService.getTierDisplayName();
                 logEvent(LogLevel.INFO, "Client Manager getTierDisplayName execution successful.");
             }
             catch (Exception ex)
@@ -2219,7 +2259,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> ReasonCodes = new List<ReasonCodeInfo>();
             try
             {
-                ReasonCodes = HAloService.getReasonAdjust().ToList();
+                ReasonCodes = ATILoyaltyLiteService.getReasonAdjust().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getReasonAdjust execution successful.");
             }
             catch (Exception ex)
@@ -2242,7 +2282,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet PlayerStatus = new DataSet();
             try
             {
-                PlayerStatus = HAloService.adjustPlayerStatus(objstatus);
+                PlayerStatus = ATILoyaltyLiteService.adjustPlayerStatus(objstatus);
                 logEvent(LogLevel.INFO, "Client Manager adjustPlayerStatus execution successful.");
             }
             catch (Exception ex)
@@ -2264,7 +2304,7 @@ namespace HALo.SideCar.Client.Manager
             bool StatusPoints = false;
             try
             {
-                StatusPoints = HAloService.adjustStatusPoints(objStatus);
+                StatusPoints = ATILoyaltyLiteService.adjustStatusPoints(objStatus);
                 logEvent(LogLevel.INFO, "Client Manager adjustStatusPoints execution successful.");
             }
             catch (Exception ex)
@@ -2357,7 +2397,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet dsPlayersToForward = new DataSet();
             try
             {
-                dsPlayersToForward = HAloService.AdjustPlayerLinking(objLinkinfo, (HALo.SideCar.Entity.Enum.OverRideType)overrideType);
+                dsPlayersToForward = ATILoyaltyLiteService.AdjustPlayerLinking(objLinkinfo, (ATI.Loyalty.Lite.Entity.Enum.OverRideType)overrideType);
                 logEvent(LogLevel.INFO, "Client Manager AdjustPlayerLinking execution successful.");
             }
             catch (Exception ex)
@@ -2378,7 +2418,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.ProcessTierEvaluation(playerId, propertyId, bucketId, isDemoteOnRecalc);
+                ATILoyaltyLiteService.ProcessTierEvaluation(playerId, propertyId, bucketId, isDemoteOnRecalc);
                 logEvent(LogLevel.INFO, "Client Manager ProcessTierEvaluation execution successful.");
             }
             catch (Exception ex)
@@ -2399,7 +2439,7 @@ namespace HALo.SideCar.Client.Manager
             List<StatusHistoryInfo> StatusHistory = new List<StatusHistoryInfo>();
             try
             {
-                StatusHistory = HAloService.getStatusHistory(PlayerID).ToList();
+                StatusHistory = ATILoyaltyLiteService.getStatusHistory(PlayerID).ToList();
                 logEvent(LogLevel.INFO, "Client Manager getStatusHistory execution successful.");
             }
             catch (Exception ex)
@@ -2422,7 +2462,7 @@ namespace HALo.SideCar.Client.Manager
             List<StatusPoint> StatusPointEarnings = new List<StatusPoint>();
             try
             {
-                StatusPointEarnings = HAloService.getStatusPointEarnings(PlayerID, propertyId).ToList();
+                StatusPointEarnings = ATILoyaltyLiteService.getStatusPointEarnings(PlayerID, propertyId).ToList();
                 logEvent(LogLevel.INFO, "Client Manager getStatusPointEarnings execution successful.");
             }
             catch (Exception ex)
@@ -2443,7 +2483,7 @@ namespace HALo.SideCar.Client.Manager
             List<PropertyInfo> PropertyList = new List<PropertyInfo>();
             try
             {
-                PropertyList = HAloService.GetProperties(propertyIds, isGlobal);
+                PropertyList = ATILoyaltyLiteService.GetProperties(propertyIds, isGlobal);
                 logEvent(LogLevel.INFO, "Client Manager getPropertyListTierPoint execution successful.");
             }
             catch (Exception ex)
@@ -2466,7 +2506,7 @@ namespace HALo.SideCar.Client.Manager
             List<StateDetails> objStates = new List<StateDetails>();
             try
             {
-                objStates = HAloService.getStates(countryCodeId).ToList();
+                objStates = ATILoyaltyLiteService.getStates(countryCodeId).ToList();
                 logEvent(LogLevel.INFO, "Client Manager getStates execution successful.");
             }
             catch (Exception ex)
@@ -2487,7 +2527,7 @@ namespace HALo.SideCar.Client.Manager
             List<AppMessages> objAppMessages = new List<AppMessages>();
             try
             {
-                objAppMessages = HAloService.getMessages();
+                objAppMessages = ATILoyaltyLiteService.getMessages();
                 logEvent(LogLevel.INFO, "Client Manager getMessages execution successful.");
             }
             catch (Exception ex)
@@ -2529,7 +2569,7 @@ namespace HALo.SideCar.Client.Manager
             string spname = "UC_X_ACSCScreenDef_getActive";
             try
             {
-                objPageInfoList = HAloService.getSreenDefinitions(spname);
+                objPageInfoList = ATILoyaltyLiteService.getSreenDefinitions(spname);
                 logEvent(LogLevel.INFO, "Client Manager getSreenDefinitions execution successful.");
             }
             catch (Exception ex)
@@ -2563,7 +2603,7 @@ namespace HALo.SideCar.Client.Manager
                         {
                             string PlayerIdPart = string.Empty;
                             string PropCropPart = string.Empty;
-                            if (!HAloService.getsinglepropertymode())
+                            if (!ATILoyaltyLiteService.getsinglepropertymode())
                             {
 
                                 PropCropPart = Screendata.Substring(0, 2);
@@ -2573,7 +2613,7 @@ namespace HALo.SideCar.Client.Manager
                             else
                             {
                                 PlayerIdPart = Screendata;
-                                PropCropPart = HAloService.getcorpprop();
+                                PropCropPart = ATILoyaltyLiteService.getcorpprop();
 
                             }
                             PlayerIdPart = PlayerIdPart.Trim();
@@ -2616,7 +2656,7 @@ namespace HALo.SideCar.Client.Manager
                 {
                     string PlayerIdPart = string.Empty;
                     string PropCropPart = string.Empty;
-                    if (!HAloService.getsinglepropertymode())
+                    if (!ATILoyaltyLiteService.getsinglepropertymode())
                     {
 
                         PropCropPart = Screendata.Substring(0, 2);
@@ -2626,7 +2666,7 @@ namespace HALo.SideCar.Client.Manager
                     else
                     {
                         PlayerIdPart = Screendata;
-                        PropCropPart = HAloService.getcorpprop();
+                        PropCropPart = ATILoyaltyLiteService.getcorpprop();
 
                     }
                     PlayerIdPart = PlayerIdPart.Trim();
@@ -2655,7 +2695,7 @@ namespace HALo.SideCar.Client.Manager
             bool singlepropertymode = true;
             try
             {
-                singlepropertymode = HAloService.getsinglepropertymode();
+                singlepropertymode = ATILoyaltyLiteService.getsinglepropertymode();
             }
             catch (Exception ex)
             {
@@ -2675,7 +2715,7 @@ namespace HALo.SideCar.Client.Manager
             int maxCompQty = 10;
             try
             {
-                maxCompQty = HAloService.getMaxCompQty();
+                maxCompQty = ATILoyaltyLiteService.getMaxCompQty();
             }
             catch (Exception ex)
             {
@@ -2695,7 +2735,7 @@ namespace HALo.SideCar.Client.Manager
             string corpprop = "";
             try
             {
-                corpprop = HAloService.getcorpprop();
+                corpprop = ATILoyaltyLiteService.getcorpprop();
             }
             catch (Exception ex)
             {
@@ -2716,7 +2756,7 @@ namespace HALo.SideCar.Client.Manager
             bool nineDigitPlayerId = true;
             try
             {
-                nineDigitPlayerId = HAloService.getNineDigitPlayerId();
+                nineDigitPlayerId = ATILoyaltyLiteService.getNineDigitPlayerId();
             }
             catch (Exception ex)
             {
@@ -2737,7 +2777,7 @@ namespace HALo.SideCar.Client.Manager
             bool adjustUniversalPlayerIdLength = true;
             try
             {
-                adjustUniversalPlayerIdLength = HAloService.IsEncoreSearchEnabled();
+                adjustUniversalPlayerIdLength = ATILoyaltyLiteService.IsEncoreSearchEnabled();
             }
             catch (Exception ex)
             {
@@ -2758,7 +2798,7 @@ namespace HALo.SideCar.Client.Manager
             bool adjustUniversalPlayerIdLength = true;
             try
             {
-                adjustUniversalPlayerIdLength = HAloService.IsHybridCMSEnabled();
+                adjustUniversalPlayerIdLength = ATILoyaltyLiteService.IsHybridCMSEnabled();
             }
             catch (Exception ex)
             {
@@ -2779,7 +2819,7 @@ namespace HALo.SideCar.Client.Manager
             long pwdExpNotifyPeriod = 0;
             try
             {
-                pwdExpNotifyPeriod = HAloService.getPwdExpNotifyPeriod();
+                pwdExpNotifyPeriod = ATILoyaltyLiteService.getPwdExpNotifyPeriod();
             }
             catch (Exception ex)
             {
@@ -2941,7 +2981,7 @@ namespace HALo.SideCar.Client.Manager
             int timerInterval = 5;
             try
             {
-                timerInterval = HAloService.getTimerInterval();
+                timerInterval = ATILoyaltyLiteService.getTimerInterval();
                 logEvent(LogLevel.INFO, "Client Manager getTimerInterval execution successful.");
             }
             catch (Exception ex)
@@ -2962,7 +3002,7 @@ namespace HALo.SideCar.Client.Manager
             int expirationDays = 365;
             try
             {
-                expirationDays = HAloService.getDefaultCommentExpiration();
+                expirationDays = ATILoyaltyLiteService.getDefaultCommentExpiration();
                 logEvent(LogLevel.INFO, "Client Manager getDefaultCommentExpiration execution successful.");
             }
             catch (Exception ex)
@@ -2983,7 +3023,7 @@ namespace HALo.SideCar.Client.Manager
             string ReservationScreenName = null;
             try
             {
-                ReservationScreenName = HAloService.getReservationScreen();
+                ReservationScreenName = ATILoyaltyLiteService.getReservationScreen();
             }
             catch (Exception)
             {
@@ -3068,7 +3108,7 @@ namespace HALo.SideCar.Client.Manager
             List<RedeemRoomRates> objRedeemRoomRates = new List<RedeemRoomRates>();
             try
             {
-                objRedeemRoomRates = HAloService.RetrieveReservationsChoiceCredits(objrequest);
+                objRedeemRoomRates = ATILoyaltyLiteService.RetrieveReservationsChoiceCredits(objrequest);
                 logEvent(LogLevel.INFO, "Client Manager RetrieveReservationsChoiceCredits execution successful.");
             }
             catch (Exception ex)
@@ -3092,7 +3132,7 @@ namespace HALo.SideCar.Client.Manager
             bool status = false;
             try
             {
-                status = HAloService.RedeemChoiceCreditConfirm(reservation, PlayerID);
+                status = ATILoyaltyLiteService.RedeemChoiceCreditConfirm(reservation, PlayerID);
                 logEvent(LogLevel.INFO, "Client Manager ReedemChoiceCreditsConfirm execution successful.");
             }
             catch (Exception ex)
@@ -3116,7 +3156,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                data = HAloService.GetPlayerInformationSyncData(universalPlayerId);
+                data = ATILoyaltyLiteService.GetPlayerInformationSyncData(universalPlayerId);
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerInformationSyncData execution successful.");
             }
             catch (Exception ex)
@@ -3139,7 +3179,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                data = HAloService.GetCommentPriority();
+                data = ATILoyaltyLiteService.GetCommentPriority();
                 logEvent(LogLevel.INFO, "Client Manager GetCommentPriority execution successful.");
             }
             catch (Exception ex)
@@ -3162,7 +3202,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                data = HAloService.GetCommentTypes();
+                data = ATILoyaltyLiteService.GetCommentTypes();
                 logEvent(LogLevel.INFO, "Client Manager GetCommentTypes execution successful.");
             }
             catch (Exception ex)
@@ -3186,7 +3226,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                data = HAloService.GetADGroupDepartmentXref(ClientManager.adGroupIDs);
+                data = ATILoyaltyLiteService.GetADGroupDepartmentXref(ClientManager.adGroupIDs);
                 logEvent(LogLevel.INFO, "Client Manager GetADGroupDepartmentXref execution successful.");
             }
             catch (Exception ex)
@@ -3195,6 +3235,32 @@ namespace HALo.SideCar.Client.Manager
             }
 
             return data;
+        }
+
+        public bool RecoverIdVerified(long playerId)
+        {
+            try
+            {
+                return ATILoyaltyLiteService.RecoverIdVerified(playerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return true;
+            }
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId)
+        {
+            try
+            {
+                return ATILoyaltyLiteService.UpdateIdVerificationStatus(idVerified, playerId, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return false;
+            }
         }
 
         /// <summary>
@@ -3213,7 +3279,7 @@ namespace HALo.SideCar.Client.Manager
                 long playerIDInt = 0;
                 if (long.TryParse(playerID, out playerIDInt))
                 {
-                    data = HAloService.GetComment(playerIDInt, ClientManager.adGroups, ClientManager.LogedInUser);
+                    data = ATILoyaltyLiteService.GetComment(playerIDInt, ClientManager.adGroups, ClientManager.LogedInUser);
 
                     logEvent(LogLevel.INFO, "Client Manager GetADGroupDepartmentXref execution successful.");
                 }
@@ -3239,7 +3305,7 @@ namespace HALo.SideCar.Client.Manager
             try
             {
 
-                result = HAloService.InsertComment(objComment, ClientManager.LoggedInUserId);
+                result = ATILoyaltyLiteService.InsertComment(objComment, ClientManager.LoggedInUserId);
 
                 logEvent(LogLevel.INFO, "Client Manager InsertComment execution successful.");
 
@@ -3265,7 +3331,7 @@ namespace HALo.SideCar.Client.Manager
             try
             {
 
-                result = HAloService.InsertCommentEntry(objCommentEntry, ClientManager.LoggedInUserId);
+                result = ATILoyaltyLiteService.InsertCommentEntry(objCommentEntry, ClientManager.LoggedInUserId);
 
                 logEvent(LogLevel.INFO, "Client Manager InsertCommentEntry execution successful.");
 
@@ -3292,7 +3358,7 @@ namespace HALo.SideCar.Client.Manager
             try
             {
 
-                result = HAloService.UpdateComment(objComment, objCommentEntry, ClientManager.LoggedInUserId);
+                result = ATILoyaltyLiteService.UpdateComment(objComment, objCommentEntry, ClientManager.LoggedInUserId);
 
                 logEvent(LogLevel.INFO, "Client Manager UpdateComment execution successful.");
 
@@ -3318,7 +3384,7 @@ namespace HALo.SideCar.Client.Manager
             try
             {
 
-                result = HAloService.UpdateCommentEntry(objCommentEntry, ClientManager.LoggedInUserId);
+                result = ATILoyaltyLiteService.UpdateCommentEntry(objCommentEntry, ClientManager.LoggedInUserId);
 
                 logEvent(LogLevel.INFO, "Client Manager UpdateComment execution successful.");
 
@@ -3343,7 +3409,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.InsertCommentAuditLog(commentAuditLog);
+                result = ATILoyaltyLiteService.InsertCommentAuditLog(commentAuditLog);
 
                 logEvent(LogLevel.INFO, "Client Manager InsertCommentAuditLog execution successful.");
 
@@ -3366,16 +3432,16 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Entity.Interest&gt;.
         /// </returns>
-        public List<Entity.Interest> GetPlayerSelectedInterest(string playerId)
+        public List<ATI.Loyalty.Lite.Entity.Interest> GetPlayerSelectedInterest(string playerId)
         {
-            List<Entity.Interest> data = null;
+            List<ATI.Loyalty.Lite.Entity.Interest> data = null;
 
             try
             {
                 int playerIDInt;
                 if (int.TryParse(playerId, out playerIDInt))
                 {
-                    data = HAloService.GetPlayerSelectedInterest(playerIDInt);
+                    data = ATILoyaltyLiteService.GetPlayerSelectedInterest(playerIDInt);
                 }
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerSelectedInterest execution successful.");
             }
@@ -3394,16 +3460,16 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Entity.Interest&gt;.
         /// </returns>
-        public List<Entity.Interest> GetPlayerUnSelectedInterest(string playerId)
+        public List<ATI.Loyalty.Lite.Entity.Interest> GetPlayerUnSelectedInterest(string playerId)
         {
-            List<Entity.Interest> data = null;
+            List<ATI.Loyalty.Lite.Entity.Interest> data = null;
 
             try
             {
                 int playerIDInt;
                 if (int.TryParse(playerId, out playerIDInt))
                 {
-                    data = HAloService.GetPlayerUnSelectedInterest(playerIDInt);
+                    data = ATILoyaltyLiteService.GetPlayerUnSelectedInterest(playerIDInt);
                 }
 
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerUnSelectedInterest execution successful.");
@@ -3431,7 +3497,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                status = HAloService.InsertInterest_InsAndUpdate(playerID, interestList, updatedBy);
+                status = ATILoyaltyLiteService.InsertInterest_InsAndUpdate(playerID, interestList, updatedBy);
                 logEvent(LogLevel.INFO, "Client Manager SavePlayerInterest execution successful.");
             }
             catch (Exception ex)
@@ -3450,13 +3516,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         ///   <c>true</c> if XXXX, <c>false</c> otherwise.
         /// </returns>
-        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
+        public bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties, int userId)
         {
             bool status = false;
 
             try
             {
-                status = HAloService.SyncPlayer(universalPlayerID, properties);
+                status = ATILoyaltyLiteService.SyncPlayer(universalPlayerID, properties, userId);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayer execution successful.");
             }
             catch (Exception ex)
@@ -3488,7 +3554,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.SyncPlayerPin(PlayerPin, DefaultPropId, playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged,LoggedInUserId);
+                ATILoyaltyLiteService.SyncPlayerPin(PlayerPin, DefaultPropId, playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged, LoggedInUserId);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayerPin execution successful.");
             }
             catch (Exception ex)
@@ -3516,7 +3582,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.SyncPlayerAfterUpdate(playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged,LoggedInUserId);
+                ATILoyaltyLiteService.SyncPlayerAfterUpdate(playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged, LoggedInUserId);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayerAfterUpdate execution successful.");
             }
             catch (Exception ex)
@@ -3538,7 +3604,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                data = HAloService.GetPushEnrollmentData(universalPlayerId);
+                data = ATILoyaltyLiteService.GetDeliveryEnrollmentData(universalPlayerId);
                 logEvent(LogLevel.INFO, "Client Manager GetPushEnrollmentData execution successful.");
             }
             catch (Exception ex)
@@ -3563,7 +3629,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 long.TryParse(playerIdString, out long playerId);
 
-                HAloService.PushEnrollment(universalPlayerID, playerId, properties, ClientManager.LoggedInUserId);
+                ATILoyaltyLiteService.PushEnrollment(universalPlayerID, playerId, properties, ClientManager.LoggedInUserId);
                 logEvent(LogLevel.INFO, "Client Manager PushEnrollment execution successful.");
             }
             catch (Exception ex)
@@ -3587,8 +3653,8 @@ namespace HALo.SideCar.Client.Manager
             };
 
                 int weekNo = GetWeekNo();
-                long userTransactionTypeLogId = HAloService.GetUserTransactionLogTypeId("Push Player Enrollment- Update");
-                HAloService.AddUserPlayerTransactionLog(userTransactionTypeLogId, ClientManager.PropertyID, weekNo, userTransactionLogDetail, ClientManager.LogedInUser);
+                long userTransactionTypeLogId = ATILoyaltyLiteService.GetUserTransactionLogTypeId("Push Player Enrollment- Update");
+                ATILoyaltyLiteService.AddUserPlayerTransactionLog(userTransactionTypeLogId, ClientManager.PropertyID, weekNo, userTransactionLogDetail, ClientManager.LogedInUser);
 
             }
             catch (Exception ex)
@@ -3619,7 +3685,7 @@ namespace HALo.SideCar.Client.Manager
             IEnumerable<PlayerHost> result = new List<PlayerHost>();
             try
             {
-                result = HAloService.GetPlayerHostsByPlayerId(playerId);
+                result = ATILoyaltyLiteService.GetPlayerHostsByPlayerId(playerId);
             }
             catch (Exception ex)
             {
@@ -3641,7 +3707,7 @@ namespace HALo.SideCar.Client.Manager
             long resultId = 0;
             try
             {
-                resultId = HAloService.PlayerHostDetail_Primary_Update(playerId, userId, sourcePropertyID, playerHosts);
+                resultId = ATILoyaltyLiteService.PlayerHostDetail_Primary_Update(playerId, userId, sourcePropertyID, playerHosts);
             }
             catch (Exception ex)
             {
@@ -3660,7 +3726,7 @@ namespace HALo.SideCar.Client.Manager
             List<HotelStay> result = new List<HotelStay>();
             try
             {
-                result = HAloService.GetHotelStay(playerId);
+                result = ATILoyaltyLiteService.GetHotelStay(playerId);
             }
             catch (Exception ex)
             {
@@ -3681,7 +3747,7 @@ namespace HALo.SideCar.Client.Manager
             PlayerHostDetail result = new PlayerHostDetail();
             try
             {
-                result = HAloService.GetPlayerHostDetailById(id);
+                result = ATILoyaltyLiteService.GetPlayerHostDetailById(id);
             }
             catch (Exception ex)
             {
@@ -3702,7 +3768,7 @@ namespace HALo.SideCar.Client.Manager
             List<Ati.Buckets.Models.BO.PlayerCompTransaction> result = new List<Ati.Buckets.Models.BO.PlayerCompTransaction>();
             try
             {
-                result = HAloService.GetPlayerCompTransactions(playerId, LoggedInUserId, playerTransactionSearchOption);
+                result = ATILoyaltyLiteService.GetPlayerCompTransactions(playerId, LoggedInUserId, playerTransactionSearchOption);
             }
             catch (Exception ex)
             {
@@ -3717,7 +3783,7 @@ namespace HALo.SideCar.Client.Manager
             List<Ati.Buckets.Models.BO.PlayerNonCompTransaction> result = new List<Ati.Buckets.Models.BO.PlayerNonCompTransaction>();
             try
             {
-                result = HAloService.GetPlayerNonCompTransactions(playerId, LoggedInUserId, playerTransactionSearchOption);
+                result = ATILoyaltyLiteService.GetPlayerNonCompTransactions(playerId, LoggedInUserId, playerTransactionSearchOption);
             }
             catch (Exception ex)
             {
@@ -3732,7 +3798,7 @@ namespace HALo.SideCar.Client.Manager
             Ati.Buckets.Models.BO.PlayerCompTransactionDetail result = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
             try
             {
-                result = HAloService.GetPlayerCompTransactionsDetail(transactionId, LoggedInUserId);
+                result = ATILoyaltyLiteService.GetPlayerCompTransactionsDetail(transactionId, LoggedInUserId);
             }
             catch (Exception ex)
             {
@@ -3747,7 +3813,7 @@ namespace HALo.SideCar.Client.Manager
             Ati.Buckets.Models.BO.PlayerNonCompTransactionDetail result = new Ati.Buckets.Models.BO.PlayerNonCompTransactionDetail();
             try
             {
-                result = HAloService.GetPlayerNonCompTransactionsDetail(transactionId, LoggedInUserId);
+                result = ATILoyaltyLiteService.GetPlayerNonCompTransactionsDetail(transactionId, LoggedInUserId);
             }
             catch (Exception ex)
             {
@@ -3769,7 +3835,7 @@ namespace HALo.SideCar.Client.Manager
             PlayerSurvivorInfo result = null;
             try
             {
-                result = HAloService.GetMergeSurvivor(playerId);
+                result = ATILoyaltyLiteService.GetMergeSurvivor(playerId);
             }
             catch (Exception ex)
             {
@@ -3792,7 +3858,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetPlayerPromotions(universalPlayerId);
+                result = ATILoyaltyLiteService.GetPlayerPromotions(universalPlayerId);
             }
             catch (Exception ex)
             {
@@ -3819,11 +3885,11 @@ namespace HALo.SideCar.Client.Manager
             {
                 if (promotionTypeId == 1)
                 {
-                    result = HAloService.GetPromotionEventPickX(promotionid, universalPlayerId);
+                    result = ATILoyaltyLiteService.GetPromotionEventPickX(promotionid, universalPlayerId);
                 }
                 else if (promotionTypeId == 5)
                 {
-                    result = HAloService.GetPromotionEventAchiever(promotionid, universalPlayerId);
+                    result = ATILoyaltyLiteService.GetPromotionEventAchiever(promotionid, universalPlayerId);
                 }
             }
             catch (Exception ex)
@@ -3848,7 +3914,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetPromotionEventAchieverPrize(promotionEventId, playerId);
+                result = ATILoyaltyLiteService.GetPromotionEventAchieverPrize(promotionEventId, playerId);
             }
             catch (Exception ex)
             {
@@ -3872,7 +3938,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetPromotionEventAchieverPrizeCriteria(promotionEventPrizeId, playerId);
+                result = ATILoyaltyLiteService.GetPromotionEventAchieverPrizeCriteria(promotionEventPrizeId, playerId);
             }
             catch (Exception ex)
             {
@@ -3896,7 +3962,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetPromotionEventEntriesDetail(promotionEventId, playerId);
+                result = ATILoyaltyLiteService.GetPromotionEventEntriesDetail(promotionEventId, playerId);
             }
             catch (Exception ex)
             {
@@ -3919,7 +3985,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetAvailableUnAssignedPromotions(playerId);
+                result = ATILoyaltyLiteService.GetAvailableUnAssignedPromotions(playerId);
             }
             catch (Exception ex)
             {
@@ -3940,7 +4006,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = HAloService.GetPlayerPromotionsReasonCodes();
+                objReasonCodeInfo = ATILoyaltyLiteService.GetPlayerPromotionsReasonCodes();
                 logEvent(LogLevel.INFO, "Client Manager getPlayerPromotionsReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -3964,7 +4030,7 @@ namespace HALo.SideCar.Client.Manager
             bool returnValue = false;
             try
             {
-                returnValue = HAloService.AddPromotionToPlayer(playerPromotion);
+                returnValue = ATILoyaltyLiteService.AddPromotionToPlayer(playerPromotion);
             }
             catch (Exception ex)
             {
@@ -3986,7 +4052,7 @@ namespace HALo.SideCar.Client.Manager
             bool returnValue = false;
             try
             {
-                returnValue = HAloService.AddPromotionEventToPlayer(promotionEvent);
+                returnValue = ATILoyaltyLiteService.AddPromotionEventToPlayer(promotionEvent);
             }
             catch (Exception ex)
             {
@@ -4010,7 +4076,7 @@ namespace HALo.SideCar.Client.Manager
             bool returnValue = false;
             try
             {
-                returnValue = HAloService.QualifyPlayerForAward(playerId, prizeCriteriaXrefId, source);
+                returnValue = ATILoyaltyLiteService.QualifyPlayerForAward(playerId, prizeCriteriaXrefId, source);
             }
             catch (Exception ex)
             {
@@ -4034,7 +4100,7 @@ namespace HALo.SideCar.Client.Manager
             bool returnValue = false;
             try
             {
-                returnValue = HAloService.ActivateRemainingEntries(playerId, promotionEventId, source);
+                returnValue = ATILoyaltyLiteService.ActivateRemainingEntries(playerId, promotionEventId, source);
             }
             catch (Exception ex)
             {
@@ -4063,7 +4129,7 @@ namespace HALo.SideCar.Client.Manager
             bool returnValue = false;
             try
             {
-                returnValue = HAloService.AdjustActivatedEntries(playerId, promotionEventId, amount, propertyId, comments, reasonCodeId, loggedInUser, isPasswordUsed);
+                returnValue = ATILoyaltyLiteService.AdjustActivatedEntries(playerId, promotionEventId, amount, propertyId, comments, reasonCodeId, loggedInUser, isPasswordUsed);
             }
             catch (Exception ex)
             {
@@ -4092,7 +4158,7 @@ namespace HALo.SideCar.Client.Manager
             bool returnValue = false;
             try
             {
-                returnValue = HAloService.AdjustAwardedEntries(playerId, promotionEventId, amount, propertyId, comments, reasonCodeId, loggedInUser, isPasswordUsed);
+                returnValue = ATILoyaltyLiteService.AdjustAwardedEntries(playerId, promotionEventId, amount, propertyId, comments, reasonCodeId, loggedInUser, isPasswordUsed);
             }
             catch (Exception ex)
             {
@@ -4115,7 +4181,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                returnValue = HAloService.GetPickXEntryPrintTemplate(promotionId);
+                returnValue = ATILoyaltyLiteService.GetPickXEntryPrintTemplate(promotionId);
             }
             catch (Exception ex)
             {
@@ -4142,7 +4208,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                returnValue = HAloService.RecordPrintedPickXEntries(playerId, promotionId, entryCount, action, loggedInUser);
+                returnValue = ATILoyaltyLiteService.RecordPrintedPickXEntries(playerId, promotionId, entryCount, action, loggedInUser);
             }
             catch (Exception ex)
             {
@@ -4166,7 +4232,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetAvailableUnAssignedPromotionEvents(playerId, promotionId);
+                result = ATILoyaltyLiteService.GetAvailableUnAssignedPromotionEvents(playerId, promotionId);
             }
             catch (Exception ex)
             {
@@ -4186,12 +4252,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public List<Offer> GetPlayerOffers(long playerId, long defaultPropertyID,string propertyIds = null, string statusList = "1", bool? DapOverride = false,string offerName ="", DateTime? validFromDate = null, DateTime? validToDate = null)
+        public List<Offer> GetPlayerOffers(long playerId, long defaultPropertyID, string propertyIds = null, string statusList = "1", string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
         {
             List<Offer> playerOffersList = new List<Offer>();
             try
             {
-                playerOffersList = HAloService.GetPlayerOffers(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, statusList, DapOverride,offerName,validFromDate,validToDate);
+                playerOffersList = ATILoyaltyLiteService.GetPlayerOffers(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, statusList, offerName, validFromDate, validToDate);
                 if (!playerOffersList.IsNullOrEmpty())
                 {
                     playerOffersList.ForEach(ofr =>
@@ -4202,7 +4268,7 @@ namespace HALo.SideCar.Client.Manager
                             ofr.Details.ForEach(ofrD =>
                             {
                                 ofrD.RedemptionAmountPresentation = this.GetFormatedOfferBalance(ofr.OfferType, ofrD.RedemptionAmount.GetValueOrDefault());
-                                ofrD.RedemptionDateTime = (ofrD.RedemptionDateTime == DateTime.MinValue)? ofrD.RedemptionDateTime : Convert.ToDateTime(BusinessLogics.CommonBusiness.ConvertToLocalDateTime(ofrD.RedemptionDateTime));
+                                ofrD.RedemptionDateTime = (ofrD.RedemptionDateTime == DateTime.MinValue) ? ofrD.RedemptionDateTime : Convert.ToDateTime(ATI.Loyalty.Lite.Client.BusinessLogics.CommonBusiness.ConvertToLocalDateTime(ofrD.RedemptionDateTime));
                             });
                         }
                     });
@@ -4224,13 +4290,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null)
+        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false, int skip = 0, int top = 1000)
         {
             List<Offer> allActiveOffers = new List<Offer>();
 
             try
             {
-                allActiveOffers = HAloService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate);
+                allActiveOffers = ATILoyaltyLiteService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);
                 if (!allActiveOffers.IsNullOrEmpty())
                 {
                     allActiveOffers.ForEach(ofr =>
@@ -4259,7 +4325,7 @@ namespace HALo.SideCar.Client.Manager
             Offer objOffer = new Offer();
             try
             {
-                objOffer = HAloService.GetOfferDetails(OfferMasterId, playerOfferId, App.AssignedPropertyIDs);
+                objOffer = ATILoyaltyLiteService.GetOfferDetails(OfferMasterId, playerOfferId, App.AssignedPropertyIDs);
                 objOffer.AmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.Amount.GetValueOrDefault());
                 objOffer.AvailableAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.AvailableAmount.GetValueOrDefault());
                 objOffer.RedemptionAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.RedemptionAmount.GetValueOrDefault());
@@ -4297,7 +4363,7 @@ namespace HALo.SideCar.Client.Manager
                 long totalMods;
                 var config = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.Equals("LAWS_ENGINE_TOTAL_PLAYERMOD"));
                 offer.PlayerModID = config != null && Int64.TryParse(config.ConfigValue1, out totalMods) ? playerId % totalMods : 0;
-                result = HAloService.AssignOfferToPlayer(offer, playerId, propertyId, comments, reasonCodeId, loggedInUser, isPasswordUsed, Source, PropertyId, AuthorizerId, ClientManager.LoggedInUserId, ClientManager.HasDapOverridePermissionGranted);
+                result = ATILoyaltyLiteService.AssignOfferToPlayer(offer, playerId, propertyId, comments, reasonCodeId, loggedInUser, isPasswordUsed, Source, PropertyId, AuthorizerId, ClientManager.LoggedInUserId, ClientManager.HasDapOverridePermissionGranted);
             }
             catch (Exception ex)
             {
@@ -4318,12 +4384,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// AssignedOffer.
         /// </returns>
-        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        public AssignedOffer AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs, bool hasAssignPrivateOfferPermission)
         {
             AssignedOffer result = new AssignedOffer();
             try
             {
-                result = HAloService.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs);
+                result = ATILoyaltyLiteService.AssignedOfferByBarcode(barCode, PlayerID, UserID, _lnPropId, propertyIDs, hasAssignPrivateOfferPermission);
             }
             catch (Exception ex)
             {
@@ -4344,7 +4410,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> result = new List<ReasonCodeInfo>();
             try
             {
-                result = HAloService.getAssignOffersReasonCode();
+                result = ATILoyaltyLiteService.getAssignOffersReasonCode();
             }
             catch (Exception ex)
             {
@@ -4365,7 +4431,7 @@ namespace HALo.SideCar.Client.Manager
             List<OfferRestrictions> restrictions = new List<OfferRestrictions>();
             try
             {
-                restrictions = HAloService.GetOfferRestrictions(offerId);
+                restrictions = ATILoyaltyLiteService.GetOfferRestrictions(offerId);
             }
             catch (Exception ex)
             {
@@ -4389,7 +4455,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.RemovePlayerOffer(playerOfferID, loggedInUser, Source, PropertyId, UserId, AuthorizerId, TransactionDate, offerType, ClientManager.LoggedInUserId, playerId, comments, reasonCodeId, isPasswordUsed);
+                ATILoyaltyLiteService.RemovePlayerOffer(playerOfferID, loggedInUser, Source, PropertyId, UserId, AuthorizerId, TransactionDate, offerType, ClientManager.LoggedInUserId, playerId, comments, reasonCodeId, isPasswordUsed);
             }
             catch (Exception ex)
             {
@@ -4416,7 +4482,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.ReserverPlayerOffer(playerOfferID, isReserve, loggedInUser, strComments, playerId, propertyId, reasonCodeId, passwordEntered, Source, PropertyId, UserId, AuthorizerId, TransactionDate);
+                ATILoyaltyLiteService.ReserverPlayerOffer(playerOfferID, isReserve, loggedInUser, strComments, playerId, propertyId, reasonCodeId, passwordEntered, Source, PropertyId, UserId, AuthorizerId, TransactionDate);
             }
             catch (Exception ex)
             {
@@ -4438,12 +4504,12 @@ namespace HALo.SideCar.Client.Manager
             List<BucketAward> playerBucketAwardList = new List<BucketAward>();
             try
             {
-                playerBucketAwardList = HAloService.GetPlayerBucketAwards(playerId, statusList, DapOverride, bucketViewId, propertyIds, bucketAwardName);
+                playerBucketAwardList = ATILoyaltyLiteService.GetPlayerBucketAwards(playerId, statusList, DapOverride, bucketViewId, propertyIds, bucketAwardName);
                 foreach (var bucketAward in playerBucketAwardList)
                 {
                     if (bucketAward.STATUS.ToUpper() == "ACTIVE" || bucketAward.STATUS.ToUpper() == "REDEEMED" || bucketAward.STATUS.ToUpper() == "EXPIRED")
                     {
-                        DataSet ds = HAloService.GetBucketAwardTransaction(bucketAward.ID.Value);
+                        DataSet ds = ATILoyaltyLiteService.GetBucketAwardTransaction(bucketAward.ID.Value);
                         bucketAward.BucketAwardTransactions = GetBucketAwardTransactions(ds.Tables[0], bucketAward.BucketView);
                     }
                 }
@@ -4479,7 +4545,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = HAloService.GetBucketAwardTransaction(bucketAwardId);
+                ds = ATILoyaltyLiteService.GetBucketAwardTransaction(bucketAwardId);
             }
             catch (Exception ex)
             {
@@ -4504,8 +4570,8 @@ namespace HALo.SideCar.Client.Manager
             try
             {
 
-                HAloService.VoidUploadedAwardBatch(null, BucketAwardId, UpdatedBy, ClientManager.PropertyID, ClientManager.HasDapOverridePermissionGranted);
-                result = HAloService.USP_UC_X_BucketAward_VoidByBucketAwardId(BucketAwardId, UpdatedBy, defaultProperty, playerId);
+                ATILoyaltyLiteService.VoidUploadedAwardBatch(null, BucketAwardId, UpdatedBy, ClientManager.PropertyID, ClientManager.HasDapOverridePermissionGranted);
+                result = ATILoyaltyLiteService.USP_UC_X_BucketAward_VoidByBucketAwardId(BucketAwardId, UpdatedBy, defaultProperty, playerId);
             }
             catch (Exception ex)
             {
@@ -4530,7 +4596,7 @@ namespace HALo.SideCar.Client.Manager
             long result = -1;
             try
             {
-                result = HAloService.usp_UC_PL_BucketAward_Insert(bucketAwardTypeId, playerId, createdBy, defaultProperty, startDate, endDate);
+                result = ATILoyaltyLiteService.usp_UC_PL_BucketAward_Insert(bucketAwardTypeId, playerId, createdBy, defaultProperty, startDate, endDate);
             }
             catch (Exception ex)
             {
@@ -4540,12 +4606,12 @@ namespace HALo.SideCar.Client.Manager
             return result;
         }
 
-        public string AddPlayerAward(long playerId, long bucketAwardId, int bucketViewId = 0 )
+        public string AddPlayerAward(long playerId, long bucketAwardId, int bucketViewId = 0)
         {
             string result = string.Empty;
             try
             {
-                result = HAloService.AddPlayerAward(playerId, bucketAwardId, LoggedInUserId, ClientManager.PropertyID, ClientManager.HasDapOverridePermissionGranted, bucketViewId);
+                result = ATILoyaltyLiteService.AddPlayerAward(playerId, bucketAwardId, LoggedInUserId, ClientManager.PropertyID, ClientManager.HasDapOverridePermissionGranted, bucketViewId);
             }
             catch (Exception ex)
             {
@@ -4567,7 +4633,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketAwardDetail> playerBucketAwardList = new List<BucketAwardDetail>();
             try
             {
-                playerBucketAwardList = HAloService.GetPlayerBucketAwardsByID(BucketAwardId, bucketTransId);
+                playerBucketAwardList = ATILoyaltyLiteService.GetPlayerBucketAwardsByID(BucketAwardId, bucketTransId);
             }
             catch (Exception ex)
             {
@@ -4590,7 +4656,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketAwardBlackoutDetail> bucketAwardBlackoutList = new List<BucketAwardBlackoutDetail>();
             try
             {
-                bucketAwardBlackoutList = HAloService.GetBucketAwardBlackoutByTypeID(BucketAwardBlackoutId, PlayerID);
+                bucketAwardBlackoutList = ATILoyaltyLiteService.GetBucketAwardBlackoutByTypeID(BucketAwardBlackoutId, PlayerID);
             }
             catch (Exception ex)
             {
@@ -4608,12 +4674,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;BucketAward&gt;.
         /// </returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> playerBucketAwardList = new List<BucketAward>();
             try
             {
-                playerBucketAwardList = HAloService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName);
+                playerBucketAwardList = ATILoyaltyLiteService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName, IsPrivate);
             }
             catch (Exception ex)
             {
@@ -4634,7 +4700,7 @@ namespace HALo.SideCar.Client.Manager
             List<LinkTypeInfo> objLinkTypeInfo = new List<LinkTypeInfo>();
             try
             {
-                objLinkTypeInfo = HAloService.getLinkTypes();
+                objLinkTypeInfo = ATILoyaltyLiteService.getLinkTypes();
                 logEvent(LogLevel.INFO, "Client Manager GetLinkTypes execution successful.");
             }
             catch (Exception ex)
@@ -4660,7 +4726,7 @@ namespace HALo.SideCar.Client.Manager
             List<string> objLinkRule = new List<string>();
             try
             {
-                objLinkRule = HAloService.VerifyPlayerLinking(playerID, linkedplayerID, PlayerLinkType);
+                objLinkRule = ATILoyaltyLiteService.VerifyPlayerLinking(playerID, linkedplayerID, PlayerLinkType);
                 logEvent(LogLevel.INFO, "Client Manager VerifyPlayerLinking execution successful.");
             }
             catch (Exception ex)
@@ -4682,7 +4748,7 @@ namespace HALo.SideCar.Client.Manager
             decimal limit = 0;
             try
             {
-                limit = HAloService.GetADGroupEntryAdjustmentLimits(adGroupIds);
+                limit = ATILoyaltyLiteService.GetADGroupEntryAdjustmentLimits(adGroupIds);
                 logEvent(LogLevel.INFO, "Client Manager GetADGroupEntryAdjustmentLimits execution successful.");
             }
             catch (Exception ex)
@@ -4705,12 +4771,12 @@ namespace HALo.SideCar.Client.Manager
             List<Ati.Buckets.Models.BO.RunningBalance> balances = null;
             try
             {
-                balances = HAloService.GetPlayerRunningBalances(bucketViewId, playerId, fromDTO, toDTO, LoggedInUserId);
+                balances = ATILoyaltyLiteService.GetPlayerRunningBalances(bucketViewId, playerId, fromDTO, toDTO, LoggedInUserId);
                 if (!balances.IsNullOrEmpty())
                 {
                     foreach (var balance in balances)
                     {
-                        balance.RunningBalanceDetails = HAloService.GetPlayerRunningBalanceDetails(bucketViewId, playerId, balance.GamingDate, LoggedInUserId);
+                        balance.RunningBalanceDetails = ATILoyaltyLiteService.GetPlayerRunningBalanceDetails(bucketViewId, playerId, balance.GamingDate, LoggedInUserId);
                         if (balance.RunningBalanceDetails != null && balance.RunningBalanceDetails.Any())
                         {
                             balance.RunningBalanceDetails = balance.RunningBalanceDetails.OrderByDescending(x => x.TransactionDTO).ThenByDescending(x => x.TransactionId).ToList();
@@ -4742,7 +4808,7 @@ namespace HALo.SideCar.Client.Manager
             List<CashBackEarning> cashbackEarnings = null;
             try
             {
-                cashbackEarnings = HAloService.GetCashBackEarningHistory(PlayerID);
+                cashbackEarnings = ATILoyaltyLiteService.GetCashBackEarningHistory(PlayerID);
                 logEvent(LogLevel.INFO, "Client Manager GetCashBackEarningHistory execution successful.");
             }
             catch (Exception ex)
@@ -4758,12 +4824,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;TypeInfo&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.TypeInfo> GetOutletTypes()
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetOutletTypes()
         {
-            List<HALo.SideCar.Entity.TypeInfo> outlets = null;
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> outlets = null;
             try
             {
-                outlets = HAloService.GetOutletType(0);
+                outlets = ATILoyaltyLiteService.GetOutletType(0);
                 logEvent(LogLevel.INFO, "Client Manager GetOutletTypes execution successful.");
             }
             catch (Exception ex)
@@ -4786,7 +4852,7 @@ namespace HALo.SideCar.Client.Manager
             List<CompItemInfo> compItems = null;
             try
             {
-                compItems = HAloService.GetCompItemsByOutletType(CompTypeId, ADGroupList);
+                compItems = ATILoyaltyLiteService.GetCompItemsByOutletType(CompTypeId, ADGroupList);
                 logEvent(LogLevel.INFO, "Client Manager GetCompItemsByOutlet execution successful.");
             }
             catch (Exception ex)
@@ -4824,7 +4890,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = HAloService.InsertCompDetails(lnPlayerId, lnPropId, lnCompTransID, lnOutletID, lnCompItemID, decCompAmount, decCompGross, intCompQuantity, strCompStatus, dtTransactionDate, dtGamingDate, strCompDesc, strTransStation, decPlayerCompBalance, strCreatedBy, dtCreateddate, strTransEmployee, adGroupId);
+                ds = ATILoyaltyLiteService.InsertCompDetails(lnPlayerId, lnPropId, lnCompTransID, lnOutletID, lnCompItemID, decCompAmount, decCompGross, intCompQuantity, strCompStatus, dtTransactionDate, dtGamingDate, strCompDesc, strTransStation, decPlayerCompBalance, strCreatedBy, dtCreateddate, strTransEmployee, adGroupId);
 
                 logEvent(LogLevel.INFO, "Client Manager InsertCompDetails execution successful.");
             }
@@ -4862,7 +4928,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                retValue = HAloService.InsertCompDetailsAUDIT(lnPlayerId, dtGamingDate, dtActualDateTime, strPlayerCompID, strAccountID, decPlayerCompBalance, strCompItemId, strCompName, strCompDesc, decCompQuantity, decCompGross, decCompAmount, strCompAutoRedeem, strCompStatus);
+                retValue = ATILoyaltyLiteService.InsertCompDetailsAUDIT(lnPlayerId, dtGamingDate, dtActualDateTime, strPlayerCompID, strAccountID, decPlayerCompBalance, strCompItemId, strCompName, strCompDesc, decCompQuantity, decCompGross, decCompAmount, strCompAutoRedeem, strCompStatus);
 
                 logEvent(LogLevel.INFO, "Client Manager InsertCompDetailsAUDIT execution successful.");
             }
@@ -4894,7 +4960,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                retValue = HAloService.InsertCompIssuanceLog(lnPlayerID, lnPropertyID, lnCompdetailID, strIssuedBy, strIssuedIP, strSupervisor, strSupervisorComments);
+                retValue = ATILoyaltyLiteService.InsertCompIssuanceLog(lnPlayerID, lnPropertyID, lnCompdetailID, strIssuedBy, strIssuedIP, strSupervisor, strSupervisorComments);
 
                 logEvent(LogLevel.INFO, "Client Manager InsertCompIssuanceLog execution successful.");
             }
@@ -4922,7 +4988,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                retValue = HAloService.InsertCompExceptionLog(lnCompDetailID, lnReasonCodeID, strExceptionLog, strCreatedBy);
+                retValue = ATILoyaltyLiteService.InsertCompExceptionLog(lnCompDetailID, lnReasonCodeID, strExceptionLog, strCreatedBy);
 
                 logEvent(LogLevel.INFO, "Client Manager InsertCompExceptionLog execution successful.");
             }
@@ -4947,7 +5013,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                ds = HAloService.GetCompDetailsById(lnCompDetailId);
+                ds = ATILoyaltyLiteService.GetCompDetailsById(lnCompDetailId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetCompDetailsById execution successful.");
             }
@@ -4966,12 +5032,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;TypeInfo&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.TypeInfo> GetForms(long ID = 0)
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetForms(long ID = 0)
         {
-            List<HALo.SideCar.Entity.TypeInfo> list = new List<HALo.SideCar.Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> list = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
-                list = HAloService.GetForms(ID);
+                list = ATILoyaltyLiteService.GetForms(ID);
 
                 logEvent(LogLevel.INFO, "Client Manager GetForms execution successful.");
             }
@@ -4996,7 +5062,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.ValidatePropertyConfig(propertyIds, playerId, configCode);
+                result = ATILoyaltyLiteService.ValidatePropertyConfig(propertyIds, playerId, configCode);
 
                 logEvent(LogLevel.INFO, "Client Manager ValidatePropertyConfig execution successful.");
             }
@@ -5019,7 +5085,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerOptin> optinTypes = new List<PlayerOptin>();
             try
             {
-                optinTypes = HAloService.GetPlayerOptinTypes(playerId);
+                optinTypes = ATILoyaltyLiteService.GetPlayerOptinTypes(playerId);
             }
             catch (Exception ex)
             {
@@ -5042,7 +5108,7 @@ namespace HALo.SideCar.Client.Manager
             bool returnValue = true;
             try
             {
-                returnValue = HAloService.InsertPlayerOptins(universalPlayerId, optinTypeId, flag);
+                returnValue = ATILoyaltyLiteService.InsertPlayerOptins(universalPlayerId, optinTypeId, flag);
             }
             catch (Exception ex)
             {
@@ -5065,7 +5131,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                output = HAloService.GetEarningTableRatingsById(iRatingId);
+                output = ATILoyaltyLiteService.GetEarningTableRatingsById(iRatingId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetEarningTableRatingsById execution successful.");
             }
@@ -5088,7 +5154,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                output = HAloService.GetEarningSlotRatingById(iRatingId);
+                output = ATILoyaltyLiteService.GetEarningSlotRatingById(iRatingId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetEarningSlotRatingById execution successful.");
             }
@@ -5111,7 +5177,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                output = HAloService.GetEarningRetailRatingById(iRatingId);
+                output = ATILoyaltyLiteService.GetEarningRetailRatingById(iRatingId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetEarningRetailRatingById execution successful.");
             }
@@ -5147,7 +5213,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.RedeemOffer(playerofferId, redemptionAmount, redeemedBy, OutletId, RedeemPropertyID, overrideBy, playerId, propertyId, reasonCodeId, source, sourcePropertyID, authorizerID, isDapOverride);
+                result = ATILoyaltyLiteService.RedeemOffer(playerofferId, redemptionAmount, redeemedBy, OutletId, RedeemPropertyID, overrideBy, playerId, propertyId, reasonCodeId, source, sourcePropertyID, authorizerID, isDapOverride);
             }
             catch (Exception ex)
             {
@@ -5168,7 +5234,7 @@ namespace HALo.SideCar.Client.Manager
             List<OfferReasonCode> ReasonCodes = new List<OfferReasonCode>();
             try
             {
-                ReasonCodes = HAloService.GetOfferReason().ToList();
+                ReasonCodes = ATILoyaltyLiteService.GetOfferReason().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -5190,7 +5256,7 @@ namespace HALo.SideCar.Client.Manager
             string printerName = "OfferXPS";
             try
             {
-                printerName = HAloService.GetOfferPrinterName();
+                printerName = ATILoyaltyLiteService.GetOfferPrinterName();
             }
             catch (Exception ex)
             {
@@ -5214,7 +5280,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = HAloService.GetTheoEarningReasonCodes(OverrideTypeId);
+                objReasonCodeInfo = ATILoyaltyLiteService.GetTheoEarningReasonCodes(OverrideTypeId);
                 logEvent(LogLevel.INFO, "Client Manager getLinkReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -5236,7 +5302,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = HAloService.GetSecondaryUserAuthorizationReasonCodes(OverrideTypeId);
+                objReasonCodeInfo = ATILoyaltyLiteService.GetSecondaryUserAuthorizationReasonCodes(OverrideTypeId);
                 logEvent(LogLevel.INFO, "Client Manager getLinkReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -5259,7 +5325,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.GetTransactionTypeId(transactionTypeName);
+                result = ATILoyaltyLiteService.GetTransactionTypeId(transactionTypeName);
                 logEvent(LogLevel.INFO, "Client Manager GetTransactionTypeId execution successful.");
             }
             catch (Exception ex)
@@ -5281,7 +5347,7 @@ namespace HALo.SideCar.Client.Manager
             bool StatusPoints = false;
             try
             {
-                StatusPoints = HAloService.adjustStatusPointsTheoCalc(objStatus);
+                StatusPoints = ATILoyaltyLiteService.adjustStatusPointsTheoCalc(objStatus);
                 logEvent(LogLevel.INFO, "Client Manager adjustStatusPoints execution successful.");
             }
             catch (Exception ex)
@@ -5303,7 +5369,7 @@ namespace HALo.SideCar.Client.Manager
             bool CashbackPoints = false;
             try
             {
-                CashbackPoints = HAloService.adjustCashbackPointsTheoCalc(objCashbackPoints);
+                CashbackPoints = ATILoyaltyLiteService.adjustCashbackPointsTheoCalc(objCashbackPoints);
                 logEvent(LogLevel.INFO, "Client Manager adjustCashbackPoints execution successful.");
             }
             catch (Exception ex)
@@ -5333,7 +5399,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.RedeemComp1(bucketViewId, playerId, ClientManager.LoggedInUserId, transactionId, CompAmount, PropertyID, ref errorMessage);
+                result = ATILoyaltyLiteService.RedeemComp1(bucketViewId, playerId, ClientManager.LoggedInUserId, transactionId, CompAmount, PropertyID, ref errorMessage);
             }
             catch (Exception ex)
             {
@@ -5347,7 +5413,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.RedeemComp(CompDetailID, CompAmount, CompGross, UpdatedBy, CompStatus, PropertyID);
+                result = ATILoyaltyLiteService.RedeemComp(CompDetailID, CompAmount, CompGross, UpdatedBy, CompStatus, PropertyID);
             }
             catch (Exception ex)
             {
@@ -5377,7 +5443,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.EBVoidComp(bucketViewId, compValue, PlayerId, PropertyId, transactionId, ClientManager.LoggedInUserId, Comments, ReasonCodeID, ref errorMessage);
+                result = ATILoyaltyLiteService.EBVoidComp(bucketViewId, compValue, PlayerId, PropertyId, transactionId, ClientManager.LoggedInUserId, Comments, ReasonCodeID, ref errorMessage);
             }
             catch (Exception ex)
             {
@@ -5391,7 +5457,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.VoidComp(CompDetailID, Status, UpdatedBy, CompType, PlayerId, PropertyID, Comments, ReasonCodeID);
+                result = ATILoyaltyLiteService.VoidComp(CompDetailID, Status, UpdatedBy, CompType, PlayerId, PropertyID, Comments, ReasonCodeID);
             }
             catch (Exception ex)
             {
@@ -5413,7 +5479,7 @@ namespace HALo.SideCar.Client.Manager
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = HAloService.GetVoidCompReasonCodes(OverrideTypeId);
+                objReasonCodeInfo = ATILoyaltyLiteService.GetVoidCompReasonCodes(OverrideTypeId);
                 logEvent(LogLevel.INFO, "Client Manager getLinkReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -5435,7 +5501,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = HAloService.acv_VerifyPlayerForAwardRedeem(playerId, prizeCriteriaXrefId);
+                returnValue = ATILoyaltyLiteService.acv_VerifyPlayerForAwardRedeem(playerId, prizeCriteriaXrefId);
             }
             catch (Exception ex)
             {
@@ -5458,7 +5524,7 @@ namespace HALo.SideCar.Client.Manager
             List<PendingEarning> balances = new List<PendingEarning>();
             try
             {
-                List<Ati.Buckets.Models.BO.Earnings.PlayerEarnings> playerEarnings = HAloService.GetPlayerPendingEarning(playerId, bucketViewId, propertyId, transactionInitiatorId, fromDate, toDate, LoggedInUserId);
+                List<Ati.Buckets.Models.BO.Earnings.PlayerEarnings> playerEarnings = ATILoyaltyLiteService.GetPlayerPendingEarning(playerId, bucketViewId, propertyId, transactionInitiatorId, fromDate, toDate, LoggedInUserId);
                 if (playerEarnings != null && playerEarnings.Any())
                 {
                     foreach (var playerEarning in playerEarnings)
@@ -5467,7 +5533,7 @@ namespace HALo.SideCar.Client.Manager
                         {
                             EarningDate = playerEarning.GamingDate,
                             PointEarning = FormatUtility.GetFormattedAmount(playerEarning.Amount, playerEarning.DataPrecision, playerEarning.CurrencySymbol),
-                            Transaction = HAloService.GetPlayerPendingEarningTransactions(playerId, bucketViewId, propertyId, LoggedInUserId, playerEarning.GamingDate),
+                            Transaction = ATILoyaltyLiteService.GetPlayerPendingEarningTransactions(playerId, bucketViewId, propertyId, LoggedInUserId, playerEarning.GamingDate),
                             DataPrecision = playerEarning.DataPrecision,
                             CurrencySymbol = playerEarning.CurrencySymbol
                         });
@@ -5534,7 +5600,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.UpdatePendingEarningStatus(pendingEarningId, status, userId, propertyId, interfaceID);
+                result = ATILoyaltyLiteService.UpdatePendingEarningStatus(pendingEarningId, status, userId, propertyId, interfaceID);
             }
             catch (Exception ex)
             {
@@ -5556,7 +5622,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                return HAloService.usp_UC_X_Property_CurrentDatetime(propertyID);
+                return ATILoyaltyLiteService.usp_UC_X_Property_CurrentDatetime(propertyID);
             }
             catch (Exception ex)
             {
@@ -5577,7 +5643,7 @@ namespace HALo.SideCar.Client.Manager
             ContactInformatio contactInfo = null;
             try
             {
-                contactInfo = HAloService.GetPlayerContactInfo(universalPlayerId, PlayerId);
+                contactInfo = ATILoyaltyLiteService.GetPlayerContactInfo(universalPlayerId, PlayerId);
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerContactInfo execution successful.");
             }
             catch (Exception ex)
@@ -5599,7 +5665,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetIncompleteProfileFlags(PlayerID);
+                result = ATILoyaltyLiteService.GetIncompleteProfileFlags(PlayerID);
             }
             catch (Exception ex)
             {
@@ -5621,7 +5687,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.CheckDoNotContactFlag(PlayerID);
+                result = ATILoyaltyLiteService.CheckDoNotContactFlag(PlayerID);
             }
             catch (Exception ex)
             {
@@ -5643,7 +5709,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.CheckDeceasedFlag(PlayerID);
+                result = ATILoyaltyLiteService.CheckDeceasedFlag(PlayerID);
             }
             catch (Exception ex)
             {
@@ -5665,7 +5731,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.IsTempPlayer(PlayerID);
+                result = ATILoyaltyLiteService.IsTempPlayer(PlayerID);
             }
             catch (Exception ex)
             {
@@ -5685,15 +5751,18 @@ namespace HALo.SideCar.Client.Manager
         public static bool IsArchivedPlayer(long PlayerID)
         {
             bool result = false;
-            try
+            if (PlayerID > 0)
             {
-                DataTable archivePlayer = HAloService.GetPlayerArchivalActivity(PlayerID);
-                result = Convert.ToBoolean(archivePlayer.Rows[0]["Archived"]);
-                //Boolean.TryParse(archivePlayer.Rows[0]["Archived"].ToString(), out result);
-            }
-            catch (Exception ex)
-            {
-                logEvent(LogLevel.ERROR, "Error in Client Manager IsTempPlayer :: " + ex.ToString());
+                try
+                {
+                    DataTable archivePlayer = ATILoyaltyLiteService.GetPlayerArchivalActivity(PlayerID);
+                    result = Convert.ToBoolean(archivePlayer.Rows[0]["Archived"]);
+                    //Boolean.TryParse(archivePlayer.Rows[0]["Archived"].ToString(), out result);
+                }
+                catch (Exception ex)
+                {
+                    logEvent(LogLevel.ERROR, "Error in Client Manager IsTempPlayer :: " + ex.ToString());
+                }
             }
             return result;
         }
@@ -5712,7 +5781,7 @@ namespace HALo.SideCar.Client.Manager
             List<OveflowEarning> balances = new List<OveflowEarning>();
             try
             {
-                List<Ati.Buckets.Models.BO.Earnings.PlayerEarnings> playerEarnings = HAloService.GetPlayerOverflowEarning(PlayerID, BucketViewId, PropertyId, transactionInitiatorId, fromDate, toDate, LoggedInUserId);
+                List<Ati.Buckets.Models.BO.Earnings.PlayerEarnings> playerEarnings = ATILoyaltyLiteService.GetPlayerOverflowEarning(PlayerID, BucketViewId, PropertyId, transactionInitiatorId, fromDate, toDate, LoggedInUserId);
                 if (playerEarnings != null && playerEarnings.Any())
                 {
                     foreach (var playerEarning in playerEarnings)
@@ -5721,7 +5790,7 @@ namespace HALo.SideCar.Client.Manager
                         {
                             TransactionDate = playerEarning.GamingDate,
                             OverflowEarning = GetFormattedAmount(playerEarning.Amount, playerEarning.DataPrecision, playerEarning.CurrencySymbol),
-                            Transactions = HAloService.GetPlayerOverflowEarningTransactions(PlayerID, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyID),
+                            Transactions = ATILoyaltyLiteService.GetPlayerOverflowEarningTransactions(PlayerID, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyID),
                             DataPrecision = playerEarning.DataPrecision,
                             CurrencySymbol = playerEarning.CurrencySymbol
                         });
@@ -5758,7 +5827,7 @@ namespace HALo.SideCar.Client.Manager
             List<OveflowEarning> balances = new List<OveflowEarning>();
             try
             {
-                List<Ati.Buckets.Models.BO.Earnings.PlayerEarnings> playerEarnings = HAloService.GetPlayerEarnings(PlayerId, BucketViewId, PropertyId, ruleId, transactionInitiatorId, fromGamingDate, toGamingDate, LoggedInUserId);
+                List<Ati.Buckets.Models.BO.Earnings.PlayerEarnings> playerEarnings = ATILoyaltyLiteService.GetPlayerEarnings(PlayerId, BucketViewId, PropertyId, ruleId, transactionInitiatorId, fromGamingDate, toGamingDate, LoggedInUserId);
                 if (playerEarnings != null && playerEarnings.Any())
                 {
                     foreach (var playerEarning in playerEarnings)
@@ -5767,7 +5836,7 @@ namespace HALo.SideCar.Client.Manager
                         {
                             TransactionDate = playerEarning.GamingDate,
                             OverflowEarning = GetFormattedAmount(playerEarning.Amount, playerEarning.DataPrecision, playerEarning.CurrencySymbol),
-                            Transactions = HAloService.GetPlayerEarningTransactions(PlayerId, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyID),
+                            Transactions = ATILoyaltyLiteService.GetPlayerEarningTransactions(PlayerId, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyID),
                             DataPrecision = playerEarning.DataPrecision,
                             CurrencySymbol = playerEarning.CurrencySymbol
                         });
@@ -5787,7 +5856,7 @@ namespace HALo.SideCar.Client.Manager
                                     transaction.FormattedAmount = GetFormattedAmount(transaction.Amount, transaction.DataPrecision, transaction.CurrencySymbol);
                                     transaction.RuleName = string.IsNullOrEmpty(transaction.RuleName) ? NOT_APPLICABLE : transaction.RuleName;
 
-                                    if (transaction.TransactionType.HasValue() && transaction.TransactionType.Equals(HALo.SideCar.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                                    if (transaction.TransactionType.HasValue() && transaction.TransactionType.Equals(ATI.Loyalty.Lite.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
                                     {
                                         transaction.RuleName = transaction.InterfaceName;
                                         transaction.Action = NOT_APPLICABLE;
@@ -5816,7 +5885,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerEarningTransactions> playerEarningTransactions = new List<PlayerEarningTransactions>();
             try
             {
-                playerEarningTransactions = HAloService.GetPlayerEarningTransactions(playerId, bucketViewId, LoggedInUserId, gamingDate, PropertyID);
+                playerEarningTransactions = ATILoyaltyLiteService.GetPlayerEarningTransactions(playerId, bucketViewId, LoggedInUserId, gamingDate, PropertyID);
                 if (playerEarningTransactions != null && playerEarningTransactions.Any())
                 {
                     foreach (var transaction in playerEarningTransactions)
@@ -5826,7 +5895,7 @@ namespace HALo.SideCar.Client.Manager
                         transaction.FormattedAmount = GetFormattedAmount(transaction.Amount, transaction.DataPrecision, transaction.CurrencySymbol);
                         transaction.RuleName = string.IsNullOrEmpty(transaction.RuleName) ? "NA" : transaction.RuleName;
 
-                        if (!string.IsNullOrWhiteSpace(transaction.TransactionType) && transaction.TransactionType.Equals(HALo.SideCar.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                        if (!string.IsNullOrWhiteSpace(transaction.TransactionType) && transaction.TransactionType.Equals(ATI.Loyalty.Lite.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
                         {
                             transaction.RuleName = transaction.InterfaceName;
                             transaction.Action = "NA";
@@ -5855,7 +5924,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = HAloService.BucketConversion_GetByBucketProperty(bucketViewId, PropertyID);
+                ds = ATILoyaltyLiteService.BucketConversion_GetByBucketProperty(bucketViewId, PropertyID);
                 logEvent(LogLevel.INFO, "Client Manager BucketConversion_GetByBucketProperty execution successful.");
             }
             catch (Exception ex)
@@ -5880,7 +5949,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                ds = HAloService.EarningOverflow_Reassign(EarningOverflowID, BucketConversionID, UserName);
+                ds = ATILoyaltyLiteService.EarningOverflow_Reassign(EarningOverflowID, BucketConversionID, UserName);
 
                 logEvent(LogLevel.INFO, "Client Manager BucketConversion_GetByBucketProperty execution successful.");
             }
@@ -5905,7 +5974,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                errorMessage = HAloService.EarningOverflow_ReinstateOrReassign(playerId, earningRequestMessage, LoggedInUserId);
+                errorMessage = ATILoyaltyLiteService.EarningOverflow_ReinstateOrReassign(playerId, earningRequestMessage, LoggedInUserId);
 
                 logEvent(LogLevel.INFO, "Client Manager EarningOverflow_ReinstateOrReassign execution successful.");
             }
@@ -5923,7 +5992,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                errorMessage = HAloService.PendingEarning_Activate(playerId, earningRequestMessage, LoggedInUserId);
+                errorMessage = ATILoyaltyLiteService.PendingEarning_Activate(playerId, earningRequestMessage, LoggedInUserId);
 
                 logEvent(LogLevel.INFO, "Client Manager PendingEarning_Activate execution successful.");
             }
@@ -5941,7 +6010,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.UpdateEarningStatus(earningOverflowId, active, bucketConversionId, LoggedInUserId, propertyId);
+                ATILoyaltyLiteService.UpdateEarningStatus(earningOverflowId, active, bucketConversionId, LoggedInUserId, propertyId);
                 logEvent(LogLevel.INFO, "Client Manager UpdateEarningStatus execution successful.");
             }
             catch (Exception ex)
@@ -5961,7 +6030,7 @@ namespace HALo.SideCar.Client.Manager
             var output = new List<OveflowEarningsDet>();
             try
             {
-                output = HAloService.GetOverflowEarningDetailGetById(detailId);
+                output = ATILoyaltyLiteService.GetOverflowEarningDetailGetById(detailId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetOverflowEarningDetailGetById execution successful.");
             }
@@ -5978,9 +6047,9 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// System.String.
         /// </returns>
-        public string GetHALoConnectionString()
+        public string GetLoyaltyConnectionString()
         {
-            return HAloService.GetHALoConnectionString();
+            return ATILoyaltyLiteService.GetLoyaltyConnectionString();
         }
         /// <summary>
         /// Gets the player tier information.
@@ -5995,7 +6064,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerInfo> retvalue = new List<PlayerInfo>();
             try
             {
-                retvalue = HAloService.GetPlayerTierInfo(strUniversalPlayerId);
+                retvalue = ATILoyaltyLiteService.GetPlayerTierInfo(strUniversalPlayerId);
             }
             catch (Exception ex)
             {
@@ -6016,7 +6085,7 @@ namespace HALo.SideCar.Client.Manager
             TierImageInfo retvalue = new TierImageInfo();
             try
             {
-                retvalue = HAloService.LoadTierImageData(TierID);
+                retvalue = ATILoyaltyLiteService.LoadTierImageData(TierID);
             }
             catch (Exception ex)
             {
@@ -6041,7 +6110,7 @@ namespace HALo.SideCar.Client.Manager
             int result = 0;
             try
             {
-                result = HAloService.CheckPlayerDailyPrintLimit(PlayerId, PropertyId, IsReIssue);
+                result = ATILoyaltyLiteService.CheckPlayerDailyPrintLimit(PlayerId, PropertyId, IsReIssue);
             }
             catch (Exception ex)
             {
@@ -6061,7 +6130,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerAddress> playeraddress = new List<PlayerAddress>();
             try
             {
-                playeraddress = HAloService.getPlayerAddress(str_UniversalPlayerID);
+                playeraddress = ATILoyaltyLiteService.getPlayerAddress(str_UniversalPlayerID);
 
             }
             catch (Exception ex)
@@ -6082,7 +6151,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerEmail> playeremail = new List<PlayerEmail>();
             try
             {
-                playeremail = HAloService.GetAllEmail(str_UniversalPlayerID);
+                playeremail = ATILoyaltyLiteService.GetAllEmail(str_UniversalPlayerID);
 
             }
             catch (Exception ex)
@@ -6103,7 +6172,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerPhone> playerPhone = new List<PlayerPhone>();
             try
             {
-                playerPhone = HAloService.getPlayerPhone(str_UniversalPlayerID);
+                playerPhone = ATILoyaltyLiteService.getPlayerPhone(str_UniversalPlayerID);
 
             }
             catch (Exception ex)
@@ -6124,7 +6193,7 @@ namespace HALo.SideCar.Client.Manager
             List<ContactSocial> social = new List<ContactSocial>();
             try
             {
-                social = HAloService.getPlayerSocial(PlayerID);
+                social = ATILoyaltyLiteService.getPlayerSocial(PlayerID);
 
             }
             catch (Exception ex)
@@ -6145,7 +6214,7 @@ namespace HALo.SideCar.Client.Manager
             List<ContactSMS> playerSMS = new List<ContactSMS>();
             try
             {
-                playerSMS = HAloService.getPlayerSMS(PlayerID);
+                playerSMS = ATILoyaltyLiteService.getPlayerSMS(PlayerID);
 
             }
             catch (Exception ex)
@@ -6166,7 +6235,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.UpdateContactInformationAddress(address);
+                result = ATILoyaltyLiteService.UpdateContactInformationAddress(address);
             }
             catch (Exception ex)
             {
@@ -6186,7 +6255,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertContactInformationAddress(address);
+                result = ATILoyaltyLiteService.InsertContactInformationAddress(address);
             }
             catch (Exception ex)
             {
@@ -6206,7 +6275,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.UpdateContactInformationEmail(email);
+                result = ATILoyaltyLiteService.UpdateContactInformationEmail(email);
             }
             catch (Exception ex)
             {
@@ -6226,7 +6295,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertContactInformationEmail(email);
+                result = ATILoyaltyLiteService.InsertContactInformationEmail(email);
             }
             catch (Exception ex)
             {
@@ -6246,7 +6315,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.UpdatePlayerPhone(phone);
+                result = ATILoyaltyLiteService.UpdatePlayerPhone(phone);
             }
             catch (Exception ex)
             {
@@ -6266,7 +6335,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertPlayerPhone(phone);
+                result = ATILoyaltyLiteService.InsertPlayerPhone(phone);
             }
             catch (Exception ex)
             {
@@ -6286,7 +6355,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.UpdateContactInfoSocial(contactSocial);
+                result = ATILoyaltyLiteService.UpdateContactInfoSocial(contactSocial);
             }
             catch (Exception ex)
             {
@@ -6306,7 +6375,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertContactInfoSocial(contactSocial);
+                result = ATILoyaltyLiteService.InsertContactInfoSocial(contactSocial);
             }
             catch (Exception ex)
             {
@@ -6326,7 +6395,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.UpdateContactInfoSMS(contactSMS);
+                result = ATILoyaltyLiteService.UpdateContactInfoSMS(contactSMS);
             }
             catch (Exception ex)
             {
@@ -6346,7 +6415,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertContactInfoSMS(contactSMS);
+                result = ATILoyaltyLiteService.InsertContactInfoSMS(contactSMS);
             }
             catch (Exception ex)
             {
@@ -6360,14 +6429,14 @@ namespace HALo.SideCar.Client.Manager
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="AddressTypeID">The address type identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.AddressType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.AddressType&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.AddressType> GetAddressTypeList(long? propertyId, long? AddressTypeID)
+        public List<ATI.Loyalty.Lite.Entity.AddressType> GetAddressTypeList(long? propertyId, long? AddressTypeID)
         {
-            List<HALo.SideCar.Entity.AddressType> dsAddressType = new List<HALo.SideCar.Entity.AddressType>();
+            List<ATI.Loyalty.Lite.Entity.AddressType> dsAddressType = new List<ATI.Loyalty.Lite.Entity.AddressType>();
             try
             {
-                dsAddressType = HAloService.GetAddressTypeList(propertyId, AddressTypeID);
+                dsAddressType = ATILoyaltyLiteService.GetAddressTypeList(propertyId, AddressTypeID);
             }
             catch (Exception ex)
             {
@@ -6381,14 +6450,14 @@ namespace HALo.SideCar.Client.Manager
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="CountryCodeId">The country code identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.CountryCode&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.CountryCode&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId)
+        public List<ATI.Loyalty.Lite.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "")
         {
-            List<HALo.SideCar.Entity.CountryCode> dsCountryType = new List<HALo.SideCar.Entity.CountryCode>();
+            List<ATI.Loyalty.Lite.Entity.CountryCode> dsCountryType = new List<ATI.Loyalty.Lite.Entity.CountryCode>();
             try
             {
-                dsCountryType = HAloService.GetCountryCodeList(propertyId, CountryCodeId);
+                dsCountryType = ATILoyaltyLiteService.GetCountryCodeList(propertyId, CountryCodeId, countryCode);
             }
             catch (Exception ex)
             {
@@ -6402,14 +6471,14 @@ namespace HALo.SideCar.Client.Manager
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="EmailTypeID">The email type identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.EmailType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.EmailType&gt;.
         /// </returns>
-        public List<Entity.EmailType> GetEmailTypeList(long? propertyId, long? EmailTypeID)
+        public List<ATI.Loyalty.Lite.Entity.EmailType> GetEmailTypeList(long? propertyId, long? EmailTypeID)
         {
-            List<Entity.EmailType> dsEmailType = new List<Entity.EmailType>();
+            List<ATI.Loyalty.Lite.Entity.EmailType> dsEmailType = new List<ATI.Loyalty.Lite.Entity.EmailType>();
             try
             {
-                dsEmailType = HAloService.GetEmailTypeList(propertyId, EmailTypeID);
+                dsEmailType = ATILoyaltyLiteService.GetEmailTypeList(propertyId, EmailTypeID);
             }
             catch (Exception ex)
             {
@@ -6423,14 +6492,14 @@ namespace HALo.SideCar.Client.Manager
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="phoneTypeID">The phone type identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.PhoneType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.PhoneType&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.PhoneType> GetPhoneTypeList(long? propertyId, long? phoneTypeID)
+        public List<ATI.Loyalty.Lite.Entity.PhoneType> GetPhoneTypeList(long? propertyId, long? phoneTypeID)
         {
-            List<HALo.SideCar.Entity.PhoneType> dsPhoneType = new List<HALo.SideCar.Entity.PhoneType>();
+            List<ATI.Loyalty.Lite.Entity.PhoneType> dsPhoneType = new List<ATI.Loyalty.Lite.Entity.PhoneType>();
             try
             {
-                dsPhoneType = HAloService.GetPhoneTypeList(propertyId, phoneTypeID);
+                dsPhoneType = ATILoyaltyLiteService.GetPhoneTypeList(propertyId, phoneTypeID);
             }
             catch (Exception ex)
             {
@@ -6442,14 +6511,14 @@ namespace HALo.SideCar.Client.Manager
         /// Gets the social type list.
         /// </summary>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.SocialType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.SocialType&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.SocialType> GetSocialTypeList()
+        public List<ATI.Loyalty.Lite.Entity.SocialType> GetSocialTypeList()
         {
-            List<HALo.SideCar.Entity.SocialType> dsSocialType = new List<HALo.SideCar.Entity.SocialType>();
+            List<ATI.Loyalty.Lite.Entity.SocialType> dsSocialType = new List<ATI.Loyalty.Lite.Entity.SocialType>();
             try
             {
-                dsSocialType = HAloService.GetSocialTypeList();
+                dsSocialType = ATILoyaltyLiteService.GetSocialTypeList();
             }
             catch (Exception ex)
             {
@@ -6461,14 +6530,14 @@ namespace HALo.SideCar.Client.Manager
         /// Gets the SMS type list.
         /// </summary>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.SmsType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.SmsType&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.SmsType> GetSMSTypeList()
+        public List<ATI.Loyalty.Lite.Entity.SmsType> GetSMSTypeList()
         {
-            List<HALo.SideCar.Entity.SmsType> dsSMSType = new List<HALo.SideCar.Entity.SmsType>();
+            List<ATI.Loyalty.Lite.Entity.SmsType> dsSMSType = new List<ATI.Loyalty.Lite.Entity.SmsType>();
             try
             {
-                dsSMSType = HAloService.GetSMSTypeList();
+                dsSMSType = ATILoyaltyLiteService.GetSMSTypeList();
             }
             catch (Exception ex)
             {
@@ -6477,20 +6546,19 @@ namespace HALo.SideCar.Client.Manager
             return dsSMSType;
         }
         /// <summary>
-        /// Gets the player status flags list.
+        /// GetPlayerStatusFlagsList
         /// </summary>
-        /// <param name="playerid">The playerid.</param>
-        /// <returns>
-        /// List&lt;HALo.SideCar.Entity.FlagType&gt;.
-        /// </returns>
-        public List<HALo.SideCar.Entity.FlagType> GetPlayerStatusFlagsList(long playerid)
+        /// <param name="playerid"></param>
+        /// <param name="getAllFlag"></param>
+        /// <returns></returns>
+        public List<ATI.Loyalty.Lite.Entity.FlagType> GetPlayerStatusFlagsList(long playerid, bool getAllFlag = false)
         {
-            List<HALo.SideCar.Entity.FlagType> dsPhoneType = new List<HALo.SideCar.Entity.FlagType>();
+            List<ATI.Loyalty.Lite.Entity.FlagType> dsPhoneType = new List<ATI.Loyalty.Lite.Entity.FlagType>();
             try
             {
-                dsPhoneType = HAloService.GetPlayerStatusFlagsList(playerid);
+                dsPhoneType = ATILoyaltyLiteService.GetPlayerStatusFlagsList(playerid);
 
-                if (!dsPhoneType.IsNullOrEmpty())
+                if (!dsPhoneType.IsNullOrEmpty() && !getAllFlag)
                 {
                     dsPhoneType = dsPhoneType.Where(dp => !dp.FlagTypeName.Trim().Equals("Do Not Archive") && !dp.FlagTypeName.Trim().Equals("Merge Error")).ToList();
                 }
@@ -6513,7 +6581,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.UpdatePlayerStatusFlags(playerStatusFlag);
+                result = ATILoyaltyLiteService.UpdatePlayerStatusFlags(playerStatusFlag);
             }
             catch (Exception ex)
             {
@@ -6535,7 +6603,7 @@ namespace HALo.SideCar.Client.Manager
             string result = string.Empty;
             try
             {
-                result = HAloService.pr_GetEntryActivationFailMessage(universalPlayerId, promoId, ticketCount);
+                result = ATILoyaltyLiteService.pr_GetEntryActivationFailMessage(universalPlayerId, promoId, ticketCount);
             }
             catch (Exception ex)
             {
@@ -6558,7 +6626,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.ADGroupUserPropertyAccess(groupList);
+                result = ATILoyaltyLiteService.ADGroupUserPropertyAccess(groupList);
             }
             catch (Exception ex)
             {
@@ -6581,7 +6649,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.GetAllActiveProperty();
+                result = ATILoyaltyLiteService.GetAllActiveProperty();
             }
             catch (Exception ex)
             {
@@ -6604,7 +6672,7 @@ namespace HALo.SideCar.Client.Manager
             List<PreferenceCategory> preferenceCategory = new List<PreferenceCategory>();
             try
             {
-                preferenceCategory = HAloService.GetCategoryByPropertyID(PropertyId);
+                preferenceCategory = ATILoyaltyLiteService.GetCategoryByPropertyID(PropertyId);
             }
             catch (Exception ex)
             {
@@ -6627,7 +6695,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = HAloService.GetPreferenceEntryByKey(ID);
+                returnValue = ATILoyaltyLiteService.GetPreferenceEntryByKey(ID);
             }
             catch (Exception ex)
             {
@@ -6650,7 +6718,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = HAloService.GetByKey(ID);
+                returnValue = ATILoyaltyLiteService.GetByKey(ID);
             }
             catch (Exception ex)
             {
@@ -6679,7 +6747,7 @@ namespace HALo.SideCar.Client.Manager
             List<PreferenceEntity> preferenceEntity = new List<PreferenceEntity>();
             try
             {
-                ds = HAloService.GetActive(PlayerID, PropertyID, PreferenceCategoryID, GroupList, User, ADGroup);
+                ds = ATILoyaltyLiteService.GetActive(PlayerID, PropertyID, PreferenceCategoryID, GroupList, User, ADGroup);
 
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
@@ -6721,7 +6789,7 @@ namespace HALo.SideCar.Client.Manager
             List<CurrentPreferenceDetails> currentPreferenceDetails = new List<CurrentPreferenceDetails>();
             try
             {
-                ds = HAloService.GetPreferenceEntryByPreference(PreferenceID);
+                ds = ATILoyaltyLiteService.GetPreferenceEntryByPreference(PreferenceID);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     currentPreferenceDetails.Add(new CurrentPreferenceDetails
@@ -6763,7 +6831,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.UpdatePreferenceEntry(Preferencesentry);
+                result = ATILoyaltyLiteService.UpdatePreferenceEntry(Preferencesentry);
             }
             catch (Exception ex)
             {
@@ -6787,7 +6855,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.Update_Preference(Preference, PreferenceCategoryID, isOriginal);
+                result = ATILoyaltyLiteService.Update_Preference(Preference, PreferenceCategoryID, isOriginal);
             }
             catch (Exception ex)
             {
@@ -6809,7 +6877,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertPreferenceEntry(entity);
+                result = ATILoyaltyLiteService.InsertPreferenceEntry(entity);
             }
             catch (Exception ex)
             {
@@ -6833,7 +6901,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.Create_Preference(preferenceEntity, User, Preference);
+                result = ATILoyaltyLiteService.Create_Preference(preferenceEntity, User, Preference);
             }
             catch (Exception ex)
             {
@@ -6858,7 +6926,7 @@ namespace HALo.SideCar.Client.Manager
             bool isSpyderServiceEnabled = false;
             try
             {
-                isSpyderServiceEnabled = HAloService.ReadSpiderConfig();
+                isSpyderServiceEnabled = ATILoyaltyLiteService.ReadSpiderConfig();
             }
             catch (Exception ex)
             {
@@ -6881,7 +6949,7 @@ namespace HALo.SideCar.Client.Manager
             List<IdentificationType> identificationType = new List<IdentificationType>();
             try
             {
-                ds = HAloService.GetIdentificationTypeList(propertyId);
+                ds = ATILoyaltyLiteService.GetIdentificationTypeList(propertyId);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     identificationType.Add(new IdentificationType
@@ -6913,7 +6981,7 @@ namespace HALo.SideCar.Client.Manager
             List<Prefix> prefix = new List<Prefix>();
             try
             {
-                ds = HAloService.GetPrefixList(propertyId);
+                ds = ATILoyaltyLiteService.GetPrefixList(propertyId);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     prefix.Add(new Prefix
@@ -6943,7 +7011,7 @@ namespace HALo.SideCar.Client.Manager
             List<Suffix> suffix = new List<Suffix>();
             try
             {
-                ds = HAloService.GetSuffixList(propertyId);
+                ds = ATILoyaltyLiteService.GetSuffixList(propertyId);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     suffix.Add(new Suffix
@@ -6976,7 +7044,7 @@ namespace HALo.SideCar.Client.Manager
             List<EnrollmentType> enrollmentType = new List<EnrollmentType>();
             try
             {
-                ds = HAloService.GetEnrollmentTypeList(active, PropertyID, enrollmentTypeId);
+                ds = ATILoyaltyLiteService.GetEnrollmentTypeList(active, PropertyID, enrollmentTypeId);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     enrollmentType.Add(new EnrollmentType
@@ -6989,6 +7057,7 @@ namespace HALo.SideCar.Client.Manager
                         Limited = Convert.ToBoolean(row["Limited"]),
                         Temporary = Convert.ToBoolean(row["Temporary"]),
                         PropertyId = Convert.ToInt64(row["PropertyID"]),
+                        AccountTypeMasterID = Convert.ToInt64(row["AccountTypeMasterID"]),
                         IsEnrollmentDefault = Convert.ToBoolean(row[GlobalConstants.IS_ENROLLMENT_DEFAULT])
                     });
                 }
@@ -7011,7 +7080,7 @@ namespace HALo.SideCar.Client.Manager
             List<EnrollmentDefault> enrollmentDefaultList = new List<EnrollmentDefault>();
             try
             {
-                ds = HAloService.GetEnrollmentDefaultList();
+                ds = ATILoyaltyLiteService.GetEnrollmentDefaultList();
                 if (ds.HasData())
                 {
                     enrollmentDefaultList = ConversionHelper.ConvertDataTableToList<EnrollmentDefault>(ds.Tables[0]);
@@ -7030,12 +7099,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;TypeInfo&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.TypeInfo> GetGenderList()
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetGenderList()
         {
-            List<HALo.SideCar.Entity.TypeInfo> genders = new List<HALo.SideCar.Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> genders = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
-                genders = HAloService.GetGenderType();
+                genders = ATILoyaltyLiteService.GetGenderType();
 
             }
             catch (Exception ex)
@@ -7056,7 +7125,7 @@ namespace HALo.SideCar.Client.Manager
             List<Nationality> nationality = new List<Nationality>();
             try
             {
-                ds = HAloService.GetNationalityList();
+                ds = ATILoyaltyLiteService.GetNationalityList();
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     nationality.Add(new Nationality
@@ -7081,13 +7150,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;StateCodeList&gt;.
         /// </returns>
-        public List<StateCodeList> GetStateCodeList(long? countryCodeId = null)
+        public List<StateCodeList> GetStateCodeList(long? countryCodeId = null, string stateCode = "")
         {
             DataSet ds = new DataSet();
             List<StateCodeList> stateCodeList = new List<StateCodeList>();
             try
             {
-                ds = HAloService.GetStateCodeList(countryCodeId);
+                ds = ATILoyaltyLiteService.GetStateCodeList(countryCodeId, stateCode);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     stateCodeList.Add(new StateCodeList
@@ -7116,7 +7185,7 @@ namespace HALo.SideCar.Client.Manager
             string ds = "";
             try
             {
-                ds = HAloService.GetNextUniveralPlayerId();
+                ds = ATILoyaltyLiteService.GetNextUniveralPlayerId();
             }
             catch (Exception ex)
             {
@@ -7140,7 +7209,7 @@ namespace HALo.SideCar.Client.Manager
             long playerId = 0;
             try
             {
-                playerId = HAloService.UpdatePlayer(playerInfo);
+                playerId = ATILoyaltyLiteService.UpdatePlayer(playerInfo);
             }
             catch (Exception ex)
             {
@@ -7162,7 +7231,7 @@ namespace HALo.SideCar.Client.Manager
             EnrollmentSpyder objEnrollmentSpyder = new EnrollmentSpyder();
             try
             {
-                objEnrollmentSpyder = HAloService.InsertPlayer(playerInfo, out universalPlayerId);
+                objEnrollmentSpyder = ATILoyaltyLiteService.InsertPlayer(playerInfo, out universalPlayerId);
                 ClientManager.EnrollmentnewUniversalPlayerId = universalPlayerId;
             }
             catch (Exception ex)
@@ -7185,7 +7254,7 @@ namespace HALo.SideCar.Client.Manager
             var lstObjPlayerInfo = new PlayerEnrollmentInfo();
             try
             {
-                lstObjPlayerInfo = HAloService.GetPlayerInfo(playerId);
+                lstObjPlayerInfo = ATILoyaltyLiteService.GetPlayerInfo(playerId);
             }
             catch (Exception ex)
             {
@@ -7209,7 +7278,7 @@ namespace HALo.SideCar.Client.Manager
             long addressId = 0;
             try
             {
-                addressId = HAloService.DeleteAddress(address);
+                addressId = ATILoyaltyLiteService.DeleteAddress(address);
             }
             catch (Exception ex)
             {
@@ -7230,7 +7299,7 @@ namespace HALo.SideCar.Client.Manager
             long addressId = 0;
             try
             {
-                addressId = HAloService.UpdateAddress(address);
+                addressId = ATILoyaltyLiteService.UpdateAddress(address);
             }
             catch (Exception ex)
             {
@@ -7251,7 +7320,7 @@ namespace HALo.SideCar.Client.Manager
             long addressId = 0;
             try
             {
-                addressId = HAloService.InsertAddress(address);
+                addressId = ATILoyaltyLiteService.InsertAddress(address);
             }
             catch (Exception ex)
             {
@@ -7273,7 +7342,7 @@ namespace HALo.SideCar.Client.Manager
             var lstObjPlayerInfo = new List<PlayerAddress>();
             try
             {
-                lstObjPlayerInfo = HAloService.GetAddress(playerId, playerAddressId);
+                lstObjPlayerInfo = ATILoyaltyLiteService.GetAddress(playerId, playerAddressId);
             }
             catch (Exception ex)
             {
@@ -7298,7 +7367,7 @@ namespace HALo.SideCar.Client.Manager
             long identificationId = 0;
             try
             {
-                identificationId = HAloService.DeleteIdentification(identity);
+                identificationId = ATILoyaltyLiteService.DeleteIdentification(identity);
             }
             catch (Exception ex)
             {
@@ -7319,7 +7388,7 @@ namespace HALo.SideCar.Client.Manager
             long identificationId = 0;
             try
             {
-                identificationId = HAloService.InsertIdentification(identity);
+                identificationId = ATILoyaltyLiteService.InsertIdentification(identity);
             }
             catch (Exception ex)
             {
@@ -7340,7 +7409,7 @@ namespace HALo.SideCar.Client.Manager
             long identificationId = 0;
             try
             {
-                identificationId = HAloService.UpdateIdentification(identity);
+                identificationId = ATILoyaltyLiteService.UpdateIdentification(identity);
             }
             catch (Exception ex)
             {
@@ -7361,7 +7430,7 @@ namespace HALo.SideCar.Client.Manager
             var lstObjPlayerInfo = new List<PlayerIdentification>();
             try
             {
-                lstObjPlayerInfo = HAloService.GetIdentification(playerId, playerIdentificationId);
+                lstObjPlayerInfo = ATILoyaltyLiteService.GetIdentification(playerId, playerIdentificationId);
             }
             catch (Exception ex)
             {
@@ -7386,7 +7455,7 @@ namespace HALo.SideCar.Client.Manager
             long emailId = 0;
             try
             {
-                emailId = HAloService.DeleteEmail(email);
+                emailId = ATILoyaltyLiteService.DeleteEmail(email);
             }
             catch (Exception ex)
             {
@@ -7406,7 +7475,7 @@ namespace HALo.SideCar.Client.Manager
             long emailId = 0;
             try
             {
-                emailId = HAloService.UpdateEmail(email);
+                emailId = ATILoyaltyLiteService.UpdateEmail(email);
             }
             catch (Exception ex)
             {
@@ -7427,7 +7496,7 @@ namespace HALo.SideCar.Client.Manager
             long emailId = 0;
             try
             {
-                emailId = HAloService.InsertEmail(email);
+                emailId = ATILoyaltyLiteService.InsertEmail(email);
             }
             catch (Exception ex)
             {
@@ -7450,7 +7519,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                lstObjPlayerInfo = HAloService.GetEmail(playerId, playerEmailId);
+                lstObjPlayerInfo = ATILoyaltyLiteService.GetEmail(playerId, playerEmailId);
             }
             catch (Exception ex)
             {
@@ -7475,7 +7544,7 @@ namespace HALo.SideCar.Client.Manager
             long phoneId = 0;
             try
             {
-                phoneId = HAloService.DeletePhone(phone);
+                phoneId = ATILoyaltyLiteService.DeletePhone(phone);
             }
             catch (Exception ex)
             {
@@ -7495,7 +7564,7 @@ namespace HALo.SideCar.Client.Manager
             long phoneId = 0;
             try
             {
-                phoneId = HAloService.UpdatePhone(phone);
+                phoneId = ATILoyaltyLiteService.UpdatePhone(phone);
             }
             catch (Exception ex)
             {
@@ -7516,7 +7585,7 @@ namespace HALo.SideCar.Client.Manager
             long phoneId = 0;
             try
             {
-                phoneId = HAloService.InsertPhone(phone);
+                phoneId = ATILoyaltyLiteService.InsertPhone(phone);
             }
             catch (Exception ex)
             {
@@ -7538,7 +7607,7 @@ namespace HALo.SideCar.Client.Manager
             var lstObjPlayerInfo = new List<PlayerPhone>();
             try
             {
-                lstObjPlayerInfo = HAloService.GetPhone(playerId, playerPhoneId);
+                lstObjPlayerInfo = ATILoyaltyLiteService.GetPhone(playerId, playerPhoneId);
             }
             catch (Exception ex)
             {
@@ -7558,12 +7627,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int DeleteSms(ContactSMS contactSms)
+        public long DeleteSms(ContactSMS contactSms)
         {
-            int saved = 0;
+            long saved = 0;
             try
             {
-                saved = HAloService.DeleteSms(contactSms);
+                saved = ATILoyaltyLiteService.DeleteSms(contactSms);
             }
             catch (Exception ex)
             {
@@ -7584,7 +7653,7 @@ namespace HALo.SideCar.Client.Manager
             int saved = 0;
             try
             {
-                saved = HAloService.UpdateSms(contactSms);
+                saved = ATILoyaltyLiteService.UpdateSms(contactSms);
             }
             catch (Exception ex)
             {
@@ -7606,7 +7675,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                saved = HAloService.InsertSms(contactSms);
+                saved = ATILoyaltyLiteService.InsertSms(contactSms);
             }
             catch (Exception ex)
             {
@@ -7629,7 +7698,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                lstObjPlayerInfo = HAloService.GetSms(playerId, playerSmsid);
+                lstObjPlayerInfo = ATILoyaltyLiteService.GetSms(playerId, playerSmsid);
             }
             catch (Exception ex)
             {
@@ -7648,12 +7717,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// System.Int32.
         /// </returns>
-        public int DeleteSocial(ContactSocial contactSocial)
+        public long DeleteSocial(ContactSocial contactSocial)
         {
-            int saved = 0;
+            long saved = 0;
             try
             {
-                saved = HAloService.DeleteSocial(contactSocial);
+                saved = ATILoyaltyLiteService.DeleteSocial(contactSocial);
             }
             catch (Exception ex)
             {
@@ -7674,7 +7743,7 @@ namespace HALo.SideCar.Client.Manager
             int saved = 0;
             try
             {
-                saved = HAloService.UpdateSocial(contactSocial);
+                saved = ATILoyaltyLiteService.UpdateSocial(contactSocial);
             }
             catch (Exception ex)
             {
@@ -7696,7 +7765,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                saved = HAloService.InsertSocial(contactSocial);
+                saved = ATILoyaltyLiteService.InsertSocial(contactSocial);
             }
             catch (Exception ex)
             {
@@ -7718,7 +7787,7 @@ namespace HALo.SideCar.Client.Manager
             var lstObjPlayerInfo = new List<ContactSocial>();
             try
             {
-                lstObjPlayerInfo = HAloService.GetSocial(playerId, playerSocialId);
+                lstObjPlayerInfo = ATILoyaltyLiteService.GetSocial(playerId, playerSocialId);
             }
             catch (Exception ex)
             {
@@ -7743,7 +7812,7 @@ namespace HALo.SideCar.Client.Manager
             long playerId = 0;
             try
             {
-                playerId = HAloService.InsUpdPin(pinInfo);
+                playerId = ATILoyaltyLiteService.InsUpdPin(pinInfo);
             }
             catch (Exception ex)
             {
@@ -7763,7 +7832,7 @@ namespace HALo.SideCar.Client.Manager
             string encryptionKey = string.Empty;
             try
             {
-                encryptionKey = HAloService.getEncryptionKey();
+                encryptionKey = ATILoyaltyLiteService.getEncryptionKey();
             }
             catch (Exception ex)
             {
@@ -7789,7 +7858,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.AddPin(PlayerId, EncryptionKey, DefaultProprtyId, Pin, UserHostAddress, LoginName);
+                result = ATILoyaltyLiteService.AddPin(PlayerId, EncryptionKey, DefaultProprtyId, Pin, UserHostAddress, LoginName);
             }
             catch (Exception ex)
             {
@@ -7815,32 +7884,33 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;PlayerDuplicateAccount&gt;.
         /// </returns>
-        public List<PlayerDuplicateAccount> GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+        public List<PlayerDuplicateAccount> GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string identificationType, string identificationId)
         {
-            DataSet ds; 
+            DataSet ds;
             List<PlayerDuplicateAccount> duplicate = new List<PlayerDuplicateAccount>();
             try
             {
-                ds = HAloService.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address);
+                ds = ATILoyaltyLiteService.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address, identificationType, identificationId);
                 if (ds.HasData())
                 {
                     foreach (DataRow row in ds.Tables[0].Rows)
-                    {                        
+                    {
                         duplicate.Add(new PlayerDuplicateAccount
-                        {                                                                                   
+                        {
                             AccountNumber = DBUtil.Parse<string>(row[GlobalConstants.UNIVERSAL_PLAYER_ID], string.Empty),
                             Name = DBUtil.Parse<string>(row[GlobalConstants.PLAYER_NAME], string.Empty),
                             DOB = DBUtil.Parse<DateTime>(row[GlobalConstants.BIRTHDATE], DateTime.MinValue),
-                            Gender = DBUtil.Parse<string>(row[GlobalConstants.GENDER], string.Empty), 
-                            State = DBUtil.Parse<string>(row[GlobalConstants.STATE_CODE], string.Empty), 
-                            City = DBUtil.Parse<string>(row[GlobalConstants.CITY], string.Empty), 
+                            Gender = DBUtil.Parse<string>(row[GlobalConstants.GENDER], string.Empty),
+                            State = DBUtil.Parse<string>(row[GlobalConstants.STATE_CODE], string.Empty),
+                            City = DBUtil.Parse<string>(row[GlobalConstants.CITY], string.Empty),
                             Tier = DBUtil.Parse<string>(row[GlobalConstants.TIER_NAME], string.Empty),
                             Matches = DBUtil.Parse<string>(row[GlobalConstants.MATCH], string.Empty),
                             IsDAP = DBUtil.Parse<bool>(row[GlobalConstants.IS_DAP], false),
-                            IsMergedVictim = DBUtil.Parse<bool>(row[GlobalConstants.IS_MEREGED_VICTIM], false),                                                        
+                            IsMergedVictim = DBUtil.Parse<bool>(row[GlobalConstants.IS_MEREGED_VICTIM], false),
                             IsDeceased = DBUtil.Parse<bool>(row[GlobalConstants.IS_DECEASED], false),
                             IsConfigurableExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_CONFIGURABLE_EXCLUSION], false),
-                            IsSelfExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION], false),                            
+                            IsSelfExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION], false),
+                            HasDapPlan = (DBUtil.Parse<bool>(row[GlobalConstants.IS_DAP]) || DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION])) ? true : false,
                             Status = CommonMethods.GetAccountStatusString(row),
                             PlayerID = DBUtil.Parse<Int64>(row[GlobalConstants.PLAYER_ID_CONST])
                         });
@@ -7866,7 +7936,7 @@ namespace HALo.SideCar.Client.Manager
             var ds = new DataSet();
             try
             {
-                ds = HAloService.GetDuplicateAccountDetail(playerId);
+                ds = ATILoyaltyLiteService.GetDuplicateAccountDetail(playerId);
             }
             catch (Exception ex)
             {
@@ -7887,7 +7957,7 @@ namespace HALo.SideCar.Client.Manager
             var ds = new DataSet();
             try
             {
-                ds = HAloService.GetPropertyPlay(playerId);
+                ds = ATILoyaltyLiteService.GetPropertyPlay(playerId);
             }
             catch (Exception ex)
             {
@@ -7910,7 +7980,7 @@ namespace HALo.SideCar.Client.Manager
             List<TelephoneStatus> telephoneStatus = new List<TelephoneStatus>();
             try
             {
-                ds = HAloService.GetContactTypeStatus();
+                ds = ATILoyaltyLiteService.GetContactTypeStatus();
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     telephoneStatus.Add(new TelephoneStatus
@@ -7941,7 +8011,7 @@ namespace HALo.SideCar.Client.Manager
             EnrollmentTypeCriteria enrollmentTypeCriteria = new EnrollmentTypeCriteria();
             try
             {
-                enrollmentTypeCriteria = HAloService.GetEnrollmentRequiredField(EnrollmentTypeID);
+                enrollmentTypeCriteria = ATILoyaltyLiteService.GetEnrollmentRequiredField(EnrollmentTypeID);
             }
             catch (Exception ex)
             {
@@ -7962,9 +8032,9 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                otherCriteria = HAloService.GetOtherCriteria();
+                otherCriteria = ATILoyaltyLiteService.GetOtherCriteria();
                 if (otherCriteria.ExceptionCount > 0)
-                    otherCriteria.enrollmentException = HAloService.GetEnrollmentException();
+                    otherCriteria.enrollmentException = ATILoyaltyLiteService.GetEnrollmentException();
             }
             catch (Exception ex)
             {
@@ -7985,7 +8055,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                lstIdentificationTypeField = HAloService.GetIdentificationFields(IdentificationMasterID);
+                lstIdentificationTypeField = ATILoyaltyLiteService.GetIdentificationFields(IdentificationMasterID);
             }
             catch (Exception ex)
             {
@@ -8008,7 +8078,7 @@ namespace HALo.SideCar.Client.Manager
             var ds = new DataSet();
             try
             {
-                ds = HAloService.GetIndentificationValidationCheck(playerId);
+                ds = ATILoyaltyLiteService.GetIndentificationValidationCheck(playerId);
                 if (ds != null)
                 {
                     if (ds.Tables.Count > 0)
@@ -8039,7 +8109,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.CheckTempAccount(PlayerID);
+                result = ATILoyaltyLiteService.CheckTempAccount(PlayerID);
             }
             catch (Exception ex)
             {
@@ -8060,7 +8130,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.CheckTempAddressFlag(PlayerID);
+                result = ATILoyaltyLiteService.CheckTempAddressFlag(PlayerID);
             }
             catch (Exception ex)
             {
@@ -8081,7 +8151,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.IsPlayerPinLocked(PlayerID);
+                result = ATILoyaltyLiteService.IsPlayerPinLocked(PlayerID);
             }
             catch (Exception ex)
             {
@@ -8095,7 +8165,7 @@ namespace HALo.SideCar.Client.Manager
             List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = new List<Ati.Buckets.Models.BO.BalanceExpiration>();
             try
             {
-                lstBalanceExpiration = HAloService.IsPlayerBucketBalanceExceptionApplied(PlayerID);
+                lstBalanceExpiration = ATILoyaltyLiteService.IsPlayerBucketBalanceExceptionApplied(PlayerID);
             }
             catch (Exception ex)
             {
@@ -8109,7 +8179,7 @@ namespace HALo.SideCar.Client.Manager
             int result = -1;
             try
             {
-                result = HAloService.ApplyExceptions(balanceExpiration);
+                result = ATILoyaltyLiteService.ApplyExceptions(balanceExpiration);
             }
             catch (Exception ex)
             {
@@ -8124,15 +8194,16 @@ namespace HALo.SideCar.Client.Manager
         /// Gets the scan data by key.
         /// </summary>
         /// <param name="ScanDataKey">The scan data key.</param>
+        /// <param name="propertyId">Propertyid.</param>
         /// <returns>
         /// DataSet.
         /// </returns>
-        public DataSet GetScanDataByKey(string ScanDataKey)
+        public DataSet GetScanDataByKey(string ScanDataKey,long propertyId)
         {
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = HAloService.GetScanDataByKey(ScanDataKey);
+                returnValue = ATILoyaltyLiteService.GetScanDataByKey(ScanDataKey, propertyId);
             }
             catch (Exception ex)
             {
@@ -8157,7 +8228,7 @@ namespace HALo.SideCar.Client.Manager
             bool _return = true;
             try
             {
-                _return = HAloService.IsTimeFrameOverlap(playerId, playerAddrId, startDate, endDate);
+                _return = ATILoyaltyLiteService.IsTimeFrameOverlap(playerId, playerAddrId, startDate, endDate);
             }
             catch (Exception ex)
             {
@@ -8180,7 +8251,7 @@ namespace HALo.SideCar.Client.Manager
             List<EventBlocks> lstBlocks = new List<EventBlocks>();
             try
             {
-                lstBlocks = HAloService.GetEventBlocks(playerid, statusList);
+                lstBlocks = ATILoyaltyLiteService.GetEventBlocks(playerid, statusList);
             }
             catch (Exception ex)
             {
@@ -8202,7 +8273,7 @@ namespace HALo.SideCar.Client.Manager
             List<GuestList> lstGuestList = new List<GuestList>();
             try
             {
-                lstGuestList = HAloService.GetGuestList(playerid, eventID, blockAllocationId);
+                lstGuestList = ATILoyaltyLiteService.GetGuestList(playerid, eventID, blockAllocationId);
             }
             catch (Exception ex)
             {
@@ -8223,7 +8294,7 @@ namespace HALo.SideCar.Client.Manager
             List<EventSchedule> lstSchedule = new List<EventSchedule>();
             try
             {
-                lstSchedule = HAloService.GetEventSchedule(playerid, ADUserGroup);
+                lstSchedule = ATILoyaltyLiteService.GetEventSchedule(playerid, ADUserGroup);
             }
             catch (Exception ex)
             {
@@ -8245,7 +8316,7 @@ namespace HALo.SideCar.Client.Manager
             List<EventSchedule> lstSchedule = new List<EventSchedule>();
             try
             {
-                lstSchedule = HAloService.GetEventScheduleByEvent(playerid, eventid, BlockAllocationID);
+                lstSchedule = ATILoyaltyLiteService.GetEventScheduleByEvent(playerid, eventid, BlockAllocationID);
             }
             catch (Exception ex)
             {
@@ -8267,7 +8338,7 @@ namespace HALo.SideCar.Client.Manager
             List<EventSheduleBlock> lstEventSheduleBlocks = new List<EventSheduleBlock>();
             try
             {
-                lstEventSheduleBlocks = HAloService.GetEventSheduleBlock(eventId);
+                lstEventSheduleBlocks = ATILoyaltyLiteService.GetEventSheduleBlock(eventId);
             }
             catch (Exception ex)
             {
@@ -8288,7 +8359,7 @@ namespace HALo.SideCar.Client.Manager
             List<BlockAllocationStatus> lstStatus = new List<BlockAllocationStatus>();
             try
             {
-                lstStatus = HAloService.GetBlockAllocationStatus();
+                lstStatus = ATILoyaltyLiteService.GetBlockAllocationStatus();
             }
             catch (Exception ex)
             {
@@ -8313,7 +8384,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertBlockAllocation(playerid, EventScheduleBlockID, allocationStatusID, allocationCount, CreatedBy, defaultPropertyID);
+                result = ATILoyaltyLiteService.InsertBlockAllocation(playerid, EventScheduleBlockID, allocationStatusID, allocationCount, CreatedBy, defaultPropertyID);
             }
             catch (Exception ex)
             {
@@ -8336,7 +8407,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.InsertBlockAllocationGuest(playeid, BlockallocationID, CreatedBy);
+                result = ATILoyaltyLiteService.InsertBlockAllocationGuest(playeid, BlockallocationID, CreatedBy);
             }
             catch (Exception ex)
             {
@@ -8358,7 +8429,7 @@ namespace HALo.SideCar.Client.Manager
             EventBlockCount objList = new EventBlockCount();
             try
             {
-                objList = HAloService.GetEventBlockCount(evenScheduleBlocktId);
+                objList = ATILoyaltyLiteService.GetEventBlockCount(evenScheduleBlocktId);
             }
             catch (Exception ex)
             {
@@ -8379,7 +8450,7 @@ namespace HALo.SideCar.Client.Manager
             long result = 0;
             try
             {
-                result = HAloService.DeleteBlockAllocationGuest(BlockallocationID);
+                result = ATILoyaltyLiteService.DeleteBlockAllocationGuest(BlockallocationID);
             }
             catch (Exception ex)
             {
@@ -8404,7 +8475,7 @@ namespace HALo.SideCar.Client.Manager
             decimal result = 0;
             try
             {
-                result = HAloService.UpdateBlockAllocation(blockallocationId, allocationStatusId, allocationCount, updatedBy, transactionId);
+                result = ATILoyaltyLiteService.UpdateBlockAllocation(blockallocationId, allocationStatusId, allocationCount, updatedBy, transactionId);
             }
             catch (Exception ex)
             {
@@ -8426,7 +8497,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.HasScheduledTours(PlayerID);
+                result = ATILoyaltyLiteService.HasScheduledTours(PlayerID);
             }
             catch (Exception ex)
             {
@@ -8448,7 +8519,7 @@ namespace HALo.SideCar.Client.Manager
             List<Tour> lstGuestList = new List<Tour>();
             try
             {
-                lstGuestList = HAloService.GetScheduledToursByPlayerId(playerid, ActiveStatus);
+                lstGuestList = ATILoyaltyLiteService.GetScheduledToursByPlayerId(playerid, ActiveStatus);
             }
             catch (Exception ex)
             {
@@ -8468,7 +8539,7 @@ namespace HALo.SideCar.Client.Manager
             var ds = new DataSet();
             try
             {
-                ds = HAloService.GetPropertyDapPlan(playerId);
+                ds = ATILoyaltyLiteService.GetPropertyDapPlan(playerId);
             }
             catch (Exception ex)
             {
@@ -8489,7 +8560,7 @@ namespace HALo.SideCar.Client.Manager
             bool resp = false;
             try
             {
-                resp = HAloService.IsPlayerPromotionBalanceFreeze(playerId);
+                resp = ATILoyaltyLiteService.IsPlayerPromotionBalanceFreeze(playerId);
             }
             catch (Exception ex)
             {
@@ -8509,7 +8580,7 @@ namespace HALo.SideCar.Client.Manager
             var output = new List<PropertyDAPPlayerPlans>();
             try
             {
-                output = HAloService.GetPropertyDAPbyPlayerID(playerId);
+                output = ATILoyaltyLiteService.GetPropertyDAPbyPlayerID(playerId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetPropertyDAPbyPlayerID execution successful.");
             }
@@ -8538,7 +8609,7 @@ namespace HALo.SideCar.Client.Manager
             ObservableCollection<PlayerTransactionLogs> objPlayerTransactionLog = new ObservableCollection<PlayerTransactionLogs>();
             try
             {
-                objPlayerTransactionLog = new ObservableCollection<PlayerTransactionLogs>(HAloService.getUserTransactionLog(UserID, CorpPropCode, FromDate, ToDate, TranID));
+                objPlayerTransactionLog = new ObservableCollection<PlayerTransactionLogs>(ATILoyaltyLiteService.getUserTransactionLog(UserID, CorpPropCode, FromDate, ToDate, TranID));
                 logEvent(LogLevel.INFO, "Client Manager getUserTransactionLog execution successful.");
             }
             catch (Exception ex)
@@ -8561,7 +8632,7 @@ namespace HALo.SideCar.Client.Manager
             ObservableCollection<PlayerTransactionLogs> objPlayerTransactionLog = new ObservableCollection<PlayerTransactionLogs>();
             try
             {
-                objPlayerTransactionLog = new ObservableCollection<PlayerTransactionLogs>(HAloService.getPlayerTransactionLog(PlayerID, TranID));
+                objPlayerTransactionLog = new ObservableCollection<PlayerTransactionLogs>(ATILoyaltyLiteService.getPlayerTransactionLog(PlayerID, TranID));
                 logEvent(LogLevel.INFO, "Client Manager getPlayerTransactionLog execution successful.");
             }
             catch (Exception ex)
@@ -8583,7 +8654,7 @@ namespace HALo.SideCar.Client.Manager
             List<PlayerTransactionLogs> objPlayerTransactionLog = new List<PlayerTransactionLogs>();
             try
             {
-                objPlayerTransactionLog = HAloService.getTransactionLogUserID().ToList();
+                objPlayerTransactionLog = ATILoyaltyLiteService.getTransactionLogUserID().ToList();
                 logEvent(LogLevel.INFO, "Client Manager getTransactionLogUserID execution successful.");
             }
             catch (Exception ex)
@@ -8626,7 +8697,7 @@ namespace HALo.SideCar.Client.Manager
             string Configvalue2 = string.Empty;
             try
             {
-                Configvalue2 = HAloService.GetConfigDetailsByConfigValue(StrCode);
+                Configvalue2 = ATILoyaltyLiteService.GetConfigDetailsByConfigValue(StrCode);
             }
             catch (Exception ex)
             {
@@ -8644,7 +8715,7 @@ namespace HALo.SideCar.Client.Manager
         /// </returns>
         public List<ConfigDetailValues> GetConfigDetailsListById(long configID)
         {
-            return HAloService.GetConfigDetailsListById(configID);
+            return ATILoyaltyLiteService.GetConfigDetailsListById(configID);
         }
 
         /// <summary>
@@ -8659,7 +8730,7 @@ namespace HALo.SideCar.Client.Manager
             long ret = 0;
             try
             {
-                ret = HAloService.InsertCardTrackData(TrackData, playerID, strlogin);
+                ret = ATILoyaltyLiteService.InsertCardTrackData(TrackData, playerID, strlogin);
             }
             catch (Exception ex)
             {
@@ -8680,7 +8751,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketDisplayName> bucketTypes = new List<BucketDisplayName>();
             try
             {
-                bucketTypes = HAloService.GetBuckets();
+                bucketTypes = ATILoyaltyLiteService.GetBuckets();
                 logEvent(LogLevel.INFO, "Client Manager GetBucketTypes execution successful.");
             }
             catch (Exception ex)
@@ -8699,7 +8770,7 @@ namespace HALo.SideCar.Client.Manager
             string result = string.Empty;
             try
             {
-                result = HAloService.GetUniversalPlayerByEncoreID(EncoreId);
+                result = ATILoyaltyLiteService.GetUniversalPlayerByEncoreID(EncoreId);
             }
             catch (Exception ex)
             {
@@ -8713,7 +8784,7 @@ namespace HALo.SideCar.Client.Manager
             string result = string.Empty;
             try
             {
-                result = HAloService.ConvertFromNineDigitPlayerID(strUnivPlayerId);
+                result = ATILoyaltyLiteService.ConvertFromNineDigitPlayerID(strUnivPlayerId);
             }
             catch (Exception ex)
             {
@@ -8727,7 +8798,7 @@ namespace HALo.SideCar.Client.Manager
             bool IsAccountDigitConversion = true;
             try
             {
-                IsAccountDigitConversion = HAloService.IsAccountDigitConversionEnabled();
+                IsAccountDigitConversion = ATILoyaltyLiteService.IsAccountDigitConversionEnabled();
             }
             catch (Exception ex)
             {
@@ -8749,7 +8820,7 @@ namespace HALo.SideCar.Client.Manager
             List<OutletInfo> outletInfo = new List<OutletInfo>();
             try
             {
-                outletInfo = HAloService.ValidateUserForIssueComp(OutletID, ADGroupList);
+                outletInfo = ATILoyaltyLiteService.ValidateUserForIssueComp(OutletID, ADGroupList);
                 logEvent(LogLevel.INFO, VALIDATE_USER_FOR_ISSUE_SUCCESSFUL);
             }
             catch (Exception ex)
@@ -8765,7 +8836,7 @@ namespace HALo.SideCar.Client.Manager
             List<OutletInfo> outlets = null;
             try
             {
-                outlets = HAloService.GetOutlets(outletId, outletName, active);
+                outlets = ATILoyaltyLiteService.GetOutlets(outletId, outletName, active);
                 logEvent(LogLevel.INFO, GET_PLAYER_COMP_LIMITS_SUCCESS);
             }
             catch (Exception ex)
@@ -8789,7 +8860,7 @@ namespace HALo.SideCar.Client.Manager
             ExpirationRule rule = new ExpirationRule();
             try
             {
-                rule = HAloService.getDefaultPromoExpirationDate(adjustmentDate, propertyID);
+                rule = ATILoyaltyLiteService.getDefaultPromoExpirationDate(adjustmentDate, propertyID);
             }
             catch (Exception ex)
             {
@@ -8810,7 +8881,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet result = new DataSet();
             try
             {
-                result = HAloService.CheckDuplicateEncoreID(EncoreId, PlayerID, CardString);
+                result = ATILoyaltyLiteService.CheckDuplicateEncoreID(EncoreId, PlayerID, CardString);
             }
             catch (Exception ex)
             {
@@ -8829,7 +8900,7 @@ namespace HALo.SideCar.Client.Manager
             decimal Result = 0;
             try
             {
-                Result = HAloService.GetPlayerCompBaseBalance(playerID);
+                Result = ATILoyaltyLiteService.GetPlayerCompBaseBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8848,7 +8919,7 @@ namespace HALo.SideCar.Client.Manager
             decimal Result = 0;
             try
             {
-                Result = HAloService.GetPlayerCompBonusBalance(playerID);
+                Result = ATILoyaltyLiteService.GetPlayerCompBonusBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8866,7 +8937,7 @@ namespace HALo.SideCar.Client.Manager
             decimal Result = 0;
             try
             {
-                Result = HAloService.GetPlayerCompPromoBalance(playerID);
+                Result = ATILoyaltyLiteService.GetPlayerCompPromoBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8884,7 +8955,7 @@ namespace HALo.SideCar.Client.Manager
             decimal Result = 0;
             try
             {
-                Result = HAloService.GetPlayerCashBackPointBaseBalance(playerID);
+                Result = ATILoyaltyLiteService.GetPlayerCashBackPointBaseBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8902,7 +8973,7 @@ namespace HALo.SideCar.Client.Manager
             decimal Result = 0;
             try
             {
-                Result = HAloService.GetPlayerCashBackPointBonusBalance(playerID);
+                Result = ATILoyaltyLiteService.GetPlayerCashBackPointBonusBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8920,7 +8991,7 @@ namespace HALo.SideCar.Client.Manager
             decimal Result = 0;
             try
             {
-                Result = HAloService.GetPlayerCashBackPointPromoBalance(playerID);
+                Result = ATILoyaltyLiteService.GetPlayerCashBackPointPromoBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8940,7 +9011,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketBalanceDataStore> resp = null;
             try
             {
-                resp = HAloService.GetFrozenBucketBalance(playerID, bucketType);
+                resp = ATILoyaltyLiteService.GetFrozenBucketBalance(playerID, bucketType);
             }
             catch (Exception ex)
             {
@@ -8959,7 +9030,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.UnFreezeBucketBalance(frozenBucketBalanceList, updatedBy, propertyId);
+                ATILoyaltyLiteService.UnFreezeBucketBalance(frozenBucketBalanceList, updatedBy, propertyId);
             }
             catch (Exception ex)
             {
@@ -8978,7 +9049,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress);
+                ATILoyaltyLiteService.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress);
                 logEvent(LogLevel.INFO, USP_UC_L_OVERRIDELOG_LOGINRESULT_SUCCESSFUL);
             }
             catch (Exception ex)
@@ -9000,7 +9071,7 @@ namespace HALo.SideCar.Client.Manager
         /// <returns></returns>
         public bool insertPlayerAccessLog(DateTime LogDateTime, string UniversalPlayerID, string UserName, long PropertyID, string AccountStatus, bool FailedAttemptFlag, string Comments)
         {
-            return HAloService.insertPlayerAccessLog(LogDateTime, UniversalPlayerID, UserName, PropertyID, AccountStatus, FailedAttemptFlag, Comments);
+            return ATILoyaltyLiteService.insertPlayerAccessLog(LogDateTime, UniversalPlayerID, UserName, PropertyID, AccountStatus, FailedAttemptFlag, Comments);
         }
 
         /// <summary>
@@ -9009,7 +9080,7 @@ namespace HALo.SideCar.Client.Manager
         /// <returns></returns>
         public bool getSecondaryUserAuthorizationConfig()
         {
-            return HAloService.GetSecondaryUserAuthorizationConfig();
+            return ATILoyaltyLiteService.GetSecondaryUserAuthorizationConfig();
         }
 
         /// <summary>
@@ -9022,7 +9093,7 @@ namespace HALo.SideCar.Client.Manager
         /// <returns></returns>
         public bool ValidateCompDetailID(long playerid, long propertyid, long compDetailid, Action actionToInvoke)
         {
-            return HAloService.ValidateCompDetailID(null, playerid, propertyid, compDetailid, string.Empty, false);
+            return ATILoyaltyLiteService.ValidateCompDetailID(null, playerid, propertyid, compDetailid, string.Empty, false);
         }
 
         /// <summary>
@@ -9032,11 +9103,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns></returns>
         public List<LoyaltyConfiguration> SearchConfiguration(LoyaltyConfiguration searchCriteria)
         {
-            return HAloService.SearchConfiguration(searchCriteria);
+            return ATILoyaltyLiteService.SearchConfiguration(searchCriteria);
         }
-        public void AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId)
         {
-            HAloService.AddRemoveDeaceasedFlag(playerId, isPlayerDeceased, userId);
+            DataSet ds;
+            ds = ATILoyaltyLiteService.AddRemoveDeaceasedFlag(playerId, isPlayerDeceased, userId);
+            return ds;
         }
 
         /// <summary>
@@ -9049,7 +9122,7 @@ namespace HALo.SideCar.Client.Manager
             List<EventSheduleBlock> eventBlocks = new List<EventSheduleBlock>();
             try
             {
-                eventBlocks = HAloService.GetEventBlockDetails(playerId);
+                eventBlocks = ATILoyaltyLiteService.GetEventBlockDetails(playerId);
             }
             catch (Exception ex)
             {
@@ -9068,7 +9141,7 @@ namespace HALo.SideCar.Client.Manager
             List<EventSheduleBlock> eventBlocks = new List<EventSheduleBlock>();
             try
             {
-                eventBlocks = HAloService.GetEventBlockDetail(scheduleBlockId);
+                eventBlocks = ATILoyaltyLiteService.GetEventBlockDetail(scheduleBlockId);
             }
             catch (Exception ex)
             {
@@ -9105,7 +9178,7 @@ namespace HALo.SideCar.Client.Manager
             List<UC_X_Property> properties = new List<UC_X_Property>();
             try
             {
-                properties = HAloService.GetAllProperties(PropertyID, PropertyName, PropertyDesc, Active, RegionID, CorpProp, CorpPropMsg, CalcTierPoints, CalcComps, CalcPoints, IncludeFreePlay, TimeZone, TimeZoneDiff, CreatedBy, CreatedDate, UpdatedDate, UpdatedBy, DayLightSavingEnabled, CompOnDAP);
+                properties = ATILoyaltyLiteService.GetAllProperties(PropertyID, PropertyName, PropertyDesc, Active, RegionID, CorpProp, CorpPropMsg, CalcTierPoints, CalcComps, CalcPoints, IncludeFreePlay, TimeZone, TimeZoneDiff, CreatedBy, CreatedDate, UpdatedDate, UpdatedBy, DayLightSavingEnabled, CompOnDAP);
             }
             catch (Exception ex)
             {
@@ -9125,7 +9198,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet result = null;
             try
             {
-                result = HAloService.GetActivePropertiesByName(name, propList);
+                result = ATILoyaltyLiteService.GetActivePropertiesByName(name, propList);
             }
             catch (Exception ex)
             {
@@ -9146,7 +9219,7 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.IsPlayerCheckedIn(playerID, ClientManager.adGroups);
+                result = ATILoyaltyLiteService.IsPlayerCheckedIn(playerID, ClientManager.adGroups);
             }
             catch (Exception ex)
             {
@@ -9168,13 +9241,32 @@ namespace HALo.SideCar.Client.Manager
             bool result = false;
             try
             {
-                result = HAloService.IsPlayerInHouse(playerID, propertyID);
+                result = ATILoyaltyLiteService.IsPlayerInHouse(playerID, propertyID);
             }
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager IsPlayerInHouse :: " + ex.ToString());
             }
             return result;
+        }
+
+        /// <summary>
+        /// Gets the player external flags.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>List of player flags</returns>
+        public List<string> GetPlayerExternalFlags(long playerId)
+        {
+            var playerFlags = new List<string>();
+            try
+            {
+                playerFlags = ATILoyaltyLiteService.GetPlayerExternalFlags(playerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerExternalFlags :: " + ex.ToString());
+            }
+            return playerFlags;
         }
 
         /// <summary>
@@ -9186,12 +9278,12 @@ namespace HALo.SideCar.Client.Manager
         {
             logEvent(logLevel, description, callerMethodName, FiilePath, lineNumber);
         }
-        public List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
+        public List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
-            List<Entity.ExclusionPlan> lstExclusionPlan = null;
+            List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = null;
             try
             {
-                lstExclusionPlan = HAloService.GetAllConfigurableExclusion(exclusionId, isIncludeRestrictedList, active, adGroups, patronId);
+                lstExclusionPlan = ATILoyaltyLiteService.GetAllConfigurableExclusion(exclusionId, isIncludeRestrictedList, active, adGroups, patronId);
             }
             catch (Exception ex)
             {
@@ -9200,12 +9292,12 @@ namespace HALo.SideCar.Client.Manager
             return lstExclusionPlan;
         }
 
-        public long AssignExclusionToPatron(Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
+        public long AssignExclusionToPatron(ATI.Loyalty.Lite.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
         {
             long result = 0;
             try
             {
-                result = HAloService.AssignExclusionToPatron(exclusionPlan, patronId, startDate, endDate);
+                result = ATILoyaltyLiteService.AssignExclusionToPatron(exclusionPlan, patronId, startDate, endDate);
             }
             catch (Exception ex)
             {
@@ -9223,12 +9315,21 @@ namespace HALo.SideCar.Client.Manager
         /// <param name="active">if set to <c>true</c> [active].</param>
         /// <param name="isIncludeRestrictedList">if set to <c>true</c> [is include restricted list].</param>
         /// <returns></returns>
-        public List<Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTimeOffset currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
+        public List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTimeOffset currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
         {
-            List<Entity.ExclusionPlan> lstExclusionPlan = null;
+            List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = null;
             try
             {
-                lstExclusionPlan = HAloService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList);
+                lstExclusionPlan = ATILoyaltyLiteService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList).
+                    OrderBy(d => d.StatusCode).
+                    ThenByDescending(d => d.EndDate == "NA" ? DateTime.MaxValue : Convert.ToDateTime(d.EndDate)).ToList();
+                if (lstExclusionPlan != null && lstExclusionPlan.Count > 0)
+                {
+                    lstExclusionPlan.ForEach(x =>
+                    {
+                        x.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(x.TransactionDTO.UtcDateTime), TimeZoneInfo.Local);
+                    });
+                }
             }
             catch (Exception ex)
             {
@@ -9246,7 +9347,7 @@ namespace HALo.SideCar.Client.Manager
             DataTable dtPlayerArchival = new DataTable();
             try
             {
-                dtPlayerArchival = HAloService.GetPlayerArchivalActivity(playerId);
+                dtPlayerArchival = ATILoyaltyLiteService.GetPlayerArchivalActivity(playerId);
             }
             catch (Exception ex)
             {
@@ -9266,7 +9367,7 @@ namespace HALo.SideCar.Client.Manager
             DataTable dtPlayerArchival = new DataTable();
             try
             {
-                dtPlayerArchival = HAloService.GetArchivalLastActivity(playerId, defaultPropertyId);
+                dtPlayerArchival = ATILoyaltyLiteService.GetArchivalLastActivity(playerId, defaultPropertyId);
             }
             catch (Exception ex)
             {
@@ -9274,16 +9375,25 @@ namespace HALo.SideCar.Client.Manager
             }
             return dtPlayerArchival;
         }
-
-        /// <summary>
-        /// Insert and update the player Archival Status.
-        /// </summary>
-        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        {
+            DataSet dsPlayerMassUploadIns = new DataSet();
+            try
+            {
+                dsPlayerMassUploadIns = ATILoyaltyLiteService.InsertIntoPlayerArchivingDetailsMassUpload(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager SetPlayerArchive: " + ex.ToString());
+            }
+            return dsPlayerMassUploadIns;
+        }
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null)
         {
             bool updateStatus = false;
             try
             {
-                updateStatus = HAloService.SetPlayerArchive(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+                updateStatus = ATILoyaltyLiteService.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId, propertiesGamingDates);
             }
             catch (Exception ex)
             {
@@ -9296,7 +9406,7 @@ namespace HALo.SideCar.Client.Manager
             bool updateStatus = false;
             try
             {
-                updateStatus = HAloService.UpdateNotArchivePlayer(unArchive);
+                updateStatus = ATILoyaltyLiteService.UpdateNotArchivePlayer(unArchive);
             }
             catch (Exception ex)
             {
@@ -9315,7 +9425,7 @@ namespace HALo.SideCar.Client.Manager
             UserLoginDataStore objLogin = new UserLoginDataStore();
             try
             {
-                objLogin = HAloService.GetLoginDetails(domain, userName);
+                objLogin = ATILoyaltyLiteService.GetLoginDetails(domain, userName);
             }
             catch (Exception ex)
             {
@@ -9328,7 +9438,7 @@ namespace HALo.SideCar.Client.Manager
             var output = new List<PlayerExclusionFlagStatus>();
             try
             {
-                output = HAloService.GetPatronExclusionStatus(PlayerId, currentDate);
+                output = ATILoyaltyLiteService.GetPatronExclusionStatus(PlayerId, currentDate);
 
                 logEvent(LogLevel.INFO, String.Format("{0}", "Client Manager GetPlayerExclusionPlanStatus execution successful."));
             }
@@ -9351,7 +9461,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                output = HAloService.GetEarningHotelRatingById(iRatingId);
+                output = ATILoyaltyLiteService.GetEarningHotelRatingById(iRatingId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetEarningHotelRatingById execution successful.");
             }
@@ -9374,7 +9484,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                output = HAloService.GetEarningParimutuelRatingById(iRatingId);
+                output = ATILoyaltyLiteService.GetEarningParimutuelRatingById(iRatingId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetEarningParimutuelRatingById execution successful.");
             }
@@ -9392,7 +9502,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                output = HAloService.GetEarningOtherRatingById(iRatingId);
+                output = ATILoyaltyLiteService.GetEarningOtherRatingById(iRatingId);
 
                 logEvent(LogLevel.INFO, "Client Manager GetEarningOtherRatingById execution successful.");
             }
@@ -9429,7 +9539,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                result = HAloService.InsertOverridingLog(strIPAddress, strComments, strSupervisorLogin, strLoginUserName, strNewValue, StrOriginalValue, lnPlayerID, lnPropertyID, (HALo.SideCar.Entity.Enum.OverRideType)lnOverrideTypeId, StrCreatedBy, transactionID, reasonID, passwordUsedValue);
+                result = ATILoyaltyLiteService.InsertOverridingLog(strIPAddress, strComments, strSupervisorLogin, strLoginUserName, strNewValue, StrOriginalValue, lnPlayerID, lnPropertyID, (ATI.Loyalty.Lite.Entity.Enum.OverRideType)lnOverrideTypeId, StrCreatedBy, transactionID, reasonID, passwordUsedValue);
             }
             catch (Exception ex)
             {
@@ -9446,7 +9556,7 @@ namespace HALo.SideCar.Client.Manager
             long pinChangeConfig = 0;
             try
             {
-                pinChangeConfig = HAloService.getPinChangeConfiguration();
+                pinChangeConfig = ATILoyaltyLiteService.getPinChangeConfiguration();
             }
             catch (Exception ex)
             {
@@ -9473,7 +9583,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = HAloService.ProcessPINCreateUpdateUniverse(str_PlayerCode, str_PropertyIDCode,
+                ds = ATILoyaltyLiteService.ProcessPINCreateUpdateUniverse(str_PlayerCode, str_PropertyIDCode,
             str_PlayerPIN, str_CreatedUpdatedBy, str_sourcePropertyID, str_userId, str_authorizerID);
             }
             catch (Exception ex)
@@ -9485,7 +9595,7 @@ namespace HALo.SideCar.Client.Manager
         }
 
         /// <summary>
-        /// Gets the laws mod configuration.
+        /// Gets the patron logix mod configuration.
         /// </summary>
         /// <returns></returns>
         public int getLawsModConfig()
@@ -9493,7 +9603,7 @@ namespace HALo.SideCar.Client.Manager
             int getConfig = 0;
             try
             {
-                getConfig = HAloService.getLawsModConfig();
+                getConfig = ATILoyaltyLiteService.getPatronLogixModConfig();
             }
             catch (Exception ex)
             {
@@ -9507,7 +9617,7 @@ namespace HALo.SideCar.Client.Manager
             int badPinLimitValidate = 0;
             try
             {
-                badPinLimitValidate = HAloService.getBadPinvaidateLimit(); //To put the call after update
+                badPinLimitValidate = ATILoyaltyLiteService.getBadPinvaidateLimit(); //To put the call after update
             }
             catch (Exception ex)
             {
@@ -9521,12 +9631,12 @@ namespace HALo.SideCar.Client.Manager
         /// </summary>
         /// <param name="str_TransactionType">Type of the string transaction.</param>
         /// <returns></returns>
-        public List<HALo.SideCar.Entity.TypeInfo> GetType(string str_TransactionType)
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetType(string str_TransactionType)
         {
-            List<HALo.SideCar.Entity.TypeInfo> lstGetType = new List<HALo.SideCar.Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstGetType = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
-                lstGetType = HAloService.GetType(str_TransactionType);
+                lstGetType = ATILoyaltyLiteService.GetType(str_TransactionType);
             }
             catch (Exception ex)
             {
@@ -9540,12 +9650,12 @@ namespace HALo.SideCar.Client.Manager
         /// </summary>
         /// <param name="IsUniverse">if set to <c>true</c> [is universe].</param>
         /// <returns></returns>
-        public List<HALo.SideCar.Entity.TypeInfo> GetUniversePropCode(bool IsUniverse)
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetUniversePropCode(bool IsUniverse)
         {
-            List<HALo.SideCar.Entity.TypeInfo> lstTypeInfo = new List<HALo.SideCar.Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstTypeInfo = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
-                lstTypeInfo = HAloService.GetUniversePropCode(IsUniverse);
+                lstTypeInfo = ATILoyaltyLiteService.GetUniversePropCode(IsUniverse);
             }
             catch (Exception ex)
             {
@@ -9575,7 +9685,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = HAloService.TransactionInsert(ln_MessageID, ln_PropertyID, ln_PlayerID,
+                ds = ATILoyaltyLiteService.TransactionInsert(ln_MessageID, ln_PropertyID, ln_PlayerID,
              int_PlayerMod, str_MessageVersion, str_TransactionType,
              str_CreatedBy, str_UniversalPlayerID, str_PropertyCode, int_Priority);
             }
@@ -9596,7 +9706,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = HAloService.TransactionControlInsert(ln_TransactionID);
+                ds = ATILoyaltyLiteService.TransactionControlInsert(ln_TransactionID);
             }
             catch (Exception ex)
             {
@@ -9615,7 +9725,7 @@ namespace HALo.SideCar.Client.Manager
             DataSet ds = new DataSet();
             try
             {
-                ds = HAloService.GetPropertyByPropID(lnPropId);
+                ds = ATILoyaltyLiteService.GetPropertyByPropID(lnPropId);
             }
             catch (Exception ex)
             {
@@ -9636,7 +9746,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                output = HAloService.GetPropertyConfig(configCode, propertyId);
+                output = ATILoyaltyLiteService.GetPropertyConfig(configCode, propertyId);
 
                 logEvent(LogLevel.INFO, "Class :" + this.GetType().Name + ",Method : GetPropertyConfig" + ", execution successful.");
             }
@@ -9659,7 +9769,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.EnrollForeignPlayer(playerID, universalPlayerID, pushEnrollmentPropertyID, LoggedInUserId);
+                ATILoyaltyLiteService.EnrollForeignPlayer(playerID, universalPlayerID, pushEnrollmentPropertyID, LoggedInUserId);
 
                 logEvent(LogLevel.INFO, "Client Manager EnrollForeignPlayer execution successful.");
             }
@@ -9675,7 +9785,7 @@ namespace HALo.SideCar.Client.Manager
             KioskUrl kioskUrl = new KioskUrl();
             try
             {
-                kioskUrl = HAloService.GetKioskUrl(userName, domainName);
+                kioskUrl = ATILoyaltyLiteService.GetKioskUrl(userName, domainName);
                 logEvent(LogLevel.INFO, "Client Manager GetKioskUrl execution successful.");
             }
             catch (Exception ex)
@@ -9690,7 +9800,7 @@ namespace HALo.SideCar.Client.Manager
             try
             {
 
-                HAloService.UpdateBadPinCount(pinID, universalPlayerID, updatedBy, badPinCount, propertyID, source, userID);
+                ATILoyaltyLiteService.UpdateBadPinCount(pinID, universalPlayerID, updatedBy, badPinCount, propertyID, source, userID);
                 logEvent(LogLevel.INFO, "Client Manager UpdateBadPinCount execution successful.");
             }
             catch (Exception ex)
@@ -9710,7 +9820,7 @@ namespace HALo.SideCar.Client.Manager
             bool isPlayerPinValid = true;
             try
             {
-                isPlayerPinValid = HAloService.ProcessPINRepeatValidate(playerID, playerPIN);
+                isPlayerPinValid = ATILoyaltyLiteService.ProcessPINRepeatValidate(playerID, playerPIN);
                 logEvent(LogLevel.INFO, "Client Manager ProcessPINRepeatValidate execution successful.");
             }
             catch (Exception ex)
@@ -9718,6 +9828,22 @@ namespace HALo.SideCar.Client.Manager
                 logEvent(LogLevel.ERROR, "Error in Client Manager ProcessPINRepeatValidate :: " + ex.ToString());
             }
             return isPlayerPinValid;
+        }
+
+        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> data)
+        {
+            bool isPublishSuccessful = false;
+            try
+            {
+                isPublishSuccessful = ATILoyaltyLiteService.PublishRequestToOutbound(data, LoggedInUserId);
+                logEvent(LogLevel.INFO, "Client Manager PublishRequestToOutbound execution successful.");
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager PublishRequestToOutbound :: " + ex.ToString());
+            }
+            return isPublishSuccessful;
+
         }
 
         /// <summary>
@@ -9777,7 +9903,7 @@ namespace HALo.SideCar.Client.Manager
             PlayerProfitabilityData playerProfitabilityData = null;
             try
             {
-                playerProfitabilityData = HAloService.GetPlayerProfitabilityData(playerId, propertyIdCsv, this.GetPropertyDateTime(ClientManager.PropertyID), startDate, endDate, truncationLength, ClientManager.LoggedInUserId, this.GetAdgroupIds(), isLinkedPlayerDetailNeeded);
+                playerProfitabilityData = ATILoyaltyLiteService.GetPlayerProfitabilityData(playerId, propertyIdCsv, this.GetPropertyDateTime(ClientManager.PropertyID), startDate, endDate, truncationLength, ClientManager.LoggedInUserId, this.GetAdgroupIds(), isLinkedPlayerDetailNeeded);
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerProfitabilityData execution successful.");
             }
             catch (Exception ex)
@@ -9801,7 +9927,7 @@ namespace HALo.SideCar.Client.Manager
             PlayerRestriction playerRestriction = new PlayerRestriction();
             try
             {
-                playerRestriction = HAloService.GetPlayerRestriction(propertyId, universalPlayerId, restriction, hasDapOverridePermission);
+                playerRestriction = ATILoyaltyLiteService.GetPlayerRestriction(propertyId, universalPlayerId, restriction, hasDapOverridePermission);
                 logEvent(LogLevel.INFO, "Client Manager GetPlayerRestriction execution successful.");
             }
             catch (Exception ex)
@@ -9817,7 +9943,7 @@ namespace HALo.SideCar.Client.Manager
             Restrictions resolvedRestriction = default(Restrictions);
             try
             {
-                resolvedRestriction = HAloService.ResolveRestrictionFromTransactionInitiator(transactionInitiator);
+                resolvedRestriction = ATILoyaltyLiteService.ResolveRestrictionFromTransactionInitiator(transactionInitiator);
                 logEvent(LogLevel.INFO, "Client Manager ResolveRestrictionFromTransactionInitiator execution successful.");
             }
             catch (Exception ex)
@@ -9838,7 +9964,7 @@ namespace HALo.SideCar.Client.Manager
             Restrictions resolvedRestriction = default(Restrictions);
             try
             {
-                resolvedRestriction = HAloService.ResolveRestrictionFromRatingTypeId(ratingTypeId);
+                resolvedRestriction = ATILoyaltyLiteService.ResolveRestrictionFromRatingTypeId(ratingTypeId);
                 logEvent(LogLevel.INFO, "Client Manager ResolveRestrictionFromRatingTypeId execution successful.");
             }
             catch (Exception ex)
@@ -9860,7 +9986,7 @@ namespace HALo.SideCar.Client.Manager
             bool hasCleared = false;
             try
             {
-                hasCleared = HAloService.ClearPlayerRestrictionCache(propertyId, universalPlayerId);
+                hasCleared = ATILoyaltyLiteService.ClearPlayerRestrictionCache(propertyId, universalPlayerId);
                 logEvent(LogLevel.INFO, "Client Manager ClearPlayerRestrictionCache execution successful.");
             }
             catch (Exception ex)
@@ -9883,7 +10009,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.SyncPlayerAfterEnrollment(playerID, universalPlayerID, propertyId,LoggedInUserId, transEmployee, sourceProperty);
+                ATILoyaltyLiteService.SyncPlayerAfterEnrollment(playerID, universalPlayerID, propertyId, LoggedInUserId, transEmployee, sourceProperty);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayerAfterEnrollment execution successful.");
             }
             catch (Exception ex)
@@ -9897,7 +10023,7 @@ namespace HALo.SideCar.Client.Manager
             List<UC_X_Config> configurations = new List<UC_X_Config>();
             try
             {
-                configurations.AddRange(HAloService.LoadAllConfiguration());
+                configurations.AddRange(ATILoyaltyLiteService.LoadAllConfiguration());
                 logEvent(LogLevel.INFO, "Client Manager LoadAllConfiguration execution successful.");
             }
             catch (Exception ex)
@@ -9913,7 +10039,7 @@ namespace HALo.SideCar.Client.Manager
             UserLoginDataStore userLoginData = new UserLoginDataStore();
             try
             {
-                userLoginData = HAloService.GetUserLoginDetail(domain, userName);
+                userLoginData = ATILoyaltyLiteService.GetUserLoginDetail(domain, userName);
                 logEvent(LogLevel.INFO, "Client Manager GetUserLoginDetail execution successful.");
             }
             catch (Exception ex)
@@ -9929,7 +10055,7 @@ namespace HALo.SideCar.Client.Manager
             string response = string.Empty;
             try
             {
-                response = HAloService.DeletePlayerPromoOffer(sessionUserId, offerId);
+                response = ATILoyaltyLiteService.DeletePlayerPromoOffer(sessionUserId, offerId);
                 logEvent(LogLevel.INFO, "Client Manager DeletePlayerPromoOffer execution successful.");
             }
             catch (Exception ex)
@@ -9945,7 +10071,7 @@ namespace HALo.SideCar.Client.Manager
             string response = string.Empty;
             try
             {
-                response = HAloService.AddPlayerOffer(sessionUserId, offerId, ClientManager.PropertyID, ClientManager.HasDapOverridePermissionGranted);
+                response = ATILoyaltyLiteService.AddPlayerOffer(sessionUserId, offerId, ClientManager.PropertyID, ClientManager.HasDapOverridePermissionGranted);
                 logEvent(LogLevel.INFO, "Client Manager AddPlayerOffer execution successful.");
             }
             catch (Exception ex)
@@ -9961,7 +10087,7 @@ namespace HALo.SideCar.Client.Manager
             EbBucketStore.BucketLookup bucketLookup = new EbBucketStore.BucketLookup();
             try
             {
-                bucketLookup = HAloService.GetBucketLookUps(sessionUserId);
+                bucketLookup = ATILoyaltyLiteService.GetBucketLookUps(sessionUserId);
                 logEvent(LogLevel.INFO, "Client Manager GetBucketLookUps execution successful.");
             }
             catch (Exception ex)
@@ -10364,35 +10490,35 @@ namespace HALo.SideCar.Client.Manager
 
         private bool IsCompDcompBucketValid(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo, bool IsStarted = false)
         {
-            var bucketStatuses = !IsStarted ? new[] { Business.Enums.BucketStatus.Active } : new[] { Business.Enums.BucketStatus.Started };
+            var bucketStatuses = !IsStarted ? new[] { BucketStatus.Active } : new[] { BucketStatus.Started };
             (bool status, _) = GetMatchedBucketStatus(bucketInfo, bucketStatuses);
             return status;
         }
         private (bool, BucketStatus) GetMatchedBucketStatus(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo, BucketStatus[] bucketStatusesEnumArray, bool? isIssue = false)
-        {          
+        {
             BucketStatus bucketStatus;
             if (!bucketInfo.IsActive)
             {
-                bucketStatus = Business.Enums.BucketStatus.Inactive;
+                bucketStatus = BucketStatus.Inactive;
             }
             else if ((bucketInfo.EarningEndDateTime != null || bucketInfo.EarningEndDateTime != DateTime.MinValue)
                 && (bucketInfo.RedeemEndDateTime != null || bucketInfo.RedeemEndDateTime != DateTime.MinValue)
                 && bucketInfo.EarningEndDateTime < DateTime.Now
                 && bucketInfo.RedeemEndDateTime < DateTime.Now)
             {
-                bucketStatus = Business.Enums.BucketStatus.Expired;
+                bucketStatus = BucketStatus.Expired;
             }
             else if (bucketInfo.RedeemBeginDateTime > DateTime.Now)
             {
-                bucketStatus = Business.Enums.BucketStatus.NotStarted;
+                bucketStatus = BucketStatus.NotStarted;
             }
             else if (bucketInfo.EarningBeginDateTime <= DateTime.Now)
             {
-                bucketStatus = Business.Enums.BucketStatus.Active;
+                bucketStatus = BucketStatus.Active;
             }
             else
             {
-                bucketStatus = Business.Enums.BucketStatus.NotStarted;
+                bucketStatus = BucketStatus.NotStarted;
             }
 
             if (bucketStatusesEnumArray == null || !bucketStatusesEnumArray.Any())
@@ -10400,14 +10526,14 @@ namespace HALo.SideCar.Client.Manager
                 return (true, bucketStatus);
             }
             var bucketStatuses = bucketStatusesEnumArray.AsEnumerable<BucketStatus>();
-            if (bucketStatuses.Contains(Business.Enums.BucketStatus.Started))
+            if (bucketStatuses.Contains(BucketStatus.Started))
             {
-                if (bucketStatus == Business.Enums.BucketStatus.Active
+                if (bucketStatus == BucketStatus.Active
                          && bucketInfo.EarningBeginDateTime <= DateTime.Now)
                 {
                     if (isIssue == false || DateTime.Now >= bucketInfo.RedeemBeginDateTime)
                     {
-                        return (true, Business.Enums.BucketStatus.Started);
+                        return (true, BucketStatus.Started);
                     }
                 }
             }
@@ -10421,7 +10547,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketViewAdGroup> lstBucketViewAdGroup = new List<BucketViewAdGroup>();
             try
             {
-                lstBucketViewAdGroup = HAloService.GetAllBucketViewAdGroup(adGroupValue).ToList();
+                lstBucketViewAdGroup = ATILoyaltyLiteService.GetAllBucketViewAdGroup(adGroupValue).ToList();
             }
             catch (Exception ex)
             {
@@ -10454,7 +10580,7 @@ namespace HALo.SideCar.Client.Manager
                         .ToDictionary(x => x.Id, x => x.BucketInfo.First().Id);
                 }
 
-                var bucketViewAdGroups = HAloService.GetAllBucketViewAdGroup(adGroupValue).ToList();
+                var bucketViewAdGroups = ATILoyaltyLiteService.GetAllBucketViewAdGroup(adGroupValue).ToList();
 
                 if (bucketViewAdGroups != null && dictDefaultBucketViewBuckets != null)
                 {
@@ -10511,13 +10637,15 @@ namespace HALo.SideCar.Client.Manager
         /// <summary>
         /// Gets the exclusion plan names.
         /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <param name="statusCodeId">The status code identifier.</param>
         /// <returns></returns>
-        public List<ExclusionPlanName> GetExclusionPlanNames()
+        public List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null)
         {
             List<ExclusionPlanName> planNames = null;
             try
             {
-                planNames = HAloService.GetExclusionPlanNames();
+                planNames = ATILoyaltyLiteService.GetExclusionPlanNames(playerId, statusCodeId);
                 logEvent(LogLevel.INFO, "Client Manager GetExclusionPlanNames execution successful.");
             }
             catch (Exception ex)
@@ -10603,7 +10731,7 @@ namespace HALo.SideCar.Client.Manager
 
         public List<Outlet> GetEBOutlets(long sessionId)
         {
-            return HAloService.GetEBOutlets(sessionId);
+            return ATILoyaltyLiteService.GetEBOutlets(sessionId);
         }
 
         public static decimal GetBucketViewBalance(long playerId, int bucketViewId)
@@ -10613,7 +10741,7 @@ namespace HALo.SideCar.Client.Manager
             {
                 // getting bucket balances
 
-                List<BucketBalanceInfo> _bucketBalanceInfos = HAloService.GetAllBucketBalanceInfo(LoggedInUserId, playerId, false, PropertyID)?.ToList();
+                List<BucketBalanceInfo> _bucketBalanceInfos = ATILoyaltyLiteService.GetAllBucketBalanceInfo(LoggedInUserId, playerId, false, PropertyID)?.ToList();
 
                 if (AllBucketViews != null
                     && _bucketBalanceInfos != null)
@@ -10647,7 +10775,7 @@ namespace HALo.SideCar.Client.Manager
             decimal bucketViewBalance = 0;
             try
             {
-                var dcompBalance = HAloService.GetDcompBalance(LoggedInUserId, playerId, propertyIds, bucketViewId.ToString());
+                var dcompBalance = ATILoyaltyLiteService.GetDcompBalance(LoggedInUserId, playerId, propertyIds, bucketViewId.ToString());
                 bucketViewBalance = (dcompBalance == null || !dcompBalance.Any()) ? 0 : (decimal)dcompBalance?.FirstOrDefault()?.Balance;
             }
             catch (Exception ex)
@@ -10661,45 +10789,45 @@ namespace HALo.SideCar.Client.Manager
         public List<ADGroup> GetPlayerCompLimits(long playerId, List<long> adGroupIDs, int bucketViewId,
             DateTime gamingDate, long userId)
         {
-            return HAloService.GetCompLimitsForPlayer(playerId, adGroupIDs, bucketViewId, gamingDate, userId);
+            return ATILoyaltyLiteService.GetCompLimitsForPlayer(playerId, adGroupIDs, bucketViewId, gamingDate, userId);
 
         }
 
         public static Tuple<bool, string> IssueCompToPlayer(CompIssueInfo compIssueInfo, ref string compNumber, ref long transactionId)
         {
             compIssueInfo.HasDapOverridePermission = ClientManager.HasDapOverridePermissionGranted;
-            return HAloService.IssueCompToPlayer(LoggedInUserId, compIssueInfo, ref compNumber, ref transactionId);
+            return ATILoyaltyLiteService.IssueCompToPlayer(LoggedInUserId, compIssueInfo, ref compNumber, ref transactionId);
         }
 
         public static DateTime GetPropertyGamingDate(long propertyId, DateTimeOffset dateTimeOffset)
         {
-            return HAloService.GetPropertyGamingDate(propertyId, dateTimeOffset);
+            return ATILoyaltyLiteService.GetPropertyGamingDate(propertyId, dateTimeOffset);
         }
 
         public static List<Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
         {
-            return HAloService.GetActiveDirectoryGroups();
+            return ATILoyaltyLiteService.GetActiveDirectoryGroups();
         }
 
         public Tuple<bool, string> RedeemComp(CompIssueReversal compIssueReversal)
         {
-            return HAloService.RedeemComps(LoggedInUserId, compIssueReversal);
+            return ATILoyaltyLiteService.RedeemComps(LoggedInUserId, compIssueReversal);
         }
 
         public static (bool, string, long) VoidComp(CompIssueReversal compIssueReversal)
         {
-            return HAloService.VoidComps(LoggedInUserId, compIssueReversal);
+            return ATILoyaltyLiteService.VoidComps(LoggedInUserId, compIssueReversal);
         }
 
 
         public static List<TransactionTypes> GetTransactionInitiators()
         {
-            return HAloService.GetTransactionInitiators();
+            return ATILoyaltyLiteService.GetTransactionInitiators();
         }
 
         public static List<SharedEntity.Rule> GetRules(bool? activeFlag, bool? editableFlag, bool? viewableFlag, int pageSize, int pageIndex)
         {
-            return HAloService.GetRules(activeFlag, editableFlag, viewableFlag, pageSize, pageIndex);
+            return ATILoyaltyLiteService.GetRules(activeFlag, editableFlag, viewableFlag, pageSize, pageIndex);
         }
 
         public List<TierPointEarning> GetPlayerTierPointEarnings(long playerId, PlayerEarningSearchOption filters)
@@ -10708,7 +10836,7 @@ namespace HALo.SideCar.Client.Manager
 
             try
             {
-                var tierPointEarnings = HAloService.GetPlayerTierPointEarnings(LoggedInUserId, playerId, filters);
+                var tierPointEarnings = ATILoyaltyLiteService.GetPlayerTierPointEarnings(LoggedInUserId, playerId, filters);
                 if (tierPointEarnings == null) return pointEarnings;
 
                 foreach (var playerEarning in tierPointEarnings)
@@ -10736,7 +10864,7 @@ namespace HALo.SideCar.Client.Manager
                                 transaction.FormattedAmount = GetFormattedAmount(transaction.Amount, transaction.DataPrecision, transaction.CurrencySymbol);
                                 transaction.RuleName = string.IsNullOrEmpty(transaction.RuleName) ? "NA" : transaction.RuleName;
 
-                                if (!string.IsNullOrWhiteSpace(transaction.TransactionType) && transaction.TransactionType.Equals(HALo.SideCar.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                                if (!string.IsNullOrWhiteSpace(transaction.TransactionType) && transaction.TransactionType.Equals(ATI.Loyalty.Lite.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
                                 {
                                     transaction.RuleName = transaction.InterfaceName;
                                     transaction.Action = "NA";
@@ -10768,7 +10896,7 @@ namespace HALo.SideCar.Client.Manager
                 RuleID = ruleId
             };
 
-            return HAloService.GetPlayerEarningTransactionDetails(LoggedInUserId, playerId, filters);
+            return ATILoyaltyLiteService.GetPlayerEarningTransactionDetails(LoggedInUserId, playerId, filters);
         }
 
         public List<BO.PlayerPromoTransactions> GetPlayerPromoTransactions(long playerId, PlayerPromoTransactionSearchOption playerPromoTransactionSearchOption)
@@ -10776,7 +10904,7 @@ namespace HALo.SideCar.Client.Manager
             List<BO.PlayerPromoTransactions> result = new List<BO.PlayerPromoTransactions>();
             try
             {
-                result = HAloService.GetPlayerPromoTransactions(playerId, LoggedInUserId, playerPromoTransactionSearchOption);
+                result = ATILoyaltyLiteService.GetPlayerPromoTransactions(playerId, LoggedInUserId, playerPromoTransactionSearchOption);
             }
             catch (Exception ex)
             {
@@ -10791,7 +10919,7 @@ namespace HALo.SideCar.Client.Manager
             List<BO.PlayerPromoTransactionDetail> result = new List<BO.PlayerPromoTransactionDetail>();
             try
             {
-                result = HAloService.GetPlayerPromoTransactionDetail(transactionId, LoggedInUserId);
+                result = ATILoyaltyLiteService.GetPlayerPromoTransactionDetail(transactionId, LoggedInUserId);
             }
             catch (Exception ex)
             {
@@ -10806,7 +10934,7 @@ namespace HALo.SideCar.Client.Manager
             List<PopupProperty> result = new List<PopupProperty>();
             try
             {
-                result = HAloService.GetBucketBalancePopupProperties();
+                result = ATILoyaltyLiteService.GetBucketBalancePopupProperties();
             }
             catch (Exception ex)
             {
@@ -10821,7 +10949,7 @@ namespace HALo.SideCar.Client.Manager
             DateTime result = DateTime.Now;
             try
             {
-                result = HAloService.GetPropertyDateTime(propertyId);
+                result = ATILoyaltyLiteService.GetPropertyDateTime(propertyId);
             }
             catch (Exception ex)
             {
@@ -10836,7 +10964,7 @@ namespace HALo.SideCar.Client.Manager
             IEnumerable<BucketBalanceInfo> result = null;
             try
             {
-                result = HAloService.GetAllBucketBalanceInfo(ClientManager.LoggedInUserId, playerId, isFreePlayUniversalOnly, ClientManager.PropertyID);
+                result = ATILoyaltyLiteService.GetAllBucketBalanceInfo(ClientManager.LoggedInUserId, playerId, isFreePlayUniversalOnly, ClientManager.PropertyID);
             }
             catch (Exception ex)
             {
@@ -10851,7 +10979,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketViewPropertyBucketBalance> result = new List<BucketViewPropertyBucketBalance>();
             try
             {
-                result = HAloService.GetAllBucketViewBalanceByProperty(playerId, propertyId, ClientManager.LoggedInUserId);
+                result = ATILoyaltyLiteService.GetAllBucketViewBalanceByProperty(playerId, propertyId, ClientManager.LoggedInUserId);
             }
             catch (Exception ex)
             {
@@ -10866,7 +10994,7 @@ namespace HALo.SideCar.Client.Manager
             List<DcompBalance> result = null;
             try
             {
-                result = HAloService.GetDcompBalance(ClientManager.LoggedInUserId, playerId, propertyIds, bucketViewIds);
+                result = ATILoyaltyLiteService.GetDcompBalance(ClientManager.LoggedInUserId, playerId, propertyIds, bucketViewIds);
             }
             catch (Exception ex)
             {
@@ -10881,7 +11009,7 @@ namespace HALo.SideCar.Client.Manager
             List<BucketViewAdGroup> result = null;
             try
             {
-                result = HAloService.GetAllBucketViewAdGroups(this.GetAdgroupIds());
+                result = ATILoyaltyLiteService.GetAllBucketViewAdGroups(this.GetAdgroupIds());
             }
             catch (Exception ex)
             {
@@ -10896,7 +11024,7 @@ namespace HALo.SideCar.Client.Manager
             List<string> result = null;
             try
             {
-                result = HAloService.GetPlayerFlagNames(playerId);
+                result = ATILoyaltyLiteService.GetPlayerFlagNames(playerId);
             }
             catch (Exception ex)
             {
@@ -10911,8 +11039,8 @@ namespace HALo.SideCar.Client.Manager
             var playerId = Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId);
             if (playerId == 0) return;
 
-            var gamingDateTime = HAloService.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
-            var propertyDateTime = HAloService.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+            var gamingDateTime = ATILoyaltyLiteService.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
+            var propertyDateTime = ATILoyaltyLiteService.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
 
             var bucketInfoCollection = ClientManager.BucketInfoCollection;
             var bucketViewInfoCollection = ClientManager.AllBucketViews;
@@ -10936,13 +11064,13 @@ namespace HALo.SideCar.Client.Manager
                 if (primaryBucketViewId != 0) bucketViewIds.Add(primaryBucketViewId);
                 if (compOnOasisBucketViewId != 0) bucketViewIds.Add(compOnOasisBucketViewId);
 
-                var dsEarnedTodayBalances = HAloService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, pointBucketId, promoBucketId, bucketViewIds, ClientManager.HasDapOverridePermissionGranted);
+                var dsEarnedTodayBalances = ATILoyaltyLiteService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, pointBucketId, promoBucketId, bucketViewIds, ClientManager.HasDapOverridePermissionGranted);
                 if (bucketViewInfoCollection != null)
                 {
                     bucketViewIds.Clear();
                     bucketViewInfoCollection.ForEach(bv => { bucketViewIds.Add(bv.Id); });
                 }
-                var playerBucketBalanceInfo = HAloService.GetPlayerBucketBalances(playerId, propertyId, propertyDateTime, pointBucketId, promoBucketId, bucketViewIds, ClientManager.HasDapOverridePermissionGranted);
+                var playerBucketBalanceInfo = ATILoyaltyLiteService.GetPlayerBucketBalances(playerId, propertyId, propertyDateTime, pointBucketId, promoBucketId, bucketViewIds, ClientManager.HasDapOverridePermissionGranted);
 
                 #region // Tier Points bucket
 
@@ -11096,7 +11224,7 @@ namespace HALo.SideCar.Client.Manager
                     });
                 }
             });
-            var result = HAloService.UnFreezePlayerFrozenBuckets(playerId, frozenBucketsRequest, LoggedInUserId);
+            var result = ATILoyaltyLiteService.UnFreezePlayerFrozenBuckets(playerId, frozenBucketsRequest, LoggedInUserId);
             if (result > 0)
             {
                 _frozenBuckets = null;
@@ -11107,16 +11235,46 @@ namespace HALo.SideCar.Client.Manager
 
         public long PublishMessageForRedeemption(PointInfo redeemRequestMessage, out string message)
         {
-            return HAloService.PublishMessageForRedeemption(redeemRequestMessage, LoggedInUserId, out message);
+            return ATILoyaltyLiteService.PublishMessageForRedeemption(redeemRequestMessage, LoggedInUserId, out message);
         }
         public string GetPropTimeZoneInfo(long propertyId)
         {
-            return HAloService.GetPropertyTimeZoneInfo(propertyId);
+            return ATILoyaltyLiteService.GetPropertyTimeZoneInfo(propertyId);
         }
 
         public void PublishMessageToOutbound(DataSet ds)
         {
-             HAloService.PublishMessageToOutbound(ds, LoggedInUserId);
+            ATILoyaltyLiteService.PublishMessageToOutbound(ds, LoggedInUserId);
+        }
+
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+            return ATILoyaltyLiteService.ImageToDatabase(playerID, playerImage, IDimage);
+        }
+
+        public DataTable GetAllNonUniversePropertiesGamingDate()
+        {
+            return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
+        }
+        public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
+        {
+            return ATILoyaltyLiteService.GetPlayerCardsByPlayerId(playerId);
+        }
+        public string GenerateNewOCR(long playerId)
+        {
+            return ATILoyaltyLiteService.GenerateNewOCR(playerId);
+        }
+        public List<PlayerCardSeeds> PlayerCardSeedsGetAll(long playerId)
+        {
+            return ATILoyaltyLiteService.PlayerCardSeedsGetAll(playerId);
+        }
+        public UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe)
+        {
+            return ATILoyaltyLiteService.GetUniversalIdFromMagneticCardSwipeNumber(cardSwipe);
+        }
+        public static long GetContactStatusId(ContactStatusTypeEnum contactStatus)
+        {
+            return ATILoyaltyLiteService.GetContactStatusId(contactStatus);
         }
     }
 

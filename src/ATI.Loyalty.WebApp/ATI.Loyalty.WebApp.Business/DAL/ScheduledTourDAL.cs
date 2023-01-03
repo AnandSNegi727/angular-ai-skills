@@ -8,8 +8,8 @@ using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -28,7 +28,8 @@ namespace BUSINESS.DAL
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("BUS.usp_UC_X_RemoveManifestReason_Get");
                 ds = db.ExecuteDataSet(dbCommand);
             }
@@ -50,7 +51,8 @@ namespace BUSINESS.DAL
         {
             DataSet dsScheduledTourSummary = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAllScheduledTour]");
             if (criteria.StartDate != null && criteria.StartDate != DateTime.MinValue)
             {
@@ -112,7 +114,8 @@ namespace BUSINESS.DAL
             DataTable dtTourDetails = null;
             DataTable dtTourOfferDetails = null;
             DataTable dtTourPlayerDetails = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[usp_UCXTourDetails_sel]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourID);
             try
@@ -220,7 +223,8 @@ namespace BUSINESS.DAL
         public void UpdateTourDetails(Tour tour)
         {
 
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTourDetails]");
             db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, tour.StartDate);
             db.AddInParameter(dbCommand, "@EndDate", DbType.DateTime, tour.EndDate);
@@ -255,7 +259,8 @@ namespace BUSINESS.DAL
         {
             TourPlayerDetails tourPlayerDetails = null;
             DataSet dsTourPlayerDetails = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetPlayerDetailsByUniversalID]");
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.StringFixedLength, universalID);
             try
@@ -320,7 +325,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool RemovePlayerFromManifest(long tourId, string universalPlayerId)
         {
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_RemovePlayerFromManifest]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourId);
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalPlayerId);
@@ -356,7 +362,8 @@ namespace BUSINESS.DAL
         {
             string result = String.Empty;
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertPlayerTourDetails]");
             try
             {
@@ -386,7 +393,8 @@ namespace BUSINESS.DAL
         public List<PlayerSearchDetails> GetPlayerDetails(PlayerSearchCriteria searchCriteria)
         {
             List<PlayerSearchDetails> playerSearchDetail = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_PL_SearchPlayer]");
             if (!string.IsNullOrWhiteSpace(searchCriteria.FirstName))
             {
@@ -467,7 +475,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool UpdateTourCommissionStrategy(long tourId, string commissionType, decimal amount, long? tieredStrategyId)
         {
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTourCommissionStrategy]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourId);
             db.AddInParameter(dbCommand, "@CommissionType", DbType.StringFixedLength, commissionType);
@@ -503,15 +512,18 @@ namespace BUSINESS.DAL
         /// <param name="issuancePropertyId">The issuance property identifier.</param>
         /// <param name="playerID"></param>
         /// <returns></returns>
-        public bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false)
+        public bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false, bool hasPrivateOfferPermission = false, bool hasPrivateAwardPermission = false)
         {
             int result = -1;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_PLAYERBENEFITS_INS]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourId);
             db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);
             db.AddInParameter(dbCommand, "@IssuancePropertyId", DbType.Int64, issuancePropertyId);
             db.AddInParameter(dbCommand, "@IsDapOverride", DbType.Boolean, dapOverride);
+            db.AddInParameter(dbCommand, "@IsPrivateOfferPermission", DbType.Boolean, hasPrivateOfferPermission);
+            db.AddInParameter(dbCommand, "@IsPrivateAwardPermission", DbType.Boolean, hasPrivateAwardPermission);
             if (playerID != null)
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
@@ -537,7 +549,8 @@ namespace BUSINESS.DAL
         public List<TourPlayerDetails> GetPlayerDetailsByTourID(long tourID, string universalPlayerID)
         {
             List<TourPlayerDetails> playerDetails = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetPlayerInATour]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourID);
             if (!String.IsNullOrEmpty(universalPlayerID))
@@ -589,7 +602,8 @@ namespace BUSINESS.DAL
             DataSet dsMasterOffers;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[OFR].[USP_UC_X_GetAllActiveOffers]");
                 dsMasterOffers = db.ExecuteDataSet(dbCommand);
 
@@ -606,6 +620,8 @@ namespace BUSINESS.DAL
                         masterOffer.AvailableStartDate = SafeDataUtil.SafeDateTime(offer["AvailableStartDate"]);
                         masterOffer.AvailableEndDate = SafeDataUtil.SafeDateTime(offer["AvailableEndDate"]);
                         masterOffer.IsKiosk = SafeDataUtil.SafeBool(offer["IsKiosk"].ToString());
+                        masterOffer.IsPrivate = SafeDataUtil.SafeBool(offer["IsPrivate"].ToString());
+
                         offers.Add(masterOffer);
                     }
                 }
@@ -622,14 +638,15 @@ namespace BUSINESS.DAL
         public Dictionary<long, List<int>> GetBucketViewIdForCompItems(long? compItemId = null)
         {
             Dictionary<long, List<int>> compBucketViewsMapping = new Dictionary<long, List<int>>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.PennDB);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_CompItemBucketViews_sel");
             db.AddInParameter(dbCommand, "@CompItemID", DbType.Int64, compItemId);
             try
             {
                 using (var resultSet = db.ExecuteDataSet(dbCommand))
                 {
-                    if(resultSet.HasData(0))
+                    if (resultSet.HasData(0))
                     {
                         foreach (DataRow row in resultSet.Tables[0].Rows)
                         {
@@ -641,7 +658,7 @@ namespace BUSINESS.DAL
                             }
                             else
                             {
-                                compBucketViewsMapping.Add(compId, new List<int>() { bucketViewId});
+                                compBucketViewsMapping.Add(compId, new List<int>() { bucketViewId });
                             }
                         }
                     }

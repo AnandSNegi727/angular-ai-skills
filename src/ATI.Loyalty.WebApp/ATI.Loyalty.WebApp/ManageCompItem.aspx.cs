@@ -9,13 +9,17 @@ using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Outlet;
 using BUSINESS.Utitlity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using ATI.Loyalty.WebApp.Common;
+using Ati.Buckets.Models.BO.BucketStore;
+using static System.Reflection.MethodBase;
+using System.Web.Services;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageCompItem : BasePage
     {
@@ -27,6 +31,34 @@ namespace HA.HALo.WebApp
 
         #endregion Variable Declaration
 
+        #region Properties
+        protected List<BucketViewInfo> _bucketViewCollection
+        {
+            get
+            {
+                return (Session["BucketsViews"] != null)
+                    ? (List<BucketViewInfo>)Session["BucketsViews"]
+                    : null;
+            }
+            set
+            {
+                Session["BucketsViews"] = value;
+            }
+        }
+
+        protected List<BucketInfo> _bucketInfoCollection
+        {
+            get
+            {
+                return (Session["BucketInfo"] != null)
+                    ? (List<BucketInfo>)Session["BucketInfo"]
+                    : null;
+            }
+            set
+            {
+                Session["BucketInfo"] = value;
+            }
+        }
         private int SessionUserId
         {
             get
@@ -46,7 +78,7 @@ namespace HA.HALo.WebApp
                 ViewState["Comp_Action"] = value;
             }
         }
-
+        #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
             try
@@ -54,6 +86,7 @@ namespace HA.HALo.WebApp
                 SetPagePermissions();
                 if (!IsPostBack)
                 {
+                    InitialSetup();
                     hidActiveFilter.Value = ActiveFilter.Active.ToString();
                     SearchCompItems();
                     BindDDL();
@@ -118,7 +151,7 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                List<CompItem> list = BucketApiHandler.ApiAccess.GetCompItems();
+                List<CompItem> list = ApiHelper.RestApiAccess.GetCompItems();
                 if (txtFilter.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), hidActiveFilter.Value))
                 {
@@ -188,7 +221,7 @@ namespace HA.HALo.WebApp
             ResetUC_X_CompItem();
             btnCopy.Visible = true;
             btnCopy.Enabled = true;
-            CompItem comp = BucketApiHandler.ApiAccess.GetCompItemByID(compId);
+            CompItem comp = ApiHelper.RestApiAccess.GetCompItemByID(compId);
             hidID.Value = compId.ToString();
             SetCompItemView(comp);
             if(comp != null)
@@ -327,12 +360,12 @@ namespace HA.HALo.WebApp
                         if (newCompId <= 0)
                         {
                             errorTitle = "Create_CompItem";
-                            newCompId = BucketApiHandler.ApiAccess.CreateCompItem(compItem);
+                            newCompId = ApiHelper.RestApiAccess.CreateCompItem(compItem);
                         }
                         else
                         {
                             errorTitle = "Update_CompItem";
-                            BucketApiHandler.ApiAccess.UpdateCompItem(compItem);
+                            ApiHelper.RestApiAccess.UpdateCompItem(compItem);
                             newCompId = compItem.ID;
                         }
                         ResetUC_X_CompItem();
@@ -580,6 +613,7 @@ namespace HA.HALo.WebApp
                 selectedBucketViewsId += $"{item.BucketViewID},";
             });
             hdnSelectedBucket.Value = selectedBucketViewsId;
+            lblCompValueCurrency.Text = lblInternalCompValCurrency.Text = BucketCurrency(selectedBucketViewsId);
         }
 
         protected void btnCancel_Yes_Click(object sender, EventArgs e)
@@ -625,7 +659,7 @@ namespace HA.HALo.WebApp
             if (lstMain.SelectedIndex >= 0)
             {
                 //Display_CompItem(Convert.ToInt64(lstMain.SelectedValue));
-                CompItem comp = BucketApiHandler.ApiAccess.GetCompItemByID(Convert.ToInt64(lstMain.SelectedValue));
+                CompItem comp = ApiHelper.RestApiAccess.GetCompItemByID(Convert.ToInt64(lstMain.SelectedValue));
                 //Outlet outlet = BucketApiHandler.ApiAccess.GetOutletByID(comp.OutletID);
 
                 isChanged = txtCompItem.Text == comp.Name &&
@@ -680,5 +714,65 @@ namespace HA.HALo.WebApp
             return isChanged;
         }
 
+        private void InitialSetup()
+        {
+            try
+            {
+                // Get all active bucketviews
+                if (_bucketViewCollection == null)
+                {
+                    _bucketViewCollection = BucketApiHandler.ApiAccess.GetAllBucketViews()?.Where(bv =>
+                        bv.IsActive && (!bv.PrimaryBucketViewId.HasValue || bv.PrimaryBucketViewId == 0)).ToList();
+                }
+
+                // Get all buckets
+                if (_bucketInfoCollection == null)
+                {
+                    _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private static string BucketCurrency(string bucketViewIds)
+        {
+            string currency = string.Empty;
+            try
+            {
+                var lstBucketViews = (List<BucketViewInfo>)HttpContext.Current.Session["BucketsViews"];
+                var lstBuckets = (List<BucketInfo>)HttpContext.Current.Session["BucketInfo"];
+                if (!string.IsNullOrEmpty(bucketViewIds) && lstBucketViews != null && lstBuckets != null)
+                {
+                    int bucketViewId = Convert.ToInt32(bucketViewIds.Split(',').ToList().FirstOrDefault() ?? "0");
+                    if (bucketViewId > 0)
+                    {
+                        var primaryBucketId = (from bucketView in lstBucketViews
+                                               where bucketView.Id.Equals(bucketViewId)
+                                               from bucket in bucketView.BucketInfo
+                                               where bucket.IsPrimaryBucket
+                                               select bucket.Id)?.FirstOrDefault();
+                        var bucketInfo = lstBuckets.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                        if (bucketInfo != null)
+                        {
+                            currency = bucketInfo.CurrencySymbol ?? bucketInfo.ConversionCurrencySymbol ?? string.Empty;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, "ManageCompItem.aspx.cs", ex.ToString());
+            }
+            return currency;
+        }        
+
+        [WebMethod]
+        public static string GetBucketCurrency(string key)
+        {
+            return BucketCurrency(key);
+        }
     }
 }

@@ -7,10 +7,10 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManagePropertyNetworkRange : System.Web.UI.Page
     {

@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ATI.BulkUpdateUtility.Entities;
-using HA.Common.Utilities;
-using HALo.BulkUpdateUtility.DAL;
-using Resources;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.MassImporter.Resources;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class PlayerAwardUploader : BaseUploader
     {

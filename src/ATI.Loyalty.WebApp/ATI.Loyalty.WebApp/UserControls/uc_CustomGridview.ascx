@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_CustomGridview.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.uc_CustomGridview" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_CustomGridview.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_CustomGridview" %>
 <link href="CSS/font-awesome.min.css" rel="stylesheet" />
 <script type="text/javascript" src="../JS/jquery.min.js"></script>
 <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
@@ -30,6 +30,8 @@
                             <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='Delete' OnClick="btnDelete_Click" />
                             <asp:LinkButton ID="btnPositive" CssClass="btn btn-info" runat="server" Text='Redeem' OnClick="btnPositive_Click" />
                             <asp:LinkButton ID="btnNegetive" CssClass="btn btn-danger" runat="server" Text='Void' OnClick="btnNegetive_Click" />
+                            <asp:CheckBox ID="chkActive" runat="server" onchange="OnCheckChanged(this)"/>
+                            <asp:LinkButton ID="lnkActive" runat="server" OnClick="chkActive_CheckedChanged" />
                         </div>
                     </div>
                     <asp:HiddenField ID="hdnRowIndex" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />

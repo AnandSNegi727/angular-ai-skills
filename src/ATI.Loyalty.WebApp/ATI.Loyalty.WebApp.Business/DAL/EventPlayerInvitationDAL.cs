@@ -9,8 +9,8 @@ using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
@@ -29,7 +29,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public EventPlayerInvitationDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
             _awardsPrizeDetailDal = new AwardsPrizeDetailDAL();
         }
@@ -142,7 +143,7 @@ namespace BUSINESS.DAL
         public long InsertEventInvitations(Dictionary<string, BlockAllocation> eventInvitations)
         {
             long saved;
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try

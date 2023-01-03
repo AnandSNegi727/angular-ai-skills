@@ -1,13 +1,16 @@
+using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Data.DAL;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS;
 using BUSINESS.Interfaces;
 using BUSINESS.SpyderService;
 using Entity;
-using HA.Flex.DAL;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BusinessObjects;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
@@ -22,8 +25,7 @@ using System.Transactions;
 using System.Web;
 using System.Xml.Serialization;
 
-
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// Class PlayerDAL.
@@ -36,7 +38,7 @@ namespace HA.HALo.WebApp.Business
         /// <summary>
         /// The xc CNN string
         /// </summary>
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
 
         /// <summary>
         /// Constant for Usp_UC_PL_Players_GetAssociatedPlayers
@@ -94,6 +96,16 @@ namespace HA.HALo.WebApp.Business
         /// The player archived procedure
         /// </summary>
         private const string PLAYER_ARCHIVED_PROCEDURE = "usp_PlayerLastActivity_sel";
+
+        /// <summary>
+        /// The player wallet account procedure
+        /// </summary>
+        private const string PLAYER_WALLET_ACCOUNT_PROCEDURE = "usp_PlayerWalletFlagValidate_sel";
+        /// <summary>
+        /// The parameter player wallet
+        /// </summary>
+        private const string PARAM_PLAYER_WALLET = "WalletFlagValue";
+
         /// <summary>
         /// The has scheduled tours procedure
         /// </summary>
@@ -227,7 +239,8 @@ namespace HA.HALo.WebApp.Business
         public List<PlayerInfo> GetAssociatedPlayers(List<PlayerInfo> inputPlayerData, List<PlayerInfo> failedPlayers, long propertyId, bool dapOverride)
         {
             List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand(Usp_UC_PL_Players_GetAssociatedPlayers);
             OasisLoyaltyTableValueParameter<PlayerInfo> tvp = new OasisLoyaltyTableValueParameter<PlayerInfo>(GlobalConstants.CorporateRewardFilteredPlayerTVP);
             tvp.AddRange(inputPlayerData);
@@ -424,7 +437,8 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerInfo> getPlayerInfo(string str_UniversalPlayerID, bool isArchivedAccount = false)
         {
             List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_Get");
             if (str_UniversalPlayerID != "")
             {
@@ -441,22 +455,21 @@ namespace HA.HALo.WebApp.Business
 
                 foreach (PlayerInfo objPlayerInfo in lstObjPlayerInfo)
                 {
-                    DataSet ds = GetPlayerExternalFlags(objPlayerInfo.PlayerId, "ACCOUNTTYPE");
-                    if (ds != null && ds.Tables[0].Rows.Count > 0)
+                    var playerFlags = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
+                    
+                    if (playerFlags.IsNullOrEmpty())
                     {
-                        foreach (DataRow row in ds.Tables[0].Rows)
-                        {
-                            if (row["ExternalFlagValue"].ToString() == "C")
-                                objPlayerInfo.IsCredit = true;
-                            if (row["ExternalFlagValue"].ToString() == "L")
-                                objPlayerInfo.IsLimited = true;
-                        }
+                        break;
                     }
+
+                    objPlayerInfo.IsCredit = playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsLimited = playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsFrozenOasis = playerFlags.Any(x => x.Equals(PlayerFlagType.Frozen.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("getPlayerInfo", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "PlayerDAL", ex.Message);
             }
 
             return lstObjPlayerInfo;
@@ -468,24 +481,20 @@ namespace HA.HALo.WebApp.Business
         /// Gets the player external flags.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
-        /// <param name="flagType">Type of the flag.</param>
         /// <returns></returns>
-        public static DataSet GetPlayerExternalFlags(long playerId, string flagType)
+        public static List<string> GetPlayerFlagTypes(long playerId)
         {
-            var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            var playerFlags = new List<string>();
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ExternalFlags_GetByType");
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, "@ExternalFlagType", DbType.String, flagType);
-                ds = db.ExecuteDataSet(dbCommand);
+                var _playerFlagDAL = new PlayerFlagDAL();
+                playerFlags = _playerFlagDAL.GetPlayerFlagTypes(playerId);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayerExternalFlags", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
-            return ds;
+            return playerFlags;
         }
 
         /// <summary>
@@ -496,7 +505,8 @@ namespace HA.HALo.WebApp.Business
         public string GetUniversalPlayerIDByCardNumber(string cardNumber)
         {
             string universalId = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[BYD].[USP_UC_PL_Player_GetByCardNumber]");
 
             db.AddInParameter(dbCommand, "@CardNumber", DbType.String, cardNumber);
@@ -516,7 +526,8 @@ namespace HA.HALo.WebApp.Business
         public static string USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(string ExternalID)
         {
             string universalId = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard");
 
             db.AddInParameter(dbCommand, "@ExternalID", DbType.String, ExternalID);
@@ -533,35 +544,6 @@ namespace HA.HALo.WebApp.Business
             return universalId;
         }
 
-        /// <summary>
-        /// Gets the player address information.
-        /// </summary>
-        /// <param name="str_UniversalPlayerID">The string universal player identifier.</param>
-        /// <returns></returns>
-        public static List<PlayerInfo> getPlayerAddressInfo(string str_UniversalPlayerID)
-        {
-            List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Address_Get");
-            if (str_UniversalPlayerID != "")
-            {
-                db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, str_UniversalPlayerID);
-            }
-
-            try
-            {
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    lstObjPlayerInfo = ReadPlayerAddressInfo(dataReader);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("getPlayerAddressInfo", "PlayerDAL", ex.Message);
-            }
-
-            return lstObjPlayerInfo;
-        }
 
         /// <summary>
         /// Gets the player address by adress identifier.
@@ -572,7 +554,8 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerInfo> getPlayerAddressByAdressID(string str_UniversalPlayerID, int addressID)
         {
             List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Address_Get");
             if (str_UniversalPlayerID != "")
             {
@@ -599,6 +582,70 @@ namespace HA.HALo.WebApp.Business
         }
 
         /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public bool GetPlayerRecoveryIDVerifiedFlag(long Playerid)
+        {
+            bool idVerified = true;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = null;
+            dbCommand = db.GetStoredProcCommand("usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
+
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, Playerid);
+                db.AddOutParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, 1);
+                db.ExecuteNonQuery(dbCommand);
+                var output = db.GetParameterValue(dbCommand, "RecoverIDVerifiedFlagValue");
+                idVerified = Convert.ToBoolean(output);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerRecoveryIDVerfiedFlag", "PlayerDAL", ex.ToString());
+            }
+
+            return idVerified;
+        }
+
+        /// <summary>
+        /// Updates the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        public bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long Playerid, string userID)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
+            bool success = false;
+            int result = 0;
+            try
+            {
+                using (TransactionScope transScope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Upd")) 
+                    {
+                        database.AddInParameter(dbCommand, "@PlayerID ", DbType.Int64, Playerid);
+                        database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, true);
+                        database.AddInParameter(dbCommand, "@UserID", DbType.Int32, Convert.ToInt32(userID));
+                        result = database.ExecuteNonQuery(dbCommand);
+                        success = result == -1;
+                        transScope.Complete();
+                        transScope.Dispose();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("UpdatePlayerArchivingRecoverIDVerifiedFlag", "PlayerDAL", ex.ToString());
+                success = false;
+            }
+            return success;
+        }
+
+        /// <summary>
         /// Gets the player phone information.
         /// </summary>
         /// <param name="str_UniversalPlayerID">The string universal player identifier.</param>
@@ -606,7 +653,8 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerInfo> getPlayerPhoneInfo(string str_UniversalPlayerID)
         {
             List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Phone_Get");
             if (str_UniversalPlayerID != "")
             {
@@ -636,7 +684,8 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerInfo> getPlayerTierInfo(string str_UniversalPlayerID)
         {
             List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Tier_Name_Get");
             if (str_UniversalPlayerID != "")
             {
@@ -679,7 +728,8 @@ namespace HA.HALo.WebApp.Business
 			if (!string.IsNullOrEmpty(str_LastName) && str_LastName.Contains("€"))
 				str_LastName = Regex.Replace(str_LastName, @"(€)", ",");
 			DataSet ds = new DataSet();
-			Database db = DatabaseFactory.CreateDatabase();
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 			DbCommand dbCommand = db.GetStoredProcCommand("PUMA_PlayerAlphaFind");
 			if (str_UniversalPlayerID != "")
 				db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, str_UniversalPlayerID);
@@ -729,7 +779,8 @@ namespace HA.HALo.WebApp.Business
 		public static DataSet GetProperty()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_For_Search");
             try
             {
@@ -754,7 +805,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetTierProgressInfo(long PlayerID, string user, long propertyId, string workstation, int? bucketViewId = null, bool ignoreRestriction = false)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierProgress_get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
@@ -787,7 +839,8 @@ namespace HA.HALo.WebApp.Business
         {
             var ds = new DataSet();
             int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
-            var db = (SqlDatabase)DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = (SqlDatabase)factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("EB.usp_BucketBalanceEarnedToday_sel");
             dbCommand.CommandTimeout = timeout;
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -810,12 +863,65 @@ namespace HA.HALo.WebApp.Business
 
         }
 
+        /// <summary>
+        /// Gets the dominant property.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns></returns>
+        public static DataSet GetDominantProperty(long PlayerID)
+        {
+            DataSet ds = new DataSet();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Dominant_Property_Get");
+
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
+            try
+            {
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetDominantProperty", "PlayerDAL", ex.Message);
+            }
+            return ds;
+        }
+
+        public static string GetCropPropByPropertyId(long propertyid)
+        {
+            string cropProp = string.Empty;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
+
+            if (propertyid != 0)
+            {
+                db.AddInParameter(dbCommand, "@propertyid", DbType.Int64, propertyid);
+            }
+
+            try
+            {
+                var ds = db.ExecuteDataSet(dbCommand);
+                if (ds != null)
+                {
+                    cropProp = Convert.ToString((ds.Tables[0].Rows[0]).ItemArray[5]);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("usp_UC_X_Property_GetByKey", "PlayerDAL", ex.Message);
+            }
+            return cropProp;
+
+        }
 
         public static List<PlayerBucketBalanceInfo> GetPlayerBucketBalances(long playerId, long propertyId, DateTime propertyDateTime, int tierBucketId, int promoBucketId, DataTable dtBucketViews, bool hasDapOverridePermission)
         {
             List<PlayerBucketBalanceInfo> lstPlayerBucketBalance = new List<PlayerBucketBalanceInfo>();
             int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
-            var db = (SqlDatabase)DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = (SqlDatabase)factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("EB.usp_PlayerBucketBalanceDashboard_sel");
             dbCommand.CommandTimeout = timeout;
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -851,12 +957,12 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 if (dataReader != null)
-                {               
+                {
                     while (dataReader.Read())
                     {
                         lstPlayerInfo.Add(new PlayerBucketBalanceInfo()
                         {
-                            BucketId = DataParser.GetSafeInt(dataReader, "BucketID", 0),
+                            BucketId = DataParser.GetSafeInt16(dataReader, "BucketID", 0),
                             BucketBalance = DataParser.GetSafeDecimal(dataReader, "BucketBalance", 0),
                             BucketAwardBalance = DataParser.GetSafeDecimal(dataReader, "BucketAwardBalance", 0),
                             BucketOfferBalance = DataParser.GetSafeDecimal(dataReader, "BucketOfferBalance", 0),
@@ -871,57 +977,6 @@ namespace HA.HALo.WebApp.Business
                 ErrorLoggerDAL.ErrorLog("ReadPlayerBalance", "PlayerDAL", ex.Message);
             }
             return lstPlayerInfo;
-        }
-
-        /// <summary>
-        /// Gets the dominant property.
-        /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <returns></returns>
-        public static DataSet GetDominantProperty(long PlayerID)
-        {
-            DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Dominant_Property_Get");
-
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
-            try
-            {
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetDominantProperty", "PlayerDAL", ex.Message);
-            }
-            return ds;
-        }
-
-        public static string GetCropPropByPropertyId(long propertyid)
-        {
-            string cropProp = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
-
-            if (propertyid != 0)
-            {
-                db.AddInParameter(dbCommand, "@propertyid", DbType.Int64, propertyid);
-            }
-
-            try
-            {
-                var ds = db.ExecuteDataSet(dbCommand);
-                if (ds != null)
-                {
-                    cropProp = Convert.ToString((ds.Tables[0].Rows[0]).ItemArray[5]);
-                }
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("usp_UC_X_Property_GetByKey", "PlayerDAL", ex.Message);
-            }
-            return cropProp;
-
         }
 
 
@@ -1017,7 +1072,8 @@ namespace HA.HALo.WebApp.Business
         public string ConvertToElevenDigitPlayerId(long defaultPropId, string uvPlayerId)
         {
             string universalId = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ConvertToElevenDigitPlayerID");
 
             db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, defaultPropId);
@@ -1099,33 +1155,30 @@ namespace HA.HALo.WebApp.Business
             return lstEmailTypeInfo;
         }
 
-        /// <summary>
-        /// Reads the phone type information.
-        /// </summary>
-        /// <param name="dataReader">The data reader.</param>
-        /// <returns></returns>
-        private static List<TypeInfo> ReadPhoneTypeInfo(IDataReader dataReader)
+        private  List<Ati.Buckets.Models.BO.TripConfiguration.Property> ReadPropertyData(IDataReader dataReader)
         {
-            List<TypeInfo> lstPhoneTypeInfo = new List<TypeInfo>();
+            List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstPropertyData = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
             try
             {
                 if (dataReader != null)
                 {
                     while (dataReader.Read())
                     {
-                        TypeInfo objTypeInfo = new TypeInfo();
-                        objTypeInfo.TypeID = DataParser.GetSafeLong(dataReader, "PhoneTypeID", 0);
-                        objTypeInfo.TypeName = DataParser.GetSafeString(dataReader, "PhoneType", string.Empty);
-                        objTypeInfo.TypeDesc = DataParser.GetSafeString(dataReader, "PhoneTypeDesc", string.Empty);
-                        lstPhoneTypeInfo.Add(objTypeInfo);
+                        var objPropertyData = new Ati.Buckets.Models.BO.TripConfiguration.Property
+                        {
+                            PropertyName = DataParser.GetSafeString(dataReader, "PropertyName", string.Empty),
+                            PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0)
+                        };
+
+                        lstPropertyData.Add(objPropertyData);
                     }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ReadPhoneTypeInfo", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ReadPropertyData", "PlayerDAL", ex.Message);
             }
-            return lstPhoneTypeInfo;
+            return lstPropertyData;
         }
 
         /// <summary>
@@ -1228,7 +1281,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetAddressType(long ln_PlayerId)
         {
             DataSet dsAddress = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_AddressType_Get");
             if (ln_PlayerId != 0)
             {
@@ -1246,103 +1300,6 @@ namespace HA.HALo.WebApp.Business
         }
 
         /// <summary>
-        /// Gets the tier by ket.
-        /// </summary>
-        /// <param name="ln_TierId">The ln tier identifier.</param>
-        /// <returns></returns>
-        public static DataSet GetTierByKet(long ln_TierId)
-        {
-            DataSet dsTierDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Tier_GetByKey");
-            if (ln_TierId != 0)
-            {
-                db.AddInParameter(dbCommand, "@TierID", DbType.Int64, ln_TierId);
-            }
-            try
-            {
-                dsTierDetails = db.ExecuteDataSet(dbCommand);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetTierByKet", "PlayerDAL", ex.Message);
-            }
-            return dsTierDetails;
-        }
-
-        /// <summary>
-        /// Gets the exp date for card print.
-        /// </summary>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <param name="Playerid">The playerid.</param>
-        /// <param name="TierId">The tier identifier.</param>
-        /// <returns></returns>
-        public static DataSet GetExpDateForCardPrint(long propertyId, long Playerid, long TierId)
-        {
-            DataSet dsTierDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Tier_getExpDateForCardPrint");
-            if (propertyId != 0)
-            {
-                db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyId);
-            }
-            if (TierId != 0)
-            {
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, Playerid);
-            }
-            if (TierId != 0)
-            {
-                db.AddInParameter(dbCommand, "@TierID", DbType.Int64, TierId);
-            }
-            try
-            {
-                dsTierDetails = db.ExecuteDataSet(dbCommand);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("getExpDateForCardPrint", "PlayerDAL", ex.Message);
-            }
-            return dsTierDetails;
-        }
-
-        /// <summary>
-        /// Gets all email information.
-        /// </summary>
-        /// <param name="str_UniversalPlayerID">The string universal player identifier.</param>
-        /// <param name="lnEmailMasterTypeId">The ln email master type identifier.</param>
-        /// <returns></returns>
-        public static List<PlayerInfo> GetAllEmailInfo(string str_UniversalPlayerID, long lnEmailMasterTypeId)
-        {
-            List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_GetEmailByUnivPlayer_ID");
-            if (str_UniversalPlayerID != "")
-            {
-                db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, str_UniversalPlayerID);
-            }
-            if (lnEmailMasterTypeId != 0)
-            {
-                db.AddInParameter(dbCommand, "@EmailMasterTypeId", DbType.Int64, lnEmailMasterTypeId);
-            }
-
-            try
-            {
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    lstObjPlayerInfo = ReadPlayerEmailInfo(dataReader);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetAllEmailInfo", "PlayerDAL", ex.Message);
-            }
-
-            return lstObjPlayerInfo;
-        }
-
-        /// <summary>
         /// Enrolls the player property.
         /// </summary>
         /// <param name="UvplayerID">The uvplayer identifier.</param>
@@ -1352,7 +1309,8 @@ namespace HA.HALo.WebApp.Business
         public int EnrollPlayerProperty(string UvplayerID, int PropertyID, string user)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ForceEnrollPlayer");
             db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, UvplayerID);
             db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int32, PropertyID);
@@ -1375,7 +1333,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetNonAdjustPlayerTier(long playerID)
         {
             DataSet dssProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_NotPlayed_Tier_Universal_Player_ID_Get");
             try
             {
@@ -1402,7 +1361,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetPlayerHistory(long playerID)
         {
             DataSet dssProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerHist_Get");
             if (playerID != 0)
             {
@@ -1429,7 +1389,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetSyncPropertyPlayed(long playerID)
         {
             DataSet dsSysnc = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_Played_Properties_Universal_Player_ID_Get");
             if (playerID != 0)
             {
@@ -1458,7 +1419,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetSyncPropertyByPropertyIdList(string PropertyIdList)
         {
             DataSet dsSysnc = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_GetByPropIDList");
 
             if (!String.IsNullOrWhiteSpace(PropertyIdList))
@@ -1476,6 +1438,58 @@ namespace HA.HALo.WebApp.Business
 
             return dsSysnc;
         }
+
+        public List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        {
+            List<Ati.Buckets.Models.BO.TripConfiguration.Property> propertyList = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);            
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PropertyGroupsNonOverlappingProperties_sel");
+            db.AddInParameter(dbCommand, "InterfaceID", DbType.Int16, interfaceId);
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    propertyList = ReadPropertyData(dataReader);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetAvailablePropertiesForPropertyGroups", "PlayerDAL", ex.Message);
+            }
+
+            return propertyList;
+        }
+
+        public List<LoyaltyInterface> GetLoyaltyInterfaces()
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            List<LoyaltyInterface> lstLoyaltyInterface = new List<LoyaltyInterface>();           
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_Interfaces_sel");
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    if (dataReader != null)
+                    {
+                        while (dataReader.Read())
+                        {
+                            LoyaltyInterface loyaltyInterface = new LoyaltyInterface();
+                            loyaltyInterface.InterfaceId = DataParser.GetSafeInt16(dataReader, "InterfaceID", 0);
+                            loyaltyInterface.InterfaceName = DataParser.GetSafeString(dataReader, "InterfaceName", string.Empty);
+                            lstLoyaltyInterface.Add(loyaltyInterface);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetAvailablePropertiesForPropertyGroups", "PlayerDAL", ex.Message);
+            }
+
+            return lstLoyaltyInterface;
+        }
         /// <summary>
         /// Adjusts the tier.
         /// </summary>
@@ -1489,7 +1503,8 @@ namespace HA.HALo.WebApp.Business
         public long AdjustTier(String UvplayerID, decimal tierPoint, string strUserName, string propCode, string userId, string authorizerID = null)
         {
             long ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierCreditAdjust");
             db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, UvplayerID);
             db.AddInParameter(dbCommand, "@TierPoint", DbType.Decimal, tierPoint);
@@ -1523,7 +1538,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet SyncPlayer(string UvplayerID, string propertyList, long? sessionUserId)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerPropSync");
             db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, UvplayerID);
             db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.String, propertyList);
@@ -1560,7 +1576,8 @@ namespace HA.HALo.WebApp.Business
         public static int UserActionAuditInsert(string comment, string user, string entityName)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_UserActionAudit_insert");
             db.AddInParameter(dbCommand, "@AuditUserName", DbType.String, user);
             db.AddInParameter(dbCommand, "@EntityName", DbType.String, entityName);
@@ -1582,91 +1599,8 @@ namespace HA.HALo.WebApp.Business
             return ret;
 
         }
-
-        /// <summary>
-        /// Lookups the key value.
-        /// </summary>
-        /// <param name="sproc">The sproc.</param>
-        /// <param name="idname">The idname.</param>
-        /// <param name="keyname">The keyname.</param>
-        /// <param name="keyvalue">The keyvalue.</param>
-        /// <returns></returns>
-        public static long LookupKeyValue(string sproc, string idname, string keyname, string keyvalue)
-        {
-            long retValue = 0;
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand(sproc);
-            db.AddInParameter(dbCommand, keyname, DbType.String, keyvalue);
-            try
-            {
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    if (dataReader != null && dataReader.Read())
-                    {
-                        retValue = DataParser.GetSafeLong(dataReader, idname, 0);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("LookupKeyValue", "PlayerDAL", ex.Message);
-            }
-            return retValue;
-        }
-
-        /// <summary>
-        /// Gets the type of the email.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <returns></returns>
-        public static List<TypeInfo> getEmailType(long? playerId = null)
-        {
-            List<TypeInfo> lstObjEmailTypeInfo = new List<TypeInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_EmailType_Get");
-            if (playerId != null && playerId != 0)
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
-            try
-            {
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    lstObjEmailTypeInfo = ReadEmailTypeInfo(dataReader);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("getEmailType", "PlayerDAL", ex.Message);
-            }
-
-            return lstObjEmailTypeInfo;
-        }
-
-        /// <summary>
-        /// Gets the type of the phone.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <returns></returns>
-        public static List<TypeInfo> getPhoneType(long? playerId = null)
-        {
-            List<TypeInfo> lstObjPhoneTypeInfo = new List<TypeInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PhoneType_Get");
-            if (playerId != null && playerId != 0)
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
-            try
-            {
-                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
-                {
-                    lstObjPhoneTypeInfo = ReadPhoneTypeInfo(dataReader);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("getPhoneType", "PlayerDAL", ex.Message);
-            }
-
-            return lstObjPhoneTypeInfo;
-        }
+        
+        // TODO : below code will be removed 
         //Theowin
         /// <summary>
         /// Gets the pro play theo win.
@@ -1676,13 +1610,13 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetProPlayTheoWin(long playerID, int tierBucketViewId, bool isTierPoint)
         {
             DataSet dsPro = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_ListPropPlay_TheoWin");
             if (playerID != 0)
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
                 db.AddInParameter(dbCommand, "@TierBucketViewID ", DbType.Int32, tierBucketViewId);
-                db.AddInParameter(dbCommand, "@DisplayChoice ", DbType.Boolean, isTierPoint);
             }
             try
             {
@@ -1704,7 +1638,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static string GetUniversalPlayerID(long PlayerID)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_GetByKey");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
             try
@@ -1731,7 +1666,8 @@ namespace HA.HALo.WebApp.Business
         public static bool GetPlayerHotel_IsCheckedIN(long playerID, string groupList)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetSqlStringCommand("SELECT dbo.fn_IsPlayerCheckedIn(" + playerID + "," + "'" + groupList.Replace("'","''") + "'" + ")");
             try
             {
@@ -1747,28 +1683,53 @@ namespace HA.HALo.WebApp.Business
         }
 
         /// <summary>
-        /// Gets the player hotel is logged in.
+        /// Gets the player wallet account.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
-        /// <param name="propertyID">The property identifier.</param>
         /// <returns></returns>
-        public bool GetPlayerHotel_IsLoggedIN(long playerID, long propertyID)
+        public static bool IsPlayerAccountWallet(long playerID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetSqlStringCommand("SELECT dbo.fn_IsPlayerLoggedIn(" + playerID + "," + propertyID + ")");
             try
             {
-                result = Convert.ToBoolean(db.ExecuteScalar(dbCommand));
+                if (playerID != 0)
+                {
+                    var playerFlags = GetPlayerFlagTypes(playerID);
+                    result = !playerFlags.IsNullOrEmpty() 
+                        && playerFlags.Any(x=> x.Equals(PlayerFlagType.Wallet.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
+                }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayerHotel_IsLoggedIN", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
 
             return result;
-
         }
+
+        /// <summary>
+        /// Gets the player PBTCash flag.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns></returns>
+        public static bool IsPlayerHavingPBTCash(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                if (playerID != 0)
+                {
+                    var playerFlags = GetPlayerFlagTypes(playerID);
+                    result = !playerFlags.IsNullOrEmpty()
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.ToString());
+            }
+            return result;
+        }        
 
         /// <summary>
         /// Gets the player hotel is advance booking available.
@@ -1779,7 +1740,8 @@ namespace HA.HALo.WebApp.Business
         public bool GetPlayerHotel_IsAdvanceBookingAvailable(long playerID, long propertyID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetSqlStringCommand(UPCOMING_TRIP_QUERY + playerID + COMMA + propertyID + CLOSING_BRACKET);
             try
             {
@@ -1802,7 +1764,8 @@ namespace HA.HALo.WebApp.Business
         public bool GetPlayerHotel_IsPlayerInHouse(long playerID, long propertyID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetSqlStringCommand("SELECT dbo.fn_IsPlayerInHouse(" + playerID + "," + propertyID + ")");
             try
             {
@@ -1824,7 +1787,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet PlayerBadProfileDetails(long playerID)
         {
             DataSet dsPlayerId = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_IncompleteProfile_Get");
             if (playerID != 0)
             {
@@ -1853,7 +1817,8 @@ namespace HA.HALo.WebApp.Business
         public bool HasScheduledTours(long playerID)
         {
             DataSet dsPlayerId = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(HAS_SCHEDULED_TOURS_PROCEDURE);
             if (playerID != 0)
             {
@@ -1881,7 +1846,8 @@ namespace HA.HALo.WebApp.Business
         public bool IsPlayerPinLocked(long playerID)
         {
             DataSet dsPlayerPin = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_PlayerPin_IsLocked");
             if (playerID != 0)
             {
@@ -1908,7 +1874,8 @@ namespace HA.HALo.WebApp.Business
         public bool PlayerDeceased(long playerID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_DECEASED_PROCEDURE);
             try
             {
@@ -1937,7 +1904,8 @@ namespace HA.HALo.WebApp.Business
         {
             bool result = false;
             var playerData = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_ARCHIVED_PROCEDURE);
             try
             {
@@ -1966,7 +1934,8 @@ namespace HA.HALo.WebApp.Business
         public bool IsTempPlayer(long playerID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(CHECK_TEMP_PLAYER_PROCEDURE);
             try
             {
@@ -1991,7 +1960,8 @@ namespace HA.HALo.WebApp.Business
         public bool PlayerDonotContact(long playerID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(DO_NOT_CONTACT_PROCEDURE);
             if (playerID != 0)
             {
@@ -2018,7 +1988,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetAdjustPlayerTierLookup(long playerID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_AdjustTierLookup");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             try
@@ -2038,7 +2009,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetTierReasonLookup()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_TierReason_Get");
             try
             {
@@ -2059,7 +2031,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetOverrideReasons(long? overrideTypeId)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_OverrideReason_Get");
             if (overrideTypeId == null)
             {
@@ -2089,7 +2062,8 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_VoidReason_GetAll");
                 ds = db.ExecuteDataSet(dbCommand);
             }
@@ -2107,7 +2081,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetTierLockTypeLookup()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_TierLockType_Get");
             try
             {
@@ -2136,7 +2111,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet AdjustPlayerTier(long playerID, long tierID, long reasonID, long locktypeID, DateTime? txtdate, string strUserName, long? sourcePropertyID, string userId, string authorizerID, string propCode = null)
         {
             DataSet ret = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TierManualAdjust_mrg");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, tierID);
@@ -2180,7 +2156,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetFirstTierGift(long playerID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_TierGift_GetFirst");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             try
@@ -2204,7 +2181,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetLinkReasonLookup()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_LinkedPlayerReason_Get");
             try
             {
@@ -2224,7 +2202,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetLinkedPlayer(long playerID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_GetByPlayerID");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             try
@@ -2245,7 +2224,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet LookupLinkedPlayer(string universalplayerID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_LookupPlayerID");
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalplayerID);
             try
@@ -2269,7 +2249,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet VerifyPlayerLinking(long playerID, long linkedplayerID, long PlayerLinkType)
         {
             DataSet ret = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_IsValid");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             db.AddInParameter(dbCommand, "@LinkedPlayerID", DbType.Int64, linkedplayerID);
@@ -2281,31 +2262,6 @@ namespace HA.HALo.WebApp.Business
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("VerifyPlayerLinking", "PlayerDAL", ex.Message);
-            }
-            return ret;
-        }
-        /// <summary>
-        /// Verifies the player linking enrollment.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="linkedplayerID">The linkedplayer identifier.</param>
-        /// <param name="PlayerLinkType">Type of the player link.</param>
-        /// <returns></returns>
-        public static DataSet VerifyPlayerLinkingEnrollment(long playerID, long linkedplayerID, long PlayerLinkType)
-        {
-            DataSet ret = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_IsValid_Enrollment");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
-            db.AddInParameter(dbCommand, "@LinkedPlayerID", DbType.Int64, linkedplayerID);
-            db.AddInParameter(dbCommand, "@PlayerLinkTypeId", DbType.Int64, PlayerLinkType);
-            try
-            {
-                ret = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("VerifyPlayerLinkingEnrollment", "PlayerDAL", ex.Message);
             }
             return ret;
         }
@@ -2325,7 +2281,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet UpdateLinkedPlayer(long playerId, long linkedplayerId, bool active, long playerLinkTypeId, string strUserName, long str_sourcePropertyID, string str_userId, string str_authorizerID)
         {
             DataSet ret = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -2371,7 +2328,8 @@ namespace HA.HALo.WebApp.Business
         {
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
               
                 using (TransactionScope scope = new TransactionScope())
                 {
@@ -2405,7 +2363,8 @@ namespace HA.HALo.WebApp.Business
         public static List<ChoiceCreditSpendHistory> GetPlayerChoiceCreditSpendHistory(long playerID)
         {
             List<ChoiceCreditSpendHistory> list = new List<ChoiceCreditSpendHistory>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_ChoiceCreditSpend");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             try
@@ -2432,764 +2391,6 @@ namespace HA.HALo.WebApp.Business
         }
         #endregion
 
-        #region Player Update
-
-        /// <summary>
-        /// Updates the player.
-        /// </summary>
-        /// <param name="playerInfo">The player information.</param>
-        /// <returns></returns>
-        public static long UpdatePlayer(PlayerInfo playerInfo)
-        {
-            long playerId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
-            db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerInfo.UniversalPlayerId);
-            db.AddInParameter(dbCommand, "@FirstName", DbType.String, playerInfo.FIRSTNAME);
-            db.AddInParameter(dbCommand, "@MiddleName", DbType.String, playerInfo.MIDDLENAME);
-            db.AddInParameter(dbCommand, "@LastName", DbType.String, playerInfo.LASTNAME);
-            db.AddInParameter(dbCommand, "@Suffix", DbType.String, playerInfo.Suffix);
-            db.AddInParameter(dbCommand, "@PreferredName", DbType.String, playerInfo.Preffered);
-            db.AddInParameter(dbCommand, "@FullName", DbType.String, playerInfo.DisplayName);
-            db.AddInParameter(dbCommand, "@PlayerVIP", DbType.Boolean, playerInfo.IsPlayerVIP);
-            db.AddInParameter(dbCommand, "@Hosted", DbType.Boolean, playerInfo.IsHosted);
-            db.AddInParameter(dbCommand, PARAM_CREATEDBY, DbType.String, playerInfo.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_CREATEDDATE, DbType.DateTime, playerInfo.CreatedDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, playerInfo.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, playerInfo.CreatedDate);
-            db.AddInParameter(dbCommand, "@HexValue", DbType.String, playerInfo.HexValue);
-            db.AddInParameter(dbCommand, "@BirthDate", DbType.DateTime, playerInfo.DATEOFBIRTH);
-            db.AddInParameter(dbCommand, "@TitleID", DbType.Int64, playerInfo.TitleId);
-            try
-            {
-                playerId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-
-                if (playerInfo.Addresses != null && playerInfo.Addresses.Count > 0)
-                {
-                    foreach (var address in playerInfo.Addresses)
-                    {
-                        address.PlayerId = playerId;
-                        UpdatePlayerAddress(address);
-                    }
-                }
-
-                if (playerInfo.Phones != null && playerInfo.Phones.Count > 0)
-                {
-                    foreach (var phone in playerInfo.Phones)
-                    {
-                        phone.PlayerId = playerId;
-                        UpdatePlayerPhone(phone);
-                    }
-                }
-
-                if (playerInfo.Emails != null && playerInfo.Emails.Count > 0)
-                {
-                    foreach (var email in playerInfo.Emails)
-                    {
-                        email.PlayerId = playerId;
-                        UpdatePlayerEmail(email);
-                    }
-                }
-
-                if (playerInfo.Identities != null && playerInfo.Identities.Count > 0)
-                {
-                    foreach (var identity in playerInfo.Identities)
-                    {
-                        identity.PlayerId = playerId;
-                        UpdatePlayerIdentification(identity);
-                    }
-                }
-
-                if (playerInfo.OptIns != null && playerInfo.OptIns.Count > 0)
-                {
-                    foreach (var optin in playerInfo.OptIns)
-                    {
-                        optin.PlayerId = playerId;
-                        UpdatePlayerOptIn(optin);
-                    }
-                }
-
-                if (playerInfo.Languages != null && playerInfo.Languages.Count > 0)
-                {
-                    foreach (var language in playerInfo.Languages)
-                    {
-                        language.PlayerId = playerId;
-                        UpdatePlayerLanguage(language);
-                    }
-                }
-
-                if (playerInfo.Signature != null)
-                {
-                    playerInfo.Signature.PlayerId = playerId;
-                    UpdatePlayerSignature(playerInfo.Signature);
-                }
-
-                if (playerInfo.Tier != null)
-                {
-                    playerInfo.Tier.PlayerId = playerId;
-                    UpdatePlayerTier(playerInfo.Tier);
-                }
-
-                if (playerInfo.Pin != null)
-                {
-                    playerInfo.Pin.PlayerId = playerId;
-                    UpdatePlayerPin(playerInfo.Pin);
-                }
-
-                if (playerInfo.IsDiscreet)
-                {
-                    UpdatePlayerDiscreet(playerInfo);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayer", "PlayerDAL", ex.Message);
-            }
-            return playerId;
-        }
-
-        /// <summary>
-        /// Updates the player address.
-        /// </summary>
-        /// <param name="address">The address.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerAddress(PlayerAddress address)
-        {
-            long addressId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Update");
-            db.AddInParameter(dbCommand, "@PlayerAddrID", DbType.Int64, address.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
-            db.AddInParameter(dbCommand, "@Address1", DbType.String, address.Address1);
-            db.AddInParameter(dbCommand, "@Address2", DbType.String, address.Address2);
-            db.AddInParameter(dbCommand, "@Address3", DbType.String, address.Address3);
-            db.AddInParameter(dbCommand, "@City", DbType.String, address.City);
-            db.AddInParameter(dbCommand, "@StateCodeID", DbType.Int64, address.StateCodeID);
-            db.AddInParameter(dbCommand, "@ZipCode", DbType.String, address.ZipCode);
-            db.AddInParameter(dbCommand, "@ZipPlusFour", DbType.String, address.ZipPlusFour);
-            db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, address.AddressTypeID);
-            if (address.CountryCodeID > 0)
-                db.AddInParameter(dbCommand, "@CountryCodeID", DbType.Int64, address.CountryCodeID);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, address.Primary);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, address.Active);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, address.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, address.CreatedDate);
-            db.AddInParameter(dbCommand, "@MunicipalityID", DbType.String, address.MunicipalityId);
-            db.AddInParameter(dbCommand, "@CityID", DbType.Int64, address.CityId);
-            db.AddInParameter(dbCommand, "@BarnagayID", DbType.Int64, address.BarnagayId);
-            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, address.sourcePropertyID);
-            db.AddInParameter(dbCommand, "@userId", DbType.String, address.userId);
-            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
-            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-            try
-            {
-                addressId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerAddress", "PlayerDAL", ex.Message);
-            }
-            return addressId;
-        }
-
-        /// <summary>
-        /// Updates the player phone.
-        /// </summary>
-        /// <param name="phone">The phone.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerPhone(PlayerPhone phone)
-        {
-            long phoneId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Phone_Update");
-            db.AddInParameter(dbCommand, "@PlayerPhoneID", DbType.Int64, phone.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, phone.PlayerId);
-            db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, phone.PhoneNumber);
-            db.AddInParameter(dbCommand, "@PhoneTypeID", DbType.Int64, phone.PhoneTypeID);
-            db.AddInParameter(dbCommand, "@PhoneAreaCode", DbType.String, phone.PhoneAreaCode);
-            db.AddInParameter(dbCommand, "@PhoneCountry", DbType.String, phone.PhoneCountry);
-            db.AddInParameter(dbCommand, "@CallToPhone", DbType.Boolean, phone.CallToPhone);
-            db.AddInParameter(dbCommand, "@ExcludePhone", DbType.Boolean, phone.ExcludePhone);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, phone.Primary);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, phone.Active);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, phone.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, phone.CreatedDate);
-            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, phone.sourcePropertyID);
-            db.AddInParameter(dbCommand, "@userId", DbType.String, phone.userId);
-            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, phone.authorizerID);
-            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-            try
-            {
-                phoneId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerPhone", "PlayerDAL", ex.Message);
-            }
-            return phoneId;
-        }
-
-        /// <summary>
-        /// Updates the player email.
-        /// </summary>
-        /// <param name="email">The email.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerEmail(PlayerEmail email)
-        {
-            long emailId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Email_Update");
-            db.AddInParameter(dbCommand, "@PlayerEmailID", DbType.Int64, email.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, email.PlayerId);
-            db.AddInParameter(dbCommand, "@EmailAddress", DbType.String, email.EmailAddress);
-            db.AddInParameter(dbCommand, "@EmailTypeID", DbType.Int64, email.EmailTypeId);
-            db.AddInParameter(dbCommand, "@ExcludeEmail", DbType.Boolean, email.ExcludeEmail);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, email.Primary);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, email.Active);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, email.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, email.CreatedDate);
-            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, email.sourcePropertyID);
-            db.AddInParameter(dbCommand, "@userId", DbType.String, email.userId);
-            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, email.authorizerID);
-            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-            try
-            {
-                emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerEmail", "PlayerDAL", ex.Message);
-            }
-            return emailId;
-        }
-
-        /// <summary>
-        /// Updates the player identification.
-        /// </summary>
-        /// <param name="identity">The identity.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerIdentification(PlayerIdentification identity)
-        {
-            long identificationId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Update");
-            db.AddInParameter(dbCommand, "@PlayerIdentificationID", DbType.Int64, identity.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
-            db.AddInParameter(dbCommand, "@IDNumber", DbType.String, identity.IDNumber);
-            if (identity.ExpireDate != DateTime.MinValue)
-                db.AddInParameter(dbCommand, "@ExpireDate", DbType.DateTime, identity.ExpireDate);
-            db.AddInParameter(dbCommand, "@IdentificationTypeID", DbType.Int64, identity.IdentificationTypeId);
-            if (identity.Gender != "-1")
-                db.AddInParameter(dbCommand, "@Gender", DbType.String, identity.Gender);
-            if (identity.CountryCodeId > 0)
-                db.AddInParameter(dbCommand, "@CountryCodeID", DbType.Int64, identity.CountryCodeId);
-            if (identity.StateCodeId > 0)
-                db.AddInParameter(dbCommand, "@StateCodeID", DbType.Int64, identity.StateCodeId);
-            db.AddInParameter(dbCommand, "@IDVerify", DbType.Boolean, identity.IDVerify);
-            if (identity.IDVerifyDate != DateTime.MinValue)
-                db.AddInParameter(dbCommand, "@IDVerifyDate", DbType.DateTime, identity.IDVerifyDate);
-            if (identity.NationalityId > 0)
-                db.AddInParameter(dbCommand, "@NationalityID", DbType.Int64, identity.NationalityId);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, identity.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, identity.CreatedDate);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, identity.Primary);
-            try
-            {
-                identificationId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-                if (identity.IDImage != null)
-                {
-                    UpdatePlayerIDImage(identity);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerIdentification", "PlayerDAL", ex.Message);
-            }
-            return identificationId;
-        }
-
-        /// <summary>
-        /// Updates the player signature.
-        /// </summary>
-        /// <param name="signature">The signature.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerSignature(PlayerSignature signature)
-        {
-            long signId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Signature_Update");
-            db.AddInParameter(dbCommand, "@ID", DbType.Int64, signature.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, signature.PlayerId);
-            db.AddInParameter(dbCommand, "@Signature", DbType.Binary, signature.Signature);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, signature.Active);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, signature.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, signature.CreatedDate);
-            try
-            {
-                signId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerIdentification", "PlayerDAL", ex.Message);
-            }
-            return signId;
-        }
-
-        /// <summary>
-        /// Updates the player opt in.
-        /// </summary>
-        /// <param name="optIn">The opt in.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerOptIn(PlayerOptin optIn)
-        {
-            long optinId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Optin_Update");
-            db.AddInParameter(dbCommand, "@ID", DbType.Int64, optIn.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, optIn.PlayerId);
-            db.AddInParameter(dbCommand, "@OptinTypeId", DbType.Int64, optIn.OptinTypeId);
-            db.AddInParameter(dbCommand, "@MultipleOptinTypeId", DbType.AnsiString, optIn.MultipleOptinTypeId);
-            db.AddInParameter(dbCommand, PARAM_CREATEDBY, DbType.String, optIn.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_CREATEDDATE, DbType.DateTime, optIn.CreatedDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, optIn.UpdatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, optIn.UpdatedDate);
-            try
-            {
-                optinId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerOptIn", "PlayerDAL", ex.Message);
-            }
-            return optinId;
-        }
-
-        /// <summary>
-        /// Updates the player tier.
-        /// </summary>
-        /// <param name="tier">The tier.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerTier(PlayerTier tier)
-        {
-            long tierId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Tier_Update");
-            db.AddInParameter(dbCommand, "@PlayerTierID", DbType.Int64, tier.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, tier.PlayerId);
-            db.AddInParameter(dbCommand, "@TierID", DbType.Int64, tier.TierID);
-            db.AddInParameter(dbCommand, "@EarnedDate", DbType.DateTime, tier.EarnedDate);
-            db.AddInParameter(dbCommand, "@ExpirationDate", DbType.DateTime, tier.ExpirationDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, tier.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, tier.CreatedDate);
-            try
-            {
-                tierId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerTier", "PlayerDAL", ex.Message);
-            }
-            return tierId;
-        }
-
-        /// <summary>
-        /// Updates the player pin.
-        /// </summary>
-        /// <param name="pin">The pin.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerPin(EnrollPlayerPin pin)
-        {
-            long pinId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerPin_Update");
-            db.AddInParameter(dbCommand, "@PlayerPINID", DbType.Int64, pin.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, pin.PlayerId);
-            db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, pin.PropertyID);
-            db.AddInParameter(dbCommand, "@PlayerPin", DbType.String, pin.PlayerPIN);
-            db.AddInParameter(dbCommand, "@PinActive", DbType.Boolean, pin.PINActive);
-            db.AddInParameter(dbCommand, "@TransDateTime", DbType.DateTime, pin.TransDateTime);
-            db.AddInParameter(dbCommand, "@TransStation", DbType.String, pin.TransStation);
-            db.AddInParameter(dbCommand, "@TransEmployee", DbType.String, pin.TransEmployee);
-            db.AddInParameter(dbCommand, "@GamingDateTime", DbType.DateTime, pin.GamingDateTime);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, pin.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, pin.CreatedDate);
-            try
-            {
-                pinId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerPin", "PlayerDAL", ex.Message);
-            }
-            return pinId;
-        }
-
-        /// <summary>
-        /// Updates the player discreet.
-        /// </summary>
-        /// <param name="playerInfo">The player information.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerDiscreet(PlayerInfo playerInfo)
-        {
-            long discId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Discreet_Update");
-            db.AddInParameter(dbCommand, "@ID", DbType.Int64, playerInfo.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
-            db.AddInParameter(dbCommand, "@IsAdded", DbType.Boolean, playerInfo.IsDiscreet);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, playerInfo.CreatedBy);
-            try
-            {
-                discId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerDiscreet", "PlayerDAL", ex.Message);
-            }
-            return discId;
-        }
-
-        /// <summary>
-        /// Updates the player language.
-        /// </summary>
-        /// <param name="language">The language.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerLanguage(PlayerLanguage language)
-        {
-            long languageId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Language_InsUpd");
-            db.AddInParameter(dbCommand, "@MultipleLanguageId", DbType.String, language.MultipleLanguageId);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, language.PlayerId);
-            db.AddInParameter(dbCommand, "@LanguageID", DbType.Int64, language.LanguageId);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, language.Active);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, language.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, language.CreatedDate);
-            try
-            {
-                languageId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerLanguage", "PlayerDAL", ex.Message);
-            }
-            return languageId;
-        }
-
-        /// <summary>
-        /// Updates the player physical desc.
-        /// </summary>
-        /// <param name="playerPhysicalDesc">The player physical desc.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerPhysicalDesc(PlayerPhysicalDesc playerPhysicalDesc)
-        {
-            long playerPhysicalId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PhysicalDesc_Update");
-            db.AddInParameter(dbCommand, "@PlayerPhysicalDescID", DbType.Int64, playerPhysicalDesc.ID);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerPhysicalDesc.PlayerID);
-            db.AddInParameter(dbCommand, "@GenderType", DbType.String, playerPhysicalDesc.GenderType);
-            db.AddInParameter(dbCommand, "@PlayerHeight", DbType.String, playerPhysicalDesc.PlayerHeight);
-            db.AddInParameter(dbCommand, "@PlayerWeight", DbType.String, playerPhysicalDesc.PlayerWeight);
-            db.AddInParameter(dbCommand, "@PlayerHairColor", DbType.String, playerPhysicalDesc.PlayerHairColor);
-            db.AddInParameter(dbCommand, "@PlayerEyeColor", DbType.String, playerPhysicalDesc.PlayerEyeColor);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, playerPhysicalDesc.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, playerPhysicalDesc.CreatedDate);
-            try
-            {
-                playerPhysicalId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerPhysicalDesc", "PlayerDAL", ex.Message);
-            }
-
-            return playerPhysicalId;
-        }
-        #endregion Player Update
-
-        /// <summary>
-        /// Gets the player complete detail.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <returns></returns>
-        public static DataSet GetPlayerCompleteDetail(long playerId)
-        {
-            DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_GetPlayerDetailsByID");
-            if (playerId != 0)
-            {
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
-            }
-            try
-            {
-                ds = db.ExecuteDataSet(dbCommand);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetPlayerCompleteDetail", "PlayerDAL", ex.Message);
-            }
-            return ds;
-        }
-
-        #region Insert Operation
-        /// <summary>
-        /// Inserts the player address.
-        /// </summary>
-        /// <param name="address">The address.</param>
-        /// <returns></returns>
-        public static long InsertPlayerAddress(PlayerAddress address)
-        {
-            long addressId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Insert");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
-            db.AddInParameter(dbCommand, "@Address1", DbType.String, address.Address1);
-            db.AddInParameter(dbCommand, "@Address2", DbType.String, address.Address2);
-            db.AddInParameter(dbCommand, "@Address3", DbType.String, address.Address3);
-            db.AddInParameter(dbCommand, "@City", DbType.String, address.City);
-            db.AddInParameter(dbCommand, "@StateCodeID", DbType.Int64, address.StateCodeID);
-            db.AddInParameter(dbCommand, "@ZipCode", DbType.String, address.ZipCode);
-            db.AddInParameter(dbCommand, "@ZipPlusFour", DbType.String, address.ZipPlusFour);
-            db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, address.AddressTypeID);
-            if (address.CountryCodeID > 0)
-                db.AddInParameter(dbCommand, "@CountryCodeID", DbType.Int64, address.CountryCodeID);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, address.Primary);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, address.Active);
-            db.AddInParameter(dbCommand, PARAM_CREATEDBY, DbType.String, address.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_CREATEDDATE, DbType.DateTime, address.CreatedDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, address.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, address.CreatedDate);
-            db.AddInParameter(dbCommand, "@MunicipalityID", DbType.String, address.MunicipalityId);
-            db.AddInParameter(dbCommand, "@CityID", DbType.Int64, address.CityId);
-            db.AddInParameter(dbCommand, "@BarnagayID", DbType.Int64, address.BarnagayId);
-            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, address.sourcePropertyID);
-            db.AddInParameter(dbCommand, "@userId", DbType.String, address.userId);
-            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, address.authorizerID);
-            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-            try
-            {
-                addressId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("CreatePlayerAddress", "EnrollPlayerDAL", ex.Message);
-            }
-            return addressId;
-        }
-
-        /// <summary>
-        /// Inserts the player phone.
-        /// </summary>
-        /// <param name="phone">The phone.</param>
-        /// <returns></returns>
-        public static long InsertPlayerPhone(PlayerPhone phone)
-        {
-            long phoneId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Phone_Insert");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, phone.PlayerId);
-            db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, phone.PhoneNumber);
-            db.AddInParameter(dbCommand, "@PhoneTypeID", DbType.Int64, phone.PhoneTypeID);
-            if (phone.PhoneAreaCode != null)
-                db.AddInParameter(dbCommand, "@PhoneAreaCode", DbType.String, phone.PhoneAreaCode);
-            db.AddInParameter(dbCommand, "@PhoneCountry", DbType.String, phone.PhoneCountry);
-            db.AddInParameter(dbCommand, "@CallToPhone", DbType.Boolean, phone.CallToPhone);
-            db.AddInParameter(dbCommand, "@ExcludePhone", DbType.Boolean, phone.ExcludePhone);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, phone.Primary);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, phone.Active);
-            db.AddInParameter(dbCommand, PARAM_CREATEDBY, DbType.String, phone.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_CREATEDDATE, DbType.DateTime, phone.CreatedDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, phone.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, phone.CreatedDate);
-            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, phone.sourcePropertyID);
-            db.AddInParameter(dbCommand, "@userId", DbType.String, phone.userId);
-            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, phone.authorizerID);
-            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-            try
-            {
-                phoneId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("CreatePlayerPhone", "EnrollPlayerDAL", ex.Message);
-            }
-            return phoneId;
-        }
-
-        /// <summary>
-        /// Inserts the player email.
-        /// </summary>
-        /// <param name="email">The email.</param>
-        /// <returns></returns>
-        public static long InsertPlayerEmail(PlayerEmail email)
-        {
-            long emailId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Email_Insert");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, email.PlayerId);
-            db.AddInParameter(dbCommand, "@EmailAddress", DbType.String, email.EmailAddress);
-            db.AddInParameter(dbCommand, "@EmailTypeID", DbType.Int64, email.EmailTypeId);
-            db.AddInParameter(dbCommand, "@ExcludeEmail", DbType.Boolean, email.ExcludeEmail);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, email.Primary);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, email.Active);
-            db.AddInParameter(dbCommand, PARAM_CREATEDBY, DbType.String, email.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_CREATEDDATE, DbType.DateTime, email.CreatedDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, email.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, email.CreatedDate);
-            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, email.sourcePropertyID);
-            db.AddInParameter(dbCommand, "@userId", DbType.String, email.userId);
-            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, email.authorizerID);
-            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
-            try
-            {
-                emailId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("CreatePlayerEmail", "EnrollPlayerDAL", ex.Message);
-            }
-            return emailId;
-        }
-
-        /// <summary>
-        /// Inserts the player identification.
-        /// </summary>
-        /// <param name="identity">The identity.</param>
-        /// <returns></returns>
-        public static long InsertPlayerIdentification(PlayerIdentification identity)
-        {
-            long identificationId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Insert");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
-            db.AddInParameter(dbCommand, "@IDNumber", DbType.String, identity.IDNumber);
-            if (identity.ExpireDate != DateTime.MinValue)
-                db.AddInParameter(dbCommand, "@ExpireDate", DbType.DateTime, identity.ExpireDate);
-            if (identity.Gender != "-1")
-                db.AddInParameter(dbCommand, "@Gender", DbType.String, identity.Gender);
-            db.AddInParameter(dbCommand, "@IdentificationTypeID", DbType.Int64, identity.IdentificationTypeId);
-            if (identity.CountryCodeId > 0)
-                db.AddInParameter(dbCommand, "@CountryCodeID", DbType.Int64, identity.CountryCodeId);
-            if (identity.StateCodeId > 0)
-                db.AddInParameter(dbCommand, "@StateCodeID", DbType.Int64, identity.StateCodeId);
-            db.AddInParameter(dbCommand, "@IDVerify", DbType.Boolean, identity.IDVerify);
-            if (identity.IDVerifyDate != DateTime.MinValue)
-                db.AddInParameter(dbCommand, "@IDVerifyDate", DbType.DateTime, identity.IDVerifyDate);
-            if (identity.NationalityId > 0)
-                db.AddInParameter(dbCommand, "@NationalityID", DbType.Int64, identity.NationalityId);
-            db.AddInParameter(dbCommand, PARAM_CREATEDBY, DbType.String, identity.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_CREATEDDATE, DbType.DateTime, identity.CreatedDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, identity.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, identity.CreatedDate);
-            db.AddInParameter(dbCommand, "@Primary", DbType.Boolean, identity.Primary);
-            try
-            {
-                identificationId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-                if (identity.IDImage != null)
-                {
-                    identity.ID = identificationId;
-                    UpdatePlayerIDImage(identity);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("CreatePlayerIdentification", "PlayerDAL", ex.Message);
-            }
-            return identificationId;
-        }
-
-        /// <summary>
-        /// Updates the player identifier image.
-        /// </summary>
-        /// <param name="identity">The identity.</param>
-        /// <returns></returns>
-        public static long UpdatePlayerIDImage(PlayerIdentification identity)
-        {
-            long signId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_IDImages_Update");
-            db.AddInParameter(dbCommand, "@PlayerIdentificationID", DbType.Int64, identity.ID);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, identity.UpdatedBy);
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
-            db.AddInParameter(dbCommand, "@IDImage", DbType.Binary, identity.IDImage);
-            try
-            {
-                signId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerIDImage", "PlayerDAL", ex.Message);
-            }
-            return signId;
-        }
-
-
-        /// <summary>
-        /// Inserts the player signature.
-        /// </summary>
-        /// <param name="signature">The signature.</param>
-        /// <returns></returns>
-        public static long InsertPlayerSignature(PlayerSignature signature)
-        {
-            long signId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Signature_Insert");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, signature.PlayerId);
-            db.AddInParameter(dbCommand, "@Signature", DbType.Binary, signature.Signature);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, signature.Active);
-            db.AddInParameter(dbCommand, PARAM_CREATEDBY, DbType.String, signature.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_CREATEDDATE, DbType.DateTime, signature.CreatedDate);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, signature.CreatedBy);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDDATE, DbType.DateTime, signature.CreatedDate);
-            try
-            {
-                signId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("CreatePlayerIdentification", "EnrollPlayerDAL", ex.Message);
-            }
-            return signId;
-        }
-
-
-
-        /// <summary>
-        /// Inserts the player discreet.
-        /// </summary>
-        /// <param name="playerInfo">The player information.</param>
-        /// <returns></returns>
-        public static long InsertPlayerDiscreet(PlayerInfo playerInfo)
-        {
-            long discId = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Discreet_Insert");
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
-            db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, playerInfo.CreatedBy);
-            db.AddInParameter(dbCommand, "@DateAdded", DbType.DateTime, playerInfo.CreatedDate);
-            try
-            {
-                discId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("CreatePlayerDiscreet", "EnrollPlayerDAL", ex.Message);
-            }
-            return discId;
-        }
-
-        #endregion
-
         #region GetIdentificationDetails
         /// <summary>
         /// Gets the indentification validation check.
@@ -3199,7 +2400,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetIndentificationValidationCheck(long playerId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_IDENTIFICATION_CHECKEXPIRE");
@@ -3223,7 +2425,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetTempPlayerDetails(long playerId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CheckTempPlayer");
@@ -3249,7 +2452,8 @@ namespace HA.HALo.WebApp.Business
         {
             bool result = false;
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Address_TempAddress_Flag");
@@ -3281,7 +2485,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsReservationDetail = new DataSet();
             DataTable dt = null;
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Get_UtFlagDetails");
             if (playerId != 0)
             {
@@ -3301,34 +2506,7 @@ namespace HA.HALo.WebApp.Business
                 ErrorLoggerDAL.ErrorLog("GetPlayerFlagUtDetails", "PlayerDAL", ex.Message);
             }
             return dt;
-        }
-        /// <summary>
-        /// Gets the player flag ld details.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns></returns>
-        public DataSet GetPlayerFlagLDDetails(long playerId, long PropertyID)
-        {
-            DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLodgingStatus");
-            if (playerId != 0)
-            {
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, PropertyID);
-            }
-            try
-            {
-                ds = db.ExecuteDataSet(dbCommand);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetPlayerFlagLDDetails", "PlayerDAL", ex.Message);
-            }
-            return ds;
-        }
+        }        
 
         /// <summary>
         /// Gets the ParticipantTypes , whether the given player is either an earner or redeemer or both.
@@ -3343,7 +2521,8 @@ namespace HA.HALo.WebApp.Business
             CorporateRewardInfo RewardDetails = new CorporateRewardInfo();
             RewardDetails.AssociatedPlayers = new List<PlayerInfo>();
             Dictionary<string, bool> flagDetails = new Dictionary<string, bool>() { { "Earner", false }, { "Redeemer", false } };
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CheckRewardParticipantType");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
@@ -3392,7 +2571,8 @@ namespace HA.HALo.WebApp.Business
             {
                 long tierId = 0;
                 DataSet ds = new DataSet();
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_PL_Tier_GetFirst");
                 db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, lnPlayerID);
 
@@ -3437,7 +2617,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetTier(long tierId)
         {
             DataSet ds = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_X_Tier_GetAllByFilter");
             db.AddInParameter(Dbcmd, "TierID", DbType.Int64, tierId);
             try
@@ -3460,7 +2641,8 @@ namespace HA.HALo.WebApp.Business
         {
             string Result = string.Empty;
             DataSet ds = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand Dbcmd = db.GetStoredProcCommand("dbo.USP_UC_X_Config_Get");
             db.AddInParameter(Dbcmd, "@ConfigCode", DbType.String, configCode);
             try
@@ -3482,7 +2664,8 @@ namespace HA.HALo.WebApp.Business
         public static long InsertCardTrackData(string TrackData, long playerID, string userId)
         {
             long result = 0;
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand Dbcmd = db.GetStoredProcCommand("dbo.USP_UC_PL_ExternalID_CardTrackIns");
             db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, playerID);
             db.AddInParameter(Dbcmd, "TrackData", DbType.String, TrackData);
@@ -3501,7 +2684,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet CheckDuplicateEncoreId(long playerId, string enrollcoreId, string CardString)
         {
             DataSet ds = null;
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand Dbcmd = db.GetStoredProcCommand("dbo.USP_UC_PL_CheckDuplicateEncoreID");
             db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, playerId);
             db.AddInParameter(Dbcmd, "EncoreID", DbType.String, enrollcoreId);
@@ -3521,7 +2705,8 @@ namespace HA.HALo.WebApp.Business
         {
             string Result = string.Empty;
             DataSet ds = null;
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand Dbcmd = db.GetStoredProcCommand("dbo.USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreID");
             db.AddInParameter(Dbcmd, "@ExternalID", DbType.String, EncoreID);
             try
@@ -3551,7 +2736,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYATIOUTBOUND);
         }
@@ -3568,7 +2753,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYBALLYOUTBOUND);
         }
@@ -3585,10 +2770,11 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
         {
-            Database database = DatabaseFactory.CreateDatabase(XCCnnString);
-            long num = 0;
+            DataSet ds = null;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database database = factory.Create(XCCnnString);
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -3601,16 +2787,14 @@ namespace HA.HALo.WebApp.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                 ds = database.ExecuteDataSet(dbCommand);             
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(OUTBOUNDADDDAPMESSAGE, this.GetType().Name, ex.Message);
                 throw;
             }
-            return num;
+            return ds;
         }
 
         /// <summary>
@@ -3622,7 +2806,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEATIOUTBOUND);
         }
@@ -3636,7 +2820,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEBALLYOUTBOUND);
         }
@@ -3651,10 +2835,11 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
         {
-            Database database = DatabaseFactory.CreateDatabase(XCCnnString);
-            long num = 0;
+            DataSet ds = null;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database database = factory.Create(XCCnnString);
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -3665,16 +2850,14 @@ namespace HA.HALo.WebApp.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                ds = database.ExecuteDataSet(dbCommand);               
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(OUTBOUNDREMOVEDAPMESSAGE, this.GetType().Name, ex.Message);
                 throw;
             }
-            return num;
+            return ds;
         }
 
         /// <summary>
@@ -3687,7 +2870,8 @@ namespace HA.HALo.WebApp.Business
         public List<long> GetOtherPlayerProperties(long? PropertyID = null, long? PlayerID = null, string SysSupportedName = null)
         {
             List<long> propertyList = new List<long>();
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand(PROC_GETOTHERPLAYERPROPERTIES);
             db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, PlayerID);
             db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, PropertyID);
@@ -3713,7 +2897,8 @@ namespace HA.HALo.WebApp.Business
         internal static string ConvertFromNineDigitPlayerID(string uvPlayerId)
         {
             string universalId = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ConvertFromNineDigitPlayerID");
 
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, uvPlayerId);
@@ -3733,7 +2918,8 @@ namespace HA.HALo.WebApp.Business
         public KioskUrl GetKioskUrl(string userName, string domainName)
         {
             KioskUrl kioskUrl = new KioskUrl();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbcommand = db.GetStoredProcCommand("OLKG.usp_UC_X_LookupURLs_Sel");
 
             db.AddInParameter(dbcommand, "@UserName", DbType.String, userName);

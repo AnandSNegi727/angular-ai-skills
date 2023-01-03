@@ -16,15 +16,15 @@ using BUSINESS.Utility;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
-using HA.Lounge.Common;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.Doorman.Common;
 using Dal = BUSINESS.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ManageMultiplier : BasePage
 	{
@@ -1840,7 +1840,7 @@ namespace HA.HALo.WebApp
 			DateTime StartDate = new DateTime();
 			try
 			{
-				StartDate = Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
+				StartDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
 			}
 			catch
 			{
@@ -1851,7 +1851,7 @@ namespace HA.HALo.WebApp
 			DateTime EndDate = new DateTime();
 			try
 			{
-				EndDate = Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
+				EndDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
 			}
 			catch
 			{

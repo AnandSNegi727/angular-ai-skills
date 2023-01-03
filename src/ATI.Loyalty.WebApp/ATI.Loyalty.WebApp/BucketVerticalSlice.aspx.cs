@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
 using System.Linq;
 using Ati.Buckets.Models.BO.BucketStore;
 using System.Web;
 using System.Reflection;
 using System.Web.UI.WebControls;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BucketVerticalSlice : BasePage
     {

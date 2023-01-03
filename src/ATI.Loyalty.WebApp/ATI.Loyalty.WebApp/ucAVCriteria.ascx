@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucAVCriteria.ascx.cs" Inherits="HA.HALo.WebApp.ucAVCriteria" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucAVCriteria.ascx.cs" Inherits="ATI.Loyalty.WebApp.ucAVCriteria" %>
 <div style="padding-left:80px; padding-top:40px; padding-bottom:30px;">
 
 <asp:Label ID="lblAVCriteriaType" runat="server" Text="Criteria Type" CssClass="WEXFieldMiddle"></asp:Label>

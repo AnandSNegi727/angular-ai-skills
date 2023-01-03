@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.UserControls.Filters {
+namespace ATI.Loyalty.WebApp.UserControls.Filters {
     
     
     public partial class uc_Calender {

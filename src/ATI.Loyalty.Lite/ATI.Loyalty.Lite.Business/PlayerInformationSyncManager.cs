@@ -2,15 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System.Data.SqlClient;
 using System.Data;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Threading;
 using BUSINESS.SyncPlayer;
+using HALo.SideCar.Business;
+using System.Transactions;
 
-namespace HALo.SideCar.Business
+namespace ATI.Loyalty.Lite.Business
 {
     public class PlayerInformationSyncManager
     {
@@ -21,9 +23,10 @@ namespace HALo.SideCar.Business
 
             try
             {
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "Received Player Information Sync request for " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = "Received Player Information Sync request for " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
 
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PropPlay_Get");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalPlayerID);
 
@@ -39,7 +42,7 @@ namespace HALo.SideCar.Business
                     }
                     reader.Close();
                 }
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = String.Format( "Prop Played count: {0} for player {1}",data.Properties.Count, universalPlayerID), MethodName = "GetPlayerInformationSyncData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = String.Format( "Prop Played count: {0} for player {1}",data.Properties.Count, universalPlayerID), MethodName = "GetPlayerInformationSyncData" });
             }
             catch (Exception ex)
             {
@@ -50,35 +53,37 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PlayerInformationSyncManager.GetPlayerInformationSyncData";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
 
             return data;
         }
 
-        public static bool SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
+        public static DataSet SyncPlayer(string universalPlayerID, List<propertyIdDet> properties)
         {
+            DataSet dsForceUpdate = new DataSet();
             try
             {
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "Syching player " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
-
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = "Syching player " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
                 String propList = String.Empty;
-
                 if (properties.Count > 0)
                 {
                     foreach(var prop in properties)
                         propList += String.Format("{0},", prop.PropertyID);
                     propList = propList.Substring(0, propList.Length - 1);  // remove last comma
 
-                    Database db = DatabaseFactory.CreateDatabase();
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                     DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerPropSync");
                     db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, universalPlayerID);
                     db.AddInParameter(dbCommand, "@PropertyID", DbType.String, propList);
-
-                    db.ExecuteScalar(dbCommand);
+                    using (TransactionScope scope = new TransactionScope())
+                    {
+                        dsForceUpdate = db.ExecuteDataSet(dbCommand);
+                    }
+                        
                 }
-
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} synched to properties {1}", universalPlayerID, propList), MethodName = "GetPlayerInformationSyncData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} synched to properties {1}", universalPlayerID, propList), MethodName = "GetPlayerInformationSyncData" });
             }
             catch (Exception ex)
             {
@@ -88,11 +93,11 @@ namespace HALo.SideCar.Business
                 objErr.LogMessage = ex.Message;
                 objErr.LogType = "PlayerInformationSyncManager.SyncPlayer";
                 objErr.SourceType = "HALo.SideCar";
-
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
-            return true;
+            return dsForceUpdate;
         }
+
 
         public static void SyncPlayerAfterUpdate(long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged,long userId)
         {
@@ -104,7 +109,7 @@ namespace HALo.SideCar.Business
                     {
                         //Sending 0 propertyID so that it can send the request to own CMS as well
                         SyncPlayerData syncPlayer = new SyncPlayerData(playerId, universalPlayerId, "", transEmployee, 0, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged);
-                        syncPlayer.SyncPlayer(userId);
+                        syncPlayer.SyncPlayer(userId,universalPlayerId);
                     }
                     catch (Exception ex)
                     {
@@ -115,7 +120,7 @@ namespace HALo.SideCar.Business
                         objErr.LogType = "PlayerInformationSyncManager.SyncPlayerAfterUpdate";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
                 ).Start();
@@ -129,7 +134,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PlayerInformationSyncManager.SyncPlayerAfterUpdate";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
 
@@ -143,7 +148,7 @@ namespace HALo.SideCar.Business
                     {
                         //Sending 0 propertyID so that it can send the request to own CMS as well
                         SyncPlayerData syncPlayer = new SyncPlayerData(playerId, universalPlayerId, "", transEmployee, 0, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged);
-                        syncPlayer.SyncPlayerPin(PlayerPin, DefaultPropId,userId);
+                        syncPlayer.SyncPlayerPin(PlayerPin, DefaultPropId, userId, universalPlayerId);
                     }
                     catch (Exception ex)
                     {
@@ -154,7 +159,7 @@ namespace HALo.SideCar.Business
                         objErr.LogType = "PlayerInformationSyncManager.SyncPlayerPin";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
                 ).Start();
@@ -168,7 +173,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PlayerInformationSyncManager.SyncPlayerPin";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
 

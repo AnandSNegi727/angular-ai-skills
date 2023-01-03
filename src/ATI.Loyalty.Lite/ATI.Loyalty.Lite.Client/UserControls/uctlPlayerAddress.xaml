@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlPlayerAddress"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlPlayerAddress"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -6,7 +6,7 @@
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
              xmlns:igDP="http://infragistics.com/DataPresenter"
              xmlns:igEditors="http://infragistics.com/Editors"
-             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls" 
+             xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls" 
              mc:Ignorable="d" 
               Height="auto" d:DesignHeight="500"  d:DesignWidth="500" Width="500" Loaded="UctlPlayerAddress_OnLoaded" Unloaded="UctlPlayerAddress_OnUnloaded">
     <Grid>
@@ -21,7 +21,6 @@
                             <ColumnDefinition></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <Label x:Name="labelHeader" Grid.Row="0" Grid.Column="0" FontWeight="Bold" FontSize="15px" Content="Address" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                        <Label x:Name="lblHeaderMessage" Grid.Row="0" FontWeight="Bold" Foreground="#ff0000" Visibility="Collapsed"  FontSize="12px"  HorizontalAlignment="Left" Grid.ColumnSpan="2" Margin="121,3,0,-3" Grid.RowSpan="2" />
                     </Grid>
                 </StackPanel>
                 <StackPanel Name="stkpnl" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" Margin="0 0 0 0">
@@ -46,10 +45,10 @@
                             <ColumnDefinition Width="150"></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" Name="stkOptPreferred" Grid.Row="0" Grid.Column="1">
-                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" Content="Opt-In" ></CheckBox>
-                            <RadioButton Name="Preferred" Margin="10 5 5 0" HorizontalAlignment="Left" Checked="Preferred_Checked"  VerticalAlignment="Center" IsChecked="True" PreviewMouseDown="Preferred_PreviewMouseDown" GroupName="optionSet1" Content="Preferred" ></RadioButton>
+                            <CheckBox Name="chkOptin" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" Content="Opt-In" Click="ValidateBadStatusCheck"></CheckBox>
+                            <RadioButton Name="Preferred" Margin="10 5 5 0" HorizontalAlignment="Left" Checked="Preferred_Checked"  VerticalAlignment="Center" IsChecked="True" PreviewMouseDown="Preferred_PreviewMouseDown" GroupName="optionSet1" Content="Preferred" Click="ValidateBadStatusCheck"></RadioButton>
                             <RadioButton GroupName="optionSet1" x:Name="rbEmpty" Visibility="Collapsed" />
-                            <CheckBox Name="chkBad" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" Content="Bad" ></CheckBox>
+                            <CheckBox Name="chkBad" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" Content="Bad" Click="chkBad_Click"></CheckBox>
                         </StackPanel>
                         <Label x:Name="lblhidnvalue" Visibility="Hidden"></Label>
                         <Label x:Name="labelDelete" Grid.Row="0" Grid.Column="3" FontSize="10px" FontWeight="Bold" Height="22" Width="80" Content="Delete" Visibility="Collapsed" HorizontalAlignment="Left" MouseLeftButtonDown="labelDelete_MouseLeftButtonDown" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="Black" Foreground="White"  HorizontalContentAlignment="Center"  />
@@ -72,7 +71,7 @@
                             <TextBox Name="txtZip"  MaxLength="9" Height="25" Width="135" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" PreviewTextInput="AlphaNumericOnly"></TextBox>
                             <TextBox Name="txtZipPlusFour" MaxLength="4" Width="85" Height="25" HorizontalAlignment="Left" VerticalAlignment="Bottom" PreviewTextInput="AlphaNumericOnly"></TextBox>
                         </StackPanel>                        
-                        <CheckBox Name="chkTempAddress" Grid.Row="9" Grid.Column="1" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="This is a temporary address " ></CheckBox>
+                        <CheckBox Name="chkTempAddress" Grid.Row="9" Grid.Column="1" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="This is a seasonal address " ></CheckBox>
                         <StackPanel Orientation="Horizontal" Name="stkTempAdd" Grid.Row="10" Grid.Column="1">
                             <Label Name="labelDateFrom"  Content="From" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
                             <DatePicker x:Name="txtDOBDate"   Height="25" Width="80" Margin="5 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center"/>

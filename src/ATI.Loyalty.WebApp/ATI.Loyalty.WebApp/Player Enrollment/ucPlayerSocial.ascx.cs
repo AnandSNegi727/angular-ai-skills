@@ -1,19 +1,20 @@
 using System;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Text;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Linq;
 using System.Drawing;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.WebApp.App_Constants;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     #region ""      Player SocialClass           ""
     public partial class ucPlayerSocial : System.Web.UI.UserControl
@@ -23,6 +24,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlSocialType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox SocialAccount { get { return txtSocialAccount; } }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -53,7 +55,9 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.SOCIAL_TYPE] = ds;
                 BindDropDown(ddlSocialType, ds.Tables[0], "SocialTypeID", "SocialType");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 Visiblility();
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
@@ -65,8 +69,10 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultSocialNetoworkType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultSocialNetoworkType();
+                }
             }
             catch (Exception ex)
             {
@@ -168,34 +174,37 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     contact.OptIn = chkOptIn.Checked;
                     contact.Preferred = rbtPreferred.Checked;
                 }
-                if (!string.IsNullOrEmpty(hdnId.Value))
+                if(!string.IsNullOrEmpty(contact.AccountIdentifier) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    //contact.BadSocial = chkBad.Checked;
-                    contact.PlayerSocialID = Convert.ToInt64(hdnId.Value);
-                    contact.UpdatedBy = _objSessionInfo.LoginName;
-                    contact.UpdatedDate = DateTime.Now;
-                    result = EnrollmentDAL.UpdateSocial(contact);
+                    if (!string.IsNullOrEmpty(hdnId.Value))
+                    {
+                        //contact.BadSocial = chkBad.Checked;
+                        contact.PlayerSocialID = Convert.ToInt64(hdnId.Value);
+                        contact.UpdatedBy = _objSessionInfo.LoginName;
+                        contact.UpdatedDate = DateTime.Now;
+                        result = EnrollmentDAL.UpdateSocial(contact);
 
-                    if (rbtPreferred.Checked)
-                    {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.SocialId = result;
-                    }
-                }
-                else
-                {
-                    contact.CreatedBy = _objSessionInfo.LoginName;
-                    contact.CreatedDate = DateTime.Now;
-                    if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0)
-                    {
-                        result = EnrollmentDAL.InsertSocial(contact);
                         if (rbtPreferred.Checked)
                         {
                             var enroll = (EnrollNewPlayer)this.Page;
                             enroll.SocialId = result;
                         }
                     }
-                }
+                    else
+                    {
+                        contact.CreatedBy = _objSessionInfo.LoginName;
+                        contact.CreatedDate = DateTime.Now;
+                        if (Convert.ToInt64(ddlSocialType.SelectedValue) > 0)
+                        {
+                            result = EnrollmentDAL.InsertSocial(contact);
+                            if (rbtPreferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.SocialId = result;
+                            }
+                        }
+                    }
+                }           
             }
             catch (Exception ex)
             {
@@ -245,13 +254,10 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         ddlSocialType.CssClass = ddlSocialType.CssClass.Replace("ValidationError", "");
                     }
 
-                    if (!(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4"))
+                    if (!ddlStatus.SelectedValue.IsIn("4") && FormValidator.IsRequired(txtSocialAccount, lbl, "Social Account"))
                     {
-                        if (FormValidator.IsRequired(txtSocialAccount, lbl, "Social Account"))
-                        {
-                            sb.Append(string.Format("{0}", ",Social Account"));
-                            txtSocialAccount.CssClass += " ValidationError";
-                        }
+                        sb.Append(string.Format("{0}", ",Social Account"));
+                        txtSocialAccount.CssClass += " ValidationError";
                     }
                     if (FormValidator.IsRequired(txtSocialAccount, lbl, "Account") && !string.IsNullOrEmpty(txtSocialAccount.Text))
                     {
@@ -278,25 +284,32 @@ namespace HA.HALo.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             ddlSocialType.CssClass = ddlSocialType.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtSocialAccount.Text))
-                    {
-                        if (ddlSocialType.SelectedIndex > 0)
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "Social Status"))
                         {
-
-                            if (FormValidator.IsRequired(txtSocialAccount, lbl, "Account"))
-                            {
-                                sb.Append(string.Format("{0}", ",Social Account"));
-                                txtSocialAccount.CssClass += " ValidationError";
-                            }
-
-
+                            sb.Append(string.Format("{0}", ",Social Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
                         }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
 
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtSocialAccount.CssClass += " ValidationError";
+                }
+
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtSocialAccount.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have Social account."));
+                    txtSocialAccount.CssClass += " ValidationError";
+                }
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -331,6 +344,14 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
+                btnDelete.Attributes.Add("enabled", "true");
+                if (Session["CrLtPermission"] != null
+                    && Session["IsCreditOrLimited"] != null
+                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                {
+                    btnDelete.Attributes.Add("disabled", "true");
+                }
             }
             catch (Exception ex)
             {
@@ -347,6 +368,24 @@ namespace HA.HALo.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerSocial", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    chkOptIn.Checked = false;
+                    Prefered.Checked = false;
+                    txtSocialAccount.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    Prefered.Checked = false;
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }

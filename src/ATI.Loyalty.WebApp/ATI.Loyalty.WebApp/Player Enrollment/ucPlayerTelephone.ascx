@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerTelephone.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment.ucPlayerTelephone" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerTelephone.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerTelephone" %>
 <script src="JS/jquery.min.js" type="text/javascript"></script>
 
 <div class="card">
@@ -26,12 +26,12 @@
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label ID="lblTelephoneNumber" CssClass="col-form-label" runat="server" Text="Telephone Number"></asp:Label>
-                    <asp:TextBox ID="txtTelephoneNumber"  runat="server" MaxLength="13" CssClass="form-control form-control-sm"></asp:TextBox>
+                    <asp:TextBox ID="txtTelephoneNumber"  runat="server" MaxLength="14" CssClass="form-control form-control-sm"></asp:TextBox>
                     <asp:Label ID="reqTelephoneNumber" Text="Required" runat="server" Visible="false" CssClass="error"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label ID="lblStatus" CssClass="col-form-label" runat="server" Text="Status"></asp:Label>
-                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlStatus"  runat="server" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                     <asp:Label ID="reqStatus" Text="Required" runat="server" Visible="false" CssClass="error"></asp:Label>
                 </div>
             </div>
@@ -40,7 +40,14 @@
 </div>
 
 <script type="text/javascript" data-tag='EnrollmentScript'>
-
+    $(document).ready(function () {
+        var phones = [{ "mask": "(###) ###-####" }];
+    $('#<%=txtTelephoneNumber.ClientID%>').inputmask({
+                mask: phones,
+                greedy: false,
+                definitions: { '#': { validator: "[0-9]", cardinality: 1 } }
+            });        
+    });
     var isChecked = true;
     $('#<%= rbtPreferred.ClientID %>').click(function () {
         $('#section').find('.divTelephone').find('input:radio').prop('checked', false);
@@ -48,20 +55,29 @@
         isChecked = true;
     });
 
-    // for Email Validation---------------------------------------------------------------------
+    // for telephone Validation---------------------------------------------------------------------
     $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
         var TelephoneText = $('#<%=txtTelephoneNumber.ClientID%>').val();
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
         if ($.trim(TelephoneText).length == 0) {
             return false;
         }
         if (validatePhone(TelephoneText)) {
-            $('#<%=ddlStatus.ClientID%>').val("1");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            if (selectedStatus == 2) {
+                $('#<%=ddlStatus.ClientID%>').val("2");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=ddlStatus.ClientID%>').val("5");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
+            else if (selectedStatus == 4) {
+                $('#<%=ddlStatus.ClientID%>').val("-1");
+                $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            }
             return true;
         }
         else {
-            $('#<%=ddlStatus.ClientID%>').val("2");
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
             return false;
         }
     });
@@ -90,24 +106,14 @@
 
     $('#<%=ddlStatus.ClientID %>').change(function () {
         var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
+        if (selectedStatus == 4) {
             $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
+            $('#<%=txtTelephoneNumber.ClientID%>').val("");
         }
-
-        if (selectedStatus == 2) {
-            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
-        }
-    });
-
-    $('#<%= chkOptIn.ClientID %>').click(function () {
-
-        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
-            $('#<%=ddlStatus.ClientID %>').val(3)
-        }
-
-        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
-            $('#<%=ddlStatus.ClientID %>').val(2);
+        else if (selectedStatus == 5) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+            $('#<%= rbtPreferred.ClientID %>').prop('checked', false);
         }
     });
 

@@ -6,12 +6,12 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlAddExclusionPopUp.xaml
@@ -44,8 +44,8 @@ namespace HALo.SideCar.Client.UserControls
             ExclusionId = ClientManager.ExclusionID;
             _exclusionPlanNameId = ClientManager.ExclusionPlanNameID;
             this.DataContext = new AddExclusionPopupVM(ExclusionId, _exclusionPlanNameId);
-        } 
-                
+        }
+
         private void AuthorizationBox_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             var vm = (AddExclusionPopupVM)this.DataContext;
@@ -84,13 +84,14 @@ namespace HALo.SideCar.Client.UserControls
                     CreatedPropertyID = ClientManager.PropertyID,
                     Source = GlobalConstants.OasisLoyaltyLiteApp,
                     Operation = ((char)DBAction.INSERT).ToString(),
-                    Authorizer = ClientManager.LogedInUser
+                    Authorizer = ClientManager.LogedInUser,
+                    Comment = vm.Comment
                 };
                 DateTime? endDate = null;
                 DateTime startDate;
                 DateTime parsedDate;
                 DateTime.TryParseExact(vm.SelectedStartDate, CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture, System.Globalization.DateTimeStyles.None, out startDate);
-                if(!string.IsNullOrEmpty(vm.SelectedEndDate))
+                if (!string.IsNullOrEmpty(vm.SelectedEndDate))
                 {
                     DateTime.TryParseExact(vm.SelectedEndDate, CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture, System.Globalization.DateTimeStyles.None, out parsedDate);
                     endDate = parsedDate;
@@ -102,11 +103,11 @@ namespace HALo.SideCar.Client.UserControls
                     plan.ReasonCodeId = Convert.ToInt64(AuthorizationBox.AuthReasonCodeComboBox.SelectedValue);
 
                 var planNameIds = string.Join(",", vm.ExclusionPlanNameViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => y.ItemId));
-                plan.ExclusionPlanNameIds = string.IsNullOrWhiteSpace(planNameIds) ? null : planNameIds;
+                plan.ExclusionPlanNameIds = string.IsNullOrWhiteSpace(planNameIds) ? "0" : planNameIds;
                 long output = clientManager.AssignExclusionToPatron(plan, Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), startDate, endDate);
                 AuthorizationBox.Visibility = Visibility.Hidden;
                 vm.ErrorText = string.Empty;
-                if((ErrorCodes)output == ErrorCodes.Error)
+                if ((ErrorCodes)output == ErrorCodes.Error)
                 {
                     vm.ErrorText = "Error Occurred while assigning the Configurable Exclusion Plan to Patron.";
                 }
@@ -115,7 +116,7 @@ namespace HALo.SideCar.Client.UserControls
                     vm.ErrorText = "Configurable Plan already assigned to Patron.";
                 }
 
-                if(string.IsNullOrEmpty(vm.ErrorText))
+                if (string.IsNullOrEmpty(vm.ErrorText))
                 {
                     UIHelper.ClearRestrictionCache();
                     App.getMessage(ClientManager.IsEditExclusion ? "UpdExc" : "AsgnExc");

@@ -1,10 +1,10 @@
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System.Data;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class PlayerArchivalStatusVM : ViewModelBase
     {
@@ -21,10 +21,16 @@ namespace HALo.SideCar.Client.ViewModel
             DataTable dtPlayerArchival = manager.GetArchivalLastActivity(playerId, defaultPropertyId);
             return dtPlayerArchival;
         }
-        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
             ClientManager manager = new ClientManager();
-            bool updateStatus = manager.SetPlayerArchive(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            DataSet dsPlayerMassUploadIns = manager.InsertIntoPlayerArchivingDetailsMassUpload(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            return dsPlayerMassUploadIns;
+        }
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null)
+        {
+            ClientManager manager = new ClientManager();
+            bool updateStatus = manager.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId,propertiesGamingDates);
             return updateStatus;
         }
         public UserLoginDataStore GetLoginDetails(string domain, string userName)

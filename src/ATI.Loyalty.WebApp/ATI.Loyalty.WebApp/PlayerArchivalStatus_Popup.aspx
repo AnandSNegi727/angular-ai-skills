@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayerArchivalStatus_Popup.aspx.cs" Inherits="HA.HALo.WebApp.PlayerArchivalStatus_Popup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayerArchivalStatus_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.PlayerArchivalStatus_Popup" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
@@ -30,26 +30,25 @@
 
         function RecoverDisplayStatus()
         {    
-            parent.changeModalTitle('lgCommonModalPopup1', '<%=Localize("titleName")%>');
-            document.getElementById('tbstatus').style.display = "none";
-            document.getElementById('dvPlayerArchival').style.display = "none"; 
-            document.getElementById('dvVerification').style.display = "block";                   
+            document.getElementById('dvPlayerArchival').style.display = "none";
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.hideModalPopup('lgCommonModalPopup1');
         }
 
         function DisplayStatus(VarMsg) {
            document.getElementById('tbstatus').style.display = "block";
             document.getElementById('dvPlayerArchival').style.display = "none"; 
-            document.getElementById('dvVerification').style.display = "none"; 
             var remainderTimer;
             clearTimeout(remainderTimer);           
-            var miliExpTime = 5 * 1000;              
-            document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;             
+            var miliExpTime = 5 * 1000;
+            document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;
             remainderTimer = setTimeout("Success()", miliExpTime);
             $('#archiveLoder').hide();
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
         }
 
         function Success() {
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero('<%=Session["str_UniversalPlayerID"].ToString() %>') + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
             parent.hideModalPopup('lgCommonModalPopup1');  
             
         }
@@ -60,10 +59,6 @@
         function ShowProgress() {
             var spinner = document.getElementById("pagespinner");
             spinner.style.display = "block";
-        }
-        function padZero(UID) {
-            UID = UID + '';
-            return UID.length >= 9 ? UID : new Array(9 - UID.length + 1).join('0') + UID;
         }
        
     </script>
@@ -148,38 +143,6 @@
                 </div>
             </div>
         </div>
-     
-       <div class="row" id="dvVerification" style="height: 270px; vertical-align: top;">                              
-            <div class="modal-body">
-                    <div class="row">
-                        <div class="col-8">
-                            <asp:Label ID="lbltitle" runat="server" Text="<%$ Resources: AddressID %>"></asp:Label>
-                           <span id="spnTitle" style="display:none;"><%=Localize("titleName") %></span>
-                        </div>
-                    </div>
-                     <div id="dvaddress" class="form-group row text-left" style="margin-top: 4%" runat="server">
-                        <div class="col-2">
-                            <asp:Label ID="lblAddress" Text="<%$ Resources: Address %>"  runat="server"></asp:Label>                                                
-                         </div>
-                         <div class="col-4">
-                          <asp:TextBox ID="txtAddress" TextMode="MultiLine" Rows="1" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server"></asp:TextBox>
-                        </div>
-                    </div>
-                    <div id="dvid" class="form-group row text-left" style="margin-top: 4%" runat="server">
-                        <div class="col-2">
-                            <asp:Label ID="lblID" runat="server" Text="<%$ Resources: ID %>"></asp:Label>
-                        </div>
-                         <div class="col-4">
-                            <asp:TextBox ID="txtID" CssClass="form-control form-control-sm" width="135%" ReadOnly="true" runat="server" ></asp:TextBox>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <asp:Button ID="btnEdit" runat="server" Text="<%$ Resources: Edit%>" CssClass="btn btn-sm btn-info" OnClientClick="EditSuccess();"/>
-                        <asp:Button ID="btnConfirm" runat="server" Text="<%$ Resources: Confirm%>" CssClass="btn btn-sm btn-secondary" OnClientClick="Success();"/>
-                        <asp:Button ID="btnSkip" runat="server" Text="<%$ Resources: Skip%>" CssClass="btn btn-sm btn-secondary" OnClientClick="Success();"/>
-                   </div>
-            </div>
-       </div>               
     </form>
 </body>
 </html>

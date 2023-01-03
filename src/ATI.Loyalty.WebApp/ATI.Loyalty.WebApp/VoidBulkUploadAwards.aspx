@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" EnableSessionState="ReadOnly" CodeBehind="VoidBulkUploadAwards.aspx.cs" 
-    EnableEventValidation="false" Inherits="HA.HALo.WebApp.VoidBulkUploadAwards" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableSessionState="ReadOnly" CodeBehind="VoidBulkUploadAwards.aspx.cs" 
+    EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.VoidBulkUploadAwards" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -122,7 +122,22 @@
                                                                     </asp:Label>
                                                                 </ItemTemplate>
                                                             </asp:TemplateField>
-
+                                                              <asp:TemplateField>
+                                                                <HeaderTemplate>
+                                                                    <div class="row">
+                                                                        <div class="col text-left">
+                                                                           <%= Localize("PRIVATE") %>
+                                                                        </div>
+                                                                    </div>
+                                                                </HeaderTemplate>
+                                                                <ItemTemplate>
+                                                                    <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+																						ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Globalize("Y") : Globalize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Globalize("Y") : Globalize("N")%>                                                            
+																					</asp:Label>
+                                                                    <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# Eval("IsPrivate") %>' />
+                                                                </ItemTemplate>
+                                                            </asp:TemplateField>
                                                             <asp:TemplateField>
                                                                 <HeaderTemplate>
                                                                     <div class="row">

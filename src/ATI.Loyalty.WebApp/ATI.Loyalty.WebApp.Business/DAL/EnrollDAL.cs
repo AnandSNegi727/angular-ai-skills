@@ -4,13 +4,13 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     public class EnrollDAL
     {
@@ -19,7 +19,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static int SignatureToDatabase(long playerID, byte[] signature, string loginName)
         {
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Signature_InsertOrUpdate");
             int result = 0;
 
@@ -44,7 +45,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static byte[] getSignaturefromDatabase(long playerID)
         {
             byte[] objArray = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Signature_GetFirst");
             
             db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);
@@ -71,7 +73,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static byte[] getHeadShotfromDatabase(long playerID)
         {
             byte[] objArray = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerImage_GetFirst");
 
             db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);

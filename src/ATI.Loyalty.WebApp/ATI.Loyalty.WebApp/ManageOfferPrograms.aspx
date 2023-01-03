@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageOfferPrograms.aspx.cs" Inherits="HA.HALo.WebApp.ManageOfferPrograms" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageOfferPrograms.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageOfferPrograms" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -51,7 +51,7 @@
                                 <div class="card-header">
                                     <h3 class="card-title">Program Type Details</h3>
                                     <div class="card-tools">
-                                        <asp:LinkButton ID="btnAddType" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Offer Type" OnClick="btnAddType_Click">
+                                        <asp:LinkButton ID="btnAddType" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Program Type" OnClick="btnAddType_Click">
                                             <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
                                     </div>

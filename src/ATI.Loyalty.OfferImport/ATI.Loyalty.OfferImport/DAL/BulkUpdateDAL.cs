@@ -3,9 +3,9 @@ using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -17,7 +17,7 @@ using System.Reflection;
 using System.Transactions;
 using System.Windows.Documents;
 
-namespace OfferUploadUtility.DAL
+namespace ATI.Loyalty.OfferImport.DAL
 {
     public class BulkUpdateDal
     {
@@ -64,6 +64,8 @@ namespace OfferUploadUtility.DAL
         private const string GET_AMOUNT = "@GetAmount";
         private const string INCREMENT = "@Increment";
         private const string ASSOCIATE_PLAYERS = "@AssociatePlayers";
+        private const string ASSOCIATE_OFFERS = "@AssociatedOffers";
+        private const string AssociatedCampaign = "@AssociatedCampaign";
         private const string BCO_PROGRAM = "@BCOProgram";
         private const string FRIENDLY_NAME = "@FriendlyName";
         private const string FRIENDLY_DATE = "@FriendlyDate";
@@ -87,13 +89,46 @@ namespace OfferUploadUtility.DAL
         private const string EXPIRATION_DATE = "@ExpirationDate";
         private const string EXPIRATION_DAYS = "@ExpiryDays";
         private const string EXPIRATION_HOURS = "@ExpiryHours";
-        private const string SEGMENT_NAME = "@Segment";
+        private const string SEGMENT = "@Segment";
+        private const string SEGMENT_NAME = "@SegmentName";
         private const string UNIVERSAL_ID = "@CasinoNumber";
         private const string PROPERTY_ID = "@PropertyID";
         private const string ADD_PLAYERS_TO_SEGMENT_PROC = "[OFR].[USP_UC_BU_Players_Insert]";
         private const string RESULT = "RESULT";
         private const string INSERT_OFFER_MASTER = "InsertOfferMaster";
-        private const string BULK_UPDATE_DAL = "OfferUploadUtility.BulkUpdateDal";
+        private const string BULK_UPDATE_DAL = "ATI.Loyalty.OfferImport.BulkUpdateDal";
+        private const string RunID = "@RunID";
+        private const string UserPropertyId = "@UserPropertyId";
+        private const string IsDapOverrideGranted = "@IsDapOverrideGranted";
+        private const string IsPermitted = "@IsPermitted";
+        private const string BlackoutType = "@BlackoutType";
+        private const string BlackoutName = "@BlackoutName";
+        private const string StartDate = "@StartDate";
+        private const string EndDate = "@EndDate";
+        private const string Status = "@Status";
+
+        // Procedures
+        private const string OFR_USP_UC_BU_BCOPackage_Insert = "OFR.USP_UC_BU_BCOPackage_Insert";
+        private const string BulkConnectionTimeout = "BulkConnectionTimeout";
+        private const string USP_UC_BU_UpdateType_GetAll = "dbo.usp_UC_BU_UpdateType_GetAll";
+        private const string USP_UC_BU_OnboardingRun_Insert = "dbo.usp_UC_BU_OnboardingRun_Insert";
+        private const string USP_UC_BU_OnboardingRun_GetAll = "dbo.usp_UC_BU_OnboardingRun_GetAll";
+        private const string OFR_USP_UC_BU_Segment_Insert = "OFR.USP_UC_BU_Segment_Insert";
+        private const string OFR_USP_UC_BU_OfferBlackout_Insert = "OFR.USP_UC_BU_OfferBlackout_Insert";
+
+        private const string UpdateType = "UpdateType";
+        private const string FileName = "FileName";
+        private const string CreatedBy = "CreatedBy";
+        private const string Active = "Active";
+        private const string UploadStatus = "UploadStatus";
+        private const string ProcessStatus = "ProcessStatus";
+        private const string PushStatus = "PushStatus";
+        private const string RunStatusDate = "RunStatusDate";
+        private const string PropID = "propID";
+        private const string O = "O";
+        private const string runId = "runId";
+
+        //Procs Name
 
         #endregion
         /// <summary>
@@ -112,8 +147,9 @@ namespace OfferUploadUtility.DAL
         /// </summary>
         static BulkUpdateDal()
         {
-            Db = DatabaseFactory.CreateDatabase("HALoCoreDB");
-            string timeout = ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Db = factory.Create(Constants.LoyaltyCoreDB);
+            string timeout = ConfigurationManager.AppSettings[BulkConnectionTimeout].ToString();
             _bulkConnectionTimeout = int.TryParse(timeout, out _bulkConnectionTimeout) ? _bulkConnectionTimeout : 300;
         }
 
@@ -126,7 +162,7 @@ namespace OfferUploadUtility.DAL
             var retList = new List<UpdateType>();
             try
             {
-                var dbCommand = Db.GetStoredProcCommand("dbo.usp_UC_BU_UpdateType_GetAll");
+                var dbCommand = Db.GetStoredProcCommand(USP_UC_BU_UpdateType_GetAll);
 
                 using (var reader = Db.ExecuteReader(dbCommand))
                 {
@@ -163,16 +199,16 @@ namespace OfferUploadUtility.DAL
             long runId = 0;
             try
             {
-                DbCommand dbCommand = Db.GetStoredProcCommand("dbo.usp_UC_BU_OnboardingRun_Insert");
-                Db.AddInParameter(dbCommand, "UpdateType", DbType.Int64, uploadTypeId);
-                Db.AddInParameter(dbCommand, "FileName", DbType.String, fileName);
-                Db.AddInParameter(dbCommand, "CreatedBy", DbType.String, userId);
-                Db.AddInParameter(dbCommand, "Active", DbType.Boolean, true);
-                Db.AddInParameter(dbCommand, "UploadStatus", DbType.String, "O");
-                Db.AddInParameter(dbCommand, "ProcessStatus", DbType.String, "O");
-                Db.AddInParameter(dbCommand, "PushStatus", DbType.String, "O");
-                Db.AddInParameter(dbCommand, "RunStatusDate", DbType.DateTime, DateTime.Now);
-                Db.AddInParameter(dbCommand, "propID", DbType.Int64, propertyId);
+                DbCommand dbCommand = Db.GetStoredProcCommand(USP_UC_BU_OnboardingRun_Insert);
+                Db.AddInParameter(dbCommand, UpdateType, DbType.Int64, uploadTypeId);
+                Db.AddInParameter(dbCommand, FileName, DbType.String, fileName);
+                Db.AddInParameter(dbCommand, CreatedBy, DbType.String, userId);
+                Db.AddInParameter(dbCommand, Active, DbType.Boolean, true);
+                Db.AddInParameter(dbCommand, UploadStatus, DbType.String, O);
+                Db.AddInParameter(dbCommand, ProcessStatus, DbType.String, O);
+                Db.AddInParameter(dbCommand, PushStatus, DbType.String, O);
+                Db.AddInParameter(dbCommand, RunStatusDate, DbType.DateTime, DateTime.Now);
+                Db.AddInParameter(dbCommand, PropID, DbType.Int64, propertyId);
 
                 using (var reader = Db.ExecuteReader(dbCommand))
                 {
@@ -300,12 +336,12 @@ namespace OfferUploadUtility.DAL
             long patronSegmentId = 0;
             try
             {
-                DbCommand dbCommand = Db.GetStoredProcCommand("OFR.USP_UC_BU_Segment_Insert");
+                DbCommand dbCommand = Db.GetStoredProcCommand(OFR_USP_UC_BU_Segment_Insert);
                 Db.AddInParameter(dbCommand, RUN_ID, DbType.Int64, runId);
-                Db.AddInParameter(dbCommand, "@SegmentName", DbType.String, segmentName);
-                Db.AddInParameter(dbCommand, "@Active", DbType.Boolean, status.ToUpper() == "ACTIVE");
+                Db.AddInParameter(dbCommand, SEGMENT_NAME, DbType.String, segmentName);
+                Db.AddInParameter(dbCommand, Active, DbType.Boolean, status.ToUpper() == "ACTIVE");
                 Db.AddInParameter(dbCommand, CREATED_BY, DbType.String, userId);
-                Db.AddInParameter(dbCommand, "@AssociatedCampaign", DbType.String, assCampaign);
+                Db.AddInParameter(dbCommand, AssociatedCampaign, DbType.String, assCampaign);
                 Db.AddInParameter(dbCommand, ROW_NO, DbType.Int32, rowCount);
 
                 using (var reader = Db.ExecuteReader(dbCommand))
@@ -426,14 +462,14 @@ namespace OfferUploadUtility.DAL
             long offerBlackoutId = 0;
             try
             {
-                DbCommand dbCommand = Db.GetStoredProcCommand("OFR.USP_UC_BU_OfferBlackout_Insert");
+                DbCommand dbCommand = Db.GetStoredProcCommand(OFR_USP_UC_BU_OfferBlackout_Insert);
                 Db.AddInParameter(dbCommand, RUN_ID, DbType.Int64, objOfferBlackout.RunId);
-                Db.AddInParameter(dbCommand, "@BlackoutType", DbType.String, objOfferBlackout.BlackoutType);
-                Db.AddInParameter(dbCommand, "@BlackoutName", DbType.String, objOfferBlackout.BlackoutName);
-                Db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, objOfferBlackout.StartDate);
-                Db.AddInParameter(dbCommand, "@EndDate", DbType.DateTime, objOfferBlackout.EndDate);
-                Db.AddInParameter(dbCommand, "@Status", DbType.String, objOfferBlackout.Status);
-                Db.AddInParameter(dbCommand, "@AssociatedOffers", DbType.String, objOfferBlackout.AssociatedOffers);
+                Db.AddInParameter(dbCommand, BlackoutType, DbType.String, objOfferBlackout.BlackoutType);
+                Db.AddInParameter(dbCommand, BlackoutName, DbType.String, objOfferBlackout.BlackoutName);
+                Db.AddInParameter(dbCommand, StartDate, DbType.DateTime, objOfferBlackout.StartDate);
+                Db.AddInParameter(dbCommand, EndDate, DbType.DateTime, objOfferBlackout.EndDate);
+                Db.AddInParameter(dbCommand, Status, DbType.String, objOfferBlackout.Status);
+                Db.AddInParameter(dbCommand, ASSOCIATE_OFFERS, DbType.String, objOfferBlackout.AssociatedOffers);
                 Db.AddInParameter(dbCommand, CREATED_BY, DbType.String, objOfferBlackout.CreatedBy);
                 Db.AddInParameter(dbCommand, ROW_NO, DbType.Int32, rowCount);
 
@@ -463,16 +499,16 @@ namespace OfferUploadUtility.DAL
             long bcoPackageId = 0;
             try
             {
-                DbCommand dbCommand = Db.GetStoredProcCommand("OFR.USP_UC_BU_BCOPackage_Insert");
+                DbCommand dbCommand = Db.GetStoredProcCommand(OFR_USP_UC_BU_BCOPackage_Insert);
                 Db.AddInParameter(dbCommand, RUN_ID, DbType.Int64, objBcoPackage.RunId);
                 Db.AddInParameter(dbCommand, "@Name", DbType.String, objBcoPackage.Name);
-                Db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, objBcoPackage.StartDate);
-                Db.AddInParameter(dbCommand, "@EndDate", DbType.DateTime, objBcoPackage.EndDate);
+                Db.AddInParameter(dbCommand, StartDate, DbType.DateTime, objBcoPackage.StartDate);
+                Db.AddInParameter(dbCommand, EndDate, DbType.DateTime, objBcoPackage.EndDate);
                 Db.AddInParameter(dbCommand, "@DisplayStartDate", DbType.DateTime, objBcoPackage.DisplayStartDate);
                 Db.AddInParameter(dbCommand, "@DisplayEndDate", DbType.DateTime, objBcoPackage.DisplayEndDate);
                 Db.AddInParameter(dbCommand, DESCRIPTION, DbType.String, objBcoPackage.Description);
                 Db.AddInParameter(dbCommand, DISCLAIMER, DbType.String, objBcoPackage.Disclaimer);
-                Db.AddInParameter(dbCommand, "@AssociatedCampaigns", DbType.String, objBcoPackage.AssociatedCampaigns);
+                Db.AddInParameter(dbCommand, AssociatedCampaign, DbType.String, objBcoPackage.AssociatedCampaigns);
                 Db.AddInParameter(dbCommand, FRIENDLY_DATE, DbType.String, objBcoPackage.FriendlyDate);
                 Db.AddInParameter(dbCommand, CREATED_BY, DbType.String, objBcoPackage.CreatedBy);
                 Db.AddInParameter(dbCommand, ROW_NO, DbType.Int32, rowCount);
@@ -506,7 +542,7 @@ namespace OfferUploadUtility.DAL
             {
                 DbCommand dbCommand = Db.GetStoredProcCommand(ADD_PLAYERS_TO_SEGMENT_PROC);
                 Db.AddInParameter(dbCommand, RUN_ID, DbType.Int64, objPlayersInfo.RunId);
-                Db.AddInParameter(dbCommand, SEGMENT_NAME, DbType.String, objPlayersInfo.Segment);
+                Db.AddInParameter(dbCommand, SEGMENT, DbType.String, objPlayersInfo.Segment);
                 Db.AddInParameter(dbCommand, UNIVERSAL_ID, DbType.String, objPlayersInfo.CasinoNumber);
                 Db.AddInParameter(dbCommand, CREATED_BY, DbType.String, objPlayersInfo.CreatedBy);
                 Db.AddInParameter(dbCommand, PROPERTY_ID, DbType.Int64, propertyId);
@@ -540,8 +576,8 @@ namespace OfferUploadUtility.DAL
             {
                 DbCommand dbCommand = Db.GetStoredProcCommand("OFR.USP_UC_BU_SegmentOffer_Insert");
                 Db.AddInParameter(dbCommand, RUN_ID, DbType.Int64, objSegmentOffer.RunId);
-                Db.AddInParameter(dbCommand, "@Segment", DbType.String, objSegmentOffer.Segment);
-                Db.AddInParameter(dbCommand, "@AssociatedOffers", DbType.String, objSegmentOffer.AssociatedOffers);
+                Db.AddInParameter(dbCommand, SEGMENT, DbType.String, objSegmentOffer.Segment);
+                Db.AddInParameter(dbCommand, ASSOCIATE_OFFERS, DbType.String, objSegmentOffer.AssociatedOffers);
                 Db.AddInParameter(dbCommand, CREATED_BY, DbType.String, objSegmentOffer.CreatedBy);
                 Db.AddInParameter(dbCommand, ROW_NO, DbType.Int32, rowCount);
 
@@ -577,7 +613,7 @@ namespace OfferUploadUtility.DAL
                 objPlayersInfo.Columns.Add(newColumn);
 
                 DataColumn ProcessStatus = new DataColumn("ProcessStatus", typeof(string));
-                ProcessStatus.DefaultValue = "O";
+                ProcessStatus.DefaultValue = O;
                 objPlayersInfo.Columns.Add(ProcessStatus);
                 objPlayersInfo.AcceptChanges();
 
@@ -637,7 +673,7 @@ namespace OfferUploadUtility.DAL
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "OfferUploadUtility.InsertPlayerUpload", ex.Message);
+                        ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "ATI.Loyalty.OfferImport.InsertPlayerUpload", ex.Message);
                     }
                     // Perform a final count on the destination 
                     // table to see how many rows were added.
@@ -647,7 +683,7 @@ namespace OfferUploadUtility.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "OfferUploadUtility.InsertPlayerUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "ATI.Loyalty.OfferImport.InsertPlayerUpload", ex.Message);
                 patronPlayerUploadId = -1;
             }
             return patronPlayerUploadId;
@@ -662,7 +698,7 @@ namespace OfferUploadUtility.DAL
             var retList = new List<OnboardingRun>();
             try
             {
-                var dbCommand = Db.GetStoredProcCommand("dbo.usp_UC_BU_OnboardingRun_GetAll");
+                var dbCommand = Db.GetStoredProcCommand(USP_UC_BU_OnboardingRun_GetAll);
 
                 using (var reader = Db.ExecuteReader(dbCommand))
                 {
@@ -670,10 +706,10 @@ namespace OfferUploadUtility.DAL
                     {
                         var item = new OnboardingRun
                         {
-                            RunId = SafeData.SafeLong(reader["runId"], 0),
-                            StrRunId = Convert.ToString(SafeData.SafeLong(reader["runId"], 0)),
-                            FileName = SafeData.SafeString(reader["FileName"]),
-                            UpdateType = SafeData.SafeLong(reader["UpdateType"], 0)
+                            RunId = SafeData.SafeLong(reader[runId], 0),
+                            StrRunId = Convert.ToString(SafeData.SafeLong(reader[runId], 0)),
+                            FileName = SafeData.SafeString(reader[FileName]),
+                            UpdateType = SafeData.SafeLong(reader[UpdateType], 0)
                         };
                         retList.Add(item);
                     }
@@ -878,6 +914,7 @@ namespace OfferUploadUtility.DAL
             }
         }
 
+
         /// <summary>
         /// 
         /// </summary>
@@ -912,9 +949,10 @@ namespace OfferUploadUtility.DAL
             {
                 DbCommand dbCommand = Db.GetStoredProcCommand("ofr.usp_UC_BU_ProcessPlayerOfferByRunId_mrg");
                 dbCommand.CommandTimeout = _bulkConnectionTimeout;
-                database.AddInParameter(dbCommand, "@RunID", DbType.Int64, RunId);
-                database.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, App.UserDefaultPropId);
-                database.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                database.AddInParameter(dbCommand, RunID, DbType.Int64, RunId);
+                database.AddInParameter(dbCommand, UserPropertyId, DbType.Int64, App.UserDefaultPropId);
+                database.AddInParameter(dbCommand, IsDapOverrideGranted, DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                database.AddInParameter(dbCommand, IsPermitted, DbType.Boolean, App.IsAssignBulkPrivateOfferGranted);
                 database.ExecuteNonQuery(dbCommand);
             }
             catch (Exception ex)
@@ -935,7 +973,7 @@ namespace OfferUploadUtility.DAL
             {
                 DbCommand dbCommand = Db.GetStoredProcCommand("ofr.usp_UC_BU_ProcessPlayerBarcodeByRunID_mrg");
                 dbCommand.CommandTimeout = _bulkConnectionTimeout;
-                database.AddInParameter(dbCommand, "@RunID", DbType.Int64, RunId);
+                database.AddInParameter(dbCommand, RunID, DbType.Int64, RunId);
                 database.ExecuteNonQuery(dbCommand);
             }
             catch (Exception ex)
@@ -949,7 +987,7 @@ namespace OfferUploadUtility.DAL
         /// </summary>
         /// <param name="RunID">The run identifier.</param>
         /// <returns></returns>
-        public static bool ProcessPlayerUploadUpdate(long RunID)
+        public static bool ProcessPlayerUploadUpdate(long RunId)
         {
             bool result = false;
             using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, TimeSpan.MaxValue))
@@ -957,16 +995,17 @@ namespace OfferUploadUtility.DAL
                 using (DbCommand dbCommand = Db.GetStoredProcCommand("ofr.USP_UC_BU_ProcessPlayerUploadByID"))
                 {
                     dbCommand.CommandTimeout = 0; ;
-                    Db.AddInParameter(dbCommand, "@RunID", DbType.Int64, RunID);
-                    Db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, App.UserDefaultPropId);
-                    Db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                    Db.AddInParameter(dbCommand, RunID, DbType.Int64, RunId);
+                    Db.AddInParameter(dbCommand, UserPropertyId, DbType.Int64, App.UserDefaultPropId);
+                    Db.AddInParameter(dbCommand, IsDapOverrideGranted, DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                    Db.AddInParameter(dbCommand, IsPermitted, DbType.Boolean, App.IsAssignBulkPrivateOfferGranted);
                     try
                     {
                         result = Convert.ToBoolean(Db.ExecuteScalar(dbCommand));
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDal.ErrorLog("ProcessPlayerUploadUpdate", "OfferUploadUtility.BulkUpdateDal", ex.Message);
+                        ErrorLoggerDal.ErrorLog("ProcessPlayerUploadUpdate", "ATI.Loyalty.OfferImport.BulkUpdateDal", ex.Message);
                         result = false;
                     }
                 }
@@ -1054,7 +1093,7 @@ namespace OfferUploadUtility.DAL
             try
             {
                 DbCommand dbCommand = Db.GetStoredProcCommand("ofr.USP_UC_BU_ReprocessUploadByRunID");
-                Db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
+                Db.AddInParameter(dbCommand, RunID, DbType.Int64, runId);
                 result = Convert.ToBoolean(Db.ExecuteScalar(dbCommand));
             }
             catch (Exception ex)
@@ -1076,7 +1115,7 @@ namespace OfferUploadUtility.DAL
             try
             {
                 DbCommand dbCommand = Db.GetStoredProcCommand("OFR.USP_UC_BU_GetAllErrors");
-                Db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
+                Db.AddInParameter(dbCommand, RunID, DbType.Int64, runId);
                 using (var reader = Db.ExecuteReader(dbCommand))
                 {
                     while (reader.Read())

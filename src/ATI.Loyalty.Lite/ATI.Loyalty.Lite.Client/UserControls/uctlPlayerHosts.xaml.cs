@@ -1,10 +1,10 @@
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     public partial class UctlPlayerHosts : UserControl
     {
@@ -111,7 +111,7 @@ namespace HALo.SideCar.Client.UserControls
             if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.objPlayerSearch.IsPlayerMerged || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
             {
                 BindHostsByPlayerId(true, true);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
             }
             else if (UIHelper.ValidatePlayerRestriction(Restrictions.AssignPrimaryHost, this.Parent) || UIHelper.ValidatePlayerRestriction(Restrictions.AssignHost, this.Parent))

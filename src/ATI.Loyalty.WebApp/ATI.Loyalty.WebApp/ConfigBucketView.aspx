@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" Async="true" EnableEventValidation="false"
-    CodeBehind="ConfigBucketView.aspx.cs" Inherits="HA.HALo.WebApp.ConfigBucketView" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" Async="true" EnableEventValidation="false"
+    CodeBehind="ConfigBucketView.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigBucketView" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -326,7 +326,7 @@
                 object.value = "1.0";
                 return true;
             }
-            object.value = parseFloat(object.value).toFixed(2);
+            object.value = parseFloat(object.value).toFixed(4);
         }
         function allowOnlyDecimal(object, e) {
             var regex = new RegExp("^[0-9\.]+$");
@@ -395,6 +395,14 @@
                                             <asp:ListItem Text="<%$Resources:ALL %>" Value="All"></asp:ListItem>
                                             <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
                                             <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
+                                        </asp:DropDownList>
+                                        <asp:DropDownList ID="ddlFilterType" runat="server" CssClass="form-control form-control-sm mb-1" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterType_SelectedIndexChanged">
+                                            <asp:ListItem Text="<%$Resources:NAME %>" Value="Name" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:DISPLAY_NAME %>" Value="DisplayName"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:XML_RETURN_NAME %>" Value="XmlName"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:DOWNLOADABLE %>" Value="Downloadable"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:CASHABLE %>" Value="Cashable"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:COMP_ON_OASIS %>" Value="CompOnOasis"></asp:ListItem>
                                         </asp:DropDownList>
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="BucketViewSearchList()" onsearch="BucketViewSearchList()" runat="server" placeholder="<%$Resources:SEARCH %>" CssClass="form-control form-control-sm"></asp:TextBox>
                                         <asp:ListBox ID="lstBucketView" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
@@ -588,7 +596,7 @@
                                                                                         <asp:Label ID="lblExtTierName" Style="font-weight: bold;" runat="server" Text='<%# EvalTierName(Eval("TierID").ToString()) %>' />
                                                                                     </td>
                                                                                     <td>
-                                                                                        <asp:TextBox ID="txtExtBasis" MaxLength="6" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);" onkeypress="return allowOnlyDecimal(this,event);" runat="server" Text='<%# Eval("Basis") %>' CssClass="form-control form-control-sm lvTier" />
+                                                                                        <asp:TextBox ID="txtExtBasis" MaxLength="7" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);" onkeypress="return allowOnlyDecimal(this,event);" runat="server" Text='<%# Eval("Basis") %>' CssClass="form-control form-control-sm lvTier" />
                                                                                     </td>
                                                                                     <td>
                                                                                         <asp:TextBox ID="txtExtMinRedemptionTransValue" runat="server" onfocusout="return DefaultValue(this,event);" onpaste="return isValidDecimal(event);" onkeypress="return allowOnlyDecimal(this,event);" Text='<%# Eval("MinRedemptionTransValue") %>' CssClass="form-control form-control-sm lvTier" />

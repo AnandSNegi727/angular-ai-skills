@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd23" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Earnings" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="RequestMessage">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="RequestMessage" nillable="true" type="tns:RequestMessage" />
+  <xs:complexType name="EarningRequestMessage">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestMessage">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+          <xs:element minOccurs="0" name="BucketAwardID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="BucketId" type="xs:int" />
+          <xs:element minOccurs="0" name="BucketViewId" type="xs:int" />
+          <xs:element minOccurs="0" name="Comments" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CurrentBucketEarning" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="DefaultPropertyId" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="EarningTypeName" nillable="true" type="xs:string" />
+          <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="EndDateDto" nillable="true" type="q1:DateTimeOffset" />
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="ExpirationDTO" nillable="true" type="q2:DateTimeOffset" />
+          <xs:element minOccurs="0" name="GamingDate" type="xs:dateTime" />
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="InterfaceId" type="q3:InterfacesEnum" />
+          <xs:element minOccurs="0" name="IsActivatingPendingEarning" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsFrozen" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsPendingEarning" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsReassign" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsReinstateOrReassign" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsVoid" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OverrideTypeId" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="PasswordUsed" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PendingHours" type="xs:long" />
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Earnings" minOccurs="0" name="PeriodicAwards" nillable="true" type="q4:ArrayOfPeriodicAwardInfo" />
+          <xs:element minOccurs="0" name="PlayerId" type="xs:long" />
+          <xs:element minOccurs="0" name="PropertyGroupList" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PropertyId" type="xs:long" />
+          <xs:element minOccurs="0" name="RatingID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="RatingType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ReasonID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="RuleID" nillable="true" type="xs:long" />
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="StartDateDto" nillable="true" type="q5:DateTimeOffset" />
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="TransactionDTO" type="q6:DateTimeOffset" />
+          <xs:element minOccurs="0" name="TransactionDateTime" type="xs:dateTime" />
+          <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionInitiatorId" type="q7:TransactionInitiatorsEnum" />
+          <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionInitiatorStatusId" type="q8:TransactionInitiatorStatusEnum" />
+          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionTypeId" type="q9:TransactionTypesEnum" />
+          <xs:element minOccurs="0" name="UserId" type="xs:long" />
+          <xs:element minOccurs="0" name="UserIp" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="XRef" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EarningRequestMessage" nillable="true" type="tns:EarningRequestMessage" />
+  <xs:complexType name="ArrayOfPendingEarningActivateRequestMessage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PendingEarningActivateRequestMessage" nillable="true" type="tns:PendingEarningActivateRequestMessage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPendingEarningActivateRequestMessage" nillable="true" type="tns:ArrayOfPendingEarningActivateRequestMessage" />
+  <xs:complexType name="PendingEarningActivateRequestMessage">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:EarningRequestMessage">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PendingTransactionId" type="xs:long" />
+          <xs:element minOccurs="0" name="Status" type="ser:char" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PendingEarningActivateRequestMessage" nillable="true" type="tns:PendingEarningActivateRequestMessage" />
+</xs:schema>

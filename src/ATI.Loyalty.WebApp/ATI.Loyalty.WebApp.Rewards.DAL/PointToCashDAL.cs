@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.Data;
-using HA.Lounge.Data;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.Doorman.Data;
 using System.Data.Common;
 using System.Data;
-using HA.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class PointToCashDAL
     {
@@ -33,7 +34,8 @@ namespace HA.Flex.DAL
         public PointToCashDAL()
         {
             logger = new LogDAL();
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
         public List<LookupInfo> GetPointToCashScheduleTypeLookup()
         {

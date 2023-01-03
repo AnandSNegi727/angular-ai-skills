@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace Entity
 {
+    [Serializable]
     public class MasterOffer
     {
         /// <summary>
@@ -96,5 +97,6 @@ namespace Entity
         public bool IsKiosk { get; set; }
 
         public string AmountStr { get; set; }
+        public bool IsPrivate { get; set; }
     }
 }

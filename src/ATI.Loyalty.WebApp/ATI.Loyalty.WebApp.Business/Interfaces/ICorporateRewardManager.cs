@@ -1,4 +1,4 @@
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,13 +45,6 @@ namespace BUSINESS.Interfaces
         /// <param name="corporateReward">The corporate reward.</param>
         /// <returns></returns>
         long InsertCorporateRewardAdjustment(CorporateRewardInfo corporateReward);
-
-        /// <summary>
-        /// Inserts the property corporate reward mapping.
-        /// </summary>
-        /// <param name="corporateRewardID">The corporate reward identifier.</param>
-        /// <param name="propertyIDs">The property i ds.</param>
-        /// <returns></returns>
-        string InsertPropertyCorporateRewardMapping(long corporateRewardID, string propertyIDs);
+       
     }
 }

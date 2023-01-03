@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Runtime.Serialization;
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class PlayerInfo
@@ -55,6 +55,12 @@ namespace HALo.SideCar.Entity
         public string Gender { get; set; }
         [DataMember]
         public string BirthDate { get; set; }
+
+        [DataMember]
+        public string IdentificationType { get; set; }
+
+        [DataMember]
+        public string IdentificationId { get; set; }
     }
 
     [DataContract]
@@ -97,8 +103,10 @@ namespace HALo.SideCar.Entity
         [DataMember]
         public string IsInHouse { get; set; }
         [DataMember]
-        public bool IncludeArchived { get; set; } 
-       
+        public bool IncludeArchived { get; set; }
+        [DataMember]
+        public bool Archived { get; set; }
+
     }
 
     [DataContract]

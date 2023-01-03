@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Outlet" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Outlet" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfOutlet">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Outlet" nillable="true" type="tns:Outlet" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOutlet" nillable="true" type="tns:ArrayOfOutlet" />
+  <xs:complexType name="Outlet">
+    <xs:sequence>
+      <xs:element name="_x003C_Active_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_AutoSettle_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Description_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_ID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_Name_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_OutletTypeId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_POSID_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_PrinterPath_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_PropertyID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_UserId_x003E_k__BackingField" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Outlet" nillable="true" type="tns:Outlet" />
+</xs:schema>

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
 
     [Serializable]
@@ -17,13 +17,14 @@ namespace HALo.SideCar.Entity
         public bool PromptUserDefined { get; set; }
         public bool DisplaySSN { get; set; }
         public bool EnableDuplicateCheck { get; set; }
-        public bool DisablePOBoxFor { get; set; }
+        public bool DisablePOBoxFor { get; set; }   
         public long? DefaultEnrollmentCountry { get; set; }
         public bool EnableTempAddress { get; set; }
         public int MinEnrollmentAge { get; set; }
         public int? ExceptionCount { get; set; }
         public string POBox { get; set; }
         public string CreatedBy { get; set; }
+        public int MaxActiveCards { get; set; }
 
         public bool DefaultOptIn { get; set; }
         public List<EnrollmentException> enrollmentException { get; set; }

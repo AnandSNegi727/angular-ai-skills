@@ -1,15 +1,9 @@
-using BUSINESS;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     /// <summary>
     /// User Control for Expiration Rule
@@ -18,10 +12,6 @@ namespace HA.HALo.WebApp.UserControls
     public partial class uc_PromoTransaction : System.Web.UI.UserControl
     {
         #region Variable Declaration
-        /// <summary>
-        /// The manager
-        /// </summary>
-        ExpirationRulesBucketManager _manager;
         /// <summary>
         /// The error message
         /// </summary>

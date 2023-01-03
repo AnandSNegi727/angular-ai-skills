@@ -1,5 +1,5 @@
-﻿using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Rollback;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Rollback;
 
 namespace Ati.BulkUpdateUtility.Rollback
 {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Runtime.Serialization;
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class AccountDetailsInfo
@@ -96,6 +96,8 @@ namespace HALo.SideCar.Entity
         public bool IsCredit { get; set; }
         [DataMember]
         public bool IsLimited { get; set; }
+        [DataMember]
+        public decimal PointsToRetainTier { get; set; }
     }
     [DataContract]
     public class PlayerPoints
@@ -127,6 +129,8 @@ namespace HALo.SideCar.Entity
         public Decimal StatusPoints { get; set; }
         [DataMember]
         public DateTime ExpirationDate { get; set; }
+        [DataMember]
+        public decimal PointsToRetainTier { get; set; }
     }
     [DataContract]
     public class propertyIdDet

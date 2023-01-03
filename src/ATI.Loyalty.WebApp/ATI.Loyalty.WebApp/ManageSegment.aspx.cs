@@ -7,13 +7,13 @@ using System.Web.UI.WebControls;
 using BUSINESS.Manager;
 using System.Data;
 using Entity;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.ListControls;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	/// <summary>
 	/// 
@@ -606,7 +606,7 @@ namespace HA.HALo.WebApp
 		private bool IsPrivateSegment(long SegmentID)
 		{
 			List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(SegmentID);
-			bool isPrivateSegment = list.Any(x => x.IsPrivate);
+			bool isPrivateSegment = list.Any(x => x.IsPrivate.Value);
 			return isPrivateSegment;
 		}
 		#endregion

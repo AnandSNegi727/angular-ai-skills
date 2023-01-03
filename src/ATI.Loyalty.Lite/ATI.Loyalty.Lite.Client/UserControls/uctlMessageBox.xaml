@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlMessageBox"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlMessageBox"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -30,7 +30,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-20,0,0" Width="200">
                       
-                        <TextBlock Name="MessageTextBlock" TextAlignment="Center" FontSize="11" Margin="5,0,0,0" FontWeight="Bold"  TextWrapping="WrapWithOverflow" >&lt;Message>
+                        <TextBlock Name="MessageTextFunctionNotAllowedBlock" TextAlignment="Center" FontSize="11" Margin="5,0,0,0" FontWeight="Bold"  TextWrapping="WrapWithOverflow" >&lt;Message>
                          
                         </TextBlock>
                     </StackPanel>

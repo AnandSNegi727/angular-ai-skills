@@ -1,8 +1,8 @@
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,11 +13,13 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using NPOI.SS.Formula.Functions;
 using System.Reflection;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
-	public partial class MasterOfferEdit : System.Web.UI.Page
+	public partial class MasterOfferEdit : BasePage
 	{
 		#region Private Constants
 		private const string USE_SESSION_DATA = "UserSessionData";
@@ -128,6 +130,10 @@ namespace HA.HALo.WebApp
 		/// </summary>
 		private const string PROMO_OFFERTYPE = "Promo";
 		/// <summary>
+		/// BONUSING offer type
+		/// </summary>
+		private const string BONUSING = "BONUSING";
+		/// <summary>
 		/// The user session data
 		/// </summary>
 		private const string USER_SESSION_DATA = "UserSessionData";
@@ -147,6 +153,10 @@ namespace HA.HALo.WebApp
 		/// The login page
 		/// </summary>
 		private const string LOGIN_PAGE = "Login.aspx";
+		/// <summary>
+		/// The logout method
+		/// </summary>
+		private const string LOGOUT_METHOD = "LogoutToMain();";
 		/// <summary>
 		/// The button black disable
 		/// </summary>
@@ -522,6 +532,8 @@ namespace HA.HALo.WebApp
 		private const string RTB_EXPIRATION_DATE = "rtbExpirationDate";
 		private const string RTB_EXPIRATION_HOURS = "rtbExpirationHours";
 		private const string ISPRIVATE = "IsPrivate";
+		private const string VALUE = "Value";
+		private const string TEXT = "Text";
 		#endregion
 
 		/// <summary>
@@ -582,12 +594,14 @@ namespace HA.HALo.WebApp
 					btnSave.CssClass = BUTTON_BLACK_DISABLE;
 				}
 
-				if (_objGroupPermission != null)
-					chkIsPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
+
 
 				lblMessage.Text = string.Empty;
 				if (!Page.IsPostBack)
 				{
+					if (_objGroupPermission != null)
+						chkIsPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
+
 					if (Request.QueryString[OID] != string.Empty && Request.QueryString[OID] != null)
 					{
 						ofrMasterId = Convert.ToInt64(Request.QueryString[OID]);
@@ -633,7 +647,18 @@ namespace HA.HALo.WebApp
 					{
 						OfferID = Convert.ToInt64(Request.QueryString[OID]);
 						LoadSelectedMasterOfferData(OfferID, campaignStatus);
+						if (!_objGroupPermission.MANAGEPRIVATEOFFER && chkIsPrivate.Checked)
+						{
+							divHidePageBasedOnAccess.Visible = false;
+							ScriptManager.RegisterStartupScript(Page, this.GetType(), "loginpage", LOGOUT_METHOD, true);
+							return;
+						}
 						txtOfferMasterID.Text = hdnMode.Value == VIEW ? OfferID.ToString() : string.Empty;
+						if (ddlOfferType.SelectedItem.Text.ToUpper() == BONUSING)
+						{
+							chkIsPrivate.Enabled = false;
+							chkIsPrivate.ToolTip = Localize("BONUSING_CANNOT_PRIVATE");
+						}						
 					}
 					else
 					{
@@ -664,10 +689,11 @@ namespace HA.HALo.WebApp
 						txtBookingPhoneExt.AddCssClass(NUMERIC);
 					}
 					GeneralOfferBarcodeShowHide();
+					
 				}
 				else
 				{
-					if (ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
+					if (ddlOfferType.SelectedItem.Text.ToUpper() == BONUSING)
 					{
 						chkKiosk.Visible = false;
 					}
@@ -683,13 +709,15 @@ namespace HA.HALo.WebApp
 						VisibleExpirationControls(false);
 				}
 
+				
+
 				EnabaleDisableBCOContent(StaticGlobalInfo.objConfigInfo.IsBCOPackageEnabled);
 
 
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog(PAGE_LOAD, MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -713,7 +741,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog(CONTROL_SHOW_HIDE, MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 		/// <summary>
@@ -735,7 +763,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog(IS_ENABLE_CONTROL, MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 		/// <summary>
@@ -776,7 +804,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog(CHECK_ACTIVE_CAMP_STATUS, MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 			return _CampaignStatus;
 		}
@@ -805,7 +833,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("CheckGeneralOfferBarcode", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 			return _OfferBarcode;
 		}
@@ -868,7 +896,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog(LOAD_VISIBLE_BEFORE_DAYS, MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 		/// <summary>
@@ -1197,7 +1225,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("LoadOfferTypeData", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1232,7 +1260,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("LoadOfferSubTypeData", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1253,7 +1281,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("LoadPropertyData", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1304,7 +1332,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("LoadBCOProgram", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1324,7 +1352,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("LoadBCOBookingType", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1344,7 +1372,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("LoadBCOPackage", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1410,7 +1438,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("LoadDisclaimer", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1445,7 +1473,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("ResetAllFilters", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1494,7 +1522,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("ResetAll", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1520,7 +1548,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("BindStatus", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1536,7 +1564,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("ClearStatus", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -1655,7 +1683,7 @@ namespace HA.HALo.WebApp
 
 				if (!string.IsNullOrEmpty(message))
 				{
-					lblMessage.Text = "Private offer can not be clubbed with non private offer";
+					lblMessage.Text = Localize("PRIVATE_NON_PRIVATE_MSG");
 					return false;
 				}
 			}
@@ -1664,7 +1692,7 @@ namespace HA.HALo.WebApp
 				List<OfferDetails> list = ShowErrorForPrivateOffer(ref message);
 				if (!string.IsNullOrEmpty(message))
 				{
-					lblMessage.Text = "Private offer can not be clubbed with non private offer";
+					lblMessage.Text = Localize("PRIVATE_NON_PRIVATE_MSG");
 					return false;
 				}
 				list = list.FindAll(x => x.OfferCode.ToLower() == txtOfferCode.Text.ToLower().Trim() && x.SegmentID == SegmentID);
@@ -1765,7 +1793,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("GetBreadCrumb", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -2175,7 +2203,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("SetOfferExValues", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 			return objOfferMasterEx;
 		}
@@ -2193,7 +2221,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("btnCancel_Click", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -2205,13 +2233,18 @@ namespace HA.HALo.WebApp
 		protected void ddlOfferType_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			masterPanel.Visible = false;
-			if (ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
+			if (ddlOfferType.SelectedItem.Text.ToUpper() == BONUSING)
 			{
 				chkKiosk.Visible = false;
+				chkIsPrivate.Checked = false;
+				chkIsPrivate.Enabled = false;
+				chkIsPrivate.ToolTip = Localize("BONUSING_CANNOT_PRIVATE");
 			}
 			else
 			{
 				chkKiosk.Visible = true;
+				chkIsPrivate.Enabled = true;
+				chkIsPrivate.ToolTip = string.Empty;
 			}
 			if (ddlOfferType.SelectedItem.Text.ToUpper() == PROMO_CAPS)
 			{
@@ -2250,7 +2283,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("ddlDisclaimer_SelectedIndexChanged", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -2295,7 +2328,7 @@ namespace HA.HALo.WebApp
 
 								dvH_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 								if (dvH_GeneralOffer.Visible)
-									BindGeneralOffer(ddlHotelGenOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlHotelGenOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								dvH_YieldRank.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.YieldRank).ElementVisibility;
 								dvH_ResnetCode.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.ResNetCode).ElementVisibility;
@@ -2313,7 +2346,7 @@ namespace HA.HALo.WebApp
 
 								dvF_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 								if (dvF_GeneralOffer.Visible)
-									BindGeneralOffer(ddlFoodGenOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlFoodGenOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								break;
 							case PanelTypeEnum.PROMO:
@@ -2327,7 +2360,7 @@ namespace HA.HALo.WebApp
 
 								dvPR_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 								if (dvPR_GeneralOffer.Visible)
-									BindGeneralOffer(ddlPromoGeneralOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlPromoGeneralOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								break;
 							case PanelTypeEnum.GAMING:
@@ -2341,7 +2374,7 @@ namespace HA.HALo.WebApp
 
 								dvG_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 								if (dvG_GeneralOffer.Visible)
-									BindGeneralOffer(ddlGameGenOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlGameGenOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								dvF_GroupCode.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.Multiplier).ElementVisibility;
 								dvF_Multiplier.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.Multiplier).ElementVisibility;
@@ -2359,7 +2392,7 @@ namespace HA.HALo.WebApp
 
 								dvP_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 								if (dvP_GeneralOffer.Visible)
-									BindGeneralOffer(ddlPromoGenOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlPromoGenOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								dvP_MysteryPrize.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.MysteryPrize).ElementVisibility;
 								dvP_SweepStakes.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.SweepStakes).ElementVisibility;
@@ -2384,7 +2417,7 @@ namespace HA.HALo.WebApp
 								}
 
 								if (dvE_GeneralOffer.Visible)
-									BindGeneralOffer(ddlEvents, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlEvents, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								dvE_EventCode.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.EventCode).ElementVisibility;
 								dvE_MaxGuests.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.MaxGuests).ElementVisibility;
@@ -2403,7 +2436,7 @@ namespace HA.HALo.WebApp
 
 								dvA_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 								if (dvA_GeneralOffer.Visible)
-									BindGeneralOffer(ddlAmentyGenOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlAmentyGenOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								break;
 
@@ -2420,7 +2453,7 @@ namespace HA.HALo.WebApp
 								dvM_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 
 								if (dvM_GeneralOffer.Visible)
-									BindGeneralOffer(ddlMiscGenOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlMiscGenOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								dvM_MysteryPrize.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.MysteryPrize).ElementVisibility;
 								dvM_SweepStakes.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.SweepStakes).ElementVisibility;
@@ -2445,7 +2478,7 @@ namespace HA.HALo.WebApp
 									ddlSlotOfferRedemp.SelectedValue = ZERO;
 								}
 								if (dvS_GeneralOffer.Visible)
-									BindGeneralOffer(ddlSlotGenOffer, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlSlotGenOffer, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								dvS_RequireOfferRedemption.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.RequireOfferRedemption).ElementVisibility;
 								dvS_EarnPoints.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.EarnPoints).ElementVisibility;
@@ -2485,7 +2518,7 @@ namespace HA.HALo.WebApp
 								}
 
 								if (dvT_GeneralOffer.Visible)
-									BindGeneralOffer(ddlTournament, listGeneralOffer(), "Value", "Text");
+									BindGeneralOffer(ddlTournament, listGeneralOffer(), VALUE, TEXT);
 								GeneralOfferBarcodeShowHide();
 								break;
 						}
@@ -2504,7 +2537,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("ddlOfferSubType_SelectedIndexChanged", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -2533,7 +2566,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("BindDropDown", "MasterOfferEdit", ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -2560,7 +2593,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("BindGeneralOffer", "MasterOfferEdit", ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -2573,21 +2606,21 @@ namespace HA.HALo.WebApp
 			DataTable dt = new DataTable();
 			try
 			{
-				dt.Columns.Add("Value");
-				dt.Columns.Add("Text");
+				dt.Columns.Add(VALUE);
+				dt.Columns.Add(TEXT);
 				DataRow dr = dt.NewRow();
-				dr["Value"] = ZERO;
-				dr["Text"] = "No";
+				dr[VALUE] = ZERO;
+				dr[TEXT] = "No";
 				dt.Rows.Add(dr);
 
 				dr = dt.NewRow();
-				dr["Value"] = "1";
-				dr["Text"] = "Yes";
+				dr[VALUE] = "1";
+				dr[TEXT] = "Yes";
 				dt.Rows.Add(dr);
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("listGeneralOffer", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 			return dt;
 		}
@@ -2634,7 +2667,7 @@ namespace HA.HALo.WebApp
 
 							dvH_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 							if (dvH_GeneralOffer.Visible)
-								BindGeneralOffer(ddlHotelGenOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlHotelGenOffer, listGeneralOffer(), VALUE, TEXT);
 							dvH_YieldRank.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.YieldRank).ElementVisibility;
 							dvH_ResnetCode.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.ResNetCode).ElementVisibility;
 
@@ -2673,7 +2706,7 @@ namespace HA.HALo.WebApp
 
 							dvF_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 							if (dvF_GeneralOffer.Visible)
-								BindGeneralOffer(ddlFoodGenOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlFoodGenOffer, listGeneralOffer(), VALUE, TEXT);
 
 							if (objPanelType != null && objPanelType.Rows.Count > 0)
 							{
@@ -2698,7 +2731,7 @@ namespace HA.HALo.WebApp
 
 							dvPR_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 							if (dvPR_GeneralOffer.Visible)
-								BindGeneralOffer(ddlPromoGeneralOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlPromoGeneralOffer, listGeneralOffer(), VALUE, TEXT);
 
 							if (objPanelType != null && objPanelType.Rows.Count > 0)
 							{
@@ -2724,7 +2757,7 @@ namespace HA.HALo.WebApp
 
 							dvG_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 							if (dvG_GeneralOffer.Visible)
-								BindGeneralOffer(ddlGameGenOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlGameGenOffer, listGeneralOffer(), VALUE, TEXT);
 							dvF_GroupCode.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.Multiplier).ElementVisibility;
 							dvF_Multiplier.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.Multiplier).ElementVisibility;
 
@@ -2758,7 +2791,7 @@ namespace HA.HALo.WebApp
 											pnlAmenities.Visible = pnlSlotDoller.Visible = pnlTournament.Visible = pnlMisc.Visible = pnlPromo.Visible = false;
 							dvP_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 							if (dvP_GeneralOffer.Visible)
-								BindGeneralOffer(ddlPromoGenOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlPromoGenOffer, listGeneralOffer(), VALUE, TEXT);
 
 							dvP_MysteryPrize.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.MysteryPrize).ElementVisibility;
 							dvP_SweepStakes.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.SweepStakes).ElementVisibility;
@@ -2802,7 +2835,7 @@ namespace HA.HALo.WebApp
 							}
 
 							if (dvE_GeneralOffer.Visible)
-								BindGeneralOffer(ddlEvents, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlEvents, listGeneralOffer(), VALUE, TEXT);
 							dvE_EventCode.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.EventCode).ElementVisibility;
 							dvE_MaxGuests.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.MaxGuests).ElementVisibility;
 
@@ -2836,7 +2869,7 @@ namespace HA.HALo.WebApp
 											pnlEvents.Visible = pnlSlotDoller.Visible = pnlTournament.Visible = pnlMisc.Visible = pnlPromo.Visible = false;
 							dvA_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 							if (dvA_GeneralOffer.Visible)
-								BindGeneralOffer(ddlAmentyGenOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlAmentyGenOffer, listGeneralOffer(), VALUE, TEXT);
 							if (objPanelType != null && objPanelType.Rows.Count > 0)
 							{
 								txtAmenitiesBilldept.Text = objPanelType.Rows[0]["BillingDepartment"] == DBNull.Value
@@ -2862,7 +2895,7 @@ namespace HA.HALo.WebApp
 							dvM_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 
 							if (dvM_GeneralOffer.Visible)
-								BindGeneralOffer(ddlMiscGenOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlMiscGenOffer, listGeneralOffer(), VALUE, TEXT);
 
 							dvM_MysteryPrize.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.MysteryPrize).ElementVisibility;
 							dvM_SweepStakes.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.SweepStakes).ElementVisibility;
@@ -2904,7 +2937,7 @@ namespace HA.HALo.WebApp
 
 							dvS_GeneralOffer.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.GeneralOffer).ElementVisibility;
 							if (dvS_GeneralOffer.Visible)
-								BindGeneralOffer(ddlSlotGenOffer, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlSlotGenOffer, listGeneralOffer(), VALUE, TEXT);
 
 							dvS_RequireOfferRedemption.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.RequireOfferRedemption).ElementVisibility;
 							dvS_EarnPoints.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.EarnPoints).ElementVisibility;
@@ -2981,7 +3014,7 @@ namespace HA.HALo.WebApp
 								dvT_General_Offer_Barcode.Visible = false;
 							}
 							if (dvT_GeneralOffer.Visible)
-								BindGeneralOffer(ddlTournament, listGeneralOffer(), "Value", "Text");
+								BindGeneralOffer(ddlTournament, listGeneralOffer(), VALUE, TEXT);
 
 							dvT_EventCode.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.EventCode).ElementVisibility;
 							dvT_MaxGuests.Visible = elementList.FirstOrDefault(x => x.ElementName == OfferPanelElements.MaxGuests).ElementVisibility;
@@ -3012,7 +3045,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("BindOfferMoreDetails", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -3037,7 +3070,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("btnClose_Click", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -3299,7 +3332,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("btnPropertyChanged_Click", MANAGE_MASTER_OFFERS, ex.Message);
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -3558,8 +3591,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("MoveInterestItems", "ManagePlayerInterests", ex.Message);
-
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -3606,8 +3638,7 @@ namespace HA.HALo.WebApp
 			}
 			catch (Exception ex)
 			{
-				ErrorLoggerDAL.ErrorLog("MoveAllInterestItems", "ManagePlayerInterests", ex.Message);
-
+				ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 			}
 		}
 
@@ -4075,15 +4106,15 @@ namespace HA.HALo.WebApp
 			SegmentID = Convert.ToInt64(hdnSegmentID.Value);
 			string modeValue = hdnMode.Value;
 			List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(SegmentID);
-			isPrivateOfferExists = list.Any(x => x.IsPrivate);
+			isPrivateOfferExists = list.Any(x => x.IsPrivate.Value);
 
 			if ((modeValue.Equals(ADD, StringComparison.InvariantCultureIgnoreCase) || modeValue.Equals(Copy, StringComparison.InvariantCultureIgnoreCase)) && list.Count > 0 && ((chkIsPrivate.Checked && !isPrivateOfferExists) || (!chkIsPrivate.Checked && isPrivateOfferExists)))
 			{
-				message = "Private offer can not be clubbed with non private offer";
+				message = Localize("PRIVATE_NON_PRIVATE_MSG");
 			}
-			else if(string.Equals(modeValue, VIEW) && list.Count > 1 && ((chkIsPrivate.Checked && !isPrivateOfferExists) || (!chkIsPrivate.Checked && isPrivateOfferExists)))
+			else if (string.Equals(modeValue, VIEW) && list.Count > 1 && ((chkIsPrivate.Checked && !isPrivateOfferExists) || (!chkIsPrivate.Checked && isPrivateOfferExists)))
 			{
-				message = "Private offer can not be clubbed with non private offer";
+				message = Localize("PRIVATE_NON_PRIVATE_MSG");
 			}
 			return list;
 		}

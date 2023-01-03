@@ -4,7 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
    public class DashboardPlayPlusManager
     {
@@ -18,12 +18,6 @@ namespace HA.HALo.WebApp.Business
        {
            return DashboardPlayPlusDAL.GetPlayPlusDetail(PlayerID);
        }
-
-       public int CheckPlayPlusFlag(long PlayerID)
-       {
-           return DashboardPlayPlusDAL.CheckPlayPlusFlag(PlayerID);
-       }
-
        #endregion
     }
 }

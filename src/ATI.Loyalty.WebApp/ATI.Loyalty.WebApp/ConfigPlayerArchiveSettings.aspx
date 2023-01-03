@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigPlayerArchiveSettings.aspx.cs" Inherits="HA.HALo.WebApp.ConfigPlayerArchiveSettings" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigPlayerArchiveSettings.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigPlayerArchiveSettings" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -428,6 +428,7 @@
                                     <asp:Button ID="btnCancelSchedule" runat="server" Text="<%$ Resources: CancelText %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancelSchedule_Click" />
                                  </asp:Panel>
                                 <asp:Panel ID="pnlBulkUpload" runat="server" Visible="true">                                     
+                                   <asp:Button ID="btnRecover" runat="server" Text="<%$ Resources: RecoverArchive %>"  CssClass="btn btn-sm btn-info" OnClick="btnRecover_Click" OnClientClick="ShowProgress();" />
                                     <asp:Button ID="btnAddArchive" runat="server" Text="<%$ Resources: AddArchive %>"  CssClass="btn btn-sm btn-info" OnClick="btnAddArchive_Click" OnClientClick="ShowProgress();" />
                                      <asp:Button ID="btnDonotArchive" runat="server" Text="<%$ Resources: DonotArchive %>"  CssClass="btn btn-sm btn-info" OnClick="btnDonotArchive_Click" OnClientClick="ShowProgress();" />
                                      <input id="btnArchiveCancel" class="btn btn-sm btn-secondary" style="width:100px;" value="Cancel" onclick="ShowPopupArchiveCancel()" />

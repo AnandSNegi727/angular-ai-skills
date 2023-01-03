@@ -1,6 +1,6 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Activities.Expressions;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.UserControls.Filters
+namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
     public partial class uc_Dropdown : System.Web.UI.UserControl, IReportUserControl
     {
@@ -97,7 +97,7 @@ namespace HA.HALo.WebApp.UserControls.Filters
         }
 
         #endregion
-
+     
         private void IsMandatory()
         {
             Initialval.Value = All;
@@ -219,10 +219,10 @@ namespace HA.HALo.WebApp.UserControls.Filters
                 }
             }
             transactionIds = transactionsStringBuilder.ToString();
-            if (transactionIds != "" && IsAllOptionSelected == false)
+            if ((transactionIds != "" && IsAllOptionSelected == false)|| (transactionIds != "" && FilterInfo.Attributes.ContainsKey(ReportAttribute.EnableSendingAllValues) && Convert.ToBoolean(FilterInfo.Attributes[ReportAttribute.EnableSendingAllValues])))
             {
                 return $"&{displayname}={transactionIds.Trim(',')}";
-            }
+            }            
             else return "";
         }
     }

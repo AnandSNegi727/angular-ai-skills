@@ -8,8 +8,8 @@ using BUSINESS.DAL.Interface;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -26,7 +26,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public ProfitabilityDAL()
         {
-            _connectionString = GlobalConstants.HALOCoreCnnString;
+            _connectionString = GlobalConstants.LOYALTYCONNSTRING;
         }
 
         /// <summary>
@@ -60,7 +60,8 @@ namespace BUSINESS.DAL
         public ProfitabilityDetails GetProfitabilityMainDetailForTour(long tourID)
         {
             ProfitabilityDetails profitabilityDetail = null;
-            var db = DatabaseFactory.CreateDatabase(_connectionString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(_connectionString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_CommissionReport]");
             db.AddInParameter(dbCommand, "@ConfirmationNumber", DbType.Int64, tourID);
             try
@@ -115,7 +116,8 @@ namespace BUSINESS.DAL
             profitabilityDetail.PromoRedeemed = zeroFromattedAmount;
             profitabilityDetail.PromoExpired = zeroFromattedAmount;
             profitabilityDetail.PromoIssued = zeroFromattedAmount;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_PromoTourAmount_Get");
             db.AddInParameter(dbCommand, "@TourId", DbType.Int64, tourID);
             try
@@ -163,7 +165,8 @@ namespace BUSINESS.DAL
         /// <param name="profitabilityDetail"></param>
         public void GetOffersAwardsAndCompsOfTour(long tourID, ProfitabilityDetails profitabilityDetail)
         {
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("BUS.usp_NonPromoAwardOfferandCompsRedeemedAtTour_sel");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, profitabilityDetail.PropertyID);
@@ -187,7 +190,8 @@ namespace BUSINESS.DAL
         {
             bool isSuccess = false;
             int timeout = 600;// 10 minutes timeout.
-            Database db = DatabaseFactory.CreateDatabase(_connectionString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(_connectionString);
             try
             {
                 using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, TimeSpan.FromSeconds(timeout)))

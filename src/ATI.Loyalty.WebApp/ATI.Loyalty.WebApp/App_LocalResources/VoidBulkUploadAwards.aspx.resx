@@ -138,11 +138,20 @@
   <data name="POPUP_TITLE" xml:space="preserve">
     <value>Award Details for Batch - </value>
   </data>
+  <data name="PRIVATE" xml:space="preserve">
+    <value>Private</value>
+  </data>
   <data name="RECORD_COUNT" xml:space="preserve">
     <value>Total Records</value>
   </data>
   <data name="STOP" xml:space="preserve">
     <value>Stop</value>
+  </data>
+  <data name="UNAUTHORIZED_NONPRIVATE" xml:space="preserve">
+    <value>User does not have the permission to void bulk non private awards.</value>
+  </data>
+  <data name="UNAUTHORIZED_PRIVATE" xml:space="preserve">
+    <value>User does not have the permission to void bulk private awards.</value>
   </data>
   <data name="UPLOADED_BY" xml:space="preserve">
     <value>Uploaded By</value>

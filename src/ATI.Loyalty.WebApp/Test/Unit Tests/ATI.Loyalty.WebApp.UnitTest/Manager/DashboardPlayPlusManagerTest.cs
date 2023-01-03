@@ -2,7 +2,7 @@ using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
@@ -65,17 +65,6 @@ namespace WebApp.UnitTest.Manager
             //Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(true, result.Tables.Count >= 0);
-        }
-
-        [TestMethod]
-        public void Execute_UpdateCustomButtonConfig_Success()
-        {
-            //Act
-            int result = _dashboardPlayPlusManager.CheckPlayPlusFlag(1);
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(0, result);
         }
     }
 }

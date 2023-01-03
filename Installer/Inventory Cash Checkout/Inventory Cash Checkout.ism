@@ -252,7 +252,8 @@
 		<col key="yes" def="s72">Name</col>
 		<col def="V0">Data</col>
 		<col def="S255">ISBuildSourcePath</col>
-		<row><td>ISXMLCFG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isxmlcfg.dll</td></row>
+		<row><td>ISSCHRPL.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isschrpl.dll</td></row>
+		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
 		<row><td>NewBinary11</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CustomSetupIco.ibd</td></row>
@@ -340,10 +341,8 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
-		<row><td>AllOtherFiles</td><td>{9DC07C78-6A99-4976-9DBD-8A4EA862B28E}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>Dlls</td><td>{0F20B56C-34DD-437E-8AEA-7F217520DF83}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>GiftPointsRedemptionClient.exe</td><td>{3A9A917F-CFB1-419E-AA4F-5000F3AFA978}</td><td>INSTALLDIR</td><td>264</td><td/><td>giftpointsredemptionclient.e</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>GiftPointsRedemptionClient.exe.config</td><td>{69A83319-DF7E-4486-9451-DDBF9F4E82C0}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>Executable</td><td>{322BCD02-6DB9-4D7D-B157-8F3AFFE422F9}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.inventorycashche</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1039,7 +1038,6 @@
 	<table name="CreateFolder">
 		<col key="yes" def="s72">Directory_</col>
 		<col key="yes" def="s72">Component_</col>
-		<row><td>INSTALLDIR</td><td>GiftPointsRedemptionClient.exe.config</td></row>
 	</table>
 
 	<table name="CustomAction">
@@ -1049,13 +1047,36 @@
 		<col def="S0">Target</col>
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
+		<row><td>CorrectINSTALLDIR</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+
+Dim CorrectedValue
+
+CorrectedValue = Trim(Session.Property("INSTALLDIR"))
+
+CorrectedValue = Mid(CorrectedValue, 1,Len(CorrectedValue) - 1)
+
+Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
+
+Dim AppName
+
+AppName = "ATI.Loyalty.InventoryCashCheckout"
+
+Session.Property("ApplicationName") = AppName
+</td><td>0</td><td>CorrectINSTALLDIR</td></row>
+		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C REN "[INSTALLDIR_MODIFIED]\[ApplicationName].exe.config" "Web.config" &amp; %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]" &amp; REN "[INSTALLDIR_MODIFIED]\Web.config" "[ApplicationName].exe.config"</td><td>0</td><td>EncryptConnectionString</td></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
-		<row><td>ISXmlCosting</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlCosting</td><td/><td/></row>
-		<row><td>ISXmlFinalize</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlFinalize</td><td/><td/></row>
-		<row><td>ISXmlInstall</td><td>3073</td><td>ISXMLCFG.DLL</td><td>ISXmlInstall</td><td/><td/></row>
-		<row><td>ISXmlRollback</td><td>3329</td><td>ISXMLCFG.DLL</td><td>ISXmlRollback</td><td/><td/></row>
-		<row><td>ISXmlUnInstall</td><td>3073</td><td>ISXMLCFG.DLL</td><td>ISXmlUnInstall</td><td/><td/></row>
+		<row><td>ISSearchReplaceCosting</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceCosting</td><td/><td/></row>
+		<row><td>ISSearchReplaceFinalize</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceFinalize</td><td/><td/></row>
+		<row><td>ISSearchReplaceInstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceInstall</td><td/><td/></row>
+		<row><td>ISSearchReplaceRollback</td><td>3329</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceRollback</td><td/><td/></row>
+		<row><td>ISSearchReplaceUninstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceUninstall</td><td/><td/></row>
+		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
@@ -1866,10 +1887,8 @@
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
-		<row><td>InventoryCashCheckout</td><td>AllOtherFiles</td></row>
 		<row><td>InventoryCashCheckout</td><td>Dlls</td></row>
-		<row><td>InventoryCashCheckout</td><td>GiftPointsRedemptionClient.exe</td></row>
-		<row><td>InventoryCashCheckout</td><td>GiftPointsRedemptionClient.exe.config</td></row>
+		<row><td>InventoryCashCheckout</td><td>Executable</td></row>
 	</table>
 
 	<table name="File">
@@ -1884,8 +1903,8 @@
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>giftpointsredemptionclient.e</td><td>GiftPointsRedemptionClient.exe</td><td>GIFTPO~1.EXE|GiftPointsRedemptionClient.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>1</td><td/></row>
-		<row><td>giftpointsredemptionclient.e1</td><td>AllOtherFiles</td><td>GIFTPO~1.CON|GiftPointsRedemptionClient.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.inventorycashche</td><td>Executable</td><td>ATI.Loyalty.InventoryCashCheckout.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.InventoryCashCheckout.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.inventorycashche1</td><td>Executable</td><td>ATI.Loyalty.InventoryCashCheckout.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.InventoryCashCheckout.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2033,10 +2052,8 @@
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
-		<row><td>AllOtherFiles</td><td/><td/><td>_F081459C_487D_4C00_AB7D_D0B48E88EF73_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>Dlls</td><td/><td/><td>_E8BD4B69_90E7_4E76_8BA9_7CE268DA1A0B_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>GiftPointsRedemptionClient.exe</td><td/><td/><td>_1C668606_1F97_4BCA_B80C_4A9F2FE6B70E_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>GiftPointsRedemptionClient.exe.config</td><td/><td/><td>_6E9C411C_FECF_4742_B413_B4B92741AE7C_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>Executable</td><td/><td/><td>_E2A23A72_9E00_4F4B_B17A_6B6CFCCD1B84_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2129,7 +2146,7 @@
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES8&gt;</td><td>4</td><td>*.dll</td><td/><td>0</td></row>
+		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;</td><td>4</td><td>*.dll</td><td/><td>10</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2379,6 +2396,7 @@
 		<row><td>PATH_TO_RELEASE_FILES6</td><td>&lt;ISProjectFolder&gt;\..\..\\UI\GiftPointRedemption\Source\AwardPurchases\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\Gateway\Open\Source\Penn.SeeSide.WinService\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES8</td><td>&lt;ISProjectFolder&gt;\..\..\UI\GiftPointRedemption\Source\AwardPurchases\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES9</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.InventoryCashCheckout\ATI.Loyalty.InventoryCashCheckout\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -2651,6 +2669,10 @@
 		<col def="S0">Replace</col>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
+		<row><td>DBName</td><td>ConnetionStringChangeSet</td><td>**DBNAME**</td><td>[EDIT_DB_NAME]</td><td>1</td><td>3</td></row>
+		<row><td>DBPassword</td><td>ConnetionStringChangeSet</td><td>**DBPASSWORD**</td><td>[EDIT_DB_PASSWORD]</td><td>1</td><td>4</td></row>
+		<row><td>DBServer</td><td>ConnetionStringChangeSet</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>1</td><td>1</td></row>
+		<row><td>DBUser</td><td>ConnetionStringChangeSet</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>0</td><td>2</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -2662,6 +2684,7 @@
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
+		<row><td>ConnetionStringChangeSet</td><td>Executable</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -6312,6 +6335,8 @@
 		<row><td>ID_STRING3244</td><td>1033</td><td>setting[@name="CorpProp" and @serializeAs="String"]</td><td>0</td><td/><td>-1977209812</td></row>
 		<row><td>ID_STRING3245</td><td>1033</td><td>value</td><td>0</td><td/><td>-1977207764</td></row>
 		<row><td>ID_STRING3246</td><td>1033</td><td>A7</td><td>0</td><td/><td>-1977207764</td></row>
+		<row><td>ID_STRING3247</td><td>1033</td><td>Inventory Cash Checkout</td><td>0</td><td/><td>1655344206</td></row>
+		<row><td>ID_STRING3248</td><td>1033</td><td>Inventory Cash Checkout</td><td>0</td><td/><td>1655356494</td></row>
 		<row><td>ID_STRING325</td><td>1033</td><td>name</td><td>0</td><td/><td>1118164206</td></row>
 		<row><td>ID_STRING326</td><td>1033</td><td>FLEXDB</td><td>0</td><td/><td>1118164206</td></row>
 		<row><td>ID_STRING327</td><td>1033</td><td>providerName</td><td>0</td><td/><td>1118164206</td></row>
@@ -7710,58 +7735,58 @@
 		<row><td>ISXmlElement583</td><td>NoISXmlFile</td><td>ISXmlElement582</td><td>##ID_STRING2770##</td><td>##ID_STRING2771##</td><td>25</td></row>
 		<row><td>ISXmlElement584</td><td>NoISXmlFile</td><td>ISXmlElement577</td><td>##ID_STRING2776##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement585</td><td>NoISXmlFile</td><td>ISXmlElement584</td><td>##ID_STRING2777##</td><td>##ID_STRING2778##</td><td>25</td></row>
-		<row><td>ISXmlElement586</td><td>ISXmlFile1</td><td/><td>##ID_STRING3088##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement587</td><td>ISXmlFile1</td><td>ISXmlElement586</td><td>##ID_STRING3089##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement588</td><td>ISXmlFile1</td><td>ISXmlElement587</td><td>##ID_STRING3094##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement589</td><td>ISXmlFile1</td><td>ISXmlElement587</td><td>##ID_STRING3099##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement586</td><td>NoISXmlFile</td><td/><td>##ID_STRING3088##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement587</td><td>NoISXmlFile</td><td>ISXmlElement586</td><td>##ID_STRING3089##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement588</td><td>NoISXmlFile</td><td>ISXmlElement587</td><td>##ID_STRING3094##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement589</td><td>NoISXmlFile</td><td>ISXmlElement587</td><td>##ID_STRING3099##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement59</td><td>NoISXmlFile</td><td>ISXmlElement58</td><td>##ID_STRING282##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement590</td><td>ISXmlFile1</td><td>ISXmlElement589</td><td>##ID_STRING3106##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement591</td><td>ISXmlFile1</td><td>ISXmlElement586</td><td>##ID_STRING3107##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement592</td><td>ISXmlFile1</td><td>ISXmlElement591</td><td>##ID_STRING3114##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement593</td><td>ISXmlFile1</td><td>ISXmlElement586</td><td>##ID_STRING3115##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement594</td><td>ISXmlFile1</td><td>ISXmlElement593</td><td>##ID_STRING3116##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement595</td><td>ISXmlFile1</td><td>ISXmlElement594</td><td>##ID_STRING3119##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement596</td><td>ISXmlFile1</td><td>ISXmlElement594</td><td>##ID_STRING3122##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement597</td><td>ISXmlFile1</td><td>ISXmlElement593</td><td>##ID_STRING3127##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement598</td><td>ISXmlFile1</td><td>ISXmlElement597</td><td>##ID_STRING3130##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement599</td><td>ISXmlFile1</td><td>ISXmlElement597</td><td>##ID_STRING3133##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement590</td><td>NoISXmlFile</td><td>ISXmlElement589</td><td>##ID_STRING3106##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement591</td><td>NoISXmlFile</td><td>ISXmlElement586</td><td>##ID_STRING3107##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement592</td><td>NoISXmlFile</td><td>ISXmlElement591</td><td>##ID_STRING3114##</td><td/><td>128</td></row>
+		<row><td>ISXmlElement593</td><td>NoISXmlFile</td><td>ISXmlElement586</td><td>##ID_STRING3115##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement594</td><td>NoISXmlFile</td><td>ISXmlElement593</td><td>##ID_STRING3116##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement595</td><td>NoISXmlFile</td><td>ISXmlElement594</td><td>##ID_STRING3119##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement596</td><td>NoISXmlFile</td><td>ISXmlElement594</td><td>##ID_STRING3122##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement597</td><td>NoISXmlFile</td><td>ISXmlElement593</td><td>##ID_STRING3127##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement598</td><td>NoISXmlFile</td><td>ISXmlElement597</td><td>##ID_STRING3130##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement599</td><td>NoISXmlFile</td><td>ISXmlElement597</td><td>##ID_STRING3133##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement6</td><td>NoISXmlFile</td><td>ISXmlElement4</td><td>##ID_STRING34##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement60</td><td>NoISXmlFile</td><td/><td>##ID_STRING301##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement600</td><td>ISXmlFile1</td><td>ISXmlElement593</td><td>##ID_STRING3138##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement601</td><td>ISXmlFile1</td><td>ISXmlElement600</td><td>##ID_STRING3143##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement602</td><td>ISXmlFile1</td><td>ISXmlElement600</td><td>##ID_STRING3148##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement603</td><td>ISXmlFile1</td><td>ISXmlElement600</td><td>##ID_STRING3151##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement604</td><td>ISXmlFile1</td><td>ISXmlElement600</td><td>##ID_STRING3154##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement605</td><td>ISXmlFile1</td><td>ISXmlElement600</td><td>##ID_STRING3157##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement606</td><td>ISXmlFile1</td><td>ISXmlElement600</td><td>##ID_STRING3160##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement607</td><td>ISXmlFile1</td><td>ISXmlElement600</td><td>##ID_STRING3163##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement608</td><td>ISXmlFile1</td><td>ISXmlElement607</td><td>##ID_STRING3168##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement609</td><td>ISXmlFile1</td><td>ISXmlElement593</td><td>##ID_STRING3173##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement600</td><td>NoISXmlFile</td><td>ISXmlElement593</td><td>##ID_STRING3138##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement601</td><td>NoISXmlFile</td><td>ISXmlElement600</td><td>##ID_STRING3143##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement602</td><td>NoISXmlFile</td><td>ISXmlElement600</td><td>##ID_STRING3148##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement603</td><td>NoISXmlFile</td><td>ISXmlElement600</td><td>##ID_STRING3151##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement604</td><td>NoISXmlFile</td><td>ISXmlElement600</td><td>##ID_STRING3154##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement605</td><td>NoISXmlFile</td><td>ISXmlElement600</td><td>##ID_STRING3157##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement606</td><td>NoISXmlFile</td><td>ISXmlElement600</td><td>##ID_STRING3160##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement607</td><td>NoISXmlFile</td><td>ISXmlElement600</td><td>##ID_STRING3163##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement608</td><td>NoISXmlFile</td><td>ISXmlElement607</td><td>##ID_STRING3168##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement609</td><td>NoISXmlFile</td><td>ISXmlElement593</td><td>##ID_STRING3173##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement61</td><td>NoISXmlFile</td><td>ISXmlElement60</td><td>##ID_STRING302##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement610</td><td>ISXmlFile1</td><td>ISXmlElement609</td><td>##ID_STRING3178##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement611</td><td>ISXmlFile1</td><td>ISXmlElement609</td><td>##ID_STRING3183##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement612</td><td>ISXmlFile1</td><td>ISXmlElement609</td><td>##ID_STRING3186##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement613</td><td>ISXmlFile1</td><td>ISXmlElement609</td><td>##ID_STRING3189##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement614</td><td>ISXmlFile1</td><td>ISXmlElement609</td><td>##ID_STRING3192##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement615</td><td>ISXmlFile1</td><td>ISXmlElement609</td><td>##ID_STRING3195##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement616</td><td>ISXmlFile1</td><td>ISXmlElement609</td><td>##ID_STRING3198##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement617</td><td>ISXmlFile1</td><td>ISXmlElement616</td><td>##ID_STRING3203##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement618</td><td>ISXmlFile1</td><td>ISXmlElement586</td><td>##ID_STRING3204##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement619</td><td>ISXmlFile1</td><td>ISXmlElement618</td><td>##ID_STRING3209##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement610</td><td>NoISXmlFile</td><td>ISXmlElement609</td><td>##ID_STRING3178##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement611</td><td>NoISXmlFile</td><td>ISXmlElement609</td><td>##ID_STRING3183##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement612</td><td>NoISXmlFile</td><td>ISXmlElement609</td><td>##ID_STRING3186##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement613</td><td>NoISXmlFile</td><td>ISXmlElement609</td><td>##ID_STRING3189##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement614</td><td>NoISXmlFile</td><td>ISXmlElement609</td><td>##ID_STRING3192##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement615</td><td>NoISXmlFile</td><td>ISXmlElement609</td><td>##ID_STRING3195##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement616</td><td>NoISXmlFile</td><td>ISXmlElement609</td><td>##ID_STRING3198##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement617</td><td>NoISXmlFile</td><td>ISXmlElement616</td><td>##ID_STRING3203##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement618</td><td>NoISXmlFile</td><td>ISXmlElement586</td><td>##ID_STRING3204##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement619</td><td>NoISXmlFile</td><td>ISXmlElement618</td><td>##ID_STRING3209##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement62</td><td>NoISXmlFile</td><td>ISXmlElement61</td><td>##ID_STRING307##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement620</td><td>ISXmlFile1</td><td>ISXmlElement586</td><td>##ID_STRING3210##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement621</td><td>ISXmlFile1</td><td>ISXmlElement620</td><td>##ID_STRING3211##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement622</td><td>ISXmlFile1</td><td>ISXmlElement621</td><td>##ID_STRING3216##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement623</td><td>ISXmlFile1</td><td>ISXmlElement622</td><td>##ID_STRING3217##</td><td>##ID_STRING3218##</td><td>25</td></row>
-		<row><td>ISXmlElement624</td><td>ISXmlFile1</td><td>ISXmlElement621</td><td>##ID_STRING3223##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement625</td><td>ISXmlFile1</td><td>ISXmlElement624</td><td>##ID_STRING3224##</td><td>##ID_STRING3225##</td><td>25</td></row>
-		<row><td>ISXmlElement626</td><td>ISXmlFile1</td><td>ISXmlElement621</td><td>##ID_STRING3230##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement627</td><td>ISXmlFile1</td><td>ISXmlElement626</td><td>##ID_STRING3231##</td><td>##ID_STRING3232##</td><td>25</td></row>
-		<row><td>ISXmlElement628</td><td>ISXmlFile1</td><td>ISXmlElement621</td><td>##ID_STRING3237##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement629</td><td>ISXmlFile1</td><td>ISXmlElement628</td><td>##ID_STRING3238##</td><td>##ID_STRING3239##</td><td>25</td></row>
+		<row><td>ISXmlElement620</td><td>NoISXmlFile</td><td>ISXmlElement586</td><td>##ID_STRING3210##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement621</td><td>NoISXmlFile</td><td>ISXmlElement620</td><td>##ID_STRING3211##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement622</td><td>NoISXmlFile</td><td>ISXmlElement621</td><td>##ID_STRING3216##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement623</td><td>NoISXmlFile</td><td>ISXmlElement622</td><td>##ID_STRING3217##</td><td>##ID_STRING3218##</td><td>25</td></row>
+		<row><td>ISXmlElement624</td><td>NoISXmlFile</td><td>ISXmlElement621</td><td>##ID_STRING3223##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement625</td><td>NoISXmlFile</td><td>ISXmlElement624</td><td>##ID_STRING3224##</td><td>##ID_STRING3225##</td><td>25</td></row>
+		<row><td>ISXmlElement626</td><td>NoISXmlFile</td><td>ISXmlElement621</td><td>##ID_STRING3230##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement627</td><td>NoISXmlFile</td><td>ISXmlElement626</td><td>##ID_STRING3231##</td><td>##ID_STRING3232##</td><td>25</td></row>
+		<row><td>ISXmlElement628</td><td>NoISXmlFile</td><td>ISXmlElement621</td><td>##ID_STRING3237##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement629</td><td>NoISXmlFile</td><td>ISXmlElement628</td><td>##ID_STRING3238##</td><td>##ID_STRING3239##</td><td>25</td></row>
 		<row><td>ISXmlElement63</td><td>NoISXmlFile</td><td>ISXmlElement61</td><td>##ID_STRING314##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement630</td><td>ISXmlFile1</td><td>ISXmlElement621</td><td>##ID_STRING3244##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement631</td><td>ISXmlFile1</td><td>ISXmlElement630</td><td>##ID_STRING3245##</td><td>##ID_STRING3246##</td><td>25</td></row>
+		<row><td>ISXmlElement630</td><td>NoISXmlFile</td><td>ISXmlElement621</td><td>##ID_STRING3244##</td><td/><td>9</td></row>
+		<row><td>ISXmlElement631</td><td>NoISXmlFile</td><td>ISXmlElement630</td><td>##ID_STRING3245##</td><td>##ID_STRING3246##</td><td>25</td></row>
 		<row><td>ISXmlElement64</td><td>NoISXmlFile</td><td>ISXmlElement61</td><td>##ID_STRING321##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement65</td><td>NoISXmlFile</td><td>ISXmlElement60</td><td>##ID_STRING322##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement66</td><td>NoISXmlFile</td><td>ISXmlElement65</td><td>##ID_STRING329##</td><td/><td>9</td></row>
@@ -8690,7 +8715,6 @@
 		<col def="I4">ISAttributes</col>
 		<col def="S0">SelectionNamespaces</col>
 		<col def="S255">Encoding</col>
-		<row><td>ISXmlFile1</td><td>##ID_STRING3087##</td><td>GiftPointsRedemptionClient.exe.config</td><td>INSTALLDIR</td><td>4</td><td/><td/></row>
 	</table>
 
 	<table name="ISXmlLocator">
@@ -8714,15 +8738,15 @@
 		<row><td>NewShortcut1_81216B44807C4DFCAEC2C044A4836D22.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_8BE999A30BC644B2822CF3033352F8F4.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_8EAA4EBE0170467DAEB9BCAF6BC7EF9C.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\HALo.SideCar.Client.exe</td><td>0</td></row>
-		<row><td>NewShortcut1_9ED3C62201B2420FBBF218CEAB2E3102.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_A9E4C24D160347F6B761422B490AF62E.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
+		<row><td>NewShortcut1_B3992CAF11704B1A94A61FEE96112036.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.InventoryCashCheckout.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_E86B8D17B499453799921FC77471FC47.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\HALo.SideCar.Client.AutoUpdater.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_FCC21115761A4943AA19A55137FD9644.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_47C6ADCFCF6641638C02A0C511A10056.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_788C686DA28D44089EF5CEB6B46DDC1D.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_87566F2F1FE54C979AC5B88546D8021B.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES6&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_C266CFA690D84094BA48F5DE6A8B53E6.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
-		<row><td>NewShortcut2_C558E4B4EC834F9FA17A6DE4152336A0.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
+		<row><td>NewShortcut2_CC3B919419FE441DB79AB327FDB3440E.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.InventoryCashCheckout.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_E2E07C7C97A84EB9BED5F4A92F989740.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_F70F6050C7F1423696E9C17C9484DE99.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 	</table>
@@ -8757,20 +8781,26 @@
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
 		<row><td>BindImage</td><td/><td>4300</td><td>BindImage</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
+		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
 		<row><td>CreateFolders</td><td/><td>3700</td><td>CreateFolders</td><td/></row>
 		<row><td>CreateShortcuts</td><td/><td>4500</td><td>CreateShortcuts</td><td/></row>
 		<row><td>DeleteServices</td><td>VersionNT</td><td>2000</td><td>DeleteServices</td><td/></row>
 		<row><td>DuplicateFiles</td><td/><td>4210</td><td>DuplicateFiles</td><td/></row>
+		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
-		<row><td>ISXmlCosting</td><td/><td>1502</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlFinalize</td><td/><td>6602</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlInstall</td><td/><td>4001</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlRollback</td><td/><td>1503</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlUnInstall</td><td/><td>3501</td><td>This action is required for XML configuration to function properly.</td><td/></row>
+		<row><td>ISSearchReplaceCosting</td><td/><td>1500</td><td/><td/></row>
+		<row><td>ISSearchReplaceFinalize</td><td/><td>6604</td><td/><td/></row>
+		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
+		<row><td>ISSearchReplaceRollback</td><td/><td>1502</td><td/><td/></row>
+		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
+		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td/><td>6603</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
@@ -9168,6 +9198,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ARPURLINFOABOUT</td><td>##ID_STRING4##</td><td/></row>
 		<row><td>AgreeToLicense</td><td>No</td><td/></row>
 		<row><td>ApplicationUsers</td><td>AllUsers</td><td/></row>
+		<row><td>CMD_PATH</td><td>C:\Windows\System32\cmd.exe</td><td/></row>
 		<row><td>DWUSINTERVAL</td><td>30</td><td/></row>
 		<row><td>DWUSLINK</td><td>CE5C205FBE6B80DF89ACB78FC9DB978FFEFC808FCE1BF7E8CEAB809F9E5CC7C8AE7CF0F889AC</td><td/></row>
 		<row><td>DefaultUIFont</td><td>Tahoma8</td><td/></row>
@@ -9199,6 +9230,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_SVC_PWD</td><td/><td/></row>
 		<row><td>EDIT_SVC_USER</td><td/><td/></row>
 		<row><td>ErrorDialog</td><td>SetupError</td><td/></row>
+		<row><td>INSTALLDIR_MODIFIED</td><td/><td/></row>
 		<row><td>INSTALLLEVEL</td><td>100</td><td/></row>
 		<row><td>ISCHECKFORPRODUCTUPDATES</td><td>1</td><td/></row>
 		<row><td>ISENABLEDWUSFINISHDIALOG</td><td/><td/></row>
@@ -9349,6 +9381,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="L255">FileName</col>
 		<col def="s72">DirProperty</col>
 		<col def="i2">InstallMode</col>
+		<row><td>NewShortcut1</td><td>Executable</td><td/><td>newfolder1</td><td>2</td></row>
 	</table>
 
 	<table name="RemoveIniFile">
@@ -9434,8 +9467,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">ISComments</col>
 		<col def="S255">ISShortcutName</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING2932##</td><td>GiftPointsRedemptionClient.exe</td><td>[INSTALLDIR]GiftPointsRedemptionClient.exe</td><td/><td/><td/><td>NewShortcut1_9ED3C62201B2420FBBF218CEAB2E3102.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING2933##</td><td>GiftPointsRedemptionClient.exe</td><td>[INSTALLDIR]GiftPointsRedemptionClient.exe</td><td/><td/><td/><td>NewShortcut2_C558E4B4EC834F9FA17A6DE4152336A0.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING3247##</td><td>Executable</td><td>[INSTALLDIR]ATI.Loyalty.InventoryCashCheckout.exe</td><td/><td/><td/><td>NewShortcut1_B3992CAF11704B1A94A61FEE96112036.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING3248##</td><td>Executable</td><td>[INSTALLDIR]ATI.Loyalty.InventoryCashCheckout.exe</td><td/><td/><td/><td>NewShortcut2_CC3B919419FE441DB79AB327FDB3440E.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="Signature">

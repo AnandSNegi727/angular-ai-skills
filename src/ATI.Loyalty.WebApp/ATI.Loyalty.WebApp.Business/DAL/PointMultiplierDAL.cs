@@ -8,8 +8,8 @@ using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -25,7 +25,8 @@ namespace BUSINESS.DAL
         public List<AssetsIdentifier> GetAssetIdentifier()
         {
             List<AssetsIdentifier> events = new List<AssetsIdentifier>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_Asset_GetAll");
             try
             {
@@ -57,7 +58,8 @@ namespace BUSINESS.DAL
         public List<PointMultiplier> GetPointMultiplierById(PointMultiplier objEntity)
         {
             var lstReturn = new List<PointMultiplier>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_PointMultiplier_GetAll");
             if (objEntity.PointMultiplierID > 0)
                 db.AddInParameter(dbCommand, "@PointMultiplierID", DbType.Int64, objEntity.PointMultiplierID);
@@ -122,7 +124,8 @@ namespace BUSINESS.DAL
         public List<AssetsIdentifier> GetPointMultiplierName()
         {
             List<AssetsIdentifier> events = new List<AssetsIdentifier>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_PointMultiplier_GetAllName");
             try
             {
@@ -154,7 +157,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetEarningTimeframe(bool active = true)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             DataSet ds = new DataSet();
             dbCommand = db.GetStoredProcCommand("[FLX].[USP_UC_X_PointMultiplier_EarningTimeframe_Get]");
@@ -175,7 +179,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetPointMultiplierfilters()
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             DataSet ds = new DataSet();
             dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_PointMultiplierStatus_GetAll]");
@@ -202,7 +207,8 @@ namespace BUSINESS.DAL
             List<AgeFilterType> listAgeFilterType = new List<AgeFilterType>();
 
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_AgeFilterType_Get");
 
             try
@@ -244,7 +250,8 @@ namespace BUSINESS.DAL
             byte result = 4;
             DataSet dsTransaction = new DataSet();
             int timeout = 1200; // 20 Min CommandTimeOut as Reprocess might take time.
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, TimeSpan.FromSeconds(timeout)))

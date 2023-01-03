@@ -7,21 +7,12 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
     public partial class DashBoardTrips
     {
-
-        /// <summary>
-        /// btnDateTripHistry control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnDateTripHistry;
 
         /// <summary>
         /// btnPlyrTrpHstry control.
@@ -33,76 +24,112 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnPlyrTrpHstry;
 
         /// <summary>
-        /// lifeToTrpHstry control.
+        /// btnTripSummary control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lifeToTrpHstry;
+        protected global::System.Web.UI.WebControls.LinkButton btnTripSummary;
 
         /// <summary>
-        /// UpdPnlLfeTrpHstry control.
+        /// btnPlayerRatings control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.UpdatePanel UpdPnlLfeTrpHstry;
+        protected global::System.Web.UI.WebControls.LinkButton btnPlayerRatings;
 
         /// <summary>
-        /// ddlLtdTripsDateRange control.
+        /// btnActivityCharts control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlLtdTripsDateRange;
+        protected global::System.Web.UI.WebControls.LinkButton btnActivityCharts;
 
         /// <summary>
-        /// dvCustomStrtDate control.
+        /// dvTripPlayerRatings control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvCustomStrtDate;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvTripPlayerRatings;
 
         /// <summary>
-        /// txtStartDate control.
+        /// txtTripNumber control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtStartDate;
+        protected global::System.Web.UI.WebControls.TextBox txtTripNumber;
 
         /// <summary>
-        /// dvCustomEndDate control.
+        /// txtRatingId control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvCustomEndDate;
+        protected global::System.Web.UI.WebControls.TextBox txtRatingId;
 
         /// <summary>
-        /// txtEndDate control.
+        /// txtFromDate control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtEndDate;
+        protected global::System.Web.UI.WebControls.TextBox txtFromDate;
 
         /// <summary>
-        /// ddlBuckets control.
+        /// txtToDate control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox ddlBuckets;
+        protected global::System.Web.UI.WebControls.TextBox txtToDate;
+
+        /// <summary>
+        /// lblProperty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblProperty;
+
+        /// <summary>
+        /// ddlPropertyGroup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListBox ddlPropertyGroup;
+
+        /// <summary>
+        /// lblRatingType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblRatingType;
+
+        /// <summary>
+        /// ddlRatingType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListBox ddlRatingType;
 
         /// <summary>
         /// lnkSearch control.
@@ -111,25 +138,70 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lnkSearch;
+        protected global::System.Web.UI.WebControls.Button lnkSearch;
 
         /// <summary>
-        /// lnkTrpNmbr control.
+        /// dvPaging control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lnkTrpNmbr;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvPaging;
 
         /// <summary>
-        /// updateProgress control.
+        /// lblFrstTrp control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.UpdateProgress updateProgress;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblFrstTrp;
+
+        /// <summary>
+        /// btnFirstTrp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnFirstTrp;
+
+        /// <summary>
+        /// lblNxtTrp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblNxtTrp;
+
+        /// <summary>
+        /// ddlPaging control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlPaging;
+
+        /// <summary>
+        /// lblLstTrp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblLstTrp;
+
+        /// <summary>
+        /// btnLstTrp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnLstTrp;
 
         /// <summary>
         /// plyrTripHstry control.
@@ -165,169 +237,43 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucTripHisotryUserSelectGraph ucUserSeletedGraph;
+        protected global::ATI.Loyalty.WebApp.ucTripHisotryUserSelectGraph ucUserSeletedGraph;
 
         /// <summary>
-        /// divGraph1 control.
+        /// divPlayerChart control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divGraph1;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPlayerChart;
 
         /// <summary>
-        /// lblDefaultProperty control.
+        /// ucPlayerChart control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDefaultProperty;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_PlayerChart ucPlayerChart;
 
         /// <summary>
-        /// updCharCriteria control.
+        /// divTripSummary control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.UpdatePanel updCharCriteria;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTripSummary;
 
         /// <summary>
-        /// ddlPreSetView control.
+        /// ucPlayerLTDTripSummary control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlPreSetView;
-
-        /// <summary>
-        /// ddlChartBuckets control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlChartBuckets;
-
-        /// <summary>
-        /// dvCustomStrtDateChart control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvCustomStrtDateChart;
-
-        /// <summary>
-        /// txtfrom control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtfrom;
-
-        /// <summary>
-        /// dvCustomEndDateChart control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvCustomEndDateChart;
-
-        /// <summary>
-        /// txtTo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTo;
-
-        /// <summary>
-        /// btnLineGraph control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnLineGraph;
-
-        /// <summary>
-        /// upd3 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel upd3;
-
-        /// <summary>
-        /// UltraChart1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Infragistics.WebUI.UltraWebChart.UltraChart UltraChart1;
-
-        /// <summary>
-        /// chkBoxListParameters control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBoxList chkBoxListParameters;
-
-        /// <summary>
-        /// lblRatingsCnt control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblRatingsCnt;
-
-        /// <summary>
-        /// updPnlRtngType control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel updPnlRtngType;
-
-        /// <summary>
-        /// grdVwRatingType control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView grdVwRatingType;
-
-        /// <summary>
-        /// btnPrevious control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnPrevious;
-
-        /// <summary>
-        /// btnNext control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNext;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_PlayerLTDTripSummary ucPlayerLTDTripSummary;
 
         /// <summary>
         /// ucAlert control.
@@ -336,7 +282,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucAlert;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucAlert;
 
         /// <summary>
         /// hidTripNumber control.

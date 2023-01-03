@@ -34,22 +34,13 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         DataSet getFunctionsForUserGroup(long GroupId, string SelectedFlag, bool blGlobalPrivilagr);
         /// <summary>
-        /// Creates the function group.
+        ///Creates the function group.
         /// </summary>
-        /// <param name="GroupId">The group identifier.</param>
-        /// <param name="FunctionList">The function list.</param>
+        /// <param name="dtFunctionGroup"></param>
         /// <param name="updatedBy">The updated by.</param>
         /// <returns></returns>
-        bool createFunctionGroup(long GroupId, string FunctionList, string updatedBy);
-        /// <summary>
-        /// Creates the ad group site list.
-        /// </summary>
-        /// <param name="GroupId">The group identifier.</param>
-        /// <param name="FunctionList">The function list.</param>
-        /// <param name="updatedBy">The updated by.</param>
-        /// <param name="DefualtSiteId">The defualt site identifier.</param>
-        /// <returns></returns>
-        bool createADGroupSiteList(long GroupId, string FunctionList, string updatedBy, int DefualtSiteId);
+        bool createFunctionGroup(DataTable dtFunctionGroup, string updatedBy);
+   
         /// <summary>
         /// Gets the sitesfor ad group.
         /// </summary>
@@ -79,7 +70,7 @@ namespace BUSINESS.Interfaces
         /// <param name="blGlobalPrivilagr">if set to <c>true</c> [bl global privilagr].</param>
         /// <param name="functionCategoryId">The function category identifier.</param>
         /// <returns></returns>
-        DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null);
+        DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null, bool? isExport = null);
 
         /// <summary>
         /// Gets the function category list.
@@ -96,7 +87,7 @@ namespace BUSINESS.Interfaces
         /// <param name="AccountStatus">The account status.</param>
         /// <param name="FailedAttemptFlag">if set to <c>true</c> [failed attempt flag].</param>
         /// <returns></returns>
-        bool insertPlayerAccessLog(DateTime LogDateTime, string UniversalPlayerID, string UserName, long PropertyID, string AccountStatus, bool FailedAttemptFlag,string Comments);
+        bool insertPlayerAccessLog(DateTime LogDateTime, string UniversalPlayerID, string UserName, long PropertyID, string AccountStatus, bool FailedAttemptFlag, string Comments);
 
         /// <summary>
         /// Gets the restricted permission all.

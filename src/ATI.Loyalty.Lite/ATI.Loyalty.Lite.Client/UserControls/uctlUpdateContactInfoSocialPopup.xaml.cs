@@ -5,11 +5,12 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlUpdateContactInfoSocialPopup.xaml
@@ -33,14 +34,15 @@ namespace HALo.SideCar.Client.UserControls
                 SocialTypeComboBox.SelectedValue = _social.SocialTypeID;
                 txtAccountName.Text = _social.AccountIdentifier;
                 StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_social.ContactStatusTypeID));
-                chkBad.IsChecked = _social.BadSocial;
                 chkOptin.IsChecked = _social.OptIn;
                 chkPreferred.IsChecked = _social.Preferred;
                 chkGlobalPreference.IsChecked = _social.GlobalPreferences;
                 DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-SOCIAL";
 
             }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
+
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -52,6 +54,7 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUpdateContactInfoSocialPopup CloseButton_Click -->" + ex.Message);
             }
         }
+
         private void bindSocial()
         {
             var ds = clientManager.GetSocialTypeList();
@@ -60,13 +63,16 @@ namespace HALo.SideCar.Client.UserControls
                 SocialTypeComboBox.ItemsSource = ds;
                 SocialTypeComboBox.DisplayMemberPath = "SocialTypeName";
                 SocialTypeComboBox.SelectedValuePath = "SocialTypeID";
+                SocialTypeComboBox.SelectedIndex = 0;
             }
         }
+
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(x => x.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -79,12 +85,14 @@ namespace HALo.SideCar.Client.UserControls
                 }
             }
         }
+
         public static void SetAction(string action, ContactSocial social = null)
         {
             Action = action;
             _social = social;
 
         }
+
         private bool Validate()
         {
             bool retVal = true;
@@ -93,28 +101,22 @@ namespace HALo.SideCar.Client.UserControls
                 MessageBox.Show("Social Type required");
                 retVal = false;
             }
-            else if (txtAccountName.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4"))
+            else if (txtAccountName.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "4"))
             {
                 MessageBox.Show("Account Name Required");
                 retVal = false;
             }
-            else if (StatusComboBox.SelectedIndex == -1)
+            else if (StatusComboBox.SelectedIndex == -1 || StatusComboBox.SelectedValue.ToString() == "0")
             {
                 MessageBox.Show("Status required");
                 retVal = false;
             }
-            if (IsPreferredRequired(_social.PlayerSocialID))
+            if (IsPreferredRequired(_social.PlayerSocialID)
+                && Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                && !Convert.ToBoolean(chkPreferred.IsChecked))
             {
-                if (!Convert.ToBoolean(chkPreferred.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
-                    retVal = false;
-                }
-                else if (!Convert.ToBoolean(chkOptin.IsChecked))
-                {
-                    MessageBox.Show(GlobalConstants.PlayerOptInRequired);
-                    retVal = false;
-                }
+                MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
+                retVal = false;
             }
 
             if (Convert.ToBoolean(chkGlobalPreference.IsChecked))
@@ -126,6 +128,26 @@ namespace HALo.SideCar.Client.UserControls
                 }
             }
 
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (chkPreferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                MessageBox.Show(msg);
+                retVal = false;
+            }
+
+            var lstPlayerSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+
+            if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2") 
+                    && !chkPreferred.IsChecked.GetValueOrDefault(false)
+                    && !lstPlayerSocial.Any(x => x.Preferred))
+                || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
+                                    && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
+                                    && !lstPlayerSocial.Any(x => x.Preferred)))
+            {
+                MessageBox.Show("1 preferred social is required.");
+                retVal = false;
+            }
+
             bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _social.PlayerSocialID, SocialTypeComboBox.Text);
             if (!res)
             {
@@ -135,6 +157,7 @@ namespace HALo.SideCar.Client.UserControls
             
             return retVal;
         }
+
         private void Savebutton_Click(object sender, RoutedEventArgs e)
         {
             string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
@@ -149,7 +172,7 @@ namespace HALo.SideCar.Client.UserControls
             _social.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _social.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _social.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _social.BadSocial = Convert.ToBoolean(chkBad.IsChecked);
+            _social.BadSocial = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
 
             if (Validate())
             {
@@ -211,43 +234,51 @@ namespace HALo.SideCar.Client.UserControls
             return result;
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
-            {
-                StatusComboBox.SelectedValue = "3";
-            }
-            if (chkOptin.IsChecked == true)
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
-
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (StatusComboBox.SelectedItem != null)
             {
-                chkOptin.IsChecked = false;
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    ResetAll();
+                }
+                else if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    chkPreferred.IsChecked = false;
+                    chkGlobalPreference.IsChecked = false;
+                }
             }
-
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
-            {
-                chkOptin.IsChecked = true;
-            }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
         }
 
         private void txtAccountName_LostFocus(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrEmpty(txtAccountName.Text))
             {
-                StatusComboBox.Text = "Yes";
-                chkOptin.IsChecked = true;
+                switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                {
+                    case 2:
+                        {
+                            StatusComboBox.SelectedValue = 2;
+                            chkOptin.IsChecked = true;
+                        }
+                        break;
+                    case 4:
+                        {
+                            StatusComboBox.SelectedValue = 0;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                    case 5:
+                        {
+                            StatusComboBox.SelectedValue = 5;
+                            chkOptin.IsChecked = false;
+                        }
+                        break;
+                }
             }
-            else
-            {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
-            }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
 
         }
 
@@ -259,17 +290,37 @@ namespace HALo.SideCar.Client.UserControls
         private bool IsPreferredRequired(long playerSocialId)
         {
             bool result = true;
-            List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
-            if (lstContactSocial != null && lstContactSocial.Count > 0)
+            List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(x=>x.Preferred).ToList();
+            if (lstContactSocial != null && lstContactSocial.Count > 0 && (playerSocialId > 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
             {
-                lstContactSocial = lstContactSocial.Where(x => x.Preferred == true).ToList();
-                if (lstContactSocial.Count > 0 && (playerSocialId == 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
-                {
-                    result = false;
-                }
+                result = false;
             }
             return result;
         }
 
+        /// <summary>
+        /// Resets all.
+        /// </summary>
+        private void ResetAll()
+        {
+            chkOptin.IsChecked = false;
+            chkPreferred.IsChecked = false;
+            txtAccountName.Text = string.Empty;
+            chkGlobalPreference.IsChecked = false;
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
+        }
+
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 0;
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || chkPreferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 2;
+            }
+            chkGlobalPreference.IsEnabled = chkPreferred.IsChecked.GetValueOrDefault(false);
+        }
     }
 }

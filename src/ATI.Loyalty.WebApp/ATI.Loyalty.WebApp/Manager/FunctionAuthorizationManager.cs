@@ -1,13 +1,13 @@
-using HA.Flex.DAL;
-using HA.Flex.DAL.Interfaces;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.DAL.Interfaces;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace HA.HALo.WebApp.Manager
+namespace ATI.Loyalty.WebApp.Manager
 {
     /// <summary>
     /// Function Authorization Manager Class.

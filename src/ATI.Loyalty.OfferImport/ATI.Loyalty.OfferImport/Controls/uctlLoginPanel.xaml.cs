@@ -10,10 +10,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using Resources;
-namespace OfferUploadUtility.Controls
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Resources;
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for uctlLoginPanel.xaml
@@ -49,7 +49,7 @@ namespace OfferUploadUtility.Controls
         /// <summary>
         /// The utclloginpanel
         /// </summary>
-        private const string OFFERUPLOADUTILITY = "OfferUploadUtility.uctlLoginPanel";
+        private const string OFFERUPLOADUTILITY = "ATI.Loyalty.OfferImport.uctlLoginPanel";
         /// <summary>
         /// The header
         /// </summary>
@@ -80,10 +80,10 @@ namespace OfferUploadUtility.Controls
         void uctlLoginPanel_Loaded(object sender, RoutedEventArgs e)
         {
             string packUri = string.Empty;
-            if (App.LogoImage == "HALo")
-                packUri = "pack://application:,,,/OfferUploadUtility;component/Images/HALo_Header.png";
+            if (App.LogoImage == "Loyalty")
+                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/Loyalty_Header.png";
             else
-                packUri = "pack://application:,,,/OfferUploadUtility;component/Images/360_Header.png";
+                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/360_Header.png";
 
             imglogo.Source = new ImageSourceConverter().ConvertFromString(packUri) as ImageSource;
 
@@ -130,10 +130,9 @@ namespace OfferUploadUtility.Controls
         {
             try
             {
-                string connString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
+                string connString = ConfigurationManager.ConnectionStrings[Constants.LoyaltyCoreDB].ConnectionString;
 
                 var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
-
                 var domainList = domainFactory.Get();
                 List<Domain> domains = new List<Domain>();
                 foreach (var d in domainList)
@@ -217,7 +216,7 @@ namespace OfferUploadUtility.Controls
                         var ucHeader = (Controls.uctlHeader)parentWindow.FindName(HEADER);
                         string uriString = App.IsRestrictTransaction ? @"/Images/redbadge.png" : @"/Images/greenbadge.png";
                         ucHeader.UserVerificationBadge.Source = new BitmapImage(new Uri(uriString, UriKind.Relative));
-                        IConfigurationBLL configBll = new ConfigurationBLL(Constants.HaLoCoreDb);
+                        IConfigurationBLL configBll = new ConfigurationBLL(Constants.LoyaltyCoreDB);
                         UC_X_Property propertyDetail = configBll.GetPropertyByPropID(App.UserDefaultPropId);
                         ucHeader.UserVerificationBadge.ToolTip = propertyDetail?.PropertyName;
                         Logging.LoggingManager.WriteInfo(LOGGEDIN_SUCCESSFULLY);

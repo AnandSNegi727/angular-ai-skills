@@ -1,6 +1,6 @@
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,8 @@ namespace BUSINESS.DAL
         public static long InsertBCOProgram(BCOProgramType ProgramType)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BCOProgramType_Insert");
 
             db.AddInParameter(dbCommand, "@Name", DbType.String, ProgramType.Name);
@@ -43,7 +44,8 @@ namespace BUSINESS.DAL
         public static List<BCOProgramType> GetProgramType(BCOProgramType objEntity)
         {
             var objReturn = new List<BCOProgramType>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BCOProgramType_Get");
 
             if (objEntity.BCOProgramId > 0)
@@ -82,7 +84,8 @@ namespace BUSINESS.DAL
         public static long UpdateProgramType(BCOProgramType ProgramType)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BCOProgramType_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, ProgramType.BCOProgramId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, ProgramType.Name);

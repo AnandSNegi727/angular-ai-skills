@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
 using BalanceLookupWidget.Common;
@@ -21,7 +21,8 @@ namespace BalanceLookupWidget.DAL
         public static ConfigInfo Get(string strConfigCode)
         {
             ConfigInfo objInfo = null;
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)

@@ -1,21 +1,19 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.PlayerPin;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.WebApp.Utitlity;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Text;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Drawing;
-using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
-    public partial class ucPlayerPin : System.Web.UI.UserControl
+    public partial class ucPlayerPin : BaseUserControl
     {
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         SessionInfo _objSessionInfo;
@@ -70,16 +68,15 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 bool playerPin = enroll.EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "PIN").IsRequired;
                 var sb = new StringBuilder();
                 var lbl = new Label();
+                if (string.IsNullOrEmpty(txtEnterPIN.Text) && !string.IsNullOrEmpty(PlayerPin.Trim()))
+                {
+                    //Due to OnFocus property on TxtEnterPin, value is non persistent sometimes.
+                    //Set hidden Pin to PIN
+                    txtEnterPIN.Text = PlayerPin.Trim();
+                    txtEnterPINAgain.Text = PlayerPin.Trim();
+                }
                 if (playerPin)
                 {
-                    if(string.IsNullOrEmpty(txtEnterPIN.Text) && !string.IsNullOrEmpty(PlayerPin.Trim()))
-                    {
-                        //Due to OnFocus property on TxtEnterPin, value is non persistent sometimes.
-                        //Set hidden Pin to PIN
-                        txtEnterPIN.Text = PlayerPin.Trim();
-                        txtEnterPINAgain.Text = PlayerPin.Trim();
-                    }
-
                     if (FormValidator.IsRequired(txtEnterPIN, lbl, "Enter Pin"))
                     {
                         sb.Append(string.Format("{0}", ",PIN"));
@@ -89,7 +86,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     {
                         if (txtEnterPIN.Text.Length < 4 || txtEnterPIN.Text.Length > 4)
                         {
-                            sb.Append(string.Format("{0}", ",PINs must be 4 digit"));
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPIN.CssClass += " ValidationError";
                         }
                         else
@@ -108,7 +105,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     {
                         if (txtEnterPINAgain.Text.Length < 4 || txtEnterPINAgain.Text.Length > 4)
                         {
-                            sb.Append(string.Format("{0}", ",PINs Again must be 4 digit"));
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPINAgain.CssClass += " ValidationError";
                         }
                         else
@@ -149,7 +146,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     {
                         if (txtEnterPIN.Text.Length < 4 || txtEnterPIN.Text.Length > 4)
                         {
-                            sb.Append(string.Format("{0}", ",PINs must be 4 digit"));
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPIN.CssClass += " ValidationError";
                         }
                         else
@@ -168,7 +165,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     {
                         if (txtEnterPINAgain.Text.Length < 4 || txtEnterPINAgain.Text.Length > 4)
                         {
-                            sb.Append(string.Format("{0}", ",PINs Again must be 4 digit"));
+                            sb.Append($",{this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey)}");
                             txtEnterPINAgain.CssClass += " ValidationError";
                         }
                         else
@@ -214,9 +211,9 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {              
                 if (!string.IsNullOrEmpty(Session["PlayerPin"].ToString()))
                 {
-                    var objPin = new PlayerPin();
+                    var objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                     objPin.connectionString =
-                        ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                        ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     objPin.PlayerID = playerId;
                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     objPin.PropertyID = Convert.ToInt64(Session["DefaultProp"]);
@@ -236,11 +233,11 @@ namespace HA.HALo.WebApp.Player_Enrollment
             return result;
         }
 
-        public string ValidatePin()
+        private string ValidatePin()
         {
-            string StrPin = txtEnterPIN.Text;
+            string strPin = txtEnterPIN.Text;
             ValidatePin objValidate = new ValidatePin();
-            string Str_Message = "";
+            string str_Message = string.Empty;
             DateTime? playerDOB = null;
             try
             {
@@ -249,27 +246,28 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     playerDOB = Convert.ToDateTime(Session["PlayerDOB"].ToString());
                 }
 
-                if (StrPin.Length == 4) 
+                if (!string.IsNullOrEmpty(strPin))
                 {
-                    if (!objValidate.AscSeqValidation(StrPin))
-                        Str_Message = "The PIN cannot be sequential. Example 0123 or 1234 or 2345";
-                    else if (!objValidate.DescSeqValidation(StrPin))
-                        Str_Message = "The PIN cannot be sequential. Example 0987 or 9876 or 8765...";
-                    else if (!objValidate.SameDigitVallidation(StrPin))
-                        Str_Message = "The PIN cannot be all of the same digits. Example 0000 or 1111 or 2222...";
-
-                    if (Convert.ToDateTime(playerDOB) != DateTime.MinValue)
+                    if (!objValidate.HasOnlyFourDigitsInPin(strPin))
+                        str_Message = this.Globalize(AppConstants.NumericalPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (!objValidate.AscSeqValidation(strPin))
+                        str_Message = this.Globalize(AppConstants.ASCSequentialPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (!objValidate.DescSeqValidation(strPin))
+                        str_Message = this.Globalize(AppConstants.DESCSequentialPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (!objValidate.SameDigitVallidation(strPin))
+                        str_Message = this.Globalize(AppConstants.SameDigitPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    else if (Convert.ToDateTime(playerDOB) != DateTime.MinValue
+                        && !objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(playerDOB)))
                     {
-                        if (!objValidate.BirthdayCombinationValidation(StrPin, Convert.ToDateTime(playerDOB)))
-                            Str_Message = "The PIN cannot be combination of Birth Date.";
-                    }
+                        str_Message = this.Globalize(AppConstants.BDayCombinationPinValidationMsgKey, AppConstants.GlobalResourceKey);
+                    } 
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidatePin", "ucPlayerPin", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ValidatePin", "ucPlayerPin", ex.ToString());
             }
-            return Str_Message;
+            return str_Message;
         }
 
         protected void btnClearPIN_Click(object sender, EventArgs e)

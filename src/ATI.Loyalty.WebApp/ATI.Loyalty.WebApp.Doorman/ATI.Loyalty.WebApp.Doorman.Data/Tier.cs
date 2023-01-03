@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.Lounge.Data
+namespace ATI.Loyalty.Doorman.Data
 {
     public class TierObject
     {

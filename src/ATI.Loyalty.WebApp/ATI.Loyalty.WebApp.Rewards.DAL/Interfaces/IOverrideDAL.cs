@@ -1,10 +1,11 @@
-using HA.Flex.Data;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Rewards.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.Flex.DAL.Interfaces
+namespace ATI.Loyalty.Rewards.DAL.Interfaces
 {
     /// <summary>
     /// IOverrideDAL Interface.
@@ -40,6 +41,10 @@ namespace HA.Flex.DAL.Interfaces
             bool? Active = null, string OverrideType = null, string OverrideTypeDesc = null, bool? ShowPassword = null,
             bool? RequirePassword = null, bool? ShowReason = null, bool? RequireReason = null, bool? ShowComment = null,
             bool? RequireComment = null, bool? ShowPlayerPIN = null, bool? RequirePlayerPIN = null, bool? IsActiveSecondaryUserAuthorization = null);
+
+        long AddOrUpdateOverrideTypeReason(List<OverrideReasonDetail> overrideReasonDetails, long userId, long menuId);
+
+        List<OverrideReasonDetail> GetOverrideReasonList(long OverrideTypeID);
         #endregion
     }
 }

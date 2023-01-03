@@ -1,20 +1,21 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Windows;
-using System.Windows.Controls;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Comp;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using Reflection = System.Reflection;
 
-namespace HALo.SideCar.Client
+namespace ATI.Loyalty.Lite.Client
 {
     public partial class App : Application
     {
@@ -111,6 +112,8 @@ namespace HALo.SideCar.Client
         /// 
         /// </summary>
         public delegate void getReasonAdjustGiftdel();
+        public delegate void GetReasonArchive();
+        public delegate void GetReasonRecover();
         /// <summary>
         /// 
         /// </summary>
@@ -499,6 +502,14 @@ namespace HALo.SideCar.Client
         /// </value>
         public static List<ReasonCodeInfo> ReasonCodeAdjustGiftPoints { get; set; } = new List<ReasonCodeInfo>();
         /// <summary>
+        /// Gets or sets the reason code for Player Archival.
+        /// </summary>
+        public static List<ReasonCodeInfo> ReasonCodePlayerArchive { get; set; } = new List<ReasonCodeInfo>();
+        /// <summary>
+        /// Gets or sets the reason code for Player Recovery.
+        /// </summary>
+        public static List<ReasonCodeInfo> ReasonCodePlayerRecover { get; set; } = new List<ReasonCodeInfo>();
+        /// <summary>
         /// Gets or sets the reason code view reinstate list.
         /// </summary>
         /// <value>
@@ -576,7 +587,7 @@ namespace HALo.SideCar.Client
         /// <value>
         /// The type of the address.
         /// </value>
-        public static List<Entity.AddressType> AddressType { get; set; } = new List<Entity.AddressType>();
+        public static List<ATI.Loyalty.Lite.Entity.AddressType> AddressType { get; set; } = new List<ATI.Loyalty.Lite.Entity.AddressType>();
         /// <summary>
         /// Gets or sets the type of the enrollment.
         /// </summary>
@@ -781,7 +792,7 @@ namespace HALo.SideCar.Client
 
                 getBucketDisplayNameDel objgetBucketDisplayNameDef = new getBucketDisplayNameDel(loadBucketNameDef);
                 IAsyncResult AsyncgetBucketNameDef = objgetBucketDisplayNameDef.BeginInvoke(new AsyncCallback(LoadComplete), null);
-				
+
                 getReasonOffersdel objgetReasonOfferdel = new getReasonOffersdel(loadReasonAssignOffers);
                 IAsyncResult AsynchgetReasonOffersdelResult = objgetReasonOfferdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
@@ -799,6 +810,12 @@ namespace HALo.SideCar.Client
 
                 getReasonAdjustGiftdel objgetReasonCodeAdjustGiftPoints = new getReasonAdjustGiftdel(loadReasonCodeAdjustGiftPoints);
                 IAsyncResult AsyncgetReasonCodeAdjustGiftPoints = objgetReasonCodeAdjustGiftPoints.BeginInvoke(new AsyncCallback(LoadComplete), null);
+
+                GetReasonArchive objGetArchiveReasonCode = new GetReasonArchive(LoadReasonCodeOfArchive);
+                IAsyncResult asyncGetArchiveReasonCode = objGetArchiveReasonCode.BeginInvoke(new AsyncCallback(LoadComplete), null);
+
+                GetReasonRecover objGetRecoverReasonCode = new GetReasonRecover(LoadReasonCodeOfRecover);
+                IAsyncResult asyncGetRecoverReasonCode = objGetRecoverReasonCode.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
                 getReasonViewPendingEarningdel objgetReasonViewReassigndel = new getReasonViewPendingEarningdel(LoadReasonCodeViewReassignList);
                 IAsyncResult AsyncgetViewReassigndelResult = objgetReasonViewReassigndel.BeginInvoke(new AsyncCallback(LoadComplete), null);
@@ -1095,6 +1112,37 @@ namespace HALo.SideCar.Client
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  App loadReasonCodeAdjustGiftPoints :: " + ex.Message);
             }
         }
+
+        /// <summary>
+        /// Reason Codes for Player Recovery
+        /// </summary>
+        private void LoadReasonCodeOfRecover()
+        {
+            try
+            {
+                ReasonCodePlayerRecover = clientManager.getOverrideReasonCodes((int)ClientManager.OverRideType.ManualPlayerRecovery);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"{Reflection.MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+            }
+        }
+
+        /// <summary>
+        /// Reason Codes for Player Archival
+        /// </summary>
+        private void LoadReasonCodeOfArchive()
+        {
+            try
+            {
+                ReasonCodePlayerArchive = clientManager.getOverrideReasonCodes((int)ClientManager.OverRideType.ManualPlayerArchive);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"{Reflection.MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+            }
+        }
+
         /// <summary>
         /// Loads the reason code view reassign list.
         /// </summary>
@@ -1233,7 +1281,7 @@ namespace HALo.SideCar.Client
 
                 PromoBucketViewInfo = bucketViews.Where(x => x.XmlName.ToUpper().Equals(CoreCommonEnums.BucketType.Promo.ToString().ToUpper(), StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
                 TierPointBucketViewInfo = bucketViews.Where(x => x.XmlName.Replace(" ", string.Empty).ToUpper().Equals(CoreCommonEnums.BucketType.TierPoints.ToString().ToUpper(), StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
-                
+
                 if (DisplayTierPoint == null)
                     DisplayTierPoint = new BucketDisplayName { BucketName = "Tier Points", BucketTypeID = 1 };
                 if (DisplayComp == null)
@@ -1493,7 +1541,7 @@ namespace HALo.SideCar.Client
         ///   <c>true</c> if [reset bad pin]; otherwise, <c>false</c>.
         /// </value>
         public static bool ResetBadPin { get; set; }
-		        
+
         public static CompIssueInfo CompIssueInfo { get; set; }
 
         public static bool PerTransactionLimitExhausted { get; set; }

@@ -2,8 +2,8 @@ using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -11,8 +11,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Web.UI;
+using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerAssignmentPopUp : System.Web.UI.Page
     {
@@ -66,7 +67,7 @@ namespace HA.HALo.WebApp
                     // Restriction for Merge Player
                     lblError.Visible = true;
                     lblError.ForeColor = System.Drawing.Color.Red;
-                    lblError.Text = Resources.Resource.Function_Permission_For_Status;
+                    lblError.Text = Resource.Function_Permission_For_Status;
                 }
                 else if (searchPlayer.Any() && Session[DEFAULT_PROP] != null && restriction != null && restriction.IsRestricted)
                 {
@@ -121,7 +122,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }

@@ -1,13 +1,11 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utilities;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data;
-using ATI.Loyalty.Common.Utilities;
-using ATI.Loyalty.Common.Shared;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class ServiceInfo
     {
@@ -55,7 +53,8 @@ namespace HA.Flex.DAL
 
         public MonitorDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
         public List<ServiceInfo> GetServiceInfos(string dummy)
         {

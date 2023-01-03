@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -83,10 +83,10 @@ namespace BalanceLookupWidget.UserConrols
         //{
         //    for (int i = 0; i < 8; i++)
         //    {
-        //        if (i < 8 - Properties.Settings.Default.CorpCode.Count)
+        //        if (i < 8 - Settings.Default.CorpCode.Count)
         //            corp[i] = "";
         //        else
-        //            corp[i] = Properties.Settings.Default.CorpCode[i + Properties.Settings.Default.CorpCode.Count - 8];
+        //            corp[i] = Settings.Default.CorpCode[i + Settings.Default.CorpCode.Count - 8];
         //    }
         //    btnA.Visibility = corp[7] == "" ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
         //    btnB.Visibility = corp[6] == "" ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;

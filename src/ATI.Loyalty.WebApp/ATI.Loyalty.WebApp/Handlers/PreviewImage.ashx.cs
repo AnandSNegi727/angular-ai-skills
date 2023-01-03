@@ -1,9 +1,9 @@
 using System;
 using System.Web;
 using System.Web.SessionState;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp.Handlers
+namespace ATI.Loyalty.WebApp.Handlers
 {
     /// <summary>
     /// Summary description for PreviewImage

@@ -2,10 +2,10 @@
 
 using System;
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
@@ -28,7 +28,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public CardRangeTypeDal()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion
@@ -37,7 +38,8 @@ namespace BUSINESS.DAL
         public DataSet GetActiveCardRangeTypes()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetActive");
@@ -122,7 +124,8 @@ namespace BUSINESS.DAL
         public DataSet Get_All(CardRangeType cardRangeType)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetAll");
@@ -142,7 +145,8 @@ namespace BUSINESS.DAL
         public DataSet GetByKey(CardRangeType cardRangeType)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetByKey");
@@ -159,7 +163,8 @@ namespace BUSINESS.DAL
         public DataSet GetCount(CardRangeType cardRangeType)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetCount");
@@ -183,7 +188,8 @@ namespace BUSINESS.DAL
         public DataSet GetFirst(CardRangeType comment)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetFirst");

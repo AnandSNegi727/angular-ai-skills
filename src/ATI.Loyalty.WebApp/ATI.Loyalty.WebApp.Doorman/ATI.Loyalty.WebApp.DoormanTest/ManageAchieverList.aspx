@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageAchieverList.aspx.cs" Inherits="LoungeTest.ManageAchieverList" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageAchieverList.aspx.cs" Inherits="DoormanTest.ManageAchieverList" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -69,7 +69,7 @@
 <asp:HiddenField ID="hidStatus" runat="server" />
 
         <asp:ObjectDataSource ID="odsAchievers" runat="server" 
-            SelectMethod="ListAchievers" TypeName="HA.Flex.DAL.AchieverDAL">
+            SelectMethod="ListAchievers" TypeName="ATI.Loyalty.Rewards.DAL.AchieverDAL">
             <SelectParameters>
                 <asp:SessionParameter DefaultValue="4" Name="status" 
                     SessionField="AchieverStatus" Type="Int64" />

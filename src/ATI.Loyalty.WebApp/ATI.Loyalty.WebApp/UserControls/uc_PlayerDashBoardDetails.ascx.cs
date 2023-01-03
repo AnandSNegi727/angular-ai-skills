@@ -13,40 +13,41 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Dcomp;
+using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.PlayerPin;
 using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using ATI.Loyalty.PlayerPin;
-using ATI.Loyalty.Common.Business.System.Common;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BusinessObjects;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using static System.Reflection.MethodBase;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using BalaceExp = Ati.Buckets.Models.BO.BalanceExpiration;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EProperty = Entity.Property;
 using FrozenBucket = Ati.Buckets.Models.BO.Transactions.PlayerFrozenBucket;
+using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_PlayerDashBoardDetails : BaseUserControl
     {
@@ -69,6 +70,7 @@ namespace HA.HALo.WebApp.UserControls
         List<Color> colors = new List<Color>();
         List<string> StringLabel = new List<string>();
         List<string> SelectedParameters = null;
+        List<BucketViewInfo> validatedBucketViews = null;
 
         bool RetrieveCompBalanceLocally = StaticGlobalInfo.objConfigInfo.RetrieveCompBalanceLocally;
         ConfigDetailsManager _configDetailsManager = new ConfigDetailsManager();
@@ -102,27 +104,11 @@ namespace HA.HALo.WebApp.UserControls
         /// <summary>
         /// The player dashboard
         /// </summary>
-        private const string PLAYER_DASHBOARD = "PlayerDashBoard";
-        /// <summary>
-        /// The user session data
-        /// </summary>
-        private const string USER_SESSION_DATA = "UserSessionData";
+        private const string PLAYER_DASHBOARD = "PlayerDashBoard";        
         /// <summary>
         /// The login page
         /// </summary>
-        private const string LOGIN_PAGE = "Login.aspx";
-        /// <summary>
-        /// The group permissions
-        /// </summary>
-        private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
-        /// <summary>
-        /// The universal player identifier
-        /// </summary>
-        private const string UNIVERSAL_PLAYER_ID = "str_UniversalPlayerID";
-        /// <summary>
-        /// The player identifier
-        /// </summary>
-        private const string PLAYER_ID = "PlayerId";
+        private const string LOGIN_PAGE = "Login.aspx";                
         /// <summary>
         /// The enroll command
         /// </summary>
@@ -135,10 +121,6 @@ namespace HA.HALo.WebApp.UserControls
         /// The print card method
         /// </summary>
         private const string PRINT_CARD_METHOD = "printcard();";
-        /// <summary>
-        /// The halo core connection string
-        /// </summary>
-        private const string HALO_CORE_CONNECTION_STRING = "HALOCoreCnnString";
         /// <summary>
         /// The login properties
         /// </summary>
@@ -160,9 +142,9 @@ namespace HA.HALo.WebApp.UserControls
         /// </summary>
         private const string PLAYER_CARD_PRINTING = "PlayerCardPrinting";
         /// <summary>
-        /// The flex active configuration
+        /// The rewards active configuration
         /// </summary>
-        private const string FLEX_ACTIVE_CONFIG = "FLEXACTIVE";
+        private const string REWARDS_ACTIVE_CONFIG = "FLEXACTIVE";
         /// <summary>
         /// The property name
         /// </summary>
@@ -174,15 +156,7 @@ namespace HA.HALo.WebApp.UserControls
         /// <summary>
         /// The contact information
         /// </summary>
-        private const string CONTACT_INFO = "Contact Info";
-        /// <summary>
-        /// The default property
-        /// </summary>
-        private const string DEFAULT_PROP = "DefaultProp";
-        /// <summary>
-        /// The yes
-        /// </summary>
-        private const string YES = "Y";
+        private const string CONTACT_INFO = "Contact Info";       
         /// <summary>
         /// The property identifier
         /// </summary>
@@ -221,6 +195,7 @@ namespace HA.HALo.WebApp.UserControls
         private const string ZERO = "0";
         private const int INT_ZERO = 0;
         private const int INT_HUNDRED = 100;
+        private const string  Time_Zone = "TimeZone";
         /// <summary>
         /// The one
         /// </summary>
@@ -380,7 +355,12 @@ namespace HA.HALo.WebApp.UserControls
         private const string COMMENTS = "Comments";
         private const string HOSTS = "Hosts";
         private const string MERGE_ERROR_FLAG_MESSAGE_KEY = "MergeErrorFlagMessage";
-
+        private const string TIER_SUMMARY = "Tier Summary";
+        private const string TIER_SUMMARY_PAGE_NAME = "ViewTierInformation_Popup";
+        private const string TIER_SUMMARY_POPUP_HEIGHT = "400px";
+        private const string POPUP_HEIGHT = "300px";
+        protected const int MAX_BUCKETVIEW_NAME = 67;
+        protected const int MAX_BUCKETVIEW_NAME_LENGTH = 70;
         #endregion
 
         private List<BucketViewInfo> BucketViewCollection => GetBucketViewInfo();
@@ -482,26 +462,27 @@ namespace HA.HALo.WebApp.UserControls
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
-        {            
+        {
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails user control started");
             Session[PLAYER_DASHBOARD] = null;
             Session["UnlockPin"] = null;
             hdnIsCommentEnabled.Value = "false";
-            if (Session[USER_SESSION_DATA] == null)
+            if (Session[GlobalConstants.USERSESSIONDATA] == null)
                 Response.Redirect(LOGIN_PAGE);
 
-            if (Session[GROUP_PERMISSIONS] != null)
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
             {
-                objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
-                objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+                objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
             }
             else
             {
                 Response.Redirect(LOGIN_PAGE);
             }
 
-            str_UniversalPlayerID = Convert.ToString(Session[UNIVERSAL_PLAYER_ID]);
+            str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
             //hidEnrollID.Value = str_UniversalPlayerID.Substring(0, 2) + " " + str_UniversalPlayerID.Substring(2);
-            playerID = Convert.ToInt64(Session[PLAYER_ID]);
+            playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             propertyId = Convert.ToInt64(Session[Default_Prop]);
 
             if ((string)Session[ENROLL_COMMAND] == PRINT_COMMAND)
@@ -511,7 +492,18 @@ namespace HA.HALo.WebApp.UserControls
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), PRINT_CARD_ENROLL_SCRIPT, printscript, true);
             }
 
-            lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim(), Archived);
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerInfo started");
+
+            if (Session[PLAYER_INFO] != null)
+            {
+                lstPlayerInfo = (List<PlayerInfo>)Session[PLAYER_INFO];
+            }
+            else
+            {
+                lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim(), Archived);
+                Session[PLAYER_INFO] = lstPlayerInfo;
+            }
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerInfo end");
             if (objGroupPermission.DATADISPLAYVIEW || objGroupPermission.DATADISPLAYCUSTOMVIEW)
             {
                 dvUserSelectedData.Visible = true;
@@ -525,21 +517,36 @@ namespace HA.HALo.WebApp.UserControls
                 dvTripHistoryGraphHeader.Visible = true;
             }
 
-            if (Session["username"] != null
-                && Session["DefaultProp"] != null
-                && Convert.ToString(Session["str_UniversalPlayerID"]) != Convert.ToString(Session["LastLoggedPlayer"]))
+            dvTripSummaryView.Visible = objGroupPermission.VIEWTRIPSUMMARY;
+
+            lnkPlayerTripHistory.Visible = false;
+            if (objGroupPermission.VIEWTRIPSTAB)
             {
-                PlayerAccessLogDAL.InsertPlayerAccessLog(Convert.ToString(Session["username"]),
-                    Convert.ToInt64(Session["DefaultProp"]),
-                    Convert.ToString(Session["str_UniversalPlayerID"]));
-                Session["LastLoggedPlayer"] = Session["str_UniversalPlayerID"];
+                lnkPlayerTripHistory.Visible = true;
             }
 
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            if (Session["username"] != null
+                && Session[GlobalConstants.DEFAULTPROP] != null
+                && Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]) != Convert.ToString(Session["LastLoggedPlayer"]))
+            {
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails InsertPlayerAccessLog started");
+                PlayerAccessLogDAL.InsertPlayerAccessLog(Convert.ToString(Session["username"]),
+                    Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]),
+                    Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]));
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails InsertPlayerAccessLog end");
+                Session["LastLoggedPlayer"] = Session[GlobalConstants.UniversalPlayerId_Str];
+            }
+
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ExclusionManager constructor start");
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
+
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ExclusionManager constructor end");
 
             if (!IsPostBack)
             {
-                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails First time called");
+                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 lstPlayerPhoneInfo = null;
                 _printStatus = false;
                 try
@@ -547,17 +554,21 @@ namespace HA.HALo.WebApp.UserControls
                     StringBuilder sbPropPlay = (StringBuilder)Session[LOGIN_PROPERTIES];
                     PropertyPlayManager ObjMgr = new PropertyPlayManager();
 
-                    SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];                 
-                    Session[MERGE_PLAYER] = false;
-
+                    SessionInfo objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
+                    Session[MERGE_PLAYER] = false;                   
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerPin start");
                     GetPlayerPin();
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerPin end");
                     if (lstPlayerInfo.Count > 0)
                     {
                         ViewState[PLAYER_NAME] = Convert.ToString(lstPlayerInfo[0].MIDDLENAME);
                         lblPlayerName.Text = lstPlayerInfo[0].MIDDLENAME;
                         ConfigurationBLL bll = new ConfigurationBLL();
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetAnyProperties start");
                         List<UC_X_Property> propList = bll.GetAnyProperties(PropertyID: lstPlayerInfo[0].EnrollmentPropertyId);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetAnyProperties end");
                         if (!propList.IsNullOrEmpty<UC_X_Property>())
                         {
                             lblEnrolledAt.Text = propList.FirstOrDefault().PropertyName;
@@ -570,11 +581,6 @@ namespace HA.HALo.WebApp.UserControls
                         }
 
                         lblPlayerId.Text = uvPlayerId;
-                        //Display 9 Digit External ID
-                        if (!string.IsNullOrEmpty(lstPlayerInfo[0].NineDigitExternalID) && Convert.ToBoolean(Session["ViewNineDigitExternalID"]))
-                        {
-                            lblPlayerId.Text += "," + lstPlayerInfo[0].NineDigitExternalID;
-                        }
 
                         if (objGroupPermission.VIEWPLAYERACCOUNTTYPE)
                             divAccountType.Visible = true;
@@ -593,15 +599,10 @@ namespace HA.HALo.WebApp.UserControls
                         lblOccupation.ToolTip = lstPlayerInfo[0].Occupation;
                         lblOccupation.Text = lblOccupation.Text + lstPlayerInfo[0].Occupation;
                         lblDOB.Text = lstPlayerInfo[0].DATEOFBIRTH == DateTime.MinValue ? string.Empty : lstPlayerInfo[0].DATEOFBIRTH.ToShortDateString();
-                        if (lstPlayerInfo[0].IsCredit)
-                            btnCr.Visible = true;
-                        else
-                            btnCr.Visible = false;
 
-                        if (lstPlayerInfo[0].IsLimited)
-                            btnLt.Visible = true;
-                        else
-                            btnLt.Visible = false;
+                        btnCr.Visible = lstPlayerInfo[0].IsCredit;
+                        btnLt.Visible = lstPlayerInfo[0].IsLimited;
+                        btnFO.Visible = lstPlayerInfo[0].IsFrozenOasis;
 
                         hiPropertyId.Value = lstPlayerInfo[0].EnrollmentPropertyId.ToString();
                     }
@@ -609,7 +610,7 @@ namespace HA.HALo.WebApp.UserControls
                     //Its intermittent issue to catch this issue using this else condition
                     else
                     {
-                        ErrorLoggerDAL.ErrorLog("Page_Load", "uc_PlayerDashBoardDetails", "lstPlayerInfo is null." + ",Universal PlayerId:" + str_UniversalPlayerID.Trim() + ",Archived:" + Archived);
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, $"lstPlayerInfo is null ,Universal PlayerId: { str_UniversalPlayerID.Trim()} ,Archived: {Archived}");
                     }
 
                     btnIssueComp.Enabled = true;
@@ -630,7 +631,7 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (Session[PLAYER_PIN_INFO] != null)
                     {
-                        PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                        ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                         if (!String.IsNullOrWhiteSpace(objPin?.Pin))
                         {
                             if (menuDetailsInfos.Any(m => m.DisplayName.Equals(RESET_PIN, StringComparison.InvariantCultureIgnoreCase) && m.HasAccess.Equals("Y")))
@@ -651,15 +652,18 @@ namespace HA.HALo.WebApp.UserControls
 
                     #region # EDIT CCONTACT INFO
 
-                    if (menuDetailsInfos.Any(m => m.DisplayName.Equals("Edit Patron Data") && m.HasAccess.Equals("Y")))
+                    if (menuDetailsInfos.Any(m => m.DisplayName.Equals("Edit Patron Data") && m.HasAccess.Equals(GlobalConstants.Yes)))
                     {
                         btnEditContactInfo.Visible = true;
                     }
 
                     #endregion
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails REWARDS_ACTIVE_CONFIG get start");
 
-                    ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(FLEX_ACTIVE_CONFIG);
-                    if (ObjConfigInfo.FLEXACTIVE != YES || !objGroupPermission.VIEWPATRONACHIEVER)
+                    ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(REWARDS_ACTIVE_CONFIG);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails REWARDS_ACTIVE_CONFIG get  end");
+                    if (ObjConfigInfo.REWARDSACTIVE != GlobalConstants.Yes || !objGroupPermission.VIEWPATRONACHIEVER)
                     {
                         ListItem one = ddlPlayerInfo.Items.FindByText(ACHIEVERS);
                         if (one != null) ddlPlayerInfo.Items.Remove(one);
@@ -678,27 +682,32 @@ namespace HA.HALo.WebApp.UserControls
                     pnlMembersince.Visible = objGroupPermission.DISPLAYMEMBERSINCEDATE;
                     ddlProperty.Enabled = objGroupPermission.VIEWALLTRIPHISTORYGRAPH;
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ValidatePropertyConfig  start");
                     if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, objGroupPermission.ISSUECOMP.ToString()))
                     {
                         btnIssueComp.Visible = false;
                         btnIssueCompInactive.Visible = true;
                     }
 
-                    long _intplayerID = Convert.ToInt64(Session[PLAYER_ID]);
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ValidatePropertyConfig  end");
+
+                    long _intplayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
 
                     string eplayerID = string.Empty;
-                    eplayerID = Session["str_UniversalPlayerID"].ToString();
+                    eplayerID = Session[GlobalConstants.UniversalPlayerId_Str].ToString();
 
                     _manager = new ExclusionManagementManager();
 
                     DateTime clientTime = DateTime.Now;
-                    if (Session["TimeZone"] != null)
+                    if (Session[ Time_Zone] != null)
                     {
-                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session[Time_Zone].ToString());
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPatronExclusionsPlanStatus  start");
                     List<PlayerExclusionFlagStatus> status = _manager.GetPatronExclusionsPlanStatus(_intplayerID, clientTime);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPatronExclusionsPlanStatus  end");
                     if (status != null && status.Any())
                     {
                         var playerExclusion = status.Where(x => x.IsPlayerExclusion == true && x.IsLocalExclusion == false && x.IsConfigurableExclusion == false).FirstOrDefault();
@@ -725,13 +734,20 @@ namespace HA.HALo.WebApp.UserControls
                         }
 
                     }
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased  start");
                     _Deceased = objPlayerManager.PlayerDeceased(_intplayerID);
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased  end and IsTempPlayer start");
                     _TempPlayer = objPlayerManager.IsTempPlayer(_intplayerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsTempPlayer end");
 
                     PlayerDAL ObjPlayerInfo = new PlayerDAL();
                     List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerTierInfo start");
                     lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID.Trim());
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerTierInfo end");
                     if (lstPlayerInfo.Count > 0)
                     {
                         if (lstPlayerInfo[0].IsPlayerMerged)
@@ -740,7 +756,12 @@ namespace HA.HALo.WebApp.UserControls
                             Merge = false;
                     }
                     DataTable res = new DataTable();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus start");
+
                     res = GetPlayerArchivalStatus(_intplayerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus end");
                     bool archived = false;
                     bool doNotArchived = false;
                     Boolean.TryParse(res.Rows[0]["Archived"].ToString(), out archived);
@@ -759,15 +780,23 @@ namespace HA.HALo.WebApp.UserControls
                         lnkReprintCard.Visible = objGroupPermission.PRINTCARD;
                     }
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateLineChart start");
                     PopulateLineChart();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateLineChart end");
                     Session[IS_PLAYER_MERGED] = Merge;
                     pnlBucketAwards.Visible = objGroupPermission.VIEWPROMOBALANCES;
                     pnlBucket.Visible = objGroupPermission.VIEWPROMOBALANCES;
 
                     PlayerDAL playerDal = new PlayerDAL();
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerPhoneInfo start");
                     lstPlayerPhoneInfo = PlayerDAL.getPlayerPhoneInfo(str_UniversalPlayerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerPhoneInfo end and GetDominantProperty start");
+
                     DataSet DsDominantProperty = PlayerDAL.GetDominantProperty(playerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetDominantProperty end");
                     hdnDefaultPropId.Value = String.Empty;
                     hdnDefaultPropName.Value = String.Empty;
 
@@ -781,35 +810,25 @@ namespace HA.HALo.WebApp.UserControls
                     }
                     if (!objGroupPermission.PRINTCARD)
                         BtnPrintCard.Visible = false;
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails few UI calls start");
                     transferPage(0);
                     HideRefreshGraphButton();
                     ClubInfo();
-                    #endregion
 
-                    #region Dominant Property
-
-                    if (DsDominantProperty.Tables.Count > 0)
-                    {
-                        if (DsDominantProperty.Tables[0].Rows.Count > 0)
-                        {
-
-                            if (Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Length > 40)
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
-                            else
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
-
-                            lblDomReasonDesc.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
-                        }
-                    }
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails few UI calls end");
                     #endregion
 
                     #region Default Property
 
-                    if (Session[DEFAULT_PROP] != null)
+                    if (Session[GlobalConstants.DEFAULTPROP] != null)
                     {
                         PropertyDetailManager _propertyDetailManager = new PropertyDetailManager();
-                        DataSet DsDefaultProperty = _propertyDetailManager.GetPropertyByPropID(Convert.ToInt64(Session[DEFAULT_PROP]));
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPropertyByPropIDs start");
+                        DataSet DsDefaultProperty = _propertyDetailManager.GetPropertyByPropID(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPropertyByPropID end");
                         if (DsDefaultProperty.Tables.Count > 0)
                         {
                             hdnDefaultPropId.Value = Convert.ToString(DsDefaultProperty.Tables[0].Rows[0][DEFAULT_PROPERTY_ID]);
@@ -874,7 +893,11 @@ namespace HA.HALo.WebApp.UserControls
                     #region Discretionary Comp
 
                     UserSessionManager objUserSessionManager = new UserSessionManager();
+                    LoggingManager.WriteError("uc_PlayerDashBoardDetails ADGroupUserPropertyAccess start");
+
                     DataSet dsProperty = objUserSessionManager.ADGroupUserPropertyAccess(Convert.ToString(Session["ADGroupList"]));
+
+                    LoggingManager.WriteError("uc_PlayerDashBoardDetails ADGroupUserPropertyAccess end");
                     DataView dv = dsProperty.Tables[0].DefaultView;
                     dv.RowFilter = DEFAULT_FLAG;
                     string strDecMethod = String.Empty;
@@ -919,9 +942,11 @@ namespace HA.HALo.WebApp.UserControls
                         btnIssueCompInactive.Visible = true;
                     }
 
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails more UI start");
                     transferPage(0);
                     HideRefreshGraphButton();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails more UI end");
 
                     #endregion
 
@@ -929,10 +954,16 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (objGroupPermission.VIEWCOMMENTS)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction start");
                         PlayerRestriction playerCommentRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerID, Restrictions.PlayerComment, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction end");
                         CommentDAL dal = new CommentDAL();
-                        DataSet comments = dal.GetActive(Convert.ToInt64(Session[PLAYER_ID]), objSessionInfo.ADGroups, objSessionInfo.LoginName);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetActive start");
+                        DataSet comments = dal.GetActive(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), objSessionInfo.ADGroups, objSessionInfo.LoginName);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetActive end");
                         if (comments != null && comments.Tables.Count > 0 && comments.Tables[0].Rows.Count > 0)
                         {
                             btnCmntCount.Visible = true;
@@ -943,8 +974,10 @@ namespace HA.HALo.WebApp.UserControls
                             DataTable dt = dvComment.ToTable();
 
                             ADGroupDepartmentDAL departmentDal = new ADGroupDepartmentDAL();
+                            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetADGroupDepartmentXref start");
                             var departments = departmentDal.GetADGroupDepartmentXref(null, objSessionInfo.ADGroups);
 
+                            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetADGroupDepartmentXref end");
                             if (departments == null || departments.Tables.Count == 0 || departments.Tables[0].Rows.Count == 0)
                             {
                                 foreach (DataRow row in dt.Rows)
@@ -955,18 +988,18 @@ namespace HA.HALo.WebApp.UserControls
                             else if (dt.Rows.Count > 0 && (playerCommentRestricted == null || (playerCommentRestricted != null && !playerCommentRestricted.IsRestricted)))
                             {
 
-                                if (Session[POPUP_PLAYER_ID] == null || (Convert.ToInt64(Session[POPUP_PLAYER_ID]) != Convert.ToInt64(Session[PLAYER_ID])))
+                                if (Session[POPUP_PLAYER_ID] == null || (Convert.ToInt64(Session[POPUP_PLAYER_ID]) != Convert.ToInt64(Session[GlobalConstants.PLAYERID])))
                                 {
                                     //ScriptManager.RegisterStartupScript(Page, this.GetType(), SET_TIMER, SET_TIMER_SCRIPT, true);
                                     //ScriptManager.RegisterStartupScript(Page, this.GetType(), CALL_POPUP, CALL_POPUP_SCRIPT, true);
                                     Session[IS_TOP_COMMENT] = true;
-                                    Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[PLAYER_ID]);
+                                    Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                                     hdnIsCommentEnabled.Value = "true";
                                     //CallCommentPopup(Convert.ToInt64(Session[PLAYER_ID]));
                                 }
                             }
                         }
-                        Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[PLAYER_ID]);
+                        Session[POPUP_PLAYER_ID] = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                     }
 
                     #endregion
@@ -975,7 +1008,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerHostByPlayerID start");
                         var ds = _hostDetailDal.GetPlayerHostByPlayerID(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerHostByPlayerID end");
                         if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                         {
                             btnAssociatedHosts.Visible = true;
@@ -994,37 +1030,30 @@ namespace HA.HALo.WebApp.UserControls
 
                     #region Hotel check-in
 
-                    _lnPropId = Convert.ToInt64(Session[DEFAULT_PROP]);
+                    _lnPropId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
 
                     if (playerID != 0 && _lnPropId != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerCheckedInHotel start");
                         var isCheckedIn = objPlayerManager.IsPlayerCheckedInHotel(playerID, Convert.ToString(Session["ADGroupList"]));
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerCheckedInHotel end");
                         if (isCheckedIn)
                             btnHt.Visible = true;
                         else
                             btnHt.Visible = false;
                     }
 
-                    #endregion
-
-                    #region Lodger
-
-                    if (playerID != 0 && _lnPropId != 0)
-                    {
-                        var isLodgedIn = objPlayerManager.IsPlayerLoggedInHotel(playerID, _lnPropId);
-                        if (isLodgedIn)
-                            btnLd.Visible = true;
-                        else
-                            btnLd.Visible = false;
-                    }
-
-                    #endregion
+                    #endregion                    
 
                     #region In House
 
                     if (playerID != 0 && _lnPropId != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerInHouse start");
                         var isInHouse = objPlayerManager.IsPlayerInHouse(playerID, _lnPropId);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerInHouse end");
                         if (isInHouse)
                             btnIh.Visible = true;
                         else
@@ -1039,7 +1068,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerBadProfileDetails start");
                         var ds = objPlayerManager.PlayerBadProfileDetails(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerBadProfileDetails end");
                         if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                         {
                             btnBd.Visible = true;
@@ -1060,7 +1092,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased start");
                         var isDeceased = objPlayerManager.PlayerDeceased(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased end");
                         if (isDeceased)
                             btnDe.Visible = true;
                         else
@@ -1077,7 +1112,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDonotContact start");
                         var isDonotContact = objPlayerManager.PlayerDonotContact(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDonotContact end");
                         if (isDonotContact)
                             btnNc.Visible = true;
                         else
@@ -1094,7 +1132,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getInterests start");
                         DataSet dsPlayerInterets = getInterests(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getInterests end");
                         if (dsPlayerInterets != null && dsPlayerInterets.Tables.Count > 0 && dsPlayerInterets.Tables[0].Rows.Count > 0)
                         {
                             btnInt.Visible = true;
@@ -1105,12 +1146,16 @@ namespace HA.HALo.WebApp.UserControls
 
                     #region Transportation Group
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails HasScheduledTours start");
                     btnTr.Visible = (playerID > 0) && objPlayerManager.HasScheduledTours(playerID);
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails HasScheduledTours end");
                     #endregion
 
                     #region Corporate Award
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails start");
                     CorporateRewardInfo rewardInfo = objPlayerManager.GetPlayerFlagParticipantTypeDetails(playerID, _lnPropId);
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails end");
 
                     btnEp.Visible = (rewardInfo.AssociatedPlayers.Count > 0) ? rewardInfo.AssociatedPlayers[0].IsEarner : false;
                     btnEr.Visible = (rewardInfo.AssociatedPlayers.Count > 0) ? rewardInfo.AssociatedPlayers[0].IsRedeemer : false;
@@ -1127,7 +1172,10 @@ namespace HA.HALo.WebApp.UserControls
                     if (playerID != 0)
                     {
                         List<FrozenBucket> frozenBuckets = new List<FrozenBucket>();
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFrozenBuckets start");
                         frozenBuckets = BucketApiHandler.ApiAccess.GetPlayerFrozenBuckets(playerID).ToList();
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFrozenBuckets end");
                         if (frozenBuckets.Any())
                         {
                             btnBucketFrz.Visible = true;
@@ -1143,31 +1191,68 @@ namespace HA.HALo.WebApp.UserControls
                         btnBucketFrz.Visible = false;
                     }
 
-                    #endregion                    
+                    #endregion                                        
+
+                    #region PlayerWallet_Flag
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayer_WalletAccountInfo start");
+                    btnWT.Visible = objPlayerManager.GetPlayer_WalletAccountInfo(playerID);
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayer_WalletAccountInfo end");
+                    #endregion
                 }
 
                 catch (Exception ex)
                 {
                     ErrorLoggerDAL.ErrorLog(PAGE_LOAD, PLAYER_DASHBOARD_DETAILS, ex.Message);
                 }
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage start");
                 GetPlayerImage();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage end");
                 checkAllParameter();
                 BindDateRange();
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindProperty start");
                 BindProperty(playerID);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindProperty end");
                 if (Archived)
                 {
                     lnkReprintCard.OnClientClick = "javascript:launchcard(Tier, 'Alert');)";
                 }
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPlayer start");
+
                 BindPlayer(playerID);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPlayer end");
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateBalances start");
                 PopulateBalances();
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateBalances end");
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails SetProperty start");
                 SetProperty();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails SetProperty end and BindPieChartTitle start");
                 BindPieChartTitle();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPieChartTitle end and GetExpiration start");
                 GetExpiration();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetExpiration end and EnableDisablePinLockControl start");
                 EnableDisablePinLockControl();
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails EnableDisablePinLockControl end");
+                if (string.IsNullOrEmpty(Convert.ToString(Session["IdVerified"])))
+                {
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ShowPlayerVerificationPopUp start");
+                    ShowPlayerVerificationPopUp();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ShowPlayerVerificationPopUp end");
+                }
                 Session[GlobalConstants.ISSUE_COMP_DCOMP] = null;
             }
             if (Session[GlobalConstants.ISSUE_COMP_DCOMP] != null)
             {
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ISSUE_COMP_DCOMP start");
                 BindPlayer(playerID);
                 PopulateBalances();
                 SetProperty();
@@ -1175,9 +1260,15 @@ namespace HA.HALo.WebApp.UserControls
                 GetExpiration();
                 EnableDisablePinLockControl();
                 Session[GlobalConstants.ISSUE_COMP_DCOMP] = null;
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ISSUE_COMP_DCOMP end");
             }
             hdnPlayerID.Value = playerID.ToString();
+
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction start");
             PlayerRestriction playerCardPrintRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerID, Restrictions.PrintCards, DateTime.Now, objGroupPermission.DAPOVERRIDE);
+
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction end");
             hdnDAPPlayer.Value = playerCardPrintRestricted != null && playerCardPrintRestricted.IsRestricted ? "true" : "false";
             hdnExclusionMessage.Value = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerCardPrintRestricted.ExclusionPlan != null ? playerCardPrintRestricted.ExclusionPlan.ExclusionPlanName : string.Empty);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), STOP_PARENT, STOP_PARENT_SCRIPT, true);
@@ -1187,9 +1278,19 @@ namespace HA.HALo.WebApp.UserControls
                 if (!objGroupPermission.DATADISPLAYVIEW
                     && !objGroupPermission.DATADISPLAYCUSTOMVIEW)
                 {
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getGraph start");
                     getGraph();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getGraph end");
                 }
-            }            
+            }
+
+            #region PlayePBTCash_Flag
+            if (playerID > 0)
+            {
+                btnPC.Visible = objPlayerManager.GetPlayer_PBTCashAccountInfo(playerID);
+            }
+            #endregion                     
         }
 
         protected DataTable GetPlayerArchivalStatus(long playerId)
@@ -1299,13 +1400,161 @@ namespace HA.HALo.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
+
+        /// <summary>
+        /// Validates and shows the player verification popup
+        /// </summary>
+        protected void ShowPlayerVerificationPopUp()
+        {
+            try
+            {
+                if (objPlayerManager.GetPlayerRecoveryIDVerifiedFlag(playerID))
+                {
+                    return;
+                }
+
+                var playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
+                BindAddress(playerId);
+
+                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "SetTimer", "SetTimer();", true);
+                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "ShowVerificationPopup", "ShowVerificationPopup();", true);
+
+                Session["IdVerified"] = true;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Binds the address for the respective player id
+        /// </summary>
+        /// <param name="playerId">player id</param>
+        protected void BindAddress(long playerId)
+        {
+            string decryptionKey = string.Empty, originalvalue = string.Empty;
+            dynamic add = string.Empty;
+            try
+            {
+                List<PlayerAddress> listPlayerAddress = UpdateContactInformationDAL.GetPlayerAddress(playerId);
+                if (listPlayerAddress.Count > 0)
+                {
+                    add = listPlayerAddress.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
+                    string strAddress2 = string.IsNullOrEmpty(add.Address2) ? string.Empty : (" " + add.Address2);
+                    string strAddress3 = string.IsNullOrEmpty(add.Address3) ? string.Empty : (" " + add.Address3);
+                    string strCity = string.IsNullOrEmpty(add.City) ? string.Empty : (" " + add.City);
+                    string strState = string.IsNullOrEmpty(add.StateCode) ? string.Empty : (", " + add.StateCode);
+                    string strZip = string.IsNullOrEmpty(add.ZipCode) ? string.Empty : (" " + add.ZipCode);
+                    string strcountry = string.IsNullOrEmpty(add.CountryCode) ? string.Empty : (", " + add.CountryCode);
+                    string country = string.Empty, state = string.Empty;
+                    DataSet dsCountry = EnrollmentDAL.GetCountryName(add.CountryCode);
+                    DataTable dtCountryName = dsCountry.Tables["Table"];
+                    var countryName = from p in dtCountryName.AsEnumerable()
+                                      select new
+                                      {
+                                          selectedCountry = p.Field<string>("CountryName")
+                                      };
+                    country = ", " + countryName.Select(x => x.selectedCountry).FirstOrDefault();
+                    DataSet dsState = EnrollmentDAL.GetStateName(add.StateCode);
+                    DataTable dtStateName = dsState.Tables["Table"];
+                    var stateName = from p in dtStateName.AsEnumerable()
+                                    select new
+                                    {
+                                        selectedState = p.Field<string>("StateCodeDesc")
+                                    };
+                    state = ", " + stateName.Select(x => x.selectedState).FirstOrDefault();
+                    string completeaddress = add.Address1 + strAddress2 + strAddress3 + strCity + state + strZip +
+                                             country;
+                    txtAddress.Text = completeaddress;
+                }
+                else
+                {
+                    txtAddress.Text = "No address available";
+                }
+                var identifications = EnrollmentDAL.GetIdentification(playerId, null);
+                long identificationTypeId = 0;
+                if (!identifications.IsNullOrEmpty())
+                {
+                    var idTypeListdataSet = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session["DefaultProp"]));
+                    foreach (var identi in identifications)
+                    {
+                        if (identi.Primary)
+                        {
+                            decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                            originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
+                            identificationTypeId = identi.IdentificationTypeId;
+                            break;
+                        }
+                    }
+                    DataTable dtIdentification = idTypeListdataSet.Tables["Table"];
+                    if (string.IsNullOrEmpty(originalvalue))
+                    {
+                        identificationTypeId = identifications.Select(x => x.IdentificationTypeId).FirstOrDefault();  //Rows[0].Field<long>("IdentificationTypeID");
+                        var idNumber = identifications.Select(x => x.IDNumber).FirstOrDefault(); //dtIdentification.Rows[0].Field<string>("IDNumber");
+                        decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                        originalvalue = EncryptionUtil.Decrypt(idNumber, decryptionKey);
+                    }
+                    var result = from p in dtIdentification.AsEnumerable()
+                                 where p.Field<long>("IdentificationTypeID") == identificationTypeId
+                                 select new
+                                 {
+                                     idType = p.Field<string>("IdentificationType")
+                                 };
+                    string idTypes = result.Select(x => x.idType).FirstOrDefault();
+                    txtID.Text = string.Format("{0}: {1}", idTypes, !string.IsNullOrEmpty(originalvalue) ? originalvalue.ToUpper() : originalvalue);
+                }
+                else
+                {
+                    txtID.Text = "No ID available";
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void btnConfirmSuccess_Click(object sender, EventArgs e)
+        {
+            UpdatePlayerRecoverIDVerifiedFlag();
+            Response.Redirect($"PlayerDashBoard.aspx?UPlayerId={Session[GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[GlobalConstants.PLAYER_ID]}");
+        }
+
+        protected void btnEditSuccess_Click(object sender, EventArgs e)
+        {
+            UpdatePlayerRecoverIDVerifiedFlag();
+            Response.Redirect("EnrollNewPlayer.aspx?Mode=Edit");
+        }
+
+        /// <summary>
+        /// Updates the recovered id flag to determine if the player is a recovered one or not
+        /// </summary>
+        private void UpdatePlayerRecoverIDVerifiedFlag()
+        {
+            try
+            {
+                var userID = Session["LoginUserId"].ToString();
+                if (string.IsNullOrWhiteSpace(userID))
+                {
+                    return;
+                }
+
+                objPlayerManager.UpdatePlayerArchivingRecoverIDVerifiedFlag(playerID, userID);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
         protected void btnAR_Click(object sender, EventArgs e)
         {
             try
             {
                 string pageName = "PlayerArchivalStatus_Popup";
                 string popupHeaderTitle = (string)GetLocalResourceObject("PlayerArchivalStatus");
-                string popupHeight = "300px";
+                string popupHeight = POPUP_HEIGHT;
                 StringBuilder jsScriptBuilder = new StringBuilder();
                 jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
@@ -1316,13 +1565,14 @@ namespace HA.HALo.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
+
         protected void btnNA_Click(object sender, EventArgs e)
         {
             try
             {
                 string pageName = "PlayerArchivalStatus_Popup";
                 string popupHeaderTitle = (string)GetLocalResourceObject("PlayerArchivalStatus");
-                string popupHeight = "300px";
+                string popupHeight = POPUP_HEIGHT;
                 StringBuilder jsScriptBuilder = new StringBuilder();
                 jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
@@ -1418,7 +1668,7 @@ namespace HA.HALo.WebApp.UserControls
             try
             {
                 BalanceExpirationDAL balanceExpirationDAL = new BalanceExpirationDAL();
-                var menuDetailsInfos = (List<HA.HALo.WebApp.Entity.MenuDetailsInfo>)Session["MenuDetails"];
+                var menuDetailsInfos = (List<ATI.Loyalty.WebApp.Entity.MenuDetailsInfo>)Session["MenuDetails"];
                 var accessMenuId = menuDetailsInfos.Where(x => x.MenuName == "BalanceExpiration").Select(x => x.AccessMenuId).FirstOrDefault();
                 int loginUserId = Convert.ToInt32(Session["LoginUserId"]);
                 int playerID = Convert.ToInt32(Session["PlayerId"]);
@@ -1539,7 +1789,7 @@ namespace HA.HALo.WebApp.UserControls
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
                     StringBuilder jsScriptBuilder = new StringBuilder();
-                    jsScriptBuilder.Append($"showModelPopup('Print Card', 'SelectPrintCardNumber_Popup.aspx?Child={0}','','','','265px')");
+                    jsScriptBuilder.Append($"showModelPopup('"+ Localize("PRINT_REISSUE_CARD") + "', 'SelectPrintCardNumber_Popup.aspx?Child={0}','','','','265px')");
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
                 }
             }
@@ -1552,7 +1802,7 @@ namespace HA.HALo.WebApp.UserControls
         protected void btnLineGraph_Click(object sender, EventArgs e)
         {
             lblPlayerMessage.Text = string.Empty;
-            if (HA.HALo.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
+            if (ATI.Loyalty.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
                 checkAllParameter();
@@ -1607,7 +1857,7 @@ namespace HA.HALo.WebApp.UserControls
                 //var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
                 //if (one != null)
                 //{
-                //    hidHead.Value = HA.Lounge.Common.Utility.Byte2Image(one);
+                //    hidHead.Value = ATI.Loyalty.Doorman.Common.Utility.Byte2Image(one);
                 //    ImgZoomPlayer.ImageUrl = hidHead.Value;
                 //}
                 //else
@@ -1626,7 +1876,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             //if (hidHead.Value != "")
             //{
-            //    if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), HA.Lounge.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
+            //    if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), ATI.Loyalty.Doorman.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
             //    {
             //        ImgPhoto.ImageUrl = hidHead.Value;
             //        ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "ImagePopUpCancel();", true);
@@ -1692,7 +1942,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerIntrestRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerInterest, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge)
@@ -1766,7 +2016,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerCommentRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerComment, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge)
@@ -1801,26 +2051,13 @@ namespace HA.HALo.WebApp.UserControls
         protected void btnHt_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('HOTELRESERVATION');", true);
-        }
-        protected void btnLd_Click(object sender, EventArgs e)
-        {
-            string popupHeaderTitle = "Reservation Detail";
-            string pageName = "PlayerLodgingDetails";
-            string popupHeight = "300px";
-
-            StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
-
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
-
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "parent.launchWindow('#dialog1','PlayerLodgingDetails.aspx?Playerid=1','Reservation Detail','1');", true);
-        }
+        }        
 
         protected void btnBd_Click(object sender, EventArgs e)
         {
             string popupHeaderTitle = "Bad Profile";
             string pageName = "BadProfile_PopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
@@ -1832,7 +2069,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             string popupHeaderTitle = "Do Not Contact";
             string pageName = "BadProfile_PopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={1}','','','','{popupHeight}')");
@@ -1842,9 +2079,9 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnDe_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Deceased/Inactive Player";
+            string popupHeaderTitle = "Deceased Player";
             string pageName = "BadProfile_PopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={2}','','','','{popupHeight}')");
@@ -1853,9 +2090,9 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnTr_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "TRANSPORTATION GROUP";
+            string popupHeaderTitle = Localize("TRANSPORTATION_GROUP");
             string pageName = "TransportationGroupPopup";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?PlayerId={Session["PlayerId"]?.ToString()}','','','','{popupHeight}')");
@@ -1864,9 +2101,9 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnsecondryAddressFlag_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "SECONDARY ADDRESS INFORMATION";
+            string popupHeaderTitle = Localize("SEASONAL_ADDRESS"); 
             string pageName = "SecondaryInformationPopup";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
@@ -1875,9 +2112,9 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnTempAccountFlag_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Alert";
+            string popupHeaderTitle = Localize("Alert");
             string pageName = "TempAccount_Popup";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Playerid={1}','','','','{popupHeight}')");
@@ -1886,9 +2123,9 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnExpiredIDflag_OnClick(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Alert";
+            string popupHeaderTitle = Localize("Alert");
             string pageName = "IdExpiredPopup";
-            string popupHeight = "400px";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Playerid={1}','','','','{popupHeight}')");
@@ -1899,14 +2136,14 @@ namespace HA.HALo.WebApp.UserControls
         {
             string popupHeaderTitle = "Reservation Detail";
             string pageName = "UtFlagPopUp";
-            string popupHeight = "300px";
+            string popupHeight = POPUP_HEIGHT;
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Playerid={1}','','','','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
 
-        }       
+        }
 
         /// <summary>
         /// Registering the pop up screen when user click on the bucket freeze status button
@@ -1939,9 +2176,9 @@ namespace HA.HALo.WebApp.UserControls
                 List<PlayerFrozenBucket> playerFrozenBuckets = new List<PlayerFrozenBucket>();
 
                 TimeZoneInfo localZone = null;
-                if (base.Session["TimeZone"] != null)
+                if (base.Session[Time_Zone] != null)
                 {
-                    localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session["TimeZone"].ToString());
+                    localZone = TimeZoneInfo.FindSystemTimeZoneById(base.Session[Time_Zone].ToString());
                 }
 
                 if (Session["FrozenBuckets"] != null)
@@ -2225,9 +2462,9 @@ namespace HA.HALo.WebApp.UserControls
                 else
                 {
                     DateTime clientTime = DateTime.Now;
-                    if (Session["TimeZone"] != null)
+                    if (Session[Time_Zone] != null)
                     {
-                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session[Time_Zone].ToString());
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
                     playerID = Convert.ToInt64(Session["PlayerId"].ToString());
@@ -2270,9 +2507,9 @@ namespace HA.HALo.WebApp.UserControls
                 else
                 {
                     DateTime clientTime = DateTime.Now;
-                    if (Session["TimeZone"] != null)
+                    if (Session[Time_Zone] != null)
                     {
-                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
+                        TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session[Time_Zone].ToString());
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
 
@@ -2537,7 +2774,6 @@ namespace HA.HALo.WebApp.UserControls
             }
 
             lblTheoWinTitle.Text = PieChartTitle;
-            hdnPieChartTitle.Value = PieChartTitle;
         }
 
         private void transferPage(int index)
@@ -2547,7 +2783,6 @@ namespace HA.HALo.WebApp.UserControls
                 if (index == 0)
                 {
                     pnlPlayerInfo.Visible = true;
-                    pnlClubInfo.Visible = false;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = true;
@@ -2559,30 +2794,16 @@ namespace HA.HALo.WebApp.UserControls
                 else if (index == 1)
                 {
                     pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
                     lbLinkedPlayer.Visible = false;
                     pnlAchieverInfo.Visible = false;
                     pnlVoidAchiever.Visible = false;
-                }
-                else if (index == 2)
-                {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = true;
-                    tbPlayerImages.Visible = false;
-                    tbAchieverInfo.Visible = false;
-                    LblShowLinks.Visible = false;
-                    lbLinkedPlayer.Visible = false;
-                    pnlAchieverInfo.Visible = false;
-                    pnlVoidAchiever.Visible = false;
-                    ClubInfo();
                 }
                 else if (index == 3)
                 {
                     pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
                     tbPlayerImages.Visible = true;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
@@ -2594,7 +2815,6 @@ namespace HA.HALo.WebApp.UserControls
                 else if (index == 4)
                 {
                     pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = true;
                     LblShowLinks.Visible = false;
@@ -2635,8 +2855,7 @@ namespace HA.HALo.WebApp.UserControls
                         lblPlayerId.Text = uvPlayerId + _FontColorRedPreTag + " MRG" + _FontColorRedPostTag;
                         if (!string.IsNullOrEmpty(lstPlayerInfo[0].NineDigitExternalID) && Convert.ToBoolean(Session["ViewNineDigitExternalID"]))
                         {
-                            lblPlayerId.Text += "\n" + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-                                                + lstPlayerInfo[0].NineDigitExternalID;
+                            lblPlayerId.Text += "\n" + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
                         }
                         btnIssueComp.Visible = false;
                         btnIssueCompInactive.Visible = true;
@@ -2654,7 +2873,7 @@ namespace HA.HALo.WebApp.UserControls
                     {
                         btnIssueComp.Visible = false;
                         btnIssueCompInactive.Visible = true;
-                    }                    
+                    }
                 }
                 if (lstPlayerTierInfo.Count > 0)
                 {
@@ -2662,11 +2881,6 @@ namespace HA.HALo.WebApp.UserControls
                     var tierID = Convert.ToInt64(lstPlayerTierInfo[0].TierId);
                     imgTier.ImageUrl = LoadTierImageData(tierID);
                     imgTierLabel.Text = lstPlayerTierInfo[0].TITLE;
-                    if (lstPlayerTierInfo[0].DiaplayExpiration)
-                    {
-                        lblTierExpiration.Text = lstPlayerTierInfo[0].EXPIRATIONDATE == DateTime.MinValue ? string.Empty : lstPlayerTierInfo[0].EXPIRATIONDATE.ToShortDateString();
-                    }
-                    pnlExpiration.Visible = lstPlayerTierInfo[0].DiaplayExpiration;
                 }
                 if (_printStatus)
                 {
@@ -2676,7 +2890,7 @@ namespace HA.HALo.WebApp.UserControls
 
 
                 btnDap1.Visible = _DapIconVisibility;
-                Session["DAP"] = _DapIconVisibility;                
+                Session["DAP"] = _DapIconVisibility;
 
                 if (_Deceased)
                     btnDe.Visible = true;
@@ -2744,10 +2958,8 @@ namespace HA.HALo.WebApp.UserControls
         {
             try
             {
-                string retainTierPoints = string.Empty, retainTierDate = string.Empty;
-
+                string retainTierPoints = string.Empty, retainTierDate = string.Empty, nextTierDate = string.Empty, currency = string.Empty;
                 int dataPrecision = 0;
-                string currency = string.Empty;
 
                 var pointBucketId = BucketViewCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketInfo.FirstOrDefault().Id ?? 0;
 
@@ -2761,7 +2973,6 @@ namespace HA.HALo.WebApp.UserControls
                     }
                 }
 
-
                 SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 DataSet DsTierProgressInfo = PlayerDAL.GetTierProgressInfo(playerID, objSessionInfo.LoginName, Convert.ToInt64(Session["DefaultProp"]), GetUserIP(), ignoreRestriction: true);
                 if (DsTierProgressInfo.Tables.Count > 0
@@ -2769,108 +2980,44 @@ namespace HA.HALo.WebApp.UserControls
                 {
 
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
-                    ImgCrntTier.ImageUrl = imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
-                    lblcrntTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
-                    lblCurrentTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
+                    imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
-                    lblcrnttierpoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
+                    lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
-
-                    lblCurrentTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"] != DBNull.Value)
-                        retainTierDate = lblretainTierDate.Text = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
+                        retainTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToRetainTier"].ToString(), out decimal amount);
-                    retainTierPoints = lblretainTier.Text = GetFormatedBalance(amount, dataPrecision, currency);
-
-
-                    lblretainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
-                           ? $"{retainTierPoints} by {retainTierDate}"
-                           : $"{retainTierPoints}";
-
+                    retainTierPoints = GetFormatedBalance(amount, dataPrecision, currency);
 
                     lblPointsToRetainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
                            ? $"{retainTierPoints} by {retainTierDate}"
                            : $"{retainTierPoints}";
 
-
-
                     if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"] != DBNull.Value)
                     {
-                        var nxtTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"]);
-                        ImgNextTier.ImageUrl = LoadTierImageData(nxtTierID);
-                        //ImgNextTier.ImageUrl = "images/" + Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]) + ".png";
-                        lblnextTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]);
-                        lblNextTierName.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]);
-
-                        decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"].ToString(), out decimal pointsRequiredforNextTier);
-
-                        lblPointsRequired.Text = GetFormatedBalance(pointsRequiredforNextTier, dataPrecision, currency);
-
-                        // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
-                        lblTierPointsRequired.Text = GetFormatedBalance(pointsRequiredforNextTier, dataPrecision, currency);
+                        // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));                        
 
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"])));
                         if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"] != DBNull.Value)
-                            lblnextTierPointsDate.Text = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
+                            nextTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
 
                         decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"].ToString(), out decimal pointsToEarnNextTier);
                         var nextTierPoints = GetFormatedBalance(pointsToEarnNextTier, dataPrecision, currency);
 
-                        lblnextTierPoints.Text = (!string.IsNullOrEmpty(lblnextTierPointsDate.Text))
-                             ? $"{nextTierPoints} Points by {lblnextTierPointsDate.Text}"
+                        lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(nextTierDate))
+                             ? $"{nextTierPoints} Points by {nextTierDate}"
                              : $"{nextTierPoints} Points";
-
-                        lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(lblnextTierPointsDate.Text))
-                             ? $"{nextTierPoints} by {lblnextTierPointsDate.Text}"
-                             : $"{nextTierPoints}";
                     }
-                    //else
-                    //tbnextTier.Visible = false;
-
-                    BindNextScheduledExpirations(DsTierProgressInfo);
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ClubInfo", "uc_PlayerDashBoardDetails", ex.Message);
-            }
-        }
-
-
-
-        private void BindNextScheduledExpirations(DataSet dsScheduledexpirations)
-        {
-            try
-            {
-                if (dsScheduledexpirations != null)
-                {
-                    var nextTierExpDate = String.Format("{0:MM/dd/yyyy}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierExpiration"]);
-                    var nextTierExpTime = String.Format("{0:t}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierExpiration"]);
-
-                    if (!string.IsNullOrEmpty(nextTierExpDate))
-                    {
-                        lblNextTierExpiration.Text = $"{nextTierExpDate} at {nextTierExpTime}";
-                    }
-
-                    var nextTierPointExpDate = String.Format("{0:MM/dd/yyyy}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierPointExpiration"]);
-
-                    var nextTierPointExpTime = String.Format("{0:t}", dsScheduledexpirations.Tables[0].Rows[0]["NextTierPointExpiration"]);
-
-                    if (!string.IsNullOrEmpty(nextTierPointExpDate))
-                    {
-                        lblNextTierPointsExpiration.Text = $"{nextTierPointExpDate} at {nextTierPointExpTime}";
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("BindNextScheduledExpirations", "uc_PlayerDashBoardDetails", ex.Message);
-
             }
         }
 
@@ -2921,19 +3068,18 @@ namespace HA.HALo.WebApp.UserControls
                             string base64String = Convert.ToBase64String(ByteZoom, 0, ByteZoom.Length);
 
                             playerImage.ImageUrl = imgPlyrImage.ImageUrl = "data:image/jpeg;base64," + base64String;
-                            //hdnZoomPlayer.Value = ImageToBase64(bMap, System.Drawing.Imaging.ImageFormat.Png);
                             Session["PlayerBytesZoom"] = ByteZoom;
-                            //playerImage.ImageUrl = ReturnImageURL(ByteZoom);
-                            //ImgZoomPlayer.ImageUrl = "~/PlayerImageZoomHandler.aspx";
+                            playerImage.CssClass = string.Empty;
                         }
                         else if (StrImgTyp == "I")
                         {
                             Session["sessionBytesZoom"] = ByteZoom;
                             string base64String = Convert.ToBase64String(ByteZoom, 0, ByteZoom.Length);
-                            imgIdentificationImg.ImageUrl = "data:image/jpeg;base64," + base64String;
+                            playerImage.ImageUrl = imgIdentificationImg.ImageUrl = "data:image/jpeg;base64," + base64String;
+                            playerImage.CssClass = string.Empty;
                             Random r = new Random();
                             int n = r.Next();
-                            //ImgZoomCard.ImageUrl = "~/CardImageZoomHandler.aspx?num=" + n.ToString();
+                            
                         }
 
                     }
@@ -3376,22 +3522,41 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnCr_Click(object sender, EventArgs e)
         {
-            if (objGroupPermission.EDITCMSCREDITACCOUNT)
-            {
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
-                string popupHeaderTitle = "Credit";
-                string pageName = "crFlagPopUp";
-                string popupHeight = "280px";
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
 
-                StringBuilder jsScriptBuilder = new StringBuilder();
-                jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            string popupHeaderTitle = "Credit";
+            string pageName = "crFlagPopUp";
+            string popupHeight = "386px";
 
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','sm-md','{popupHeight}')");
 
-            }
-            else
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Credit", "parent.PumaMessage('Account is Credit - ID and Address Updates Allowed Only with Permission','Credit');", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+
+        protected void btnPC_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "PBT Cash Account";
+            string pageName = "pcFlagPopUp";
+            string popupHeight = "337px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','sm-md','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+        
+        protected void btnFO_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Frozen Oasis Account";
+            string pageName = "FoFlagPopUp";
+            string popupHeight = "274px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }
 
         protected void btnLinkAccount_Click(object sender, EventArgs e)
@@ -3430,7 +3595,7 @@ namespace HA.HALo.WebApp.UserControls
             {
                 long propertyId = Convert.ToInt64(Session[Default_Prop]);
                 long playerId = Convert.ToInt64(Session[Player_Id]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 PlayerRestriction unlockPinRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.UnlockPin, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
                 if (_Deceased || Merge)
@@ -3450,7 +3615,7 @@ namespace HA.HALo.WebApp.UserControls
                     Session["UnlockPin"] = 1;
                     string pageName = "PinEntry_Popup";
                     string popupHeaderTitle = "RESET PIN";
-                    string popupHeight = "300px";
+                    string popupHeight = POPUP_HEIGHT;
                     StringBuilder jsScriptBuilder = new StringBuilder();
                     jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
@@ -3479,23 +3644,18 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnLt_Click(object sender, EventArgs e)
         {
-            if (objGroupPermission.EDITCMSCREDITACCOUNT)
-            {
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('Limited');", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('Limited');", true);
 
-                string popupHeaderTitle = "Limited";
-                string pageName = "LtFlagPopUp";
-                string popupHeight = "280px";
+            string popupHeaderTitle = "Limited";
+            string pageName = "LtFlagPopUp";
+            string popupHeight = "280px";
 
-                StringBuilder jsScriptBuilder = new StringBuilder();
-                jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
 
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
 
-            }
-            else
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Limited", "parent.PumaMessage('Account is Limited - ID and Address Updates Allowed Only with Permission','Limited');", true);
         }
 
         protected void btnAddPin_Click(object sender, EventArgs e)
@@ -3529,6 +3689,35 @@ namespace HA.HALo.WebApp.UserControls
             }
         }
 
+        protected void lbViewTierDetails_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_Deceased)
+                {
+                    string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), GlobalConstants.FUNCTIONNOTALLOWED);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), CALL_POPUP, method, true);
+                }
+                else if (!playerID.Equals(0) && Session["str_UniversalPlayerID"] != null
+                && (Session["DisableotherFunctionsEditPatron"] == null))
+                {
+                    string popupHeaderTitle = TIER_SUMMARY;
+                    string pageName = TIER_SUMMARY_PAGE_NAME;
+                    string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
+
+                    StringBuilder jsScriptBuilder = new StringBuilder();
+                    jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("lbViewTierDetails_Click", "DashBoardPlayerInfo", ex.Message);
+            }
+        }
+
         protected void btnResetPin_Click(object sender, EventArgs e)
         {
             PlayerRestriction restriction = IsExcluded(Restrictions.AddOrResetPin, propertyId, playerID, objGroupPermission.DAPOVERRIDE);
@@ -3557,7 +3746,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             string message = string.Empty;
             List<PlayerRestriction> playerRestrictions = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, new List<Restrictions>() { Restrictions.EditContactPreferences, Restrictions.EditPatronData }, DateTime.Now, objGroupPermission.DAPOVERRIDE);
             if (playerRestrictions.Any(x => x.IsRestricted))
@@ -3606,9 +3795,9 @@ namespace HA.HALo.WebApp.UserControls
         {
             #region " Player Pin " 
 
-            PlayerPin objPin = new PlayerPin
+            ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin
             {
-                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
+                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                 PlayerID = playerID,
                 EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
             };
@@ -3627,7 +3816,7 @@ namespace HA.HALo.WebApp.UserControls
         #region // Player Balances 
 
         private void PopulateBalances()
-        {            
+        {
             try
             {
                 if (_bucketInfoCollection == null)
@@ -3642,7 +3831,7 @@ namespace HA.HALo.WebApp.UserControls
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("PopulateBalances", "uc_PlayerDashBoardDetails.ascx.cs", ex.Message);
-            }           
+            }
         }
 
         private List<PopupBucketViewBalance> GetBucketBalances(bool isAwards, bool isTierAndPromo = false)
@@ -3669,7 +3858,8 @@ namespace HA.HALo.WebApp.UserControls
                 {
                     if (!isTierAndPromo)
                     {
-                        extendedBucketViewList = ValidateBucketViews(extendedBucketViewList);
+                        validatedBucketViews = validatedBucketViews ?? ValidateBucketViews(extendedBucketViewList);
+                        extendedBucketViewList = validatedBucketViews;
                     }
 
                     if (isAwards)
@@ -3831,6 +4021,7 @@ namespace HA.HALo.WebApp.UserControls
 
         private void BindBalanceSummary(long propertyId)
         {
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindBalanceSummary start");
             var gamingDateTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
             var propertyDateTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
 
@@ -3852,17 +4043,31 @@ namespace HA.HALo.WebApp.UserControls
                     BucketViewCollection.ForEach(bv => { dtBucketViews.Rows.Add(bv.Id); });
                 }
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerEarnedTodayBalanceAsync start");
                 Task<DataSet> dsEarnedToday = GetPlayerEarnedTodayBalanceAsync(playerID, propertyId, gamingDateTime, StaticGlobalInfo.objConfigInfo.TodaysTierPointEnables, pointBucketId, promoBucketId, dtBucketViews, objGroupPermission.DAPOVERRIDE);
-
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerEarnedTodayBalanceAsync start");
                 Task<List<PlayerBucketBalanceInfo>> playerBucketBalanceInfos = GetPlayerBucketBalancesAsync(playerID, propertyId, propertyDateTime, pointBucketId, promoBucketId, dtBucketViews, objGroupPermission.DAPOVERRIDE);
-
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerBucketBalancesAsync start");
                 _playerBucketBalanceInfo = playerBucketBalanceInfos.Result;
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerBucketBalancesAsync end");
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances first start");
                 _bucketViewBalances = GetBucketBalances(false);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances second start");
                 _bucketAwardBalances = GetBucketBalances(true);
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulatePinnedBucketBalance start");
                 PopulatePinnedBucketBalance();
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulatePinnedBucketBalance end");
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances third start");
+
                 var tierAndPromoBalance = GetBucketBalances(false, true);
+
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances third end");
 
                 #region // Tier Points bucket
 
@@ -3886,7 +4091,7 @@ namespace HA.HALo.WebApp.UserControls
                             {
                                 tierPoints.Balance = tierPoints.Balance.Replace("-", string.Empty);
                                 spnTierPoints.Attributes.Add("class", "float-right badge bg-danger");
-                                spnTierPoints.InnerText = $"({ tierPoints.Balance})";
+                                spnTierPoints.InnerText = $"({tierPoints.Balance})";
                             }
                             spnTierPoints.InnerText = (!Merge) ? !string.IsNullOrWhiteSpace(spnTierPoints.InnerText) && spnTierPoints.InnerText != Zero ? spnTierPoints.InnerText : tierPoints.Balance : ZERO;
                             spnPointsEarnedToday.InnerText = GetTierPointEarnToday(pointBucketId, dsEarnedToday.Result);
@@ -3899,6 +4104,8 @@ namespace HA.HALo.WebApp.UserControls
 
                 }
 
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails Tier Points end");
                 #endregion
 
                 #region // Universal Promo bucket
@@ -3940,20 +4147,25 @@ namespace HA.HALo.WebApp.UserControls
                     }
 
                 }
-
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPromoAwardAndOfferBalance end");
                 #endregion
 
                 #region // Earned today bucket balance
                 var dsEarnedTodayBucketsBalances = dsEarnedToday.Result;
                 PopulateEarnedTodayBucketBalance(dsEarnedTodayBucketsBalances);
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateEarnedTodayBucketBalance end");
                 #endregion
 
                 #region // Oasis Comp Bucket & Bind Primary Point Bucket Balance
 
                 BindOasisCompBucket(_playerBucketBalanceInfo, dsEarnedTodayBucketsBalances);
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindOasisCompBucket end");
+
                 BindPrimaryPointBucketBalance(_playerBucketBalanceInfo, dsEarnedTodayBucketsBalances);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPrimaryPointBucketBalance end");
 
                 #endregion
             }
@@ -4180,9 +4392,9 @@ namespace HA.HALo.WebApp.UserControls
             var bucketViewIds = string.Join(",", list.Select(x => x.Id));
 
             long defaultPropertyId = 0;
-            if (Session["DefaultProp"] != null)
-                long.TryParse(Session["DefaultProp"].ToString(), out defaultPropertyId);
-            List<DcompBalance> dcompBalances = string.IsNullOrEmpty(bucketViewIds) ? new List<DcompBalance>() : BucketApiHandler.ApiAccess.GetDcompBalance(Convert.ToInt64(Session[PLAYER_ID]), defaultPropertyId.ToString(), bucketViewIds);
+            if (Session[GlobalConstants.DEFAULTPROP] != null)
+                long.TryParse(Session[GlobalConstants.DEFAULTPROP].ToString(), out defaultPropertyId);
+            List<DcompBalance> dcompBalances = string.IsNullOrEmpty(bucketViewIds) ? new List<DcompBalance>() : BucketApiHandler.ApiAccess.GetDcompBalance(Convert.ToInt64(Session[GlobalConstants.PLAYER_ID]), defaultPropertyId.ToString(), bucketViewIds);
             var balances = new List<PopupBucketViewBalance>();
             balances.AddRange(
                   (from dcompBalance in dcompBalances
@@ -4215,7 +4427,8 @@ namespace HA.HALo.WebApp.UserControls
                                          && (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0)
                                          )?.ToList();
 
-            extendedBucketViewList = ValidateBucketViews(extendedBucketViewList);
+            validatedBucketViews = validatedBucketViews ?? ValidateBucketViews(extendedBucketViewList);
+            extendedBucketViewList = validatedBucketViews;
 
             if (extendedBucketViewList.Any())
             {
@@ -4320,27 +4533,9 @@ namespace HA.HALo.WebApp.UserControls
             }
         }
 
-        protected void ddlTheoWinGraph_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Session["TierPointBucketViewId"] = 0;
-            Session["TierPointDataPrecision"] = 0;
-
-            // TPT
-            var tierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
-
-            var tierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
-            hdnPieChartTitle.Value = ddlTheoWinGraph.SelectedItem.Text;
-            Session["SelectedTheoWinGraphType"] = ddlTheoWinGraph.SelectedValue;
-            if (ddlTheoWinGraph.SelectedValue.Equals("TPT"))
-            {
-                Session["TierPointBucketViewId"] = tierPointBucketViewId;
-                Session["TierPointDataPrecision"] = tierPointDataPrecision;
-            }
-        }
-
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }
@@ -4483,7 +4678,7 @@ namespace HA.HALo.WebApp.UserControls
                 spnOasisCompBucketAwards.InnerText = GetFormatedBalance(awardAmount, bucketInfo.DataPrecision, bucketInfo.CurrencySymbol);
                 if (spnOasisCompBucketAwards.InnerText.Contains("-"))
                 {
-                    spnOasisCompBucketAwards.InnerText = $"({ spnOasisCompBucketAwards.InnerText.Replace("-", string.Empty)})";
+                    spnOasisCompBucketAwards.InnerText = $"({spnOasisCompBucketAwards.InnerText.Replace("-", string.Empty)})";
                     spnOasisCompBucketAwards.Attributes.Add("class", "float-right badge bg-danger");
                 }
 
@@ -4512,13 +4707,16 @@ namespace HA.HALo.WebApp.UserControls
             else
             {
                 // getting primary point bucketview
-                if (downloadablePrimaryBucketView.PrimaryBucketViewId == null)
+                if (downloadablePrimaryBucketView != null)
                 {
-                    pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.Id);
-                }
-                else
-                {
-                    pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.PrimaryBucketViewId);
+                    if (downloadablePrimaryBucketView.PrimaryBucketViewId == null)
+                    {
+                        pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.Id);
+                    }
+                    else
+                    {
+                        pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.PrimaryBucketViewId);
+                    }
                 }
             }
 
@@ -4579,6 +4777,33 @@ namespace HA.HALo.WebApp.UserControls
             return (primaryBucketId, totalAmount, earnedTodayAmount, awardAmount);
         }
 
+        protected void btnTripData_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Trip Data";
+            string pageName = "TripData";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+
+        protected void btnComparisionPeriod_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = Localize("CAMPARISON_PERIOD");
+            string pageName = "ComparisionPeriods";
+            string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+
+
         protected void lnkReissueCard_Click(object sender, EventArgs e)
         {
             try
@@ -4603,6 +4828,12 @@ namespace HA.HALo.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog("lnkReissueCard_Click", "DashBoardPlayerInfo", ex.Message);
             }
+        }
+
+        protected void chkIncludeZeroBalance_CheckedChanged(object sender, EventArgs e)
+        {
+            PopulateBalances();
+            updBalanceSummary.Update();
         }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)

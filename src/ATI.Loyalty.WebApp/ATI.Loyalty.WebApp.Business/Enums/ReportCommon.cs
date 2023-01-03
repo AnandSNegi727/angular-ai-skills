@@ -9,6 +9,7 @@ namespace BUSINESS.Enums
     public enum CommandExecuterType
     {
         SQL,
-        API
+        API,
+        NonQuerySQL
     };
 }

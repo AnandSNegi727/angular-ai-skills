@@ -6,9 +6,8 @@ using System.Threading.Tasks;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace HALo.SideCar.Entity.Enums
-{
-    
+namespace ATI.Loyalty.Lite.Entity.Enums
+{   
 
         public enum TransactionType
         {
@@ -53,6 +52,12 @@ namespace HALo.SideCar.Entity.Enums
 
             [Description("Expired")]
             Expired = 13,
+
+            [Description("Purge")]
+            Purge = 14,
+
+            [Description("Recovered")]
+            Recovered = 15,
 
             [Description("Slot-Edited")]
             Slot_Edited = 20019,

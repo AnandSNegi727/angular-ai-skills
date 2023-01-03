@@ -1,17 +1,14 @@
-using ATI.Loyalty.Common.Business.System.Configuration.Global;
-using ATI.Loyalty.Common.Business.System.Configuration.Patron.Logix;
-using HALo.SideCar.Client.CardService;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.CardService;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class PlayerSearchShortcutVM : INotifyPropertyChanged
     {
@@ -99,16 +96,19 @@ namespace HALo.SideCar.Client.ViewModel
         {
             try
             {
-                Task.Factory.StartNew(() => StartReadingFromCardService());
-                if(App.CardSwipeMode == Resources.Resource.EVENT_MANAGEMENT)
+                if (!ClientManager.IsIdImageScanEnabled)
                 {
-                    CardSwipeMessage = Resources.Resource.TICKET_PICKUP_MESSAGE;
-                    CardSwipeHeader = Resources.Resource.EVENT_MANAGEMENT;
-                }
-                else
-                {
-                    CardSwipeMessage = Resources.Resource.PLAYER_ACCOUNT_MESSAGE;
-                    CardSwipeHeader = Resources.Resource.PLAYER_ACCOUNT_HEADER;
+                    Task.Factory.StartNew(() => StartReadingFromCardService());
+                    if (App.CardSwipeMode == ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT)
+                    {
+                        CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.TICKET_PICKUP_MESSAGE;
+                        CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT;
+                    }
+                    else
+                    {
+                        CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_MESSAGE;
+                        CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_HEADER;
+                    }
                 }
             }
             catch (Exception ex)
@@ -116,6 +116,33 @@ namespace HALo.SideCar.Client.ViewModel
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  PlayersearchShortcutVM Constructor -->" + ex.ToString());
             }
         }
+
+        public string GetImageData(string scannerOptionValue)
+        {
+            string base64Value = string.Empty;
+            CardServiceClient client = null;
+
+            try
+            {
+                client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
+
+                base64Value = client.GetCardImageSwipe(scannerOptionValue);
+
+                if (!string.IsNullOrWhiteSpace(base64Value))
+                {
+                    client.RemoveCardSwipe();
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in GetImageData -->" + ex.ToString());
+            }
+
+
+
+            return base64Value;
+        }       
+
         #endregion
 
         #region Private Methods
@@ -128,14 +155,14 @@ namespace HALo.SideCar.Client.ViewModel
             try
             {
                 string cardReaderServiceUrl = string.Empty;
-                ClientManager manager = new Manager.ClientManager();
+                ClientManager manager = new ATI.Loyalty.Lite.Client.Manager.ClientManager();
                 List<LoyaltyConfiguration> configuration = manager.SearchConfiguration(new LoyaltyConfiguration() { Code = "TokenworksCardReaderServiceUrl" });
 
                 if (configuration.Any())
                 {
                     cardReaderServiceUrl = configuration.FirstOrDefault().ConfigValue1;
                 }
-                client = new CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
+                client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
 
                 //Need to listen to the port until a successfull card swipe is regietered either from MagTek Or TokenWorks.
                 while (!PlayerFound)
@@ -169,7 +196,7 @@ namespace HALo.SideCar.Client.ViewModel
                     client = null;
                 }               
             }
-        }
+        }        
 
         /// <summary>
         /// Called when [property changed].

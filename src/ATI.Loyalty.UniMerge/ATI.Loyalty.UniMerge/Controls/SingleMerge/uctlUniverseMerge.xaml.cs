@@ -1,6 +1,6 @@
-﻿using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +9,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using LoggingManager = HA.HALo.Common.Shared.LoggingManager;
+using LoggingManager = ATI.Loyalty.Common.Shared.LoggingManager;
 
 namespace QuickMerge.Controls.SingleMerge
 {
@@ -98,13 +98,13 @@ namespace QuickMerge.Controls.SingleMerge
             PlayerInfoSuccessPanel.Visibility = Visibility.Collapsed;
             PlayerInfoFailPanel.Visibility = Visibility.Collapsed;
             TPSuccessPanel.Visibility = Visibility.Collapsed;
-            TPFailPanel.Visibility = Visibility.Collapsed;           
+            TPFailPanel.Visibility = Visibility.Collapsed;
             PlayerDataSuccessPanel.Visibility = Visibility.Collapsed;
-            PlayerDataFailPanel.Visibility = Visibility.Collapsed;          
+            PlayerDataFailPanel.Visibility = Visibility.Collapsed;
             HostsSuccessPanel.Visibility = Visibility.Collapsed;
             HostsFailPanel.Visibility = Visibility.Collapsed;
             BucketsSuccessPanel.Visibility = Visibility.Collapsed;
-            BucketsFailPanel.Visibility = Visibility.Collapsed;           
+            BucketsFailPanel.Visibility = Visibility.Collapsed;
             txtHostMergeAlert.Visibility = Visibility.Collapsed;
         }
 
@@ -156,7 +156,7 @@ namespace QuickMerge.Controls.SingleMerge
                 }
             }
 
-            while (!statusList[ZERO].Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase) 
+            while (!statusList[ZERO].Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase)
                 && !statusList[ZERO].Status.Equals(FAILED, StringComparison.InvariantCultureIgnoreCase))
             {
                 statusList = new List<MergeTransactionDetail>();
@@ -179,12 +179,12 @@ namespace QuickMerge.Controls.SingleMerge
             }
             Thread calcthread = new Thread(() =>
             {
-                MergePlayer();                
+                MergePlayer();
                 MergePlayerInfo();
                 MergePlayerBuckets();
-                MergeTierPoints();              
-                MergePlayerData();               
-                MergePlayerHosts();               
+                MergeTierPoints();
+                MergePlayerData();
+                MergePlayerHosts();
             });
 
             calcthread.Start();
@@ -301,7 +301,7 @@ namespace QuickMerge.Controls.SingleMerge
                 }
             ));
         }
-        
+
 
         /// <summary>
         /// Merges the player information.
@@ -334,7 +334,7 @@ namespace QuickMerge.Controls.SingleMerge
                     }
                 }
             ));
-        }        
+        }
 
         /// <summary>
         /// Merges the player hosts.
@@ -410,7 +410,7 @@ namespace QuickMerge.Controls.SingleMerge
                     }
                 }
             ));
-        }        
+        }
 
         /// <summary>
         /// Sets the status.
@@ -469,7 +469,7 @@ namespace QuickMerge.Controls.SingleMerge
                 _mrgTransaction = _failedTransaction.FirstOrDefault(x => x.ManualRetryCount >= App.ConfigValues.MaximumManualRetryCount);
                 if (_mrgTransaction != null)
                 {
-                    btnRetry.Visibility = Visibility.Collapsed;                   
+                    btnRetry.Visibility = Visibility.Collapsed;
                 }
                 else
                 {
@@ -481,7 +481,7 @@ namespace QuickMerge.Controls.SingleMerge
             else
             {
                 btnRetry.IsEnabled = false;
-                btnRetry.Visibility = Visibility.Collapsed;                
+                btnRetry.Visibility = Visibility.Collapsed;
             }
 
             btnOk.IsEnabled = true;
@@ -495,7 +495,7 @@ namespace QuickMerge.Controls.SingleMerge
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         private void btnRetry_Click(object sender, RoutedEventArgs e)
         {
-            bool success, resultMergeStopCode = true, resultMergePlayerInfo = true, resultMergePlayerEBBuckets = true, 
+            bool success, resultMergeStopCode = true, resultMergePlayerInfo = true, resultMergePlayerEBBuckets = true,
                 resultMergeTierPoints = true, resultMergePlayerHosts = true, resultMergePlay = true, resultMergeStatus = true,
                 resultRebuildTrips = true, resultRebuildTrips2 = true;
 
@@ -581,8 +581,8 @@ namespace QuickMerge.Controls.SingleMerge
                 {
                     MergeTransactionDetail _mrgTransactionDetail = new MergeTransactionDetail();
                     _mrgTransactionDetail.MergeActionId = _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_STATUS, StringComparison.InvariantCultureIgnoreCase)).MergeActionId;
-                    resultMergeStatus = _serviceClient.MergeStatus(_mrgTransactionDetail.MergeActionId, mergeDetail.MergeEnquirySessionId, mergeDetail.SurvivorPlayer.PlayerId,mergeDetail.VictimPlayer.PlayerId, Convert.ToInt32(App.UserDefaultPropId), 0 , _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_STATUS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID);
-                  
+                    resultMergeStatus = _serviceClient.MergeStatus(_mrgTransactionDetail.MergeActionId, mergeDetail.MergeEnquirySessionId, mergeDetail.SurvivorPlayer.PlayerId, mergeDetail.VictimPlayer.PlayerId, Convert.ToInt32(App.UserDefaultPropId), 0, _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_STATUS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID);
+
                 }
                 if (_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_PLAYER_HOST, StringComparison.InvariantCultureIgnoreCase)) != null)
                 {
@@ -645,7 +645,7 @@ namespace QuickMerge.Controls.SingleMerge
                             ZERO,
                             _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_PLAY, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID);
 
-                    resultRebuildTrips = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_PLAY, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, 0, mergeDetail.SurvivorPlayer.PlayerId, mergeDetail.VictimPlayer.PlayerId, "Unimerge");
+                    resultRebuildTrips = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_PLAY, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, 0, mergeDetail.SurvivorPlayer.PlayerId, "Unimerge");
 
                     PlayerDataSuccessPanel.Visibility = PlayerDataFailPanel.Visibility = Visibility.Collapsed;
 
@@ -660,7 +660,7 @@ namespace QuickMerge.Controls.SingleMerge
                 }
                 if (_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)) != null)
                 {
-                    resultRebuildTrips2 = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID, mergeDetail.SurvivorPlayer.PlayerId, mergeDetail.VictimPlayer.PlayerId, "Unimerge");
+                    resultRebuildTrips2 = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID, mergeDetail.SurvivorPlayer.PlayerId, "Unimerge");
 
                     PlayerDataSuccessPanel.Visibility = PlayerDataFailPanel.Visibility = Visibility.Collapsed;
 

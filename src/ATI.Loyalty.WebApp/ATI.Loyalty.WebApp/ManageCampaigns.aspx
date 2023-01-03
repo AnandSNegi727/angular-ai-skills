@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManageCampaigns.aspx.cs" Inherits="HA.HALo.WebApp.ManageCampaigns" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManageCampaigns.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageCampaigns" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -12,11 +12,20 @@
 
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 
-
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">    
+<style>
+    .campaignStatus{
+        border: none;
+    }
+
+    .campaignStatus div{
+        margin-left: -7px;
+        margin-right: -7px;
+    }
+</style>
 
     <div class="row">
         <div class="col-12 col-sm-12">
@@ -97,8 +106,8 @@
                                 <div class="row form-group">
                                     <div class="col col-md">
                                         Status
-                                    <ig:WebDropDown CssClass="form-control form-control-sm" ID="wddStatus" runat="server" ClientIDMode="Static"
-                                        EnablePaging="false" ValueField="ID" TextField="Name" class="form-control" DropDownContainerWidth="132px" DropDownContainerHeight="90px" EnableAutoCompleteFirstMatch="false"
+                                    <ig:WebDropDown CssClass="form-control form-control-sm campaignStatus" ID="wddStatus" runat="server" ClientIDMode="Static"
+                                        EnablePaging="false" ValueField="ID" TextField="Name" class="form-control" DropDownContainerWidth="162px" DropDownContainerHeight="100px" EnableAutoCompleteFirstMatch="false"
                                         EnableClosingDropDownOnSelect="false" AutoPostBack="false" EnableMultipleSelection="true"
                                         EnableViewState="true" EnableDropDownAsChild="false" EnableAjaxViewState="true">
                                         <ClientEvents SelectionChanged="WebDropDown1_SelectionChanged" Initialize="initDropDown" />
@@ -108,7 +117,7 @@
                                 <div class="row form-group">
                                     <div class="col col-md">
                                         Property
-                                        <div class="innerScrollProperty border rounded p-2" style="height: 220px; overflow: auto;">
+                                        <div class="innerScrollProperty border rounded p-2" style="height: 155px; overflow: auto;">
                                             <asp:CheckBoxList ID="chklstProperties" class="list-unstyled CampaignList" runat="server"
                                                 SelectionMode="Multiple">
                                             </asp:CheckBoxList>

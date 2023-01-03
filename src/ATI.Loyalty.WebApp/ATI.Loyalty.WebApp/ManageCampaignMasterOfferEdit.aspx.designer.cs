@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -93,7 +93,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucOverride ucOverride1;
+        protected global::ATI.Loyalty.WebApp.ucOverride ucOverride1;
 
         /// <summary>
         /// dvBCCampaignEdit1 control.
@@ -382,6 +382,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkKiosk;
+
+        /// <summary>
+        /// chkPrivate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkPrivate;
 
         /// <summary>
         /// txtOfferDescription control.
@@ -1380,7 +1389,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucMessage;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
 
         /// <summary>
         /// btnClose control.

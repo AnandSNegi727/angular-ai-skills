@@ -3,18 +3,21 @@ using System.Collections.Generic;
 using System.Data;
 using System.Web.UI;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
+using ATI.Loyalty.WebApp.UserControls;
+using System.Reflection;
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
-    public partial class ucIdentification : System.Web.UI.UserControl
+    public partial class ucIdentification : BaseUserControl
     {
         #region Variables, Properties & Objects
         GroupPermissionInfo _objGroupPermission;
         readonly EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
-
+        private const string DangerText = "text-danger";
+        private const string SuccessText = "text-success";
         #endregion
 
         #region Page Events
@@ -31,8 +34,11 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     DisplayIdentificationTypeCiteria(Convert.ToInt64(lstIdentificationType.SelectedValue));
                 }
             }
+            lblStateWarning.Text = Localize("StateWarningMessage");
+            lblStateWarning.Visible = true;
             lblMessage.Text = string.Empty;
             lblMessage.Visible = false;
+            lblMessage.CssClass = string.Empty;
 
         }
 
@@ -107,6 +113,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             try
             {
                 lblMessage.Text = string.Empty;
+                lblMessage.CssClass = string.Empty;
                 DisplayIdentificationTypeCiteria(Convert.ToInt64(lstIdentificationType.SelectedValue));
                 txtIdentificationTypeName.ReadOnly = true;
                 btnSaveIdent.Visible = _objGroupPermission.EDITIDENTIFICATIONTAB;
@@ -189,6 +196,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 if (ValidationIdentification())
                 {
                     lblMessage.Text = string.Empty;
+                    lblMessage.CssClass = string.Empty;
                     IdentificationCriteria identificationCriteria = new IdentificationCriteria();
                     identificationCriteria.IdentificationTypeName = txtIdentificationTypeName.Text;
                     if (lstIdentificationType.SelectedValue == "")
@@ -222,7 +230,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     {
                         ResetControl();
                         lblMessage.Visible = true;
-                        lblMessage.Text = "Identification type successfully updated";
+                        lblMessage.Text = Localize("SaveIdentificationSuccessMessage");
+                        lblMessage.CssClass = SuccessText;
                         txtFilter.Text = string.Empty;
                         BindIdentificationType();
                         if (lstIdentificationType.Items.Count > 0)
@@ -234,13 +243,14 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     else
                     {
                         lblMessage.Visible = true;
-                        lblMessage.Text = "An error has occurred and the changes could not be updated.";
+                        lblMessage.Text = Localize("SaveIdentificationErrorMessage");
+                        lblMessage.CssClass = DangerText;
                     }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Save Click", "ucIdentification Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -248,53 +258,61 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         {
             lblMessage.Text = string.Empty;
             lblMessage.Visible = false;
-
+            lblMessage.CssClass = string.Empty;
             if (string.IsNullOrEmpty(txtIdentificationTypeName.Text))
             {
-                lblMessage.Text = "Please select an identification name";
+                lblMessage.Text = Localize("IdentificationNameMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             if (!rblRequiredIDNumber.Checked && !rblOptionalIdNumber.Checked && !rblVisibleIdNumber.Checked)
             {
-                lblMessage.Text = "Please select an option for id number";
+                lblMessage.Text = Localize("IdNumberMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             if (!rblRequiredDOB.Checked && !rblOptionalDOB.Checked && !rblVisibleDOB.Checked)
             {
-                lblMessage.Text = "Please select an option for date of birth";
+                lblMessage.Text = Localize("DobMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             if (!rblRequiredExpirationDate.Checked && !rblOptionalExpirationDate.Checked && !rblVisibleExpirationDate.Checked)
             {
-                lblMessage.Text = "Please select an option for expiration date";
+                lblMessage.Text = Localize("ExpirationDateMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             if (!rblRequiredCountry.Checked && !rblOptionalCountry.Checked && !rblVisibleCountry.Checked)
             {
-                lblMessage.Text = "Please select an option for country";
+                lblMessage.Text = Localize("CountryMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             if (!rblRequiredState.Checked && !rblOptionalState.Checked && !rblVisibleState.Checked)
             {
-                lblMessage.Text = "Please select an option for state";
+                lblMessage.Text = Localize("StateMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             if (!rblRequiredNationality.Checked && !rblOptionalNationality.Checked && !rblVisibleNationality.Checked)
             {
-                lblMessage.Text = "Please select an option for nationality";
+                lblMessage.Text = Localize("NationalityMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             if (!rblRequiredGender.Checked && !rblOptionalGender.Checked && !rblVisibleGender.Checked)
             {
-                lblMessage.Text = "Please select an option for gender";
+                lblMessage.Text = Localize("GenderMessage");
                 lblMessage.Visible = true;
+                lblMessage.CssClass = DangerText;
                 return false;
             }
             return true;
@@ -306,6 +324,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             {
                 lblMessage.Text = string.Empty;
                 lblMessage.Visible = false;
+                lblMessage.CssClass = string.Empty;
                 txtFilter.Text = string.Empty;
                 ResetControl();
                 BindIdentificationType();
@@ -327,6 +346,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             {
                 ResetControl();
                 lblMessage.Text = string.Empty;
+                lblMessage.CssClass = string.Empty;
                 lblMessage.Visible = false;
                 BindIdentificationType();
                 if (lstIdentificationType.Items.Count > 0)

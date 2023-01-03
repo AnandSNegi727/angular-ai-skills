@@ -20,23 +20,24 @@ using BUSINESS.Utility;
 using BUSINESS.Utitlity;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using TransactionType = Entity.Enums.TransactionType;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using ATI.Loyalty.WebApp.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageCompAccounting : BasePage
     {
@@ -50,9 +51,9 @@ namespace HA.HALo.WebApp
         /// <summary>
         /// The override type
         /// </summary>
-        private Flex.Data.UC_X_OverrideType _overrideType
+        private Rewards.Data.UC_X_OverrideType _overrideType
         {
-            get => (Flex.Data.UC_X_OverrideType)ViewState["overrideType"];
+            get => (Rewards.Data.UC_X_OverrideType)ViewState["overrideType"];
             set => ViewState["overrideType"] = value;
         }
 
@@ -670,7 +671,7 @@ namespace HA.HALo.WebApp
             {
                 if (CompItems == null)
                 {
-                    CompItems = BucketApiHandler.ApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
+                    CompItems = ApiHelper.RestApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
                 }
                 if (CompItems != null)
                 {
@@ -1287,7 +1288,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         pnlPopupValidation.Visible = false;
-                        _overrideType = new Flex.Data.UC_X_OverrideType();
+                        _overrideType = new Rewards.Data.UC_X_OverrideType();
                     }
                 }
             }
@@ -1297,15 +1298,15 @@ namespace HA.HALo.WebApp
             }
         }
 
-        private Flex.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
+        private Rewards.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
         {
-            var overrideType = new Flex.Data.UC_X_OverrideType();
+            var overrideType = new Rewards.Data.UC_X_OverrideType();
             try
             {
                 var overrideTypeList = (new OverrideDAL()).GetUC_X_OverrideTypeList((long)overRideType);
                 overrideType = overrideTypeList != null && overrideTypeList.Count > 0
                     ? overrideTypeList[0]
-                    : new Flex.Data.UC_X_OverrideType()
+                    : new Rewards.Data.UC_X_OverrideType()
                     {
                         ShowComment = true,
                         ShowPassword = true,
@@ -1666,7 +1667,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(PropertyId, playerId, restriction, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
             return playerRestricted;
         }

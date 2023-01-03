@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +9,7 @@ namespace BatchEnrollCardPrint.Enum
     {
         DataCard = 0,
         Evolis = 1,
-        XPSCard = 2
+        XPSCard = 2,
+        OpenCard =3
     }
 }

@@ -5,11 +5,11 @@ using System.Text;
 using System.Data;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -26,7 +26,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPropertyToMerge(long l_VictimId,long l_SurvivorId)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PropertyMerge_Get");
             if (l_VictimId != 0)
             {
@@ -59,7 +60,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetMergeStatus(string _PropertyList, long _enquirySessionID)
         {
             DataSet dsMergeStatus = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("UC_PL_MergeAction_CheckStatusInquiryMergeRecords");
 
 
@@ -95,7 +97,8 @@ namespace HA.HALo.WebApp.Business
         /// <param name="_SurvivorStatus">The survivor status.</param>
         public void InsertMergeAction(long _MergeEnquirySessionID, long _PropertyID, char _Action, char _status, long _VictimPlayerID, char _VictimStatus, long _SurvivorPlayerID, char _SurvivorStatus)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.UC_PL_MergeAction_InsertInquiryMergeRecords");
             
 
@@ -133,7 +136,8 @@ namespace HA.HALo.WebApp.Business
         {
             long retValue = 0;
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Host_GetFirst");
             db.AddInParameter(dbCommand, "@IsUniverse", DbType.Boolean, true);
 

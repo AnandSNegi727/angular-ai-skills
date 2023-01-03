@@ -1,5 +1,5 @@
-﻿
-namespace HALo.BulkUpdateUtility
+
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     public enum UpdateTypes
     {

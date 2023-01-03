@@ -53,7 +53,7 @@
                             <DataTemplate>
                                 <Button Command="{Binding Path=RetryCommand}" Visibility="{Binding Path=CanRetry,Converter={StaticResource BoolToVisibilityConverter}}" Foreground="{StaticResource WhiteBackground}" Style="{StaticResource FlatButton}" CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=DataContext}" x:Name="Retry" Content="Retry">
                                     <Button.Background>
-                                    <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+                                    <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
                                 </Button.Background>
                                 </Button>
                             </DataTemplate>
@@ -63,12 +63,12 @@
             </DataGrid>
             <Button Content="Close" Margin="0,0,20,0" Grid.Row="1" FontSize="14" HorizontalAlignment="Right" Command="{Binding Path=CloseCommand}" Foreground="#C0C0C0" BorderThickness="0" x:Name="Close" Width="100" Height="30" Style="{StaticResource FlatButton}" >
                 <Button.Background>
-                    <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+                    <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
                 </Button.Background>
             </Button>
             <Button Content="Retry All" Visibility="{Binding IsRetryAllVisible}" Grid.Column="0" Grid.Row="1" FontSize="14" Margin="0,0,150,0" HorizontalAlignment="Right" Command="{Binding Path=RetryAllCommand}" Foreground="#C0C0C0" BorderThickness="0" x:Name="RetryAll" Width="100" Height="30" Style="{StaticResource FlatButton}" >
                 <Button.Background>
-                    <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+                    <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
                 </Button.Background>
             </Button>
         </Grid>

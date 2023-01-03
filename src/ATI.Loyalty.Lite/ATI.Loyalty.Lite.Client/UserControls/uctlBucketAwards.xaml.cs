@@ -1,10 +1,10 @@
-using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Entity;
-using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
+using Infragistics.Controls.Grids;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -14,7 +14,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlBucketAwards.xaml
@@ -39,8 +39,7 @@ namespace HALo.SideCar.Client.UserControls
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             try
-            {
-                ManagePanels();
+            {                
                 DialogTitleLabel.Text = string.Format("{0}                    {1}", ClientManager.AccountDetails.PlayerName, ClientManager.AccountDetails.UniversalId);
                 FilterBucketAwards(null, null);               
                 _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
@@ -56,11 +55,7 @@ namespace HALo.SideCar.Client.UserControls
             }
 
         }
-
-        private void ManagePanels()
-        {
-            if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD") == null) { btnVoidAward.Visibility = Visibility.Collapsed; }
-        }
+        
 
         /// <summary>
         /// Filters the BucketAwards.
@@ -137,7 +132,8 @@ namespace HALo.SideCar.Client.UserControls
                     STATUS = u.STATUS,
                     AmountDisplay = clientmanger.GetFormatedBalance(u.Amount, u.BucketView),
                     RemainingDisplay = clientmanger.GetFormatedBalance(u.Remaining, u.BucketView),
-                    BucketAwardTransactions = u.BucketAwardTransactions
+                    BucketAwardTransactions = u.BucketAwardTransactions,
+                    PrivateAward = u.PrivateAward
                 });
                 playerAwardsXamlGrid.Visibility = Visibility.Visible;
                 NoPlayerBucketAwards.Content = "";               
@@ -173,17 +169,6 @@ namespace HALo.SideCar.Client.UserControls
             if (((XamGrid)sender).ActiveItem != null && ((XamGrid)sender).ActiveItem is BucketAward)
             {
                 btnAwardDetail.IsEnabled = true;
-
-                if ((((BucketAward)((XamGrid)sender).ActiveItem).STATUS.ToUpper() == "ACTIVE" || ((BucketAward)((XamGrid)sender).ActiveItem).STATUS.ToUpper() == "REDEEMED") && ((BucketAward)((XamGrid)sender).ActiveItem).IsKiosk.ToUpper() != "Y")
-                {
-                    ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD");
-                    if (function != null && ((BucketAward)((XamGrid)sender).ActiveItem).BucketAwardTransactions.Count == 0)
-                        btnVoidAward.IsEnabled = true;
-                }
-                else
-                    btnVoidAward.IsEnabled = false;
-
-
             }
             else
             {
@@ -227,47 +212,43 @@ namespace HALo.SideCar.Client.UserControls
                         ClientManager.CurrentSelectedBucketViewName = selectedAward.BucketView;
                         btnAwardDetail.IsEnabled = true;
 
-                        ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD");
-                        if (function != null)
-                        {
-                            if (selectedAward.STATUS.ToUpper() != "ACTIVE" && selectedAward.STATUS.ToUpper() != "EXPIRED" && selectedAward.STATUS.ToUpper() != "REDEEMED")
-                            {
-                                redemptiontransactions.Visibility = Visibility.Collapsed;
-                                btnVoidAward.IsEnabled = false;
-                                btnVoidAward.Background = Brushes.Silver;
-                            }
-                            else if (selectedAward.IsKiosk.ToUpper() == "Y")
-                            {
-                                redemptiontransactions.Visibility = Visibility.Collapsed;
-                                btnVoidAward.IsEnabled = false;
-                                btnVoidAward.Background = Brushes.Silver;
-                            }
-                            else
-                            {
-                                if (selectedAward.STATUS.ToUpper() == "ACTIVE" || selectedAward.STATUS.ToUpper() == "REDEEMED" || selectedAward.STATUS.ToUpper() == "EXPIRED")
-                                {
-                                    if (selectedAward.BucketAwardTransactions != null && selectedAward.BucketAwardTransactions.Any())
-                                    {
-                                        btnVoidAward.IsEnabled = false;
-                                        redemptiontransactions.Visibility = Visibility.Visible;
-                                    }
-                                    else
-                                    {
-                                        redemptiontransactions.Visibility = Visibility.Collapsed;
-                                        btnVoidAward.IsEnabled = true;
-                                        btnVoidAward.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                                    }
-                                }
-
-                            }
-                        }
-                        else
+                        ADGroupFunctions voidAwardPermission = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD");
+                        ADGroupFunctions voidPrivateAwardPermission = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDPRIVATEAWARD");
+                        if ((selectedAward.STATUS.ToUpper() != "ACTIVE" && selectedAward.STATUS.ToUpper() != "EXPIRED" && selectedAward.STATUS.ToUpper() != "REDEEMED") || selectedAward.IsKiosk.ToUpper() == "Y")
                         {
                             redemptiontransactions.Visibility = Visibility.Collapsed;
                             btnVoidAward.IsEnabled = false;
                             btnVoidAward.Background = Brushes.Silver;
                         }
-
+                        else
+                        {
+                            if (selectedAward.STATUS.ToUpper() == "ACTIVE" || selectedAward.STATUS.ToUpper() == "REDEEMED" || selectedAward.STATUS.ToUpper() == "EXPIRED")
+                            {
+                                if (selectedAward.BucketAwardTransactions != null && selectedAward.BucketAwardTransactions.Any())
+                                {
+                                    btnVoidAward.IsEnabled = false;
+                                    redemptiontransactions.Visibility = Visibility.Visible;
+                                }
+                                else if(selectedAward.PrivateAward.Equals("Y", StringComparison.InvariantCultureIgnoreCase) && voidPrivateAwardPermission != null)
+                                {
+                                    redemptiontransactions.Visibility = Visibility.Collapsed;
+                                    btnVoidAward.IsEnabled = true;
+                                    btnVoidAward.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                                }
+                                else if (!selectedAward.PrivateAward.Equals("Y", StringComparison.InvariantCultureIgnoreCase) && voidAwardPermission != null)
+                                {
+                                    redemptiontransactions.Visibility = Visibility.Collapsed;
+                                    btnVoidAward.IsEnabled = true;
+                                    btnVoidAward.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                                }
+                                else
+                                {
+                                    redemptiontransactions.Visibility = Visibility.Collapsed;
+                                    btnVoidAward.IsEnabled = false;
+                                    btnVoidAward.Background = Brushes.Silver;
+                                }
+                            }
+                        }
                     }
                     else
                     {
@@ -324,6 +305,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 BucketAward selectedAward = (BucketAward)this.playerAwardsXamlGrid.ActiveItem;
                 ClientManager.CurrentSelectedAwardId = selectedAward.ID;
+                ClientManager.CurrentSelectedPrivateAward = selectedAward.PrivateAward;
                 UIHelper.LoadComponent(this.Parent, UIHelper.BucketAwardDetail);
             }
             catch (Exception ex)
@@ -363,7 +345,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (ClientManager.objPlayerSearch.IsPlayerMerged || _Deceased || _Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     return;
                 }
@@ -383,7 +365,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 return;
             }

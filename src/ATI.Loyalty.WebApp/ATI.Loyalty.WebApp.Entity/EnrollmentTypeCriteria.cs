@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     [Serializable]
     public class EnrollmentTypeCriteria
@@ -31,7 +31,7 @@ namespace HA.HALo.WebApp.Entity
         /// <value>
         /// The account type data.
         /// </value>
-        public AccountType AccountTypeData { get; set; }
+        public List<AccountType> AccountTypeData { get; set; } = new List<AccountType>();
 
         /// <summary>
         /// Gets or sets the enrollment type field list.

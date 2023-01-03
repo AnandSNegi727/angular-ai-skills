@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -121,6 +121,7 @@ namespace HA.HALo.Lounge.Common.Constants
         /// Bucket transaction failed message
         /// </summary>
         public const string BuckectTrnsFailed = "Bucket Redemption failed.";
+
     }
 }
 

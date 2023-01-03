@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace QuickMerge.Properties {
+namespace ATI.Loyalty.UniMerge.Properties {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace QuickMerge.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("QuickMerge.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ATI.Loyalty.UniMerge.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -70,7 +70,7 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Merge cannot be performed for Credit/Limited Player.
+        ///   Looks up a localized string similar to Merge cannot be performed for Credit/Credit Limited Player.
         /// </summary>
         internal static string CreditAndLimitedErrorMessage {
             get {
@@ -79,11 +79,20 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unmerge cannot be performed for Credit/Limited Player.
+        ///   Looks up a localized string similar to Unmerge cannot be performed for Credit/Credit Limited Player.
         /// </summary>
         internal static string CreditAndLimitedErrorMessage_Unmerge {
             get {
                 return ResourceManager.GetString("CreditAndLimitedErrorMessage_Unmerge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User does not have permission to Merge Credit/Credit Limited Player.
+        /// </summary>
+        internal static string CreditAndLimitedNoPermissionErrorMessage {
+            get {
+                return ResourceManager.GetString("CreditAndLimitedNoPermissionErrorMessage", resourceCulture);
             }
         }
         
@@ -93,6 +102,33 @@ namespace QuickMerge.Properties {
         internal static string ExpiredTierMessage {
             get {
                 return ResourceManager.GetString("ExpiredTierMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is having Frozen Oasis Bucket(s)..
+        /// </summary>
+        internal static string FrozenOasisAccountMessage {
+            get {
+                return ResourceManager.GetString("FrozenOasisAccountMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Action not allowed due to Account Status - Inactive PBT Cash Account with Balance.
+        /// </summary>
+        internal static string InactivePBTCashAccountErrorMessage {
+            get {
+                return ResourceManager.GetString("InactivePBTCashAccountErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Action not allowed due to Account Status - Active PBT Cash Account.
+        /// </summary>
+        internal static string PBTCashAccountErrorMessage {
+            get {
+                return ResourceManager.GetString("PBTCashAccountErrorMessage", resourceCulture);
             }
         }
         
@@ -124,7 +160,7 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to is deceased..
+        ///   Looks up a localized string similar to Player is deceased..
         /// </summary>
         internal static string PlayerDeceasedMessage {
             get {
@@ -133,7 +169,7 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to is already a victim.
+        ///   Looks up a localized string similar to {0} is already a victim.
         /// </summary>
         internal static string PlayerVictimMessage {
             get {
@@ -142,11 +178,38 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to is in Frozen Promo Account status..
+        ///   Looks up a localized string similar to {0} is in Frozen Promo Account status..
         /// </summary>
         internal static string PromoAccountFrozenMessage {
             get {
                 return ResourceManager.GetString("PromoAccountFrozenMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Players linked to each other cannot be merged.
+        /// </summary>
+        internal static string VictimSurvivorLinkedErrorMessage {
+            get {
+                return ResourceManager.GetString("VictimSurvivorLinkedErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Action not allowed due to Account Status - Wallet.
+        /// </summary>
+        internal static string WalletErrorMessage {
+            get {
+                return ResourceManager.GetString("WalletErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User does not have permission to merge player having Wallet Account.
+        /// </summary>
+        internal static string WalletNoPermissionErrorMessage {
+            get {
+                return ResourceManager.GetString("WalletNoPermissionErrorMessage", resourceCulture);
             }
         }
     }

@@ -1,7 +1,7 @@
-﻿using HA.HALo.Common.Shared;
-using Oasis.Loyalty.Common.Shared.Enum;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Business;
 using QuickMerge.Common;
 using QuickMerge.Logging;
@@ -54,7 +54,7 @@ namespace QuickMerge.ViewModel
             _loggingManagerWrapper = new Logging.LoggingManagerWrapper();
             _mergeUtilityWrapper = new MergeUtlityWrapper();
 
-            UploadLabel = Resources.Resources.BROWSE_PLACEHOLDER;
+            UploadLabel = ATI.Loyalty.UniMerge.Resources.Resources.BROWSE_PLACEHOLDER;
             List<string> recordsHeader = new List<string>() { SURVIVOR_HEADER, VICTIM_HEADER };
             List<string> failedRecordsHeader = new List<string>() { SURVIVOR_HEADER, VICTIM_HEADER, ERROR_MESSAGE_HEADER };
 
@@ -516,7 +516,7 @@ namespace QuickMerge.ViewModel
                 }
                 else
                 {
-                    ErrorMessage = Resources.Resources.INVALID_CSV_UPLOADED;
+                    ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.INVALID_CSV_UPLOADED;
                 }
             }
             catch(Exception ex)
@@ -583,28 +583,28 @@ namespace QuickMerge.ViewModel
                     Microsoft.Win32.SaveFileDialog fileDialog = new Microsoft.Win32.SaveFileDialog();
                     fileDialog.DefaultExt = ".csv";
                     fileDialog.Filter = "CSV files (*.csv)|*.csv";
-                    fileDialog.FileName = MERGEFAILREPORT + "_" + DateTime.Now.Date.ToString();
+                    fileDialog.FileName = $"{MERGEFAILREPORT}{DateTime.Now.ToString("_ddMMyyyy_hhmmtt")}";
                     Nullable<bool> result = fileDialog.ShowDialog();
                     string fileName = fileDialog.SafeFileName;
                     string directoryPath = fileDialog.FileName.Replace(fileName, ""); ;
 
                     if (CSVWrapper.CreateCSV(lines, fileName, directoryPath))
                     {
-                        ErrorMessage = Resources.Resources.IMPORT_SUCCESS_MESSAGE;
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.IMPORT_SUCCESS_MESSAGE;
                     }
                     else
                     {
-                        ErrorMessage = Resources.Resources.IMPORT_ERROR_MESSAGE;
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.IMPORT_ERROR_MESSAGE;
                     }
                 }
                 else
                 {
-                    ErrorMessage = Resources.Resources.EMPTY_IMPORT_MESSAGE;
+                    ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.EMPTY_IMPORT_MESSAGE;
                 }
             }
             catch (Exception ex)
             {
-                ErrorMessage = Resources.Resources.IMPORT_ERROR_MESSAGE + Environment.NewLine + ex.Message;
+                ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.IMPORT_ERROR_MESSAGE + Environment.NewLine + ex.Message;
                 _serviceClient.ErrorLog("DownloadFailedReport", "BulkMergeVM", ex.ToString());
             }
         }
@@ -687,7 +687,7 @@ namespace QuickMerge.ViewModel
             SingleMergeDetail mergeDetail;
             try
             {
-                     _mergeUtilityWrapper.ShowMessage(Resources.Resources.MERGE_INITIATED_FOR_VALID_PLAYERS);
+                     _mergeUtilityWrapper.ShowMessage(ATI.Loyalty.UniMerge.Resources.Resources.MERGE_INITIATED_FOR_VALID_PLAYERS);
                       if (RecordsToProcess != null && RecordsToProcess.Rows.Count > 0)
                     {
                         long massMergeID = _serviceClient.GetMassMergeID(0);
@@ -828,6 +828,34 @@ namespace QuickMerge.ViewModel
                                 result = false;
                             }
                             #endregion
+
+                            #region Player Has Wallet Account
+                            else if (helper.PlayerWalletAccountExists(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
+
+                            #region Victim and Survivor Players Are Linked Together
+                            else if (helper.IsVictimPlayerLinkedToSurvivor(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
+
+                            #region Player Has An Active PBT Cash Account
+                            else if (helper.HasActivePbtCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
+
+                            #region Player Has A Frozen Oasis Account
+                            else if (helper.HasFrozenOasisAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
                         }
                         else
                         {
@@ -867,7 +895,7 @@ namespace QuickMerge.ViewModel
                 {
                     if(data.Count > 1001)
                     {
-                        ErrorMessage = Resources.Resources.MAXIMUM_RECORDS_EXCEEDED;
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.MAXIMUM_RECORDS_EXCEEDED;
                         return false;
                     }
                     //No victim should be duplicated in victim columns
@@ -901,7 +929,7 @@ namespace QuickMerge.ViewModel
                     {
                         StringBuilder builder = new StringBuilder();
                         lstErroredSurvivorPlayers.ForEach(item => builder.Append(item + ","));
-                        ErrorMessage = Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
                         return false;
                     }
 
@@ -911,13 +939,13 @@ namespace QuickMerge.ViewModel
                     {
                         StringBuilder builder = new StringBuilder();
                         lstErroredVictimPlayers.ForEach(item => builder.Append(item + ","));
-                        ErrorMessage = Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
                         return false;
                     }
                 }
                 else
                 {
-                    ErrorMessage = Resources.Resources.INVALID_CSV_UPLOADED;
+                    ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.INVALID_CSV_UPLOADED;
                     return false;
                 }
             }

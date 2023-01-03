@@ -1,20 +1,20 @@
 using ATI.Loyalty.Common.Shared.Utilities;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Uploader.BaseUploader" />
+    /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class SegmentToOfferUploader : BaseUploader
     {
 		#region Variables
@@ -94,7 +94,7 @@ namespace OfferUploadUtility.Uploader
             catch (Exception ex)
             {
                 // App.LstError.Add(new ErrorLog { ErrorString = string.Format(Constants.SegmentToOfferUploadError, Convert.ToString(rowIndex), ex.Message) });
-                ErrorLoggerDal.ErrorLog("UploadSegmentToOffer", "OfferUploadUtility.SegmentToOfferUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("UploadSegmentToOffer", "ATI.Loyalty.OfferImport.SegmentToOfferUploader", ex.Message);
             }
         }
         private DataTable GetSegmentToOfferTable()
@@ -123,7 +123,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "OfferUploadUtility.SegmentToOfferUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "ATI.Loyalty.OfferImport.SegmentToOfferUploader", ex.Message);
             }
         }
 
@@ -204,7 +204,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ValidateUpload", "OfferUploadUtility.SegmentToOFferUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ValidateUpload", "ATI.Loyalty.OfferImport.SegmentToOFferUploader", ex.Message);
             }
         }
     }

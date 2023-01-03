@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="AddConfiguredExclusion.aspx.cs" Inherits="HA.HALo.WebApp.AddConfiguredExclusion" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="AddConfiguredExclusion.aspx.cs" Inherits="ATI.Loyalty.WebApp.AddConfiguredExclusion" %>
 
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <%@ Register Src="ucOverride.ascx" TagName="ucOverride" TagPrefix="uc1" %>
@@ -260,7 +260,7 @@
 
         function RenderDatePicker() {
             $("#startDate").datepicker({
-                format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                 endDate: "dateToday",
                 todayHighlight: false,
                 autoclose: true
@@ -285,7 +285,7 @@
             var IsDateEditPermission = $('#<%= hdnDateEditPermission.ClientID %>').val();
             if (IsDateEditPermission == 1) {
                 $("#endDate").datepicker({
-                    format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                    format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                     startDate: new Date(Date.now() + 86400000),
                     todayHighlight: false,
                     autoclose: true

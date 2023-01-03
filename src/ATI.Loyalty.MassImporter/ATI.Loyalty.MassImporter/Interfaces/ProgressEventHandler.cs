@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace HALo.BulkUpdateUtility.Interfaces
+namespace ATI.Loyalty.BulkUpdateUtility.Interfaces
 {
     public class ProgressEventArgs : EventArgs
     {

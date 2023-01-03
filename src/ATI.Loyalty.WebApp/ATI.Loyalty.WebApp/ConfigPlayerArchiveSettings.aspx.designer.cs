@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp {
-    
-    
-    public partial class ConfigPlayerArchiveSettings {
-        
+namespace ATI.Loyalty.WebApp
+{
+
+
+    public partial class ConfigPlayerArchiveSettings
+    {
+
         /// <summary>
         /// lnkConfiguration control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkConfiguration;
-        
+
         /// <summary>
         /// lnkSchedule control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkSchedule;
-        
+
         /// <summary>
         /// lnkBulkUpload control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkBulkUpload;
-        
+
         /// <summary>
         /// pnlLinkTypeDetail control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlLinkTypeDetail;
-        
+
         /// <summary>
         /// pnlDefinition control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlDefinition;
-        
+
         /// <summary>
         /// spnSelectact control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl spnSelectact;
-        
+
         /// <summary>
         /// dvShareBuckets control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvShareBuckets;
-        
+
         /// <summary>
         /// lstConfigActivityTypeNotShared control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstConfigActivityTypeNotShared;
-        
+
         /// <summary>
         /// btnAssignBucketType control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnAssignBucketType;
-        
+
         /// <summary>
         /// btnAssignAllBucketType control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnAssignAllBucketType;
-        
+
         /// <summary>
         /// btnDeAssignAllBucketType control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnDeAssignAllBucketType;
-        
+
         /// <summary>
         /// btnDeAssignBucketType control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnDeAssignBucketType;
-        
+
         /// <summary>
         /// lstConfigActivityTypeShared control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstConfigActivityTypeShared;
-        
+
         /// <summary>
         /// dvPlayersInActivity control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvPlayersInActivity;
-        
+
         /// <summary>
         /// txtArchieveActivity control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtArchieveActivity;
-        
+
         /// <summary>
         /// ddlDDMM control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlDDMM;
-        
+
         /// <summary>
         /// chkPurgeBlnc control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkPurgeBlnc;
-        
+
         /// <summary>
         /// dvMessage control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvMessage;
-        
+
         /// <summary>
         /// lblMessage control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMessage;
-        
+
         /// <summary>
         /// pnlScheduleTab control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlScheduleTab;
-        
+
         /// <summary>
         /// rbOneTime control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButton rbOneTime;
-        
+
         /// <summary>
         /// txtScheduleStartDate control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtScheduleStartDate;
-        
+
         /// <summary>
         /// txtClock1 control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtClock1;
-        
+
         /// <summary>
         /// rbDaily control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButton rbDaily;
-        
+
         /// <summary>
         /// txtRunDays control.
         /// </summary>
@@ -236,7 +238,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRunDays;
-        
+
         /// <summary>
         /// ddlDays control.
         /// </summary>
@@ -245,7 +247,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlDays;
-        
+
         /// <summary>
         /// ddlWeek control.
         /// </summary>
@@ -254,7 +256,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlWeek;
-        
+
         /// <summary>
         /// txtMonthDays2 control.
         /// </summary>
@@ -263,7 +265,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtMonthDays2;
-        
+
         /// <summary>
         /// txtClock2 control.
         /// </summary>
@@ -272,7 +274,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtClock2;
-        
+
         /// <summary>
         /// rbYearly control.
         /// </summary>
@@ -281,7 +283,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButton rbYearly;
-        
+
         /// <summary>
         /// ddlMonth control.
         /// </summary>
@@ -290,7 +292,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlMonth;
-        
+
         /// <summary>
         /// txtMonthDays control.
         /// </summary>
@@ -299,7 +301,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtMonthDays;
-        
+
         /// <summary>
         /// txtClock3 control.
         /// </summary>
@@ -308,7 +310,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtClock3;
-        
+
         /// <summary>
         /// lblUpdateMessage control.
         /// </summary>
@@ -317,7 +319,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblUpdateMessage;
-        
+
         /// <summary>
         /// pnlBulkPlayerUpload control.
         /// </summary>
@@ -326,7 +328,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlBulkPlayerUpload;
-        
+
         /// <summary>
         /// lblFileupload control.
         /// </summary>
@@ -335,7 +337,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFileupload;
-        
+
         /// <summary>
         /// fileUploadBulk control.
         /// </summary>
@@ -344,7 +346,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fileUploadBulk;
-        
+
         /// <summary>
         /// lbDownloadSampleXls control.
         /// </summary>
@@ -353,7 +355,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbDownloadSampleXls;
-        
+
         /// <summary>
         /// lblTotalRecords control.
         /// </summary>
@@ -362,7 +364,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTotalRecords;
-        
+
         /// <summary>
         /// lblProcessedRecords control.
         /// </summary>
@@ -371,7 +373,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblProcessedRecords;
-        
+
         /// <summary>
         /// lblErrorRecords control.
         /// </summary>
@@ -380,7 +382,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorRecords;
-        
+
         /// <summary>
         /// lnkErrorFile control.
         /// </summary>
@@ -389,7 +391,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkErrorFile;
-        
+
         /// <summary>
         /// lblarchiveMessage control.
         /// </summary>
@@ -398,7 +400,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblarchiveMessage;
-        
+
         /// <summary>
         /// pnlConfiguration control.
         /// </summary>
@@ -407,7 +409,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlConfiguration;
-        
+
         /// <summary>
         /// btnSave control.
         /// </summary>
@@ -416,7 +418,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
-        
+
         /// <summary>
         /// btnCancel control.
         /// </summary>
@@ -425,7 +427,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
-        
+
         /// <summary>
         /// pnlSchedule control.
         /// </summary>
@@ -434,7 +436,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlSchedule;
-        
+
         /// <summary>
         /// btnSaveSchedule control.
         /// </summary>
@@ -443,7 +445,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveSchedule;
-        
+
         /// <summary>
         /// btnCancelSchedule control.
         /// </summary>
@@ -452,7 +454,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelSchedule;
-        
+
         /// <summary>
         /// pnlBulkUpload control.
         /// </summary>
@@ -461,7 +463,16 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlBulkUpload;
-        
+
+        /// <summary>
+        /// btnRecover control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnRecover;
+
         /// <summary>
         /// btnAddArchive control.
         /// </summary>
@@ -470,7 +481,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAddArchive;
-        
+
         /// <summary>
         /// btnDonotArchive control.
         /// </summary>
@@ -479,7 +490,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDonotArchive;
-        
+
         /// <summary>
         /// lblCancelMessage control.
         /// </summary>
@@ -488,7 +499,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCancelMessage;
-        
+
         /// <summary>
         /// pnlConfigurationCancel control.
         /// </summary>
@@ -497,7 +508,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlConfigurationCancel;
-        
+
         /// <summary>
         /// btnCancelYes control.
         /// </summary>
@@ -506,7 +517,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelYes;
-        
+
         /// <summary>
         /// btnCancelNo control.
         /// </summary>
@@ -515,7 +526,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelNo;
-        
+
         /// <summary>
         /// pnlScheduleCancel control.
         /// </summary>
@@ -524,7 +535,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlScheduleCancel;
-        
+
         /// <summary>
         /// btnDlgCanclYs control.
         /// </summary>
@@ -533,7 +544,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDlgCanclYs;
-        
+
         /// <summary>
         /// btnDlgCanclNo control.
         /// </summary>
@@ -542,7 +553,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDlgCanclNo;
-        
+
         /// <summary>
         /// pnlArchiveCancel control.
         /// </summary>
@@ -551,7 +562,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlArchiveCancel;
-        
+
         /// <summary>
         /// btnArchiveCanclYs control.
         /// </summary>
@@ -560,7 +571,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnArchiveCanclYs;
-        
+
         /// <summary>
         /// hidID control.
         /// </summary>
@@ -569,7 +580,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidID;
-        
+
         /// <summary>
         /// hidScheduleID control.
         /// </summary>
@@ -578,7 +589,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidScheduleID;
-        
+
         /// <summary>
         /// hidSelectedListName control.
         /// </summary>
@@ -587,7 +598,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidSelectedListName;
-        
+
         /// <summary>
         /// hidMenuID control.
         /// </summary>
@@ -596,7 +607,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidMenuID;
-        
+
         /// <summary>
         /// hidFileUploadHeaderTitle control.
         /// </summary>
@@ -605,7 +616,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidFileUploadHeaderTitle;
-        
+
         /// <summary>
         /// hidFileUploadContent control.
         /// </summary>
@@ -614,7 +625,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidFileUploadContent;
-        
+
         /// <summary>
         /// hidPlayerArchivingRuleID control.
         /// </summary>
@@ -623,7 +634,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidPlayerArchivingRuleID;
-        
+
         /// <summary>
         /// hidRdb control.
         /// </summary>
@@ -632,7 +643,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidRdb;
-        
+
         /// <summary>
         /// hidDdlMonth control.
         /// </summary>
@@ -641,7 +652,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidDdlMonth;
-        
+
         /// <summary>
         /// hidMonthText control.
         /// </summary>
@@ -650,7 +661,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidMonthText;
-        
+
         /// <summary>
         /// hidRunDays control.
         /// </summary>
@@ -659,7 +670,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidRunDays;
-        
+
         /// <summary>
         /// hidCalendar control.
         /// </summary>
@@ -668,7 +679,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidCalendar;
-        
+
         /// <summary>
         /// hidClock control.
         /// </summary>
@@ -677,7 +688,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidClock;
-        
+
         /// <summary>
         /// hidValue control.
         /// </summary>

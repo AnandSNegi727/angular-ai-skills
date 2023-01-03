@@ -1,4 +1,4 @@
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -49,7 +49,7 @@ namespace BUSINESS.Interfaces
         /// <param name="UpdatedBy">The updated by.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        bool SaveADGroupPropertyList(long ADGroupID, string PropertyIDs, string UpdatedBy, int DefaultPropertyID);
+        Tuple<long, string> SaveADGroupPropertyList(DataTable dtADGroup,bool isBulk ,string createdBy, bool isUpdate,bool IsGroupPropertyMapping);
 
         /// <summary>
         /// Gets the ad group property list.

@@ -1,13 +1,10 @@
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL;
+using BUSINESS.Interfaces;
+using Entity;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Text;
 using System.Data;
-using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
-using Entity;
-using BUSINESS.Interfaces;
 
 namespace BUSINESS.Manager
 {
@@ -38,13 +35,7 @@ namespace BUSINESS.Manager
             _campaignManagementDAL = _dbop;
         }
         #endregion
-
-        #region "Member Variables"
-
-        DataSet dsCampaign = new DataSet();
-        DataSet dsBarcode;
-        #endregion
-
+        
         #region Manage Campaign
 
         /// <summary>
@@ -55,8 +46,7 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetAllUserAssociatedProperties(string userName, string propertyIDs)
         {
-            dsCampaign = _campaignManagementDAL.GetAllUserAssociatedProperties(userName, propertyIDs);
-            return dsCampaign;
+            return _campaignManagementDAL.GetAllUserAssociatedProperties(userName, propertyIDs);
         }
 
         /// <summary>
@@ -78,9 +68,8 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetCampaignDetails(long campaignID)
         {
-            dsCampaign = _campaignManagementDAL.GetCampaignDetails(campaignID);
-            return dsCampaign;
-        }
+	        return _campaignManagementDAL.GetCampaignDetails(campaignID);
+		}
         /// <summary>
         /// Validates the get barcode details.
         /// </summary>
@@ -88,8 +77,7 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet ValidateGetBarcodeDetails(string VrifyBarcode)
         {
-            dsBarcode = _campaignManagementDAL.ValidateGetBarcodeDetails(VrifyBarcode);
-            return dsBarcode;
+	        return _campaignManagementDAL.ValidateGetBarcodeDetails(VrifyBarcode);
         }
         /// <summary>
         /// Gets the campaign offers.
@@ -98,9 +86,8 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetCampaignOffers(long campaignID)
         {
-            dsCampaign = _campaignManagementDAL.GetCampaignOffers(campaignID);
-            return dsCampaign;
-        }
+	        return _campaignManagementDAL.GetCampaignOffers(campaignID);
+		}
 
         /// <summary>
         /// Gets the campaign offers by campaign and player identifier.
@@ -110,9 +97,8 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetCampaignOffersByCampaignAndPlayerID(long campaignID,long playerID)
         {
-            dsCampaign = _campaignManagementDAL.GetCampaignOffersByCampaignAndPlayerID(campaignID, playerID);
-            return dsCampaign;
-        }
+	        return _campaignManagementDAL.GetCampaignOffersByCampaignAndPlayerID(campaignID, playerID);
+		}
 
         /// <summary>
         /// Gets the campaigns filter search.
@@ -237,9 +223,8 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetSegmentBySegment(List<long> campaignId, long SegmentId, string status)
         {
-            dsCampaign = _campaignManagementDAL.GetSegmentBySegment(campaignId, SegmentId, status);
-            return dsCampaign;
-        }
+	        return _campaignManagementDAL.GetSegmentBySegment(campaignId, SegmentId, status);
+		}
 
         /// <summary>
         /// Clears the players from segment.
@@ -312,9 +297,8 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetPlayerOfferByID(long PlayerOfferID)
         {
-            dsCampaign = _campaignManagementDAL.GetPlayerOfferByID(PlayerOfferID);
-            return dsCampaign;
-        }
+	        return _campaignManagementDAL.GetPlayerOfferByID(PlayerOfferID);
+		}
 
         /// <summary>
         /// Updates the offer player detail.
@@ -480,9 +464,8 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetMasterOffersBlackOutDates(OfferDetails objOfferDetails)
         {
-            dsCampaign = _campaignManagementDAL.GetOfferBlackouts(objOfferDetails);
-            return dsCampaign;
-        }
+	        return _campaignManagementDAL.GetOfferBlackouts(objOfferDetails);
+		}
 
         /// <summary>
         /// Gets the offer blackouts by identifier.
@@ -491,9 +474,8 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public DataSet GetOfferBlackoutsByID(long BlackOutOfferID)
         {
-            dsCampaign = _campaignManagementDAL.GetOfferBlackoutsByID(BlackOutOfferID);
-            return dsCampaign;
-        }
+	        return _campaignManagementDAL.GetOfferBlackoutsByID(BlackOutOfferID);
+		}
 
         /// <summary>
         /// Inserts the offer master black out date.

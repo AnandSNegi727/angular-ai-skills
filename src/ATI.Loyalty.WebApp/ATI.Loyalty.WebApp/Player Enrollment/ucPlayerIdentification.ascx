@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerIdentification.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment.ucPlayerIdentification" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerIdentification.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerIdentification" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -9,6 +9,9 @@
         margin-left: 55px;
         font-weight: bold;
         color: red;
+    }
+    .identityUppercase {
+        text-transform: uppercase;
     }
 </style>
 <script type="text/javascript" data-tag='EnrollmentScript'>
@@ -35,7 +38,6 @@
             </div>
         </div>
         <div class="card-body">
-            <asp:Label ID="lblMsg" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label>
             <div style="margin-left: 20%;">
                 <asp:Label ID="lblTypeChangeError" Text="Identification Type cannot be changed" runat="server" CssClass="error" Visible="false" />
             </div>
@@ -54,7 +56,7 @@
                         </div>
                         <div class="col-4 col-md-4" id="IDNumberFieldRow" runat="server">
                             <asp:Label ID="lblID" runat="server" Text="ID #" CssClass="col-form-label" />
-                            <asp:TextBox ID="txtID" runat="server" CssClass="form-control form-control-sm" onkeypress="return restrictHyphen(event)" onpaste="return false" />
+                            <asp:TextBox ID="txtID" runat="server" CssClass="form-control form-control-sm identityUppercase" AutoPostBack="true" OnTextChanged="txtID_TextChanged" onkeypress="return restrictHyphen(event)" onpaste="return false" />
                             <asp:Label ID="reqID" Text="Required" runat="server" Visible="false" CssClass="error" />
                         </div>
                         <div class="col-4 col-md-4" id="DOBFieldRow" runat="server">
@@ -345,6 +347,10 @@
                         break;
                     case "ST":
                         document.getElementById('<%= ddlState.ClientID%>').value = keypair[1];
+                        document.getElementById('<%=hdnStateIdentification.ClientID%>').value = keypair[1];
+                        break;
+                    case "CT":
+                        document.getElementById('<%= ddlCountry.ClientID%>').value = keypair[1];
                         break;
                 }
             }

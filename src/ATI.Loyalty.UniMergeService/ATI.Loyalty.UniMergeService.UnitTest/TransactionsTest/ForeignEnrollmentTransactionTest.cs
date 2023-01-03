@@ -1,14 +1,14 @@
 ﻿using Moq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OasisLoyalty.UniMergeService.Business.Transactions;
-using HA.Common.Shared.Interfaces;
-using HA.Common.Container;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
-using OasisLoyalty.UniMergeService.Shared.Foreign_Enrollment;
-using HA.HALo.Common.Data;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Foreign_Enrollment;
+using ATI.Loyalty.Common.Data;
 using System;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Collections.Generic;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
@@ -132,7 +132,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _penn.Setup(x => x.usp_UC_PL_EnrollSource_Insert(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>())).Returns(1);
             _penn.Setup(x => x.usp_UC_PL_PropPlay_Create_Update(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>())).Returns(1);
             _penn.Setup(x => x.USP_UC_PL_ExternalFlags_Add(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns(1);
-            _penn.Setup(x => x.usp_UC_PL_ProcessMessageToOutBoundStage(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>())).Returns(1);
+            _penn.Setup(x => x.usp_UC_PL_ProcessMessageToOutBoundStage(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>())).Returns(new System.Data.DataSet());
             _penn.Setup(x => x.usp_UC_PL_PlayerPIN_GetAll(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<bool?>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<string>(), It.IsAny<DateTime?>())).Returns(new List<UC_PL_PlayerPIN> { });
 
             //Act

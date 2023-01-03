@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -6,8 +6,9 @@ using System.Linq;
 using System.Transactions;
 using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.Entities;
-using HA.HALo.Common.Business.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient.DAL
 {
@@ -20,7 +21,8 @@ namespace GiftPointsRedemptionClient.DAL
         /// <summary>
         /// The database
         /// </summary>
-        static readonly Database Db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+        static readonly DatabaseProviderFactory factory = new DatabaseProviderFactory();
+        static readonly Database Db = factory.Create(GlobalConstants.OasisLoyaltyDB);
         #endregion
 
         /// <summary>

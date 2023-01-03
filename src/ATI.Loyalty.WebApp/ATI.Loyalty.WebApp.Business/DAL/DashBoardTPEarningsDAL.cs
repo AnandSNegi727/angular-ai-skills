@@ -5,12 +5,12 @@ using System.Text;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class DashBoardTPEarningsDAL: IDashboardTPEarningDAL
     {
@@ -28,7 +28,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsTPDetails = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("UC_PL_RatingTableGames_getbyId");
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, iRatingId);
 
@@ -47,7 +48,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsTPDetails = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("UC_PL_RatingSlotGames_getbyId");
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, iRatingId);
 
@@ -66,7 +68,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsTPDetails = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_RatingRetail_Get");
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, iRatingId);
 
@@ -90,7 +93,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsTPDetails = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(FLX_UC_PL_RatingHotel_getbyId);
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, iRatingId);
 
@@ -114,7 +118,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsTPDetails = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(FLX_UC_PL_RatingOtherGames_getbyId);
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, iRatingId);
 
@@ -133,7 +138,8 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_RatingOtherGame_Get");
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, iRatingId);
 
@@ -153,7 +159,8 @@ namespace HA.HALo.WebApp.Business
         {
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EB.usp_PendingEarnings_upd");
                 db.AddInParameter(dbCommand, "@PendingEarningID", DbType.Int64, pendingEarningId);
                 db.AddInParameter(dbCommand, "@Status", DbType.AnsiStringFixedLength, status);

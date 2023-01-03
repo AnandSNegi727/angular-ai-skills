@@ -1,16 +1,18 @@
-﻿using HA.Common.Authentication;
-using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ATI.Loyalty.UniMergeService.Business.Common;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -27,6 +29,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private ITransactionStatusUpdater _transactionUpdater;
         private ILogger _logger;
         private IUniMergeServiceDAL _unimergeServiceDAL = null;
+        private IPlayerMergeS2SMessage151 _playerMergeS2SMessage151 = null;
+        private const string TXT_D = "D";
         #endregion
 
         #region Constructor
@@ -40,6 +44,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
             _logger = Unity.Resolve<ILogger>();
             _unimergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
+            _playerMergeS2SMessage151 = Unity.Resolve<IPlayerMergeS2SMessage151>();
         }
         #endregion
 
@@ -85,16 +90,17 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                 {
                     while (dataReader.Read())
                     {
-                        mergeActionID = DataParser.GetSafeLong(dataReader, "MergeActionID", 0);                  
+                        mergeActionID = DataParser.GetSafeLong(dataReader, "MergeActionID", 0);
                     }
                     dataReader.Close();
                 }
-                resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
-                resultUnMergePlayerEBBuckets=  _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
+                resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0)
+                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_D, _data.SurvivorPlayerId);
+                resultUnMergePlayerEBBuckets = _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
                 resultUnMergeTierPointsVictim = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.VictimPlayerId, propertyId, 0);
-                resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0,true);
-                resultRebuildTripsSurvivor = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, 0, GlobalConstants.UniMerge);
-                resultRebuildTripsVictim = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, 0, GlobalConstants.UniMerge);
+                resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0, true);
+                resultRebuildTripsSurvivor = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, GlobalConstants.UniMerge);
+                resultRebuildTripsVictim = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, GlobalConstants.UniMerge);
 
                 success = resultUnMergePersonalInfo && resultUnMergePlayerEBBuckets && resultUnMergeTierPointsVictim && resultUnMergeTierPointsSurvivor
                     && resultRebuildTripsSurvivor && resultRebuildTripsVictim;

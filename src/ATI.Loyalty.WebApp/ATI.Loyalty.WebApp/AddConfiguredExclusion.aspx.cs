@@ -14,14 +14,14 @@ using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Interface;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
+using ATI.Loyalty.WebApp.Utils;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AddConfiguredExclusion : BasePage
     {
@@ -55,7 +55,8 @@ namespace HA.HALo.WebApp
         private const string ERROR_MESSAGE_KEY = "ErrorMessage";
         private const string ERROR_DETAILS = "ErrorDetails";
         private const string SAMPLE_EXCEL = "Sample";
-        private const string SAMPLE_EXCEL_HEADER = "UniversalPlayerId";
+        private const string SAMPLE_EXCEL_HEADER_UNIVERSALPLAYERID = "UniversalPlayerId";
+        private const string SAMPLE_EXCEL_HEADER_REASON = "Reason";
         private const string EXPORT_ERROR_MESSAGE = "ExportErrorMessage";
         private const string EXPORT_ERROR_EXCEPTION_MESSAGE = "ExportErrorExceptionMessage";
         private const string PROCESS_COMPLETE_MESSAGE = "ProcessComplete";
@@ -269,7 +270,8 @@ namespace HA.HALo.WebApp
         protected void downloadSample_Click(object sender, EventArgs e)
         {
             DataTable dtPatronAccounts = new DataTable(SAMPLE_EXCEL);
-            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER);
+            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER_UNIVERSALPLAYERID);
+            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER_REASON);
             DataSet dsPatronAccounts = new DataSet(SAMPLE_EXCEL);
             dsPatronAccounts.Tables.Add(dtPatronAccounts);
             string fileName = SAMPLE_EXCEL + XLS_FORMAT.ToLower();
@@ -353,7 +355,7 @@ namespace HA.HALo.WebApp
         private void BindExclusionPlanNames()
         {
             var manager = new ExclusionManagementManager();
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             var planNames = _exclusionManager.GetExclusionPlanNames();
             bool isExclusionPlanNameEnable = !planNames.IsNullOrEmpty();
             lstExclusionPlanNames.Enabled = isExclusionPlanNameEnable;
@@ -583,7 +585,8 @@ namespace HA.HALo.WebApp
                             where !string.IsNullOrEmpty(patronId.UniversalPlayerId)
                             select new
                             {
-                                UniversalPlayerID = patronId.UniversalPlayerId.Trim()
+                                UniversalPlayerID = patronId.UniversalPlayerId.Trim(),
+                                Reason = patronId.Reason.Trim()
                             }).ToList();
                 DataTable dtUniversalIds = ATI.Loyalty.Common.Shared.Helpers.ListExtensions.ToDataTable(data);
                 ExclusionPlan plan = SetExclusionDetails(exclusionPlanId, comment);
@@ -635,6 +638,10 @@ namespace HA.HALo.WebApp
             {
                 planNameIds = string.Join(",", planNameIdList);
             }
+            else
+            {
+                planNameIds = "0";
+            }
 
             return planNameIds;
         }
@@ -648,7 +655,7 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 foreach (T player in data)
                 {
                     System.Type type = player.GetType();

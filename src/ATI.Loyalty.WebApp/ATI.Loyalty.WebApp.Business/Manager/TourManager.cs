@@ -19,11 +19,12 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 
 namespace BUSINESS.Manager
 {
@@ -53,10 +54,10 @@ namespace BUSINESS.Manager
         {
             _scheduleTourDal = new ScheduledTourDAL();
             _agreementDal = new AgreementsDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
             _configBucketDAL = new ConfigBucketDetailDAL();
             _timeZoneWrapper = new TimeZoneWrapper();
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>
@@ -88,8 +89,8 @@ namespace BUSINESS.Manager
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
         public bool MarkTourAsArrived(long tourId, string userName, long restrictedPropertyId, long issuancePropertyId, long transactionPropertyId, 
-                                      int bucketViewId, List<BucketInfo> bucketInfos, long compItemId, long adUserGroupId, string userIP, long? playerID, 
-                                      long? sessionUserId, ref bool isAnyException, bool overrideRestrictions = false, List<long> adUserGroupIds = null, bool hasDapOverridePermission = false)
+                                      int bucketViewId, List<BucketInfo> bucketInfos, long compItemId, long adUserGroupId, string userIP, long? playerID,
+                                      long? sessionUserId, ref bool isAnyException, bool overrideRestrictions = false, List<long> adUserGroupIds = null, bool hasDapOverridePermission = false, bool hasPrivateOfferPermission = false,bool hasPrivateAwardPermission=false)
         {
             bool isMarkTourAsArrived = false;
             DateTime expirationDate = DateTime.Now.ToUniversalTime();
@@ -116,9 +117,9 @@ namespace BUSINESS.Manager
                     associatedPlayers.Add(new TourPlayerDetails() { PlayerID = playerID.Value });
                 }
 
-                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-
+                RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
                 if (associatedOffer != null && associatedOffer.PromoAmount > 0 && bucketInfos.Any(x => x.IsFreeplay))
                 {
                     int promoBbucketId = bucketInfos.FirstOrDefault(x => x.IsActive && x.IsFreeplay).ID;
@@ -180,7 +181,7 @@ namespace BUSINESS.Manager
                 {
                     #region  // Issue comp to player.
 
-                    var compItem = bucketApiAccessLayer.GetCompItemByID(compItemId);
+                    var compItem = restApiAccessLayer.GetCompItemByID(compItemId);
 
                     DateTime compIssueDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, DateTime.Now.Hour, DateTime.Now.Minute, DateTime.Now.Second);
 
@@ -232,7 +233,7 @@ namespace BUSINESS.Manager
 
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    isMarkTourAsArrived = _scheduleTourDal.MarkTourAsArrived(tourId, userName, restrictedPropertyId, issuancePropertyId, playerID);
+                    isMarkTourAsArrived = _scheduleTourDal.MarkTourAsArrived(tourId, userName, restrictedPropertyId, issuancePropertyId, playerID, false, hasPrivateOfferPermission,hasPrivateAwardPermission);
 
                     scope.Complete();
                 }

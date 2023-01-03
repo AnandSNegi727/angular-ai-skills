@@ -3,19 +3,20 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
 using System.Data.SqlClient;
 using log4net.Util.TypeConverters;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class ExpirationRulesDAL
     {
         public DataSet GetDateTypeInfo()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_EX_DateType_GetAll");
@@ -31,7 +32,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet ExpirationRuleTypes()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_ExpirationRuleTypes_sel");
@@ -47,7 +49,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet ExpirationScheduleTypes()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_ScheduleTypes_sel");
@@ -62,7 +65,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetSeedingTypes()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_BucketSeedingTypes_sel");
@@ -77,7 +81,8 @@ namespace HA.HALo.WebApp.Business
         public int BulkInsertPlayers(DataTable dtPlayers,long balanceExpirationRuleID, int insertedBy)
         {
             int id = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             using (DbConnection con = db.CreateConnection())
             {
                 try

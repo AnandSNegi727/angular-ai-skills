@@ -1,7 +1,7 @@
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using System.Windows.Controls;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerTierHistDetail.xaml

@@ -1,7 +1,7 @@
-﻿using HA.HALo.Common.Shared;
-using Oasis.Loyalty.Common.Shared.Enum;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Business;
 using QuickMerge.Common;
 using QuickMerge.DAL;
@@ -354,7 +354,7 @@ namespace QuickMerge.Controls.SingleMerge
                 if (!helper.IsPlayerValid(mergeDetail.VictimPlayer.PlayerId, mergeDetail.VictimPlayer.UniversalPlayerId, out errorMessage, mergeDetail.SurvivorPlayer.PlayerId, mergeDetail.VictimPlayer.PlayerId))
                 {
                     LoggingManager.WriteError($"{errorMessage}");
-                    MergeUtlity.ShowMessage($"{errorMessage}.");
+                    MergeUtlity.ShowMessage($"{errorMessage}");
                     return false;
                 }
 
@@ -403,7 +403,6 @@ namespace QuickMerge.Controls.SingleMerge
                 }
                 #endregion              
 
-
                 #region Player Tier Expired
                 if (helper.IsPlayerTierExpired(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
                 {
@@ -419,15 +418,53 @@ namespace QuickMerge.Controls.SingleMerge
                     LoggingManager.WriteError($" {errorMessage}.");
                     MergeUtlity.ShowMessage(errorMessage);
                     return false;
-                } 
+                }
                 #endregion
 
+                #region Validate Merge
                 if (!helper.IsMergeValidate(mergeDetail, out errorMessage))
                 {
                     LoggingManager.WriteError($" {errorMessage}.");
                     MergeUtlity.ShowMessage(errorMessage);
                     return false;
                 }
+                #endregion
+
+                #region Player Has Wallet Account
+                if (helper.PlayerWalletAccountExists(App.victimPlayerId,App.survivorPlayerId, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
+
+                #region Victim and Survivor Players Are Linked Together
+                if (helper.IsVictimPlayerLinkedToSurvivor(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
+
+                #region Player Has An Active PBT Cash Account
+                if (helper.HasActivePbtCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
+
+                #region Player Has A Frozen Oasis Account
+                if (helper.HasFrozenOasisAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
             }
             else
             {

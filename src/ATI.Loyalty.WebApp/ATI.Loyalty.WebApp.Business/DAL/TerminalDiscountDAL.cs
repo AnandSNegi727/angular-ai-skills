@@ -1,14 +1,12 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using Entity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using System.Data.SqlTypes;
-using Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
 {
@@ -28,7 +26,8 @@ namespace BUSINESS.DAL
 
         public TerminalDiscountDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -43,7 +42,8 @@ namespace BUSINESS.DAL
         public static List<LookupInfo> GetPropertyList(string PropertyIDs)
         {
             List<LookupInfo> propertyList = new List<LookupInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_GetActive");
             db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, PropertyIDs);
             try
@@ -75,7 +75,8 @@ namespace BUSINESS.DAL
         public static List<TerminalGroupDiscount> GetTerminalGroupListData(long PropertyID)
         {
             List<TerminalGroupDiscount> lstTerminalGroup = new List<TerminalGroupDiscount>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_TerminalDiscountGroups_GetByPropertyId");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
             try
@@ -112,7 +113,8 @@ namespace BUSINESS.DAL
         public static List<LookupInfo> GetActiveDiscountsByPropertyId(long? propertyId = null)
         {
             List<LookupInfo> discounts = new List<LookupInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Discount_GetActiveByPropertyId]");
             if (propertyId != null && propertyId != 0)
             {
@@ -143,7 +145,8 @@ namespace BUSINESS.DAL
         public static List<LookupInfo> GetActiveDiscountsForNullPropertyID()
         {
             List<LookupInfo> discounts = new List<LookupInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Discount_GetActiveDiscounts]");
            
             try
@@ -177,7 +180,8 @@ namespace BUSINESS.DAL
         public static List<TerminalGroupDiscount> GetTerminalDiscountGroupsByID(long propertyId, long discountID)
         {
             List<TerminalGroupDiscount> lstTerminalGroup = new List<TerminalGroupDiscount>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_TerminalDiscountsGroups_GetByID]");
             db.AddInParameter(dbCommand, "@TerminalDiscountId", DbType.Int64, discountID);
             if (propertyId != 0)
@@ -217,7 +221,8 @@ namespace BUSINESS.DAL
         {
             successCode = 0;
             successMessage = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountTerminalGroups_InsUpd]");
 
             db.AddInParameter(dbCommand, "@DiscountID", DbType.Int64, discountId);
@@ -250,7 +255,8 @@ namespace BUSINESS.DAL
         public static List<TerminalGroupDiscount> GetTerminalGroupsByPropertyID(long PropertyID)
         {
             List<TerminalGroupDiscount> TerminalGroups = new List<TerminalGroupDiscount>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_TerminalGroups_GetByPropertyId]");
             db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, PropertyID);
             try
@@ -278,7 +284,8 @@ namespace BUSINESS.DAL
         public static List<TerminalGroup> GetTerminalGroupsByPropertyIDs(string PropertyIDs)
         {
             List<TerminalGroup> TerminalGroups = new List<TerminalGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_TerminalGroups_GetByMultiplePropId]");
             db.AddInParameter(dbCommand, "@PropertyId", DbType.String, PropertyIDs);
             try
@@ -312,7 +319,8 @@ namespace BUSINESS.DAL
         public static List<DiscountGroup> GetActiveDiscountGroupListData(long TerminalGroupID, long PropertyID)
         {
             List<DiscountGroup> lstDiscountGroup = new List<DiscountGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.[USP_UC_X_Discounts_GetByTerminalGroupID]");
             db.AddInParameter(dbCommand, "@TerminalGroupId", DbType.Int64, TerminalGroupID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
@@ -352,7 +360,8 @@ namespace BUSINESS.DAL
             successCode = 0;
             successMessage = string.Empty;
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountsTerminalGroup_InsUpd]");
 
             db.AddInParameter(dbCommand, "@TerminalGroupID", DbType.Int64, terminalGroupId);
@@ -386,7 +395,8 @@ namespace BUSINESS.DAL
         public static List<DiscountGroup> GetDiscountTerminalGroupListData(long PropertyID)
         {
             List<DiscountGroup> lstDiscountTerminalGroup = new List<DiscountGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountTerminalGroup_GetAll]");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
 

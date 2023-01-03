@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddCarrier.aspx.cs" Inherits="HA.HALo.WebApp.AddCarrier" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddCarrier.aspx.cs" Inherits="ATI.Loyalty.WebApp.AddCarrier" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -522,12 +522,13 @@
                                 <div class="row">
                                     <div class="col-6 col-md-6">
                                         <span>Expiration</span>
-                                        <div class="input-group date datePicker" id="exprDate" data-target-input="nearest">
-                                            <asp:TextBox ID="txtExpiration" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#exprDate" onblur="CheckDate();" />
-                                            <div class="input-group-append" data-target="#exprDate" data-toggle="datetimepicker">
-                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                            </div>
+                                        <div id="exprDate" data-target="#exprDate">
+                                            <asp:TextBox ID="txtExpiration" runat="server" MaxLength="10" AutoPostBack="false" onblur="CheckDate();" />
+                                            <i class="fa fa-calendar"></i>
                                         </div>
+
+                                        
+                                        
                                     </div>
                                     <div class="col-6 col-md-6 text-center text-bold">
                                         <asp:Label ID="Label1" Text="Comments" runat="server"></asp:Label>
@@ -569,9 +570,13 @@
 
        
 
-        $('.datePicker').datetimepicker({
+        $('#txtExpiration').daterangepicker({
             format: 'MM/DD/yyyy',
-            //format: getLocaleDateString($('#ctl00_hdnDateFormat').val()),  //'MM/DD/yyyy',
+            minDate: new Date(Date.now()),
+            singleDatePicker: true,
+            drops: 'up',
+            autoApply: true,
+            autoUpdateInput:true,
             useCurrent: false
         });
 
@@ -586,8 +591,13 @@
         function EndRequestHandler(sender, args) {
             $('.searchable').select2({});
 
-            $('.datePicker').datetimepicker({
+            $('#txtExpiration').daterangepicker({
                 format: 'MM/DD/yyyy',
+                minDate: new Date(Date.now()),
+                singleDatePicker: true,
+                drops: 'up',
+                autoApply: true,
+                autoUpdateInput:true,
                 useCurrent: false
             });
 

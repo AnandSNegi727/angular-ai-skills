@@ -1,4 +1,4 @@
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,16 +10,17 @@ using BUSINESS.ExtendedBucketModels;
 using System.IO;
 using System.Web.UI;
 using System.Drawing;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Reflection;
 using System.Web.UI.WebControls;
 using System.Data;
 using System.Text;
-using static HA.HALo.WebApp.Resources.Resource;
-using HA.HALo.WebApp.CommonHelper;
+using static ATI.Loyalty.WebApp.Resources.Resource;
+using ATI.Loyalty.WebApp.CommonHelper;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using ATI.Loyalty.WebApp.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Comp Limits User Interface Logic.
@@ -178,7 +179,7 @@ namespace HA.HALo.WebApp
                     ADCompLimitsList compLimitsList = GetCompLimitsEntity();
                     if (compLimitsList != null)
                     {
-                        var result = BucketApiHandler.ApiAccess.AddOrUpdateCompLimits(compLimitsList);
+                        var result = ApiHelper.RestApiAccess.AddOrUpdateCompLimits(compLimitsList);
                         int bucketViewId = Convert.ToInt32(rblBucketView.SelectedValue);
                         DisplayComp(Convert.ToInt64(ddlUsergrp.SelectedValue));
                         DisplayCompBucketLimits(bucketViewId);
@@ -434,7 +435,7 @@ namespace HA.HALo.WebApp
                         copyList.CompLimitsList = compLimits;
                         copyList.UserID = SessionUserId;
                         copyList.ADGroupID = Convert.ToInt64(ddlUsergrp.SelectedValue);
-                        var result = BucketApiHandler.ApiAccess.AddOrUpdateCompLimits(copyList);
+                        var result = ApiHelper.RestApiAccess.AddOrUpdateCompLimits(copyList);
                         ResetCompLimits();
                         DisplayComp(Convert.ToInt64(ddlUsergrp.SelectedValue));
                         lblCompLimitMsg.Text = (string)GetLocalResourceObject("SAVE_MESSAGE");
@@ -640,7 +641,7 @@ namespace HA.HALo.WebApp
                 BindCompBucketViews();
                 AllOutlets = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { Status =(char?)OutletStatusEnum.Active });                
                 BindOutlets(null, AllOutlets);
-                var compLimitsList = BucketApiHandler.ApiAccess.GetCompLimits(adGroupID);
+                var compLimitsList = ApiHelper.RestApiAccess.GetCompLimits(adGroupID);
                 var tupleList = ActiveCompBucketViews.Get(SessionUserId, Convert.ToInt64(ddlUsergrp.SelectedValue));
                 List<BucketViewInfo> bucketViews = new List<BucketViewInfo>();
                 if (tupleList != null)
@@ -1392,7 +1393,7 @@ namespace HA.HALo.WebApp
         {
             var bulkCompLimits = BulkCompLimits;
             BulkCompLimits = null;
-            var result = BucketApiHandler.ApiAccess.AddOrUpdateCompLimits(bulkCompLimits);
+            var result = ApiHelper.RestApiAccess.AddOrUpdateCompLimits(bulkCompLimits);
             ResetCompLimits();
             DisplayComp(Convert.ToInt64(ddlUsergrp.SelectedValue));
             if (!string.IsNullOrEmpty(ErrorList))

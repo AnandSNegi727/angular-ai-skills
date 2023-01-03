@@ -6,11 +6,11 @@ using Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 
 namespace BUSINESS.DAL
 {
@@ -22,7 +22,8 @@ namespace BUSINESS.DAL
 
         public ManageEarnedExchangeDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -32,7 +33,8 @@ namespace BUSINESS.DAL
         public static List<ManageEarnedExchangeEntity> GetAllManageEarning()
         {
             var listOverflowEarning = new List<ManageEarnedExchangeEntity>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("Usp_UCXBucketConversion_sel");
             using (IDataReader reader = db.ExecuteReader(dbCommand))
             {

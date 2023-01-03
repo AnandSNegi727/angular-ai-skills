@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BadProfile_PopUp.aspx.cs" Inherits="HA.HALo.WebApp.BadProfile_PopUp" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BadProfile_PopUp.aspx.cs" Inherits="ATI.Loyalty.WebApp.BadProfile_PopUp" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -159,7 +159,7 @@
                                 </div>
                                 <div class="row form-group">
                                     <div class="col-12 col-md-12">
-                                        <asp:CheckBox runat="server" Visible="False" ID="chkDeceased" Text="Deceased/Inactive Player" AutoPostBack="True" Checked="True" OnCheckedChanged="OnCheckedChanged" />
+                                        <asp:CheckBox runat="server" Visible="False" ID="chkDeceased" Text="<%$Resources:DeceasedPlayerText %>" AutoPostBack="True" Checked="True" OnCheckedChanged="OnCheckedChanged" />
                                     </div>
                                 </div>
                                 <div class="gapNew">

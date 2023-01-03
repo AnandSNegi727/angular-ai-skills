@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CommissionType.aspx.cs" Inherits="HA.HALo.WebApp.Type" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CommissionType.aspx.cs" Inherits="ATI.Loyalty.WebApp.Type" %>
 
 <!DOCTYPE html>
 

@@ -1,19 +1,20 @@
 using System;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
 using System.Text;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Linq;
 using System.Drawing;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.App_Constants;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     #region ""      Player SMSClass           ""
     public partial class ucPlayerSMS : System.Web.UI.UserControl
@@ -23,6 +24,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlSMSType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox SMSNumber { get { return txtSMS; } }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -52,7 +54,9 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 BindDropDown(ddlSMSType, ds.Tables[0], "SmsTypeID", "SmsType");
                 Visiblility();
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
                 foreach (ListItem item in ddlStatus.Items)
@@ -63,8 +67,10 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultSMSType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultSMSType();
+                }
             }
             catch (Exception ex)
             {
@@ -162,32 +168,36 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     contact.Preferred = rbtPreferred.Checked;
                     contact.OptIn = chkOptIn.Checked;
                 }
-                if (!string.IsNullOrEmpty(hdnId.Value))
-                {                 
-                    contact.PlayerSMSID = Convert.ToInt64(hdnId.Value);
-                    contact.UpdatedBy = _objSessionInfo.LoginName;
-                    contact.UpdatedDate = DateTime.Now;                    
-                    result = EnrollmentDAL.UpdateSms(contact);
-                    if (rbtPreferred.Checked)
-                    {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.SMSId = result;
-                    }
-                }
-                else
+                if(!string.IsNullOrEmpty(txtSMS.Text) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    contact.CreatedBy = _objSessionInfo.LoginName;
-                    contact.CreatedDate = DateTime.Now;          
-                    if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0)
+                    if (!string.IsNullOrEmpty(hdnId.Value))
                     {
-                        result = EnrollmentDAL.InsertSms(contact);
+                        contact.PlayerSMSID = Convert.ToInt64(hdnId.Value);
+                        contact.UpdatedBy = _objSessionInfo.LoginName;
+                        contact.UpdatedDate = DateTime.Now;
+                        result = EnrollmentDAL.UpdateSms(contact);
                         if (rbtPreferred.Checked)
                         {
                             var enroll = (EnrollNewPlayer)this.Page;
                             enroll.SMSId = result;
                         }
                     }
+                    else
+                    {
+                        contact.CreatedBy = _objSessionInfo.LoginName;
+                        contact.CreatedDate = DateTime.Now;
+                        if (Convert.ToInt64(ddlSMSType.SelectedValue) > 0)
+                        {
+                            result = EnrollmentDAL.InsertSms(contact);
+                            if (rbtPreferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.SMSId = result;
+                            }
+                        }
+                    }
                 }
+                
             }
             catch (Exception ex)
             {
@@ -236,7 +246,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         sb.Append(string.Format("{0}", string.Empty));
                         ddlSMSType.CssClass = ddlSMSType.CssClass.Replace("ValidationError", "");
                     }
-                    if (!(ddlStatus.SelectedValue=="1" || ddlStatus.SelectedValue== "4"))
+                    if (!ddlStatus.SelectedValue.IsIn("4"))
                     {
                         if (FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
                         {
@@ -245,7 +255,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         }
 
                     }
-                    if (FormValidator.IsValidLong(txtSMS.Text, lbl, "SMS Account")&& !string.IsNullOrEmpty(txtSMS.Text))
+                    if (FormValidator.IsValidLong(txtSMS.Text, lbl, "SMS Account") && !string.IsNullOrEmpty(txtSMS.Text))
                     {
                         sb.Append(string.Format("{0}", ",SMS Account"));
                         txtSMS.CssClass += " ValidationError";
@@ -280,24 +290,32 @@ namespace HA.HALo.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             txtSMS.CssClass = txtSMS.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtSMS.Text))
-                    {
-                        if (ddlSMSType.SelectedIndex > 0)
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "SMS Status"))
                         {
-
-                            if (FormValidator.IsRequired(txtSMS, lbl, "SMS Account"))
-                            {
-                                sb.Append(string.Format("{0}", ",SMS Account"));
-                                txtSMS.CssClass += " ValidationError";
-                            }
-
-
+                            sb.Append(string.Format("{0}", ",SMS Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
                         }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
+
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtSMS.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtSMS.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have SMS account."));
+                    txtSMS.CssClass += " ValidationError";
+                }
+
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -330,6 +348,14 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
+                btnDelete.Attributes.Add("enabled", "true");
+                if (Session["CrLtPermission"] != null
+                    && Session["IsCreditOrLimited"] != null
+                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                {
+                    btnDelete.Attributes.Add("disabled", "true");
+                }
             }
             catch (Exception ex)
             {
@@ -346,6 +372,24 @@ namespace HA.HALo.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerSMS", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    chkOptIn.Checked = false;
+                    Prefered.Checked = false;
+                    txtSMS.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    Prefered.Checked = false;
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }

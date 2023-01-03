@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp {
-    
-    
-    public partial class PlayerArchivalStatus_Popup {
-        
+namespace ATI.Loyalty.WebApp
+{
+
+
+    public partial class PlayerArchivalStatus_Popup
+    {
+
         /// <summary>
         /// frmLogin control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm frmLogin;
-        
+
         /// <summary>
         /// lblstatusOverlay control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblstatusOverlay;
-        
+
         /// <summary>
         /// btnStatusOk control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnStatusOk;
-        
+
         /// <summary>
         /// lblPlayerActivity control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblPlayerActivity;
-        
+
         /// <summary>
         /// txtPlayerActivity control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPlayerActivity;
-        
+
         /// <summary>
         /// dvAuthorise control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvAuthorise;
-        
+
         /// <summary>
         /// dvPass control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvPass;
-        
+
         /// <summary>
         /// lblPassword control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblPassword;
-        
+
         /// <summary>
         /// TxtAuthorisationPwd control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox TxtAuthorisationPwd;
-        
+
         /// <summary>
         /// reqPass control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label reqPass;
-        
+
         /// <summary>
         /// dvReason control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvReason;
-        
+
         /// <summary>
         /// lblReason control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblReason;
-        
+
         /// <summary>
         /// ddlReasons control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlReasons;
-        
+
         /// <summary>
         /// reqReason control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label reqReason;
-        
+
         /// <summary>
         /// dvComment control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvComment;
-        
+
         /// <summary>
         /// lblComment control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblComment;
-        
+
         /// <summary>
         /// TxtAuthComment control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox TxtAuthComment;
-        
+
         /// <summary>
         /// reqComment control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label reqComment;
-        
+
         /// <summary>
         /// dvMessage control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvMessage;
-        
+
         /// <summary>
         /// lbl_Message control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lbl_Message;
-        
+
         /// <summary>
         /// hdUniversalPlayerId control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdUniversalPlayerId;
-        
+
         /// <summary>
         /// hdPlayerId control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdPlayerId;
-        
+
         /// <summary>
         /// btnArchive control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnArchive;
-        
+
         /// <summary>
         /// btnRecover control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnRecover;
-        
+
         /// <summary>
         /// btnNotArchive control.
         /// </summary>
@@ -236,95 +238,5 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnNotArchive;
-        
-        /// <summary>
-        /// lbltitle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lbltitle;
-        
-        /// <summary>
-        /// dvaddress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvaddress;
-        
-        /// <summary>
-        /// lblAddress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblAddress;
-        
-        /// <summary>
-        /// txtAddress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtAddress;
-        
-        /// <summary>
-        /// dvid control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvid;
-        
-        /// <summary>
-        /// lblID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblID;
-        
-        /// <summary>
-        /// txtID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtID;
-        
-        /// <summary>
-        /// btnEdit control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnEdit;
-        
-        /// <summary>
-        /// btnConfirm control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnConfirm;
-        
-        /// <summary>
-        /// btnSkip control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSkip;
     }
 }

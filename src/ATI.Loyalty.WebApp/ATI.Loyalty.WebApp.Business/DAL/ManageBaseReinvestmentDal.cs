@@ -1,16 +1,14 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.Business;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Common.Shared;
-using System.Reflection;
-using BUSINESS.Utitlity;
 using System.Data.SqlClient;
-using HA.Flex.Data;
-using System.Collections.Generic;
+using System.Reflection;
 
 namespace BUSINESS.DAL
 {
@@ -21,7 +19,8 @@ namespace BUSINESS.DAL
 
         public ManageBaseReinvestmentDal()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 

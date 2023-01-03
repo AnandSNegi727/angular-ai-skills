@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
 
 
@@ -321,6 +321,15 @@ namespace HA.HALo.WebApp.Event_Management
         protected global::System.Web.UI.WebControls.TextBox txtAddEventEndTime;
 
         /// <summary>
+        /// divReserveStart control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divReserveStart;
+
+        /// <summary>
         /// lblReservationStart control.
         /// </summary>
         /// <remarks>
@@ -339,6 +348,15 @@ namespace HA.HALo.WebApp.Event_Management
         protected global::System.Web.UI.WebControls.TextBox txtAddReservationStart;
 
         /// <summary>
+        /// divReserveStartTime control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divReserveStartTime;
+
+        /// <summary>
         /// txtaddReservationStartTime control.
         /// </summary>
         /// <remarks>
@@ -346,6 +364,15 @@ namespace HA.HALo.WebApp.Event_Management
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtaddReservationStartTime;
+
+        /// <summary>
+        /// divReserveEnd control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divReserveEnd;
 
         /// <summary>
         /// lblReservationEnd control.
@@ -364,6 +391,15 @@ namespace HA.HALo.WebApp.Event_Management
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtAddReservationEnd;
+
+        /// <summary>
+        /// divReserveEndTime control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divReserveEndTime;
 
         /// <summary>
         /// txtaddReservationEndTime control.

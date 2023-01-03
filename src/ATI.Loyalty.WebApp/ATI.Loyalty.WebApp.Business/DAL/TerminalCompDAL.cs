@@ -1,14 +1,11 @@
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BUSINESS.DAL
 {
@@ -23,7 +20,8 @@ namespace BUSINESS.DAL
         public static List<LookupInfo> GetPropertyList(string PropertyIDs)
         {
             List<LookupInfo> propertyList = new List<LookupInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_GetActive");
             db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, PropertyIDs);
             try
@@ -55,7 +53,8 @@ namespace BUSINESS.DAL
         public static List<TerminalGroup> GetTerminalGroupListData(long? TerminalGroupID, string PropertyID, bool? isPropertyGroup = null)
         {
             List<TerminalGroup> lstTerminalGroup = new List<TerminalGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_TerminalGroup_GetAll");
             db.AddInParameter(dbCommand, "@TerminalGroupID", DbType.Int64, TerminalGroupID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.String, PropertyID);
@@ -88,7 +87,8 @@ namespace BUSINESS.DAL
         public static List<TerminalGroup> GetTerminalGroupsByPropertyID(long PropertyID)
         {
             List<TerminalGroup> TerminalGroups = new List<TerminalGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_TerminalOfrGroups_GetByPropertyId");
             db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, PropertyID);
             try
@@ -116,7 +116,8 @@ namespace BUSINESS.DAL
         public static List<CompGroup> GetActiveCompGroupListData(long TerminalGroupID, long PropertyID)
         {
             List<CompGroup> lstOfferGroup = new List<CompGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CompItems_GetByID");
             db.AddInParameter(dbCommand, "@TerminalGroupId", DbType.Int64, TerminalGroupID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
@@ -146,7 +147,8 @@ namespace BUSINESS.DAL
         public static List<CompGroup> GetCompGroupListData(long? TerminalGroupID, string PropertyID)
         {
             List<CompGroup> lstcompGroup = new List<CompGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CompItemGroup_GetAll");
             db.AddInParameter(dbCommand, "@TerminalGroupID", DbType.Int64, TerminalGroupID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.String, PropertyID);
@@ -181,7 +183,8 @@ namespace BUSINESS.DAL
         public static List<LookupInfo> GetActiveCompsByPropertyId(long propertyId)
         {
             List<LookupInfo> comps = new List<LookupInfo>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_CompItem_GetActiveByPropertyId");
             db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
             try
@@ -213,7 +216,8 @@ namespace BUSINESS.DAL
         public static List<TerminalGroup> GetTerminalCompGroupsByID(long terminalCompMasterId, long propertyId, bool? isPropertyGroup = null)
         {
             List<TerminalGroup> lstTerminalGroup = new List<TerminalGroup>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_TerminalCompGroups_GetByID");
             db.AddInParameter(dbCommand, "@TerminalCompItemId", DbType.Int64, terminalCompMasterId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -243,7 +247,8 @@ namespace BUSINESS.DAL
         public static long InsertTerminalCompGroups(CompGroupXRef compGroup)
         {
             long saved = 1;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CompGroup_InsUpd");
 
             db.AddInParameter(dbCommand, "@TerminalGroupID", DbType.Int64, compGroup.TerminalGroupID);
@@ -273,7 +278,8 @@ namespace BUSINESS.DAL
         public static long InsertCompTerminalGroups(CompTerminalGroupXRef terminalCompGroup)
         {
             long saved = 1;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_TerminalCompGroup_InsUpd");
 
             db.AddInParameter(dbCommand, "@CompItemId", DbType.Int64, terminalCompGroup.CompMasterId);

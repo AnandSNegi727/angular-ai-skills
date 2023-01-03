@@ -51,6 +51,15 @@ function isDate(txtDate) {
     return true;
 };
 
+function isNumberKey(evt) {
+
+    var regex = new RegExp("^[0-9]+$");
+    var str = String.fromCharCode(!evt.charCode ? evt.which : evt.charCode);
+    if (!regex.test(str)) {
+        return false;
+    }
+};
+
 function isNumber(event, allowDot, senderId) {
     if (event != undefined && (event.keyCode == 46 || event.keyCode == 8 || event.keyCode == 9
     || event.keyCode == 27 || event.keyCode == 13
@@ -94,7 +103,7 @@ function isNumber(event, allowDot, senderId) {
     });
 };
 
-function halaunchinie(url) {   
+function ATILoyaltyAssistInie(url) {
     var myWindow, success = false;
     myWindow = window.open('', '', 'width=550,height=200');
     myWindow.document.write("<iframe width=10 height=10 style='visibility:hidden;display:none' src='" + url + "'></iframe>");
@@ -110,4 +119,27 @@ function halaunchinie(url) {
     }, 5000);  
 }
 
+function isNumber() {
+    $('.numeric').keydown(function (event) {
+        // Allow special chars + arrows 
+        if (event.keyCode == 46 || event.keyCode == 8 || event.keyCode == 9
+            || event.keyCode == 27 || event.keyCode == 13
+            || (event.keyCode == 65 && event.ctrlKey === true)
+            || (event.keyCode >= 35 && event.keyCode <= 39)) {
+            return;
+        }
+        else {
+            // If it's not a number stop the keypress
+            if (event.shiftKey || (event.keyCode < 48 || event.keyCode > 57) && (event.keyCode < 96 || event.keyCode > 105)) {
+                event.preventDefault();
+            }
 
+        }
+    });
+    $(".numeric").bind("paste", function (e) {
+        return false;
+    });
+    $(".numeric").bind("drop", function (e) {
+        return false;
+    });
+}

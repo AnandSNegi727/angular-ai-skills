@@ -1,14 +1,11 @@
+using ATI.Loyalty.Doorman.Common.Interfaces;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Data;
 using System.Data.SqlClient;
-using HA.Lounge.Common.Interfaces;
 
-namespace HA.Lounge.Common.Sql
+namespace ATI.Loyalty.Doorman.Common.Sql
 {
-    public class SqlDbConnect : IDbConnect
+    public class SqlDbConnect : IDbConnect, IDisposable
     {
         private SqlConnection _conn;
         private String _connString;
@@ -51,6 +48,16 @@ namespace HA.Lounge.Common.Sql
             param.Value = val;
 
             return param;
+        }
+
+        public void Dispose()
+        {
+	        if (_conn != null)
+	        {
+                _conn.Dispose();
+                _conn = null;
+                GC.SuppressFinalize(this);
+	        }
         }
     }
 

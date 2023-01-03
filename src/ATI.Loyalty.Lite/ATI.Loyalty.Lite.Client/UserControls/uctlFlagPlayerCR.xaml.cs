@@ -1,5 +1,10 @@
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Lite.Client.Resources;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,14 +18,44 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlFlagPlayerCR.xaml
     /// </summary>
     public partial class uctlFlagPlayerCR : UserControl
     {
+
+        #region Variable Declaration
+        /// <summary>
+        /// Stores the value indicating whether the player is deceased or not
+        /// </summary>
+        bool isDeceased = false;
+
+        /// <summary>
+        /// Stores the value indicating whether the player is merged victim or not
+        /// </summary>
+        bool isVictim = false;
+
+        /// <summary>
+        /// Stores the value indicating whether the player is archived or not
+        /// </summary>
+        bool isArchived = false;
+
+        /// <summary>
+        /// Stores the value indicating whether the player is dap or not
+        /// </summary>
+        bool isDap = false;
+
+        /// <summary>
+        /// The clientmanger
+        /// </summary>
+        ClientManager clientmanger = new ClientManager();
+
+        #endregion
+
         public uctlFlagPlayerCR()
         {
             InitializeComponent();
@@ -30,14 +65,26 @@ namespace HALo.SideCar.Client.UserControls
 
             try
             {
-                long PlayerID = ClientManager.AccountDetails.PlayerId;
-                // bool result = ClientManager.CheckDeceasedFlag(PlayerID);
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") != null)
+                long playerID = ClientManager.AccountDetails.PlayerId;
+                PropertiesxamGrid.Visibility = Visibility.Visible;
+                Editbutton.IsEnabled = true;
+                lblMessage.Visibility = Visibility.Collapsed;
+                var isPlayerDapDeceasedMergedArchived = IsPlayerDapDeceasedMergedArchived();
+                if (isPlayerDapDeceasedMergedArchived)
                 {
-                    lblCR.Visibility = Visibility.Collapsed;
-                    lblCR2.Visibility = Visibility.Collapsed;
-                    txtBlockOpenContactInfo.Visibility = Visibility.Visible;
-                    lblCR3.Visibility = Visibility.Visible;
+                    PropertiesxamGrid.Visibility = Visibility.Collapsed;
+                    Editbutton.IsEnabled = false;
+                    string message = GetRestrictionMessage();
+                    lblMessage.Text = isDap ? message :ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    lblMessage.Visibility = Visibility.Visible;
+                    lblMessage.Foreground = new SolidColorBrush(Colors.Red);
+                }
+                else
+                {
+                    var lstPropertyPlayerFlagInfo = ClientManager.GetAllPlayerRelatedProperties(playerID,
+                                                                               PlayerFlagType.Credit.GetDescription());
+                    PropertiesxamGrid.ItemsSource = lstPropertyPlayerFlagInfo;
+                    PropertiesxamGrid.Height = UIHelper.PopUpGridHeaderHeight + lstPropertyPlayerFlagInfo.Count * UIHelper.PopUpGridRowHeight;
                 }
             }
             catch (Exception ex)
@@ -66,6 +113,29 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlafIncompleteProfilePopUp CloseButton_Click -->" + ex.Message);
             }
+        }
+
+        private void Editbutton_Click(object sender, RoutedEventArgs e)
+        {
+            ClientManager.EnrollmentMode = "edit";
+            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
+        }
+
+        private bool IsPlayerDapDeceasedMergedArchived()
+        {
+            isDap = ClientManager.objPlayerSearch.HasDAPPlan && !ClientManager.HasDapOverridePermissionGranted;
+            isVictim = ClientManager.objPlayerSearch.IsPlayerMerged;
+            isDeceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
+            isArchived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
+
+            return isDap || isDeceased || isVictim || isArchived;
+        }
+
+        private string GetRestrictionMessage()
+        {
+            PlayerRestriction playerRestricted = clientmanger.GetPlayerRestriction(ClientManager.PropertyID, ClientManager.objPlayerSearch.UniversalPlayerId, Restrictions.EditPatronData, ClientManager.HasDapOverridePermissionGranted);
+            string message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestricted.ExclusionPlan != null ? playerRestricted.ExclusionPlan.ExclusionPlanName : string.Empty);
+            return message;
         }
     }
 }

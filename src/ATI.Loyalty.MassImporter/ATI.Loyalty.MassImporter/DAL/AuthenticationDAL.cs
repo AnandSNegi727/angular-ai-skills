@@ -1,7 +1,7 @@
-﻿using HA.Common.Authentication.Factory;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Helpers;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Configuration;
@@ -9,12 +9,12 @@ using System.Data;
 using System.Data.Common;
 using System.Text;
 
-namespace HALo.BulkUpdateUtility.DAL
+namespace ATI.Loyalty.BulkUpdateUtility.DAL
 {
     public class AuthenticationDAL
     {
         #region Private Constants
-        private const string DB_CONNECTION_NAME = "HALoCoreDB";
+        private const string DB_CONNECTION_NAME = GlobalConstants.LOYALTY_DB;
         private const string COMMA = ",";
         private const string BULK_UPDATE = "BULKUPDATE";
         private const string ROW_FILTER = "DefaultFlag = 1";
@@ -110,7 +110,8 @@ namespace HALo.BulkUpdateUtility.DAL
                         authorized = permissions.Contains(BULK_UPDATE);
                         App.IsDAPOVERRIDEGranted = permissions.Contains(GlobalConstants.DAP_OVERRIDE);
                         App.IsPrivateAwardUpload = permissions.Contains(GlobalConstants.PRIVATEAWARDUPLOAD);
-                        App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.VIEWASSIGNPRIVATEAWARD);
+                        App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.ASSIGNBULKPRIVATEAWARD);
+                        App.IsEditCreditAccountGranted = permissions.Contains(GlobalConstants.EDITCREDITACCOUNT);
                     }
                 }
             }
@@ -149,7 +150,8 @@ namespace HALo.BulkUpdateUtility.DAL
         {
             DataSet dsProperrty = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase(DB_CONNECTION_NAME);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(DB_CONNECTION_NAME);
             using (DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS"))
             { 
                 db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, groupList);

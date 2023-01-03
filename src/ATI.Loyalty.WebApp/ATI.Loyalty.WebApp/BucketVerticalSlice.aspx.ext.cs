@@ -1,30 +1,31 @@
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketStore;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.BUSINESS;
 using BUSINESS.ExtendedBucketModels;
 using System.Data;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.CommonHelper;
 using System.Reflection;
 using System.Globalization;
 using Ati.Buckets.Models.BO.Cache.Limits;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared.Constants.Global;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Business.Utilities;
 using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BucketVerticalSlice : BasePage
     {
@@ -191,7 +192,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         btnEBLimits.AddCssClass("nav-link active");
-                        lblEBMessage.Text = Resources.Resource.Select_Bucket_Msg;
+                        lblEBMessage.Text = Resource.Select_Bucket_Msg;
                         lblEBMessage.ForeColor = System.Drawing.Color.Red;
                     }
                     break;
@@ -212,7 +213,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         btnEBDefinition.AddCssClass("nav-link active");
-                        lblEBMessage.Text = Resources.Resource.Select_Bucket_Msg;
+                        lblEBMessage.Text = Resource.Select_Bucket_Msg;
                         lblEBMessage.ForeColor = System.Drawing.Color.Red;
                     }
                     break;
@@ -733,10 +734,8 @@ namespace HA.HALo.WebApp
                     int.TryParse(txtEBMaxBalance.Text, out var maxBalance);
                     int.TryParse(txtMaxNegativeBalance.Text, out var maxNegativeBalance);
                     int.TryParse(txtEBMaxEarnPerDay.Text, out var maxEarnPerDay);
-                    if (maxEarnPerDay > maxBalance)
+                    if (!this.IsValidMaxEarnBalance(maxBalance, maxEarnPerDay))
                     {
-                        lblEBucketLimitsMsg.Text = Localize("IncorrectMaxBalance");
-                        lblEBucketLimitsMsg.ForeColor = System.Drawing.Color.Red;
                         return;
                     }
                     var universalLimit = new BucketLimit
@@ -790,6 +789,17 @@ namespace HA.HALo.WebApp
                     ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                 }
             }
+        }
+
+        private bool IsValidMaxEarnBalance(int maxBalance, int maxEarnPerDay)
+        {
+            if (maxEarnPerDay <= maxBalance || maxBalance == 0)
+            {
+                return true;
+            }
+            lblEBucketLimitsMsg.Text = Localize("IncorrectMaxBalance");
+            lblEBucketLimitsMsg.ForeColor = System.Drawing.Color.Red;
+            return false;
         }
 
         private long SaveCopiedBucketLimitData(long newBucketId, long existingBucketId)
@@ -879,10 +889,8 @@ namespace HA.HALo.WebApp
             propLimit.PropertyName = ddlEBProperty.SelectedItem.Text;
             int.TryParse(txtEBMaxBalance.Text, out var maxBalance);
             int.TryParse(txtPropertyMaxEarnPerDay.Text, out var maxEarnPerDay);
-            if (maxEarnPerDay > maxBalance)
+            if (!this.IsValidMaxEarnBalance(maxBalance, maxEarnPerDay))
             {
-                lblEBucketLimitsMsg.Text = Localize("IncorrectMaxBalance");
-                lblEBucketLimitsMsg.ForeColor = System.Drawing.Color.Red;
                 return;
             }
             propLimit.MaxDailyEarning = maxEarnPerDay;

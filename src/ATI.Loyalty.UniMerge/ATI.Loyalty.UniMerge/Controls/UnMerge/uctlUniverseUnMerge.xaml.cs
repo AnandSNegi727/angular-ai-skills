@@ -1,6 +1,6 @@
-﻿using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +20,7 @@ namespace QuickMerge.Controls.UnMerge
         private const int TOTALPROGRESSCOUNT = 4;
         private const char UNIVERSAL_UNMERGE = '!';
         private const string SUCCESS = "Success";
-        private const string UNMERGESUCCESS = "Unmerge Success";        
+        private const string UNMERGESUCCESS = "Unmerge Success";
         private const string UNMERGE_COMPLETE = "UnMerge Complete";
         private const int ZERO = 0;
 
@@ -395,13 +395,13 @@ namespace QuickMerge.Controls.UnMerge
         private void btnRetry_Click(object sender, RoutedEventArgs e)
         {
             bool success, resultMergePlayerInfo = true, resultMergePlayerEBBuckets = true,
-                resultMergeTierPoints = true, resultMergeTierPointsVictim = true,resultRebuildTrips = true, resultRebuildTrips2 = true;
+                resultMergeTierPoints = true, resultMergeTierPointsVictim = true, resultRebuildTrips = true, resultRebuildTrips2 = true;
 
             btnRetry.Visibility = Visibility.Collapsed;
             var mergeDetail = App.SingleMerge;
             List<MergeTransactionDetail> _failedTransaction = new List<MergeTransactionDetail>();
             _failedTransaction = lstMergeTransactionDetail.Where(x => x.Status.Equals(FAILED, StringComparison.InvariantCultureIgnoreCase)).ToList();
-            
+
             //Get MergeAction for universalMerge because for unmerge transactions we send merge action id for universe merge
             List<MergeTransactionDetail> _successMergeTransaction = new List<MergeTransactionDetail>();
             try
@@ -496,8 +496,8 @@ namespace QuickMerge.Controls.UnMerge
                 }
                 if (_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)) != null)
                 {
-                    resultRebuildTrips = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID, _survivorPlayerId, 0, "Unimerge");
-                    resultRebuildTrips2 = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID, _victimPlayerId, 0, "Unimerge");
+                    resultRebuildTrips = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID, _survivorPlayerId, "Unimerge");
+                    resultRebuildTrips2 = _serviceClient.RebuildTrips(_failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeActionId, _failedTransaction.FirstOrDefault(x => x.ReferenceEntity.Equals(REBUILD_TRIPS, StringComparison.InvariantCultureIgnoreCase)).MergeDetailID, _victimPlayerId, "Unimerge");
 
                     RebuildTripsSuccessPanel.Visibility = RebuildTripsFailPanel.Visibility = Visibility.Collapsed;
 
@@ -511,7 +511,7 @@ namespace QuickMerge.Controls.UnMerge
                     }
                 }
 
-                success = resultMergeTierPointsVictim && resultMergePlayerInfo && resultMergePlayerEBBuckets && resultMergeTierPoints && 
+                success = resultMergeTierPointsVictim && resultMergePlayerInfo && resultMergePlayerEBBuckets && resultMergeTierPoints &&
                     resultRebuildTrips && resultMergePlayerEBBuckets;
 
                 mrgTransactionDetail.Status = (success) ? SUCCESS : FAILED;

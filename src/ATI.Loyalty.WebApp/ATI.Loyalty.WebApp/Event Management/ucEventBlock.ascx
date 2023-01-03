@@ -1,4 +1,4 @@
-<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEventBlock.ascx.cs" Inherits="HA.HALo.WebApp.Event_Management.ucEventBlock" %>
+<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEventBlock.ascx.cs" Inherits="ATI.Loyalty.WebApp.Event_Management.ucEventBlock" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 
@@ -301,6 +301,7 @@
                         </div>
                         <div class="form-group col-4 col-md-4">
                             <asp:Label ID="lblCostToPatron" runat="server" Text="Cost To Patron"></asp:Label>
+                            <span style="color:red">*</span>
                             <asp:TextBox ID="txtCostToPatron" class="decimal" CssClass="form-control form-control-sm" MaxLength="9" runat="server" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);"></asp:TextBox>
                         </div>
                         <div class="form-group col-4 col-md-4">
@@ -378,7 +379,7 @@
                     </div>
 
                     <div class="row">
-                        <div class="form-group col-3 col-md-3">
+                        <div class="form-group col-3 col-md-3" id="divReserveStart" runat="server">
                             <asp:Label ID="lblReservationStart" runat="server" Text="Reservation Start" Visible="false"></asp:Label>
                             <div class="input-group date datePicker" id="reserveStart" data-target-input="nearest">
                                 <asp:TextBox ID="txtAddReservationStart" runat="server" CssClass="form-control form-control-sm datetimepicker-input" Visible="false" MaxLength="10" AutoPostBack="false" data-target="#reserveStart" />
@@ -388,7 +389,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group col-3 col-md-3">
+                        <div class="form-group col-3 col-md-3" id="divReserveStartTime" runat="server">
                             <span>Reservation Start Time</span>
                             <div class="input-group date timePicker" id="reserveStartTime" data-target-input="nearest">
                                 <asp:TextBox ID="txtaddReservationStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" Visible="false" runat="server" data-target="#reserveStartTime"></asp:TextBox>
@@ -398,7 +399,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group col-3 col-md-3">
+                        <div class="form-group col-3 col-md-3" id="divReserveEnd" runat="server">
                             <asp:Label ID="lblReservationEnd" runat="server" Text="Reservation End" Visible="false"></asp:Label>
                             <div class="input-group date datePicker" id="reserveEnd" data-target-input="nearest">
                                 <asp:TextBox ID="txtAddReservationEnd" runat="server" CssClass="form-control form-control-sm datetimepicker-input" Visible="false" MaxLength="10" AutoPostBack="false" data-target="#reserveEnd" />
@@ -408,7 +409,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group col-3 col-md-3">
+                        <div class="form-group col-3 col-md-3" id="divReserveEndTime" runat="server">
                             <span>Reservation End Time</span>
                             <div class="input-group date timePicker" id="reserveEndTime" data-target-input="nearest">
                                 <asp:TextBox ID="txtaddReservationEndTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" Visible="false" runat="server" data-target="#reserveEndTime"></asp:TextBox>

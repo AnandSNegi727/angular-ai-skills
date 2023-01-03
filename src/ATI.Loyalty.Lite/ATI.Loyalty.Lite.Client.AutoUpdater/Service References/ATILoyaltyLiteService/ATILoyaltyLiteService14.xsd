@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.BucketStore" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.BucketStore" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfBucketInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketInfo" nillable="true" type="tns:BucketInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketInfo" nillable="true" type="tns:ArrayOfBucketInfo" />
+  <xs:complexType name="BucketInfo">
+    <xs:sequence>
+      <xs:element name="_x003C_BalanceUsage_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_BucketViewInfos_x003E_k__BackingField" nillable="true" type="tns:ArrayOfBucketViewBucketMap" />
+      <xs:element name="_x003C_CacheId_x003E_k__BackingField" nillable="true" type="xs:anyType" />
+      <xs:element name="_x003C_ConversionCurrencyId_x003E_k__BackingField" nillable="true" type="xs:short" />
+      <xs:element name="_x003C_ConversionCurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ConversionRate_x003E_k__BackingField" nillable="true" type="xs:decimal" />
+      <xs:element name="_x003C_CurrencyID_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_CurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DataPrecision_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_Description_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_EarningBeginDateTime_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_EarningEndDateTime_x003E_k__BackingField" nillable="true" type="xs:dateTime" />
+      <xs:element name="_x003C_ID_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_InsertedBy_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_IsActive_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsCompBucket_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsConsolidatedBucket_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsExclusiveBucket_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsFreeplay_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsFunctionalAuthorization_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsNegativeBalanceAllowed_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsNew_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsPointInTime_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsRedeemableAtEGM_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsTierPoints_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsTransactionExists_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsVisibleToPlayers_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Name_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_RedeemBeginDateTime_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_RedeemEndDateTime_x003E_k__BackingField" nillable="true" type="xs:dateTime" />
+      <xs:element name="_x003C_TypeID_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_UpdatedBy_x003E_k__BackingField" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketInfo" nillable="true" type="tns:BucketInfo" />
+  <xs:complexType name="ArrayOfBucketViewBucketMap">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketViewBucketMap" nillable="true" type="tns:BucketViewBucketMap" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketViewBucketMap" nillable="true" type="tns:ArrayOfBucketViewBucketMap" />
+  <xs:complexType name="BucketViewBucketMap">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketViewDisplayName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_BucketViewId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_BucketViewName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsActive_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsConsolidatedBucketView_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsDefaultBucketView_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsPrimary_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_PrimaryBucketId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_PrimaryBucketViewId_x003E_k__BackingField" nillable="true" type="xs:int" />
+      <xs:element name="_x003C_XMLName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketViewBucketMap" nillable="true" type="tns:BucketViewBucketMap" />
+  <xs:complexType name="ArrayOfCurrencies">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Currencies" nillable="true" type="tns:Currencies" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCurrencies" nillable="true" type="tns:ArrayOfCurrencies" />
+  <xs:complexType name="Currencies">
+    <xs:sequence>
+      <xs:element name="_x003C_CacheId_x003E_k__BackingField" nillable="true" type="xs:anyType" />
+      <xs:element name="_x003C_CurrencyCode_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CurrencyID_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_CurrencyName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Symbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Currencies" nillable="true" type="tns:Currencies" />
+  <xs:complexType name="BucketLookup">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketTypes_x003E_k__BackingField" nillable="true" type="tns:ArrayOfBucketType" />
+      <xs:element name="_x003C_ConfigBucketSettings_x003E_k__BackingField" nillable="true" type="tns:ArrayOfBucketSettingsConfig" />
+      <xs:element name="_x003C_Currencies_x003E_k__BackingField" nillable="true" type="tns:ArrayOfCurrencies" />
+      <xs:element name="_x003C_EBInterfaces_x003E_k__BackingField" nillable="true" type="tns:ArrayOfEBInterfaces" />
+      <xs:element name="_x003C_TransactionInitiators_x003E_k__BackingField" nillable="true" type="tns:ArrayOfTransactionInitiators" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketLookup" nillable="true" type="tns:BucketLookup" />
+  <xs:complexType name="ArrayOfBucketType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketType" nillable="true" type="tns:BucketType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketType" nillable="true" type="tns:ArrayOfBucketType" />
+  <xs:complexType name="BucketType">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketTypeID_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_BucketTypeName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketType" nillable="true" type="tns:BucketType" />
+  <xs:complexType name="ArrayOfBucketSettingsConfig">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketSettingsConfig" nillable="true" type="tns:BucketSettingsConfig" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketSettingsConfig" nillable="true" type="tns:ArrayOfBucketSettingsConfig" />
+  <xs:complexType name="BucketSettingsConfig">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketSettingID_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_CacheId_x003E_k__BackingField" nillable="true" type="xs:anyType" />
+      <xs:element name="_x003C_DisplayName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_SettingKey_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketSettingsConfig" nillable="true" type="tns:BucketSettingsConfig" />
+  <xs:complexType name="ArrayOfEBInterfaces">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EBInterfaces" nillable="true" type="tns:EBInterfaces" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEBInterfaces" nillable="true" type="tns:ArrayOfEBInterfaces" />
+  <xs:complexType name="EBInterfaces">
+    <xs:sequence>
+      <xs:element name="_x003C_AllowRedemption_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_AllowVisibility_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_DisplayName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_InterfaceID_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_InterfaceName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EBInterfaces" nillable="true" type="tns:EBInterfaces" />
+  <xs:complexType name="ArrayOfTransactionInitiators">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TransactionInitiators" nillable="true" type="tns:TransactionInitiators" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTransactionInitiators" nillable="true" type="tns:ArrayOfTransactionInitiators" />
+  <xs:complexType name="TransactionInitiators">
+    <xs:sequence>
+      <xs:element name="_x003C_CacheId_x003E_k__BackingField" nillable="true" type="xs:anyType" />
+      <xs:element name="_x003C_Description_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsVisible_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Name_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TransactionInitiatorID_x003E_k__BackingField" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransactionInitiators" nillable="true" type="tns:TransactionInitiators" />
+</xs:schema>

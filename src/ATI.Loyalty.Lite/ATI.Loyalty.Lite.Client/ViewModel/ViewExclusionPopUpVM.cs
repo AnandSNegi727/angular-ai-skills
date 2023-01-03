@@ -1,13 +1,12 @@
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using Prism.Mvvm;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using Prism.Mvvm;
-
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class ViewExclusionPopUpVM : BindableBase
     {
@@ -20,6 +19,7 @@ namespace HALo.SideCar.Client.ViewModel
         private ObservableCollection<ExclusionPlan> _exclusionPlans;
         private Visibility _isAddVisible;
         private long _exclusionPlanID;
+        private short _exclusionPlanNameID;
         private bool _isChecked;
         private Visibility _isAuthorisationBoxVisible;
         private Visibility _confirmationPopupVisibility;
@@ -29,7 +29,7 @@ namespace HALo.SideCar.Client.ViewModel
         public ViewExclusionPopUpVM()
         {
             this.ConfirmationPopupVisibility = Visibility.Collapsed;
-            ClientManager manager = new Manager.ClientManager();
+            ClientManager manager = new ATI.Loyalty.Lite.Client.Manager.ClientManager();
             IsAuthorisationBoxVisible = Visibility.Collapsed;
             ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().Trim() == "SC_ADDCONFIGUREDEXCLUSIONPLAYER");
 
@@ -37,26 +37,26 @@ namespace HALo.SideCar.Client.ViewModel
                 IsAddVisible = Visibility.Visible;
             else
                 IsAddVisible = Visibility.Collapsed;
-                                  
+
             function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().Trim() == "SC_REMOVECONFIGUREDEXCLUSIONPLAYER");
             List<ExclusionPlan> lstPlans = manager.GetPatronExclusions(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), DateTimeOffset.Now, ClientManager.adGroups, true, false);
             if (ClientManager.IsReadOnlyExclusion || function == null)
             {
-                lstPlans.ForEach(x => 
-                                {
-                                    x.IsRemovable = false;
-                                    x.IsViewButtonVisible = ClientManager.IsReadOnlyExclusion;
-                                });
+                lstPlans.ForEach(x =>
+                {
+                    x.IsRemovable = false;
+                    x.IsViewButtonVisible = ClientManager.IsReadOnlyExclusion;
+                });
             }
 
             function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().Trim() == "SC_EXCLUSIONMODIFYDATES");
             if (!ClientManager.IsReadOnlyExclusion)
             {
                 lstPlans.ForEach(x =>
-                                {
-                                    x.IsEditButtonVisible = (function != null ? true : false);
-                                    x.IsViewButtonVisible = false;
-                                });
+                {
+                    x.IsEditButtonVisible = (function != null ? true : false);
+                    x.IsViewButtonVisible = false;
+                });
             }
             ExclusionPlans = new ObservableCollection<ExclusionPlan>(lstPlans);
 
@@ -71,7 +71,7 @@ namespace HALo.SideCar.Client.ViewModel
             {
                 var plan = param as ExclusionPlan;
                 ClientManager.ExclusionID = plan.ExclusionPlanId.GetValueOrDefault();
-                ClientManager.ExclusionPlanNameID = plan.ExclusionPlanNameId;
+                ClientManager.ExclusionPlanNameID = plan.ExclusionPlanNameId ?? 0;
                 ClientManager.IsEditExclusion = false;
                 UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.ManageAddPlayerExclusions);
             }
@@ -82,7 +82,8 @@ namespace HALo.SideCar.Client.ViewModel
             {
                 var plan = param as ExclusionPlan;
                 ExclusionPlanID = plan.ExclusionPlanId.GetValueOrDefault();
-                ClientManager.ConfirmUpdateMessage = $"remove '{plan.ExclusionPlanName}' exclusion plan?{Environment.NewLine}Note: All exclusion plans of '{plan.ExclusionPlanName}' type will be removed";
+                ExclusionPlanNameID = plan.ExclusionPlanNameId.GetValueOrDefault();
+                ClientManager.ConfirmUpdateMessage = $"remove exclusion plan";
                 this.ConfirmationPopupVisibility = Visibility.Visible;
             }
         }
@@ -92,6 +93,7 @@ namespace HALo.SideCar.Client.ViewModel
             {
                 var plan = param as ExclusionPlan;
                 ClientManager.ExclusionID = plan.ExclusionPlanId.GetValueOrDefault();
+                ClientManager.ExclusionPlanNameID = plan.ExclusionPlanNameId ?? 0;
                 ClientManager.IsEditExclusion = true;
                 UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.ManageAddPlayerExclusions);
             }
@@ -158,7 +160,20 @@ namespace HALo.SideCar.Client.ViewModel
             }
             set
             {
-                 this.SetProperty<long>(ref this._exclusionPlanID, value);
+                this.SetProperty<long>(ref this._exclusionPlanID, value);
+            }
+        }
+
+        public short ExclusionPlanNameID
+        {
+            get
+            {
+                return
+                    _exclusionPlanNameID;
+            }
+            set
+            {
+                this.SetProperty<short>(ref this._exclusionPlanNameID, value);
             }
         }
 
@@ -170,7 +185,7 @@ namespace HALo.SideCar.Client.ViewModel
             }
             set
             {
-               this.SetProperty<bool>(ref this._isChecked, value);
+                this.SetProperty<bool>(ref this._isChecked, value);
             }
         }
         public Visibility IsAddVisible
@@ -181,7 +196,7 @@ namespace HALo.SideCar.Client.ViewModel
             }
             set
             {
-               this.SetProperty<Visibility>(ref this._isAddVisible, value);
+                this.SetProperty<Visibility>(ref this._isAddVisible, value);
             }
         }
         public ObservableCollection<ExclusionPlan> ExclusionPlans
@@ -192,7 +207,7 @@ namespace HALo.SideCar.Client.ViewModel
             }
             set
             {
-               this.SetProperty<ObservableCollection<ExclusionPlan>>(ref this._exclusionPlans, value);
+                this.SetProperty<ObservableCollection<ExclusionPlan>>(ref this._exclusionPlans, value);
             }
         }
         public RelayCommand AddCommand

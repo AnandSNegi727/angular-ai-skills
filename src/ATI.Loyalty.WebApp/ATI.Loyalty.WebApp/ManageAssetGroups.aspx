@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Asset Groups" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageAssetGroups.aspx.cs" Inherits="HA.HALo.WebApp.ManageAssetGroups" %>
+﻿<%@ Page Title="Asset Groups" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageAssetGroups.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageAssetGroups" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>

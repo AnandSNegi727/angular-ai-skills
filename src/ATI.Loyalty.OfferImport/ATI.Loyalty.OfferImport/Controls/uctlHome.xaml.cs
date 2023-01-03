@@ -1,15 +1,15 @@
 using System.Threading;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
 using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Resources;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHome.xaml - Step 1
@@ -25,7 +25,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UctlHome", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("UctlHome", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -56,7 +56,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonNext_Click", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonNext_Click", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -76,7 +76,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("rdNewBulk_Click", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("rdNewBulk_Click", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -100,7 +100,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("rdPreBulk_Click", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("rdPreBulk_Click", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -120,7 +120,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("BindDropDown", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("BindDropDown", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -146,7 +146,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("CboBatchId_OnSelectionChanged", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("CboBatchId_OnSelectionChanged", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -166,7 +166,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ToggleBulkInfromationVisibility", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("ToggleBulkInfromationVisibility", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -178,7 +178,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UpdateRunId", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("UpdateRunId", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -195,7 +195,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Reset", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("Reset", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
 
@@ -207,7 +207,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("CollapseParent", "OfferUploadUtility.UctlHome", ex.Message);
+                ErrorLoggerDal.ErrorLog("CollapseParent", "ATI.Loyalty.OfferImport.UctlHome", ex.Message);
             }
         }
     }

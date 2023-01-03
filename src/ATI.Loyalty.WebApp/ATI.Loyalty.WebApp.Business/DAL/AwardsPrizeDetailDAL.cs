@@ -9,9 +9,9 @@ using System.Linq;
 using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
@@ -78,7 +78,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsPrizeDetailDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -279,7 +280,8 @@ namespace BUSINESS.DAL
         public DataSet GetPrizeTypeInfo(long? prizeTypeId = null, string prizeTypeName = null, bool? isActive = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(AWA_USP_UC_X_PrizeType_GetAll);
@@ -307,7 +309,8 @@ namespace BUSINESS.DAL
             string fulfillmentTypeName = null, bool? isActive = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(AWA_usp_UC_X_PrizeFulfillmentType_GetAll);
@@ -608,7 +611,7 @@ namespace BUSINESS.DAL
 
         public void InsertPrizeDetailsInBulk(DataTable lstPrizeDetails)
         {                      
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try

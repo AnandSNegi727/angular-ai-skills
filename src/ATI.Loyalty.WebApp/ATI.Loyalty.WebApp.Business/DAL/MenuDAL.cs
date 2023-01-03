@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class MenuDAL
     {
@@ -14,7 +14,8 @@ namespace HA.HALo.WebApp.Business
         {
             List<MenuDetailsInfo> lstObjMenuDetailsInfo = new List<MenuDetailsInfo>();
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccessMenu_List");
@@ -42,7 +43,8 @@ namespace HA.HALo.WebApp.Business
         public static List<MenuDetailsInfo> GetMenuDetail()
         {
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             List<MenuDetailsInfo> lstObjMenuInfo = new List<MenuDetailsInfo>();
             try
             {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using BUSINESS.DAL.Interface;
@@ -14,8 +14,6 @@ namespace BUSINESS.Manager
     public class EnrollmentConfigurationManager
     {
         private readonly IEnrollmentConfigurationDAL _enrollmentConfigurationDAL = null;
-
-        DataSet dsEnrollmentConfiguration = new DataSet();
 
         #region Constructor
         /// <summary>
@@ -40,15 +38,13 @@ namespace BUSINESS.Manager
 
         public DataSet GetAllActiveProperties()
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetAllActiveProperties();
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetAllActiveProperties();
+		}
 
         public DataSet GetAccountTypeMaster(long? AccountTypeMasterID)
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetAccountTypeMaster(AccountTypeMasterID);
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetAccountTypeMaster(AccountTypeMasterID);
+		}
 
         public List<EnrollmentTypeField> GetEnrollmentTypeField(long? EnrollmentTypeFieldID)
         {
@@ -58,9 +54,8 @@ namespace BUSINESS.Manager
 
         public DataSet GetEnrollmentType(long? EnrollmentTypeID, string EnrollmentName, bool? IsActive, long? PropertyID)
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetEnrollmentType(EnrollmentTypeID, EnrollmentName, IsActive, PropertyID);
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetEnrollmentType(EnrollmentTypeID, EnrollmentName, IsActive, PropertyID);
+		}
 
         public EnrollmentTypeCriteria GetEnrollmentTypeCriteria(long? AccountTypeID)
         {
@@ -68,14 +63,14 @@ namespace BUSINESS.Manager
             return enrollmentTypeCriteria = EnrollmentConfigurationDAL.GetEnrollmentTypeCriteria(AccountTypeID);
         }
 
-        public long InsertAccountType(AccountType EnrollmentType)
+        public long InsertAccountType(AccountType EnrollmentType, List<long> PropertyIds, long MenuID)
         {
-            return EnrollmentConfigurationDAL.InsertAccountType(EnrollmentType);
+            return EnrollmentConfigurationDAL.InsertAccountType(EnrollmentType, PropertyIds, MenuID);
         }
 
-        public long UpdateAccountType(AccountType EnrollmentType)
+        public long UpdateAccountType(AccountType EnrollmentType, List<long> PropertyIds, long MenuID)
         {
-            return EnrollmentConfigurationDAL.UpdateAccountType(EnrollmentType);
+            return EnrollmentConfigurationDAL.UpdateAccountType(EnrollmentType, PropertyIds, MenuID);
         }
 
         public bool InsertEnrollmentTypeCriteria(EnrollmentTypeCriteria EnrollmentTypeCriteria)
@@ -126,15 +121,13 @@ namespace BUSINESS.Manager
 
         public DataSet GetAddressType()
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetAddressType();
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetAddressType();
+		}
 
         public DataSet GetCountryCode()
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetCountryCode();
-            return dsEnrollmentConfiguration;
-        }
+            return EnrollmentConfigurationDAL.GetCountryCode();
+		}
 
         public long InsertOtherCriteria(OtherCriteria otherCriteria)
         {
@@ -155,9 +148,8 @@ namespace BUSINESS.Manager
         #region Identification Criteria
         public DataSet GetIdentificationType(string filterValue)
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetIdentificationType(filterValue);
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetIdentificationType(filterValue);
+		}
 
         public List<IdentificationTypeField> GetIdentificationFields(long IdentificationMasterID)
         {

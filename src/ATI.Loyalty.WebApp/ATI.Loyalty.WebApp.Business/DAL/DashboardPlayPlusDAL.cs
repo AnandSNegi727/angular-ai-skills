@@ -7,7 +7,7 @@ using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class DashboardPlayPlusDAL
     {
@@ -17,7 +17,8 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[PPC].[PP_X_Transaction_GetByPlayerID]");
                 db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -38,7 +39,8 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[HPY].[PP_PL_PayPlus_GetByPlayerID]");
                 db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -50,25 +52,6 @@ namespace HA.HALo.WebApp.Business
 
             return ds;
 
-        }
-
-        public static int CheckPlayPlusFlag(long PlayerID)
-        {
-            int res = 0;
-            try
-            {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("[HPY].[PP_PL_PayPlusFlag_GetByPlayerID]");
-                db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
-                res = Convert.ToInt32(db.ExecuteScalar(dbCommand));
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetPlayPlusDetail", "DashboardPlayPlusDAL", ex.Message);
-            }
-
-            return res;
         }
     }
 }

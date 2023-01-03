@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Reflection;
 using System.Threading;
 using System.Timers;
-using HA.HALo.Common.Shared;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
+using MassImporter = ATI.Loyalty.MassImporter;
 
-namespace HALo.BulkUpdateUtility.CMSProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.CMSProcessor
 {
     class CMSProcessor
     {
@@ -109,7 +110,7 @@ namespace HALo.BulkUpdateUtility.CMSProcessor
             StopTimer();
             if (_pollTimer == null)
             {
-                var settings = new Properties.Settings();
+                var settings = new MassImporter.Properties.Settings();
                 _pollTimer = new System.Timers.Timer(settings.ProgressPollTimer);
                 _pollTimer.AutoReset = true;
                 _pollTimer.Elapsed += new ElapsedEventHandler(pollTimer_Elapsed);

@@ -280,7 +280,7 @@
     <value>Please enter Password</value>
   </data>
   <data name="PasswordRequired" xml:space="preserve">
-    <value>Please enter passowrd to begin upload process</value>
+    <value>Please enter password to begin upload process</value>
   </data>
   <data name="PlayerUpload" xml:space="preserve">
     <value>Player Upload</value>
@@ -452,5 +452,8 @@
   </data>
   <data name="UserDoesNotHavePermissionsPrivateOffer" xml:space="preserve">
     <value>User does not have permission to upload private offer.</value>
+  </data>
+  <data name="BonusCanNotPrivate" xml:space="preserve">
+    <value>Bonusing type offer can't be private.</value>
   </data>
 </root>

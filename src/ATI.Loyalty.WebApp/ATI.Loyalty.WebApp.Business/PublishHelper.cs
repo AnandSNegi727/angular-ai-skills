@@ -8,16 +8,32 @@ using System;
 using System.Configuration;
 using System.Data;
 using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
+using System.Collections.Generic;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace BUSINESS
 {
     public class PublishHelper
     {
+        private const string PlayerInfo = "PlayerInfo";
         public void PublishMessage(DataSet ds, long? sessionUserId)
         {
             UC_ST_Transaction transactionObject = new UC_ST_Transaction();
-            for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            RestApiHelper restApiAccessLayer = null;
+            if (ds.Tables[0].Rows.Count > 0)
             {
+                restApiAccessLayer = new RestApiHelper(connectionString, LoggingManagerSerilog.Log, sessionUserId ?? 0);
+            }
+            else
+            {
+                return;
+            }
+
+            for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+            {                
                 transactionObject.TransactionID = IdGenerator.Next();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
@@ -32,10 +48,9 @@ namespace BUSINESS
                 transactionObject.PropertyCode = ds.Tables[0].Rows[i]["PropertyCode"].ToString();
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
 
-            }
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-            bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+                restApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+            }            
+            
         }
 
         /// <summary>
@@ -63,26 +78,28 @@ namespace BUSINESS
                 transactionObject.PropertyCode = ds.Tables[0].Rows[i]["PropertyCode"].ToString();
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
 
-                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
-                BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.RewardService, transactionObject.TransactionType);
+                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
+                restApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.RewardService, transactionObject.TransactionType);
             }
 
         }
 
         public (long, bool) PublishMessageForRedeemption(PointInfo redeemRequestMessage, long? sessionUserId, out string message)
         {
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-            return bucketApiAccessLayer.PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
+            return restApiAccessLayer.PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
         }
 
-        public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
+        public void PublishMessageToOutbound(DataSet ds,string universalPlayerId, long? sessionUserId)
         {
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
+            List<string> cacheKeys = new List<string>();
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
+                string routingKey = BusConstant.RoutingKey.OutboundMessage;
                 UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -90,14 +107,65 @@ namespace BUSINESS
                 transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
                 transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
                 transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
-                transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                {
+                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                }
                 transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
-                transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                {
+                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                }
                 transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
-                transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                {
+                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                }
+                if((transactionObject.OutboundTransactionTypeID == TransactionType.PlayerUpdate.ToInteger() || transactionObject.OutboundTransactionTypeID == TransactionType.ForceUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
+                { 
+                    cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
+                    try
+                    {
+                        restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
+                    }
+                    catch(Exception ex)
+                    {
+                        LoggingManager.WriteError(ex.ToString());
+                    }
+
+                    //Modify TransactionXML
+                    string masterPropertyCode = string.Empty;
+                    ConfigurationBLL configBll = new ConfigurationBLL();
+                    List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode("ATIMULTIPROPERTY", transactionObject.PropertyID);
+                    if(propertyConfig != null && propertyConfig.Count > 0)
+                    {
+                        if(!string.IsNullOrEmpty(propertyConfig[0].ConfigValue2))
+                        {
+                            var propertyDetails = configBll.GetPropertyByPropID(Convert.ToInt64(propertyConfig[0].ConfigValue2));
+                            if(propertyDetails != null)
+                            {
+                                masterPropertyCode = propertyDetails.CorpProp;
+                                //Changing the outbound header propertyId to master Property Id
+                                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("<propertyID>"+transactionObject.PropertyID+"</propertyID>", "<propertyID>" + propertyDetails.PropertyID + "</propertyID>");
+                                transactionObject.PropertyID = propertyDetails.PropertyID;
+                            }
+                        }
+                    }
+
+                    string[] transactionXML = transactionObject.TransactionXML.Split('|');
+                    if(transactionXML.Length == 2)
+                    {
+                        ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform transactionXMLTransform = new ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform();
+                        transactionObject.TransactionXML = transactionXML[0] + "|" + transactionXMLTransform.GetTransformedTransactionXML(transactionXML[1], masterPropertyCode);
+
+                    }
+                }
+
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                routingKey= routingKey + ".property" + transactionObject.PropertyID.ToString();
+                restApiAccessLayer.PostPublisherMessage(transactionObject,routingKey , ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
         }
 

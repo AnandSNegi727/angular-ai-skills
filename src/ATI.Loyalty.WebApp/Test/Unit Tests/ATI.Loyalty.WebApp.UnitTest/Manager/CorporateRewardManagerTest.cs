@@ -1,7 +1,7 @@
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
@@ -228,38 +228,6 @@ namespace WebApp.UnitTest.Manager
             {
                 //Act
                 targetToTest.InsertCorporateRewardAdjustment(new CorporateRewardInfo());
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual(SOURCE, ex.Source);
-                Assert.AreEqual(EXCEPTION_NAME, ex.GetType().ToString());
-            }
-        }
-
-        [TestMethod]
-        public void InsertPropertyCorporateRewardMapping_Success()
-        {
-            //Arrange
-            corporateRewardDAL.Setup(x => x.USP_UC_X_PropertyCorporateRewardMapping_Insert(It.IsAny<long>(), It.IsAny<string>())).Returns("1");
-
-            //Act
-            string corporateRewardId = targetToTest.InsertPropertyCorporateRewardMapping(1, string.Empty);
-
-            //Assert
-            Assert.AreEqual("1", corporateRewardId);
-        }
-
-        [TestMethod]
-        public void InsertPropertyCorporateRewardMapping_ThrowsException()
-        {
-            //Arrange
-            corporateRewardDAL.Setup(x => x.USP_UC_X_PropertyCorporateRewardMapping_Insert(It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception { });
-
-            try
-            {
-                //Act
-                targetToTest.InsertPropertyCorporateRewardMapping(1, string.Empty);
             }
             catch (Exception ex)
             {

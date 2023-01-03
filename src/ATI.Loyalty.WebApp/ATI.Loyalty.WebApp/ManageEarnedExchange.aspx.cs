@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using Ati.Buckets.Models.BO.BucketView;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Enums;
 using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Utility;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.CommonHelper;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utils;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageEarnedExchange : System.Web.UI.Page
     {

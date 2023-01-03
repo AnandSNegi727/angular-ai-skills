@@ -6,22 +6,28 @@ using System.Web.UI;
 using System.Web.UI.MobileControls;
 using System.Web.UI.WebControls;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Threading;
 using BUSINESS.SyncPlayer;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.Common.Shared;
 using BUSINESS.DAL;
 using System.Drawing;
 using System.Web;
+using BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using System.Reflection;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Utility;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
-    public partial class DashBoardContactInformation : System.Web.UI.Page
+    public partial class DashBoardContactInformation : BasePage
     {
         #region Private Constants
         /// <summary>
@@ -31,31 +37,19 @@ namespace HA.HALo.WebApp
         /// <summary>
         /// The contact active tab
         /// </summary>
-        private const string CONTACT_ACTIVE_TAB = "ContactActiveTab";
-        /// <summary>
-        /// The playerid
-        /// </summary>
-        private const string PLAYERID = "PlayerId";
+        private const string CONTACT_ACTIVE_TAB = "ContactActiveTab";       
         /// <summary>
         /// Archived
         /// </summary>
-        private const string ARCHIVED = "ARCHIVED";
-        /// <summary>
-        /// The defaultprop
-        /// </summary>
-        private const string DEFAULT_PROP = "DefaultProp";
+        private const string ARCHIVED = "ARCHIVED";      
         /// <summary>
         /// The credit limited
         /// </summary>
-        private const string CREDIT_LIMITED = "IsCreditOrLimited";
-        /// <summary>
-        /// The deceased flag
-        /// </summary>
-        private const string DECEASED_FLAG = "Deceased";
+        private const string CREDIT_LIMITED = "IsCreditOrLimited";        
         /// <summary>
         /// The new flagtypename
         /// </summary>
-        private const string NEW_FLAGTYPENAME = "Deceased/Inactive";
+        private const string NEW_FLAGTYPENAME = "Deceased";
         /// <summary>
         /// The isplayerdeceased
         /// </summary>
@@ -73,6 +67,19 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// 
         private const string NotAllowedAccountStatus = "NotAllowedAccountStatus";
+        private const string CIAddressList = "CIAddressList";
+        private const string CHK_OPT = "chkOpt";
+        private const string Rbd_Preferred = "rdbPreferred";
+        private const string PHONE = "Phone";
+        private const string SOCIAL = "Social";
+        private const string SMS = "SMS";
+        private readonly Dictionary<string, string> ContactInfoControlIDSet = new Dictionary<string, string>
+                                                                                {
+                                                                                  { AppConstants.Email,AppConstants.Lnk_EmailAddress},
+                                                                                  { AppConstants.Telephone,AppConstants.Lnk_Phone},
+                                                                                  { AppConstants.Social,AppConstants.Lnk_Social},
+                                                                                  { AppConstants.SMS,AppConstants.Lnk_SMS}
+                                                                                 };
         #endregion
 
         #region Variables & Objects
@@ -111,23 +118,19 @@ namespace HA.HALo.WebApp
                     _universalPlayerId = Convert.ToString(Session[AppConstants.Str_UniversalPlayerID]);
 
                 hdnEditContactPermission.Value = objGroupPermissionInfo.EDITCONTACTINFORMATION.ToString();
-            hdnEditCMSInfoPermission.Value = objGroupPermissionInfo.EDITCMSCREDITACCOUNT.ToString();
-            hdnIsCredit.Value = Convert.ToString(Session["IsCreditOrLimited"]);
-                Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session["PlayerId"]));
+                hdnEditInfoPermission.Value = objGroupPermissionInfo.EDITCREDITACCOUNT.ToString();
+                hdnIsCredit.Value = Convert.ToString(Session[CREDIT_LIMITED]);
+                Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session[GlobalConstants.PLAYERID]));
                 if (!IsPostBack)
                 {
                     if (_universalPlayerId != string.Empty)
                     {
                         BindPerferedContactInfo();
                         BindPlayerFlags();
-                        btnEdit.Visible = btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                        chkPlayerStatus.Enabled = btnEdit.Enabled = btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                         if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                         {
                             btnAdd.Enabled = false;
-                        }
-                        if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
-                        {
-                            optPhysicalAddress.Enabled = false;
                         }
                         if (Session[CONTACT_ACTIVE_TAB] != null)
                         {
@@ -137,7 +140,16 @@ namespace HA.HALo.WebApp
                             Session.Remove(CONTACT_ACTIVE_TAB);
                         }
                     }
-
+                    var controlID = Convert.ToString(Session[AppConstants.PANELTOSHOW]);
+                    Session[AppConstants.PANELTOSHOW] = string.Empty;
+                    if (!string.IsNullOrEmpty(controlID) && ContactInfoControlIDSet.ContainsKey(controlID))
+                    {
+                        InitializeAndUpdateContactInfoPanels(ContactInfoControlIDSet[controlID]);
+                    }
+                }
+                if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
+                {
+                    ValidateCreditCrLimitedPermissions();
                 }
             }
             else
@@ -146,8 +158,8 @@ namespace HA.HALo.WebApp
                 dvError.Visible = true;
                 dvError.InnerText = CONTACT_PERMISSION_MSG;
             }
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
 
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
         }
 
         /// <summary>
@@ -155,7 +167,7 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void BindPlayerFlags()
         {
-            Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+            Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             string filter = "FlagTypeName = 'Deceased' OR FlagTypeName= 'Do Not Contact'";
             DataSet dsStatus = objPlayerStatusFlagsDAL.GetPlayerStatusFlagsList(playerId);
             dsStatus.Tables[0].DefaultView.RowFilter = filter;
@@ -167,13 +179,13 @@ namespace HA.HALo.WebApp
 
             for (int i = 0; i < dtStatus.Rows.Count; i++)
             {
-                bool isActive = Convert.ToBoolean(dtStatus.Rows[i]["Active"]);
+                bool isActive = Convert.ToBoolean(dtStatus.Rows[i][GlobalConstants.ACTIVE]);
                 chkPlayerStatus.Items[i].Selected = isActive;
 
-                if (chkPlayerStatus.Items[i].Text == DECEASED_FLAG)
+                if (chkPlayerStatus.Items[i].Text.Equals(NEW_FLAGTYPENAME, StringComparison.InvariantCultureIgnoreCase))
                 {
                     chkPlayerStatus.Items[i].Text = NEW_FLAGTYPENAME;
-                    Session["Deceased"] = isActive;
+                    Session[NEW_FLAGTYPENAME] = isActive;
                 }
             }
         }
@@ -184,23 +196,23 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                Session["CIAddressList"] = null;
-                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                Session[CIAddressList] = null;
+                Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
                 if (listPlayerAdd != null)
                 {
-                    Session["CIAddressList"] = listPlayerAdd;
+                    Session[CIAddressList] = listPlayerAdd;
                     wdgPhysicalAddress.ClearDataSource();
                     wdgPhysicalAddress.DataSource = listPlayerAdd;
                     wdgPhysicalAddress.DataBind();
 
                     foreach (GridRecord rec in wdgPhysicalAddress.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                         {
-                            var chkOptIn = (CheckBox)rec.Items[7].FindControl("chkOpt");
+                            var chkOptIn = (CheckBox)rec.Items[7].FindControl(CHK_OPT);
                             chkOptIn.Enabled = false;
-                            var chkPreferred = (RadioButton)rec.Items[8].FindControl("rdbPreferred");
+                            var chkPreferred = (RadioButton)rec.Items[8].FindControl(Rbd_Preferred);
                             chkPreferred.Enabled = false;
                             var chkBad = (CheckBox)rec.Items[9].FindControl("chkBad");
                             chkBad.Enabled = false;
@@ -221,7 +233,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -236,12 +248,23 @@ namespace HA.HALo.WebApp
                     Session["CIEmailList"] = listPlayerEmail;
                     WdgEmailAddress.ClearDataSource();
                     WdgEmailAddress.DataSource = listPlayerEmail;
-                    WdgEmailAddress.DataBind();
+                    WdgEmailAddress.DataBind(); 
+                    
+                    foreach (GridRecord rec in WdgEmailAddress.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -257,11 +280,22 @@ namespace HA.HALo.WebApp
                     wdgPhone.ClearDataSource();
                     wdgPhone.DataSource = listPlayerPhone;
                     wdgPhone.DataBind();
+
+                    foreach (GridRecord rec in wdgPhone.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -278,11 +312,21 @@ namespace HA.HALo.WebApp
                     wdgSocial.ClearDataSource();
                     wdgSocial.DataSource = listPlayerSocial;
                     wdgSocial.DataBind();
+                    foreach (GridRecord rec in wdgSocial.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -291,7 +335,7 @@ namespace HA.HALo.WebApp
             try
             {
                 Session["CISmsList"] = null;
-                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 List<ContactSMS> listPlayerSms = UpdateContactInformationDAL.getPlayerSMS(playerId, null);
                 if (listPlayerSms != null)
                 {
@@ -299,11 +343,21 @@ namespace HA.HALo.WebApp
                     wdgSMS.ClearDataSource();
                     wdgSMS.DataSource = listPlayerSms;
                     wdgSMS.DataBind();
+                    foreach (GridRecord rec in wdgSMS.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -311,7 +365,7 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                Int64 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
                 List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
                 List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
                 List<PlayerPhone> listPlayerPhone = UpdateContactInformationDAL.getPlayerPhone(_universalPlayerId);
@@ -397,7 +451,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "BindPerferedontactInfo", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -407,8 +461,6 @@ namespace HA.HALo.WebApp
 
         protected void btnCommon_Click(object sender, EventArgs e)
         {
-            btnDelete.Visible = false;
-            lblMessage.Text = String.Empty;
             string buttonId = string.Empty;
             if (sender != null && sender is Button)
             {
@@ -420,6 +472,13 @@ namespace HA.HALo.WebApp
                 var ctrl = (LinkButton)sender;
                 buttonId = ctrl.ID;
             }
+            InitializeAndUpdateContactInfoPanels(buttonId);
+        }
+
+        private void InitializeAndUpdateContactInfoPanels(string buttonId)
+        {
+            btnDelete.Visible = false;
+            lblMessage.Text = String.Empty;
             btnEmailAddress.CssClass =
                 btnPhone.CssClass = btnSocial.CssClass = btnSMS.CssClass = btnPhysicalAddress.CssClass = "btn btn-sm btn-block btn-outline-info";
             switch (buttonId)
@@ -433,25 +492,13 @@ namespace HA.HALo.WebApp
                     btnPhysicalAddress.AddCssClass("btn-info");
                     btnPhysicalAddress.RemoveCssClass("btn-outline-info");
                     Session["ContactActiveTab"] = "lnkPhysicalAddress";
-                    if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
-                    {
-                        btnSave.Enabled = false;
-                        btnEdit.Enabled = false;
-                        btnAdd.Enabled = false;
-                        lblCrLtMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
-
-                        if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                            lblCrLtMsg.Text = "Credit Account. Update allowed with Permission only";
-                        else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                            lblCrLtMsg.Text = "Limited Account. Update allowed with Permission only";
-                        else
-                            lblCrLtMsg.Text = string.Empty;
-                    }
+                    ValidateCreditCrLimitedPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
                     }
                     btnEdit.Enabled = false;
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
                     break;
                 case "lnkEmailAddress":
                 case "btnEmailAddress":
@@ -465,6 +512,7 @@ namespace HA.HALo.WebApp
                     BindEmailAddress();
                     btnEmailAddress.AddCssClass("btn-info");
                     btnEmailAddress.RemoveCssClass("btn-outline-info");
+                    ValidateCreditCrLimitedPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
@@ -485,7 +533,7 @@ namespace HA.HALo.WebApp
                     BindPhone();
                     btnPhone.AddCssClass("btn-info");
                     btnPhone.RemoveCssClass("btn-outline-info");
-
+                    ValidateCreditCrLimitedPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
@@ -506,11 +554,13 @@ namespace HA.HALo.WebApp
                     BindSocial();
                     btnSocial.AddCssClass("btn-info");
                     btnSocial.RemoveCssClass("btn-outline-info");
-
+                    ValidateCreditCrLimitedPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
                     }
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
                     Session["ContactActiveTab"] = "lnkSocial";
                     break;
                 case "lnkSMS":
@@ -525,13 +575,43 @@ namespace HA.HALo.WebApp
                     BindSms();
                     btnSMS.AddCssClass("btn-info");
                     btnSMS.RemoveCssClass("btn-outline-info");
-
+                    ValidateCreditCrLimitedPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
                     }
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
                     Session["ContactActiveTab"] = "lnkSMS";
                     break;
+            }
+        }
+
+        private void ValidateCreditCrLimitedPermissions()
+        {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+            {
+                btnSave.Enabled = false;
+                btnEdit.Enabled = false;
+                btnAdd.Enabled = false;
+                btnCancel.Enabled = false;
+
+                optPhysicalAddress.Enabled = false;
+                optEmailAddress.Enabled = false;
+                optPhone.Enabled = false;
+                optSocial.Enabled = false;
+                optSMS.Enabled = false;
+
+                chkPlayerStatus.Enabled = false;
+
+                lblCrLtMsg.Visible = Convert.ToBoolean(Session[CREDIT_LIMITED]);
+
+                if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
+                    lblCrLtMsg.Text = Resource.CrLtPermissionDeniedErrMsg;
+                else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
+                    lblCrLtMsg.Text = Resource.CrLtPermissionDeniedErrMsg;
+                else
+                    lblCrLtMsg.Text = string.Empty;
             }
         }
 
@@ -587,25 +667,49 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnSave_OnClick(object sender, EventArgs e)
         {
+            SaveContactInformationGrid();
+        }
+
+        private void SaveContactInformationGrid()
+        {
             try
             {
+                var playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
+                var addressesList = UpdateContactInformationDAL.GetPlayerAddress(playerID);
+                var telephonesList = UpdateContactInformationDAL.getPlayerPhone(_universalPlayerId);
+                var emailsList = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
+                var socialsList = UpdateContactInformationDAL.getPlayerSocial(playerID, null);
+                var smsList = UpdateContactInformationDAL.getPlayerSMS(playerID, null);
+
                 #region Update Player Flags
+                PublishHelper publishHelper = new PublishHelper();
+                long loginUserId;
+                var loginId = Convert.ToString(HttpContext.Current.Session[GlobalConstants.LOGIN_USER_ID]);
+                long.TryParse(loginId, out loginUserId);
                 bool isPlayerDeceased = Convert.ToBoolean(Session[ISPLAYERDECEASED]);
                 foreach (ListItem li in chkPlayerStatus.Items)
                 {
+                    DataSet ds = null;
                     objPlayerStatusFlags.FlagTypeID = Convert.ToInt64(li.Value);
                     objPlayerStatusFlags.Active = li.Selected;
-                    objPlayerStatusFlags.PlayerId = Convert.ToInt64(Session[PLAYERID].ToString());
+                    objPlayerStatusFlags.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
                     objPlayerStatusFlags.CreatedBy = _objSessionInfo.LoginName;
                     objPlayerStatusFlags.userId = _objSessionInfo.LoginName;
                     objPlayerStatusFlags.authorizerID = _objSessionInfo.LoginName;
-                    objPlayerStatusFlags.sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
+                    objPlayerStatusFlags.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     objPlayerStatusFlagsDAL.UpdatePlayerStatusFlags(objPlayerStatusFlags);
                     if (li.Text == NEW_FLAGTYPENAME && li.Selected && !isPlayerDeceased)
-                        objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), true, _objSessionInfo.LoginName);
-                    else if(li.Text == NEW_FLAGTYPENAME && !li.Selected && isPlayerDeceased)
-                        objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), false, _objSessionInfo.LoginName);
-
+                    {
+                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), true, _objSessionInfo.LoginName);
+                    }
+                    else if (li.Text == NEW_FLAGTYPENAME && !li.Selected && isPlayerDeceased)
+                    {
+                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), false, _objSessionInfo.LoginName);
+                    }
+                    if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                    {
+                        publishHelper.PublishMessageToOutbound(ds, Session[GlobalConstants.UniversalPlayerId_Str].ToString(), loginUserId);
+                    }
                 }
                 SetMessage(Resource.Contact_Updated, true);
                 #endregion
@@ -613,38 +717,60 @@ namespace HA.HALo.WebApp
                 #region Update Player Address Flags
                 if (pnlPhysical.Visible)
                 {
+                    var objPlayerAddressList = new List<PlayerAddress>();
                     foreach (GridRecord rec in wdgPhysicalAddress.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[7].FindControl("chkOpt");
+                        var chkOpt = (CheckBox)rec.Items[7].FindControl(CHK_OPT);
                         var chkBad = (CheckBox)rec.Items[9].FindControl("chkBad");
-                        var rdbPreferred = (RadioButton)rec.Items[8].FindControl("rdbPreferred"); //
+                        var rdbPreferred = (RadioButton)rec.Items[8].FindControl(Rbd_Preferred); //
                         var isTemp = (HiddenField)rec.Items[8].FindControl("hdnIsTempAddress");
-                        var objPlayerAddress = new PlayerAddress
+                        var ID = Convert.ToInt64(value);
+                        var objPlayeraddress = addressesList.FirstOrDefault(x => x.ID == ID);
+
+                        if (objPlayeraddress != null)
                         {
-                            ID = Convert.ToInt64(value),
-                            Preferred = rdbPreferred.Checked,
-                            UpdatedBy = _objSessionInfo.LoginName,
-                            UpdatedDate = DateTime.Now,
-                            Bad = chkBad.Checked,
-                            Active = true,
-                            OptIn = chkOpt.Checked,
-                            GlobalPrefrence = null,
-                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
-                            IsTempAddress = Convert.ToBoolean(isTemp.Value),
-                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
-                            userId = _objSessionInfo.LoginName,
-                            authorizerID = null
-                        };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
-                        {
-                            SetMessage(Resource.Optin_Required, false);
-                            return;
+                            objPlayeraddress.Preferred = rdbPreferred.Checked;
+                            objPlayeraddress.UpdatedBy = _objSessionInfo.LoginName;
+                            objPlayeraddress.UpdatedDate = DateTime.Now;
+                            objPlayeraddress.Active = true;
+                            objPlayeraddress.Bad = chkBad.Checked;
+                            objPlayeraddress.OptIn = chkOpt.Checked;
+                            objPlayeraddress.GlobalPrefrence = null;
+                            objPlayeraddress.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                            objPlayeraddress.IsTempAddress = Convert.ToBoolean(isTemp.Value);
+                            objPlayeraddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                            objPlayeraddress.userId = _objSessionInfo.LoginName;
+                            objPlayeraddress.authorizerID = null;
+                            objPlayerAddressList.Add(objPlayeraddress);
                         }
-                        else
+                    }
+
+                    Func<PlayerAddress, bool> validatePreferred = objPlayerAddress =>
+                    {
+                        var res = false;
+
+                        if (objPlayerAddress.Bad && (objPlayerAddress.Preferred.GetValueOrDefault(false) || objPlayerAddress.OptIn))
+                        {
+                            SetMessage(Resource.BAD_STATUS_CANNOT_BE_SELECTED, false);
+                            res = true;
+                        }
+                        return res;
+                    };
+                    if (objPlayerAddressList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objPlayerAddressList.ForEach(objPlayerAddress =>
                         {
                             UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
-                        }
+                            if (objPlayerAddress.Bad)
+                            {
+                                ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(objPlayerAddress.ID, GlobalConstants.ADDRESS, (List<PlayerAddress>)Session[CIAddressList]);
+                            }
+                        });
                     }
 
                     BindPhysicalAddress();
@@ -655,35 +781,50 @@ namespace HA.HALo.WebApp
 
                 if (pnlEmailAddress.Visible)
                 {
+                    var objPlayerEmailList = new List<PlayerEmail>();
+
                     foreach (GridRecord rec in WdgEmailAddress.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+                        var ID = Convert.ToInt64(value);
+                        var objPlayerEmail = emailsList.FirstOrDefault(x => x.ID == ID);
+                        if (objPlayerEmail != null)
+                        {
+                            objPlayerEmail.Preferred = rdbPreferred.Checked;
+                            objPlayerEmail.UpdatedBy = _objSessionInfo.LoginName;
+                            objPlayerEmail.UpdatedDate = DateTime.Now;
+                            objPlayerEmail.Active = true;
+                            objPlayerEmail.OptIn = chkOpt.Checked;
+                            objPlayerEmail.GlobalPrefrence = null;
+                            objPlayerEmail.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                            objPlayerEmail.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                            objPlayerEmail.userId = _objSessionInfo.LoginName;
+                            objPlayerEmail.authorizerID = null;
+                            objPlayerEmailList.Add(objPlayerEmail);
+                        }
+                    }
 
-                        var objPlayerEmail = new PlayerEmail
+                    Func<PlayerEmail, bool> validatePreferred = objPlayerEmail =>
+                    {
+                        var res = false;
+
+                        if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn))
                         {
-                            ID = Convert.ToInt64(value),
-                            Preferred = rdbPreferred.Checked,
-                            UpdatedBy = _objSessionInfo.LoginName,
-                            UpdatedDate = DateTime.Now,
-                            Active = true,
-                            OptIn = chkOpt.Checked,
-                            GlobalPrefrence = null,
-                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
-                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
-                            userId = _objSessionInfo.LoginName,
-                            authorizerID = null
-                        };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
-                        {
-                            SetMessage(Resource.Optin_Required, false);                            
-                            return;
+                            var email = emailsList.FirstOrDefault(em => em.ID == objPlayerEmail.ID);
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {email.ContactStatusDesc} status", false);
+                            res = true;
                         }
-                        else
-                        {
-                            UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
-                        }
+                        return res;
+                    };
+                    if (objPlayerEmailList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objPlayerEmailList.ForEach(objPlayerEmail => UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail));
                     }
 
                     BindEmailAddress();
@@ -695,35 +836,52 @@ namespace HA.HALo.WebApp
 
                 if (pnlPhone.Visible)
                 {
+                    var objPlayerPhoneList = new List<PlayerPhone>();
+
                     foreach (GridRecord rec in wdgPhone.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+                        var ID = Convert.ToInt64(value);
+                        var objPlayerPhone = telephonesList.FirstOrDefault(x => x.ID == ID);
 
-                        var objPlayerPhone = new PlayerPhone
+                        if (objPlayerPhone != null)
                         {
-                            ID = Convert.ToInt64(value),
-                            Preferred = rdbPreferred.Checked,
-                            UpdatedBy = _objSessionInfo.LoginName,
-                            UpdatedDate = DateTime.Now,
-                            OptIn = chkOpt.Checked,
-                            Active = true,
-                            GlobalPrefrence = null,
-                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
-                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
-                            userId = _objSessionInfo.LoginName,
-                            authorizerID = null
-                        };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
-                        {
-                            SetMessage(Resource.Optin_Required, false);                            
-                            return;
+                            objPlayerPhone.Preferred = rdbPreferred.Checked;
+                            objPlayerPhone.UpdatedBy = _objSessionInfo.LoginName;
+                            objPlayerPhone.UpdatedDate = DateTime.Now;
+                            objPlayerPhone.OptIn = chkOpt.Checked;
+                            objPlayerPhone.Active = true;
+                            objPlayerPhone.GlobalPrefrence = null;
+                            objPlayerPhone.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                            objPlayerPhone.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                            objPlayerPhone.userId = _objSessionInfo.LoginName;
+                            objPlayerPhone.authorizerID = null;
+                            objPlayerPhoneList.Add(objPlayerPhone);
                         }
-                        else
+                    }
+
+                    Func<PlayerPhone, bool> validatePreferred = objPlayerPhone =>
+                    {
+                        var res = false;
+
+                        if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn))
                         {
-                            UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
+                            var phone = telephonesList.FirstOrDefault(ph => ph.ID == objPlayerPhone.ID);
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {phone.ContactStatusDesc} status", false);
+                            res = true;
                         }
+                        return res;
+                    };
+
+                    if (objPlayerPhoneList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objPlayerPhoneList.ForEach(objPlayerPhone => UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone));
                     }
 
                     BindPhone();
@@ -735,31 +893,48 @@ namespace HA.HALo.WebApp
 
                 if (pnlSocial.Visible)
                 {
+                    var objContactSocialList = new List<ContactSocial>();
                     foreach (GridRecord rec in wdgSocial.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
-                        var objContactSocial = new ContactSocial
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+                        var PlayerSocialID = Convert.ToInt64(value);
+                        var objContactSocial = socialsList.FirstOrDefault(x => x.PlayerSocialID == PlayerSocialID);
+
+                        if (objContactSocial != null)
                         {
-                            PlayerSocialID = Convert.ToInt64(value),
-                            Preferred = rdbPreferred.Checked,
-                            UpdatedBy = _objSessionInfo.LoginName,
-                            UpdatedDate = DateTime.Now,
-                            Status = true,
-                            OptIn = chkOpt.Checked,
-                            GlobalPreferences = null,
-                            PlayerID = Convert.ToInt64(Session[PLAYERID].ToString()),
-                        };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
-                        {
-                            SetMessage(Resource.Optin_Required, false);                            
-                            return;
+                            objContactSocial.Preferred = rdbPreferred.Checked;
+                            objContactSocial.UpdatedBy = _objSessionInfo.LoginName;
+                            objContactSocial.UpdatedDate = DateTime.Now;
+                            objContactSocial.Status = true;
+                            objContactSocial.OptIn = chkOpt.Checked;
+                            objContactSocial.GlobalPreferences = null;
+                            objContactSocial.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                            objContactSocialList.Add(objContactSocial);
                         }
-                        else
+                    }
+
+                    Func<ContactSocial, bool> validatePreferred = objContactSocial =>
+                    {
+                        var res = false;
+
+                        if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn))
                         {
-                            UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
+                            var social = socialsList.FirstOrDefault(sc => sc.PlayerSocialID == objContactSocial.PlayerSocialID);
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {social.ContactStatusDesc} status", false);
+                            res = true;
                         }
+                        return res;
+                    };
+
+                    if (objContactSocialList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objContactSocialList.ForEach(objContactSocial => UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial));
                     }
                     BindSocial();
                 }
@@ -770,42 +945,59 @@ namespace HA.HALo.WebApp
 
                 if (pnlSMS.Visible)
                 {
+                    var objContactSMSList = new List<ContactSMS>();
                     foreach (GridRecord rec in wdgSMS.Rows)
                     {
                         object value = rec.DataKey[0];
-                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
-                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
-                        var objContactSMS = new ContactSMS
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl(CHK_OPT);
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl(Rbd_Preferred);
+
+                        var PlayerSMSID = Convert.ToInt64(value);
+                        var objContactSMS = smsList.FirstOrDefault(x => x.PlayerSMSID == PlayerSMSID);
+                        if (objContactSMS != null)
                         {
-                            PlayerSMSID = Convert.ToInt64(value),
-                            Preferred = rdbPreferred.Checked,
-                            UpdatedBy = _objSessionInfo.LoginName,
-                            UpdatedDate = DateTime.Now,
-                            OptIn = chkOpt.Checked,
-                            Status = true,
-                            GlobalPreferences = null,
-                            PlayerID = Convert.ToInt64(Session[PLAYERID].ToString())
-                        };
-                        if (rdbPreferred.Checked && !chkOpt.Checked)
-                        {
-                            SetMessage(Resource.Optin_Required, false);                            
-                            return;
+                            objContactSMS.Preferred = rdbPreferred.Checked;
+                            objContactSMS.UpdatedBy = _objSessionInfo.LoginName;
+                            objContactSMS.UpdatedDate = DateTime.Now;
+                            objContactSMS.OptIn = chkOpt.Checked;
+                            objContactSMS.Status = true;
+                            objContactSMS.GlobalPreferences = null;
+                            objContactSMS.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                            objContactSMSList.Add(objContactSMS);
                         }
-                        else
+                    }
+
+                    Func<ContactSMS, bool> validatePreferred = objContactSMS =>
+                    {
+                        var res = false;
+
+                        if (objContactSMS.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSMS.Preferred.GetValueOrDefault(false) || objContactSMS.OptIn))
                         {
-                            UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSMS);
+                            var sms = smsList.FirstOrDefault(sc => sc.PlayerSMSID == objContactSMS.PlayerSMSID);
+                            SetMessage($"Cannot be selected as preferred/Opt-In for {sms.ContactStatusDesc} status", false);
+                            res = true;
                         }
+                        return res;
+                    };
+
+                    if (objContactSMSList.Any(validatePreferred))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        objContactSMSList.ForEach(objContactSMS => UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSMS));
                     }
                     BindSms();
                 }
                 #endregion
 
-                SyncPlayerAfterUpdate(Convert.ToInt64(Session[PLAYERID].ToString()), _universalPlayerId);
-                
+                SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
+
                 BindPerferedContactInfo();
                 BindPlayerFlags();
 
-                if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                 {
                     optPhysicalAddress.Enabled = false;
                 }
@@ -819,7 +1011,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnSave_OnClick", GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -840,14 +1032,14 @@ namespace HA.HALo.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("SyncPlayer", "UpdateContactInformation_PopUP", ex.Message);
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                     }
                 }
                 ).Start();
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ForceUpdate", "EnrollNewPlayer", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -856,7 +1048,7 @@ namespace HA.HALo.WebApp
             BindPerferedContactInfo();
             BindPlayerFlags();
             pnlTabSection.Visible = false;
-            if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
             {
                 optPhysicalAddress.Enabled = false;
             }
@@ -870,7 +1062,7 @@ namespace HA.HALo.WebApp
             bool isDeceased = false;
             foreach (ListItem li in chkPlayerStatus.Items)
             {
-                if (li.Text.ToUpper().Contains("DECEASED") && li.Selected)
+                if (li.Text.ToUpper().Contains(NEW_FLAGTYPENAME) && li.Selected)
                 {
                     isDeceased = true;
                 }
@@ -891,102 +1083,144 @@ namespace HA.HALo.WebApp
 
             if (result.Name == "optPhysicalAddress")
             {
-                PlayerAddress lstPlayerAddress = EnrollmentDAL.GetAddress(Convert.ToInt64(Session["PlayerId"].ToString()), Convert.ToInt64(result.ID)).FirstOrDefault(x => x.ID == Convert.ToInt64(result.ID));
+                var objPlayerAddress = EnrollmentDAL.GetAddress(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), Convert.ToInt64(result.ID)).FirstOrDefault(x => x.ID == Convert.ToInt64(result.ID));
                 bool isTemporary = false;
-                if (lstPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && lstPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
+                if (objPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && objPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
                     isTemporary = true;
                 else
                     isTemporary = false;
-                var objPlayerAddress = new PlayerAddress
+
+                if (objPlayerAddress != null)
                 {
-                    ID = Convert.ToInt64(result.ID),
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
-                    OptIn = lstPlayerAddress.OptIn,
-                    IsTempAddress = isTemporary,
-                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
-                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
-                    userId = _objSessionInfo.LoginName,
-                    authorizerID = null
-                };
-                UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                    objPlayerAddress.ID = Convert.ToInt64(result.ID);
+                    objPlayerAddress.Primary = true;
+                    objPlayerAddress.GlobalPrefrence = true;
+                    objPlayerAddress.UpdatedBy = _objSessionInfo.LoginName;
+                    objPlayerAddress.UpdatedDate = DateTime.Now;
+                    objPlayerAddress.Active = true;
+                    objPlayerAddress.IsTempAddress = isTemporary;
+                    objPlayerAddress.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerAddress.userId = _objSessionInfo.LoginName;
+                    objPlayerAddress.authorizerID = null;
+
+                    if (objPlayerAddress.Bad && (objPlayerAddress.Preferred.GetValueOrDefault(false) || objPlayerAddress.OptIn || objPlayerAddress.GlobalPrefrence.GetValueOrDefault(false)))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for Bad status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                    }
+                }
             }
             else if (result.Name == "optEmailAddress")
             {
-                var emailAddress = EnrollmentDAL.GetEmail(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
-                var objPlayerEmail = new PlayerEmail
+                var objPlayerEmail = EnrollmentDAL.GetEmail(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+                if(objPlayerEmail != null)
                 {
-                    ID = Convert.ToInt64(result.ID),
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
-                    OptIn = emailAddress.OptIn,
-                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
-                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
-                    userId = _objSessionInfo.LoginName,
-                    authorizerID = null
-                };
-                UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
+                    objPlayerEmail.ID = Convert.ToInt64(result.ID);
+                    objPlayerEmail.Primary = true;
+                    objPlayerEmail.GlobalPrefrence = true;
+                    objPlayerEmail.UpdatedBy = _objSessionInfo.LoginName;
+                    objPlayerEmail.UpdatedDate = DateTime.Now;
+                    objPlayerEmail.Active = true;
+                    objPlayerEmail.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    objPlayerEmail.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerEmail.userId = _objSessionInfo.LoginName;
+                    objPlayerEmail.authorizerID = null;
+
+                    if (objPlayerEmail.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn) || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerEmail.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
+                    }
+                }
             }
             else if (result.Name == "optPhone")
             {
-                var playerPhone = EnrollmentDAL.GetPhone(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
-                var objPlayerPhone = new PlayerPhone
+                var objPlayerPhone = EnrollmentDAL.GetPhone(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+                if(objPlayerPhone != null)
                 {
-                    ID = Convert.ToInt64(result.ID),
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
-                    OptIn = playerPhone.OptIn,
-                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
-                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
-                    userId = _objSessionInfo.LoginName,
-                    authorizerID = null
-                };
-                UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
+                    objPlayerPhone.ID = Convert.ToInt64(result.ID);
+                    objPlayerPhone.Primary = true;
+                    objPlayerPhone.GlobalPrefrence = true;
+                    objPlayerPhone.UpdatedBy = _objSessionInfo.LoginName;
+                    objPlayerPhone.UpdatedDate = DateTime.Now;
+                    objPlayerPhone.Active = true;
+                    objPlayerPhone.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+                    objPlayerPhone.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
+                    objPlayerPhone.userId = _objSessionInfo.LoginName;
+                    objPlayerPhone.authorizerID = null;
+
+                    if (objPlayerPhone.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn) || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerPhone.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
+                    }
+                }
             }
             else if (result.Name == "optSocial")
             {
-                var playerSocial = EnrollmentDAL.GetSocial(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
-                var objContactSocial = new ContactSocial
+                var objContactSocial = EnrollmentDAL.GetSocial(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+                if(objContactSocial != null)
                 {
-                    PlayerSocialID = Convert.ToInt64(result.ID),
+                    objContactSocial.PlayerSocialID = Convert.ToInt64(result.ID);
                     // Preferred = true,
-                    GlobalPreferences = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Status = true,
-                    OptIn = playerSocial.OptIn,
-                    PlayerID = Convert.ToInt64(Session["PlayerId"].ToString()),
-                };
-                UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
+                    objContactSocial.GlobalPreferences = true;
+                    objContactSocial.UpdatedBy = _objSessionInfo.LoginName;
+                    objContactSocial.UpdatedDate = DateTime.Now;
+                    objContactSocial.Status = true;
+                    objContactSocial.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+
+                    if (objContactSocial.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn) || objContactSocial.GlobalPreferences.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSocial.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
+                    }
+                }
             }
             else if (result.Name == "optSMS")
             {
-                var playerSms = EnrollmentDAL.GetSms(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
-                var objContactSms = new ContactSMS
+                var objContactSms = EnrollmentDAL.GetSms(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), result.ID).FirstOrDefault();
+
+                if(objContactSms != null)
                 {
-                    PlayerSMSID = Convert.ToInt64(result.ID),
+                    objContactSms.PlayerSMSID = Convert.ToInt64(result.ID);
                     //Preferred = true,
-                    GlobalPreferences = true,
-                    UpdatedBy = _objSessionInfo.LoginName,
-                    UpdatedDate = DateTime.Now,
-                    Status = true,
-                    OptIn = playerSms.OptIn,
-                    PlayerID = Convert.ToInt64(Session["PlayerId"].ToString()),
-                };
-                UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSms);
+                    objContactSms.GlobalPreferences = true;
+                    objContactSms.UpdatedBy = _objSessionInfo.LoginName;
+                    objContactSms.UpdatedDate = DateTime.Now;
+                    objContactSms.Status = true;
+                    objContactSms.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
+
+                    if (objContactSms.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()) && (objContactSms.Preferred.GetValueOrDefault(false) || objContactSms.OptIn) || objContactSms.GlobalPreferences.GetValueOrDefault(false))
+                    {
+                        SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSms.ContactStatusDesc} status", false);
+                        return;
+                    }
+                    else
+                    {
+                        UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSms);
+                    }
+                }
             }
 
-            SyncPlayerAfterUpdate(Convert.ToInt64(Session[PLAYERID].ToString()), _universalPlayerId);
-            SetMessage("Contact preference updated successfully", true);            
+            SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
+            SetMessage(Localize("CONTACT_UPDATE_MSG"), true);            
         }
 
         
@@ -997,80 +1231,162 @@ namespace HA.HALo.WebApp
             {
                 _objSessionInfoPage = (SessionInfo)Session["UserSessionData"];
             }
-            if (pnlEmailAddress.Visible == true && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            if (pnlPhysical.Visible && wdgPhysicalAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgPhysicalAddress.Behaviors.Selection.SelectedRows[0];
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
+
+                EnrollmentDAL.DeleteAddress(new PlayerAddress
+                {
+                    ID = id,
+                    Active = false,
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
+                    userId = _objSessionInfoPage.LoginName,
+                    authorizerID = null
+                });
+
+                ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.ADDRESS, (List<PlayerAddress>)Session[CIAddressList]);
+                SetMessage(Localize("ADDRESS_DEL_MSG"), true);
+            }
+            else if (pnlEmailAddress.Visible && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = WdgEmailAddress.Behaviors.Selection.SelectedRows[0];
-                var onekey = one.DataKey;
-                long id = Convert.ToInt64(onekey[0].ToString());
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
 
-                if (IsAnyOtherPreferred(id, "Email"))
+                EnrollmentDAL.DeleteEmail(new PlayerEmail
                 {
-                    SetMessage("Changes cannot be saved without any other email preferred selection.", false);                    
-                }
-                else
-                {
-                    EnrollmentDAL.DeleteEmail(new PlayerEmail
-                    {
-                        ID = id,
-                        Active = false,
-                        sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
-                        userId = _objSessionInfoPage.LoginName,
-                        authorizerID = null
-                    });
-                    SetMessage("Email deleted successfully.", true);
-                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnDelete.Enabled = false;
-                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnEdit.Enabled = false;
-                    SyncPlayerAfterUpdate(Convert.ToInt64(Session["PlayerId"].ToString()), _universalPlayerId);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
-                }
+                    ID = id,
+                    Active = false,
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
+                    userId = _objSessionInfoPage.LoginName,
+                    authorizerID = null
+                });
+
+                ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.EMAIL, (List<PlayerEmail>)Session["CIEmailList"]);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.Email;
+                SetMessage(Localize("EMAIL_DEL_MSG"), true);
             }
-            else if (pnlPhone.Visible == true && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
+            else if (pnlPhone.Visible && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
             {
                 GridRecord one = wdgPhone.Behaviors.Selection.SelectedRows[0];
-                var onekey = one.DataKey;
-                long id = Convert.ToInt64(onekey[0].ToString());
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
 
-                if (IsAnyOtherPreferred(id, "Phone"))
+                EnrollmentDAL.DeletePhone(new PlayerPhone
                 {
-                    SetMessage("Changes cannot be saved without any other phone preferred selection.", false);                    
-                }
-                else
-                {
-                    EnrollmentDAL.DeletePhone(new PlayerPhone
-                    {
-                        ID = id,
-                        Active = false,
-                        sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
-                        userId = _objSessionInfoPage.LoginName,
-                        authorizerID = null
-                    });
-                    SetMessage("Phone deleted successfully", true);                    
-                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnDelete.Enabled = false;
-                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
-                    btnEdit.Enabled = false;
-                    SyncPlayerAfterUpdate(Convert.ToInt64(Session["PlayerId"].ToString()), _universalPlayerId);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
-                }
+                    ID = id,
+                    Active = false,
+                    sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null,
+                    userId = _objSessionInfoPage.LoginName,
+                    authorizerID = null
+                });
+
+                ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.PHONE, (List<PlayerPhone>)Session["CIPhoneList"]);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.Telephone;
+                SetMessage(Localize("PHONE_DEL_MSG"), true);
             }
+            else if (pnlSocial.Visible && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgSocial.Behaviors.Selection.SelectedRows[0];
+                if (!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
+
+                EnrollmentDAL.DeleteSocial(new ContactSocial
+                {
+                    PlayerSocialID = id,
+                    Status = false
+                });
+                ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.SOCIAL, (List<ContactSocial>)Session["CISocialList"]);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.Social;
+                SetMessage(Localize("SOCIAL_DEL_MSG"), true);
+            }
+            else if (pnlSMS.Visible && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgSMS.Behaviors.Selection.SelectedRows[0];
+                if(!IsValidContactInfoID(one, out var id))
+                {
+                    return;
+                }
+                
+                EnrollmentDAL.DeleteSms(new ContactSMS
+                {
+                    PlayerSMSID = id,
+                    Status = false
+                });
+
+                ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(id, GlobalConstants.SMS, (List<ContactSMS>)Session["CISmsList"]);
+                Session[AppConstants.PANELTOSHOW] = AppConstants.SMS;
+                SetMessage(Localize("SMS_DEL_MSG"), true);
+            }
+            SyncAndUpdateContactInfoAndPlayerDetails();
+        }
+
+        private bool IsValidContactInfoID(GridRecord one, out long id)
+        {
+            var onekey = one?.DataKey;
+            id = 0;
+            if (onekey == null)
+            {
+                return false;
+            }
+            id = Convert.ToInt64(onekey[0].ToString());
+            if(id == 0)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private void SyncAndUpdateContactInfoAndPlayerDetails()
+        {
+            btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnDelete.Enabled = false;
+            btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnEdit.Enabled = false;
+            SyncPlayerAfterUpdate(Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString()), _universalPlayerId);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);
         }
 
         protected void wdgPhysicalAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
         protected void WdgEmailAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+            {
+               ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            
         }
 
         protected void wdgPhone_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
@@ -1078,42 +1394,112 @@ namespace HA.HALo.WebApp
 
         protected void wdgSocial_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
         protected void wdgSMS_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
-        private bool IsAnyOtherPreferred(long playerTypeID, string inputType)
+        private void ValidateAndUpdatePreferredContactInfo(long playerTypeID, string inputType)
         {
-            bool result = false;
-            if (inputType == "Email")
+            var isPreferred = false;
+            if (inputType.Equals(GlobalConstants.ADDRESS, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
+                isPreferred = lstPlayerAddressCI != null && lstPlayerAddressCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerAddressCI.Where(x => x.ID != playerTypeID)?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInformationMailDefault(newPreferredInfo);
+                }
+            }
+            else if (inputType.Equals(GlobalConstants.EMAIL, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)Session["CIEmailList"];
-                if (lstPlayerEmailCI.Count > 0)
+                isPreferred = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreferred)
                 {
-                    lstPlayerEmailCI = lstPlayerEmailCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
-                    if (lstPlayerEmailCI.Count == 1)
-                    {
-                        result = true;
-                    }
+                    return;
+                }
+                var newPreferredInfo = lstPlayerEmailCI.Where(x => x.ID != playerTypeID && !x.BadEmail && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInformationEmail(newPreferredInfo);
                 }
             }
-            else if (inputType == "Phone")
+            else if (inputType.Equals(PHONE, StringComparison.InvariantCultureIgnoreCase))
             {
                 List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)Session["CIPhoneList"];
-                if (lstPlayerPhoneCI.Count > 0)
+                isPreferred = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true);
+
+                if (!isPreferred)
                 {
-                    lstPlayerPhoneCI = lstPlayerPhoneCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
-                    if (lstPlayerPhoneCI.Count == 1)
-                    {
-                        result = true;
-                    }
+                    return;
+                }
+                var newPreferredInfo = lstPlayerPhoneCI.Where(x => x.ID != playerTypeID && !x.BadPhone && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdatePlayerPhone(newPreferredInfo);
                 }
             }
-            return result;
+            else if (inputType.Equals(SOCIAL, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<ContactSocial> lstPlayerSocialCI = (List<ContactSocial>)Session["CISocialList"];
+                isPreferred = lstPlayerSocialCI != null && lstPlayerSocialCI.Any(x => x.PlayerSocialID == playerTypeID && x.Status == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerSocialCI.Where(x => x.PlayerSocialID != playerTypeID && !x.BadSocial && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInfoSocial(newPreferredInfo);
+                }
+            }
+            else if (inputType.Equals(SMS, StringComparison.InvariantCultureIgnoreCase))
+            {
+                List<ContactSMS> lstPlayerSMSCI = (List<ContactSMS>)Session["CISmsList"];
+                isPreferred = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == playerTypeID && x.Status == true && x.Preferred == true);
+
+                if (!isPreferred)
+                {
+                    return;
+                }
+                var newPreferredInfo = lstPlayerSMSCI.Where(x => x.PlayerSMSID != playerTypeID && !x.BadSMS && !x.ContactStatusTypeID.GetValueOrDefault(4).IsIn(4, 5))?.OrderByDescending(x => x.UpdatedDate)?.FirstOrDefault();
+                if (newPreferredInfo != null)
+                {
+                    newPreferredInfo.Preferred = true;
+                    newPreferredInfo.UpdatedDate = DateTime.Now;
+                    UpdateContactInformationDAL.UpdateContactInfoSMS(newPreferredInfo);
+                }
+            }
         }
 
         protected void Page_LoadComplete(object sender, EventArgs e)
@@ -1145,7 +1531,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("lnkEditEnroll_Click", "PlayerDashBoard", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -1159,7 +1545,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    playerID = Convert.ToInt64(Session["PlayerId"].ToString());
+                    playerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
                     PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
                     DataTable dtPlayerArchivalStatus = null;
                     dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(playerID);

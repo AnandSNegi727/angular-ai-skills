@@ -5,9 +5,9 @@ using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using System.Data;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace BUSINESS.DAL
 {
@@ -16,7 +16,8 @@ namespace BUSINESS.DAL
         public static PlayerContactFlagInfo GetPlayerContactFlags(long playerId)
         {
             PlayerContactFlagInfo lstObjPlayerContactFlagInfo = new PlayerContactFlagInfo();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_Flags_Get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.String, playerId);

@@ -1,6 +1,6 @@
 using Entity;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,10 +55,6 @@ namespace BUSINESS.Manager
         public long UpdateCorporateReward(CorporateRewardInfo corporateReward)
         {
             return corporateRewardDAL.CorporateReward_Update(corporateReward);
-        }
-        public string InsertPropertyCorporateRewardMapping(long corporateRewardID, string propertyIDs)
-        {
-            return corporateRewardDAL.USP_UC_X_PropertyCorporateRewardMapping_Insert(corporateRewardID, propertyIDs);
         }
         public List<Property> GetPropertyCorporateRewardMapping(long corporateRewardID)
         {

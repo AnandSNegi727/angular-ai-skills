@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageSocialNetworkType.aspx.cs" Inherits="HA.HALo.WebApp.ManageSocialNetworkType" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageSocialNetworkType.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageSocialNetworkType" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
@@ -13,7 +13,7 @@
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Social Network</h3>
+                    <h3 class="card-title"><%=Localize("MANAGE_SOCIAL_NETWORK") %></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -39,7 +39,7 @@
 
                                     </div>
                                     <div class="card-tools pt-2">
-                                        <asp:LinkButton ID="btnAddSocialNetwork" runat="server" CssClass="btn btn-tool bg-info AddButton" ToolTip="Add Social Network" OnClick="btnAddSocialNetwork_Click">
+                                        <asp:LinkButton ID="btnAddSocialNetwork" runat="server" CssClass="btn btn-tool bg-info AddButton" ToolTip="<%$Resources:ADD_SOCIAL_NETWORK %>" OnClick="btnAddSocialNetwork_Click">
                                             <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
                                     </div>
@@ -47,7 +47,7 @@
                                 <div class="card-body">
                                     <div class="row form-group">
                                         <div class="col-4 col-md-4">
-                                            <asp:Label ID="lblSocialTypeName" runat="server" Text="Social Network Type"></asp:Label>
+                                            <asp:Label ID="lblSocialTypeName" runat="server" Text="<%$Resources:SOCIAL_NETWORK_TYPE %>"></asp:Label>
                                             <asp:TextBox ID="txtSocialTypeName" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                         </div>
                                         <div class="col-4 col-md-4 form-check mt-3">

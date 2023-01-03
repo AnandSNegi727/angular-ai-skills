@@ -5,10 +5,10 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Text;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.EditorControls;
@@ -19,7 +19,7 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerIdentification : System.Web.UI.UserControl
     {
@@ -40,6 +40,18 @@ namespace HA.HALo.WebApp.Player_Enrollment
         public string gender { get { return ddlGender.SelectedValue; } }
         public bool IsPrimary { get { return chkPrimary.Checked; } }
 
+        public DuplicateCriteria DuplicatePermission
+        {
+            get
+            {
+                return Session["DuplicatePermission"] as DuplicateCriteria;
+            }
+            set
+            {
+                Session["DuplicatePermission"] = value;
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             try
@@ -50,11 +62,21 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 {
                     _objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 }
+                if (DuplicatePermission == null)
+                {
+                    SetDuplicateCreteria();
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "ucPlayerIdentification", ex.Message);
             }
+        }
+
+        private void SetDuplicateCreteria()
+        {
+            EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
+            DuplicatePermission = manager.GetDuplicateCriteria();
         }
 
         public void BindData(string controlId, bool hideBad, long propertyId = 0)
@@ -79,7 +101,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 }
                 // IdentificationType Required Lebel visiblity
                 reqIdentificationType.Visible = enroll.EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Identification").IsRequired;
-                if(ds != null && ds.Tables.Count > 0)
+                if (ds != null && ds.Tables.Count > 0)
                 {
                     BindDropDown(ddlType, ds.Tables[0], "IdentificationTypeID", "IdentificationType");
                 }
@@ -95,7 +117,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.COUNTRY_TYPE] = ds;
 
                 ds = EnrollmentDAL.GetStateCodeList(Convert.ToInt64(ddlCountry.SelectedValue));
-                BindDropDown(ddlState, null, "StateCodeId", "StateCodeDesc");               
+                BindDropDown(ddlState, null, "StateCodeId", "StateCodeDesc");
 
                 ds = EnrollmentDAL.GetNationalityList();
                 BindDropDown(ddlNationality, ds.Tables[0], "NationalityID", "Name");
@@ -130,8 +152,10 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         }
                     }
                 }
-
-                BindDefaultIdentificationType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultIdentificationType();
+                }
             }
             catch (Exception ex)
             {
@@ -159,11 +183,11 @@ namespace HA.HALo.WebApp.Player_Enrollment
                                     var SelectedValue = (from r in rowCol
                                                          where r.Field<Int64>(GlobalConstants.IDENTIFICATION_MASTER_TYPE_ID) == enrollmentDefault.EnrollmentDefaultValue
                                                          select r).FirstOrDefault();
-                                    if(SelectedValue != null)
+                                    if (SelectedValue != null)
                                     {
                                         ddlType.SelectedValue = dBUtil.Parse<Int64>(SelectedValue[GlobalConstants.IDENTIFICATION_TYPE_ID]).ToString();
                                         ddlType_SelectedIndexChanged(null, null);
-                                    }                                    
+                                    }
                                 }
                             }
                             break;
@@ -177,11 +201,11 @@ namespace HA.HALo.WebApp.Player_Enrollment
                                     var SelectedValue = (from r in rowCol
                                                          where r.Field<Int64>(GlobalConstants.COUNTRY_CODE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
                                                          select r).FirstOrDefault();
-                                    if(SelectedValue != null)
+                                    if (SelectedValue != null)
                                     {
                                         ddlCountry.SelectedValue = dBUtil.Parse<Int64>(SelectedValue[GlobalConstants.COUNTRY_CODE_ID]).ToString();
                                         ddlCountry_SelectedIndexChanged(null, null);
-                                    }                                    
+                                    }
                                 }
                             }
                             break;
@@ -569,9 +593,9 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 }
 
                 hdnId.Value = Convert.ToString(objIdentification.ID);
-                
+
                 ddlType.SelectedValue = objIdentification.IdentificationTypeId.ToString();
-                txtID.Text = Convert.ToString(Originalvalue);
+                txtID.Text = Convert.ToString(!string.IsNullOrEmpty(Originalvalue) ? Originalvalue.Trim().ToUpper() : Originalvalue);
                 txtDOB.Text = objIdentification.BirthDay != DateTime.MinValue ? objIdentification.BirthDay.ToShortDateString() : string.Empty;
                 txtExpireDate.Text = objIdentification.ExpireDate != DateTime.MinValue ? objIdentification.ExpireDate.ToShortDateString() : string.Empty;
                 ddlCountry.SelectedValue = objIdentification.CountryCodeId.ToString();
@@ -595,16 +619,6 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 }
                 chkBad.Checked = objIdentification.Bad;
                 chkBad.Visible = true;
-                lblMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
-                if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && !Convert.ToBoolean(Session["CrLtPermission"]))
-                {
-                    if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                        lblMsg.Text = "Credit Account. Update allowed with Permission only";
-                    else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                        lblMsg.Text = "Limited Account. Update allowed with Permission only";
-                    else
-                        lblMsg.Text = string.Empty;
-                }
             }
             catch (Exception ex)
             {
@@ -619,13 +633,13 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 long id = 0;
                 string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                string hexvalue = EncryptionUtil.Encrypt(txtID.Text, encryptionKey);
+                string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtID.Text) ? txtID.Text.ToUpper() : txtID.Text, encryptionKey);
                 DateTime dt = new DateTime();
                 PlayerIdentification playerIdentification = new PlayerIdentification();
                 playerIdentification.PlayerId = playerId;
                 if (long.TryParse(ddlType.SelectedItem?.Value, out id))
                 {
-                    playerIdentification.IdentificationTypeId = id; 
+                    playerIdentification.IdentificationTypeId = id;
                 }
                 playerIdentification.IDNumber = Convert.ToString(hexvalue);
                 if (DateTime.TryParse(txtDOB.Text, out dt))
@@ -638,16 +652,16 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 }
                 if (long.TryParse(ddlCountry.SelectedItem?.Value, out id))
                 {
-                    playerIdentification.CountryCodeId = id; 
+                    playerIdentification.CountryCodeId = id;
                 }
 
                 if (long.TryParse(ddlState.SelectedItem?.Value, out id))
                 {
-                    playerIdentification.StateCodeId = id; 
+                    playerIdentification.StateCodeId = id;
                 }
                 if (long.TryParse(ddlNationality.SelectedItem?.Value, out id))
                 {
-                    playerIdentification.NationalityId = id; 
+                    playerIdentification.NationalityId = id;
                 }
 
                 playerIdentification.Gender = Convert.ToString(ddlGender.SelectedItem?.Value);
@@ -658,7 +672,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     //playerIdentification.bad = chkBad.Checked;
                     if (long.TryParse(hdnId.Value, out id))
                     {
-                        playerIdentification.ID = id; 
+                        playerIdentification.ID = id;
                     }
                     playerIdentification.UpdatedBy = _objSessionInfo.LoginName;
                     playerIdentification.UpdatedDate = DateTime.Now;
@@ -697,7 +711,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 DataSet ds;
                 ds = EnrollmentDAL.GetStateCodeList(Convert.ToInt64(ddlCountry.SelectedValue));
-                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0 )
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                 {
                     BindDropDown(ddlState, ds.Tables[0], "StateCodeId", "StateCodeDesc");
                     if (!string.IsNullOrEmpty(hdnStateIdentification.Value))
@@ -712,7 +726,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     }
                     List<IdentificationTypeField> lstIdentificationFields = manager.GetIdentificationFields(IdentificationTypeMasterID);
 
-                    DataSet countryds = EnrollmentDAL.GetCountryCode(Convert.ToInt64(ddlCountry.SelectedValue),null);
+                    DataSet countryds = EnrollmentDAL.GetCountryCode(Convert.ToInt64(ddlCountry.SelectedValue), null);
 
                     if (countryds.Tables[0].Rows[0]["CountryCode"].ToString().ToUpper().Trim() == "CAN" || countryds.Tables[0].Rows[0]["CountryCode"].ToString().ToUpper().Trim() == "USA")
                     {
@@ -722,7 +736,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         }
                     }
                 }
-                else if(ds != null && ds.Tables.Count > 0)
+                else if (ds != null && ds.Tables.Count > 0)
                 {
                     BindDropDown(ddlState, ds.Tables[0], "StateCodeId", "StateCodeDesc");
                     reqState.Visible = false;
@@ -861,6 +875,14 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
+                btnDelete.Attributes.Add("enabled", "true");
+                if (Session["CrLtPermission"] != null
+                    && Session["IsCreditOrLimited"] != null
+                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                {
+                    btnDelete.Attributes.Add("disabled", "true");
+                }
             }
             catch (Exception ex)
             {
@@ -871,6 +893,39 @@ namespace HA.HALo.WebApp.Player_Enrollment
         protected void hdnIdentificationButton_Click(object sender, EventArgs e)
         {
             ddlType_SelectedIndexChanged(null, null);
+        }
+
+        public PlayerIdentification GetIdentification()
+        {
+            PlayerIdentification identification = new PlayerIdentification();
+            try
+            {
+                if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()))
+                {
+                    identification.IdentificationTypeId = Convert.ToInt64(ddlType.SelectedItem.Value);
+                    identification.IDNumber = !string.IsNullOrEmpty(txtID.Text) ? txtID.Text.ToUpper() : txtID.Text;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetIdentification", "ucPlayerIdentity", ex.Message);
+            }
+            return identification;
+        }
+
+        protected void txtID_TextChanged(object sender, EventArgs e)
+        {
+            if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()) && DuplicatePermission.IsIdentification)
+            {
+                var enroll = (EnrollNewPlayer)this.Page;
+                if (Session["IdentificationTypeId"] != null
+                        && Session["IdentificationTypeId"].ToString().Trim() != ddlType.SelectedItem.Value.Trim())
+                {
+                    enroll.CheckDuplicateCriteria(true, null, null, "IdentityTypeCheck");
+                    return;
+                }
+                enroll.CheckDuplicateCriteria(true, null, null, "IdentityCheck");
+            }
         }
     }
 }

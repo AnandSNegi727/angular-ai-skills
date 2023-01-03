@@ -1,14 +1,14 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Common;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {
@@ -27,6 +27,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private const string SEND_STOP_CODE = "S";
         private const string PENDING = "Pending";
         private const string FAILED = "Failed";
+        private const string TXT_M = "M";
+
         #endregion
 
         #region Private Variables
@@ -34,6 +36,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         private ITransactionStatusUpdater _transactionUpdater;
         private ILogger _logger;
         private IUniMergeServiceDAL _unimergeServiceDAL = null;
+        private IPlayerMergeS2SMessage151 _playerMergeS2SMessage151 = null;
+
         #endregion
 
         #region Constructor
@@ -47,6 +51,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
             _logger = Unity.Resolve<ILogger>();
             _unimergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
+            _playerMergeS2SMessage151 = Unity.Resolve<IPlayerMergeS2SMessage151>();
         }
         #endregion
 
@@ -79,7 +84,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public bool Process()
         {
             bool success, resultMergeStopCode, resultMergePlayerInfo, resultMergePlayerEBBuckets, resultMergeTierPoints, resultMergePlayerHosts,
-                resultMergeEventBlock, resultMergeTransportationManagement, resultMergeStatus, resultRebuildTrips = false;
+                resultMergeEventBlock, resultMergeTransportationManagement, resultMergeStatus, survivorResultRebuildTrips = false, victimResultRebuildTrips = false;
 
             var propertyId = (ApplicationVariables.UserDefaultProperty > 0) ? ApplicationVariables.UserDefaultProperty : _data.PropertyId;
 
@@ -92,15 +97,18 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                 resultMergePlayerHosts = _unimergeServiceDAL.MergePlayerHosts(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 resultMergeEventBlock = _unimergeServiceDAL.MergeEventBlock(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0);
                 resultMergeTransportationManagement = _unimergeServiceDAL.MergeTransportationManagement(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0);
-                resultMergeStatus = _unimergeServiceDAL.MergeStatus(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, _data.MergeDetailID);
-                bool resultMergePlay =  _unimergeServiceDAL.MergePlay(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
+                resultMergeStatus = _unimergeServiceDAL.MergeStatus(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, _data.MergeDetailID)
+                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_M, _data.SurvivorPlayerId);
+
+                bool resultMergePlay = _unimergeServiceDAL.MergePlay(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 if (resultMergePlay)
                 {
-                    resultRebuildTrips = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, _data.VictimPlayerId, GlobalConstants.UniMerge);
+                    survivorResultRebuildTrips = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, GlobalConstants.UniMerge);
+                    victimResultRebuildTrips = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, GlobalConstants.UniMerge);
                 }
 
                 success = resultMergeStopCode && resultMergePlayerInfo && resultMergePlayerEBBuckets && resultMergeTierPoints && resultMergePlayerHosts &&
-                resultMergeEventBlock && resultMergeTransportationManagement && resultMergeStatus && resultRebuildTrips && resultMergePlay;
+                resultMergeEventBlock && resultMergeTransportationManagement && resultMergeStatus && survivorResultRebuildTrips && victimResultRebuildTrips && resultMergePlay;
 
                 string sendStopCode = _unimergeServiceDAL.GetConfigDetailsByConfigCode(STOP_CODE_FOR_UNIMERGE);
                 bool stopCodeSent = false;
@@ -108,7 +116,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                 if (sendStopCode.Equals(YES, StringComparison.InvariantCultureIgnoreCase))
                 {
                     _logger.Info($"SendStopCode is enabled, creating SendStopCode transactions for properties. MergeEnquirySessionId {_data.MergeEnquirySessionId}, MergeActionId {_data.MergeActionId}, victimPlayerId {_data.VictimPlayerId}, survivorPlayerId {_data.SurvivorPlayerId} ");
-                    List<long> properties = _unimergeServiceDAL.GetStopCodePropertyList(_data.MergeEnquirySessionId);                                        
+                    List<long> properties = _unimergeServiceDAL.GetStopCodePropertyList(_data.MergeEnquirySessionId);
 
                     if (properties != null && properties.Any())
                     {
@@ -118,7 +126,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                         _data.Status = PENDING;
 
                         properties.ForEach(prop =>
-                        {                            
+                        {
                             _unimergeServiceDAL.InsertUpdateMergeAction(_data, prop);
                             _logger.Info($"SendStopCode tansaction created for property with Id: {prop}");
                         });
@@ -176,6 +184,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         {
             _transactionUpdater.SetInProcess(_data.MergeActionId);
         }
+
+        
         #endregion
     }
 }

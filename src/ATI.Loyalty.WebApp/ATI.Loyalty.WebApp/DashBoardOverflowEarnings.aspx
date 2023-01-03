@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardOverflowEarnings.aspx.cs" Inherits="HA.HALo.WebApp.DashBoardOverflowEarnings" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardOverflowEarnings.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashBoardOverflowEarnings" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <script type="text/javascript">

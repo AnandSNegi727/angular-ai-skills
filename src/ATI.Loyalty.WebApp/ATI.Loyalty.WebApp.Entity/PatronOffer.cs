@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 
 namespace Entity
-{    
+{
     public class PatronOffer
     {
         /// <summary>
@@ -149,5 +150,21 @@ namespace Entity
         /// The name of the offer.
         /// </value>
         public string OfferName { get; set; }
+        /// <summary>
+        /// Gets or sets the list of propertyIds 
+        /// </summary>
+        public DataTable PlayerIds { get; set; }
+        /// <summary>
+        /// signify from which interface an offer is assigned to player
+        /// </summary>
+        public string AssignmentSource { get; set; }
+
+        public string IPAddress { get; set; }
+
+        public string Comments { get; set; }
+        public long OverrideTypeId { get; set; }
+        public long? ReasonId { get; set; }
+        public bool PasswordUsed { get; set; }
+
     }
 }

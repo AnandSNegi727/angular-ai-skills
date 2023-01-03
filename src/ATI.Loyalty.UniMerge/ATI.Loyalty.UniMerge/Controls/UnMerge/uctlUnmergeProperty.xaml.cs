@@ -8,9 +8,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
 
 namespace QuickMerge.Controls.UnMerge
@@ -39,6 +39,7 @@ namespace QuickMerge.Controls.UnMerge
         #region Private Variables
         private static DispatcherTimer _mergeInquiryTimerStep3 = new DispatcherTimer();
         private IUniMergeWebService _serviceClient = null;
+        private ImageUtility _imageUtility = null;
         #endregion
 
         public uctlUnmergeProperty()
@@ -46,6 +47,7 @@ namespace QuickMerge.Controls.UnMerge
             InitializeComponent();
             ChannelFactory<IUniMergeWebService> factory = new ChannelFactory<IUniMergeWebService>(Common.Constants.IUniMergeService);
             _serviceClient = factory.CreateChannel();
+            _imageUtility = new ImageUtility(_serviceClient);
             Loaded += uctlPropertyUnMerge_Loaded;
         }
 
@@ -122,7 +124,7 @@ namespace QuickMerge.Controls.UnMerge
                         PropertyInfo pp = new PropertyInfo();
                         pp.PropertyId = Convert.ToInt64(row[PROPERTY_ID]);
                         pp.PropertyName = Convert.ToString(row[PROPERTY_NAME]);
-                        pp.PropertyImage = (row[PROPERTY_IMAGE] != DBNull.Value ? ImageUtility.GetBitmapImage((byte[])row[PROPERTY_IMAGE]) :
+                        pp.PropertyImage = (row[PROPERTY_IMAGE] != DBNull.Value ? this._imageUtility.GetBitmapImage((byte[])row[PROPERTY_IMAGE]) :
                                                new BitmapImage(new Uri("pack://application:,,,/Images/propertyicon-default.png")));
                         if (Convert.ToInt64(row["SysSupportedID"]) == 1)
                         {

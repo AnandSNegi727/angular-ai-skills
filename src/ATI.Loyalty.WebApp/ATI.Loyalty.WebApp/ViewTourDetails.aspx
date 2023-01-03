@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewTourDetails.aspx.cs" Inherits="HA.HALo.WebApp.ViewTourDetails" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewTourDetails.aspx.cs" Inherits="ATI.Loyalty.WebApp.ViewTourDetails" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
 	Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -381,8 +381,11 @@
         function HideModelPopUp() {
             $('#divAuthentication').modal('hide');
 		}
-
-	</script>
+        function UpdatelblArrivedMessage(lbltext)
+		{
+	        document.getElementById("lblArrivedMessage").innerHTML  = lbltext;
+        }
+    </script>
 	<form id="form1" runat="server">
 		<asp:ScriptManager ID="ScriptManager1" runat="server" />
 		<div id="dvProgress" style="position: absolute; top: 50%; left: 35%; width: 127px; height: auto; z-index: 1000000; display: none;">
@@ -910,37 +913,37 @@
 			</div>
 		</div>
 
-		<div id="divUpdateStatusPopup" class="modal fade">
-			<div class="modal-dialog">
-				<div class="modal-content">
-					<div class="modal-header bg-info">
-						<h4 class="modal-title">Notification</h4>
-						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-					<div class="modal-body">
-						<div class="row">
-							<div class="form-group col-12 col-md-12 text-center">
-								<asp:Label ID="lblArrivedMessage" runat="server"><%=Localize("lblArrivedMessageTxt") %></asp:Label>
-							</div>
-						</div>
-					</div>
+                <div id="divUpdateStatusPopup" class="modal fade">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header bg-info">
+                                <h4 class="modal-title">Notification</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="form-group col-12 col-md-12 text-center">
+                                        <asp:Label ID="lblArrivedMessage" runat="server"></asp:Label>
+                                    </div>
+                                </div>
+                            </div>
 
-					<div class="modal-footer">
-						<div class="row pt-2">
-							<div class="col-12">
-								<asp:Button ID="btnStatusArrivedCancel" CssClass="btn btn-sm btn-secondary" runat="server"
-									Text="<%$Resources:btnStatusArrivedCancelTxt %>" OnClick="btnStatusArrivedCancel_Click" data-dismiss="modal" />
-								<asp:Button ID="btnStatusArrivedOk" CssClass="btn btn-sm btn-info" runat="server"
-									Text="<%$Resources:btnStatusArrivedOkTxt %>" OnClick="btnStatusArrivedOk_Click" />
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
+                            <div class="modal-footer">
+                                <div class="row pt-2">
+                                    <div class="col-12">
+                                        <asp:Button ID="btnStatusArrivedCancel" CssClass="btn btn-sm btn-secondary" runat="server"
+                                            Text="<%$Resources:btnStatusArrivedCancelTxt %>" OnClick="btnStatusArrivedCancel_Click" data-dismiss="modal" />
+                                        <asp:Button ID="btnStatusArrivedOk" CssClass="btn btn-sm btn-info" runat="server"
+                                            Text="<%$Resources:btnStatusArrivedOkTxt %>" OnClick="btnStatusArrivedOk_Click" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+  
 		<div id="divRemovePlayersPopup" class="modal fade">
 			<div class="modal-dialog">
 				<div class="modal-content">

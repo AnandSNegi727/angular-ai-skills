@@ -4,11 +4,11 @@ using System.Data;
 using System.Data.Common;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Utility.Utilities;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -36,10 +36,6 @@ namespace HA.HALo.WebApp.Business
         /// The deferred cashback
         /// </summary>
         private const string DEFERRED_CASHBACK = "Deferred Cashback";
-        /// <summary>
-        /// The halo gift points
-        /// </summary>
-        private const string HALO_GIFT_POINTS = "HALo Gift Points";
         /// <summary>
         /// The promo dollars
         /// </summary>
@@ -71,7 +67,8 @@ namespace HA.HALo.WebApp.Business
         {
             List<LoyaltyConfiguration> configs = new List<LoyaltyConfiguration>();
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (searchCriteria.ID > 0)
@@ -147,7 +144,8 @@ namespace HA.HALo.WebApp.Business
         {
             ConfigInfo objInfo = null;
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)
@@ -208,7 +206,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsConfig = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
                 db.AddInParameter(dbCommand, "@ConfigCode", DbType.String, configcode);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -229,7 +228,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsConfig = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String, configID);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -250,7 +250,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsConfig = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_GetAll_WithDetails");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -273,7 +274,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsConfig = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_GetAll_WithDetails");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String, configID);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -296,8 +298,9 @@ namespace HA.HALo.WebApp.Business
         public static string GetConfigDetails(long configID)
         {
             string config = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase();
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -327,7 +330,8 @@ namespace HA.HALo.WebApp.Business
         public static string GetConfigDetailsByConfigValue(string StrCode)
         {
             string configValue2 = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
             db.AddInParameter(dbCommand, "@ConfigValue1", DbType.String, StrCode);
             try
@@ -358,8 +362,9 @@ namespace HA.HALo.WebApp.Business
         public static List<ConfigDetailValues> GetConfigDetailsListById(long configID)
         {
             List<ConfigDetailValues> list = new List<ConfigDetailValues>();
-            Database db = DatabaseFactory.CreateDatabase();
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -398,8 +403,9 @@ namespace HA.HALo.WebApp.Business
         public static ConfigDetailValues GetConfigDetailsById(long configID)
         {
             ConfigDetailValues objInfoDetails = new ConfigDetailValues();
-            Database db = DatabaseFactory.CreateDatabase();
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -438,8 +444,9 @@ namespace HA.HALo.WebApp.Business
 
 
             ConfigDetailValues objInfoDetails = new ConfigDetailValues();
-            Database db = DatabaseFactory.CreateDatabase();
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -578,7 +585,8 @@ namespace HA.HALo.WebApp.Business
             DataSet dsConfigID = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GetParentConfigID");
                 dsConfigID = db.ExecuteDataSet(dbCommand);
                 db.ExecuteReader(dbCommand);
@@ -683,8 +691,8 @@ namespace HA.HALo.WebApp.Business
 
                             if (strConfigCode.ToUpper() == "LAWS_ENGINE_TOTAL_PLAYERMOD")
                             {
-                                string LAWS_ENGINE_PLAYERMOD = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
-                                objInfo.LAWS_ENGINE_PLAYERMOD = Convert.ToInt32(LAWS_ENGINE_PLAYERMOD);
+                                string PATRONLOGIX_ENGINE_PLAYERMOD = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.PATRONLOGIX_ENGINE_PLAYERMOD = Convert.ToInt32(PATRONLOGIX_ENGINE_PLAYERMOD);
                             }
                             if (strConfigCode.ToUpper() == "PINCHANGEVERIFY")
                             {
@@ -693,8 +701,8 @@ namespace HA.HALo.WebApp.Business
                             }
                             if (strConfigCode.ToUpper() == "FLEXACTIVE")
                             {
-                                string FLEXACTIVE = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
-                                objInfo.FLEXACTIVE = Convert.ToString(FLEXACTIVE);
+                                string REWARDSACTIVE = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.REWARDSACTIVE = Convert.ToString(REWARDSACTIVE);
                             }
                             if (strConfigCode.ToUpper() == "SINGLEPROPERTYMODE")
                             {
@@ -813,6 +821,16 @@ namespace HA.HALo.WebApp.Business
                                 string decimalScalingValue = DataParser.GetSafeString(dataReader, "ConfigValue1", "4");
                                 objInfo.DecimalScalingValue = Convert.ToInt32(decimalScalingValue);
                             }
+                            if (strConfigCode.Equals("USEGAMINGDATE", StringComparison.InvariantCultureIgnoreCase))
+                            {
+                                string useGamingDate = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.UseGamingDateForTrips = useGamingDate.Equals("Y");
+                            }
+                            if (strConfigCode.ToUpper() == "DISPLAYCAPTUREIDIMAGE")
+                            {
+                                string IsDisplayCaptureIdImage = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.DisplayCaptureIdImage = IsDisplayCaptureIdImage.Equals("Y", StringComparison.InvariantCultureIgnoreCase);
+                            }
                         }
                     }
                 }
@@ -838,7 +856,8 @@ namespace HA.HALo.WebApp.Business
         /// <param name="updatedBy">The updated by.</param>
         public void insertConfig(string configCode, string configDescription, string configValue1, string configValue2, bool groupFlag, string groupDictionary, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Ins");
 
 
@@ -894,7 +913,8 @@ namespace HA.HALo.WebApp.Business
         /// <param name="updatedBy">The updated by.</param>
         public void InsertConfigDetails(long configID, bool activeFlag, string configValue1, string configValue2, string configValue3, string configValue4, string configValue5, string configValue6, string createdBy, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigDetail_Ins");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int32, configID);
@@ -961,7 +981,8 @@ namespace HA.HALo.WebApp.Business
         /// <param name="updatedBy">The updated by.</param>
         public void UpdateConfig(long configID, string configCode, string configDescription, string configValue1, string configValue2, bool groupFlag, string groupDictionary, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Upd");
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int32, configID);
             if (string.IsNullOrEmpty(configCode) == false)
@@ -1018,7 +1039,8 @@ namespace HA.HALo.WebApp.Business
         /// <param name="updatedBy">The updated by.</param>
         public void UpdateConfigDetails(long configDetailId, long configID, bool activeFlag, string configValue1, string configValue2, string configValue3, string configValue4, string configValue5, string configValue6, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigDetail_Upd");
             db.AddInParameter(dbCommand, "@ConfigDetailID", DbType.Int64, configDetailId);
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -1077,7 +1099,8 @@ namespace HA.HALo.WebApp.Business
         public bool DeleteConfig(long ConfigId)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Del");
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int32, ConfigId);
             try
@@ -1100,7 +1123,8 @@ namespace HA.HALo.WebApp.Business
         public bool DeleteConfigDetails(long ConfigDetailId)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigDetail_Del");
             db.AddInParameter(dbCommand, "@ConfigDetailID", DbType.Int32, ConfigDetailId);
             try
@@ -1127,7 +1151,8 @@ namespace HA.HALo.WebApp.Business
         public static ConfigInfo GetConfigPropertyDetails(long PropertyID)
         {
             ConfigInfo objInfo = null;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigPropDetail_GetAll");
 

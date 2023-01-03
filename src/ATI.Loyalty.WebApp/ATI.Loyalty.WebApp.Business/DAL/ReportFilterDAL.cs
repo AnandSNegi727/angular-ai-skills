@@ -1,7 +1,7 @@
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -20,7 +20,8 @@ namespace BUSINESS.DAL
         public DataSet GetReportFilterByReportID(long reportID)
         {
             DataSet dsReportFilter = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_ReportFilters_sel");
             if (reportID != 0)
             {

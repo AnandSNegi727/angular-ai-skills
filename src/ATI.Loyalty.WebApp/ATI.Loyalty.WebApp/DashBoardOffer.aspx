@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" EnableEventValidation="false" AutoEventWireup="true" CodeBehind="DashBoardOffer.aspx.cs"
-    Inherits="HA.HALo.WebApp.DashBoardOffer" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.DashBoardOffer" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -7,6 +7,18 @@
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 
 <asp:Content ID="DashBoardOffer" runat="server" ContentPlaceHolderID="head">
+    <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
+    <link href="CSS/font-awesome.min.css" rel="stylesheet" />
+    <link href="Themes/google-font.css" rel="stylesheet" />
+
+    <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="Themes/custom.css" rel="stylesheet" />
     <%--Style sheets--%>
     <style type="text/css">
         .header {
@@ -27,20 +39,158 @@
         .multiselect-container {
             width: 100% !important;
         }
-    </style>
+        textarea {
+            resize: none !important;
+        }
 
+        .day {
+            background-image: none !important;
+        }
+
+        .dateStyle {
+            margin-left: -1% !important;
+        }
+
+        .bootstrap-iso .text-left {
+            text-align: left !important;
+        }
+
+        .multiselect-selected-text {
+            font-size: .875rem !important;
+        }
+        .cal {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            margin-left : -28px !important;
+            z-index : 100;
+        }
+        .text-left {
+            text-align: left !important;
+        }
+    </style>
+    <!-- jQuery -->
+	<script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+	<!-- jQuery UI 1.11.4 -->
+	<script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
     <script language="javascript" type="text/javascript">
         $(document).ready(function () {
             RenderMultiSelectDropDown();
-             $("#<%=lstProperty.ClientID%>").multiselect('selectAll', false);
-             $("#<%=lstProperty.ClientID%>").multiselect('updateButtonText');
-             $("#<%=lstPropertySearch.ClientID%>").multiselect('selectAll', false);
-             $("#<%=lstPropertySearch.ClientID%>").multiselect('updateButtonText');
-             var prm = Sys.WebForms.PageRequestManager.getInstance();
-             prm.add_endRequest(function () {
-                 RenderMultiSelectDropDown();
-             });
-         });
+            $("#<%=lstProperty.ClientID%>").multiselect('selectAll', false);
+            $("#<%=lstProperty.ClientID%>").multiselect('updateButtonText');
+            $("#<%=lstPropertySearch.ClientID%>").multiselect('selectAll', false);
+            $("#<%=lstPropertySearch.ClientID%>").multiselect('updateButtonText');
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                RenderMultiSelectDropDown();
+            });
+            RenderDatePicker();
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+            function EndRequestHandler(sender, args) {
+                RenderDatePicker();
+            }
+        });
+
+
+        function RenderDatePicker() {
+            $("#startDate").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                endDate: "dateToday",
+                todayHighlight: false,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyStartDate', 'clear');
+                $('#endDate').datepicker('setStartDate', null);
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyStartDate', e.date);
+                }
+                else {
+                    $(this).data('stickyStartDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyStartDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyStartDate', null);
+                }
+            });
+
+            $("#endDate").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                startDate: new Date(Date.now() + 86400000),
+                todayHighlight: false,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyEndDate', 'clear');
+                $('#startDate').datepicker('setEndDate', null);
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyEndDate', e.date);
+                }
+                else {
+                    $(this).data('stickyEndDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyEndDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyEndDate', null);
+                }
+            });
+            $("#validFrom").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                endDate: "dateToday",
+                todayHighlight: false,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyStartDate', 'clear');
+                $('#validTo').datepicker('setStartDate', null);
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyStartDate', e.date);
+                }
+                else {
+                    $(this).data('stickyStartDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyStartDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyStartDate', null);
+                }
+            });
+
+            $("#validTo").datepicker({
+                format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+                startDate: new Date(Date.now() + 86400000),
+                todayHighlight: false,
+                autoclose: true
+            }).on('clearDate', function (selected) {
+                $(this).data('stickyEndDate', 'clear');
+                $('#validFrom').datepicker('setEndDate', null);
+            }).on('show', function (e) {
+                if (e.date) {
+                    $(this).data('stickyEndDate', e.date);
+                }
+                else {
+                    $(this).data('stickyEndDate', null);
+                }
+            }).on('hide', function (e) {
+                var stickyDate = $(this).data('stickyEndDate');
+                if (!e.date && stickyDate && stickyDate != 'clear') {
+                    $(this).datepicker('setDate', stickyDate);
+                    $(this).data('stickyEndDate', null);
+                }
+            });
+
+        }
+
+
         function RenderMultiSelectDropDown() {
             $('#<%=lstProperty.ClientID%>').multiselect({
                 buttonClass: 'form-control form-control-sm text-left',
@@ -54,14 +204,14 @@
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
             }),
-            $('#<%=lstPropertySearch.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
+                $('#<%=lstPropertySearch.ClientID%>').multiselect({
+                    buttonClass: 'form-control form-control-sm text-left',
+                    buttonWidth: '100%',
+                    maxHeight: 300,
+                    numberDisplayed: 1,
+                    includeSelectAllOption: true,
+                    selectAllNumber: false,
+                    nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
                 nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
@@ -149,17 +299,14 @@
             if (IsCollapse == "true") {
                 $("#iExpndCllpse" + id).closest('div').find('input[type=hidden]').val("1")
             }
-            else if (IsCollapse == "false")
-            {
+            else if (IsCollapse == "false") {
                 $("#iExpndCllpse" + id).closest('div').find('input[type=hidden]').val("0")
             }
 
             var hdnFields = $("#dvPlayerOffers").find("input[id*='hdnExpandCollapse']");
             $.each(hdnFields, function (i, val) {
-                if ($(this).attr("type") == "hidden")
-                {
-                    if ($(this).val() == "1")
-                    {
+                if ($(this).attr("type") == "hidden") {
+                    if ($(this).val() == "1") {
                         var expandCollapse = $(this).closest('div').find("i[id *= 'iExpndCllpse']");
                         if (expandCollapse.length > 0) {
                             var divId = expandCollapse[0].id.replace('iExpndCllpse', '');
@@ -169,8 +316,7 @@
                             div.show();
                         }
                     }
-                    else
-                    {                        
+                    else {
                         var expandCollapse = $(this).closest('div').find("i[id *= 'iExpndCllpse']");
                         if (expandCollapse.length > 0) {
                             var divId = expandCollapse[0].id.replace('iExpndCllpse', '');
@@ -235,7 +381,7 @@
                                         <div class="spinner-border text-info" style="display: none;" id="spinner-offer" role="status">
                                             <span class="sr-only">Loading...</span>
                                         </div>
-                                    </div>
+                                    </div> 
                                     <div class="col text-right">
                                         <asp:Button ID="btnAddActiveOffer" runat="server" OnClientClick="ShowProgress();" Text="<%$Resources:ADD_ACTIVE_OFFER %>" CssClass="btn btn-sm btn-info" OnClick="btnAdd_Click" />
                                     </div>
@@ -252,20 +398,20 @@
 
                                     </div>
                                     <div class="col-2">
-                                        <div class="input-group date datePicker" id="startDate" data-target-input="nearest">
-                                                <asp:TextBox ID="txtStartDate" placeholder="<%$Resources:VALIDFROM %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
-                                                <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
-                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                </div>
-                                            </div>
+                                        <div class="input-group date datepicker" id="startDate">
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="true" placeholder="<%$Resources:VALIDFROM %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
+                                                        <span class="input-group-addon cal" >
+                                                            <em class="fa fa-calendar p-2"></em>
+                                                        </span>
+                                                    </div>
                                     </div>
                                     <div class="col-2">
-                                         <div class="input-group date datePicker" id="toDate" data-target-input="nearest">
-                                                <asp:TextBox ID="txtEndDate" placeholder="<%$Resources:VALIDTO %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#toDate" />
-                                                <div class="input-group-append" data-target="#toDate" data-toggle="datetimepicker">
-                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                </div>
-                                            </div>
+                                        <div class="input-group date datepicker" id="endDate">
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:VALIDTO %>" ></asp:TextBox>
+                                                        <span class="input-group-addon cal">
+                                                            <em class="fa fa-calendar p-2"></em>
+                                                        </span>
+                                                    </div>
                                     </div>
                                     <div class="col-2">
                                         <asp:Button ID="btnSearchResult" Text="<%$Resources:SEARCH %>" runat="server" OnClientClick="ShowProgress();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
@@ -451,11 +597,26 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblIsKiosk" runat="server" Font-Size="Small"
+                                                       <asp:Label ID="lblIsKiosk" runat="server" Font-Size="Small"
                                                             Text='<%# Eval("IsKiosk").ToString() == "0"? "N" : "Y"%>'>
                                     <%# Eval("IsKiosk").ToString() == "0"? "N" : "Y"%>
                                                         </asp:Label>
 
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                  <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                                <%= Localize("IS_PRIVATE") %>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>                                                       
+                                                       <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+                                                             ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Localize("Y") : Localize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Localize("Y") : Localize("N")%>                                                            
+                                                        </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField>
@@ -471,7 +632,7 @@
                                                             ToolTip="<%$Resources:OFFER_RESTRICTED_ALERT %>" CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.BlackOut")==1 %>' />
                                                         <asp:HiddenField ID="hdnIsBlackOut" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.BlackOut") %>' />
-
+                                                        <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>' />
                                                         <asp:ImageButton ID="btnNotBR" runat="server" ImageUrl="~/Images/NBR.png" CommandName="RCommand" OnClientClick="ShowProgress();"
                                                             ToolTip="<%$Resources:OFFER_RESTRICTED_ALERT %>" CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.Blackout")==2 %>' />
@@ -504,7 +665,7 @@
                                                                         <ItemTemplate>
                                                                             <asp:Label ID="lblRedemptionDateTime" runat="server" ToolTip='<%# Eval("RedemptionDateTime") %>'>
                                                                         <%# Eval("RedemptionDateTime") %>
-                                                                            </asp:Label>
+                                                                            </asp:Label>                                                                            
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>
                                                                     <asp:TemplateField>
@@ -610,23 +771,46 @@
                                         <asp:ListBox ID="lstProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
                                     </div>
                                    <div class="col-2">
-                                        <div class="input-group date datePicker" id="validFrom" data-target-input="nearest">
+                                        <%--<div class="input-group date datePicker" id="validFrom" data-target-input="nearest">
                                                 <asp:TextBox ID="validFromDate" placeholder="<%$Resources:VALIDFROM %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#validFrom" />
                                                 <div class="input-group-append" data-target="#validFrom" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
-                                            </div>
+                                            </div>--%>
+                                       <div class="input-group date datepicker" id="validFrom">
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="validFromDate" AutoPostBack="true" placeholder="<%$Resources:VALIDFROM %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
+                                                        <span class="input-group-addon cal" >
+                                                            <em class="fa fa-calendar p-2"></em>
+                                                        </span>
+                                                    </div>
                                     </div>
                                     <div class="col-2">
-                                        <div class="input-group date datePicker" id="validTo" data-target-input="nearest">
+                                        <%--<div class="input-group date datePicker" id="validTo" data-target-input="nearest">
                                                 <asp:TextBox ID="validToDate" placeholder="<%$Resources:VALIDTO %>" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#validTo" />
                                                 <div class="input-group-append" data-target="#validTo" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
-                                            </div>
-                                    </div>                               
+                                            </div>--%>
+                                        
+                                        <div class="input-group date datepicker" id="validTo">
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="validToDate" AutoPostBack="false" placeholder="<%$Resources:VALIDTO %>" ></asp:TextBox>
+                                                        <span class="input-group-addon cal">
+                                                            <em class="fa fa-calendar p-2"></em>
+                                                        </span>
+                                                    </div>
+                                    </div>
+                                      <div class="col-1 text-right" runat="server" id="dvFilterLabel">
+                                          <asp:Label ID="lblPrivate" runat="server" Font-Bold="true"><%= Localize("IS_PRIVATE") %></asp:Label>                                                                                   
+                                      </div>
+                                    <div class="col-2" runat="server" id="dvPrivateFilter" visible="false">                                        
+                                            <asp:DropDownList ID="ddlIsPrivate" runat="server" CssClass="form-control form-control-sm">
+                                            <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
+                                             <asp:ListItem Value="1" Text="<%$Resources:Yes %>"></asp:ListItem>
+                                             <asp:ListItem Value="0" Text="<%$Resources:No %>"></asp:ListItem>
+                                        </asp:DropDownList>                                          
+                                        </div>
                                     
-                                    <div class="col-2">
+                                    <div class="col-1">
                                        <asp:Button ID="btnGetResult" runat="server" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" OnClick="btnSearch_Click" Text="<%$Resources:SEARCH %>"></asp:Button>
                                     </div>
                                 </div>
@@ -768,6 +952,23 @@
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
+                                                                <%= Localize("IS_PRIVATE") %>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>
+                                                         <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+                                                             ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Localize("Y") : Localize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Localize("Y") : Localize("N")%>                                                            
+                                                        </asp:Label>
+
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+
+                                                <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
                                                                 <%= Localize("RESTRICTED") %>
                                                             </div>
                                                         </div>
@@ -780,7 +981,7 @@
                                                         <asp:ImageButton ID="btnNotBR" runat="server" ImageUrl="~/Images/NBR.png" CommandName="RCommand" OnClientClick="ShowProgress();"
                                                             ToolTip="This offer is restricted." CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.Blackout")==2 %>' />
-
+                                                        <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>'/>
                                                         <asp:HiddenField ID="hdnOfferMasterId" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>' />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
@@ -816,7 +1017,7 @@
                         </div>
                         <asp:UpdatePanel runat="server" ID="upOfferDetail1" UpdateMode="Conditional">
                             <ContentTemplate>
-                                <div class="modal-body p-2">
+                                <div class="modal-body p-2" style="overflow-y:scroll;max-height: 80vh;">
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="lblCampaignName" Text="<%$Resources:CAMPAIGN_NAME %>" runat="server"></asp:Label>
@@ -894,22 +1095,28 @@
                                         </div>
                                     </div>
                                     <div class="row form-group">
+                                        <div class="col-6 col-md-6">
+                                            <asp:Label ID="lblPlayerPrivateOffer" Text="<%$Resources:IS_PRIVATE %>" runat="server"></asp:Label>
+                                            <asp:TextBox ID="txtPlayerPrivateOffer" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                        </div>                                        
+                                    </div>
+                                    <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="lblIssuedProperty" Text="<%$Resources:PROPERTY %>" runat="server"></asp:Label></td>
-                                            <textarea cols="51" rows="3" readonly="readonly" class="form-control form-control-sm"><% =drPlayerOffer[18] %></textarea>
+                                            <textarea cols="51" rows="2" readonly="readonly" class="form-control form-control-sm"><% =drPlayerOffer[18] %></textarea>
                                         </div>
                                     </div>
 
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="Label8" Text="<%$Resources:DESCLAIMER %>" runat="server"></asp:Label></td>
-                                            <textarea cols="51" title="<% =drPlayerOffer[21] %>" rows="3" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[21] %></textarea>
+                                            <textarea cols="51" title="<% =drPlayerOffer[21] %>" rows="2" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[21] %></textarea>
                                         </div>
                                     </div>
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             <asp:Label ID="Label13" Text="<%$Resources:MEMO %>" runat="server"></asp:Label></td>
-                                            <textarea cols="51" rows="3" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[13] %></textarea></td>
+                                            <textarea cols="51" rows="2" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[13] %></textarea></td>
                                         </div>
                                     </div>
                                 </div>
@@ -962,6 +1169,13 @@
                                         <div class="col col-md">
                                             <asp:Label ID="lblUserID" Text="<%$Resources:USER_ID%>" runat="server"></asp:Label>
                                             <input type="text" class="form-control form-control-sm" value="<% =drMasterOffer[10] %>" readonly="readonly" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row form-group">                                        
+                                        <div class="col-6 col-md-6">
+                                            <asp:Label ID="lblIsPrivate" Text="<%$Resources:IS_PRIVATE%>" runat="server"></asp:Label>
+                                            <asp:TextBox ID="txtIsPrivateOffer" CssClass="form-control form-control-sm" ReadOnly="true" runat="server"></asp:TextBox>
                                         </div>
                                     </div>
 
@@ -1170,6 +1384,7 @@
                 </div>
             </div>
             <asp:HiddenField runat="server" ID="hdnAction" Value="0" />
+
         </ContentTemplate>
     </asp:UpdatePanel>
 </asp:Content>

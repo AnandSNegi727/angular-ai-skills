@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Reports.aspx.cs" Inherits="HA.HALo.WebApp.Reports" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Reports.aspx.cs" Inherits="ATI.Loyalty.WebApp.Reports" %>
 
 <%@ Register Assembly="Microsoft.ReportViewer.WebForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
     Namespace="Microsoft.Reporting.WebForms" TagPrefix="rsweb" %>
@@ -34,7 +34,7 @@
                 })
                     .parent("td").next("td").find("input")
                     .datepicker({                        
-                        dateFormat: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                        dateFormat: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                         changeMonth: true,
                         changeYear: true
                     });

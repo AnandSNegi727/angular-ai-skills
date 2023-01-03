@@ -16,25 +16,25 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Newtonsoft.Json;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static System.String;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     ///
@@ -92,7 +92,7 @@ namespace HA.HALo.WebApp
         private const string TIER_REASON = "TierReason";
         private const string LINKPLAYER_REASON = "LinkPlayerReason";
         private const int NINE_DIGIT_PLAYERID = 9;
-        private const string CLOSING_BRACKETS = ");";
+        private const string CLOSING_BRACKETS = ");";        
         /// <summary>
         /// The issuecomp
         /// </summary>
@@ -126,9 +126,9 @@ namespace HA.HALo.WebApp
         /// </summary>
         private const string DECEASEDPLAYER_LAUNCHWINDOW = "launchWindow('#dialog1','BadProfile_PopUp.aspx?Child=2','DECEASED/INACTIVE PLAYER',";
 
-        private string _loginName;      
-        
-        private ExclusionManagementManager _manager;     
+        private string _loginName;
+
+        private ExclusionManagementManager _manager;
 
         /// <summary>
         /// The ds address
@@ -183,7 +183,7 @@ namespace HA.HALo.WebApp
         /// <summary>
         /// The player identifier
         /// </summary>
-        private long playerID = 0;       
+        private long playerID = 0;
 
         /// <summary>
         /// The object group permission
@@ -405,6 +405,7 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("PlayerDashBoard.aspx load start");
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -424,16 +425,27 @@ namespace HA.HALo.WebApp
             hidUserDefaultProp.Value = Convert.ToString(Session["DefaultProp"]);
             if (!IsPostBack)
             {
+                LoggingManager.WriteInfo("PlayerDashBoard.aspx load first time start");
                 //Get Permission
                 string _GroupList = string.Empty;
                 if (Session[AD_GROUP_LIST] != null)
                 {
                     _GroupList = Convert.ToString(Session[AD_GROUP_LIST]);
-                }
-                GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
+                }                
                 GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
-                objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
 
+                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetFilteredGroupPermissions start");
+
+                if (Session[GROUP_PERMISSION] != null)
+                {
+                    objGroupPermissionInfo = (GroupPermissionInfo)Session[GROUP_PERMISSION];
+                }
+                else
+                {
+                    GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
+                    objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                }
+                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetFilteredGroupPermissions end");
                 dvOffers.Visible = objGroupPermissionInfo.VIEWOFFERSTAB;
 
                 dvPromotion.Visible = objGroupPermissionInfo.VIEWPROMOTIONSTAB;
@@ -441,7 +453,7 @@ namespace HA.HALo.WebApp
                 dvTrips.Visible = objGroupPermissionInfo.VIEWTRIPSTAB;
                 dvTierHistory.Visible = objGroupPermissionInfo.VIEWTIERHISTORYTAB;
                 dvTierPtEarn.Visible = objGroupPermissionInfo.VIEWTIERPOINTEARNINGSTAB;
-                                
+
                 dvCompEarn.Visible = objGroupPermissionInfo.VIEWCOMPEARNINGSTAB;
 
                 dvRunningBalance.Visible = objGroupPermissionInfo.VIEWRUNNINGBALANCESTAB;
@@ -454,23 +466,29 @@ namespace HA.HALo.WebApp
                 divContactInformation.Visible = objGroupPermissionInfo.VIEWCONTACTINFOTAB;
                 dvEventBlock.Visible = objGroupPermissionInfo.EBM_EVENTBLOCKVIEW;
                 dvPlayPlus.Visible = objGroupPermissionInfo.VIEWPLAYPLUS;
-                dvDiscounts.Visible = objGroupPermissionInfo.VIEWPLAYERDISCOUNTS;                
+                dvDiscounts.Visible = objGroupPermissionInfo.VIEWPLAYERDISCOUNTS;
                 dvHALoPayPlus.Visible = objGroupPermissionInfo.PP_VIEWPAYPLUSTAB;
-                
+
                 SessionInfo objSessionInfoNew = new SessionInfo();
                 objSessionInfoNew = (SessionInfo)Session["UserSessionData"];
                 _loginName = objSessionInfoNew.LoginName;
 
+                LoggingManager.WriteInfo("PlayerDashBoard.aspx SetupKisokManagerTab start");
                 SetupKisokManagerTab(objGroupPermissionInfo);
+                LoggingManager.WriteInfo("PlayerDashBoard.aspx SetupKisokManagerTab end");
                 dvPBTDownload.Visible = objGroupPermissionInfo.VIEWPROMOTRANSACTIONSTAB;
                 Session["ViewNineDigitExternalID"] = objGroupPermissionInfo.VIEWNINEDIGITEXTERNALID;
-                                
+
                 dvPlayerEarnings.Visible = objGroupPermissionInfo.VIEWPLAYERBUCKETEARNING;
 
                 //Custome Content
                 CustomButtonConfigurationManager _CustomButtonConfigManager = new CustomButtonConfigurationManager();
-                List<CustomButtonConfigurationEntity> objCustomContent = _CustomButtonConfigManager.GetCustomButtonDetail(new CustomButtonConfigurationEntity { Active = true });
 
+                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetCustomButtonDetail start");
+                List<CustomButtonConfigurationEntity> objCustomContent = _CustomButtonConfigManager.GetCustomButtonDetail(new CustomButtonConfigurationEntity { Active = true });
+                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetCustomButtonDetail end");
+
+                LoggingManager.WriteInfo("singh:CustomButtonConfigurationManager end");
                 dvCustomContent1.InnerText = objCustomContent.Where(x => x.ID == 1 && x.Dashboard == true).Select(u => u.DisplayName).FirstOrDefault();
                 dvCustomContent1.Visible = objGroupPermissionInfo.VIEW_CUSTOMCONTENT1 == true ? (objCustomContent.Where(x => x.ID == 1 && x.Dashboard == true).Count() > 0) ? true : false : false;
 
@@ -504,9 +522,16 @@ namespace HA.HALo.WebApp
                     }
                     else
                     {
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerInfo start");
+
+                        //Session[PLAYER_INFO] = PlayerDAL.getPlayerInfo(str_UniversalPlayerID);
                         var playerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID).FirstOrDefault();
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerInfo end");
                         if (playerInfo != null)
                         {
+
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx redirecting again to same page");
                             string externalPlayerID = string.Empty;
                             Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" +
                                               StringModifier.AdjustUniversalPlayerIdLength(str_UniversalPlayerID, out externalPlayerID) + "&PlayerId=" +
@@ -526,14 +551,21 @@ namespace HA.HALo.WebApp
                 }
                 Session[STR_UNIVERSAL_PLAYER_ID] = str_UniversalPlayerID.ToUpper().Trim();
                 // DisplayOverride();
-                hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
                 hidplayer.Value = Convert.ToString(Session[STR_UNIVERSAL_PLAYER_ID]);
 
                 if (!IsPostBack)
                 {
+                    List<PlayerInfo> lstPlayerInfo=new List<PlayerInfo>();
+                    LoggingManager.WriteInfo("PlayerDashBoard.aspx first time load");
                     if (!IsNullOrWhiteSpace(str_UniversalPlayerID))
                     {
-                        List<PlayerInfo> lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim());
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerInfo start");
+
+                        lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim());
+                        Session[PLAYER_INFO] = lstPlayerInfo.Any()? lstPlayerInfo : null;
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerInfo end");
                         if (lstPlayerInfo.Count > 0)
                         {
                             Session[IS_CREDIT_OR_LIMITED] = lstPlayerInfo[0].IsCreditOrLimited;
@@ -548,17 +580,8 @@ namespace HA.HALo.WebApp
                             {
                                 UvPlayerId = objPlayerManager.ConvertFromNineDigitPlayerID(UvPlayerId.Trim());
                             }
-                            if (!string.IsNullOrEmpty(lstPlayerInfo[0].NineDigitExternalID.ToString()) && Convert.ToBoolean(Session["ViewNineDigitExternalID"]))
-                            {
-                                lbl.Text = " - " + UvPlayerId + " - " + lstPlayerInfo[0].NineDigitExternalID.ToString() + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
-
-                                playrInfo = $" - {UvPlayerId} - {lstPlayerInfo[0].NineDigitExternalID} - {CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME)}";
-                            }
-                            else
-                            {
-                                lbl.Text = " - " + UvPlayerId + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
-                                playrInfo = $" - {UvPlayerId} - {CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME)}";
-                            }
+                            lbl.Text = " - " + UvPlayerId + " - " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME);
+                            playrInfo = $" - {UvPlayerId} - {CultureInfo.CurrentCulture.TextInfo.ToTitleCase(lstPlayerInfo[0].MIDDLENAME)}";
                             Session["PlayerInfo"] = playrInfo;
 
                             var middele = lstPlayerInfo[0].MIDDLENAME.Replace("'", "`");
@@ -587,7 +610,11 @@ namespace HA.HALo.WebApp
                             clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                         }
                         _manager = new ExclusionManagementManager();
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPatronExclusionsPlanStatus start");
                         List<PlayerExclusionFlagStatus> exclusionFlagStatus = _manager.GetPatronExclusionsPlanStatus(playerID, clientTime);
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPatronExclusionsPlanStatus end"); ;
                         if (exclusionFlagStatus != null && exclusionFlagStatus.Any())
                         {
                             var dapStatus = exclusionFlagStatus.Where(x => x.IsPlayerExclusion == true && x.IsLocalExclusion == false && x.IsConfigurableExclusion == false).FirstOrDefault();
@@ -605,10 +632,12 @@ namespace HA.HALo.WebApp
                             accessDAP = false;
                         }
 
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPropertyDAPbyPlayerID start");
                         // Property DAP
                         PropertyDAPPlanDAL objPropDapdal = new PropertyDAPPlanDAL();
                         DataSet dsPropertyDapGrid = objPropDapdal.GetPropertyDAPbyPlayerID(Convert.ToInt64(Session[PLAYER_ID]));
 
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPropertyDAPbyPlayerID end");
                         if (dsPropertyDapGrid != null)
                         {
                             if (dsPropertyDapGrid.Tables.Count > 0)
@@ -623,32 +652,38 @@ namespace HA.HALo.WebApp
                             }
                         }
 
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx PlayerDeceased start");
                         // Deceased Player
                         _Deceased = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session[PLAYER_ID]));
 
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx PlayerDeceased end");
                         // MergeVictim Player
                         MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx IsPlayerMergeVictim start");
                         _IsMergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(Convert.ToInt64(Session["PlayerId"]));
-                        bool Searched = (Request.QueryString["Searched"] != null) ? Convert.ToBoolean(Request.QueryString["Searched"].ToString()) : false;
-                        if (Searched)
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx IsPlayerMergeVictim start");
+                        if (Session["IsPlayerSearched"] != null && Convert.ToBoolean(Session["IsPlayerSearched"]))
                         {
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx insertPlayerAccessLog start");
                             if (_Dap || _Deceased || _IsMergeVictim || accessDAP || Archived)
                             {
                                 _accessControlManager.insertPlayerAccessLog(DateTime.Now, str_UniversalPlayerID, _loginName, Convert.ToInt64(Session[DEFAULT_PROPERTY]), PLAYERSTATUS_INACTIVE, false, "LoyaltyWebApp_PlayerDashboard");
                             }
                             else
                                 _accessControlManager.insertPlayerAccessLog(DateTime.Now, str_UniversalPlayerID, _loginName, Convert.ToInt64(Session[DEFAULT_PROPERTY]), PLAYERSTATUS_ACTIVE, false, "LoyaltyWebApp_PlayerDashboard");
+
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx insertPlayerAccessLog end");
                         }
                         try
                         {
                             if (Session[FLAG_POP] == null)
-                            {
-                                List<PlayerInfo> lstPlayerInfo = new List<PlayerInfo>();
-                                lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID);
+                            {                                                               
                                 if (playerID != 0)
                                 {
-                                    PlayerPin objPin = new PlayerPin();
-                                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                                    ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
+                                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                                     objPin.PlayerID = playerID;
                                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     objPin.GetPin();
@@ -658,9 +693,16 @@ namespace HA.HALo.WebApp
                                     }
                                 }
 
+                                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPropertType start");
                                 GetPropertType(playerID);
+                                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPropertType end");
+                                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetTierDetails start");
                                 GetTierDetails(playerID);
+                                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetTierDetails end");
+                                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPlayedProperty start");
                                 GetPlayedProperty(playerID);
+
+                                LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPlayedProperty end");
                                 // ScriptManager.RegisterStartupScript(Page, this.GetType(), "doTimerSync", "doTimerSync();", true);
                                 //ifrContent.Attributes.Add("src", "PlayerDashBoardDetails.aspx");
                                 // hdnTabName.Value = "ctl00_ContentPlaceHolder1_dvPlayer";
@@ -674,15 +716,23 @@ namespace HA.HALo.WebApp
                         // For ConfigCode StandardCardPrinting
                         try
                         {
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPlayedProperty start");
                             GetPlayedProperty(playerID);
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx GetPlayedProperty end");
                             DataSet dsStandardCardPrinting = null;
 
                             string playerFullName = string.Empty;
                             string ConfigValStandardCardPrinting = string.Empty;
                             List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
-                            lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID.Trim());
-                            dsStandardCardPrinting = ConfigDetailsDAL.GetConfigInfoByCode(STANDARD_CARD_PRINTING);
 
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerTierInfo start");
+                            lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID.Trim());
+
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerTierInfo end");
+
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx GetConfigInfoByCode start");
+                            dsStandardCardPrinting = ConfigDetailsDAL.GetConfigInfoByCode(STANDARD_CARD_PRINTING);
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx GetConfigInfoByCode end");
                             if (lstPlayerTierInfo.Count > 0)
                                 hidTierExpiration.Value = lstPlayerTierInfo[0].EXPIRATIONDATE.ToShortDateString();
 
@@ -690,7 +740,11 @@ namespace HA.HALo.WebApp
                                 ConfigValStandardCardPrinting = Convert.ToString(dsStandardCardPrinting.Tables[0].Rows[0][CONFIG_VALUE_1].ToString());
 
                             hidStndCardPrint.Value = ConfigValStandardCardPrinting.ToUpper();
+
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx CanPrintExpireDate start");
                             hidCanPrint.Value = PlayerDAL.CanPrintExpireDate(playerID).ToString();
+
+                            LoggingManager.WriteInfo("PlayerDashBoard.aspx CanPrintExpireDate end");
                         }
                         catch (Exception ex)
                         {
@@ -700,8 +754,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         if (str_UniversalPlayerID != Empty)
-                        {
-                            List<PlayerInfo> lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim());
+                        {                            
                             if (lstPlayerInfo.Count > 0)
                             {
                                 Label lbl = (Label)Master.FindControl(LBL_CONTENT);
@@ -732,7 +785,10 @@ namespace HA.HALo.WebApp
                     Session[EXPIRED_ID] = null;
                     try
                     {
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetIndentificationValidationCheck start");
                         DataSet _checkIdentityficationExpired = PlayerDAL.GetIndentificationValidationCheck(playerID);
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetIndentificationValidationCheck end");
                         if (_checkIdentityficationExpired != null)
                         {
                             if (_checkIdentityficationExpired.Tables.Count > 0)
@@ -743,7 +799,7 @@ namespace HA.HALo.WebApp
                                     if (id != String.Empty)
                                     {
                                         Int64 identificationid = Convert.ToInt64(id);
-                                        Session[EXPIRED_ID] = id;                                                                               
+                                        Session[EXPIRED_ID] = id;
                                     }
                                 }
                             }
@@ -760,7 +816,10 @@ namespace HA.HALo.WebApp
                     Session[TEMP_PLAYER] = null;
                     try
                     {
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetTempPlayerDetails start");
                         DataSet _checkTempPlayer = PlayerDAL.GetTempPlayerDetails(playerID);
+
+                        LoggingManager.WriteInfo("PlayerDashBoard.aspx GetTempPlayerDetails end");
                         if (_checkTempPlayer != null)
                         {
                             if (_checkTempPlayer.Tables.Count > 0)
@@ -784,7 +843,10 @@ namespace HA.HALo.WebApp
                 Session[TEMP_ADDRESS_FLAG] = null;
                 try
                 {
+                    LoggingManager.WriteInfo("PlayerDashBoard.aspx CheckTempAddressFlag start");
                     Session[TEMP_ADDRESS_FLAG] = PlayerDAL.CheckTempAddressFlag(playerID);
+
+                    LoggingManager.WriteInfo("PlayerDashBoard.aspx CheckTempAddressFlag end");
                 }
                 catch (Exception ex)
                 {
@@ -795,6 +857,8 @@ namespace HA.HALo.WebApp
             Session["SelectedTheoWinGraphType"] = null;
             Session["TierPointBucketViewId"] = null;
             Session["TierPointDataPrecision"] = null;
+            Session["IsPlayerSearched"] = null;
+            LoggingManager.WriteInfo("PlayerDashBoard.aspx load end");
         }
 
 
@@ -1301,7 +1365,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private List<PlayerRestriction> GetPlayerRestriction(long playerId, long propertyId, List<Restrictions> restrictions, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             List<PlayerRestriction> playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, restrictions, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

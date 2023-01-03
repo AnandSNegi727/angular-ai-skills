@@ -1,5 +1,5 @@
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,14 +46,6 @@ namespace BUSINESS.Interfaces
         /// <param name="corporateReward">The corporate reward.</param>
         /// <returns></returns>
         long USP_UC_PL_CorporateRewardAdjustment_Insert(CorporateRewardInfo corporateReward);
-
-        /// <summary>
-        /// Usps the uc x property corporate reward mapping insert.
-        /// </summary>
-        /// <param name="corporateRewardID">The corporate reward identifier.</param>
-        /// <param name="propertyIDs">The property i ds.</param>
-        /// <returns></returns>
-        string USP_UC_X_PropertyCorporateRewardMapping_Insert(long corporateRewardID, string propertyIDs);
 
         /// <summary>
         /// Gets the CorporateReward-Property Mappings for given CorporateReward.

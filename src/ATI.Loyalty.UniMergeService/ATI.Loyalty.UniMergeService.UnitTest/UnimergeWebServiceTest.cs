@@ -1,19 +1,19 @@
-﻿using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using HA.Common.Authentication;
-using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared.BusinessObjects.DataStore;
+﻿using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.ServiceHost;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace OasisLoyalty.UniMergeService.UnitTest
 {
@@ -41,7 +41,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         /// </summary>
         private UniMergeWebService unimergeWebService = null;
 
-        private Mock<IExclusionManager> _exclusionManager = null;        
+        private Mock<IExclusionManager> _exclusionManager = null;
 
         private long totalRecords;
         #endregion
@@ -167,7 +167,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Execute_When_MergeTierPoints_Throws_Error()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.MergeTierPoints(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(),false)).Throws(new Exception());
+            _uniMergeServiceDAL.Setup(x => x.MergeTierPoints(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), false)).Throws(new Exception());
 
             //Act
             bool mergeTierPoints = unimergeWebService.MergeTierPoints(0, 0, 0, 0, 0);
@@ -226,7 +226,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             //Assert
             Assert.IsNotNull(mergePlayerBuckets);
             Assert.AreEqual(true, mergePlayerBuckets);
-        } 
+        }
 
         /// <summary>
         /// Executes the when merge player buckets throws error.
@@ -276,9 +276,9 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             //Assert
             Assert.IsNotNull(mergePlay);
             Assert.AreEqual(false, mergePlay);
-        }     
+        }
 
-       
+
         /// <summary>
         /// Executes the when merge achievers returns true.
         /// </summary>
@@ -354,10 +354,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Execute_When_RebuildTrips_Returns_true()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(),It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
+            _uniMergeServiceDAL.Setup(x => x.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(true);
 
             //Act
-            bool rebuildTrips = unimergeWebService.RebuildTrips(0,0,0, 0, string.Empty);
+            bool rebuildTrips = unimergeWebService.RebuildTrips(0, 0, 0, string.Empty);
 
             //Assert
             Assert.IsNotNull(rebuildTrips);
@@ -371,10 +371,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Execute_When_RebuildTrips_Throws_Error()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(),It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
+            _uniMergeServiceDAL.Setup(x => x.RebuildTrips(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
 
             //Act
-            bool rebuildTrips = unimergeWebService.RebuildTrips(0,0,0, 0, string.Empty);
+            bool rebuildTrips = unimergeWebService.RebuildTrips(0, 0, 0, string.Empty);
 
             //Assert
             Assert.IsNotNull(rebuildTrips);
@@ -483,73 +483,73 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             Assert.AreEqual(-1, getMergePlayerInfo);
         }
 
-		/// <summary>
-		/// Executes the when get inquiry status returns valid dataset.
-		/// </summary>
-		[TestMethod]
-		public void Execute_When_GetInquiryStatus_Returns_ValidDataset()
-		{
-			//Arrange
-			_uniMergeServiceDAL.Setup(x => x.GetInquiryStatus(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(new System.Data.DataSet());
+        /// <summary>
+        /// Executes the when get inquiry status returns valid dataset.
+        /// </summary>
+        [TestMethod]
+        public void Execute_When_GetInquiryStatus_Returns_ValidDataset()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetInquiryStatus(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(new System.Data.DataSet());
 
-			//Act
-			DataSet getInquiryStatus = unimergeWebService.GetInquiryStatus(string.Empty, 0, string.Empty);
+            //Act
+            DataSet getInquiryStatus = unimergeWebService.GetInquiryStatus(string.Empty, 0, string.Empty);
 
-			//Assert
-			Assert.IsNotNull(getInquiryStatus);
-		}
+            //Assert
+            Assert.IsNotNull(getInquiryStatus);
+        }
 
-		/// <summary>
-		/// Executes the when get inquiry status throws error.
-		/// </summary>
-		[TestMethod]
-		public void Execute_When_GetInquiryStatus_Throws_Error()
-		{
-			//Arrange
-			_uniMergeServiceDAL.Setup(x => x.GetInquiryStatus(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
+        /// <summary>
+        /// Executes the when get inquiry status throws error.
+        /// </summary>
+        [TestMethod]
+        public void Execute_When_GetInquiryStatus_Throws_Error()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetInquiryStatus(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
 
-			//Act
-			DataSet getInquiryStatus = unimergeWebService.GetInquiryStatus(string.Empty, 0, string.Empty);
+            //Act
+            DataSet getInquiryStatus = unimergeWebService.GetInquiryStatus(string.Empty, 0, string.Empty);
 
-			//Assert
-			Assert.IsNull(getInquiryStatus);
-		}
-		/// <summary>
-		/// Executes the when get player details to merge returns valid dataset.
-		/// </summary>
-		[TestMethod]
-		public void Execute_When_GetPlayerDetailsToMerge_Returns_ValidDataset()
-		{
-			//Arrange
-			_uniMergeServiceDAL.Setup(x => x.GetPlayerDetailsToMerge(It.IsAny<long>())).Returns(new System.Data.DataSet());
+            //Assert
+            Assert.IsNull(getInquiryStatus);
+        }
+        /// <summary>
+        /// Executes the when get player details to merge returns valid dataset.
+        /// </summary>
+        [TestMethod]
+        public void Execute_When_GetPlayerDetailsToMerge_Returns_ValidDataset()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetPlayerDetailsToMerge(It.IsAny<long>())).Returns(new System.Data.DataSet());
 
-			//Act
-			DataSet getPlayerDetailsToMerge = unimergeWebService.GetPlayerDetailsToMerge(0);
+            //Act
+            DataSet getPlayerDetailsToMerge = unimergeWebService.GetPlayerDetailsToMerge(0);
 
-			//Assert
-			Assert.IsNotNull(getPlayerDetailsToMerge);
-		}
+            //Assert
+            Assert.IsNotNull(getPlayerDetailsToMerge);
+        }
 
-		/// <summary>
-		/// Executes the when get player details to merge throws error.
-		/// </summary>
-		[TestMethod]
-		public void Execute_When_GetPlayerDetailsToMerge_Throws_Error()
-		{
-			//Arrange
-			_uniMergeServiceDAL.Setup(x => x.GetPlayerDetailsToMerge(It.IsAny<long>())).Throws(new Exception());
+        /// <summary>
+        /// Executes the when get player details to merge throws error.
+        /// </summary>
+        [TestMethod]
+        public void Execute_When_GetPlayerDetailsToMerge_Throws_Error()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetPlayerDetailsToMerge(It.IsAny<long>())).Throws(new Exception());
 
-			//Act
-			DataSet getPlayerDetailsToMerge = unimergeWebService.GetPlayerDetailsToMerge(0);
+            //Act
+            DataSet getPlayerDetailsToMerge = unimergeWebService.GetPlayerDetailsToMerge(0);
 
-			//Assert
-			Assert.IsNull(getPlayerDetailsToMerge);
-		}
+            //Assert
+            Assert.IsNull(getPlayerDetailsToMerge);
+        }
 
-		/// <summary>
-		/// Executes the when check merge status returns valid result.
-		/// </summary>
-		[TestMethod]
+        /// <summary>
+        /// Executes the when check merge status returns valid result.
+        /// </summary>
+        [TestMethod]
         public void Execute_When_CheckMergeStatus_Returns_ValidResult()
         {
             //Arrange
@@ -580,42 +580,42 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             Assert.AreEqual(-1, checkMergeStatus);
         }
 
-		/// <summary>
-		/// Executes the when get property to merge returns valid dataset.
-		/// </summary>
-		[TestMethod]
-		public void Execute_When_GetPropertyToMerge_Returns_ValidDataset()
-		{
-			//Arrange
-			_uniMergeServiceDAL.Setup(x => x.GetPropertyToMerge(It.IsAny<long>(), It.IsAny<long>())).Returns(new System.Data.DataSet());
+        /// <summary>
+        /// Executes the when get property to merge returns valid dataset.
+        /// </summary>
+        [TestMethod]
+        public void Execute_When_GetPropertyToMerge_Returns_ValidDataset()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetPropertyToMerge(It.IsAny<long>(), It.IsAny<long>())).Returns(new System.Data.DataSet());
 
-			//Act
-			DataSet getPropertyToMerge = unimergeWebService.GetPropertyToMerge(0, 0);
+            //Act
+            DataSet getPropertyToMerge = unimergeWebService.GetPropertyToMerge(0, 0);
 
-			//Assert
-			Assert.IsNotNull(getPropertyToMerge);
-		}
+            //Assert
+            Assert.IsNotNull(getPropertyToMerge);
+        }
 
-		/// <summary>
-		/// Executes the when get property to merge throws error.
-		/// </summary>
-		[TestMethod]
-		public void Execute_When_GetPropertyToMerge_Throws_Error()
-		{
-			//Arrange
-			_uniMergeServiceDAL.Setup(x => x.GetPropertyToMerge(It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception());
+        /// <summary>
+        /// Executes the when get property to merge throws error.
+        /// </summary>
+        [TestMethod]
+        public void Execute_When_GetPropertyToMerge_Throws_Error()
+        {
+            //Arrange
+            _uniMergeServiceDAL.Setup(x => x.GetPropertyToMerge(It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception());
 
-			//Act
-			DataSet getPropertyToMerge = unimergeWebService.GetPropertyToMerge(0, 0);
+            //Act
+            DataSet getPropertyToMerge = unimergeWebService.GetPropertyToMerge(0, 0);
 
-			//Assert
-			Assert.IsNotNull(getPropertyToMerge);
-		}
+            //Assert
+            Assert.IsNotNull(getPropertyToMerge);
+        }
 
-		/// <summary>
-		/// Executes the when insert merge session values returns valid result.
-		/// </summary>
-		[TestMethod]
+        /// <summary>
+        /// Executes the when insert merge session values returns valid result.
+        /// </summary>
+        [TestMethod]
         public void Execute_When_InsertMergeSessionValues_Returns_ValidResult()
         {
             //Arrange
@@ -705,44 +705,44 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             _uniMergeServiceDAL.Verify(x => x.InsertMergeSessionValues(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<DateTimeOffset>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long?>()), Times.AtLeastOnce);
         }
 
-		/// <summary>
-		/// Executes the get out bound inquiry status when return valid dataset.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetOutBoundInquiryStatus_When_Return_Valid_Dataset()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetOutBoundInquiryStatus(It.IsAny<string>())).Returns(new DataSet { });
+        /// <summary>
+        /// Executes the get out bound inquiry status when return valid dataset.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetOutBoundInquiryStatus_When_Return_Valid_Dataset()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetOutBoundInquiryStatus(It.IsAny<string>())).Returns(new DataSet { });
 
-			//Act
-			ds = unimergeWebService.GetOutBoundInquiryStatus(string.Empty);
+            //Act
+            ds = unimergeWebService.GetOutBoundInquiryStatus(string.Empty);
 
-			//Assert
-			Assert.IsNotNull(ds);
-		}
+            //Assert
+            Assert.IsNotNull(ds);
+        }
 
-		/// <summary>
-		/// Executes the get out bound inquiry status when throws exception.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetOutBoundInquiryStatus_When_Throws_Exception()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetOutBoundInquiryStatus(It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
+        /// <summary>
+        /// Executes the get out bound inquiry status when throws exception.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetOutBoundInquiryStatus_When_Throws_Exception()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetOutBoundInquiryStatus(It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
 
-			//Act
-			ds = unimergeWebService.GetOutBoundInquiryStatus(string.Empty);
+            //Act
+            ds = unimergeWebService.GetOutBoundInquiryStatus(string.Empty);
 
-			//Assert
-			Assert.AreEqual(null, ds);
-		}
+            //Assert
+            Assert.AreEqual(null, ds);
+        }
 
-		/// <summary>
-		/// Executes the player deceased when return valid data.
-		/// </summary>
-		[TestMethod]
+        /// <summary>
+        /// Executes the player deceased when return valid data.
+        /// </summary>
+        [TestMethod]
         public void Execute_PlayerDeceased_When_Return_True()
         {
             //Arrange
@@ -772,7 +772,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             //Assert
             Assert.AreEqual(false, deceased);
         }
-        
+
         /// <summary>
         /// Executes the player tier expired when return valid data.
         /// </summary>
@@ -958,78 +958,78 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             _uniMergeServiceDAL.Verify(x => x.InsertMergeFailed(It.IsAny<long>(), It.IsAny<DateTimeOffset>(), It.IsAny<string>(), It.IsAny<long>()), Times.AtLeastOnce);
         }
 
-		/// <summary>
-		/// Executes the get enrollment type list when return valid data.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetEnrollmentTypeList_When_Return_Valid_Data()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetEnrollmentTypeList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>())).Returns(new DataSet());
+        /// <summary>
+        /// Executes the get enrollment type list when return valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetEnrollmentTypeList_When_Return_Valid_Data()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetEnrollmentTypeList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>())).Returns(new DataSet());
 
-			//Act
-			ds = unimergeWebService.GetEnrollmentTypeList(true, 1, 1);
+            //Act
+            ds = unimergeWebService.GetEnrollmentTypeList(true, 1, 1);
 
-			//Assert
-			Assert.IsNotNull(ds);
-		}
+            //Assert
+            Assert.IsNotNull(ds);
+        }
 
-		/// <summary>
-		/// Executes the get enrollment type list when throws exception.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetEnrollmentTypeList_When_Throws_Exception()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetEnrollmentTypeList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception());
+        /// <summary>
+        /// Executes the get enrollment type list when throws exception.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetEnrollmentTypeList_When_Throws_Exception()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetEnrollmentTypeList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception());
 
-			//Act
-			ds = unimergeWebService.GetEnrollmentTypeList(true, 1, 1);
+            //Act
+            ds = unimergeWebService.GetEnrollmentTypeList(true, 1, 1);
 
-			//Assert
-			Assert.AreEqual(null, ds);
-		}
+            //Assert
+            Assert.AreEqual(null, ds);
+        }
 
-		/// <summary>
-		/// Executes the get player external flags when return valid data.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetPlayerExternalFlags_When_Return_Valid_Data()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>(), It.IsAny<string>())).Returns(new DataSet());
+        /// <summary>
+        /// Executes the get player external flags when return valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetPlayerExternalFlags_When_Return_Valid_Data()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>(), It.IsAny<string>())).Returns(new DataSet());
 
-			//Act
-			ds = unimergeWebService.GetPlayerExternalFlags(1, string.Empty);
+            //Act
+            ds = unimergeWebService.GetPlayerExternalFlags(1, string.Empty);
 
-			//Assert
-			Assert.IsNotNull(ds);
-		}
+            //Assert
+            Assert.IsNotNull(ds);
+        }
 
-		/// <summary>
-		/// Executes the get player external flags when throws exception.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetPlayerExternalFlags_When_Throws_Exception()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
+        /// <summary>
+        /// Executes the get player external flags when throws exception.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetPlayerExternalFlags_When_Throws_Exception()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
 
-			//Act
-			ds = unimergeWebService.GetPlayerExternalFlags(1, string.Empty);
+            //Act
+            ds = unimergeWebService.GetPlayerExternalFlags(1, string.Empty);
 
-			//Assert
-			Assert.AreEqual(null, ds);
-		}
+            //Assert
+            Assert.AreEqual(null, ds);
+        }
 
-		/// <summary>
-		/// Executes the usp uc pl external flags add when successfull.
-		/// </summary>
-		[TestMethod]
+        /// <summary>
+        /// Executes the usp uc pl external flags add when successfull.
+        /// </summary>
+        [TestMethod]
         public void Execute_USP_UC_PL_ExternalFlags_Add_When_Successfull()
         {
             //Arrange
@@ -1058,44 +1058,44 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             Assert.AreEqual(-1, externalFlag);
         }
 
-		/// <summary>
-		/// Executes the get property by property identifier when return valid data.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetPropertyByPropID_When_Return_Valid_Data()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetPropertyByPropID(It.IsAny<long>())).Returns(new DataSet());
+        /// <summary>
+        /// Executes the get property by property identifier when return valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetPropertyByPropID_When_Return_Valid_Data()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetPropertyByPropID(It.IsAny<long>())).Returns(new DataSet());
 
-			//Act
-			ds = unimergeWebService.GetPropertyByPropID(1);
+            //Act
+            ds = unimergeWebService.GetPropertyByPropID(1);
 
-			//Assert
-			Assert.IsNotNull(ds);
-		}
+            //Assert
+            Assert.IsNotNull(ds);
+        }
 
-		/// <summary>
-		/// Executes the get property by property identifier when throws exception.
-		/// </summary>
-		[TestMethod]
-		public void Execute_GetPropertyByPropID_When_Throws_Exception()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.GetPropertyByPropID(It.IsAny<long>())).Throws(new Exception());
+        /// <summary>
+        /// Executes the get property by property identifier when throws exception.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetPropertyByPropID_When_Throws_Exception()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.GetPropertyByPropID(It.IsAny<long>())).Throws(new Exception());
 
-			//Act
-			ds = unimergeWebService.GetPropertyByPropID(1);
+            //Act
+            ds = unimergeWebService.GetPropertyByPropID(1);
 
-			//Assert
-			Assert.AreEqual(null, ds);
-		}
+            //Assert
+            Assert.AreEqual(null, ds);
+        }
 
-		/// <summary>
-		/// Executes the usp uc pl external flags get when return valid data.
-		/// </summary>
-		[TestMethod]
+        /// <summary>
+        /// Executes the usp uc pl external flags get when return valid data.
+        /// </summary>
+        [TestMethod]
         public void Execute_USP_UC_PL_ExternalFlags_Get_When_Return_Valid_Data()
         {
             //Arrange
@@ -1239,44 +1239,44 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             Assert.AreEqual(false, authorizeUser);
         }
 
-		/// <summary>
-		/// Executes the ad group user property access when return valid data.
-		/// </summary>
-		[TestMethod]
-		public void Execute_ADGroupUserPropertyAccess_When_Return_Valid_Data()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.ADGroupUserPropertyAccess(It.IsAny<string>())).Returns(new DataSet());
+        /// <summary>
+        /// Executes the ad group user property access when return valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_ADGroupUserPropertyAccess_When_Return_Valid_Data()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.ADGroupUserPropertyAccess(It.IsAny<string>())).Returns(new DataSet());
 
-			//Act
-			ds = unimergeWebService.ADGroupUserPropertyAccess(string.Empty);
+            //Act
+            ds = unimergeWebService.ADGroupUserPropertyAccess(string.Empty);
 
-			//Assert
-			Assert.IsNotNull(ds);
-		}
+            //Assert
+            Assert.IsNotNull(ds);
+        }
 
-		/// <summary>
-		/// Executes the ad group user property access when throws exception.
-		/// </summary>
-		[TestMethod]
-		public void Execute_ADGroupUserPropertyAccess_When_ThrowsException()
-		{
-			//Arrange
-			DataSet ds = null;
-			_uniMergeServiceDAL.Setup(x => x.ADGroupUserPropertyAccess(It.IsAny<string>())).Throws(new Exception());
+        /// <summary>
+        /// Executes the ad group user property access when throws exception.
+        /// </summary>
+        [TestMethod]
+        public void Execute_ADGroupUserPropertyAccess_When_ThrowsException()
+        {
+            //Arrange
+            DataSet ds = null;
+            _uniMergeServiceDAL.Setup(x => x.ADGroupUserPropertyAccess(It.IsAny<string>())).Throws(new Exception());
 
-			//Act
-			ds = unimergeWebService.ADGroupUserPropertyAccess(string.Empty);
+            //Act
+            ds = unimergeWebService.ADGroupUserPropertyAccess(string.Empty);
 
-			//Assert
-			Assert.AreEqual(null, ds);
-		}
+            //Assert
+            Assert.AreEqual(null, ds);
+        }
 
-		/// <summary>
-		/// Executes the when override log login result successfull.
-		/// </summary>
-		[TestMethod]
+        /// <summary>
+        /// Executes the when override log login result successfull.
+        /// </summary>
+        [TestMethod]
         public void Execute_When_OverrideLogLoginResult_Successfull()
         {
             //Arrange
@@ -1457,7 +1457,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             //Assert
             Assert.IsNotNull(mergeTransactiondetail);
         }
-        
+
 
         /// <summary>
         /// Executes the merge promo achievers throws exception.
@@ -1470,7 +1470,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             //_mergeTransactionDetail.SurvivorPlayerId = 100000;
             //_mergeTransactionDetail.PropertyId = 1;
 
-           
+
             ////Act
             //bool result = unimergeWebService.MergePromoAchievers(_mergeTransactionDetail, 1);
 
@@ -1676,7 +1676,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             _uniMergeServiceDAL.Setup(x => x.OverrideLogLoginResult(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
 
             //Act
-            unimergeWebService.OverrideLogLoginResult(string.Empty,string.Empty,string.Empty,1,string.Empty);
+            unimergeWebService.OverrideLogLoginResult(string.Empty, string.Empty, string.Empty, 1, string.Empty);
 
             //Assert
             _logger.Verify(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()), Times.Once);
@@ -1689,10 +1689,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Execute_When_MergeOutbound_Error()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x =>x.MergeOutbound(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<char>(), It.IsAny<long>())).Throws(new Exception());
+            _uniMergeServiceDAL.Setup(x => x.MergeOutbound(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<char>(), It.IsAny<long>())).Throws(new Exception());
 
             //Act
-            unimergeWebService.MergeOutbound(0,0,0,0,'\0',0);
+            unimergeWebService.MergeOutbound(0, 0, 0, 0, '\0', 0);
 
             //Assert
             _logger.Verify(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()), Times.Once);
@@ -1786,10 +1786,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Exec_GetAllActiveTransactions_Error()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.GetAllActiveTransactions(It.IsAny<int>(), It.IsAny<long>(), It.IsAny<char>(), It.IsAny<long>(),It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
+            _uniMergeServiceDAL.Setup(x => x.GetAllActiveTransactions(It.IsAny<int>(), It.IsAny<long>(), It.IsAny<char>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
 
             //Act
-            unimergeWebService.GetAllActiveTransactions(1,1,'\0',1,1,string.Empty);
+            unimergeWebService.GetAllActiveTransactions(1, 1, '\0', 1, 1, string.Empty);
 
             //Assert
             _logger.Verify(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()), Times.Once);
@@ -1802,7 +1802,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Exec_GetMergeSessionHistory()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<DataTable>(), It.IsAny<int>(),out totalRecords,null,null)).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { Status = "Test", MassMergeId = 1, VictimPlayerUniversalId = "CX0000000001", SurvivorPlayerUniversalId = "CX0000000002" } });
+            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, null, null)).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { Status = "Test", MassMergeId = 1, VictimPlayerUniversalId = "CX0000000001", SurvivorPlayerUniversalId = "CX0000000002" } });
 
             //Act
             List<MergeEnquiryHistory> lstMergeEnquiryHistory = unimergeWebService.GetMergeSessionHistory(0, 0, 0, string.Empty, null, null, null, 0, out totalRecords, null, null);
@@ -1823,7 +1823,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Exec_GetMergeSessionHistory_Error()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, null, null)).Throws(new Exception { });
+            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, null, null)).Throws(new Exception { });
             _logger.Setup(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()));
             //Act
             List<MergeEnquiryHistory> lstMergeEnquiryHistory = unimergeWebService.GetMergeSessionHistory(0, 0, 0, string.Empty, null, null, null, 0, out totalRecords, null, null);
@@ -1913,7 +1913,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             _uniMergeServiceDAL.Setup(x => x.MergeEventBlock(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Returns(true);
 
             //Act
-            bool result = unimergeWebService.MergeEventBlock(1,1,1,1,1,1);
+            bool result = unimergeWebService.MergeEventBlock(1, 1, 1, 1, 1, 1);
 
             //Assert
             Assert.IsNotNull(result);
@@ -1980,10 +1980,10 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             //Arrange
             _uniMergeServiceDAL.Setup(x => x.UnMergeAchievers(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>()));
             //Act
-             unimergeWebService.UnMergeAchievers(1, 1, 1, 1, 1, 1, 1);
+            unimergeWebService.UnMergeAchievers(1, 1, 1, 1, 1, 1, 1);
 
             //Assert
-            _uniMergeServiceDAL.Verify(x => x.UnMergeAchievers(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(),It.IsAny<long>()), Times.Once);
+            _uniMergeServiceDAL.Verify(x => x.UnMergeAchievers(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>()), Times.Once);
         }
 
         /// <summary>
@@ -2191,13 +2191,13 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Exec_UnMergePromo_Exception()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.UnMergePromo( It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception { });
+            _uniMergeServiceDAL.Setup(x => x.UnMergePromo(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception { });
             _logger.Setup(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()));
             //Act
             unimergeWebService.UnMergePromo(1, 1, 1, 1, 1);
 
             //Assert
-            _uniMergeServiceDAL.Verify(x => x.UnMergePromo( It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>()), Times.Once);
+            _uniMergeServiceDAL.Verify(x => x.UnMergePromo(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>()), Times.Once);
             _logger.Verify(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()));
         }
 
@@ -2258,7 +2258,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         {
 
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.GetVictimIDFromSurvivorID(It.IsAny<long>())).Throws(new Exception { Source = "Moq"});
+            _uniMergeServiceDAL.Setup(x => x.GetVictimIDFromSurvivorID(It.IsAny<long>())).Throws(new Exception { Source = "Moq" });
             _logger.Setup(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()));
             //Act
             string result = unimergeWebService.GetVictimIDFromSurvivorID(1);
@@ -2309,13 +2309,13 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Test_GetAllActiveProperties_CorrectResult()
         {
             // Arrange 
-            DataSet dataset = new DataSet() {};
+            DataSet dataset = new DataSet() { };
             dataset.Tables.Add(new DataTable());
             DataTable table = dataset.Tables[0];
             DataRow row = table.NewRow();
             table.Rows.Add(row);
             _uniMergeServiceDAL.Setup(x => x.GetAllActiveProperties()).Returns(dataset);
-            
+
             // Act
             DataSet result = unimergeWebService.GetAllActiveProperties();
 
@@ -2339,7 +2339,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             // Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(0, result.Tables.Count);
-            _logger.Verify(x=>x.Error(It.IsAny<string>(), It.IsAny<long?>()), Times.Once);
+            _logger.Verify(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()), Times.Once);
         }
 
         /// <summary>

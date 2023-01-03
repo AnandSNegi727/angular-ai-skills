@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,7 +6,7 @@ using System.Configuration.Install;
 using System.Linq;
 using System.Configuration;
 using System.Diagnostics;
-
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -19,7 +19,8 @@ namespace HA.HALo.Lounge.Client
         private const string swipeMode_key = "SWIPEMODE";
         private const string comPort_Key = "COMPORT";
         private const string useLegacyCard_Key = "USELEGACYCARD";
-        private const string legacyLookupDB_Key = "LEGACYLOOKUP";
+        private const string legacyLookupDB_Key = "OasisLoyaltyDB";
+        private const string ColorTheme_Key = "ColorTheme";
 
         public LoungeInstaller()
         {
@@ -36,6 +37,7 @@ namespace HA.HALo.Lounge.Client
             string comPort = this.Context.Parameters[comPort_Key];
             string useLegacyCard = this.Context.Parameters[useLegacyCard_Key];
             string legacyLookup = this.Context.Parameters[legacyLookupDB_Key];
+            string ColorTheme = this.Context.Parameters[ColorTheme_Key];
 
             if (string.IsNullOrEmpty(serviceURL))
             {
@@ -62,6 +64,11 @@ namespace HA.HALo.Lounge.Client
                 throw new Exception("Cannon Proceed with Installation. Use Legacy Card should be defined.");
             }
 
+            if (string.IsNullOrEmpty(ColorTheme))
+            {
+                throw new Exception("Cannon Proceed with Installation. Color Theme should be defined.");
+            }
+
             try
             {
                 string path = targetdir + "HA.HALo.Lounge.Client.exe";
@@ -73,7 +80,7 @@ namespace HA.HALo.Lounge.Client
 
                 config.SectionGroups["system.serviceModel"].Sections["client"].SectionInformation.SetRawXml(rawXML);
 
-                config.ConnectionStrings.ConnectionStrings["LegacyLookup"].ConnectionString = legacyLookup;
+                config.ConnectionStrings.ConnectionStrings[GlobalConstants.OasisLoyaltyDB].ConnectionString = legacyLookup;
 
                 //config.SectionGroups["applicationSettings"].SectionGroups["HA.HALo.Lounge.Client.Properties.Settings"].Sections["Setting"].
 
@@ -90,6 +97,9 @@ namespace HA.HALo.Lounge.Client
                 updatedXml.Append("</setting>");
                 updatedXml.Append("<setting name=\"UseLegacyCard\" serializeAs=\"String\">");
                 updatedXml.Append(" <value>" + useLegacyCard + "</value> ");
+                updatedXml.Append("</setting>");
+                updatedXml.Append("<setting name=\"ColorTheme\" serializeAs=\"String\">");
+                updatedXml.Append(" <value>" + ColorTheme + "</value> ");
                 updatedXml.Append("</setting>");
                 updatedXml.Append("</HA.HALo.Lounge.Client.Properties.Settings>");
 

@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="HALo.BulkUpdateUtility.LoginPanel"
+﻿<UserControl x:Class="ATI.Loyalty.BulkUpdateUtility.LoginPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:lang="clr-namespace:Resources;assembly=Resources"
+             xmlns:lang="clr-namespace:ATI.Loyalty.MassImporter.Resources;assembly=ATI.Loyalty.MassImporter.Resources"
              mc:Ignorable="d" 
              d:DesignHeight="570" d:DesignWidth="900">
     <Grid Background="LightGray">
@@ -18,8 +18,8 @@
             <ColumnDefinition Width="6*" />
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
-        
-        <Image Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Source="/BulkUpdateUtility;component/Images/imgHaloLogo.png" />
+
+        <Image Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Source="/ATI.Loyalty.MassImporter;component/Images/imgHaloLogo.png" />
         
         <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" Background="White" BorderThickness="1" CornerRadius="20">
             <Grid>
@@ -63,7 +63,7 @@
 
                 <Button Grid.Row="8" Grid.Column="1" BorderBrush="Transparent" BorderThickness="0" Name="SignInButton" Click="SignInButton_Click" Style="{StaticResource FlatButton}">
                     <Button.Background>
-                        <ImageBrush ImageSource="/BulkUpdateUtility;component/Images/buttonSignIn.png" Stretch="UniformToFill"></ImageBrush>
+                        <ImageBrush ImageSource="/ATI.Loyalty.MassImporter;component/Images/buttonSignIn.png" Stretch="UniformToFill"></ImageBrush>
                     </Button.Background>
                 </Button>
             </Grid>

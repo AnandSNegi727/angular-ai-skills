@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
@@ -24,7 +24,8 @@ namespace BUSINESS.DAL
         {
             DataSet dsEventScheduleSummary = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_GetEventScheduleSummary]");
             db.AddInParameter(dbCommand, "@Status", DbType.String, status);
             try
@@ -50,7 +51,8 @@ namespace BUSINESS.DAL
         public List<EventSchedule> GetSearchResults(EventScheduleSearchCriteria criteria)
         {
             List<EventSchedule> eventScheduleList = new List<EventSchedule>();
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_SearchScheduleSummary]");
             db.AddInParameter(dbCommand, "@MasterEventName", DbType.String, criteria.MasterEventName);
             db.AddInParameter(dbCommand, "@MasterEventCode", DbType.String, criteria.MasterEventCode);
@@ -99,7 +101,8 @@ namespace BUSINESS.DAL
         public List<EventStatus> GetEventStatus()
         {
             List<EventStatus> eventStatusList = new List<EventStatus>();
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_GetMasterEventStatus]");
             try
             {
@@ -128,7 +131,8 @@ namespace BUSINESS.DAL
         public List<EventType> GetEventTypes()
         {
             List<EventType> eventTypeList = new List<EventType>();
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_GetAllEventtypes]");
             try
             {

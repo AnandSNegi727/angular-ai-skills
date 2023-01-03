@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerAddress.ascx.cs"
-    Inherits="HA.HALo.WebApp.Player_Enrollment.ucPlayerAddress" %>
+    Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerAddress" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 
@@ -90,7 +90,7 @@
                     <asp:Label ID="reqZipPostalCode" Text="Required" runat="server" CssClass="error"></asp:Label>
                 </div>
                 <div class="col-4 col-md-4" id="dvChkTemporaryAddress" runat="server">
-                    <asp:CheckBox ID="chkTemporaryAddress" runat="server" Text="This is a temporary address" />
+                    <asp:CheckBox ID="chkTemporaryAddress" runat="server" Text="This is a seasonal address" />
                 </div>
             </div>
 
@@ -126,7 +126,6 @@
         </asp:Panel>
     </div>
 </div>
-<asp:Label ID="lblMsg" runat="server" Text="" Visible="false" CssClass="CrLtAdMsg"></asp:Label>
 
 <script type="text/javascript" data-tag='EnrollmentScript'>  
     // for Perferred radio button
@@ -137,6 +136,22 @@
         isChecked = true;
     });
 
+    $('#<%= chkBad.ClientID %>').click(function () {
+        if ($('#<%=chkBad.ClientID%>').prop('checked') == true) {
+                $('#<%=chkOptIn.ClientID %>').prop('checked', false);
+                $('#<%=rbtPerferred.ClientID %>').prop('checked', false);
+            }
+    });
+    $('#<%= rbtPerferred.ClientID %>').click(function () {
+        if ($('#<%=rbtPerferred.ClientID%>').prop('checked') == true) {
+                $('#<%=chkBad.ClientID %>').prop('checked', false);
+            }
+    });
+    $('#<%= chkOptIn.ClientID %>').click(function () {
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
+                $('#<%=chkBad.ClientID %>').prop('checked', false);
+            }
+    });
 
     // setting value for state
 
@@ -215,10 +230,7 @@
                         break;
                     case "ST":
                         document.getElementById('<%= ddlState.ClientID%>').value = keypair[1];
-                        if ($('#' + document.getElementById('<%= ddlState.ClientID%>').id).attr("onchange") != null ||
-                            $('#' + document.getElementById('<%= ddlState.ClientID%>').id).attr("onchange") != 'undefined') {
-                            $('#' + document.getElementById('<%= ddlState.ClientID%>').id).change();
-                        }
+                        document.getElementById('<%=hdnState.ClientID%>').value = keypair[1];
                         break;
                     case "ZIP":
                         var zipCode = keypair[1];
@@ -228,6 +240,9 @@
                         }
                         else
                             document.getElementById('<%= txtZipPostalCode.ClientID%>').value = zipCode;
+                        break;
+                    case "CT":
+                        document.getElementById('<%= ddlCountry.ClientID%>').value = keypair[1];
                         break;
                 }
             }

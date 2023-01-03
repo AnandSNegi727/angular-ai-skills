@@ -9,11 +9,12 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Shared = ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using BusinessObjects =  Ati.Buckets.Models.BO;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// Class PlayerManager.
@@ -65,7 +66,7 @@ namespace HA.HALo.WebApp.Business
         public PlayerManager()
         {
             _playerDal = new PlayerDAL();
-            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.LOYALTYCONNSTRING);
             _universalDAL = new PennUnivDBDB();
         }
 
@@ -151,7 +152,6 @@ namespace HA.HALo.WebApp.Business
                 return 0;
         }
 
-
         /// <summary>
         /// Gets the universal player identifier by card number.
         /// </summary>
@@ -165,6 +165,27 @@ namespace HA.HALo.WebApp.Business
         public string USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(string ExternalID)
         {
             return PlayerDAL.USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(ExternalID);
+        }
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public bool GetPlayerRecoveryIDVerifiedFlag(long playerID)
+        {
+            return _playerDal.GetPlayerRecoveryIDVerifiedFlag(playerID);
+        }
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <param name="userID">The id of user performing the action</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long playerID, string userID)
+        {
+            return _playerDal.UpdatePlayerArchivingRecoverIDVerifiedFlag(playerID,userID);
         }
 
         /// <summary>
@@ -219,6 +240,15 @@ namespace HA.HALo.WebApp.Business
             return _playerDal.GetSyncPropertyByPropertyIdList(PropertyIdList);
         }
 
+        public List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        {
+            return _playerDal.GetAvailablePropertiesForPropertyGroups(interfaceId);
+        }
+
+        public List<BusinessObjects.LoyaltyInterface> GetLoyaltyInterfaces()
+        {
+            return _playerDal.GetLoyaltyInterfaces();
+        }
         /// <summary>
         /// Adjusts the tier.
         /// </summary>
@@ -452,17 +482,28 @@ namespace HA.HALo.WebApp.Business
         }
 
         /// <summary>
-        /// Determines whether [is player logged in hotel] [the specified player identifier].
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
         /// </summary>
         /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
         /// <returns>
-        ///   <c>true</c> if [is player logged in hotel] [the specified player identifier]; otherwise, <c>false</c>.
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
         /// </returns>
-        public bool IsPlayerLoggedInHotel(long PlayerID, long PropertyID)
+        public bool GetPlayer_WalletAccountInfo(long PlayerID)
         {
-            return _playerDal.GetPlayerHotel_IsLoggedIN(PlayerID, PropertyID);
+            return PlayerDAL.IsPlayerAccountWallet(PlayerID);
         }
+
+        /// <summary>
+        /// Determines whether [Get Player PBTCash Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player PBTCash Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_PBTCashAccountInfo(long PlayerID)
+        {
+            return PlayerDAL.IsPlayerHavingPBTCash(PlayerID);
+        }        
 
         /// <summary>
         /// Gets the player flag participant type details.
@@ -473,18 +514,7 @@ namespace HA.HALo.WebApp.Business
         public CorporateRewardInfo GetPlayerFlagParticipantTypeDetails(long playerId, long propertyID)
         {
             return _playerDal.GetPlayerFlagParticipantTypeDetails(playerId, propertyID);
-        }
-
-        /// <summary>
-        /// Gets the player flag ld details.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <returns></returns>
-        public DataSet GetPlayerFlagLDDetails(long playerId, long PropertyID)
-        {
-            return _playerDal.GetPlayerFlagLDDetails(playerId, PropertyID);
-        }
+        }        
 
         /// <summary>
         /// Determines whether [is player in house] [the specified player identifier].
@@ -715,8 +745,10 @@ namespace HA.HALo.WebApp.Business
         /// </summary>
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         /// <exception cref="System.NotImplementedException"></exception>
-        public void AddRemoveDeaceasedFlag(long playerID,bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerID,bool isPlayerDeceased, string userId)
         {
+
+            DataSet ds = null;
             List<long> otherBallyProperties = _playerDal.GetOtherPlayerProperties(new long?(0L), new long?(playerID), BALLY);
             List<long> otherATIProperties = _playerDal.GetOtherPlayerProperties(new long?(0L), new long?(playerID), ATI);
 
@@ -724,11 +756,11 @@ namespace HA.HALo.WebApp.Business
             {
                 if (isPlayerDeceased)
                 {
-                    _playerDal.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                   ds = _playerDal.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _playerDal.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                  ds=  _playerDal.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
 
@@ -736,14 +768,14 @@ namespace HA.HALo.WebApp.Business
             {
                 if (isPlayerDeceased)
                 {
-                    _playerDal.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                    ds = _playerDal.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _playerDal.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                   ds = _playerDal.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
-
+            return ds;
         }
 
         public string ConvertFromNineDigitPlayerID(string UvPlayerId)

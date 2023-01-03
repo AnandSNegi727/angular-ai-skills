@@ -4,18 +4,18 @@ using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.ServiceProcess;
-using Aristocrat.OasisLoyalty.Common.Prometheus;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using HA.Common.Container;
-using HA.Common.Engine;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Constants.Configuration;
-using OasisLoyalty.Common.Bus.Core;
-using OasisLoyalty.Common.Bus.Interface;
+using ATI.Loyalty.Common.Prometheus;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Engine;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Bus.Core;
+using ATI.Loyalty.Common.Bus.Interface;
 using OasisLoyalty.UniMergeService.Business.ConfigProvider;
 using OasisLoyalty.UniMergeService.Business.Logger;
 using OasisLoyalty.UniMergeService.Business.Threads;
@@ -23,10 +23,12 @@ using OasisLoyalty.UniMergeService.Business.TransactionFactory;
 using OasisLoyalty.UniMergeService.Business.TransactionSource;
 using OasisLoyalty.UniMergeService.Business.TransactionStausUpdater;
 using OasisLoyalty.UniMergeService.DAL;
-using OasisLoyalty.UniMergeService.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using Prometheus;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Common;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -156,6 +158,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
             if (!Unity.IsRegistered<IBusFactory>())
                 Unity.RegisterType<IBusFactory, BusFactory>();
+
             Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL());
             Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
             Unity.CheckRegistered<ITransactionStatusUpdater>(new MergeTransactionStatusUpdater());
@@ -166,6 +169,8 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             Unity.CheckRegistered<IPennUnivDBDB>(new PennUnivDBDB());
             Unity.CheckRegistered<IBalanceDAL>(new BalanceDAL(GlobalConstants.LOYALTY_DB));
             Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(GlobalConstants.LOYALTY_DB, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
+            if (!Unity.IsRegistered<IPlayerMergeS2SMessage151>())
+                Unity.RegisterType<IPlayerMergeS2SMessage151, PlayerMergeS2SMessage151>();
         }
         private void InitializeCache()
         {

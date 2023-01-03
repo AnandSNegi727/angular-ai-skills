@@ -14,14 +14,14 @@ using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using ListItem = System.Web.UI.WebControls.ListItem;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AddAgreement : BasePage
     {
@@ -171,7 +171,7 @@ namespace HA.HALo.WebApp
         {
             CarrierDal carrierDal = new CarrierDal();
             DataTable dt = carrierDal.GetCarrierSummary();
-            if (dt != null &&  dt.Rows.Count >0)
+            if (dt != null && dt.Rows.Count > 0)
             {
                 dt = (from c in dt.AsEnumerable()
                       where c.Field<bool>("Active") == true
@@ -328,7 +328,7 @@ namespace HA.HALo.WebApp
         {
             if (chkPromoAmount.Checked)
             {
-                decimal amount = 0; 
+                decimal amount = 0;
                 if (decimal.TryParse(txtPromoAmount.Text, out amount) && amount > 0)
                 {
                     int expiry = 0;
@@ -343,11 +343,11 @@ namespace HA.HALo.WebApp
                     }
                 }
                 else
-                {                    
+                {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CheckPromoAmount", "alert('" + string.Format(InvalidPromoNotAllowed, "Promo amount") + "');", true);
                     return false;
                 }
-                
+
             }
             else
             {
@@ -786,7 +786,7 @@ namespace HA.HALo.WebApp
                 //wddOffer.ValueField = "OfferMasterId";
                 //wddOffer.DataBind();
 
-                ddlOffers.DataSource = offers;
+                ddlOffers.DataSource = groupPermission.MANAGEPRIVATEOFFER ? offers : offers.Where(o => !o.IsPrivate);
                 ddlOffers.DataTextField = "OfferName";
                 ddlOffers.DataValueField = "OfferMasterId";
                 ddlOffers.DataBind();
@@ -800,7 +800,7 @@ namespace HA.HALo.WebApp
 
             if (bucketAwardList != null && bucketAwardList.Count > 0)
             {
-                ddlchkBucketAward.DataSource = bucketAwardList;
+                ddlchkBucketAward.DataSource = groupPermission.VIEWASSIGNPRIVATEAWARD ? bucketAwardList : bucketAwardList.Where(o => !o.IsPrivate);
                 ddlchkBucketAward.DataTextField = "Name";
                 ddlchkBucketAward.DataValueField = "ID";
                 ddlchkBucketAward.DataBind();
@@ -975,7 +975,7 @@ namespace HA.HALo.WebApp
                 else
                 {
                     SaveAgreemement();
-                    isInsurance= true;
+                    isInsurance = true;
                 }
             }
             return isInsurance;

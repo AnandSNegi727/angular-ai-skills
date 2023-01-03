@@ -1,7 +1,7 @@
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
@@ -44,7 +44,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetDuplicateAccount_Validate()
         {
             //Act
-            DataSet ds = _enrollmentManager.GetDuplicateAccount("a", "a", new DateTime(), "M", "a", "a", "a");
+            DataSet ds = _enrollmentManager.GetDuplicateAccount("a", "a", new DateTime(), "M", "a", "a", "a","1","23");
             //Assert
             Assert.IsNotNull(ds);
             Assert.AreEqual(0, ds.Tables.Count);

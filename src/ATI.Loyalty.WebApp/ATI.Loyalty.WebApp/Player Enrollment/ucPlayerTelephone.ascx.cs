@@ -6,19 +6,19 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Text;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Drawing;
 using System.Text.RegularExpressions;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 using Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerTelephone : System.Web.UI.UserControl
     {
@@ -29,6 +29,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox PhoneNumber { get { return txtTelephoneNumber; } }        
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -58,10 +59,9 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.TELEPHONE_TYPE] = ds;
                 BindDropDown(ddlType, ds.Tables[0], "PhoneTypeID", "PhoneTypeDesc");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                ddlStatus.DataSource = ds.Tables[0];
-                ddlStatus.DataTextField = "Description";
-                ddlStatus.DataValueField = "ID";
-                ddlStatus.DataBind();
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
 
@@ -73,8 +73,10 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultTelephoneType();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultTelephoneType();
+                }
             }
             catch (Exception ex)
             {
@@ -172,7 +174,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         sb.Append(string.Format("{0}", ",Telephone Number too short"));
                         txtTelephoneNumber.CssClass += " ValidationError";
                     }
-                    else if (txtTelephoneNumber.Text.Length > 13)
+                    else if (txtTelephoneNumber.Text.Length > 14)
                     {
                         sb.Append(string.Format("{0}", ",Telephone Number too long"));
                         txtTelephoneNumber.CssClass += " ValidationError";
@@ -223,7 +225,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", ",Telephone Number too short"));
                             txtTelephoneNumber.CssClass += " ValidationError";
                         }
-                        else if (txtTelephoneNumber.Text.Length > 13)
+                        else if (txtTelephoneNumber.Text.Length > 14)
                         {
                             sb.Append(string.Format("{0}", ",Telephone Number too long"));
                             txtTelephoneNumber.CssClass += " ValidationError";
@@ -243,17 +245,29 @@ namespace HA.HALo.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             txtTelephoneNumber.CssClass = txtTelephoneNumber.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtTelephoneNumber.Text))
-                    {
-                        if (ddlType.SelectedIndex > 0 && !(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4") && FormValidator.IsRequired(txtTelephoneNumber, lbl, "Telephone Number"))
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "Phone Status"))
                         {
-                                sb.Append(string.Format("{0}", ",Telephone Number"));
-                                txtTelephoneNumber.CssClass += " ValidationError";
+                            sb.Append(string.Format("{0}", ",Phone Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
                         }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
+                }
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtTelephoneNumber.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have Telephone."));
+                    txtTelephoneNumber.CssClass += " ValidationError";
                 }
                 _out = sb.ToString();
             }
@@ -309,7 +323,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 ddlType.SelectedValue = objTelephone.PhoneTypeID.ToString();
                 var phoneNumber = objTelephone.FormattedPhoneNumber;
                 txtTelephoneNumber.Text = new string(phoneNumber.Where(char.IsDigit).ToArray());
-                ddlStatus.SelectedValue = Convert.ToString(objTelephone.ContactStatusTypeID);
+                ddlStatus.SelectedValue = objTelephone.ContactStatusTypeID.ToString();
                 chkOptIn.Checked = Convert.ToBoolean(objTelephone.OptIn);
                 rbtPreferred.Checked = Convert.ToBoolean(objTelephone.Preferred);
             }
@@ -349,28 +363,15 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 if (phoneNo.Length == 11 && phoneNo.Substring(0, 1) == "1")
                     phoneNo = phoneNo.Substring(1);
                 playerPhone.PhoneNumber = phoneNo;
-
-                if (!string.IsNullOrEmpty(hdnId.Value))
+                if(!string.IsNullOrEmpty(playerPhone.PhoneNumber) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    playerPhone.ID = Convert.ToInt64(hdnId.Value);
-                    playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                    playerPhone.userId = _objSessionInfo.LoginName;
-                   
-                    result = EnrollmentDAL.UpdatePhone(playerPhone);
-
-                    if (rbtPreferred.Checked)
+                    if (!string.IsNullOrEmpty(hdnId.Value))
                     {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.TelephoneId = result;
-                    }
-                }
-                else
-                {
-                    if (Convert.ToInt64(ddlType.SelectedValue) > 0 && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
-                    {
+                        playerPhone.ID = Convert.ToInt64(hdnId.Value);
                         playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                        playerPhone.userId = _objSessionInfo.LoginName;                        
-                        result = EnrollmentDAL.InsertPhone(playerPhone);
+                        playerPhone.userId = _objSessionInfo.LoginName;
+
+                        result = EnrollmentDAL.UpdatePhone(playerPhone);
 
                         if (rbtPreferred.Checked)
                         {
@@ -378,7 +379,22 @@ namespace HA.HALo.WebApp.Player_Enrollment
                             enroll.TelephoneId = result;
                         }
                     }
-                }
+                    else
+                    {
+                        if (Convert.ToInt64(ddlType.SelectedValue) > 0)
+                        {
+                            playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                            playerPhone.userId = _objSessionInfo.LoginName;
+                            result = EnrollmentDAL.InsertPhone(playerPhone);
+
+                            if (rbtPreferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.TelephoneId = result;
+                            }
+                        }
+                    }
+                }             
             }
             catch (Exception ex)
             {
@@ -394,6 +410,14 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
+                btnDelete.Attributes.Add("enabled", "true");
+                if (Session["CrLtPermission"] != null
+                    && Session["IsCreditOrLimited"] != null
+                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                {
+                    btnDelete.Attributes.Add("disabled", "true");
+                }
             }
             catch (Exception ex)
             {
@@ -410,6 +434,24 @@ namespace HA.HALo.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerTelephone", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    chkOptIn.Checked = false;
+                    Prefered.Checked = false;
+                    txtTelephoneNumber.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    Prefered.Checked = false;
+                    chkOptIn.Checked = false;
+                }
             }
         }
     }

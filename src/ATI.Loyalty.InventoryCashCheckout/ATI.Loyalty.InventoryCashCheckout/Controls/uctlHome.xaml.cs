@@ -1,27 +1,29 @@
-﻿using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Transactions;
+using ATI.Loyalty.Common.CardReader;
+using ATI.Loyalty.Common.CardReader.Factory;
+using ATI.Loyalty.Common.CardReader.Interface;
+using ATI.Loyalty.Common.CardReader.Parser;
+using ATI.Loyalty.Common.CardReader.Serial;
+using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.PlayerPin;
 using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.DAL;
 using GiftPointsRedemptionClient.Entities;
-using GiftPointsRedemptionClient.Enum;
 using GiftPointsRedemptionClient.Logging;
-using HA.Common.CardReader;
-using HA.Common.CardReader.Factory;
-using HA.Common.CardReader.Interface;
-using HA.Common.CardReader.Parser;
-using HA.Common.CardReader.Serial;
-using HA.Halo.PlayerPin;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.Linq;
+using System.ServiceModel;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using CardTrack = GiftPointsRedemptionClient.Common.CardTrack;
-
+using CardReaderHelper = ATI.Loyalty.Common.Business.Utilities.CardReaderHelper;
+using GlobalConstants = ATI.Loyalty.Common.Shared.GlobalConstants;
 namespace GiftPointsRedemptionClient.Controls
 {
     /// <summary>
@@ -33,12 +35,17 @@ namespace GiftPointsRedemptionClient.Controls
     {
         #region const
         private const string INVENTORY_CASH = "Inventory Cash";
+        private const string ENTER_MANUAL_TEXT = "Enter Manually";
+        private const string CARDREADERSERVICE_CONFIGURATION_NAME = "BasicHttpBinding_ICardService";
         #endregion
+
         #region Card Reader
         /// <summary>
         /// The icr reader
         /// </summary>
         private ICardReader _icrReader;
+
+        private ICardService _cardServiceClient;
         /// <summary>
         /// 
         /// </summary>
@@ -56,6 +63,9 @@ namespace GiftPointsRedemptionClient.Controls
         /// The error flash timer counter
         /// </summary>
         private int _errFlashTimerCounter;
+
+        private bool CardButtonSwipeEnabled = false;
+
         #endregion
 
         #region Control Event
@@ -66,7 +76,9 @@ namespace GiftPointsRedemptionClient.Controls
         {
             InitializeComponent();
             Loaded += uctlHome_Loaded;
-            _handleCardSwipe = HandleCardSwipe;           
+            _handleCardSwipe = HandleCardSwipe;
+            ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
+            _cardServiceClient = factory.CreateChannel();
         }
 
         /// <summary>
@@ -109,16 +121,21 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 _icrReader = null;
             }
-            #endregion
-
-            //App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgUseKeyBoard;
-
-            //txtUniversalPlayerId.Text = "A2002471637";
-            //txtPlayerPIN.Password = "1245";
+            #endregion       
 
             _errFlashTimer.Tick += errFlashTimer_Tick;
             _errFlashTimer.Interval = new TimeSpan(0, 0, 0, 0, 500);
+
+            #region M500 Scanner Card Reader
+
+            CardButtonSwipeEnabled = btnEnterManually.Content.ToString().Equals(ENTER_MANUAL_TEXT, StringComparison.InvariantCultureIgnoreCase);
+
+            ReadDataFromM500Scanner();
+
+            #endregion
         }
+
+
         #endregion
 
         #region Error Flasher
@@ -159,9 +176,11 @@ namespace GiftPointsRedemptionClient.Controls
         private void HandleCardSwipe(CardTrackParsedEventArgs e)
         {
             DisableErrFlashTimer();
+            string invalidCardmsg= GlobalConstants.Invalid_CardSwipe_Error_Msg.ToUpper();
+            CardButtonSwipeEnabled = false;
             if (CardSwipeConfig.TrackNumber == 1)
             {
-                if (e.CardTrack == HA.Common.CardReader.CardTrack.TrackOne)
+                if (e.CardTrack == ATI.Loyalty.Common.CardReader.CardTrack.TrackOne)
                 {
                     ACSCCardParser cardParser = new ACSCCardParser();
                     string universalId = cardParser.Parse(e.TrackData);
@@ -179,59 +198,29 @@ namespace GiftPointsRedemptionClient.Controls
                         {
                             txtUniversalPlayerId.Text = string.Empty;
                             txtPlayerPIN.Password = String.Empty;
-                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+                            App.ObjAwardPurchasesDetail.ErrorMessage = invalidCardmsg;
                         }
                     }
                     else
                     {
                         txtUniversalPlayerId.Text = string.Empty;
                         txtPlayerPIN.Password = String.Empty;
-                        App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+                        App.ObjAwardPurchasesDetail.ErrorMessage = invalidCardmsg;
                     }
                 }
             }
             else if (CardSwipeConfig.TrackNumber == 2)
             {
-                if (e.CardTrack == HA.Common.CardReader.CardTrack.TrackTwo)
+                if (e.CardTrack == ATI.Loyalty.Common.CardReader.CardTrack.TrackTwo)
                 {
-                    ATICardParser atiCardParser = new ATICardParser();
-
-                    string universalId = atiCardParser.Parse(e.TrackData);
-                    if (string.IsNullOrEmpty(universalId) && CardSwipeConfig.UseLegacyCard == 1)
-                    {
-                        ATILegacyCardParser atiLegacyCardParser = new ATILegacyCardParser();
-                        universalId = atiLegacyCardParser.Parse(e.TrackData);
-                    }
-                    if (!string.IsNullOrEmpty(universalId))
-                    {
-                        bool isParsed;
-                        universalId = CardReader.GetUniversalPlayerID(universalId, CardTrack.Track1, out isParsed);
-                        if (isParsed)
-                        {
-                            txtUniversalPlayerId.Text = universalId;
-                            txtPlayerPIN.Password = string.Empty;
-                            App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-                        }
-                        else
-                        {
-                            txtUniversalPlayerId.Text = string.Empty;
-                            txtPlayerPIN.Password = String.Empty;
-                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
-                        }
-                    }
-                    else
-                    {
-                        txtUniversalPlayerId.Text = string.Empty;
-                        txtPlayerPIN.Password = String.Empty;
-                        App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
-                    }
+                    GetPLayerIdByTrack2(e.TrackData);
                 }
             }
             else
             {
                 txtUniversalPlayerId.Text = string.Empty;
                 txtPlayerPIN.Password = String.Empty;
-                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgReSwipeCard;
+                App.ObjAwardPurchasesDetail.ErrorMessage = invalidCardmsg;
             }
         }
 
@@ -271,117 +260,121 @@ namespace GiftPointsRedemptionClient.Controls
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         private void BtnEnter_OnClick(object sender, RoutedEventArgs e)
         {
-            DataContext = App.ObjAwardPurchasesDetail;
-            List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
-            if (string.IsNullOrEmpty(txtUniversalPlayerId.Text))
+            try
             {
-                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgSwipeCard;
-            }
-            else if (string.IsNullOrEmpty(txtPlayerPIN.Password))
-            {
-                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgInputPin;
-                if (txtPlayerPIN.IsEnabled)
-                    txtPlayerPIN.Focus();
-            }
-            else
-            {
-                PlayerInfo objPlayerInfo = PlayerDal.FindPlayer(txtUniversalPlayerId.Text);
-                if (objPlayerInfo != null && objPlayerInfo.PlayerId != 0)
+                DataContext = App.ObjAwardPurchasesDetail;
+                List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
+                if (string.IsNullOrEmpty(txtUniversalPlayerId.Text))
                 {
-                    var objPlayerPin = new PlayerPin
-                    {
-                        connectionString = ConfigurationManager.ConnectionStrings[Constants.HaLoCoreDb].ToString(),
-                        EncryptionKey = App.EncryptionKey,
-                        PlayerID = objPlayerInfo.PlayerId
-                    };
-                    objPlayerPin.GetPin();
-                    if (objPlayerPin.Pin == txtPlayerPIN.Password && objPlayerPin.LastLockedDateTime == null)
-                    {
-                        if(objPlayerPin.BadPinCount > 0)
-                        {
-                            PlayerPinDAL.UpdateBadPinCount(objPlayerPin.PinID, objPlayerInfo.UniversalPlayerId, INVENTORY_CASH, 0, lstUniverseProp[0].ln_Value, INVENTORY_CASH, INVENTORY_CASH);
-                        }
-                        App.ObjAwardPurchasesDetail.PlayerInformation = new PlayerInfo { GiftPointBalance = objPlayerInfo.GiftPointBalance, IsPlayerExclued = objPlayerInfo.IsPlayerExclued, PlayerId = objPlayerInfo.PlayerId, PlayerName = objPlayerInfo.PlayerName, UniversalPlayerId = objPlayerInfo.UniversalPlayerId, IsPlayerLoaded = objPlayerInfo.IsPlayerLoaded, PropertyID = objPlayerInfo.PropertyID };
-
-                        string exclusionPlanError = string.Empty;
-                        if (PlayerDal.IsPlayerRestricted(objPlayerInfo.PlayerId, out exclusionPlanError))
-                        {
-                            LoggingManager.LogEvent(LogLevel.Error, exclusionPlanError);
-                            App.ObjAwardPurchasesDetail.ErrorMessage = exclusionPlanError;
-                            _errFlashTimer.Start();
-                        }
-                        else if (PlayerDal.IsPlayerDeceased(objPlayerInfo.PlayerId) || PlayerDal.IsPlayerMergeVictim(objPlayerInfo.PlayerId))
-                        {
-                            LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerExcluded, txtUniversalPlayerId.Text));
-                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgYouAreExcluded;
-                            _errFlashTimer.Start();
-                        }
-                        else if (objPlayerInfo.IsPlayerLoaded && objPlayerInfo.IsPlayerQualified)
-                        {
-                            LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerLogin, objPlayerInfo.UniversalPlayerId));
-                            Window parentWindow = Application.Current.MainWindow;
-                            var btnLogOut = parentWindow.FindName("btnLogOut") as Button;
-                            if (btnLogOut != null)
-                                btnLogOut.Visibility = objPlayerInfo.IsPlayerLoaded
-                                    ? Visibility.Visible
-                                    : Visibility.Collapsed;
-                            App.ObjAwardPurchasesDetail.ShippingAddressList = AddressDal.Get(App.ObjAwardPurchasesDetail.PlayerInformation.PlayerId);
-                            App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-                            App.objBucketBalances = BindBucketViewBalances(objPlayerInfo.PlayerId);                            
-                            App.objBucketViews = BindEBBuckets();                         
-                            ControlUtility.Redirect(ControlConstants.UcScanItem);
-                        }
-                        else
-                        {
-                            LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerWithInActiveItem, txtUniversalPlayerId.Text));
-                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgPlayerNotQualified;
-                        }
-                    }
-                    else if (objPlayerPin.LastLockedDateTime != null)
-                    {
-                        LoggingManager.LogEvent(LogLevel.Info,MessageConstants.MsgErrPlayerPinLocked);
-                        App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgErrPlayerPinLocked;
-                    }
-                    else
-                    {
-                        objPlayerPin.BadPinCount++;
-                        List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
-                     
-                        PlayerPinDAL.UpdateBadPinCount(objPlayerPin.PinID, objPlayerInfo.UniversalPlayerId, INVENTORY_CASH, objPlayerPin.BadPinCount, lstUniverseProp[0].ln_Value,INVENTORY_CASH,INVENTORY_CASH);
-                        if (objPlayerPin.BadPinCount >= App.BadPinLimit)
-                        {
-                            DataSet dsTransaction = null;
-                            int playerMod = (int)objPlayerInfo.PlayerId % Convert.ToInt32(ConfigDal.Get("LAWS_ENGINE_TOTAL_PLAYERMOD").ConfigValue1);
-                            
-
-                            if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)
-                            {
-                                DataSet ds = PlayerPinDAL.GetPropertyByPropID(lstUniverseProp[0].ln_Value);
-                                if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-                                {
-                                    dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, objPlayerInfo.PlayerId, playerMod, "1.0.0", "UNIVERSEPINUPDATE", "Universe", objPlayerInfo.UniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-
-                                }
-                            }
-                            LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPinNotMatch, txtUniversalPlayerId.Text));                           
-                        }
-                        App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgPinNotVerified;
-                    }
+                    App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgSwipeCard;
+                }
+                else if (string.IsNullOrEmpty(txtPlayerPIN.Password))
+                {
+                    App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgInputPin;
+                    if (txtPlayerPIN.IsEnabled)
+                        txtPlayerPIN.Focus();
                 }
                 else
                 {
-                    LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerNotFound, txtUniversalPlayerId.Text));
-                    App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgYouAreExcluded;
-                    _errFlashTimer.Start();
+                    PlayerInfo objPlayerInfo = PlayerDal.FindPlayer(txtUniversalPlayerId.Text);
+                    if (objPlayerInfo != null && objPlayerInfo.PlayerId != 0)
+                    {
+                        var objPlayerPin = new PlayerPin
+                        {
+                            connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.OasisLoyaltyDB].ToString(),
+                            EncryptionKey = App.EncryptionKey,
+                            PlayerID = objPlayerInfo.PlayerId
+                        };
+                        objPlayerPin.GetPin();
+                        if (objPlayerPin.Pin == txtPlayerPIN.Password && objPlayerPin.LastLockedDateTime == null)
+                        {
+                            if (objPlayerPin.BadPinCount > 0)
+                            {
+                                PlayerPinDAL.UpdateBadPinCount(objPlayerPin.PinID, objPlayerInfo.UniversalPlayerId, INVENTORY_CASH, 0, lstUniverseProp[0].ln_Value, INVENTORY_CASH, INVENTORY_CASH);
+                            }
+                            App.ObjAwardPurchasesDetail.PlayerInformation = new PlayerInfo { GiftPointBalance = objPlayerInfo.GiftPointBalance, IsPlayerExclued = objPlayerInfo.IsPlayerExclued, PlayerId = objPlayerInfo.PlayerId, PlayerName = objPlayerInfo.PlayerName, UniversalPlayerId = objPlayerInfo.UniversalPlayerId, IsPlayerLoaded = objPlayerInfo.IsPlayerLoaded, PropertyID = objPlayerInfo.PropertyID };
+
+                            string exclusionPlanError = string.Empty;
+                            if (PlayerDal.IsPlayerRestricted(objPlayerInfo.PlayerId, out exclusionPlanError))
+                            {
+                                LoggingManager.LogEvent(LogLevel.Error, exclusionPlanError);
+                                App.ObjAwardPurchasesDetail.ErrorMessage = exclusionPlanError;
+                                _errFlashTimer.Start();
+                            }
+                            else if (PlayerDal.IsPlayerDeceased(objPlayerInfo.PlayerId) || PlayerDal.IsPlayerMergeVictim(objPlayerInfo.PlayerId))
+                            {
+                                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerExcluded, txtUniversalPlayerId.Text));
+                                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgYouAreExcluded;
+                                _errFlashTimer.Start();
+                            }
+                            else if (objPlayerInfo.IsPlayerLoaded && objPlayerInfo.IsPlayerQualified)
+                            {
+                                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerLogin, objPlayerInfo.UniversalPlayerId));
+                                Window parentWindow = Application.Current.MainWindow;
+                                var btnLogOut = parentWindow.FindName("btnLogOut") as Button;
+                                if (btnLogOut != null)
+                                    btnLogOut.Visibility = objPlayerInfo.IsPlayerLoaded
+                                        ? Visibility.Visible
+                                        : Visibility.Collapsed;
+                                App.ObjAwardPurchasesDetail.ShippingAddressList = AddressDal.Get(App.ObjAwardPurchasesDetail.PlayerInformation.PlayerId);
+                                App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
+                                App.objBucketBalances = BindBucketViewBalances(objPlayerInfo.PlayerId);
+                                App.objBucketViews = BindEBBuckets();
+                                CardButtonSwipeEnabled = false;
+                                ControlUtility.Redirect(ControlConstants.UcScanItem);
+                            }
+                            else
+                            {
+                                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerWithInActiveItem, txtUniversalPlayerId.Text));
+                                App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgPlayerNotQualified;
+                            }
+                        }
+                        else if (objPlayerPin.LastLockedDateTime != null)
+                        {
+                            LoggingManager.LogEvent(LogLevel.Info, MessageConstants.MsgErrPlayerPinLocked);
+                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgErrPlayerPinLocked;
+                        }
+                        else
+                        {
+                            objPlayerPin.BadPinCount++;
+                            List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
+
+                            PlayerPinDAL.UpdateBadPinCount(objPlayerPin.PinID, objPlayerInfo.UniversalPlayerId, INVENTORY_CASH, objPlayerPin.BadPinCount, lstUniverseProp[0].ln_Value, INVENTORY_CASH, INVENTORY_CASH);
+                            if (objPlayerPin.BadPinCount >= App.BadPinLimit)
+                            {
+                                DataSet dsTransaction = null;
+                                int playerMod = (int)objPlayerInfo.PlayerId % Convert.ToInt32(ConfigDal.Get("LAWS_ENGINE_TOTAL_PLAYERMOD").ConfigValue1);
+
+
+                                if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)
+                                {
+                                    DataSet ds = PlayerPinDAL.GetPropertyByPropID(lstUniverseProp[0].ln_Value);
+                                    if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                                    {
+                                        dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, objPlayerInfo.PlayerId, playerMod, "1.0.0", "UNIVERSEPINUPDATE", "Universe", objPlayerInfo.UniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
+
+                                    }
+                                }
+                                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPinNotMatch, txtUniversalPlayerId.Text));
+                            }
+                            App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgPinNotVerified;
+                        }
+                    }
+                    else
+                    {
+                        LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerNotFound, txtUniversalPlayerId.Text));
+                        App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgYouAreExcluded;
+                        _errFlashTimer.Start();
+                    }
+                    txtUniversalPlayerId.Text = txtPlayerPIN.Password = string.Empty;
+                    txtHiddnPlayerId.Focus();
                 }
-                txtUniversalPlayerId.Text = txtPlayerPIN.Password = string.Empty;
-                //_icrReader.Enabled = true;
-                //txtUniversalPlayerId.IsEnabled = false;
-                //txtPlayerPIN.IsEnabled = false;
-                //txtUniversalPlayerId.IsTabStop = false;
-                //txtPlayerPIN.IsTabStop = false;
-                txtHiddnPlayerId.Focus();
             }
+            catch (Exception ex)
+            {
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in BtnEnter_OnClick  --> {ex.ToString()}");
+            }
+
         }
 
         /// <summary>
@@ -407,7 +400,7 @@ namespace GiftPointsRedemptionClient.Controls
             txtUniversalPlayerId.Text = string.Empty;
             txtPlayerPIN.Password = string.Empty;
             DisableErrFlashTimer();
-            if ( _icrReader != null && _icrReader.Enabled)
+            if (_icrReader != null && _icrReader.Enabled)
             {
                 txtUniversalPlayerId.IsTabStop = true;
                 txtPlayerPIN.IsTabStop = true;
@@ -424,6 +417,7 @@ namespace GiftPointsRedemptionClient.Controls
                 }
                 App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgEnterPlayerId;
                 btnEnterManually.Content = "Swipe Card";
+                CardButtonSwipeEnabled = false;
             }
             else
             {
@@ -437,7 +431,9 @@ namespace GiftPointsRedemptionClient.Controls
                 txtPlayerPIN.IsTabStop = false;
                 txtHiddnPlayerId.Focus();
                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
-                btnEnterManually.Content = "Enter Manually";
+                btnEnterManually.Content = ENTER_MANUAL_TEXT;
+                CardButtonSwipeEnabled = true;
+                ReadDataFromM500Scanner();
             }
         }
 
@@ -466,12 +462,12 @@ namespace GiftPointsRedemptionClient.Controls
                       (e.Key >= Key.NumPad0 && e.Key <= Key.NumPad9)))
             {
                 e.Handled = false;
-               
+
             }
             else if (e.Key != Key.Delete && e.Key != Key.Back && e.Key != Key.Left && e.Key != Key.Right)
             {
                 e.Handled = true;
-            }          
+            }
         }
 
         /// <summary>
@@ -495,7 +491,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 e.Handled = true;
             }
-        }        
+        }
 
         private List<BucketViewPropertyBucketBalance> BindBucketViewBalances(long playerId)
         {
@@ -508,6 +504,82 @@ namespace GiftPointsRedemptionClient.Controls
             APIHelper aPIHelper = new APIHelper();
             return aPIHelper.ValidateBucketViewsWithActiveBucketsOnly();
         }
-    } 
+
+        private void ReadDataFromM500Scanner()
+        {
+            Task.Factory.StartNew(() => StartReadingFromCardService());
+        }
+
+        private void StartReadingFromCardService()
+        {
+            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service start.");
+            try
+            {
+                //Removing existing value from config of card reader service
+                _cardServiceClient.RemoveCardSwipe();
+
+                while (CardButtonSwipeEnabled)
+                {
+                    try
+                    {
+                        string xmlString = _cardServiceClient.GetCardSwipe();
+
+                        if (!String.IsNullOrWhiteSpace(xmlString))
+                        {
+                            _cardServiceClient.RemoveCardSwipe();
+
+                            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo($"Removed the data from config file of card reader service.");
+
+                            this.Dispatcher.Invoke(() =>
+                            {
+                                GetPLayerIdByTrack2(xmlString);
+                            });
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService --> {ex.ToString()}");
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteError($"Error in StartReadingFromCardService when getting the card reader configuration  --> {ex.ToString()}");
+            }
+            finally
+            {
+                CardButtonSwipeEnabled = false;
+                ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service end.");
+            }
+
+        }
+
+        private void GetPLayerIdByTrack2(string xmlString)
+        {
+            CardReaderHelper cardReaderHelper = new CardReaderHelper(GlobalConstants.OasisLoyaltyDB);
+
+            ATI.Loyalty.Common.Shared.UC_PL_Player player =  cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(xmlString);
+
+            if (string.IsNullOrWhiteSpace(player.UniversalPlayerID))
+            {
+                
+                txtUniversalPlayerId.Text = string.Empty;
+
+                txtPlayerPIN.Password = String.Empty;
+                if (player.IsCardSwipe)
+                    App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.Invalid_CardSwipe_Error_Msg.ToUpper();
+                else
+                    App.ObjAwardPurchasesDetail.ErrorMessage = GlobalConstants.PlayerNotFound.ToUpper() + '.';
+
+            }
+            else
+            {
+                txtUniversalPlayerId.Text = player.UniversalPlayerID;
+                txtPlayerPIN.Password = string.Empty;
+                App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
+            }
+        }
+    }
 }
 

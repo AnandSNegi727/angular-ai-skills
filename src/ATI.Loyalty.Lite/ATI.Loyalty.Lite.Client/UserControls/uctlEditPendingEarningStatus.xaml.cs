@@ -1,13 +1,13 @@
 using Ati.Buckets.Models.Enums;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlEditPendingEarningStatus.xaml
@@ -113,7 +113,7 @@ namespace HALo.SideCar.Client.UserControls
                     if (_Victim || _Deceased || _Archived)
                     {
                         App.getMessage(DAP_PLAYER_DENY);
-                        ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                        ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                         UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                         return;
                     }

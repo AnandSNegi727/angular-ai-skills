@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Lounge.Data;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Data;
 using System.Data;
 
-namespace HA.Lounge.DAL
+namespace ATI.Loyalty.Doorman.DAL
 {
     public class ExDAL
     {
@@ -255,62 +255,7 @@ namespace HA.Lounge.DAL
 
             return list;
         }
-        public List<BaseEarningsMonthlyDayType> GetBaseEarningsMonthlyDayTypeList()
-        {
-            List<BaseEarningsMonthlyDayType> list = new List<BaseEarningsMonthlyDayType>();
 
-            if (!_conn.IsConnected && !_conn.Connect())
-                return null;
-
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("exc.USP_UC_X_BaseEarningsMonthlyDayType_Get");
-
-                var reader = cmd.ExecuteReader();
-
-                while (reader.Read())
-                {
-                    var data = new BaseEarningsMonthlyDayType();
-                    data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                    data.Name = reader.GetString(reader.GetOrdinal("DayType"));
-                    list.Add(data);
-                }
-                reader.Close();
-            }
-            catch (Exception)
-            {
-            }
-
-            return list;
-        }
-        public List<BaseEarningsMonthlyOrderType> GetBaseEarningsMonthlyOrderTypeList()
-        {
-            List<BaseEarningsMonthlyOrderType> list = new List<BaseEarningsMonthlyOrderType>();
-
-            if (!_conn.IsConnected && !_conn.Connect())
-                return null;
-
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("exc.USP_UC_X_BaseEarningsMonthlyOrderType_Get");
-
-                var reader = cmd.ExecuteReader();
-
-                while (reader.Read())
-                {
-                    var data = new BaseEarningsMonthlyOrderType();
-                    data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                    data.Name = reader.GetString(reader.GetOrdinal("OrderType"));
-                    list.Add(data);
-                }
-                reader.Close();
-            }
-            catch (Exception)
-            {
-            }
-
-            return list;
-        }
         public List<ManageCarryoverMethodType> GetManageCarryoverMethodTypeList()
         {
             List<ManageCarryoverMethodType> list = new List<ManageCarryoverMethodType>();
@@ -338,135 +283,6 @@ namespace HA.Lounge.DAL
             }
 
             return list;
-        }
-        #endregion
-
-
-        #region BaseEarningsFixed
-        public BaseEarningsFixedConfig GetBaseEarningsFixedConfig(long ID)
-        {
-            BaseEarningsFixedConfig data = new BaseEarningsFixedConfig();
-
-            if (!_conn.IsConnected && !_conn.Connect())
-                return null;
-
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("[exc].[usp_UC_X_BaseEarningsFixedConfig_Get]");
-                cmd.Parameters.Add(_conn.NewParameter("BaseEarningID", DbType.Int64, ID));
-
-                var reader = cmd.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                    data.BaseEarningID = reader.GetInt64(reader.GetOrdinal("BaseEarningID"));
-                    data.ImpressDateTime = reader.GetDateTime(reader.GetOrdinal("ImpressDateTime"));
-                    reader.Close();
-                }
-                else
-                {
-                    reader.Close();
-                    data.BaseEarningID = ID;
-                    data.ImpressDateTime = DateTime.Now;
-                }
-            }
-            catch (Exception)
-            {
-            }
-
-            return data;
-        }
-        public BaseEarningsFixedConfig UpdBaseEarningsFixedConfig(BaseEarningsFixedConfig one)
-        {
-            BaseEarningsFixedConfig data = new BaseEarningsFixedConfig();
-
-            if (!_conn.IsConnected && !_conn.Connect())
-                return null;
-
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("[exc].[usp_UC_X_BaseEarningsFixedConfig_Update]");
-                cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.ID));
-                cmd.Parameters.Add(_conn.NewParameter("BaseEarningID", DbType.Int64, one.BaseEarningID));
-                cmd.Parameters.Add(_conn.NewParameter("ImpressDateTime", DbType.DateTime, one.ImpressDateTime));
-                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, one.Active));
-                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
-
-                var reader = cmd.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                    data.BaseEarningID = reader.GetInt64(reader.GetOrdinal("BaseEarningID"));
-                    data.ImpressDateTime = reader.GetDateTime(reader.GetOrdinal("ImpressDateTime"));
-                    reader.Close();
-                }
-                else
-                {
-                    reader.Close();
-                    data = InsBaseEarningsFixedConfig(one);
-                }
-            }
-            catch (Exception)
-            {
-            }
-
-            return data;
-        }
-        public BaseEarningsFixedConfig InsBaseEarningsFixedConfig(BaseEarningsFixedConfig one)
-        {
-            BaseEarningsFixedConfig data = new BaseEarningsFixedConfig();
-
-            if (!_conn.IsConnected && !_conn.Connect())
-                return null;
-
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("[exc].[usp_UC_X_BaseEarningsFixedConfig_Insert]");
-                cmd.Parameters.Add(_conn.NewParameter("BaseEarningID", DbType.Int64, one.BaseEarningID));
-                cmd.Parameters.Add(_conn.NewParameter("ImpressDateTime", DbType.DateTime, one.ImpressDateTime));
-                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, one.Active));
-                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
-
-                var reader = cmd.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                    data.BaseEarningID = reader.GetInt64(reader.GetOrdinal("BaseEarningID"));
-                    data.ImpressDateTime = reader.GetDateTime(reader.GetOrdinal("ImpressDateTime"));
-                    reader.Close();
-                }
-                else
-                {
-                    reader.Close();
-                    data = null;
-                }
-            }
-            catch (Exception)
-            {
-            }
-
-            return data;
-        }
-        public void DelBaseEarningsFixedConfig(long ID, string UpdatedBy)
-        {
-            BaseEarningsFixedConfig data = new BaseEarningsFixedConfig();
-
-            if (!_conn.IsConnected && !_conn.Connect())
-                return;
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("[exc].[usp_UC_X_BaseEarningsFixedConfig_Delete]");
-                cmd.Parameters.Add(_conn.NewParameter("BaseEarningID", DbType.Int64, ID));
-                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, UpdatedBy));
-
-                cmd.ExecuteNonQuery();
-            }
-            catch (Exception)
-            {
-            }
         }
         #endregion
 
@@ -583,24 +399,6 @@ namespace HA.Lounge.DAL
             }
 
             return data;
-        }
-        public void DelBaseEarningsRelativeDailyConfig(long ID, string UpdatedBy)
-        {
-            BaseEarningsRelativeDailyConfig data = new BaseEarningsRelativeDailyConfig();
-
-            if (!_conn.IsConnected && !_conn.Connect())
-                return;
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("[exc].[usp_UC_X_BaseEarningsRelativeDailyConfig_Delete]");
-                cmd.Parameters.Add(_conn.NewParameter("BaseEarningConfigID", DbType.Int64, ID));
-                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, UpdatedBy));
-
-                cmd.ExecuteNonQuery();
-            }
-            catch (Exception)
-            {
-            }
         }
         #endregion
 

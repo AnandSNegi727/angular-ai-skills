@@ -8,9 +8,9 @@ using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
@@ -47,16 +47,6 @@ namespace WebApp.UnitTest.Manager
             _propertyGroupManager = null;
         }
         #endregion
-
-        [TestMethod]
-        public void GetSortedPropertiesForOffer_Success()
-        {
-            //Act
-            var actual = _propertyGroupManager.GetSortedPropertiesForOffer(1);
-            //Assert
-            Assert.IsNotNull(actual);
-            Assert.AreEqual(true, actual.Count >= 0);
-        }
 
         [TestMethod]
         public void GetPropertyGroups_Success()

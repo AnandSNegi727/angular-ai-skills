@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     /// <summary>
     /// Interface IEarningRatingDetail

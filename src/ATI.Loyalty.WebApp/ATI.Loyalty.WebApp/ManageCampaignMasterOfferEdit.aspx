@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageCampaignMasterOfferEdit.aspx.cs" Inherits="HA.HALo.WebApp.ManageCampaignMasterOfferEdit" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageCampaignMasterOfferEdit.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageCampaignMasterOfferEdit" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.ListControls" TagPrefix="ig" %>
@@ -69,7 +69,7 @@
         <div class="col-12 col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Campaign Offers</h3>
+                    <h3 class="card-title"><%= Localize("CAMPAIGNOFFER") %></h3>
                 </div>
                 <div class="card-body">
                     <div style="overflow-y: auto; overflow-x: hidden; height: 450px; display: block;">
@@ -85,25 +85,28 @@
                                     <Header CssClass="wdgEditFunctionCheck1 wd28" />
                                 </ig:BoundCheckBoxField>
                                 <ig:BoundDataField DataFieldName="OfferCode" Key="OfferCode" CssClass="wd82">
-                                    <Header Text="Offer Code" CssClass="wd82"></Header>
+                                    <Header Text="<%$Resources:OFFERCODE_HEADER %>" CssClass="wd82"></Header>
                                 </ig:BoundDataField>
                                 <ig:BoundDataField DataFieldName="OfferName" Key="OfferName" CssClass="wd82">
-                                    <Header Text="Offer Name" CssClass="wd82"></Header>
+                                    <Header Text="<%$Resources:OFFERNAME_HEADER %>" CssClass="wd82"></Header>
                                 </ig:BoundDataField>
                                 <ig:BoundDataField DataFieldName="OfferType" Key="OfferType" CssClass="wd82">
-                                    <Header Text="Offer Type" CssClass="wd82"></Header>
+                                    <Header Text="<%$Resources:OFFERTYPE_HEADER %>" CssClass="wd82"></Header>
                                 </ig:BoundDataField>
                                 <ig:BoundDataField DataFieldName="OfferSubType" Key="OfferSubType" CssClass="wd82">
-                                    <Header Text="Offer Subtype" CssClass="wd82"></Header>
+                                    <Header Text="<%$Resources:OFFERSUBTYPE_HEADER %>" CssClass="wd82"></Header>
                                 </ig:BoundDataField>
                                 <ig:BoundDataField DataFieldName="StartDate" Key="StartDate" CssClass="wd95">
-                                    <Header Text="Valid From Date" CssClass="wd95"></Header>
+                                    <Header Text="<%$Resources:VALIDFROM_HEADER %>" CssClass="wd95"></Header>
                                 </ig:BoundDataField>
                                 <ig:BoundDataField DataFieldName="EndDate" Key="EndDate" CssClass="wd82">
-                                    <Header Text="Valid To Date" CssClass="wd82"></Header>
+                                    <Header Text="<%$Resources:VALIDTO_HEADER %>" CssClass="wd82"></Header>
                                 </ig:BoundDataField>
                                 <ig:BoundDataField DataFieldName="SegmentName" Key="SegmentName" CssClass="wd82">
-                                    <Header Text="Segment Name" CssClass="wd82"></Header>
+                                    <Header Text="<%$Resources:SEGMENTNAME_HEADER %>" CssClass="wd82"></Header>
+                                </ig:BoundDataField>
+                                 <ig:BoundDataField DataFieldName="SegmentID" Key="SegmentID" Hidden="true" CssClass="wd82">
+                                    <Header Text="Segment ID" CssClass="wd82"></Header>
                                 </ig:BoundDataField>
                             </Columns>
                             <Behaviors>
@@ -344,6 +347,7 @@
                             <asp:CheckBox ID="chkReserve" Text="Reservable" runat="server" />
                             <asp:CheckBox ID="chkPartialRedemptions" Text="Partially Redeemable" runat="server" />
                             <asp:CheckBox ID="chkKiosk" Text="Kiosk" runat="server" />
+                            <asp:CheckBox ID="chkPrivate" Text="Private" runat="server" />
                         </div>
                     </div>
 

@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class EarningRuleDAL
     {
@@ -16,7 +16,8 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetEarningBasisInfo()
         {
             DataTable dt = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningBasis_Get");
             try
             {
@@ -40,7 +41,8 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetRatingTypeInfo(long ln_EarningRuleID)
         {
             DataTable dt=new DataTable();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[USP_UC_X_RatingType_Get]");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
 
@@ -67,7 +69,8 @@ namespace HA.HALo.WebApp.Business
         {
             DataTable dt= new DataTable();
            
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_RL_RatingType_GetAll");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
             try
@@ -93,7 +96,8 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetGameTypeInfo(long ln_EarningRuleID)
         {
             DataTable dt = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GameType");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
             try
@@ -118,7 +122,8 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetERuleGameTypeInfo(long ln_EarningRuleID)
         {
             DataTable dt = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_RL_GameType_GetAll");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
             try
@@ -145,7 +150,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetEarningRuleByID()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningBasis");
             try
             {

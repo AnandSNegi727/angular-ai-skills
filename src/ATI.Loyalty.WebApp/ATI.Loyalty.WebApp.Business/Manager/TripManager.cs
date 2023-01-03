@@ -9,7 +9,7 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class TripManager
     {
@@ -43,17 +43,6 @@ namespace HA.HALo.WebApp.Business
         #region  GETTRIPHISTORYDETAILS 
 
         /// <summary>
-        /// Gets the trips details.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <returns></returns>
-        public DataSet GetTripsDetails(int playerID, string user)
-        {
-            return _tripDal.GetTripsDetails(playerID, user);
-        }
-
-        /// <summary>
         /// Usps the uc pl trip history trips.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
@@ -85,9 +74,9 @@ namespace HA.HALo.WebApp.Business
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long tripnumber, long propertyid)
+        public DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, bool useGameDate, List<Ati.Buckets.Models.BO.TripConfiguration.Property> propertyIds, List<RatingIds> dataPoints)
         {
-            return _tripDal.USP_UC_PL_TripHistory_TripRatingList(playerID, tripnumber, propertyid);
+            return _tripDal.USP_UC_PL_TripHistory_TripRatingList(IsRatingCards,playerID, tripnumber, ratingId, gamingDate,useGameDate, propertyIds, dataPoints);
         }
         /// <summary>
         /// Gets the trip history details.
@@ -174,107 +163,5 @@ namespace HA.HALo.WebApp.Business
             return TripDAL.USP_UC_PL_TripHistory_getActiveTrip(playerID);
         }
         #endregion
-    }
-
-    [Serializable]
-    public class TripDetails
-    {
-        public long Trip { get; set; }
-        public long PropertyID { get; set; }
-        public string Property { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
-        public int DaysPlayed { get; set; }
-        public decimal TheoWin { get; set; }
-        public decimal ActualWin { get; set; }
-        public string TripStatus { get; set; }
-        public string TripType { get; set; }
-        public decimal Profitability { get; set; }
-        public decimal OffersRedeemed { get; set; }
-        public short ProfitabilityAmountPrecision { get; set; }
-        public string ProfitabilitySelectedCurrencySymbol { get; set; }
-        public string NonPromoOfferCurrency { get; set; }
-    }
-
-    [Serializable]
-    public class BucketViewDetails
-    {
-        public long TripNumber { get; set; }
-        public long ConsolidatedOrDefaultBvID { get; set; }
-        public string BucketViewDisplayName { get; set; }
-        public string BucketViewName { get; set; }
-        public int DataPrecision { get; set; }
-        public string BucketCategory { get; set; }
-        public decimal TierPoints { get; set; }
-        public string CurrencySymbol { get; set; }
-        public decimal CompRedeemed { get; set; }
-        public decimal BucketAwardsRedeemed { get; set; }
-        public decimal PrizeRedeemed { get; set; }
-        public decimal PromoAdjusted { get; set; }
-        public decimal PromoBalanceUsed { get; set; }
-        public decimal Earning { get; set; }
-        public decimal Adjusted { get; set; }
-        public decimal PointEarned { get; set; }
-    }
-
-    [Serializable]
-    public class TripHistory
-    {
-        public TripHistory()
-        {
-            TripDetails = new List<TripDetails>();
-            BucketViewDetails = new List<BucketViewDetails>();
-        }
-        public List<TripDetails> TripDetails { get; set; }
-        public List<BucketViewDetails> BucketViewDetails { get; set; }
-    }
-
-    [Serializable]
-    public class SingleTripHistory
-    {
-        public long TripNumber { get; set; }
-        public long PropertyID { get; set; }
-        public string Property { get; set; }
-        public string StartDate { get; set; }
-        public string EndDate { get; set; }
-        public int DaysPlayed { get; set; }
-        public string TheoWin { get; set; }
-        public string ActualWin { get; set; }
-        public string TripStatus { get; set; }
-        public string TripType { get; set; }
-        public decimal BucketAwardsRedeemed { get; set; }
-        public string PromoAdjusted { get; set; }
-        public string PromoBalanceUsed { get; set; }
-        public string TierPointEarn { get; set; }
-        public string OffersRedeemed { get; set; }
-        public bool IsPromoAdjustedNegtve { get; set; }
-        public bool IsPromoBlncdUsdNegtve { get; set; }
-        public bool IsTierPntErnNegtve { get; set; }
-        public bool IsOfferRedmdNegtve { get; set; }
-    }
-
-
-    [Serializable]
-    public class LifeToTripHistory
-    {
-        public int TotalTrips { get; set; }
-        public int TotalProperties { get; set; }
-        public string StartDate { get; set; }
-        public string EndDate { get; set; }
-        public int DaysPlayed { get; set; }
-        public string TheoWin { get; set; }
-        public string ActualWin { get; set; }
-        public string Profitability { get; set; }
-        public string ProfitabilityToolTip { get; set; }
-        public string PromoAdjusted { get; set; }
-        public string PromoBalanceUsed { get; set; }
-        public string TierPoints { get; set; }
-
-        public List<BucketViewDetails> TripBucketViewDetails { get; set; }
-
-        public LifeToTripHistory()
-        {
-            TripBucketViewDetails = new List<BucketViewDetails>();
-        }
     }
 }

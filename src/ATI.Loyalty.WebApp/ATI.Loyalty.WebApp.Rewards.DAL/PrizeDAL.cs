@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Flex.Data.Prize;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Rewards.Data.Prize;
 using System.Data;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class PrizeDAL
     {
@@ -310,7 +310,7 @@ namespace HA.Flex.DAL
                         data.PrizeCode = reader.GetString(reader.GetOrdinal("PrizeCode"));
                         data.ExpirationTypeID = (ExpirationType)reader.GetInt64(reader.GetOrdinal("ExpirationType"));
                         data.Quantity = reader.GetInt32(reader.GetOrdinal("Quantity"));
-                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));                       
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                         switch (data.ExpirationTypeID)
                         {
                             case ExpirationType.None:
@@ -680,7 +680,7 @@ namespace HA.Flex.DAL
                         data.RollingPeriodType = reader.GetInt64(reader.GetOrdinal("RollingPeriodType"));
                         data.RollingStartType = reader.GetInt64(reader.GetOrdinal("RollingStartType"));
                         data.RollingEndTime = reader.GetDateTime(reader.GetOrdinal("RollingDate"));
-                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));                       
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                     }
                     else
                     {
@@ -875,7 +875,7 @@ namespace HA.Flex.DAL
                         data.ToValue = reader.GetInt32(reader.GetOrdinal("ToValue"));
                         data.ToPeriod = reader.GetInt64(reader.GetOrdinal("ToPeriod"));
                         data.ToEndTime = reader.GetDateTime(reader.GetOrdinal("ToEndTime"));
-                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));                        
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                     }
                     else
                     {

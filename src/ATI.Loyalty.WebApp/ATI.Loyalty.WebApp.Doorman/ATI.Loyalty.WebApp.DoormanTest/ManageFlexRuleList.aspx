@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageFlexRuleList.aspx.cs" Inherits="LoungeTest.ManageFlexRuleList" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageFlexRuleList.aspx.cs" Inherits="DoormanTest.ManageRewardsRuleList" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -30,10 +30,10 @@
     <div class="NewLine"></div>
 <div class="SubHeader RevColor H26">
     <div class="GoLeft" style="width:220px;">
-    <span>Manage Flex Rule</span>
+    <span>Manage Rewards Rule</span>
     </div>
-     <asp:ImageButton ID="btnAddFlexRule" runat="server" style="float:right; "
-                     ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px" onclick="btnAddFlexRule_Click" 
+     <asp:ImageButton ID="btnAddRewardsRule" runat="server" style="float:right; "
+                     ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px" onclick="btnAddRewardsRule_Click" 
         />
 </div>
 
@@ -72,10 +72,10 @@
                 </ig:BoundCheckBoxField>
                 <ig:TemplateDataField Key="TemplateField_0" Width="60">
                     <ItemTemplate>
-                        <asp:ImageButton ID="btnFlexRuleEdit" runat="server" 
-                            ImageUrl="~/Images/buttonEdit.png" OnClick="btnbtnFlexRuleEdit_Click" 
+                        <asp:ImageButton ID="btnRewardsRuleEdit" runat="server" 
+                            ImageUrl="~/Images/buttonEdit.png" OnClick="btnRewardsRuleEdit_Click" 
                             Visible="<%# NotActive() %>" />
-                        <asp:ImageButton ID="btnFlexRuleDelete" runat="server" ImageUrl="~/Images/buttonDeleteGrid.png" OnClick="btnbtnFlexRuleDelete_Click"
+                        <asp:ImageButton ID="btnRewardsRuleDelete" runat="server" ImageUrl="~/Images/buttonDeleteGrid.png" OnClick="btnRewardsRuleDelete_Click"
                             Visible="<%# NotInactive() %>" />
                     </ItemTemplate>
                     <Header Text="Command" />

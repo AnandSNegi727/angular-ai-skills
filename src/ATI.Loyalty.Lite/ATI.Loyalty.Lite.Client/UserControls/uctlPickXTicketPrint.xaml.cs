@@ -11,15 +11,15 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System.ComponentModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System.Threading;
 using System.Windows.Threading;
 using System.Reflection;
-using HALo.SideCar.Printing;
+using ATI.Loyalty.Lite.Printing;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPickXTicketPrint.xaml

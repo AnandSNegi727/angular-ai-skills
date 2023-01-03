@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using System.Data.SqlTypes;
 using System.Text.RegularExpressions;
 using ATI.Loyalty.Common.Shared;
@@ -22,7 +22,7 @@ namespace BUSINESS.DAL
         /// <summary>
         /// The xc CNN string
         /// </summary>
-        private const string XcCnnString = "HALOCoreCnnString";
+        private const string XcCnnString = "LoyaltyConnString";
        
 
         /// <summary>
@@ -46,7 +46,8 @@ namespace BUSINESS.DAL
         {
             DataSet dsOperatorSummary = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorsSummary]");
 
             try
@@ -82,7 +83,8 @@ namespace BUSINESS.DAL
         public Operator GetOperatorDetails(long operatorId)
         {
             Operator operatorObj = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorById]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, operatorId);
             try
@@ -153,7 +155,8 @@ namespace BUSINESS.DAL
         /// <param name="operatorObj">The operator object.</param>
         public void UpdateOperatorDetails(Operator operatorObj)
         {
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateOperator]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, operatorObj.ID);
             db.AddInParameter(dbCommand, "@MainAddressID", DbType.Int64, operatorObj.MainAddressID);
@@ -185,7 +188,8 @@ namespace BUSINESS.DAL
         public long InsertOperatorDetails(Operator operatorObj)
         {
             long operatorId = -1;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertOperator]");
             PopulateCommandParams(operatorObj, db, dbCommand);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.String, operatorObj.CreatedDate != DateTime.MinValue ? operatorObj.CreatedDate : SqlDateTime.MinValue.Value);
@@ -253,7 +257,8 @@ namespace BUSINESS.DAL
         public List<OperatorType> GetAllOperatorTypes()
         {
             List<OperatorType> operatorTypeList = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAllOperatorType]");
 
             try

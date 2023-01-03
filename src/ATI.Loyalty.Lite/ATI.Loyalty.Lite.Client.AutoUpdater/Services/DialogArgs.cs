@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.AutoUpdater.Services
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.Services
 {
     public class DialogArgs
     {

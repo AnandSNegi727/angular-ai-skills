@@ -1,30 +1,28 @@
+using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Utility;
+using ATI.Loyalty.Rewards.DAL;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Entity;
-using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.Lounge.Common;
-using BUSINESS;
-using Ati.Buckets.Models.BO.BucketView;
-using System.Reflection;
-using HA.HALo.WebApp.App_Constants;
-using BUSINESS.Enums;
-using BUSINESS.Utility;
-using HA.HALo.WebApp.CommonHelper;
-using HA.Flex.DAL;
-using Ati.Buckets.Models.BO;
-using HA.HALo.WebApp.CommonBase;
-using System.IO;
-using System.Text;
-using BUSINESS.DAL;
-using System.Web.UI.MobileControls.Adapters;
-using HA.HALo.WebApp.Utils;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigExpirationRule : BasePage
     {
@@ -329,7 +327,7 @@ namespace HA.HALo.WebApp
                             rbYearly.Checked = false;
                             txtScheduleStartDate.Enabled = true;
                             txtScheduleStartTime.Enabled = true;
-                            
+
                             txtScheduleStartDate.Text = expirationSchedule.ScheduleDate.Value.Date.ToShortDateString();
                             txtScheduleStartTime.Text = expirationSchedule.ScheduleTime.ToString();
                             OptionVisibilityOnConditional();
@@ -372,7 +370,7 @@ namespace HA.HALo.WebApp
                         case Ati.Buckets.Models.Enums.ExpirationScheduleTypesEnum.Yearly:
                             rbYearly.Checked = true;
                             rbDaily.Checked = false;
-                            rbOneTime.Checked = false;                           
+                            rbOneTime.Checked = false;
                             ddlMonth.Enabled = true;
                             txtMonthDays.Enabled = true;
                             txtTmDtMonthDatewise.Enabled = true;
@@ -386,6 +384,7 @@ namespace HA.HALo.WebApp
                 rbdSeedBucket.Checked = false;
                 rbdRange.Checked = false;
                 btnRange.Enabled = false;
+                rbdNone.Checked = false;
                 btnUploadFile.Enabled = false;
                 if (expirationBucketSeeding != null)
                 {
@@ -399,18 +398,26 @@ namespace HA.HALo.WebApp
                         rdResetTier.Checked = true;
                     }
 
-                    if (type == Localize("SeedTypeByRange"))
+                    if (string.Equals(type, Localize("SeedTypeByRange"), StringComparison.OrdinalIgnoreCase))
                     {
                         rbdRange.Checked = true;
                         btnRange.Enabled = true;
                     }
-                    else
+                    else if (string.Equals(type, Localize("SeedTypeByPlayer"), StringComparison.OrdinalIgnoreCase))
                     {
                         IsBucketSeeded.Value = "1";
                         rbdSeedBucket.Checked = true;
                         btnUploadFile.Enabled = true;
                     }
+                    else
+                    {
+                        rbdNone.Checked = true;
+                    }
                     BucketSeedingID.Value = expirationBucketSeeding.BucketSeedingID.ToString();
+                }
+                else
+                {
+                    rbdNone.Checked = true;
                 }
             }
             catch (Exception ex)
@@ -441,18 +448,19 @@ namespace HA.HALo.WebApp
             rbtExprOldrThn.Checked = false;
             rbtExprPlyrInactve.Checked = false;
             rbtExpBlnceAftr.Checked = false;
-            rbtRecurring.Checked = false;           
+            rbtRecurring.Checked = false;
             rbDaily.Checked = false;
             rbYearly.Checked = false;
             ddlBucketToExpire.SelectedIndex = -1;
-            chkActive.Checked = false;           
+            chkActive.Checked = false;
             pnlTab1.Enabled = true;
             pnlTab2.Enabled = true;
             pnlTab3.Enabled = true;
             btnBcktSdng.Visible = false;
             btnSave.Visible = true;
-            rbdRange.Checked = true;
+            rbdRange.Checked = false;
             rbdSeedBucket.Checked = false;
+            rbdNone.Checked = true;
             rdRecBucketExp.Checked = true;
             rdResetTier.Checked = false;
         }
@@ -509,23 +517,23 @@ namespace HA.HALo.WebApp
             lblMessage.ForeColor = System.Drawing.Color.Red;
             if (hidTabName.Value == Localize("Tab1"))
             {
-                if (Utility.IsRequired(txtExpirationRule, Localize("ReqExpirationNameLocalize"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExpirationRule, Localize("ReqExpirationNameLocalize"), lblMessage)) return false;
                 if (rbtExprOnDate.Checked)
                 {
-                    if (Utility.IsRequired(txtFixedFromDate, Localize("ReqExpirationDate"), lblMessage)) return false;
-                    if (Utility.IsRequired(txtFixedFromTime, Localize("ReqExpirationTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtFixedFromDate, Localize("ReqExpirationDate"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtFixedFromTime, Localize("ReqExpirationTime"), lblMessage)) return false;
                 }
                 else if (rbtExprOldrThn.Checked)
                 {
-                    if (Utility.IsRequired(txtExprOldrThn, Localize("ErrMsgOlderThan"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExprOldrThn, Localize("ErrMsgOlderThan"), lblMessage)) return false;
                 }
                 else if (rbtExprPlyrInactve.Checked)
                 {
-                    if (Utility.IsRequired(txtExprPlyrInactve, Localize("ReqInactiveValue"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExprPlyrInactve, Localize("ReqInactiveValue"), lblMessage)) return false;
                 }
                 else if (rbtExpBlnceAftr.Checked)
                 {
-                    if (Utility.IsRequired(txtExpBlnceAftr, Localize("ReqNoOfTrips"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExpBlnceAftr, Localize("ReqNoOfTrips"), lblMessage)) return false;
                 }
                 else if (rbtRecurring.Checked)
                 {
@@ -542,31 +550,31 @@ namespace HA.HALo.WebApp
             {
                 if (rbOneTime.Checked)
                 {
-                    if (Utility.IsRequired(txtScheduleStartDate, Localize("ReqExpDate"), lblMessage)) return false;
-                    if (Utility.IsRequired(txtScheduleStartTime, Localize("ReqExpTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartDate, Localize("ReqExpDate"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartTime, Localize("ReqExpTime"), lblMessage)) return false;
                 }
                 else if (rbDaily.Checked)
                 {
-                    if (Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
-                    if (Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
 
                     if (ddlOptions.SelectedValue.Equals("2"))
                     {
-                        if (Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
-                        if (Utility.IsRequired(txtMontDays, Localize("ReqMonthDay"), lblMessage)) return false;
-                        if (Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMontDays, Localize("ReqMonthDay"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
                     }
                     if (ddlOptions.SelectedValue.Equals("3"))
                     {
-                        if (Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
-                        if (Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
                     }
 
                 }
                 else if (rbYearly.Checked)
                 {
-                    if (Utility.IsRequired(txtMonthDays, Localize("ReqMonthDay"), lblMessage)) return false;
-                    if (Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMonthDays, Localize("ReqMonthDay"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqStartTime"), lblMessage)) return false;
                 }
             }
             return true;
@@ -577,29 +585,29 @@ namespace HA.HALo.WebApp
             lblMessage.ForeColor = System.Drawing.Color.Red;
             if (rbOneTime.Checked)
             {
-                if (Utility.IsRequired(txtScheduleStartDate, Localize("ScTabDateErrMsg"), lblMessage)) return false;
-                if (Utility.IsRequired(txtScheduleStartTime, Localize("ScTabTimeErrMsg"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartDate, Localize("ScTabDateErrMsg"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartTime, Localize("ScTabTimeErrMsg"), lblMessage)) return false;
             }
             else if (rbDaily.Checked)
             {
-                if (Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
-                if (Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
 
                 if (ddlOptions.SelectedValue.Equals("2"))
                 {
-                    if (Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
-                    if (Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
                 }
                 if (ddlOptions.SelectedValue.Equals("3"))
                 {
-                    if (Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
-                    if (Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
                 }
             }
             else if (rbYearly.Checked)
             {
-                if (Utility.IsRequired(txtMonthDays, Localize("ReqScTabbMonthDay"), lblMessage)) return false;
-                if (Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMonthDays, Localize("ReqScTabbMonthDay"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqScTabStartTime"), lblMessage)) return false;
 
             }
             return true;
@@ -861,12 +869,15 @@ namespace HA.HALo.WebApp
                 }
                 expirationBucketSeeding.ConfigureExpirationRange = lstconfigureExpirationRang;
 
+                string BucketSeedingType = string.Empty;
                 if (rbdRange.Checked)
-                    expirationBucketSeeding.BucketSeedingTypeID = ListSeedingTypes.Where(x => x.BucketSeedingType == Localize("SeedTypeByRange")).Select(y => y.BucketSeedingTypeID).FirstOrDefault();
+                    BucketSeedingType = Localize("SeedTypeByRange");
+                else if (rbdSeedBucket.Checked)
+                    BucketSeedingType = Localize("SeedTypeByPlayer");
+                else
+                    BucketSeedingType = Localize("None");
 
-                if (rbdSeedBucket.Checked)
-                    expirationBucketSeeding.BucketSeedingTypeID = ListSeedingTypes.Where(x => x.BucketSeedingType == Localize("SeedTypeByPlayer")).Select(y => y.BucketSeedingTypeID).FirstOrDefault();
-
+                expirationBucketSeeding.BucketSeedingTypeID = ListSeedingTypes.Where(x => x.BucketSeedingType == BucketSeedingType).Select(y => y.BucketSeedingTypeID).FirstOrDefault();
             }
             catch (Exception ex)
             {
@@ -1026,7 +1037,7 @@ namespace HA.HALo.WebApp
         {
             ApplyListBoxFilter();
         }
-        
+
         protected void rbtExprPlyrInactve_CheckedChanged(object sender, EventArgs e)
         {
             DisableExpirationCntl();
@@ -1050,8 +1061,8 @@ namespace HA.HALo.WebApp
             txtFixedFromTime.Enabled = true;
         }
         private void DisableExpirationCntl()
-		{
-            bool isVisible = false;           
+        {
+            bool isVisible = false;
             txtFixedFromDate.Enabled = isVisible;
             txtFixedFromTime.Enabled = isVisible;
             txtFixedFromDate.Text = string.Empty;
@@ -1072,7 +1083,7 @@ namespace HA.HALo.WebApp
         }
 
         private void DisableScheduleControl()
-		{
+        {
             bool isVisible = false;
             txtScheduleStartDate.Text = string.Empty;
             txtScheduleStartTime.Text = string.Empty;
@@ -1101,7 +1112,7 @@ namespace HA.HALo.WebApp
         }
         protected void rbtRecurring_CheckedChanged(object sender, EventArgs e)
         {
-            DisableExpirationCntl();              
+            DisableExpirationCntl();
             btnBcktSdng.Visible = true;
             btnRange.Enabled = true;
         }
@@ -1110,19 +1121,19 @@ namespace HA.HALo.WebApp
             DisableScheduleControl();
             txtScheduleStartDate.Enabled = true;
             txtScheduleStartTime.Enabled = true;
-            
+
         }
         protected void rbDaily_CheckedChanged(object sender, EventArgs e)
-        {            
+        {
             DisableScheduleControl();
-            txtRunDays.Enabled = txtMontDays.Enabled = ddlOptions.Enabled = ddlDays.Enabled = txtStartRollingTime.Enabled = true;                     
-        }               
+            txtRunDays.Enabled = txtMontDays.Enabled = ddlOptions.Enabled = ddlDays.Enabled = txtStartRollingTime.Enabled = true;
+        }
         protected void rbYearly_CheckedChanged(object sender, EventArgs e)
         {
             DisableScheduleControl();
             ddlMonth.Enabled = true;
             txtMonthDays.Enabled = true;
-            txtTmDtMonthDatewise.Enabled = true;           
+            txtTmDtMonthDatewise.Enabled = true;
         }
         protected void rbtExpBlnceAftr_CheckedChanged(object sender, EventArgs e)
         {
@@ -1455,8 +1466,8 @@ namespace HA.HALo.WebApp
 
             if (txtMinVal.Text.Length > 0 && txtMaxVal.Text.Length > 0)
             {
-                if (Utility.IsRequired(txtMinVal, Localize("ReqMinValue"), lblError)) return false;
-                if (Utility.IsRequired(txtMaxVal, Localize("ReqMaxValue"), lblError)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMinVal, Localize("ReqMinValue"), lblError)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMaxVal, Localize("ReqMaxValue"), lblError)) return false;
 
                 var minValue = Convert.ToInt32(txtMinVal.Text);
                 var maxValue = Convert.ToInt32(txtMaxVal.Text);

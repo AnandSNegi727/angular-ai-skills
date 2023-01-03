@@ -1,9 +1,9 @@
-﻿using System;
-using HA.Common.Utilities;
-using HALo.BulkUpdateUtility.DAL;
+using System;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 using System.Globalization;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class OfferMasterUploader : BaseUploader
     {

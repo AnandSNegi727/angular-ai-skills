@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.ChoiceCredit;
-using HA.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
+using ATI.Loyalty.Doorman.Common;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ucExchangeSlotPlay : System.Web.UI.UserControl
     {

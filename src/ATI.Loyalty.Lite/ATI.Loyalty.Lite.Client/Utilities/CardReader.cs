@@ -1,5 +1,5 @@
 using ATI.Loyalty.Common.CardReader;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.Utilities
+namespace ATI.Loyalty.Lite.Client.Utilities
 {
     public class CardReader
     {

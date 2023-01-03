@@ -7,14 +7,14 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Manager;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Entity;
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.LayoutControls;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class OfferTerminalGroupMapping : System.Web.UI.Page
     {
@@ -802,7 +802,7 @@ namespace HA.HALo.WebApp
             DisplayOfferRevenueCenter(offerId, "NotIncluded");
         }
 
-        private void DisplayOfferRevenueCenter(long BaseOfferID, string SearchFilter = "")
+        private void DisplayOfferRevenueCenter(long BaseOfferID, string SearchFilter)
         {
             long PropId = 0;
             PropId = Convert.ToInt64(Convert.ToInt64(ddlProperty.SelectedValue));
@@ -816,7 +816,7 @@ namespace HA.HALo.WebApp
             DisplayLocation(SearchFilter);
         }
 
-        private void DisplayLocation(string SearchFilter = "")
+        private void DisplayLocation(string SearchFilter)
         {
             List<TerminalGroup> list2 = new List<TerminalGroup>();
             foreach (TerminalGroup one in _locationList)

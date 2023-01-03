@@ -17,19 +17,19 @@ using BUSINESS.Utility;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using Image = System.Web.UI.WebControls.Image;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AwardEventDetail : BasePage
     {
@@ -1716,6 +1716,9 @@ namespace HA.HALo.WebApp
                     {
                         long prizeId;
                         EventPrizes.ID = EventPrizes.ID;
+                        EventPrizes.AllowPrint = chkCriteriaPrintTemplate.Checked;
+                        EventPrizes.PrintTemplateID = chkCriteriaPrintTemplate.Checked ? Convert.ToInt64(ddlCriteriaPrintTemplate.SelectedValue) : 0;
+                        EventPrizes.AllowSingleVoucher = chkPrintSingleVoucher.Checked;
                         EventPrizes.CreatedBy = EventPrizes.CreatedBy;
                         Int64.TryParse(ddlCriteriaPrizeName.SelectedValue, out prizeId);
                         EventPrizes.PrizeID = prizeId;
@@ -2958,7 +2961,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

@@ -1,9 +1,9 @@
-namespace OfferUploadUtility.Common
+namespace ATI.Loyalty.OfferImport.Common
 {
     public static class Constants
     {
         #region Database String
-        public const string HaLoCoreDb = "HALoCoreDB";
+        public const string LoyaltyCoreDB = "LoyaltyCoreDB";
         #endregion
 
         #region User Control
@@ -32,7 +32,7 @@ namespace OfferUploadUtility.Common
         public const string SelectFile = "Please select File to upload";
         public const string AccessDenied = "The process cannot access the file because it is being used by another process.";
         public const string SelectAnotherFile = "Please select another file, {0} has been used previously";
-        public const string PasswordRequired = "Please enter passowrd to begin upload process";
+        public const string PasswordRequired = "Please enter password to begin upload process";
         public const string RunIdGenerationFailure = "Error while creating Batch Id, try again later.";
 
         public const string CampaignUploadErrorGeneric = "Error occured at line {0} - Unknown reason";
@@ -89,12 +89,5 @@ namespace OfferUploadUtility.Common
         public const string SegmentToOffer = "Segment to Offer";
         public const string PlayerBarcode = "Player Barcode";
         public const string PlayerUpload = "Player Upload";        
-    }
-
-    public enum UpdateTypes
-    {
-        None=0,
-        OfferUpload=1,
-        PlayerUpload=2
     }
 }

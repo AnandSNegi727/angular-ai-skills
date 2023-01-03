@@ -13,19 +13,22 @@ using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using System.Reflection;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Utility;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// 
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class UpdateContactInformationMail_PopUp : System.Web.UI.Page
+    public partial class UpdateContactInformationMail_PopUp : BasePage
     {
         #region Variable Declaration
         /// <summary>
@@ -50,8 +53,18 @@ namespace HA.HALo.WebApp
         long _playerId = 0;
         #endregion
 
-        #region Constants
-        private const string DEFAULT_PROP = "DefaultProp";
+        #region Constants        
+        private const string LstPlayerAddress = "lstPlayerAddress";
+        private const string AddressTypeID = "AddressTypeID";
+        private const string AddressType = "AddressType";
+        private const string AddressTypeMasterID = "AddressTypeMasterID";
+        private const string CountryCodeID = "CountryCodeID";
+        private const string DefaultCountry = "DefaultCountry";
+        private const string State = "State";
+        private const string Country = "Country";
+        private const string ZipCode = "ZipCode";
+        private const string CIAddressList = "CIAddressList";
+        private const string IDName = "id";
         #endregion
 
         /// <summary>
@@ -63,21 +76,21 @@ namespace HA.HALo.WebApp
         {
             _objSessionInfo = new SessionInfo();
 
-            if (Session["UserSessionData"] != null)
+            if (Session[GlobalConstants.USER_SESSION_DATA] != null)
             {
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                _objSessionInfo = (SessionInfo)Session[GlobalConstants.USER_SESSION_DATA];
             }
             else
             {
                 Response.Redirect(GlobalConstants.LOGIN_PAGE_NAME, false);
             }
-            if (Session["GROUPPERMISSIONS"] != null)
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
             {
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
             }
-            if (Session[DEFAULT_PROP] != null)
+            if (Session[GlobalConstants.DEFAULTPROP] != null)
             {
-                _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
+                _propertyId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
             }
             if (Session[GlobalConstants.PLAYER_ID] != null)
             {
@@ -93,8 +106,8 @@ namespace HA.HALo.WebApp
             if (!IsPostBack)
             {
                 OtherCriterias = manager.GetOtherCriteria();
-                Session["lstPlayerAddress"] = null;
-                string playerAddrId = Request.QueryString["id"];
+                Session[LstPlayerAddress] = null;
+                string playerAddrId = Request.QueryString[IDName];
                 hdnPlayerMailID.Value = playerAddrId;
                 wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                 wdgDiscardPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
@@ -145,7 +158,7 @@ namespace HA.HALo.WebApp
             try
             {
                 long PropertyID = 0;
-                string strUniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
+                string strUniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
                 _lstPlayerAddress = new List<PlayerAddress>();
                 _lstPlayerAddress = UpdateContactInformationDAL.getAddress(strUniversalPlayerId, Convert.ToInt64(playerAddId));
                 _lstPlayerAddress = (from a in _lstPlayerAddress
@@ -153,7 +166,7 @@ namespace HA.HALo.WebApp
                                      select a).ToList<PlayerAddress>();
                 if (_lstPlayerAddress != null)
                 {
-                    PropertyID = _lstPlayerAddress[0].PropertyId == 0 ? Convert.ToInt64(Session["DefaultProp"]) : _lstPlayerAddress[0].PropertyId;
+                    PropertyID = _lstPlayerAddress[0].PropertyId == 0 ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : _lstPlayerAddress[0].PropertyId;
                     GetCountryCode(PropertyID, _lstPlayerAddress[0].CountryCodeID);
                     GetStateCode(_lstPlayerAddress[0].CountryCodeID);
                     if (_lstPlayerAddress[0].AddressTypeID > 0)
@@ -162,7 +175,7 @@ namespace HA.HALo.WebApp
                     }
                     else
                     {
-                        GetMailType(Convert.ToInt64(Session["DefaultProp"]), null);
+                        GetMailType(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), null);
                     }
 
                     ddlMailType.SelectedValue = _lstPlayerAddress[0].AddressTypeID.ToString();
@@ -195,12 +208,12 @@ namespace HA.HALo.WebApp
                     chkGlobalPreference.Checked = Convert.ToBoolean(_lstPlayerAddress[0].GlobalPrefrence);
                     chkBadMail.Checked = _lstPlayerAddress[0].Bad;
                     ChkOptin.Checked = _lstPlayerAddress[0].OptIn;
-                    Session["lstPlayerAddress"] = _lstPlayerAddress;
+                    Session[LstPlayerAddress] = _lstPlayerAddress;
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindFields", "UpdateContactInformationMail_PopUp Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             finally
             {
@@ -219,8 +232,8 @@ namespace HA.HALo.WebApp
                 DataSet ds = UpdateContactInformationDAL.GetAddressTypeList(propertyId, mailTypeId);
                 if (ds != null && ds.Tables[0] != null)
                 {
-                    BindDropDown(ddlMailType, ds.Tables[0], "AddressTypeID",
-                        "AddressType");
+                    BindDropDown(ddlMailType, ds.Tables[0], AddressTypeID,
+                        AddressType);
                 }
                 else
                 {
@@ -230,7 +243,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetEmailType", "Update Contact Information Mail Pop up Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -260,7 +273,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetStateCode", "Enroll Player Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -273,24 +286,24 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                ViewState["CountryCodeID"] = countryCodeId;
+                ViewState[CountryCodeID] = countryCodeId;
                 DataSet ds = UpdateContactInformationDAL.GetCountryCodeList(propertyId, countryCodeId);
                 if (ds != null && ds.Tables[0] != null)
                 {
-                    BindDropDown(ddlCountry, ds.Tables[0], "CountryCodeID", "CountryName");
+                    BindDropDown(ddlCountry, ds.Tables[0], CountryCodeID, GlobalConstants.COUNTRY_NAME);
                     if (propertyId != null && countryCodeId == null)
                     {
                         var results = from row in ds.Tables[0].AsEnumerable()
-                                      where row.Field<int>("DefaultCountry").Equals(1)
-                                      select row.Field<Int64>("CountryCodeID");
+                                      where row.Field<int>(DefaultCountry).Equals(1)
+                                      select row.Field<Int64>(CountryCodeID);
                         ddlCountry.SelectedValue = results.ToList()[0].ToString();
-                        ViewState["CountryCodeID"] = results.ToList()[0].ToString();
+                        ViewState[CountryCodeID] = results.ToList()[0].ToString();
                     }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetCountryCode", "Enroll Player Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
         /// <summary>
@@ -314,7 +327,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "Enroll Player Page", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -335,7 +348,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnSave_Click", GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -350,61 +363,63 @@ namespace HA.HALo.WebApp
             var lbl = new Label();
             try
             {
-                if (FormValidator.IsRequired(txtStreet, lblErrorMsg, "Address Line1"))
+                if (FormValidator.IsRequired(txtStreet, lblErrorMsg, Localize("Address_Line_One")))
                     return false;
-                if (FormValidator.IsDropdownSelectedMail(ddlMailType, lblErrorMsg, "Address Type"))
+                if (FormValidator.IsDropdownSelectedMail(ddlMailType, lblErrorMsg, Globalize(AddressType)))
                     return false;
                 if (ddlState.Items.Count > 1)
                 {
-                    if (FormValidator.IsDropdownSelectedMail(ddlState, lblErrorMsg, "State"))
+                    if (FormValidator.IsDropdownSelectedMail(ddlState, lblErrorMsg, Globalize(State)))
                         return false;
                 }
-                if (FormValidator.IsDropdownSelectedMail(ddlCountry, lblErrorMsg, "Country"))
+                if (FormValidator.IsDropdownSelectedMail(ddlCountry, lblErrorMsg, Globalize(Country)))
                     return false;
-                if (FormValidator.IsRequired(txtZipCode, lblErrorMsg, "Zip Code"))
+                if (FormValidator.IsRequired(txtZipCode, lblErrorMsg, Globalize(ZipCode)))
                     return false;
                 if (txtZipPlusFour.Text.Length > 0)
                 {
                     if (txtZipPlusFour.Text.Length != 4)
                     {
-                        lblErrorMsg.Text = "Zip code +4 must be 4 digits";
+                        lblErrorMsg.Text = Globalize("ZipCodeValidation");
                         return false;
                     }
                 }
 
-                if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])))
+                if (chkBadMail.Checked && (chkpreferred.Checked || ChkOptin.Checked || chkGlobalPreference.Checked))
                 {
-                    if (!chkpreferred.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
-                        return false;
-                    }
-                    else if (!ChkOptin.Checked)
-                    {
-                        lblErrorMsg.Text = GlobalConstants.PlayerOptInRequired;
-                        return false;
-                    }
+                    lblErrorMsg.Text = $"Cannot be selected as preferred/opt-in/global preference for bad status.";
+                    return false;
+                }
+
+                var lstPhysicalAddress = (List<PlayerAddress>)Session[CIAddressList];
+
+                if (!IsEditMode()
+                    && !chkpreferred.Checked
+                    && !lstPhysicalAddress.Any(x => x.Preferred.GetValueOrDefault(false)))
+                {
+                    lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
+                    return false;
                 }
 
                 if (chkTemporaryAddress.Checked)
                 {
                     if (string.IsNullOrEmpty(txtFromDate.Text))
                     {
-                        lblErrorMsg.Text = "From date is required.";
+                        lblErrorMsg.Text = $"From date {Globalize("IsRequired")}.";
                         return false;
                     }
                     else
                     {
                         if (string.IsNullOrEmpty(txtToDate.Text))
                         {
-                            lblErrorMsg.Text = "To date is required.";
+                            lblErrorMsg.Text = $"To date {Globalize("IsRequired")}.";
                             return false;
                         }
                         else
                         {
                             if (!FormValidator.ValidToFromDateValidate(txtToDate.Text, txtFromDate.Text, lbl, " End Date"))
                             {
-                                lblErrorMsg.Text = "End date should be Greater then Start Date ";
+                                lblErrorMsg.Text = Localize("EndDateValidation");
                                 return false;
                             }
                         }
@@ -416,8 +431,8 @@ namespace HA.HALo.WebApp
                 DataSet ds = EnrollmentDAL.GetAddressTypeList(null, null);
                 var rowCol = ds.Tables[0].AsEnumerable();
                 var AddressMasterTypeId = (from r in rowCol
-                                           where r.Field<System.Int64>("AddressTypeID") == Convert.ToInt64(ddlMailType.SelectedValue)
-                                           select r.Field<System.Int64>("AddressTypeMasterID")).FirstOrDefault<System.Int64>();
+                                           where r.Field<System.Int64>(AddressTypeID) == Convert.ToInt64(ddlMailType.SelectedValue)
+                                           select r.Field<System.Int64>(AddressTypeMasterID)).FirstOrDefault<System.Int64>();
                 OtherCriterias = manager.GetOtherCriteria();
                 string[] PoBoxMasterId = OtherCriterias.POBox.Split(',');
                 string PoBox = Array.Find(PoBoxMasterId, x => x == Convert.ToString(AddressMasterTypeId));
@@ -430,7 +445,7 @@ namespace HA.HALo.WebApp
                         Match match = Regex.Match(txtStreet.Text, spattern, RegexOptions.IgnoreCase);
                         if (match.Success)
                         {
-                            lblErrorMsg.Text = "Street PO Box not allowed";
+                            lblErrorMsg.Text = Localize("StreetPONotAllow");
                             return false;
                         }
                     }
@@ -439,7 +454,7 @@ namespace HA.HALo.WebApp
                         Match match = Regex.Match(txtCity.Text, spattern, RegexOptions.IgnoreCase);
                         if (match.Success)
                         {
-                            lblErrorMsg.Text = "City PO Box not allowed";
+                            lblErrorMsg.Text = Localize("CityPONotAllow");
                             return false;
                         }
                     }
@@ -447,42 +462,42 @@ namespace HA.HALo.WebApp
                 #endregion
 
                 #region duplicate AddressType
-                bool result = ValidateType(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(hdnPlayerMailID.Value), ddlMailType.SelectedItem.Text);
+                bool result = ValidateType(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(hdnPlayerMailID.Value), ddlMailType.SelectedItem.Text);
                 if (!result)
                 {
-                    lblErrorMsg.Text = "Address Type cannot be duplicate.";
+                    lblErrorMsg.Text = Localize("AddressTypeDuplicateMsg");
                     return false;
                 }
                 #endregion
 
                 #region Duplicate Temp Player
-                long playerId = Convert.ToInt64(Session["PlayerId"]);
-                long playerAddrId = Convert.ToInt64(Request.QueryString["id"]);
-                bool Tempresult = ValidateTempPlayer(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(Request.QueryString["id"]), chkTemporaryAddress.Checked);
+                long playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
+                long playerAddrId = Convert.ToInt64(Request.QueryString[IDName]);
+                bool Tempresult = ValidateTempPlayer(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(Request.QueryString[IDName]), chkTemporaryAddress.Checked);
                 if (!Tempresult)
                 {
-                    lblErrorMsg.Text = "Temporary address cannot be duplicate.";
+                    lblErrorMsg.Text = Localize("SeasonalAddressDuplicateMsg");
                     return false;
                 }
                 #endregion
                 #region Prefered
                 if (!IsPrefeeredAllowed())
                 {
-                    if ((IsPrefeeredAllowedWithActive(Convert.ToInt64(Request.QueryString["id"]))) && ((ddlStatus.SelectedValue == "0") || !(chkpreferred.Checked)))
+                    if ((IsPrefeeredAllowedWithActive(Convert.ToInt64(Request.QueryString[IDName]))) && ((ddlStatus.SelectedValue == "0") || !(chkpreferred.Checked)))
                     {
-                        lblErrorMsg.Text = "Changes cannot be saved without any other address preferred selection.";
+                        lblErrorMsg.Text = Localize("PreferredLocationSelectedMsg");
                         return false;
                     }
-                    else if ((Convert.ToInt64(Request.QueryString["id"]) != 0))
+                    else if ((Convert.ToInt64(Request.QueryString[IDName]) != 0))
                     {
-                        List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session["CIAddressList"];
-                        List<PlayerAddress> lstPlayerAddressCIAll = (List<PlayerAddress>)Session["CIAddressList"];
+                        List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
+                        List<PlayerAddress> lstPlayerAddressCIAll = (List<PlayerAddress>)Session[CIAddressList];
                         if (lstPlayerAddressCI.Count > 0)
                         {
                             lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.Active == true).ToList();
                             if (lstPlayerAddressCI.Count == 2)
                             {
-                                long playerAddressID = Convert.ToInt64(Request.QueryString["id"]);
+                                long playerAddressID = Convert.ToInt64(Request.QueryString[IDName]);
                                 lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.ID == playerAddressID && x.IsTempAddress == true).ToList();
                                 if (lstPlayerAddressCI.Count == 1)
                                 {
@@ -490,7 +505,7 @@ namespace HA.HALo.WebApp
                                 }
                                 else if ((lstPlayerAddressCIAll.Any(x => x.IsTempAddress == true && x.Active == true)) && lstPlayerAddressCI.Count == 0 && ddlStatus.SelectedValue == "0")
                                 {
-                                    lblErrorMsg.Text = "First address in contact preference should be permanent.";
+                                    lblErrorMsg.Text = Localize("FirstAddressShouldParmanent");
                                     return false;
                                 }
                             }
@@ -498,15 +513,15 @@ namespace HA.HALo.WebApp
                     }
                     if ((ddlStatus.SelectedValue == "0") && (chkpreferred.Checked))
                     {
-                        lblErrorMsg.Text = "Preferred selection can not be save with Inactive status.";
+                        lblErrorMsg.Text = Localize("PrefereedCanBeInactive");
                         return false;
                     }
                 }
-                else if (Convert.ToInt64(Request.QueryString["id"]) == 0)
+                else if (Convert.ToInt64(Request.QueryString[IDName]) == 0)
                 {
                     if ((ddlStatus.SelectedValue == "0") && (chkpreferred.Checked))
                     {
-                        lblErrorMsg.Text = "Preferred selection can not be save with Inactive status.";
+                        lblErrorMsg.Text = Localize("PrefereedCanBeInactive");
                         return false;
                     }
                 }
@@ -525,7 +540,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateEmail", "UpdateContactInformation_PopUP", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                 return false;
             }
             return true;
@@ -540,8 +555,8 @@ namespace HA.HALo.WebApp
             string message = string.Empty;
             try
             {
-                long playerAddrId = Convert.ToInt64(Request.QueryString["id"]);
-                var Currentaddress = (List<PlayerAddress>)Session["CIAddressList"];
+                long playerAddrId = Convert.ToInt64(Request.QueryString[IDName]);
+                var Currentaddress = (List<PlayerAddress>)Session[CIAddressList];
                 int CurrentaddressCount = Currentaddress.Count;
                 List<PlayerAddress> liTempAddress = new List<PlayerAddress>();
                 if (CurrentaddressCount > 1)
@@ -558,7 +573,7 @@ namespace HA.HALo.WebApp
                                 int count = overlap.Count;
                                 if (count > 1)
                                 {
-                                    message += "Temp addresses are Overlapped.";
+                                    message += Localize("TempAddressOverlapped");
                                     break;
                                 }
                             }
@@ -568,7 +583,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidateCheckTemp", "EnrollNewPlayer", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return message;
         }
@@ -583,7 +598,7 @@ namespace HA.HALo.WebApp
         {
             bool result = false;
 
-            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session["CIAddressList"];
+            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
             if (lstPlayerAddressCI.Count > 0)
             {
                 lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.Active == true).ToList();
@@ -606,7 +621,7 @@ namespace HA.HALo.WebApp
         {
             bool result = false;
 
-            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session["CIAddressList"];
+            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
             if (lstPlayerAddressCI.Count > 0)
             {
                 lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.ID == playerAddressID && x.Active == true && x.Preferred == true).ToList();
@@ -636,7 +651,7 @@ namespace HA.HALo.WebApp
         {
             PlayerAddress objPlayerAddress = new PlayerAddress();
             objPlayerAddress.ID = Convert.ToInt64(hdnPlayerMailID.Value);
-            objPlayerAddress.PlayerId = Convert.ToInt64(Session["PlayerId"]);
+            objPlayerAddress.PlayerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             objPlayerAddress.Address1 = txtStreet.Text;
             objPlayerAddress.Address2 = txtStreet2.Text;
             objPlayerAddress.AddressTypeID = Convert.ToInt64(ddlMailType.SelectedValue);
@@ -679,24 +694,28 @@ namespace HA.HALo.WebApp
                 int TotalAddress = Convert.ToInt32(Session["listPlayerAdd"]);
                 long AddressID = 0;
                 long PermanetAddress = 0;
+                var lstPhysicalAddress = (List<PlayerAddress>)Session[CIAddressList];
                 wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                 objPlayerAddress = FillData();
 
-                if (Convert.ToInt64(hdnPlayerMailID.Value) > 0)
+                if (IsEditMode())
                 {
                     strMsg = "updated.";
-                    objPlayerAddress.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     objPlayerAddress.userId = _objSessionInfo.LoginName;
                     objPlayerAddress.authorizerID = null;
-                    if ((count == 1 && !objPlayerAddress.IsTempAddress) || count > 1)
+
+                    if ((TotalAddress == 1 && !objPlayerAddress.IsTempAddress) || TotalAddress > 1)
+                    {
                         AddressID = UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                    }
                     else
                         PermanetAddress = 1;
                 }
                 else
                 {
                     strMsg = "inserted.";
-                    objPlayerAddress.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    objPlayerAddress.sourcePropertyID = Session[GlobalConstants.DEFAULTPROP] != null ? Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]) : (long?)null;
                     objPlayerAddress.userId = _objSessionInfo.LoginName;
                     objPlayerAddress.authorizerID = null;
                     if (TotalAddress == 0)
@@ -712,26 +731,30 @@ namespace HA.HALo.WebApp
                         PermanetAddress = 1;
 
                 }
+                if (objPlayerAddress.Bad)
+                {
+                    ContactInformationHelper.ValidateAndUpdatePreferredContactInfo(objPlayerAddress.ID, GlobalConstants.ADDRESS, lstPhysicalAddress);
+                }
 
                 if (AddressID > 0)
                 {
-                    string UniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
+                    string UniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
                     try
                     {
                         long loginUserId;
-                        var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                        var loginId = Convert.ToString(HttpContext.Current.Session[GlobalConstants.LOGIN_USER_ID]);
                         long.TryParse(loginId, out loginUserId);
                         new Thread(() =>
                         {
                             try
                             {
                                 //Sending 0 propertyID so that it can send the request to own CMS as well
-                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session["PlayerId"]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
                                 syncPlayer.SyncPlayer(loginUserId);
                             }
                             catch (Exception ex)
                             {
-                                ErrorLoggerDAL.ErrorLog("SyncPlayer", "UpdateContactInformation_PopUP", ex.Message);
+                                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                             }
                         }
                         ).Start();
@@ -739,29 +762,34 @@ namespace HA.HALo.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("ForceUpdate", "EnrollNewPlayer", ex.Message);
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
                     }
 
-                    lblupdateStatus.Text = "The Contact Information has been " + strMsg;
+                    lblupdateStatus.Text = $"{Localize("ContactInfo")} {strMsg}";
                     wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                     System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
                 }
                 else if (PermanetAddress == 1)
                 {
-                    lblupdateStatus.Text = "First address in contact preference should be permanent.";
+                    lblupdateStatus.Text = Localize("FirstAddressShouldParmanent");
                     wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 }
                 else
                 {
-                    lblupdateStatus.Text = "Something went wrong.";
+                    lblupdateStatus.Text = Localize("SomethingWrong");
                     wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnProceed_OnClick", GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
 
+        }
+
+        private bool IsEditMode()
+        {
+            return Convert.ToInt64(hdnPlayerMailID.Value) > 0;
         }
 
         /// <summary>
@@ -835,7 +863,7 @@ namespace HA.HALo.WebApp
         {
             PlayerAddress objPlayerAddress = new PlayerAddress();
             objPlayerAddress = FillData();
-            _lstPlayerAddress = (List<PlayerAddress>)Session["lstPlayerAddress"];
+            _lstPlayerAddress = (List<PlayerAddress>)Session[LstPlayerAddress];
             if (((Convert.ToInt64(hdnPlayerMailID.Value) > 0) && (_lstPlayerAddress[0].AddressTypeID != objPlayerAddress.AddressTypeID
                 || _lstPlayerAddress[0].Address1 != objPlayerAddress.Address1
                 || _lstPlayerAddress[0].Address2 != objPlayerAddress.Address2
@@ -855,7 +883,7 @@ namespace HA.HALo.WebApp
                 || objPlayerAddress.StateCodeID != 0
                 || objPlayerAddress.City != ""
                 || objPlayerAddress.ZipCode != ""
-                || objPlayerAddress.CountryCodeID != Convert.ToInt32(ViewState["CountryCodeID"])
+                || objPlayerAddress.CountryCodeID != Convert.ToInt32(ViewState[CountryCodeID])
                 || objPlayerAddress.Active != true
                 || objPlayerAddress.Primary != false
                 || objPlayerAddress.GlobalPrefrence != false
@@ -902,8 +930,8 @@ namespace HA.HALo.WebApp
                 DataSet ds = EnrollmentDAL.GetAddressTypeList(null, null);
                 var rowCol = ds.Tables[0].AsEnumerable();
                 var AddressMasterTypeId = (from r in rowCol
-                                           where r.Field<System.Int64>("AddressTypeID") == Convert.ToInt64(ddlMailType.SelectedValue)
-                                           select r.Field<System.Int64>("AddressTypeMasterID")).FirstOrDefault<System.Int64>();
+                                           where r.Field<System.Int64>(AddressTypeID) == Convert.ToInt64(ddlMailType.SelectedValue)
+                                           select r.Field<System.Int64>(AddressTypeMasterID)).FirstOrDefault<System.Int64>();
                 OtherCriterias = manager.GetOtherCriteria();
                 string[] PoBoxMasterId = OtherCriterias.POBox.Split(',');
                 string PoBox = Array.Find(PoBoxMasterId, x => x == Convert.ToString(AddressMasterTypeId));
@@ -916,7 +944,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ddlMailType_SelectedIndexChanged", "UpdateContactInformationMail_PopUp", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
 
@@ -931,7 +959,7 @@ namespace HA.HALo.WebApp
         {
             bool result = false;
 
-            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session["CIAddressList"];
+            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
             //If lstPlayerAddressCI is null, no need to verify address types and we are good to go. 
             if (lstPlayerAddressCI == null)
                 return true;
@@ -982,7 +1010,7 @@ namespace HA.HALo.WebApp
             if (!tempstatus)
                 return true;
 
-            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session["CIAddressList"];
+            List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
 
             if (playerAddressID == 0)
             {
@@ -1020,30 +1048,9 @@ namespace HA.HALo.WebApp
 
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
-        }
-
-
-        /// <summary>
-        /// Check whether preferred required
-        /// </summary>
-        /// <param name="playerAddressId"></param>
-        /// <returns></returns>
-        private bool IsPreferredRequired(long playerAddressId)
-        {
-            bool result = true;
-            var lstPlayerAddress = (List<PlayerAddress>)Session["CIAddressList"];
-            if (lstPlayerAddress != null && lstPlayerAddress.Count > 0)
-            {
-                lstPlayerAddress = lstPlayerAddress.Where(x => x.Preferred == true).ToList();
-                if (lstPlayerAddress.Count > 0 && (playerAddressId == 0 || lstPlayerAddress[0].ID != playerAddressId))
-                {
-                    result = false;
-                }
-            }
-            return result;
         }
 
         protected void chkTemporaryAddress_CheckedChanged(object sender, EventArgs e)

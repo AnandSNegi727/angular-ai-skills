@@ -1,3 +1,30 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Outlet;
+using Ati.Buckets.Models.BO.Transactions;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using BUSINESS.Enums;
+using BUSINESS.Utility;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -8,41 +35,14 @@ using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using Ati.Buckets.Models.BO.Cache.Limits;
-using Ati.Buckets.Models.BO.Comp;
-using Ati.Buckets.Models.BO.Outlet;
-using Ati.Buckets.Models.BO.Transactions;
-using Ati.Buckets.Models.Enums;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.Enums;
-using BUSINESS.Utility;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.Data;
-using ATI.Loyalty.Common.Business.System.Common;
-using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
+using static ATI.Loyalty.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using static System.Reflection.MethodBase;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
-using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using TypeInfo = ATI.Loyalty.WebApp.Entity.TypeInfo;
+using ATI.Loyalty.WebApp.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class IssueComp : BasePage
     {
@@ -412,13 +412,8 @@ namespace HA.HALo.WebApp
                             txtTotalCompValue.Enabled = false;
                             hdnCompInternalValue.Value = copItem.InternalValue.ToString();
                         }
-
-                        if (bucketViewId > 0 && !copItem.BucketViews.Any(bkt => bkt.BucketViewID.Equals(bucketViewId)))
-                        {
-                            BindBucket();
-                        }
+                        BindBucket();
                     }
-
                 }
 
                 if (ddlBucket.SelectedValue == "0" || string.IsNullOrEmpty(ddlBucket.SelectedValue))
@@ -494,7 +489,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    CalculateBalance();
+                    CalculateBalance(isApplyCoversion: true);
                 }
             }
             catch (Exception ex)
@@ -577,9 +572,9 @@ namespace HA.HALo.WebApp
                     int.TryParse(ddlBucket.SelectedValue, out bucketViewId);
 
                     // removing currency symbol from comp value
-                    compValue = (!string.IsNullOrEmpty(GetCurrencySymbol(bucketViewId))
-                                && (hdnCompVal.Value.IndexOf(GetCurrencySymbol(bucketViewId)) >= 0))
-                        ? compValue = hdnCompVal.Value.Replace(GetCurrencySymbol(bucketViewId), string.Empty)
+                    compValue = (!string.IsNullOrEmpty(_currencySymbol)
+                                && (hdnCompVal.Value.IndexOf(_currencySymbol) >= 0))
+                        ? hdnCompVal.Value.Replace(_currencySymbol, string.Empty)
                         : hdnCompVal.Value;
 
                     if (Convert.ToDecimal(compValue) > 0)
@@ -746,18 +741,37 @@ namespace HA.HALo.WebApp
 
                 if (isSuccess)
                 {
-
-                    var formattedValue = GetFormatedBalance(_currencySymbol, compIssueInfo.CompValue, _precision);
-
+                    BucketInfo bucketInfo = PrimaryBucketDetail(compIssueInfo.BucketViewId);
+                    string formattedValue = string.Empty;
+                    if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                    {
+                        compIssueInfo.CompValue = compIssueInfo.CompValue * (bucketInfo.ConversionRate ?? 1);
+                        formattedValue = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compIssueInfo.CompValue, bucketInfo.DataPrecision);
+                    }
+                    else
+                    {
+                        formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? _currencySymbol, compIssueInfo.CompValue, _precision);
+                    }
                     if (rdoDiscretionaryComp.Checked)
                         compMessage = string.Format(Localize($"IssueDcompSuccess"), compNumber, formattedValue);
                     else
                         compMessage = string.Format(Localize($"IssueCompSuccess"), compNumber, formattedValue);
 
-                    long.TryParse(ddlOutlet.SelectedValue, out long outletId);
-                    long formId = 0;                   
-
-                    if (_outlets != null)
+                    long outletId = 0;
+                    if (ddlOutlet.SelectedValue != "")
+                    {
+                        long.TryParse(ddlOutlet.SelectedValue, out outletId);
+                    }
+                    else if (compIssueInfo.OutletId != null)
+                    {
+                        outletId = Convert.ToInt64(compIssueInfo.OutletId);
+                    }
+                    long formId = 0;
+                    if (compIssueInfo.FormId != null)
+                    {
+                        formId = Convert.ToInt64(compIssueInfo.FormId);
+                    }
+                    else if (_outlets != null)
                     {
                         var outletObj = _outlets.FirstOrDefault(o => o.ID == outletId);
                         formId = (outletObj != null) ? outletObj.FormId : 0;
@@ -771,7 +785,13 @@ namespace HA.HALo.WebApp
                     {
                         List<BucketInfo> buckets = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
                         bool isDcomp = buckets?.FirstOrDefault(x => x.BucketViewInfos.Any(y => y.BucketViewId == compIssueInfo.BucketViewId))?.IsPointInTime == true;
-                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId);
+                        Int64.TryParse(ddlCompItem.SelectedValue, out long compItemId);
+                        var selectedCompItem = _compItems?.FirstOrDefault(com => com.ID.Equals(compItemId));
+                        if (selectedCompItem.CustomerValue.Equals(default(decimal)))
+                        {
+                            compIssueInfo.CompValue = selectedCompItem.InternalValue * compIssueInfo.CompCount;
+                        }
+                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, _currencySymbol, compIssueInfo.CompValue.ToString());
                         Session[GlobalConstants.ISSUE_COMP_DCOMP] = true;
                     }
 
@@ -1043,7 +1063,8 @@ namespace HA.HALo.WebApp
             string message = SECONDARY_AUTHORIZATION_MESSAGE;
             if (totalCompValue > 0 && (!isChargeless && (availableBucketBalance - totalCompValue) < 0))
             {
-                message += $" Also the account will be taken {lblBalanceRemaining.Text} into the negative.";
+                string actualRemainingBalance = !string.IsNullOrWhiteSpace(lblActualBalanceRemaining.Text) ? lblActualBalanceRemaining.Text : lblBalanceRemaining.Text;
+                message += string.Format(Localize($"MSG_NEGATIVEACCOUNT"), actualRemainingBalance);
             }
             PlayerFunction playerFunction = new PlayerFunction()
             {
@@ -1093,12 +1114,13 @@ namespace HA.HALo.WebApp
                 // getting selected outlet
                 Int64.TryParse(ddlOutlet.SelectedValue, out long outletId);
                 bool isAutoSet = false;
-
+                long? formId = 0;
                 // checking auto settle enabled for selected outlet
                 if (_outlets != null)
                 {
                     var outlet = _outlets.FirstOrDefault(o => o.ID == outletId);
                     isAutoSet = (outlet != null) ? outlet.AutoSettle : false;
+                    formId = outlet?.FormId ?? 0;
                 }
 
                 Int64.TryParse(ddlCompItem.SelectedValue, out long compItemId);
@@ -1141,6 +1163,8 @@ namespace HA.HALo.WebApp
                 compIssueInfo.AutoSet = isAutoSet;
                 compIssueInfo.UserIp = GetUserIP();
                 compIssueInfo.OverrideTypeId = (Int64)Entity.OverRideType.IssueComp;
+                compIssueInfo.OutletId = outletId;
+                compIssueInfo.FormId = formId;
 
                 if (_isEnabledFunctionAuthorization)
                 {
@@ -1164,7 +1188,7 @@ namespace HA.HALo.WebApp
             try
             {
                 var issueCompValue = (Int64)Entity.OverRideType.IssueComp;
-                var overridedal = new Flex.DAL.OverrideDAL();
+                var overridedal = new Rewards.DAL.OverrideDAL();
                 overrideTypes = overridedal.GetUC_X_OverrideTypeList(issueCompValue).FirstOrDefault();
 
                 if (overrideTypes != null && overrideTypes.ShowPassword
@@ -1389,7 +1413,7 @@ namespace HA.HALo.WebApp
             Dictionary<int, int> negativeAllowedBuckets = new Dictionary<int, int>();
 
             // <negativebalance, consumptionorder>
-            Dictionary<decimal, int> bucketNegativeLimits = new Dictionary<decimal, int>();
+            Dictionary<int, decimal> bucketNegativeLimits = new Dictionary<int, decimal>();
             try
             {
                 if (_bucketViewCollection != null && _bucketInfoCollection != null)
@@ -1414,10 +1438,10 @@ namespace HA.HALo.WebApp
                             {
                                 var bucketLimit = _allBucketLimits?.SelectMany(w => w.BucketLimit?.Where(k => k.BucketId.Equals(bucketId.Key))?.Select(s => s))?.FirstOrDefault();
                                 bucketMaxNegativeBalance = (bucketLimit != null) ? bucketLimit.MaxNegativeBalance : 0;
-                                bucketNegativeLimits.Add(bucketMaxNegativeBalance, bucketId.Value);
+                                bucketNegativeLimits.Add(bucketId.Value, bucketMaxNegativeBalance);
                             });
                         }
-                        maxNegativeAmount = bucketNegativeLimits.OrderByDescending(x => x.Value).FirstOrDefault().Key;
+                        maxNegativeAmount = bucketNegativeLimits.OrderByDescending(x => x.Key).FirstOrDefault().Value;
                     }
                 }
             }
@@ -1497,7 +1521,7 @@ namespace HA.HALo.WebApp
             return propertyId;
         }
 
-        private void CalculateBalance()
+        private void CalculateBalance(bool isApplyCoversion = false)
         {
             try
             {
@@ -1537,6 +1561,20 @@ namespace HA.HALo.WebApp
                     var dcompBalance = BucketApiHandler.ApiAccess.GetDcompBalance(PlayerId, ddlProperty.SelectedValue, bucketViewId.ToString());
                     bucketViewBalance = dcompBalance == null || !dcompBalance.Any() ? 0 : (decimal)dcompBalance?.FirstOrDefault()?.Balance;
                 }
+                BucketInfo bucketInfo = PrimaryBucketDetail(bucketViewId);
+                // update compAmount with conversion rate
+                if (!btnIssueComp.Enabled || isApplyCoversion)
+                {
+                    if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                    {
+                        lblActualTotalCompValue.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compAmount, bucketInfo.DataPrecision);
+                        compAmount = compAmount / (bucketInfo.ConversionRate ?? 1);
+                    }
+                    else
+                    {
+                        lblActualTotalCompValue.Text = string.Empty;
+                    }
+                }
 
                 // calculating comp remaining balance amount
                 compRemainingAmount = bucketViewBalance - compAmount;
@@ -1548,10 +1586,20 @@ namespace HA.HALo.WebApp
                 decimal compRemainAmount = (!isCompCountValid && (compRemainingAmount <= 0)) ? 0 : compRemainingAmount;
 
                 lblBalanceRemaining.Text = GetFormattedCurrency(compRemainAmount, bucketViewId);
-                lblBalanceRemaining.ForeColor = (compRemainAmount < 0) ? Color.Red : Color.Black;
+                lblBalanceRemaining.ForeColor = lblActualBalanceRemaining.ForeColor = (compRemainAmount < 0) ? Color.Red : Color.Black;
 
                 lblBalanceAvailability.Text = GetFormattedCurrency(bucketViewBalance, bucketViewId);
-                lblBalanceAvailability.ForeColor = (bucketViewBalance < 0) ? Color.Red : Color.Black;
+                lblBalanceAvailability.ForeColor = lblActualBalanceAvailability.ForeColor = (bucketViewBalance < 0) ? Color.Red : Color.Black;
+                if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                {
+                    lblActualBalanceRemaining.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compRemainAmount * (bucketInfo.ConversionRate ?? 1), bucketInfo.DataPrecision);
+                    lblActualBalanceAvailability.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, bucketViewBalance * (bucketInfo.ConversionRate ?? 1), bucketInfo.DataPrecision);
+                }
+                else
+                {
+                    lblActualBalanceRemaining.Text = lblActualBalanceAvailability.Text = string.Empty;
+                }
+
                 hdnCompAvailability.Value = bucketViewBalance.ToString();
 
                 btnIssueComp.Enabled = (ddlCompItem.SelectedValue != "0" && isCompCountValid) ? true : false;
@@ -1562,25 +1610,32 @@ namespace HA.HALo.WebApp
             }
         }
 
+        private BucketInfo PrimaryBucketDetail(int bucketViewId)
+        {
+            // Getting all active bucket view if collection is null
+            if (_bucketViewCollection == null)
+            {
+                _bucketViewCollection = BucketApiHandler.ApiAccess.GetAllBucketViews()?.Where(bv =>
+                    bv.IsActive && (!bv.PrimaryBucketViewId.HasValue || bv.PrimaryBucketViewId == 0)).ToList();
+            }
+            // get all buckets if collection is null
+            if (_bucketInfoCollection == null)
+            {
+                _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+            }
+            var primaryBucketId = (from bucketView in _bucketViewCollection
+                                   where bucketView.Id.Equals(bucketViewId)
+                                   from bucket in bucketView.BucketInfo
+                                   where bucket.IsPrimaryBucket
+                                   select bucket.Id)?.FirstOrDefault();
+
+            var bucketInfo = _bucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+            return bucketInfo;
+        }
+
         private List<CompItemInfo> GetCompItemList()
         {
             return CompDAL.GetCompItemsByOutletType(Convert.ToInt64(DDLCompType.SelectedValue), objSessionInfo.ADGroups);
-        }
-
-        private void SetCurrencyLabel(Label label, decimal Value)
-        {
-            label.Text = GetAsFormattedCurrency(Value);
-            label.ForeColor = Value >= 0 ? Color.Black : Color.Red;
-        }
-
-        private int GetCompCount(string SelectedCompCount)
-        {
-            int compCount;
-            if (string.IsNullOrEmpty(SelectedCompCount) || !(int.TryParse(SelectedCompCount.Trim(), out compCount)))
-            {
-                compCount = 0;
-            }
-            return compCount;
         }
 
         private string GetAsFormattedCurrency(decimal Value)
@@ -1621,36 +1676,6 @@ namespace HA.HALo.WebApp
             return GetFormatedBalance(currencySymbol, amount, precisionValue);
         }
 
-        private string GetCurrencySymbol(int bucketViewId)
-        {
-            var symbol = string.Empty;
-            int currencyId = 0;
-            try
-            {
-                // getting underlying bucket of bucket view
-                var bucketInfos = _bucketViewCollection.FirstOrDefault(bv => bv.Id.Equals(bucketViewId))?.BucketInfo;
-                if (bucketInfos != null && bucketInfos.Any(b => b.IsPrimaryBucket))
-                {
-                    // getting primary bucket id
-                    var pBucketId = bucketInfos.FirstOrDefault(b => b.IsPrimaryBucket)?.Id;
-
-                    // getting currencyId of primary bucket
-                    currencyId = _bucketInfoCollection.FirstOrDefault(buc => buc.ID.Equals(pBucketId)).CurrencyID;
-                }
-
-                // getting currency symbol based on currencyId
-                if (_currencyCollection != null
-                    && _currencyCollection.Any(c => c.CurrencyID.Equals(currencyId)))
-                {
-                    symbol = _currencyCollection.FirstOrDefault(c => c.CurrencyID.Equals(currencyId))?.Symbol;
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            }
-            return symbol;
-        }
 
         private string GetFormatedBalance(string symbol, decimal balance, int precision)
         {
@@ -1669,10 +1694,10 @@ namespace HA.HALo.WebApp
         /// <param name="strUserName">Name of the string user.</param>
         /// <param name="strAutheriser">The string autheriser.</param>
         /// <param name="StrMsg">The string MSG.</param>
-        public void PrintComp(long transactionId, string strUserName, string strAutheriser, string StrMsg, long formId, bool isDcomp, int compCount, long outletId)
+        public void PrintComp(long transactionId, string strUserName, string strAutheriser, string StrMsg, long formId, bool isDcomp, int compCount, long outletId, string currSymbol, string compValue)
         {
             string universalPlayerID = Session[Str_UniversalPlayerID].ToString();
-            string prntTemplate = universalPlayerID + "$" + transactionId + "$" + strUserName + "$" + strAutheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId;
+            string prntTemplate = universalPlayerID + "$" + transactionId + "$" + strUserName + "$" + strAutheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId + "$" + currSymbol + "$" + compValue;
             string script = $"parent.printCompSlip(' {prntTemplate} ');";
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "PrintComp", script, true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "PRINT", "printPartOfPage('divPrint','" + StrMsg + "');", true);
@@ -1760,13 +1785,13 @@ namespace HA.HALo.WebApp
                 var lstOutlets = new List<Outlet>();
 
                 // getting all outlet based on outlet type and property             
-                _outlets = GetOutletsByFilter(outletTypeId, new List<long?>() { Convert.ToInt64(ddlProperty.SelectedValue) }, (char?)OutletStatusEnum.Active);               
+                _outlets = GetOutletsByFilter(outletTypeId, new List<long?>() { Convert.ToInt64(ddlProperty.SelectedValue) }, (char?)OutletStatusEnum.Active);
 
                 // getting comp limits
                 if (_compLimits == null)
                 {
                     // getting complimit by adgroupId
-                    _compLimits = BucketApiHandler.ApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
+                    _compLimits = ApiHelper.RestApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
                 }
 
                 // getting authorized outlets
@@ -1831,7 +1856,7 @@ namespace HA.HALo.WebApp
 
                 if (_compItems == null)
                 {
-                    _compItems = BucketApiHandler.ApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
+                    _compItems = ApiHelper.RestApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
                 }
 
                 if (_compItems != null)
@@ -2150,6 +2175,8 @@ namespace HA.HALo.WebApp
                 lblBalanceRemaining.ForeColor = Color.Black;
                 btnIssueComp.Enabled = false;
             }
+            lblActualBalanceRemaining.Text = lblActualBalanceAvailability.Text = string.Empty;
+            lblActualBalanceRemaining.ForeColor = lblActualBalanceAvailability.ForeColor = Color.Black;
         }
 
         /// <summary>
@@ -2182,6 +2209,7 @@ namespace HA.HALo.WebApp
                             ddlAuthReason.DataSource = (new PlayerManager()).GetOverrideReasons((Int64)Entity.OverRideType.IssueComp);
                             ddlAuthReason.DataTextField = OVERRIDE_REASON;
                             ddlAuthReason.DataValueField = REASON_ID;
+                            ddlAuthReason.SelectedValue = null;
                             ddlAuthReason.DataBind();
                             ddlAuthReason.Items.Insert(0, new ListItem(SELECT_REASON, Zero));
                             ddlAuthReason.SelectedValue = Zero;
@@ -2262,7 +2290,7 @@ namespace HA.HALo.WebApp
             if (adGroupList != null && adGroupList.Any())
             {
                 var groupsNames = objSessionInfo.ADGroups.TrimEnd(',').Split(',');
-                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.Equals(x.GroupName))).Select(z => z.GroupId).ToList<long>());
+                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.ToLowerInvariant().Equals(x.GroupName.ToLowerInvariant()))).Select(z => z.GroupId).ToList<long>());
             }
             return adGroupIds;
         }
@@ -2419,7 +2447,7 @@ namespace HA.HALo.WebApp
                     Dictionary<int, long> dictAuthorizedOutletsAndBuckets = new Dictionary<int, long>();
                     if (_compLimits == null)
                     {
-                        _compLimits = BucketApiHandler.ApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
+                        _compLimits = ApiHelper.RestApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
                     }
                     var compLimits = _compLimits?.Where(comp => comp.AuthorizedOutlets.Any(aOut => aOut.OutletID.Equals(compItemSearch.OutletId))).ToList();
 
@@ -2433,7 +2461,7 @@ namespace HA.HALo.WebApp
 
                     bool isAutoSettle = false;
 
-                    if(!_outlets.Any(x=>x.ID== compItemSearch.OutletId))
+                    if (!_outlets.Any(x => x.ID == compItemSearch.OutletId))
                     {
                         _outlets.Add(BucketApiHandler.ApiAccess.GetOutletByID(compItemSearch.OutletId));
                     }

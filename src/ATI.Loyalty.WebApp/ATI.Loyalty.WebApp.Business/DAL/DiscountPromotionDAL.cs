@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Linq;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
 using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 using BUSINESS.Interfaces;
 
 namespace BUSINESS.DAL
@@ -19,7 +19,7 @@ namespace BUSINESS.DAL
         /// <summary>
         /// The xc CNN string
         /// </summary>
-        private const string XcCnnString = "HALOCoreCnnString";
+        private const string XcCnnString = "LoyaltyConnString";
         /// <summary>
         /// The discountcrieria delete
         /// </summary>
@@ -47,7 +47,8 @@ namespace BUSINESS.DAL
         public List<DiscountDetail> GetDiscountHistory(string PlayerID, long DiscountHistoryID)
         {
             List<DiscountDetail> dsDiscountHistorySummary = new List<DiscountDetail>();
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_PL_DiscountHist_Get]");
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, PlayerID);
             if (DiscountHistoryID != 0)
@@ -93,61 +94,6 @@ namespace BUSINESS.DAL
         }
 
         /// <summary>
-        /// Inserts the group discount mapping.
-        /// </summary>
-        /// <param name="DiscountID">The discount identifier.</param>
-        /// <param name="GroupIDs">The group i ds.</param>
-        public void InsertGroupDiscountMapping(long DiscountID, string GroupIDs)
-        {
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
-            var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountGroupMapping_Insert]");
-            db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
-            db.AddInParameter(dbCommand, "@GroupIDs", DbType.String, GroupIDs);
-            try
-            {
-                db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InsertGroupDiscountMapping", "DiscountDal", ex.Message);
-            }
-
-        }
-
-        /// <summary>
-        /// Gets the group discount mapping.
-        /// </summary>
-        /// <param name="DiscountID">The discount identifier.</param>
-        /// <returns></returns>
-        public DataTable GetGroupDiscountMapping(long DiscountID)
-        {
-            DataSet dsGroupDiscountMapping = null;
-            DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
-            var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountGroupMapping_Get]");
-            db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
-
-            try
-            {
-                dsGroupDiscountMapping = db.ExecuteDataSet(dbCommand);
-                if (dsGroupDiscountMapping != null && dsGroupDiscountMapping.Tables != null && dsGroupDiscountMapping.Tables.Count > 0)
-                {
-                    dt = dsGroupDiscountMapping.Tables[0];
-                    if (dsGroupDiscountMapping != null && dsGroupDiscountMapping.Tables != null && dsGroupDiscountMapping.Tables.Count > 0)
-                    {
-                        dt = dsGroupDiscountMapping.Tables[0];
-                    }
-                }
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetGroupDiscountMapping", "DiscountsDAL", ex.Message);
-            }
-            return dt;
-        }
-
-        /// <summary>
         /// Gets the alldiscount group.
         /// </summary>
         /// <param name="TerminalGroupID">The terminal group identifier.</param>
@@ -155,7 +101,8 @@ namespace BUSINESS.DAL
         public List<TerminalGroup> GetAlldiscountGroup(long? TerminalGroupID)
         {
             List<TerminalGroup> lstTerminalGroup = new List<TerminalGroup>();
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_TerminalGroup_GetAll]");
             db.AddInParameter(dbCommand, "@TerminalGroupID", DbType.Int64, TerminalGroupID);
 
@@ -192,7 +139,8 @@ namespace BUSINESS.DAL
         public Dictionary<int, string> GetListQuery(long DiscountCriteriaID, string criteriatype = null)
         {
             Dictionary<int, string> _listQueryResult = new Dictionary<int, string>();
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountCriteria_ListQuery]");
             db.AddInParameter(dbCommand, "@DiscountCriteriaID", DbType.Int64, DiscountCriteriaID);
             try
@@ -226,7 +174,8 @@ namespace BUSINESS.DAL
         /// <param name="UpdatedBy">The updated by.</param>
         public void DeleteCriteriaValue(long DiscountCiteriaID, long DiscountID, string UpdatedBy)
         {
-            var db = DatabaseFactory.CreateDatabase(XcCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(XcCnnString);
             var dbCommand = db.GetStoredProcCommand(DISCOUNTCRIERIA_DELETE);
             db.AddInParameter(dbCommand, DISCOUNTCRITERIAID_PARAM, DbType.Int64, DiscountCiteriaID);
             db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
@@ -241,7 +190,8 @@ namespace BUSINESS.DAL
         public int CreateDiscountPromotion(DiscountPromotion objPromo)
         {
             int result = 0;
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             using (DbConnection connection = db.CreateConnection())
             {
                 connection.Open();
@@ -301,7 +251,8 @@ namespace BUSINESS.DAL
                 PropertyIDs = String.Join(",", objPromo.AssociatedProperties.Where(x => x.IsPropertyGroup == false).Select(x => x.PropertyId));
             }
 
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             using (DbConnection connection = db.CreateConnection())
             {
                 connection.Open();
@@ -316,7 +267,7 @@ namespace BUSINESS.DAL
                 try
                 {
                     result = db.ExecuteNonQuery(dbCommand);
-                    var db1 = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+                    var db1 = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
                     var dbCriteriaCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountsCriteriaDiscount_Insert]");
                     foreach (var item in objPromo.DiscountCriteriaValues)
                     {
@@ -345,7 +296,8 @@ namespace BUSINESS.DAL
         public DiscountPromotion GetDiscountPromotionDetail(long DiscountID)
         {
             DiscountPromotion discPromotionObj = null;
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountPromotion_Get]");
             db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
             try
@@ -403,45 +355,6 @@ namespace BUSINESS.DAL
 
         }
 
-
-
-        /// <summary>
-        /// Gets the Discount-Property Mappings for given DiscountID.
-        /// </summary>
-        /// <param name="DiscountID">DiscountID against whom mappings has to be retrieved.</param>
-        /// <returns>
-        /// List of Properties.
-        /// </returns>
-        public static List<Property> USP_UC_X_PropertyDiscountMapping_Get(long DiscountID)
-        {
-            List<Property> lstProperty = new List<Property>();
-            Database db = DatabaseFactory.CreateDatabase(XcCnnString);
-            DbCommand dbCommand;
-
-            dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyDiscountMapping_Get");
-            db.AddInParameter(dbCommand, "@CorporateRewardID", DbType.Int64, DiscountID);
-            try
-            {
-                using (IDataReader reader = db.ExecuteReader(dbCommand))
-                {
-                    while (reader.Read())
-                    {
-                        Property propertyDetails = new Property();
-                        propertyDetails.PropertyId = SafeDataUtil.SafeLong(reader["PropertyID"]);
-                        propertyDetails.PropertyName = SafeDataUtil.SafeString(reader["PropertyName"]);
-                        propertyDetails.IsPropertyGroup = SafeDataUtil.SafeBool(reader["IsGroup"].ToString());
-                        lstProperty.Add(propertyDetails);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("USP_UC_X_PropertyDiscountMapping_Get", "DiscountPromotionDal", ex.Message);
-            }
-            return lstProperty;
-
-        }
-
         /// <summary>
         /// This method inserts the Discount-Property Mappings in table UC_X_PropertyDiscountMapping.
         /// </summary>
@@ -453,7 +366,8 @@ namespace BUSINESS.DAL
         public static string USP_UC_X_PropertyDiscountMapping_Insert(long DiscountID, string propertyIDs)
         {
             string result = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase(XcCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XcCnnString);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyDiscountMapping_Insert");
 
@@ -488,7 +402,8 @@ namespace BUSINESS.DAL
         public List<DiscountDetail> GetAvailableDiscounts(string PlayerID)
         {
             List<DiscountDetail> dsAvailableDiscount = new List<DiscountDetail>();
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Discounts_Get_Gateway]");
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, PlayerID);
 
@@ -533,7 +448,8 @@ namespace BUSINESS.DAL
         {
             List<Property> lstProp = new List<Property>();
 
-            Database db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CorporateReward_PropertyGroupProperty_Get");
             db.AddInParameter(dbCommand, "@PropertyIDs", DbType.Int64, discountID);
@@ -570,7 +486,8 @@ namespace BUSINESS.DAL
         public List<Property> GetDiscountPropertyMapping(long DiscountID)
         {
             List<Property> lstProperty = new List<Property>();
-            Database db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyDiscountMapping_Get");
@@ -605,7 +522,8 @@ namespace BUSINESS.DAL
         {
             DataSet dsDiscountCriteria = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountCriteria_GetAll]");
             try
             {
@@ -636,7 +554,8 @@ namespace BUSINESS.DAL
         {
             DataSet dsDiscountCriteria = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountsCriteriaDiscount_Get]");
             db.AddInParameter(dbCommand, DISCOUNTID_PARAM, DbType.Int64, DiscountID);
             try

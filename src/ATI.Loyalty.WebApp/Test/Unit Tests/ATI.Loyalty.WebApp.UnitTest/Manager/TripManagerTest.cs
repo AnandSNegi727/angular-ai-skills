@@ -1,11 +1,12 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Moq;
 using System.Data;
 using System.Collections.Generic;
 using BUSINESS.ExtendedBucketModels;
+using Ati.Buckets.Models.BO.TripConfiguration;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -38,44 +39,6 @@ namespace WebApp.UnitTest.Manager
         #endregion
 
         #region Test Methods
-        /// <summary>
-        /// Executes the when get trips details returns valid data.
-        /// </summary>
-        [TestMethod]
-        public void Execute_When_GetTripsDetails_Returns_ValidData()
-        {
-            //Arrange
-            _tripDal.Setup(fake => fake.GetTripsDetails(It.IsAny<int>(), It.IsAny<string>())).Returns(new DataSet { });
-
-            //Act
-            DataSet ds = null;
-            ds = _tripManager.GetTripsDetails(0, string.Empty);
-            //Assert
-            Assert.AreEqual(0, ds.Tables.Count);
-        }
-
-        /// <summary>
-        /// Executes the when get trips details throws system exception error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_When_GetTripsDetails_Throws_SystemException_Error()
-        {
-            //Arrange 
-            _tripDal.Setup(fake => fake.GetTripsDetails(It.IsAny<int>(), It.IsAny<string>())).Throws(new Exception { });
-            //Act
-            DataSet ds = null;
-            try
-            {
-                ds = _tripManager.GetTripsDetails(0, string.Empty);
-            }
-
-            catch (Exception ex)
-            {
-                Assert.AreEqual(null, ds);
-                Assert.AreEqual("Moq", ex.Source);
-                Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            }
-        }
 
         /// <summary>
         /// Executes the when get trip history returns valid data.
@@ -162,11 +125,11 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_GetTripHistory_RatingList_Returns_ValidData()
         {
             //Arrange
-            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Returns(new DataSet { });
+            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>(), It.IsAny<List<Property>>(), It.IsAny<List<RatingIds>>())).Returns(new DataSet { });
 
             //Act
             DataSet ds = null;
-            ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(0, 0, 0);
+            ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(true, 0, 0, 0, DateTime.Now,true, new List<Ati.Buckets.Models.BO.TripConfiguration.Property>(), new List<RatingIds>());
 
             //Assert
             Assert.AreEqual(0, ds.Tables.Count);
@@ -179,12 +142,12 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_GetTripHistory_RatingList_Throws_SystemException_Error()
         {
             //Arrange 
-            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception { });
+            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<bool>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<bool>(), It.IsAny<List<Property>>(), It.IsAny<List<RatingIds>>())).Throws(new Exception { });
             //Act
             DataSet ds = null;
             try
             {
-                ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(0, 0, 0);
+                ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(true, 0, 0, 0, DateTime.Now,true, new List<Ati.Buckets.Models.BO.TripConfiguration.Property>(), new List<RatingIds>());
             }
             catch (Exception ex)
             {

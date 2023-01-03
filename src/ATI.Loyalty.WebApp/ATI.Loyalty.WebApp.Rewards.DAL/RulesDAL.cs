@@ -1,16 +1,14 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data.Rules;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Flex.Data.Rules;
 using System.Data;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL.Utilities;
+using System.Linq;
 using System.Text.RegularExpressions;
-using ATI.Loyalty.Common.Shared;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class RulesDAL
     {
@@ -28,7 +26,8 @@ namespace HA.Flex.DAL
         /// </summary>
         public RulesDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
         #endregion
 
@@ -42,9 +41,9 @@ namespace HA.Flex.DAL
         /// <param name="pageSize">Size of the page.</param>
         /// <param name="pageIndex">Index of the page.</param>
         /// <returns></returns>
-        public List<HA.Flex.Data.Rules.Rule> GetRules(bool? activeFlag, bool? editableFlag, bool? viewableFlag, int pageSize, int pageIndex)
+        public List<Data.Rules.Rule> GetRules(bool? activeFlag, bool? editableFlag, bool? viewableFlag, int pageSize, int pageIndex)
         {
-            List<HA.Flex.Data.Rules.Rule> result = null;
+            List<Data.Rules.Rule> result = null;
 
             try
             {
@@ -55,13 +54,13 @@ namespace HA.Flex.DAL
                 db.AddInParameter(cmd, "@PageSize", DbType.Int32, pageSize);
                 db.AddInParameter(cmd, "@PageIndex", DbType.Int32, pageIndex);
 
-                result = new List<HA.Flex.Data.Rules.Rule>();
+                result = new List<Data.Rules.Rule>();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
                     while (reader.Read())
                     {
-                        HA.Flex.Data.Rules.Rule rule = new HA.Flex.Data.Rules.Rule();
+                        Data.Rules.Rule rule = new Data.Rules.Rule();
                         rule.RuleID = SafeDataUtil.SafeLong(reader["RuleID"]);
                         rule.RuleName = SafeDataUtil.SafeString(reader["RuleName"]);
                         rule.ActivationDate = SafeDataUtil.SafeDateTime(reader["ActivationDate"]);
@@ -80,34 +79,6 @@ namespace HA.Flex.DAL
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Gets the rule count.
-        /// </summary>
-        /// <returns></returns>
-        public long GetRuleCount()
-        {
-            long count = 0;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_GETRULECOUNT);
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        count = SafeDataUtil.SafeLong(reader["RuleCount"]);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-            }
-
-            return count;
         }
 
         /// <summary>
@@ -393,118 +364,6 @@ namespace HA.Flex.DAL
         }
 
         /// <summary>
-        /// Copies the rule.
-        /// </summary>
-        /// <param name="ruleID">The rule identifier.</param>
-        /// <param name="userName">Name of the user.</param>
-        /// <returns></returns>
-        public bool CopyRule(long ruleID, string userName)
-        {
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_COPY_RULE);
-                db.AddInParameter(cmd, "@RuleID", DbType.Int64, ruleID);
-                db.AddInParameter(cmd, "@UserName", DbType.String, userName);
-
-                db.ExecuteNonQuery(cmd);
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-
-                return false;
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Approves the submit rule.
-        /// </summary>
-        /// <param name="ruleID">The rule identifier.</param>
-        /// <param name="actionType">Type of the action.</param>
-        /// <param name="userName">Name of the user.</param>
-        /// <returns></returns>
-        public bool ApproveSubmitRule(long ruleID, string actionType, string userName)
-        {
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_APP_SUBMIT_RULE);
-                db.AddInParameter(cmd, "@RuleID", DbType.Int64, ruleID);
-                db.AddInParameter(cmd, "@ActionType", DbType.String, actionType);
-                db.AddInParameter(cmd, "@UserName", DbType.String, userName);
-
-                db.ExecuteNonQuery(cmd);
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-
-                return false;
-            }
-
-            return true;
-        }
-
-        //The Auditing Tables used for this call don't exist in HALo
-        /*public List<RuleHistory> GetRuleHistory(long ruleID, int pageSize, int pageIndex)
-        {
-            List<RuleHistory> result = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_SEL_RULEHISTORY);
-                db.AddInParameter(cmd, "@RuleID", DbType.Int64, ruleID);
-                db.AddInParameter(cmd, "@PageSize", DbType.Int32, pageSize);
-                db.AddInParameter(cmd, "@PageIndex", DbType.Int32, pageIndex);
-
-                result = new List<RuleHistory>();
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        RuleHistory data = new RuleHistory();
-                        data.RuleID = SafeDataUtil.SafeLong(reader["RuleID"]);
-                        
-
-                        result.Add(data);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                //RSTD: Exception
-            }
-
-            return result;
-        }
-
-        public long GetRuleHistoryRecordCount(long ruleID)
-        {
-            long count = 0;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_GETRULEHISTORYRECORDCOUNT);
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        count = SafeDataUtil.SafeLong(reader["RecordCount"]);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                //RSTD: Exception
-            }
-
-            return count;
-        }*/
-
-        /// <summary>
         /// Gets the variables.
         /// </summary>
         /// <param name="categoryId">The category identifier.</param>
@@ -710,38 +569,6 @@ namespace HA.Flex.DAL
         }
 
         /// <summary>
-        /// Gets the rule expression.
-        /// </summary>
-        /// <param name="expression">The expression.</param>
-        /// <returns></returns>
-        public string GetRuleExpression(string expression)
-        {
-            string modExpression = null;
-
-            try
-            {
-                var cmd = db.GetStoredProcCommand(DBCommands.USP_UC_RE_GETEXPRESSION);
-                db.AddInParameter(cmd, "@exp", DbType.String, expression);
-
-                using (var reader = db.ExecuteReader(cmd))
-                {
-                    while (reader.Read())
-                    {
-                        modExpression = SafeDataUtil.SafeString(reader["modexp"]);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                //RSTD: Exception
-
-                return null;
-            }
-
-            return modExpression;
-        }
-
-        /// <summary>
         /// Lists the rules.
         /// </summary>
         /// <param name="ruleStatus">The rule status.</param>
@@ -751,7 +578,7 @@ namespace HA.Flex.DAL
         /// <param name="inactivateallrule">if set to <c>true</c> [inactivateallrule].</param>
         /// <param name="viewAllRules">if set to <c>true</c> [view all rules].</param>
         /// <returns></returns>
-        public List<HA.Flex.Data.Rules.Rule> ListRules(long ruleStatus, string assignedProperties, bool viewPropRuleOnly, bool inactivatePropRuleOnly, bool inactivateallrule, bool viewAllRules = true)
+        public List<ATI.Loyalty.Rewards.Data.Rules.Rule> ListRules(long ruleStatus, string assignedProperties, bool viewPropRuleOnly, bool inactivatePropRuleOnly, bool inactivateallrule, bool viewAllRules = true)
         {
             RuleStatus one = (RuleStatus)ruleStatus;
             bool? activeFlag = false;
@@ -774,13 +601,13 @@ namespace HA.Flex.DAL
                 case RuleStatus.Inactive:
                     break;
             }
-            List<HA.Flex.Data.Rules.Rule> rulesAll = GetRules(activeFlag, editableFlag, viewableFlag, 10000, 1);
-            List<HA.Flex.Data.Rules.Rule> filteredRule = new List<Data.Rules.Rule>();
+            List<Data.Rules.Rule> rulesAll = GetRules(activeFlag, editableFlag, viewableFlag, 10000, 1);
+            List<Data.Rules.Rule> filteredRule = new List<Data.Rules.Rule>();
 
             if (viewPropRuleOnly)
             {
                 //Filter the Rule for View
-                foreach (HA.Flex.Data.Rules.Rule rule in rulesAll)
+                foreach (Data.Rules.Rule rule in rulesAll)
                 {
                     if (ValidatePropertyRule(rule.RuleString, assignedProperties))
                     {
@@ -800,7 +627,7 @@ namespace HA.Flex.DAL
                 if (inactivatePropRuleOnly)
                 {
                     //Set Allow Delete for the Rule to View. Default is true
-                    foreach (HA.Flex.Data.Rules.Rule rule in filteredRule)
+                    foreach (Data.Rules.Rule rule in filteredRule)
                     {
                         if (!ValidatePropertyRule(rule.RuleString, assignedProperties, true))
                         {

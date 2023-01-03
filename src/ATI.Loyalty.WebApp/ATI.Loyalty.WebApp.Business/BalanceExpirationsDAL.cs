@@ -11,10 +11,11 @@ using System.Web.Configuration;
 using Ati.Buckets.Models.BO;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+
 
 namespace BUSINESS
 {
@@ -41,7 +42,7 @@ namespace BUSINESS
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {
@@ -87,7 +88,8 @@ namespace BUSINESS
         /// <returns>reader</returns>
         public IDataReader GetExceptions(long PlayerId)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_BalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerId);
             try

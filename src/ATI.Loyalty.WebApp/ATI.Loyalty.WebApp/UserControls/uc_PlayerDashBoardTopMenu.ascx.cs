@@ -6,14 +6,14 @@ using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -26,12 +26,12 @@ using System.Threading;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 using static System.String;
 
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_PlayerDashBoardTopMenu : BaseUserControl
     {
@@ -306,6 +306,7 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu Page_load start");
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -319,13 +320,21 @@ namespace HA.HALo.WebApp.UserControls
 
             if (!IsPostBack)
             {
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetBucketViewsName start");
                 SetBucketViewsName();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetBucketViewsName end and SetPermission start");                
                 SetPermission();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetPermission end and InitializeAuthorizeModalPopup start");                
                 InitializeAuthorizeModalPopup();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu InitializeAuthorizeModalPopup end and BindddlAdjustCompEarning start");                
                 BindddlAdjustCompEarning();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlAdjustCompEarning end and BindddlTierReason start");                
                 BindddlTierReason();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlTierReason end and BindddlLinkReason start");                
                 BindddlLinkReason();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlLinkReason end and ShowAuthorizationPopup start");                
                 ShowAuthorizationPopup();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowAuthorizationPopup end");
             }
 
             var path = System.IO.Path.GetFileName(Request.Path).Replace(".aspx", string.Empty).ToLower();
@@ -342,16 +351,31 @@ namespace HA.HALo.WebApp.UserControls
                     navigatePath = "dashboardplayerearningsTier";
                 }
             }
-            AddNavLinkClassToAllLink(navigatePath);
 
+            
+            AddNavLinkClassToAllLink(navigatePath);
+            
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowHideProfitabilityOption start");
             this.ShowHideProfitabilityOption();
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowHideProfitabilityOption end and DisplayOverride start");            
             DisplayOverride();
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu DisplayOverride end");
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu Page_load end");
         }
 
 
         private void ShowHideProfitabilityOption()
         {
-            GroupPermissionInfo groupPermissionInfo = GetMenusPermission();
+            GroupPermissionInfo groupPermissionInfo;
+            if (Session[GROUP_PERMISSION] != null)
+            {
+                groupPermissionInfo = (GroupPermissionInfo)Session[GROUP_PERMISSION];
+            }
+            else
+            {
+                groupPermissionInfo = GetMenusPermission();
+                Session[GROUP_PERMISSION] = groupPermissionInfo;
+            }
             bool isTempPlayer;
             bool isProfitabilityVisible = groupPermissionInfo != null && groupPermissionInfo.VIEWPROFITABILITYTAB && !(_Dap || _Deceased || _IsMergeVictim || (bool.TryParse(Session["TempPlayer"]?.ToString(), out isTempPlayer) && isTempPlayer) || Archived);
             a1nkProfitability.Visible = isProfitabilityVisible;
@@ -750,7 +774,16 @@ namespace HA.HALo.WebApp.UserControls
         {
             if (!string.IsNullOrEmpty(UPlayerId) && !PlayerId.Equals(0))
             {
-                GroupPermissionInfo groupPermissionInfo = GetMenusPermission();
+                GroupPermissionInfo groupPermissionInfo;
+                if (Session[GROUP_PERMISSION] != null)
+                {
+                    groupPermissionInfo = (GroupPermissionInfo)Session[GROUP_PERMISSION];
+                }
+                else
+                {
+                    groupPermissionInfo = GetMenusPermission();
+                    Session[GROUP_PERMISSION] = groupPermissionInfo;
+                }
 
                 #region // Player info menus
                 alnkTierHistory.Visible = groupPermissionInfo.VIEWTIERHISTORYTAB;
@@ -776,17 +809,9 @@ namespace HA.HALo.WebApp.UserControls
                 {
                     alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('{Globalize(GlobalResourceKeys.ALERT_KEY)}','','warn', '{message}');");
                 }
-                if (Archived)
+                if (Archived || _Dap)
                 {
-                    alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('CONTACT INFORMATION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkEarnings.Attributes.Add("onclick", $"showModelPopup('EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkPendingEarnings.Attributes.Add("onclick", $"showModelPopup('PENDING EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkOverflowEarnings.Attributes.Add("onclick", $"showModelPopup('OVERFLOW EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkPlayerTransaction.Attributes.Add("onclick", $"showModelPopup('PLAYER TRANSACTION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkUPTranasaction.Attributes.Add("onclick", $"showModelPopup('UP TRANSACTION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkDiscretionaryComp.Attributes.Add("onclick", $"showModelPopup('DISCRETIONARY COMP','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkRunningBalances.Attributes.Add("onclick", $"showModelPopup('RUNNING BALANCES','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
-                    alnkTierPointsEarnings.Attributes.Add("onclick", $"showModelPopup('TIER POINTS EARNINGS','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");
+                    alnkContactInformation.Attributes.Add("onclick", $"showModelPopup('CONTACT INFORMATION','','warn', '{Globalize(GlobalResourceKeys.NotAllowedAccountStatus_Key)}');");                    
                 }
 
                 #endregion
@@ -818,7 +843,7 @@ namespace HA.HALo.WebApp.UserControls
                 if (groupPermissionInfo.VIEWKIOSKPROMOTIONSTAB)
                 {
                     SetupKioskManagerTab(groupPermissionInfo);
-                    
+
                 }
                 alnkKioskPromotions.Attributes.Add("onclick", $"openKioskManager('{Browser}','{KioskURL}')");
                 #endregion
@@ -975,7 +1000,7 @@ namespace HA.HALo.WebApp.UserControls
         /// <returns></returns>
         private List<PlayerRestriction> GetPlayerRestriction(long playerId, long propertyId, List<Restrictions> restrictions, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             List<PlayerRestriction> playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, restrictions, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }
@@ -1541,7 +1566,7 @@ namespace HA.HALo.WebApp.UserControls
                 List<string> groupNames = Session[AD_GROUP_LIST].ToString().TrimEnd(',').Split(',').ToList<string>();
                 AccessControlManager objaccesscontrolmanager = new AccessControlManager();
                 var groupDetails = objaccesscontrolmanager.GetActiveDirectoryGroupInfos();
-                adGroupIds.AddRange(groupDetails.Where(x => groupNames.Any(y => y.Equals(x.GroupName))).Select(z => z.GroupId).ToList<long>());
+                adGroupIds.AddRange(groupDetails.Where(x => groupNames.Any(y => y.ToLowerInvariant().Equals(x.GroupName.ToLowerInvariant()))).Select(z => z.GroupId).ToList<long>());
             }
 
             return adGroupIds;

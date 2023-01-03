@@ -40,6 +40,19 @@
     height: 650px !important;
 }
 
+.fill {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden
+}
+
+.fill img {
+    flex-shrink: 0;
+    min-width: 100%;
+    min-height: 100%
+}
+
 /*.commentIndicator .playerFlag
 {
     color: white;
@@ -203,8 +216,8 @@ input.playerFlag
 
 /* Player Flag Has Credit */
 .playerFlagCr {
-    background-color: #D7BDE2;
-    color: #000000 !important;
+    background-color: #7B1FA2;
+    color: #fff !important;
 }
 
 /* Player Flag Balance Expiration Exception */
@@ -221,7 +234,8 @@ input.playerFlag
 
 /* Player Flag Credit Limited  */
 .playerFlagLT {
-    background-color: #7B1FA2;
+    background-color: #D7BDE2;
+    color: #000000 !important;
 }
 
 /* Player Flag In House */
@@ -261,6 +275,22 @@ input.playerFlag
 /* Player Flag Archived */
 .playerFlagAR {
     background-color: #5D4037;
+}
+
+/* Player Wallet Account */
+.playerFlagWT {
+    background-color: #42A5F5 !important;
+    color: #000000 !important;
+}
+
+/* Player PBT cash flag */
+.playerFlagPC {
+    background-color: #154360;
+}
+
+/* Player Frozen Oasis Account flag */
+.playerFlagFO {
+    background-color: #236B84;
 }
 
 .playerFlagCmt {

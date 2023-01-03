@@ -4,8 +4,8 @@ using System.Data;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
@@ -106,5 +106,37 @@ namespace WebApp.UnitTest.Manager
             Assert.IsNotNull(actual);
             Assert.AreEqual(true, actual >= 0);
         }
+
+        [TestMethod]
+        public void Execute_GetTimePeriod_Validate()
+        {
+            // Act
+            DataSet actual = _exclusionPlanManager.GetTimePeriod(ZERO, null, null, null, null, null, null, null, null);
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(true, actual.Tables.Count >= 0);
+        }
+
+        [TestMethod]
+        public void Execute_GetStatusCodeByProperty_Sucess()
+        {
+            // Act
+            DataSet actual = _exclusionPlanManager.GetStatusCodeByProperty(0);
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(true, actual.Tables.Count >= 0);
+        }
+
+        [TestMethod]
+        public void Execute_DeleteExclusionPlan_Sucess()
+        {
+            // Act
+            long actual = _exclusionPlanManager.DeleteExclusionPlan(0);
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(actual, 0);
+        }
+
+
     }
 }

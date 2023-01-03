@@ -1,20 +1,26 @@
 using ATI.Loyalty.Common.Shared.Utilities;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Uploader.BaseUploader" />
+    /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class PlayerUploader : BaseUploader
     {
+
+        #region Constants Variable
+        private const string SEGMENT_NAME = "Segment Name";
+        private const string PLAYER_ID = "Player ID";
+        #endregion
         /// <summary>
         /// Begins the upload.
         /// </summary>
@@ -94,7 +100,7 @@ namespace OfferUploadUtility.Uploader
             catch (Exception ex)
             {
                 // App.LstError.Add(new ErrorLog { ErrorString = string.Format(Constants.PlayerUploadError, Convert.ToString(rowIndex), ex.Message) });
-                ErrorLoggerDal.ErrorLog("UploadPlayer", "OfferUploadUtility.PlayerUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("UploadPlayer", "ATI.Loyalty.OfferImport.PlayerUploader", ex.Message);
             }
         }
         private DataTable GetPlayerOfferDataTable()
@@ -124,7 +130,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "OfferUploadUtility.PlayerUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "ATI.Loyalty.OfferImport.PlayerUploader", ex.Message);
             }
         }
 
@@ -140,11 +146,11 @@ namespace OfferUploadUtility.Uploader
             {
                 LoggingManager.WriteInfo("Start - validating Player data.");
 
-                if (!(dt.Columns.Contains("Segment Name")))
-                    BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesPlayers, rowIndex.ToString(), String.Format("[Segment Name] Column is Required."));
+                if (!(dt.Columns.Contains(SEGMENT_NAME)))
+                    BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesPlayers, rowIndex.ToString(), $"{SEGMENT_NAME} {Resource.ColumnIsRequired}");
 
-                if (!(dt.Columns.Contains("Player ID")))
-                    BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesPlayers, rowIndex.ToString(), String.Format("[Player ID] Column is Required."));
+                if (!(dt.Columns.Contains(PLAYER_ID)))
+                    BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesPlayers, rowIndex.ToString(), $"{PLAYER_ID} {Resource.ColumnIsRequired}");
 
                 foreach (DataRow line in dt.Rows)
                 {
@@ -154,7 +160,13 @@ namespace OfferUploadUtility.Uploader
 
                     if (!BulkUploadUtlity.AreAllColumnsEmpty(line))
                     {
+                        string segmentName = Convert.ToString(line[SEGMENT_NAME]);
+                        string playerId = Convert.ToString(line[PLAYER_ID]);
 
+                        if (string.IsNullOrWhiteSpace(segmentName))
+                            BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesPlayers, rowIndex.ToString(), $"{SEGMENT_NAME} {Resource.IsRequired}");
+                        if (string.IsNullOrWhiteSpace(playerId))
+                            BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesPlayers, rowIndex.ToString(), $"{PLAYER_ID} {Resource.IsRequired}");
 
                     }
                     LoggingManager.WriteInfo("End - validating Player data.");
@@ -162,7 +174,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ValidateUpload", "OfferUploadUtility.PlayerUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ValidateUpload", "ATI.Loyalty.OfferImport.PlayerUploader", ex.Message);
             }
         }
     }

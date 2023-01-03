@@ -1,25 +1,17 @@
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Manager;
+using Entity;
+using Infragistics.Web.UI.LayoutControls;
 using System;
-using System.Activities.Statements;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Data;
-using HA.HALo.WebApp.Business;
-using System.Text;
-using HA.HALo.WebApp.Entity;
-using BUSINESS.Manager;
-using HA.HALo.WebApp.BUSINESS;
-using Infragistics.Web.UI.GridControls;
-using System.Configuration;
-using System.EnterpriseServices;
-using Entity;
-using HA.Flex.DAL;
-using ATI.Loyalty.Common.Utility.Utilities;
-using Infragistics.Web.UI.LayoutControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AddTerminals_Popup : System.Web.UI.Page
     {
@@ -57,7 +49,7 @@ namespace HA.HALo.WebApp
         private bool ValidateRecord()
         {
             bool result = true;
-            if (txtHaloID.Text.Trim() == "")
+            if (txtLoyaltyID.Text.Trim() == "")
             {
                 lblStatus.Text = "Revenue Center Name cannot be left blank.";
                 return false;
@@ -75,7 +67,7 @@ namespace HA.HALo.WebApp
             List<Terminal> objTerminals = objTerminalOfferManager.GetAllTerminals(Session["AssignedProperties"].ToString());
             if (terminalID == 0)
             {
-                objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtHaloID.Text.ToLower()) && x.Active.Equals(true));
+                objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(true));
                 if (objTerminals.Count > 0)
                 {
                     lblStatus.Text = "Revenue Center Name is already exists!";
@@ -83,7 +75,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtHaloID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue));
+                    objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue));
                     if (objTerminals.Count > 0)
                     {
                         lblStatus.Text = "Revenue Center Name is already exists!";
@@ -93,7 +85,7 @@ namespace HA.HALo.WebApp
             }
             else
             {
-                objTerminals = objTerminals.Where(x => x.HALoID.ToLower() == txtHaloID.Text.ToLower() && x.Active.Equals(true) && x.HALoID != hdnHalo.Value).ToList();
+                objTerminals = objTerminals.Where(x => x.HALoID.ToLower() == txtLoyaltyID.Text.ToLower() && x.Active.Equals(true) && x.HALoID != hdnLoyalty.Value).ToList();
                 if (objTerminals.Count > 0)
                 {
                     lblStatus.Text = "Revenue Center Name is already exists!";
@@ -101,7 +93,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtHaloID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue) && x.HALoID != hdnHalo.Value).ToList();
+                    objTerminals = objTerminals.FindAll(x => x.HALoID.ToLower().Equals(txtLoyaltyID.Text.ToLower()) && x.Active.Equals(false) && x.PropertyID == Convert.ToInt64(ddlPropertyName.SelectedValue) && x.HALoID != hdnLoyalty.Value).ToList();
                     if (objTerminals.Count > 0)
                     {
                         lblStatus.Text = "Revenue Center Name is already exists!";
@@ -160,7 +152,7 @@ namespace HA.HALo.WebApp
                 Session["TerminalId"] = null;
                 Terminal objTerminal = new Terminal();
                 objTerminal.TerminalID = terminalID;
-                objTerminal.HALoID = Convert.ToString(txtHaloID.Text.Trim());
+                objTerminal.HALoID = Convert.ToString(txtLoyaltyID.Text.Trim());
                 objTerminal.POSTerminalID = Convert.ToString(txtPOSTerminalID.Text.Trim());
                 objTerminal.PropertyID = Convert.ToInt64(ddlPropertyName.SelectedValue);
                 objTerminal.Active = Convert.ToBoolean(chkIsActive.Checked);
@@ -230,11 +222,11 @@ namespace HA.HALo.WebApp
             {
                 if (ds != null && ds.Tables[0].Rows.Count > 0)
                 {
-                    txtHaloID.Text = ds.Tables[0].Rows[0]["HALoID"].ToString();
+                    txtLoyaltyID.Text = ds.Tables[0].Rows[0]["HALoID"].ToString();
                     txtPOSTerminalID.Text = ds.Tables[0].Rows[0]["POSTerminalID"].ToString();
                     ddlPropertyName.SelectedValue = ds.Tables[0].Rows[0]["PropertyID"].ToString();
                     chkIsActive.Checked = Convert.ToBoolean(ds.Tables[0].Rows[0]["Active"].ToString());
-                    hdnHalo.Value = ds.Tables[0].Rows[0]["HALoID"].ToString();
+                    hdnLoyalty.Value = ds.Tables[0].Rows[0]["HALoID"].ToString();
                     hdnPOSTerminalId.Value = ds.Tables[0].Rows[0]["POSTerminalID"].ToString();
                 }
             }

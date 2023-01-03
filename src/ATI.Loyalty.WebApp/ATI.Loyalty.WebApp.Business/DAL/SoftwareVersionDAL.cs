@@ -5,10 +5,10 @@ using System.Text;
 using System.Data;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class SoftwareVersionDAL : ISoftwareVersionDAL
     {
@@ -22,7 +22,8 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsSoftwareVersions = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_DBVersion_sel");
 

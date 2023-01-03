@@ -9,7 +9,7 @@ using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 using System.ComponentModel;
@@ -55,7 +55,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsEventDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
             _awardsPrizeDetailDal = new AwardsPrizeDetailDAL();
         }
@@ -476,7 +477,8 @@ namespace BUSINESS.DAL
         public List<PrizePrintVoucher> GetPrintTemplateData(long prizeRedemptionDetailId)
         {
             List<PrizePrintVoucher> _objList = new List<PrizePrintVoucher>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.usp_UC_PL_PrintVoucherData_Get");
@@ -962,7 +964,7 @@ namespace BUSINESS.DAL
         public long InsertEventInvitations(Dictionary<string, EventDefinitionInvitedEntity> eventInvitations)
         {
             long saved;
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try

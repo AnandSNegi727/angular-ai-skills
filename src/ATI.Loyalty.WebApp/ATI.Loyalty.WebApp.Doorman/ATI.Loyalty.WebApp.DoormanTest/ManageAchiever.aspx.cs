@@ -1,17 +1,15 @@
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Lounge.Data;
-using HA.Lounge.Common;
-using System.Text;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.DAL;
-using HA.Flex.Data.Achiever;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ManageAchiever : System.Web.UI.Page
     {
@@ -394,7 +392,7 @@ namespace LoungeTest
                 one.AchieverID = Convert.ToInt64(hidAchieverID.Value);
                 one.EventScheduleType = (EventScheduleType)Convert.ToInt64(ddlPeriod.SelectedValue);
                 one.EventScheduleFrequencyType = (EventScheduleFrequencyType)Convert.ToInt64(ddlFrequency.SelectedValue);
-                if (one.EventScheduleType == HA.Flex.Data.Achiever.EventScheduleType.Fixed)
+                if (one.EventScheduleType == ATI.Loyalty.Rewards.Data.Achiever.EventScheduleType.Fixed)
                 {
                     one.EventFixedConfig = new AVEventFixedConfig();
                     one.EventFixedConfig.EventID = one.ID;
@@ -580,7 +578,7 @@ namespace LoungeTest
         #endregion
 
         #region Add/Edit Achiever Criteria
-        protected void ucAV_OnCriteria(object sender, LoungeTest.ucAVCriteria.CriteriaEventArgs e)
+        protected void ucAV_OnCriteria(object sender, DoormanTest.ucAVCriteria.CriteriaEventArgs e)
         {
             if (e != null)
             {
@@ -930,7 +928,7 @@ namespace LoungeTest
         #endregion
 
         #region Add/Edit Event Criteria
-        protected void ucEV_OnCriteria(object sender, LoungeTest.ucAVCriteria.CriteriaEventArgs e)
+        protected void ucEV_OnCriteria(object sender, DoormanTest.ucAVCriteria.CriteriaEventArgs e)
         {
             if (e != null)
             {

@@ -8,9 +8,9 @@ using System.Linq;
 using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 
@@ -23,7 +23,8 @@ namespace BUSINESS.DAL
 
         public InterestDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -106,34 +107,11 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        public DataSet GetAllInterest()
-        {
-            var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetAll");
-                _db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@Active", DbType.Boolean, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@ID", DbType.Int64, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@InterestCategoryID", DbType.Int64, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@CreatedBy", DbType.AnsiString, DBNull.Value);
-                _db.AddInParameter(dbCommand, "@UpdatedBy", DbType.AnsiString, DBNull.Value);
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InterestDAL", "GetAllInterest", ex.Message);
-            }
-            return ds;
-        }
-
         public DataSet GetAllInterest(long? ID = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetAll");
@@ -157,7 +135,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterest(string Name)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetAll");

@@ -3,19 +3,20 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class TierExpirationRuleDAL
     {
         public static DataSet GetTierExpirationRule(long ln_TierExpirationRuleID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_TierExpirationRule_Get");
             if (ln_TierExpirationRuleID != 0)
                 db.AddInParameter(dbCommand, "@TierExpirationRuleID", DbType.Int32, ln_TierExpirationRuleID);
@@ -34,7 +35,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetAllTierExpirationRule(long ln_TierExpirationRuleID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_TierExpirationRule_Get");
             if (ln_TierExpirationRuleID == 0)
                 db.AddInParameter(dbCommand, "@TierExpirationRuleID", DbType.Int32, ln_TierExpirationRuleID);

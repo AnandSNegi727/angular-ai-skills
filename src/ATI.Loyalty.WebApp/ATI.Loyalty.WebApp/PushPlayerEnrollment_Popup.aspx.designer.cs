@@ -7,11 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
-    public partial class PushPlayerEnrollment_Popup
+    public partial class DeliveryPlayerEnrollment_Popup
     {
 
         /// <summary>
@@ -60,13 +60,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnSelectedProperties;
 
         /// <summary>
-        /// divPushErollment control.
+        /// divDeliveryErollment control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPushErollment;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDeliveryErollment;
 
         /// <summary>
         /// ddlProperty control.

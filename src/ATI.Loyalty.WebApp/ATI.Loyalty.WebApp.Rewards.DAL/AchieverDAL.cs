@@ -1,18 +1,14 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data.Achiever;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Flex.Data.Rules;
 using System.Data;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL.Utilities;
-using System.Text.RegularExpressions;
-using HA.Flex.Data.Achiever;
 using System.Data.Common;
-using ATI.Loyalty.Common.Shared;
+using System.Linq;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     /// <summary>
     /// 
@@ -33,7 +29,8 @@ namespace HA.Flex.DAL
         /// </summary>
         public AchieverDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logDAL = new LogDAL();
         }
 

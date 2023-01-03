@@ -1,23 +1,21 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
+using Infragistics.Controls.Grids;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Entity;
-using Infragistics.Controls.Grids;
-using ATI.Loyalty.Common.Shared.Enum;
-using static HALo.SideCar.Client.Resources.Resource;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerAssignedOffers.xaml
@@ -37,6 +35,7 @@ namespace HALo.SideCar.Client.UserControls
         ClientManager clientmanger = new ClientManager();
         static bool _Deceased = false;
         static bool _Archived = false;
+        static bool _TempPlayer = false;
         public uctlPlayerAssignedOffers()
         {
             InitializeComponent();
@@ -77,6 +76,7 @@ namespace HALo.SideCar.Client.UserControls
                     btnScanBarcode.IsEnabled = true;
                 _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
                 _Archived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
+                _TempPlayer =  ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId);
                 ClientManager.logEvent(LogLevel.INFO, "uctlPlayerAssignedOffers.xaml loaded.");
             }
             catch (Exception ex)
@@ -87,11 +87,11 @@ namespace HALo.SideCar.Client.UserControls
         }
 
         private void ManagePanels()
-        {           
+        {
             AddActiveOfferStackPanel.Visibility = Visibility.Visible;
             if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VIEWALLOFFERS") == null)
                 AddActiveOfferStackPanel.Visibility = Visibility.Collapsed;
-        }       
+        }
 
         /// <summary>
         /// Filters the offers.
@@ -143,7 +143,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                     statusList = statusList.Substring(1, statusList.Length - 1);
 
-                List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID,propId,statusList, false, txtOfferName.Text,
+                List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, txtOfferName.Text,
                                                                                         txtFromDate.SelectedDate, txtToDate.SelectedDate);
 
                 BindOffers(playerAssignedOffers);
@@ -269,26 +269,19 @@ namespace HALo.SideCar.Client.UserControls
         /// <param name="selectedOffer">The selected offer.</param>
         private void CheckPermission(Offer selectedOffer)
         {
-            ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REDEEMPLAYEROFFER");
-            if (function != null)
+            bool isPrivateOffer = selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
+            ADGroupFunctions function = null;
+            if (isPrivateOffer)
             {
-                if (selectedOffer.WebAppRedeemable == false || !(selectedOffer.Status.ToUpper() == "ACTIVE" || selectedOffer.Status.ToUpper() == "RESERVED") || selectedOffer.IsCurrentlyRestricted == true)
-                {
-                    btnOfferRedeem.IsEnabled = false;
-                    btnOfferRedeem.Background = Brushes.Silver;
-                }
-                else
-                {
-                    btnOfferRedeem.IsEnabled = true;
-                    btnOfferRedeem.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                }
+                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REDEEMPLAYERPRIVATEOFFER");
+                EnableDisableRedeemButtonForOffer(selectedOffer, function);
             }
             else
             {
-                btnOfferRedeem.IsEnabled = false;
-                btnOfferRedeem.Background = Brushes.Silver;
+                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_REDEEMPLAYEROFFER");
+                EnableDisableRedeemButtonForOffer(selectedOffer, function);
             }
-        }
+        }        
 
         /// <summary>
         /// Handles the CellClicked event of the playerOffersXamlGrid control.
@@ -307,9 +300,25 @@ namespace HALo.SideCar.Client.UserControls
                 info.UniversalPlayerId = ClientManager.AccountDetails.UniversalId;
                 ClientManager clientManager = new ClientManager();
                 ADGroupFunctions function = null;
+                bool _enableDeleteBtn = false;
 
-                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
-                if (function != null)
+                bool isPrivateOffer = selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase);
+
+                if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");
+                }
+                else
+                {
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
+                }
+                _enableDeleteBtn = function != null;
+                if (selectedOffer.Status.ToUpper() == "REDEEMED")
+                {
+                    _enableDeleteBtn = false;
+                }
+
+                if (_enableDeleteBtn)
                 {
                     btnOfferDelete.IsEnabled = true;
                     btnOfferDelete.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
@@ -318,35 +327,18 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     btnOfferDelete.IsEnabled = false;
                     btnOfferDelete.Background = Brushes.Silver;
-                }
+                }               
 
-                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYEROFFER");
-                if (function != null)
+                if (isPrivateOffer)
                 {
-                    if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "ACTIVE" && !selectedOffer.IsCurrentlyRestricted)
-                    {
-                        btnOfferReserve.IsEnabled = true;
-                        btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                        btnOfferReserve.Content = "Reserve Offer";
-                    }
-                    else if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "RESERVED" && !selectedOffer.IsCurrentlyRestricted)
-                    {
-                        btnOfferReserve.IsEnabled = true;
-                        btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                        btnOfferReserve.Content = "Unreserve Offer";
-                    }
-                    else
-                    {
-                        btnOfferReserve.IsEnabled = false;
-                        btnOfferReserve.Background = Brushes.Silver;
-                    }
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYERPRIVATEOFFER");
+                    EnableDisableReserveButtonForOffer(selectedOffer, function);
                 }
                 else
                 {
-                    btnOfferReserve.IsEnabled = false;
-                    btnOfferReserve.Background = Brushes.Silver;
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_RESERVEPLAYEROFFER");
+                    EnableDisableReserveButtonForOffer(selectedOffer, function);
                 }
-
 
                 if (e.Cell.Column.Key.Equals("Restricted"))
                 {
@@ -374,7 +366,7 @@ namespace HALo.SideCar.Client.UserControls
                 btnOfferRedeem.Background = Brushes.Silver;
                 btnOfferReserve.Background = Brushes.Silver;
             }
-        }
+        }        
 
         private void OfferRestrictions_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
@@ -389,7 +381,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-                if (ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
+                if (_Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -538,17 +530,17 @@ namespace HALo.SideCar.Client.UserControls
                     ClientManager.Message = string.Format(OFR_REDEEM_MSG, selectedOffer.FromDate);
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
-                else if (ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId))
+                else if (_TempPlayer)
                 {
                     ClientManager.Message = TEMP_PLAYER_MSG;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
-                else if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId))
+                else if (_Deceased)
                 {
                     ClientManager.Message = Deceased_PLAYER_MSG;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
-                else if (ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
+                else if (_Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -580,6 +572,12 @@ namespace HALo.SideCar.Client.UserControls
             {
                 if (UIHelper.ValidatePlayerRestriction(Restrictions.ReserveOffer, this.Parent))
                 {
+                    return;
+                }
+                else if (_Deceased || _Archived || ClientManager.objPlayerSearch.IsPlayerMerged)
+                {
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     return;
                 }
                 else
@@ -652,7 +650,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (ClientManager.objPlayerSearch.IsPlayerMerged || _Deceased || _Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
 
@@ -720,7 +718,7 @@ namespace HALo.SideCar.Client.UserControls
             if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                 statusList = statusList.Substring(1, statusList.Length - 1);
 
-            List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, false, txtOfferName.Text,
+            List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, txtOfferName.Text,
                                                                                         txtFromDate.SelectedDate, txtToDate.SelectedDate);
             if (playerAssignedOffers == null || (playerAssignedOffers != null && playerAssignedOffers.Count == 0))
             {
@@ -735,6 +733,57 @@ namespace HALo.SideCar.Client.UserControls
             }
             BindOffers(playerAssignedOffers);
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
+        }
+
+        private void EnableDisableReserveButtonForOffer(Offer selectedOffer, ADGroupFunctions function)
+        {
+            if (function != null)
+            {
+                if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "ACTIVE" && !selectedOffer.IsCurrentlyRestricted)
+                {
+                    btnOfferReserve.IsEnabled = true;
+                    btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                    btnOfferReserve.Content = "Reserve Offer";
+                }
+                else if (selectedOffer.Reservable && selectedOffer.Status.ToUpper() == "RESERVED" && !selectedOffer.IsCurrentlyRestricted)
+                {
+                    btnOfferReserve.IsEnabled = true;
+                    btnOfferReserve.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                    btnOfferReserve.Content = "Unreserve Offer";
+                }
+                else
+                {
+                    btnOfferReserve.IsEnabled = false;
+                    btnOfferReserve.Background = Brushes.Silver;
+                }
+            }
+            else
+            {
+                btnOfferReserve.IsEnabled = false;
+                btnOfferReserve.Background = Brushes.Silver;
+            }
+        }
+
+        private void EnableDisableRedeemButtonForOffer(Offer selectedOffer, ADGroupFunctions function)
+        {
+            if (function != null)
+            {
+                if (selectedOffer.WebAppRedeemable == false || !(selectedOffer.Status.ToUpper() == "ACTIVE" || selectedOffer.Status.ToUpper() == "RESERVED") || selectedOffer.IsCurrentlyRestricted == true)
+                {
+                    btnOfferRedeem.IsEnabled = false;
+                    btnOfferRedeem.Background = Brushes.Silver;
+                }
+                else
+                {
+                    btnOfferRedeem.IsEnabled = true;
+                    btnOfferRedeem.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                }
+            }
+            else
+            {
+                btnOfferRedeem.IsEnabled = false;
+                btnOfferRedeem.Background = Brushes.Silver;
+            }
         }
     }
 }

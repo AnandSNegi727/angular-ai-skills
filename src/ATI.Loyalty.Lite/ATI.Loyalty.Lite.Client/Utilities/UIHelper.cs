@@ -1,15 +1,16 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using ATI.Loyalty.Lite.Client;
 
-namespace HALo.SideCar.Client.Utilities
+namespace ATI.Loyalty.Lite.Client.Utilities
 {
     public static class UIHelper
     {
@@ -98,6 +99,8 @@ namespace HALo.SideCar.Client.Utilities
         public const string AddPatrontoEvent = @"Usercontrols\uctlAddPatrontoEvent.xaml";
         public const string LimitedPopup = @"Usercontrols\uctlFlagPlayerLT.xaml";
         public const string CreditPopup = @"Usercontrols\uctlFlagPlayerCR.xaml";
+        public const string PBTCashPopup = @"Usercontrols\uctlFlagPlayerPC.xaml";
+        public const string FOPopUp = @"Usercontrols\uctlFlagPlayerFO.xaml";
         public const string TrPopUP = @"Usercontrols\uctlFlagPlayerTR.xaml";
 		public const string PlayerPropertyDAPPlans = @"Usercontrols\uctlPropertyDapPlans.xaml";
         public const string UserTransactionLog = @"Usercontrols\uctlUserTransactionLog_Popup.xaml";
@@ -116,11 +119,19 @@ namespace HALo.SideCar.Client.Utilities
         public const string PlayerTransactions = @"UserControls\uctlPlayerTransactions.xaml";
         public const string CompItemSearch = @"UserControls\uctlCompItemSearchGrid.xaml";
         public const string BucketBalancePopup = @"UserControls\uctlBucketBalance_PopUp.xaml";
+        public const string IdVerification = @"Usercontrols\ucPlayerVerification_Popup.xaml";
         /// <summary>
         /// The player frozen account
         /// </summary>
         public const string PlayerFrozenAccount = @"Usercontrols\uctlPlayerFrozenAccount.xaml";
 
+        #region Grid Constants
+
+        public const int PopUpGridHeaderHeight = 29;
+        public const int PopUpGridRowHeight = 26;
+        
+        #endregion
+        
         public static void LoadComponent(DependencyObject dependencyObject1, string xamlElement)
         {
             try

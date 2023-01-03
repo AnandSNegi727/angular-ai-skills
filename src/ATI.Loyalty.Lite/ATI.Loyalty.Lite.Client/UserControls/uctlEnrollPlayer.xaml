@@ -1,14 +1,15 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlEnrollPlayer"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlEnrollPlayer"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
              xmlns:igDP="http://infragistics.com/DataPresenter"
-             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"   
+             xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
+             xmlns:ucsi="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              xmlns:igEditors="http://infragistics.com/Editors"
              mc:Ignorable="d" 
-             xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
+             xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              Height="710" Width="auto" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded" Name="uctlEnrollCtrl">
     <UserControl.Resources>
         <Style x:Key="LinkButton" TargetType="Button">
@@ -62,12 +63,16 @@
                                     <ColumnDefinition Width="155"></ColumnDefinition>
                                     <ColumnDefinition Width="140"></ColumnDefinition>
                                     <ColumnDefinition Width="100"></ColumnDefinition>
+                                    <ColumnDefinition Width="120"></ColumnDefinition>
+                                    <ColumnDefinition Width="140"></ColumnDefinition>
                                     <ColumnDefinition Width="140"></ColumnDefinition>
                                 </Grid.ColumnDefinitions>
                                 <Label x:Name="labelEnrollmentType" Grid.Row="1" Grid.Column="0"  Content="Enrollment Type" FontWeight="Bold" FontSize="15px"  HorizontalAlignment="Left" Width="148"/>
                                 <ComboBox x:Name="EnrollmentTypeComboBox" Grid.Row="1" Grid.Column="1" Height="27" Width="227" HorizontalAlignment="Left" Margin="5,2,0,2" SelectionChanged="EnrollmentTypeComboBox_SelectionChanged" Background="White" Grid.ColumnSpan="2"/>
                                 <Label Name="lblTypeRequired" Visibility="Collapsed" Grid.Row="1" Grid.Column="2" Content="Required" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>
-                                <Label x:Name="BtnClearRescan" Visibility="Collapsed"  MouseLeftButtonUp="btnReScanId_Click" Grid.Row="1" Grid.Column="3" Content="Scan / Rescan"  VerticalContentAlignment="Center" Width="120PX" Background="Black" Foreground="White" Height="31" HorizontalContentAlignment="Center" Margin="10,0" />
+                                <Label x:Name="BtnClearRescan" Visibility="Collapsed"  MouseLeftButtonUp="btnReScanId_Click" Grid.Row="1" Grid.Column="3" Content="Scan / Rescan"  VerticalContentAlignment="Center" Width="100PX" Background="Black" Foreground="White" Height="31" HorizontalContentAlignment="Center" Margin="10,0" />
+                                <Label x:Name="BtnCaptureIDImage" Visibility="Visible" MouseLeftButtonUp="BtnCaptureIDImage_MouseLeftButtonUp"  Grid.Row="1" Grid.Column="4" Content="Capture ID Image"  VerticalContentAlignment="Center" Width="110PX" Background="Black" Foreground="White" Height="31" HorizontalContentAlignment="Center" Margin="10,0" />
+                                <Image Grid.Column="5" MouseLeftButtonUp="PlayerImage_MouseLeftButtonUp" Grid.Row="1" ToolTip="Please click to preview the image" Height="40" Name="PlayerImage" VerticalAlignment="Bottom" Source="/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG" Margin="10 0"></Image>
                             </Grid>
                         </StackPanel>
                         <StackPanel Name="TotalPanel" Visibility="Collapsed">
@@ -282,9 +287,9 @@
                                         <ColumnDefinition Width="150"></ColumnDefinition>
                                         <ColumnDefinition Width="150"></ColumnDefinition>
                                     </Grid.ColumnDefinitions>
-                                    <Button Content="Enroll and Print"  Grid.Row="0"  Margin="0,5,80,0" Background="Black" Foreground="White"   Grid.Column="1" Height="25" HorizontalAlignment="Right"  Name="btnEnrollandPrint" GotFocus="btnEnrollOnly_GotFocus" VerticalAlignment="Top" Width="105" Click="btnEnrollandPrint_Click" Grid.ColumnSpan="2" />
-                                    <Button Content="Enroll Only"  Grid.Row="0" Margin="0,5,120,0" Background="Black" Foreground="White"   Grid.Column="2" Height="25" HorizontalAlignment="Right"  Name="btnEnrollOnly" GotFocus="btnEnrollOnly_GotFocus" VerticalAlignment="Top" Width="105" Click="btnEnrollOnly_Click" Grid.ColumnSpan="2" />
-                                    <Button Content="Cancel"  Grid.Row="0" Margin="0,5,10,0" Background="Black" Foreground="White"   Grid.Column="3" Height="25" HorizontalAlignment="Right"  Name="btnCancel" VerticalAlignment="Top" Width="105" Click="btnCancel_Click" />
+                                    <Button Content="Enroll and Print"  Grid.Row="0"  Margin="0,5,80,0" Background="Black" Foreground="Gray" Grid.Column="1" Height="25" HorizontalAlignment="Right"  Name="btnEnrollandPrint" GotFocus="btnEnrollOnly_GotFocus" VerticalAlignment="Top" Width="105" Click="btnEnrollandPrint_Click" Grid.ColumnSpan="2" />
+                                    <Button Content="Enroll Only"  Grid.Row="0" Margin="0,5,120,0" Background="Black" Foreground="Gray" Grid.Column="2" Height="25" HorizontalAlignment="Right"  Name="btnEnrollOnly" GotFocus="btnEnrollOnly_GotFocus" VerticalAlignment="Top" Width="105" Click="btnEnrollOnly_Click" Grid.ColumnSpan="2" />
+                                    <Button Content="Cancel"  Grid.Row="0" Margin="0,5,10,0" Background="Black" Foreground="Gray" Grid.Column="3" Height="25" HorizontalAlignment="Right"  Name="btnCancel" VerticalAlignment="Top" Width="105" Click="btnCancel_Click" />
                                 </Grid>
                             </StackPanel>
                         </StackPanel>
@@ -299,5 +304,6 @@
         <acv:uctlEnrollPlayerScanPopup x:Name="ScanPopup" Visibility="Hidden"   />
         <acv:uctlEnrollPlayerNotificationSpyder_Popup x:Name="EnrollPlayerNotificationSpyder" Visibility="Hidden" IsVisibleChanged="EnrollPlayerNotificationSpyder_IsVisibleChanged" />
         <acv:uctlAuthorizationBox x:Name="addPlayerAuthPopUp" Visibility="Hidden"/>
+        <ucsi:uctEnrollmentImagePopup x:Name="ImagePopup" Visibility="Hidden"></ucsi:uctEnrollmentImagePopup>
     </Grid>
 </UserControl>

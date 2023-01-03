@@ -1,17 +1,17 @@
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
 using System;
 using System.Data;
-using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Resources;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Uploader.BaseUploader" />
+    /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class BCOPackageUploader : BaseUploader
     {
         /// <summary>
@@ -81,7 +81,7 @@ namespace OfferUploadUtility.Uploader
             catch (Exception ex)
             {
                 // App.LstError.Add(new ErrorLog { ErrorString = string.Format(Constants.BcoPackageUploadError, Convert.ToString(rowIndex), ex.Message) });
-                ErrorLoggerDal.ErrorLog("BcoPackage", "OfferUploadUtility.BCOPackageUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("BcoPackage", "ATI.Loyalty.OfferImport.BCOPackageUploader", ex.Message);
             }
         }
         /// <summary>
@@ -117,7 +117,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Validate", "OfferUploadUtility.BCOPackageUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("Validate", "ATI.Loyalty.OfferImport.BCOPackageUploader", ex.Message);
             }
             return true;
         }
@@ -135,7 +135,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "OfferUploadUtility.BCOPackageUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "ATI.Loyalty.OfferImport.BCOPackageUploader", ex.Message);
             }
         }
 
@@ -194,7 +194,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ValidateUpload", "OfferUploadUtility.BCOPackageUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ValidateUpload", "ATI.Loyalty.OfferImport.BCOPackageUploader", ex.Message);
             }
         }
     }

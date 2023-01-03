@@ -8,10 +8,10 @@ using System.Transactions;
 using System.Web.Configuration;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     /// <summary>
     /// 
@@ -19,7 +19,9 @@ namespace HA.HALo.WebApp.BUSINESS
     /// <seealso cref="BUSINESS.Interfaces.IConfigurationPropertyDAL" />
     class ConfigurationPropertyDAL : IConfigurationPropertyDAL
     {
-        string LoyaltyDBConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+        string LoyaltyDBConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+
+        private const int DuplicatePropertyNameErrorCode = 90067;
 
         #region New Get/Ins/Upd/Del
         /// <summary>
@@ -30,7 +32,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyDetails(long propertyID)
         {
             DataSet dsPropertyConfigDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
             db.AddInParameter(dbCommand, "PropertyID", DbType.Int64, propertyID);
             try
@@ -53,7 +56,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationChildPropertyByParentIdDetails(long parentPropertyId)
         {
             DataSet dsPropertyConfigDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyChildProperty_sel");
             db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, parentPropertyId);
 
@@ -82,7 +86,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationProperty(string strPropertyList, bool blGlobalPrivilagr)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             if (blGlobalPrivilagr)
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetAll");
@@ -126,7 +131,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyWithCasinoCode(string strPropertyList, bool blGlobalPrivilagr)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             if (blGlobalPrivilagr)
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_sel");
@@ -170,7 +176,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyWithCasinoCode(long PropertyId)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_sel");
             db.AddInParameter(dbCommand, "propertyid", DbType.Int64, PropertyId);
@@ -194,7 +201,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet GetProperty(string propertyList, bool global)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "PropertyList", DbType.String, propertyList);
@@ -219,7 +227,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyDetails(string strPropertyList)
         {
             DataSet dsPropertyConfigDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigPropDetail_GetByPropIdList");
             db.AddInParameter(dbCommand, "PropertyList", DbType.String, strPropertyList);
             try
@@ -243,7 +252,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet GetAllPrintersInProperty(long PropertyID)
         {
             DataSet dsPrinterDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_PrinterDetail_GetAll");
             db.AddInParameter(dbCommand, "PropertyID", DbType.Int64, PropertyID);
             try
@@ -262,27 +272,6 @@ namespace HA.HALo.WebApp.BUSINESS
         #endregion
 
         #region GET CONFIGURATION HOST PROPERTY DETAILS
-
-        /// <summary>
-        /// Gets the configuration host property details.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet getConfigurationHostPropertyDetails()
-        {
-            DataSet dsHostPropertyDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_X_HostPropertyConnect_Get");
-            try
-            {
-                dsHostPropertyDetails = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("getConfigurationHostPropertyDetails", "ConfigurationPropertyDAL", ex.Message);
-            }
-
-            return dsHostPropertyDetails;
-        }
 
         #endregion
 
@@ -327,68 +316,83 @@ namespace HA.HALo.WebApp.BUSINESS
                                                             Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                             String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                             Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode, 
-                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                            String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
             bool ret = true;
+            errorMessage = string.Empty;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_UpdateByCode");
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
-                db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
-                db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
-                if (Active != "")
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    if (Active == "Active")
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                    DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_UpdateByCode");
+                    db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
+                    db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
+                    db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
+                    if (Active != "")
                     {
-                        db.AddInParameter(dbCommand, "@Active", DbType.String, "True");
+                        if (Active == "Active")
+                        {
+                            db.AddInParameter(dbCommand, "@Active", DbType.String, "True");
+                        }
+                        else if (Active == "Inactive")
+                        {
+                            db.AddInParameter(dbCommand, "@Active", DbType.String, "False");
+                        }
+                        else
+                        {
+                            db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
+                        }
                     }
-                    else if (Active == "Inactive")
+
+                    db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
+                    db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
+                    db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
+                    db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
+                    db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
+                    db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
+                    db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
+                    db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
+                    db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
+                    db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, UpdatedBy);
+
+                    db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
+                    db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
+                    db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
+                    db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
+                    db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
+                    db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
+                    db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
+                    db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
+                    db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
+                    db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
+                    db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
+                    db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
+                    if (ParentPropertyID != -1 && ChildProperty.Value)
                     {
-                        db.AddInParameter(dbCommand, "@Active", DbType.String, "False");
+                        db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
+                        db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
                     }
-                    else
+
+                    Regex r = new Regex("^[a-zA-Z0-9]*$");
+                    if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
                     {
-                        db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
+                        db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
                     }
+                    db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
+                    db.ExecuteNonQuery(dbCommand);
+                    scope.Complete();
                 }
-
-                db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
-                db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
-                db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
-                db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
-                db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
-                db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
-                db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
-                db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
-                db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
-                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, UpdatedBy);
-
-                db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
-                db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
-                db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
-                db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
-                db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
-                db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
-                db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
-                db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
-                db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
-                db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
-                db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
-                db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
-                if (ParentPropertyID != -1 && ChildProperty.Value)
+            }
+            catch (SqlException ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                if (ex.Number.Equals(DuplicatePropertyNameErrorCode))
                 {
-                    db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
-                    db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
-                }
-
-                Regex r = new Regex("^[a-zA-Z0-9]*$");
-                if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
-                {
-                    db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
-                }
-                db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
-                db.ExecuteNonQuery(dbCommand);
+                    errorMessage = ex.Message;
+                }                
+                ret = false;
             }
             catch (Exception ex)
             {
@@ -435,70 +439,85 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <param name="includePromoPlayed"></param>
         /// <param name="isNonCasino"></param>
         /// <returns></returns>
-        public int AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
+        public bool AddConfigurationProperty(Int64 PropertID, string PropertyName, string Description, string Region, bool TierPoints,
                                                    bool Comps, bool Points, bool Freeplay, string Timezone, string TimezoneDiff, string SysType,
                                                    string Active, DateTime CreatedDate, string CreatedBy, Boolean? DayLightSavingEnabled,
                                                    Boolean? CompOnDAP, Boolean? CompXchEnabled, String CompXchLevel, Boolean? CompXchContributeForeign,
                                                    String ZipCode, String DiscMethod, Boolean? DiscComp, String PropCode, string CorpProp, string CorpPropMsg,
                                                    Boolean? DiscCompByTier, Boolean? ChildProperty, Int64 ParentPropertyID, string OasisCasinoCode,
-                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino)
+                                                   String PBTPromoMethod, bool includePromoPlayed, bool? isNonCasino, out string errorMessage)
         {
-            bool ret = false;
-            int res = 0;
+            bool ret = true;            
+            errorMessage = string.Empty;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_InsertByCode");
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
-                db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
-                db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
-                db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
-                db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
-                db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
-                db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
-                db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
-                db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
-                db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
-                db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
-                db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
-                db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
-                db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, CreatedBy);
-
-                db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
-                db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
-                db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
-                db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
-                db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
-                db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
-                db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
-                db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
-                db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
-                db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
-
-                if (ParentPropertyID != -1 && ChildProperty.Value)
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
-                    db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
-                }
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                    DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_InsertByCode");
+                    db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
+                    db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
+                    db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
+                    db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
+                    db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
+                    db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
+                    db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
+                    db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
+                    db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
+                    db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
+                    db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
+                    db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
+                    db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
+                    db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, CreatedBy);
 
-                Regex r = new Regex("^[a-zA-Z0-9]*$");
-                if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
+                    db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
+                    db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
+                    db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
+                    db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
+                    db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
+                    db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
+                    db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
+                    db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
+                    db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
+                    db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
+
+                    if (ParentPropertyID != -1 && ChildProperty.Value)
+                    {
+                        db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
+                        db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
+                    }
+
+                    Regex r = new Regex("^[a-zA-Z0-9]*$");
+                    if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
+                    {
+                        db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
+                    }
+
+                    db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
+                    db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
+                    db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
+
+                    db.ExecuteScalar(dbCommand);                   
+                    scope.Complete();
+                }
+            }
+            catch (SqlException ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                if (ex.Number.Equals(DuplicatePropertyNameErrorCode))
                 {
-                    db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
+                    errorMessage = ex.Message;
                 }
-
-                db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
-                db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
-                db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
-
-                res =Convert.ToInt32(db.ExecuteScalar(dbCommand));
-                ret = res > 0;
+                ret = false;
             }
             catch (Exception ex)
             {
+                ret = false;
+                errorMessage = ex.Message;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-            return res;
+            return ret;
         }
 
         public void UpdateExclusionPropertyGroup(long propertyID, bool active, string userName)
@@ -508,7 +527,8 @@ namespace HA.HALo.WebApp.BUSINESS
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    Database db = DatabaseFactory.CreateDatabase();
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                     DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_StatusCodePropertyGroup_Upd");
                     db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
                     db.AddInParameter(dbCommand, "@Active", DbType.Boolean, active);
@@ -566,7 +586,8 @@ namespace HA.HALo.WebApp.BUSINESS
             int res = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyChildProperty_sel");
                 db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
                 db.AddInParameter(dbCommand, "@ChildPropertyID", DbType.Int64, ChildPropertyID);
@@ -611,87 +632,6 @@ namespace HA.HALo.WebApp.BUSINESS
 
         #endregion
 
-        #region UPDATE CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Updates the configuration property detail.
-        /// </summary>
-        /// <param name="PropertID">The propert identifier.</param>
-        /// <param name="HostConnectID">The host connect identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <returns></returns>
-        public bool updateConfigurationPropertyDetail(Int64 PropertID, Int64 HostConnectID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string UpdatedBy)
-        {
-            bool ret = false;
-            try
-            {
-                Database db = DatabaseFactory.CreateDatabase();
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_HostConnect_UpdateByCode");
-                db.AddInParameter(dbCommand, "@HostConnectID", DbType.Int64, HostConnectID);
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
-                db.AddInParameter(dbCommand, "@HostEndPoint", DbType.String, HostEndPoint);
-                db.AddInParameter(dbCommand, "@HostDescription", DbType.String, HostDescription);
-                db.AddInParameter(dbCommand, "@HostDirection", DbType.String, HostDirection);
-                db.AddInParameter(dbCommand, "@HostPollEnabled", DbType.Boolean, HostPollEnabled);
-                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, UpdatedBy);
-
-                int res = db.ExecuteNonQuery(dbCommand);
-                ret = res > 0;
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("updateConfigurationPropertyDetail", "ConfigurationPropertyDAL", ex.Message);
-            }
-            return ret;
-        }
-
-        #endregion
-
-        #region ADD CONFIGURATION PROPERTY DETAIL
-
-        /// <summary>
-        /// Adds the configuration property detail.
-        /// </summary>
-        /// <param name="PropertyID">The property identifier.</param>
-        /// <param name="HostID">The host identifier.</param>
-        /// <param name="HostEndPoint">The host end point.</param>
-        /// <param name="HostDescription">The host description.</param>
-        /// <param name="HostDirection">The host direction.</param>
-        /// <param name="HostPollEnabled">if set to <c>true</c> [host poll enabled].</param>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <returns></returns>
-        public int AddConfigurationPropertyDetail(Int64 PropertyID, Int64 HostID, string HostEndPoint, string HostDescription, string HostDirection, bool HostPollEnabled, string CreatedBy)
-        {
-            bool ret = false;
-            int res = 0;
-            try
-            {
-                Database db = DatabaseFactory.CreateDatabase();
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_HostConnect_InsertByCode");
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
-                db.AddInParameter(dbCommand, "@HostEndPoint", DbType.String, HostEndPoint);
-                db.AddInParameter(dbCommand, "@HostDescription", DbType.String, HostDescription);
-                db.AddInParameter(dbCommand, "@HostDirection", DbType.String, HostDirection);
-                db.AddInParameter(dbCommand, "@HostPollEnabled", DbType.Boolean, HostPollEnabled);
-                db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, CreatedBy);
-
-                res = Convert.ToInt32(db.ExecuteScalar(dbCommand));
-                ret = res > 0;
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("AddConfigurationPropertyDetail", "ConfigurationPropertyDAL", ex.Message);
-            }
-            return res;
-        }
-
-        #endregion
-
         #region GET REGIONS
 
         /// <summary>
@@ -701,7 +641,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getRegions()
         {
             DataSet dsRegion = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Region_Get");
             try
             {
@@ -725,7 +666,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getUniverseHost()
         {
             DataSet dsHost = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Host_GetAll");
             db.AddInParameter(dbCommand, "@IsUniverse", DbType.Boolean, true);
             try
@@ -746,7 +688,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getHost()
         {
             DataSet dsHost = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Host_Get");
             try
             {
@@ -795,7 +738,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public bool deleteProperty(Int64 PropertyID)
         {
             bool ret = false;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Delete");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
             try

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Business.Enums
+namespace ATI.Loyalty.Lite.Business.Enums
 {
     public enum BucketStatus
     {

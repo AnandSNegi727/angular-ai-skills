@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CustomContent.aspx.cs" Inherits="HA.HALo.WebApp.CustomContent"%>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CustomContent.aspx.cs" Inherits="ATI.Loyalty.WebApp.CustomContent"%>
 
 <!DOCTYPE html>
 
@@ -39,12 +39,12 @@
              }
 
 
-             if (menuOption == "False") {
-                 location.href = '/PlayerDashBoard.aspx';
+             if (menuOption == "False") {                
+                 location.href = document.referrer;
              }
            
         }
-   </script>
+     </script>
 </head>
 <body>
     <form id="form1" runat="server">

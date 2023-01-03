@@ -1,5 +1,5 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EVTViewBlock.aspx.cs" MasterPageFile="HA.HALo.WebApp.Master"
-    Inherits="HA.HALo.WebApp.EVTViewBlock" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EVTViewBlock.aspx.cs" MasterPageFile="ATI.Loyalty.WebApp.Master"
+    Inherits="ATI.Loyalty.WebApp.EVTViewBlock" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -495,7 +495,7 @@
                                                         ShowHeader="true" cellpadding="0" StyleSetName="Default" initialdatabinddepth="-1"
                                                         DataKeyFields="BlockAllocationID" key="BlockAllocationID" autogeneratebands="False"
                                                         AutoGenerateColumns="False" EnableDataViewState="True" ViewStateMode="Enabled"
-                                                        OnDataFiltering="grdPatronGrid_DataFiltering">
+                                                        OnDataFiltering="grdPatronGrid_DataFiltering" OnInitializeRow="grdPatronGrid_OnInitializeRow">
                                                         <Columns>
                                                             <ig:BoundDataField DataFieldName="PlayerID" Key="PlayerID" CssClass="displayNone"
                                                                 Width="0">
@@ -521,9 +521,9 @@
                                                             <ig:BoundDataField DataFieldName="AllocationStatus" Key="AllocationStatus">
                                                                 <Header Text="Status"></Header>
                                                             </ig:BoundDataField>
-                                                            <ig:BoundCheckBoxField Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
+                                                            <ig:BoundCheckBoxField  Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
                                                                 CssClass="wdgEditBlockCheck" />
-                                                        </Columns>
+                                                           </Columns>
                                                         <Behaviors>
                                                             <ig:EditingCore>
                                                                 <Behaviors>

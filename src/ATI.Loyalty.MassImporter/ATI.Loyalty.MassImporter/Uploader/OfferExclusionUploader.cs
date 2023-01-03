@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Globalization;
-using HA.Common.Utilities;
-using HALo.BulkUpdateUtility.DAL;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class OfferExclusionUploader : BaseUploader
     {

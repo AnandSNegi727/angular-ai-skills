@@ -462,4 +462,7 @@
   <data name="InvalidUniversalID" xml:space="preserve">
     <value>Invalid PlayerId or PlayerId does not exist in system</value>
   </data>
+  <data name="RecoverArchive" xml:space="preserve">
+    <value>Recover</value>
+  </data>
 </root>

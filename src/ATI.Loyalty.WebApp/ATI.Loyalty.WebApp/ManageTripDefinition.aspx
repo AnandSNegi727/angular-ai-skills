@@ -1,6 +1,10 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripDefinition.aspx.cs" Inherits="HA.HALo.WebApp.ManageTripDefinition" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageTripDefinition.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripDefinition" %>
+
+<%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
 
 <asp:Content ID="ManageTripDefinition" ContentPlaceHolderID="head" runat="server">
+    <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
     <script type="text/javascript">
 
         function isNumberKey(evt) {
@@ -29,10 +33,27 @@
             spinner.style.display = "none";
         }
 
-        function SearchTripDefinition() {
+        function setTooltip(ev, obj) {
+            var text = $(obj).val();
+            obj.title = text;
+        }
 
-            var selectionEl = document.getElementById('<%= lstTrips.ClientID %>');
-             var tb = document.getElementById('<%= txtFilter.ClientID %>');
+        function SearchMechanism(sender) {
+            var selectionEl;
+            var tb;
+            if (sender == 'TripDefinition') {
+                selectionEl = document.getElementById('<%= lstTrips.ClientID %>');
+                tb = document.getElementById('<%= txtFilter.ClientID %>');
+            }
+            else if (sender == 'IncludedTripProperties') {
+                selectionEl = document.getElementById('<%= lstTripPropertiesIncluded.ClientID %>');
+                tb = document.getElementById('<%= txtIncludedTripProperties.ClientID %>');
+            }
+            else if (sender == 'NotIncludedTripProperties') {
+                selectionEl = document.getElementById('<%= lstTripPropertiesNotIncluded.ClientID %>');
+                tb = document.getElementById('<%= txtNotIncludedTripProperties.ClientID %>');
+            }
+         
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -43,95 +64,15 @@
             }
             var newOptions = $el.data("options").filter(function () {
                 var text = $(this).text();
+                $(this).attr('title', text);
                 text = text.toLowerCase();
-                return text.match(str);
+                var matchedData = text.indexOf(str) >= 0 ? text : null;
+                return matchedData;
             });
             $el.empty().append(newOptions);
         };
 
-        function SearchNotIncludedTrips() {
-
-            var selectionEl = document.getElementById('<%= lstEventsNotIncluded.ClientID %>');
-             var tb = document.getElementById('<%= txtEventNotIncluded.ClientID %>');
-            var str = tb.value;
-            str = str.toLowerCase();
-            // cache the jQuery object of the <select> element
-            var $el = $(selectionEl);
-            if (!$el.data("options")) {
-                // cache all the options inside the <select> element for easy recover
-                $el.data("options", $el.find("option").clone());
-            }
-            var newOptions = $el.data("options").filter(function () {
-                var text = $(this).text();
-                text = text.toLowerCase();
-                return text.match(str);
-            });
-            $el.empty().append(newOptions);
-        };
-
-        function SearchIncludedTrips() {
-
-            var selectionEl = document.getElementById('<%= lstEventsIncluded.ClientID %>');
-             var tb = document.getElementById('<%= txtEventIncluded.ClientID %>');
-            var str = tb.value;
-            str = str.toLowerCase();
-            // cache the jQuery object of the <select> element
-            var $el = $(selectionEl);
-            if (!$el.data("options")) {
-                // cache all the options inside the <select> element for easy recover
-                $el.data("options", $el.find("option").clone());
-            }
-            var newOptions = $el.data("options").filter(function () {
-                var text = $(this).text();
-                text = text.toLowerCase();
-                return text.match(str);
-            });
-            $el.empty().append(newOptions);
-        };
-
-        function SearchNotIncludedBuckets() {
-
-            var selectionEl = document.getElementById('<%= lstBucketsNotIncluded.ClientID %>');
-             var tb = document.getElementById('<%= txtNotIncludedBuckets.ClientID %>');
-            var str = tb.value;
-            str = str.toLowerCase();
-            // cache the jQuery object of the <select> element
-            var $el = $(selectionEl);
-            if (!$el.data("options")) {
-                // cache all the options inside the <select> element for easy recover
-                $el.data("options", $el.find("option").clone());
-            }
-            var newOptions = $el.data("options").filter(function () {
-                var text = $(this).text();
-                text = text.toLowerCase();
-                return text.match(str);
-            });
-            $el.empty().append(newOptions);
-        };
-
-        function SearchIncludedBuckets() {
-
-            var selectionEl = document.getElementById('<%= lstBucketsIncluded.ClientID %>');
-             var tb = document.getElementById('<%= txtIncludedBuckets.ClientID %>');
-            var str = tb.value;
-            str = str.toLowerCase();
-            // cache the jQuery object of the <select> element
-            var $el = $(selectionEl);
-            if (!$el.data("options")) {
-                // cache all the options inside the <select> element for easy recover
-                $el.data("options", $el.find("option").clone());
-            }
-            var newOptions = $el.data("options").filter(function () {
-                var text = $(this).text();
-                text = text.toLowerCase();
-                return text.match(str);
-            });
-            $el.empty().append(newOptions);
-        };
-
-
-       function ToggleCard(postback)
-        {
+        function ToggleCard(postback) {
             var className = $('#toggleButton')[0].children[0].className;
             if (postback == 'false') {
                 if (className == 'fas fa-compress') {
@@ -143,8 +84,7 @@
                     $('#expandCard').attr('style', 'overflow-y:auto;height:90vh;overflow-x:hidden');
                 }
             }
-            else
-            {
+            else {
                 if (className == 'fas fa-compress') {
                     //Remove Style
                     $('#expandCard').attr('style', 'overflow-y:auto;height:90vh;overflow-x:hidden');
@@ -153,19 +93,19 @@
                     //Add Style
                     $('#expandCard').removeAttr("style");
                 }
-            }            
+            }
         }
 
     </script>
 </asp:Content>
 
 <asp:Content ID="Content2" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
-   
+
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Trip Definition</h3>
+                    <h3 class="card-title"><%= Localize("MANAGE_TRIP_DEFINITION") %> </h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -174,220 +114,149 @@
                 </div>
                 <asp:UpdatePanel ID="updTrpDfnitn" runat="server">
                     <ContentTemplate>
+                        <asp:Panel ID="pnlManageTrip" runat="server">
+                            <div class="card-body" id="expandCard">
+                                <div class="row form-group">
+                                    <div class="col-3" id="divTripsSearch" runat="server">
+                                        <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
+                                            <asp:ListItem Text="All" Value="All" ></asp:ListItem>
+                                            <asp:ListItem Text="Active" Value="Active" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
+                                        </asp:DropDownList>
+                                        <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="Search"
+                                            CssClass="form-control form-control-sm mt-1"></asp:TextBox>
+                                        <asp:ListBox ID="lstTrips" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
+                                            Style="height: 87%; border-top: none;" OnSelectedIndexChanged="lstTrips_SelectedIndexChanged"></asp:ListBox>
+                                    </div>
+                                    <div class="col-3" runat="server" visible="false" id="divTripTypeSearch">
+                                        <asp:TextBox ID="txtTripTypeSearch" onkeyup="SearchMechanism('TripTypeSearch')" onsearch="SearchMechanism('TripTypeSearch')" TextMode="Search" runat="server" placeholder="Search"
+                                            CssClass="form-control form-control-sm mt-1"></asp:TextBox>
+                                        <asp:ListBox ID="lstTripSearch" runat="server" OnSelectedIndexChanged="lstTripSearch_SelectedIndexChanged" CssClass="form-control form-control-sm" AutoPostBack="True"
+                                            Style="height: 92%; border-top: none;"></asp:ListBox>
+                                    </div>
 
-                        <div class="card-body" id="expandCard">
-                            <div class="row form-group">
-                                <div class="col-3">
-                                    <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                        <asp:ListItem Text="All" Value="All"></asp:ListItem>
-                                        <asp:ListItem Text="Active" Value="Active" Selected="true"></asp:ListItem>
-                                        <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
-                                    </asp:DropDownList>
-                                    <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchTripDefinition()" onsearch="SearchTripDefinition()" runat="server" placeholder="Search"
-                                        CssClass="form-control form-control-sm mt-1"></asp:TextBox>
-                                    <asp:ListBox ID="lstTrips" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
-                                        Style="height: 92%; border-top: none;" OnSelectedIndexChanged="lstTrips_SelectedIndexChanged"></asp:ListBox>
-                                </div>
-
-                                <div class="col-9">
-                                    <div class="card">
-                                        <div class="card-header">
-                                            <div class="card-tools p-3">
-                                                <asp:LinkButton ID="btnAddTripDefinition" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add" OnClick="btnAddTripDefinition_Click">
-                                            <i class="fa fa-plus"></i>     
-                                                </asp:LinkButton>
-                                            </div>
-                                        </div>
-
-                                        <div class="card-body" style="min-height: 500px;">
-
-                                            <div class="row">
-                                                <div class="form-group col-3 col-md-3">
-                                                    <asp:Label ID="lblTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'></asp:Label>
-                                                    <asp:RequiredFieldValidator ValidationGroup="Save" ID="TrinNameError" ErrorMessage="*"
-                                                        ControlToValidate="txtTripName" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
-                                                    <asp:TextBox ID="txtTripName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
-                                                </div>
-                                                <div class="form-group col-3 col-md-3">
-                                                    <asp:Label ID="lblTripDescription" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>
-                                                    <asp:RequiredFieldValidator ValidationGroup="Save" ErrorMessage="*" ID="TripDescriptionError"
-                                                        ControlToValidate="txtTripDescription" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
-                                                    <asp:TextBox ID="txtTripDescription" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
-                                                </div>
-                                                <div class="form-group col-3 col-md-3">
-                                                    <asp:Label ID="lblTripType" runat="server" Text='<%$Resources:TRIP_TYPE %>'></asp:Label>
-                                                    <asp:RequiredFieldValidator ValidationGroup="Save" ID="RequiredFieldValidator2" ErrorMessage="*"
-                                                        ControlToValidate="ddlTripType" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
-                                                    <asp:DropDownList ID="ddlTripType" CssClass="form-control form-control-sm" runat="server" AutoPostBack="true" OnSelectedIndexChanged="Selection_Changed"></asp:DropDownList>
-                                                </div>
-                                                <div class="form-group col-3 col-md-3">
-                                                    <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:PROPERTY %>'></asp:Label>
-                                                    <asp:RequiredFieldValidator ID="WebPropertiesValidator" ControlToValidate="ddlProperty"
-                                                        Display="Dynamic" ErrorMessage="*" InitialValue="" ValidationGroup="Save" ForeColor="Red"
-                                                        runat="server"></asp:RequiredFieldValidator>
-                                                    <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
+                                    <div class="col-9 col-md-9">
+                                        <div class="card">
+                                            <div class="card-header" style="margin-top: 0">
+                                                <div class="row">
+                                                    <div class="col-11 col-md-11">
+                                                        <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
+                                                    </div>
+                                                    <div class="col-1 col-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
+                                                        <asp:LinkButton ID="btnAddTrip" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:ADD_TRIP_DEFINITION %>" OnClick="BtnAddTripDefinition_Click">
+                                                      <i class="fa fa-plus"></i>     
+                                                        </asp:LinkButton>
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            <div class="row">
-                                                <div class="form-group col-3 col-md-3">
-                                                    <asp:Label ID="lblMaxDays" runat="server" Text='<%$Resources:MAX_DAYS %>'></asp:Label>
-                                                    <asp:RequiredFieldValidator ValidationGroup="Save" ErrorMessage="*" ID="MaxDaysError"
-                                                        ControlToValidate="txtMaxDays" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
-                                                    <asp:TextBox ID="txtMaxDays" CssClass="form-control form-control-sm" ClientIDMode="Static" TextMode="SingleLine" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
-                                                </div>
-                                                <div class="form-group col-3 col-md-3">
-                                                    <asp:Label ID="lblInactivity" runat="server" Text='<%$Resources:INACTIVITY_DAYS%>'></asp:Label>
-                                                    <asp:RequiredFieldValidator ValidationGroup="Save" ErrorMessage="*" ID="InactivityError"
-                                                        ControlToValidate="txtInactivity" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
-                                                    <asp:TextBox ID="txtInactivity" CssClass="form-control form-control-sm" ClientIDMode="Static" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
-                                                </div>
-                                                <div class="form-group col-2 col-md-2">
-                                                    <asp:Label ID="lblSortOrder" runat="server" Text='<%$Resources:SORT_ORDER %>'></asp:Label>
-                                                    <asp:RequiredFieldValidator ValidationGroup="Save" ErrorMessage="*" ID="SortError"
-                                                        ControlToValidate="txtSortOrder" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
-                                                    <asp:TextBox ID="txtSortOrder" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
-                                                </div>
-                                                <div class="form-group col-4 col-md-4 mt-3">
-                                                    <div class="row">
-                                                        <div class="col-4 col-md-4">
-                                                            <div class="form-check">
-                                                                <asp:CheckBox ID="chkActive" runat="server" Text='<%$Resources:ACTIVE %>'></asp:CheckBox>
+                                            <div class="card-body">
+                                                <asp:Panel ID="pnlTrip" runat="server">
+                                                    <div class="card-body" style="min-height: 450px;">
+                                                        <div class="row">
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'></asp:Label> <span class="error">*</span>
+                                                                <asp:TextBox ID="txtTripName" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblTripDescription" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>
+                                                                <asp:TextBox ID="txtTripDescription" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblTripType" runat="server" Text='<%$Resources:TRIP_TYPE %>'></asp:Label> <span class="error">*</span>
+                                                                <asp:DropDownList ID="ddlTripType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                            </div>
+                                                            <div class="col-3 col-md-3">
                                                             </div>
                                                         </div>
-                                                        <div class="col col-md">
-                                                            <div class="form-check">
-                                                                <asp:CheckBox ID="chkCloseTrip" Text='<%$Resources:CLOSE_TRIP%>' runat="server" />
+                                                        <div class="row">
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblMaxDays" runat="server" Text='<%$Resources:MAX_DAYS %>'></asp:Label> <span class="error">*</span>
+                                                                <asp:TextBox ID="txtMaxDays" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" ClientIDMode="Static" TextMode="SingleLine" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblInactivity" runat="server" Text='<%$Resources:INACTIVITY_DAYS%>'></asp:Label><span class="error">*</span>
+                                                                <asp:TextBox ID="txtInactivity" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" ClientIDMode="Static" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-2 col-md-2">
+                                                                <asp:Label ID="lblSortOrder" runat="server" Text='<%$Resources:SORT_ORDER %>' ToolTip='<%$Resources:SORT_TOOL_TIP%>'></asp:Label><span class="error">*</span>
+                                                                <asp:TextBox ID="txtSortOrder" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-4 col-md-4 mt-3">
+                                                                <div class="row">
+                                                                    <div class="col-4 col-md-4">
+                                                                        <div class="form-check">
+                                                                            <asp:CheckBox ID="chkActive" runat="server" Text='<%$Resources:ACTIVE %>'></asp:CheckBox>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col col-md">
+                                                                        <div class="form-check">
+                                                                            <asp:CheckBox ID="chkGamingDate" runat="server" /><asp:Label runat="server" class="rbSpace" Text='<%$Resources:USE_GAMING_DATE %>'></asp:Label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="form-check">
-                                                        <asp:CheckBox ID="chkGamingDate" runat="server" Text='<%$Resources:USE_GAMING_DATE %>'></asp:CheckBox>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-
-                                            <div class="row">
-                                                <div class="form-group col-5 col-md-5">
-                                                    <asp:Label ID="Label2" runat="server" Text="Does not start a Trip"></asp:Label>
-                                                </div>
-                                                <div class="form-group col-2 col-md-2">
-                                                </div>
-                                                <div class="form-group col-5 col-md-5">
-                                                    <asp:Label ID="Label3" runat="server" Text="Starts a Trip"></asp:Label>
-                                                </div>
-                                            </div>
-
-                                            <asp:Panel runat="server" ID="pnlTrip">
-                                                <asp:Panel ID="pnlTripType" runat="server" CssClass="row">
-                                                    <div class="col-5 col-md-5">
-                                                        <asp:TextBox ID="txtEventNotIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchNotIncludedTrips()" onsearch="SearchNotIncludedTrips()"
-                                                            MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
-                                                        <asp:ListBox ID="lstEventsNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
-                                                    </div>
-
-                                                    <div class="col-2 col-md-2 pt-4">
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="btnAddOne" runat="server" CssClass="btn btn-sm" OnClick="btnAddOne_Click">
+                                                     
+                                                        <div class="row">
+                                                            <div class="col-5 col-md-5">
+                                                                <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:PROPERTY%>'></asp:Label>
+                                                                <asp:TextBox ID="txtNotIncludedTripProperties" onsearch="SearchMechanism('NotIncludedTripProperties')" onkeyup="SearchMechanism('NotIncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm"
+                                                                    MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
+                                                                <asp:ListBox ID="lstTripPropertiesNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
+                                                            </div>
+                                                            <div class="col-2 col-md-2 pt-4">
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnAddOneProperty" CommandArgument="TripProperty" OnCommand="btnAddOneProperty_Command" runat="server" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
-                                                        </div>
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="btnAddAll" runat="server" CssClass="btn btn-sm" OnClick="btnAddAll_Click">
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnAddAllProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnAddAllProperty_Command" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-double-right text-info"></i>        
-                                                            </asp:LinkButton>
-                                                        </div>
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="btnRemoveAll" runat="server" CssClass="btn btn-sm" OnClick="btnRemoveAll_Click">
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnRemoveAllProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnRemoveAllProperty_Command" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-double-left text-info"></i>
-                                                            </asp:LinkButton>
-                                                        </div>
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="btnRemoveOne" runat="server" CssClass="btn btn-sm" OnClick="btnRemoveOne_Click">
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnRemoveOneProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnRemoveOneProperty_Command" CssClass="btn btn-sm">
                                                              <i class="fa fa-2x fa-angle-left text-info"></i>
-                                                            </asp:LinkButton>
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-5 col-md-5">
+                                                                <asp:Label ID="Label1" runat="server" Text='&nbsp;'></asp:Label>
+                                                                <asp:TextBox ID="txtIncludedTripProperties" onsearch="SearchMechanism('IncludedTripProperties')" onkeyup="SearchMechanism('IncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
+                                                                    runat="server" placeholder="Search"></asp:TextBox>
+                                                                <asp:ListBox ID="lstTripPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id" ></asp:ListBox>
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                        <div class="row form-group">
+                                                            <div class="col-12 col-md-12 mt-3 text-center">
+                                                                <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
+                                                            </div>
+                                                        </div>
 
-                                                    <div class="col-5 col-md-5">
-                                                        <asp:TextBox ID="txtEventIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchIncludedTrips()" onsearch="SearchIncludedTrips()" MaxLength="80"
-                                                            runat="server" placeholder="Search"></asp:TextBox>
-                                                        <asp:ListBox ID="lstEventsIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                     </div>
                                                 </asp:Panel>
-                                            </asp:Panel>
-
-                                            <div class="row">
-                                                <div class="form-group col-5 col-md-5">
-                                                    <asp:Label ID="Label1" runat="server" Text="Not included adjustment Buckets"></asp:Label>
-                                                </div>
-                                                <div class="form-group col-2 col-md-2">
-                                                </div>
-                                                <div class="form-group col-5 col-md-5">
-                                                    <asp:Label ID="Label4" runat="server" Text="Included adjustment Buckets"></asp:Label>
-                                                </div>
                                             </div>
-
-                                            <asp:Panel runat="server" ID="pnlBuckets">
-                                                <asp:Panel ID="pnlFltrBuckts" runat="server" CssClass="row">
-                                                    <div class="col-5 col-md-5">
-                                                        <asp:TextBox ID="txtNotIncludedBuckets" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchNotIncludedBuckets()" onsearch="SearchNotIncludedBuckets()"
-                                                            MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
-                                                        <asp:ListBox ID="lstBucketsNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
-                                                    </div>
-
-                                                    <div class="col-2 col-md-2 pt-4">
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="imgAddOne" runat="server" CssClass="btn btn-sm" OnClick="imgAddOne_Click">
-                                                            <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
-                                                        </div>
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="imgAddAll" runat="server" CssClass="btn btn-sm" OnClick="imgAddAll_Click">
-                                                            <i class="fa fa-2x fa-angle-double-right text-info"></i>        
-                                                            </asp:LinkButton>
-                                                        </div>
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="imgRemoveAll" runat="server" CssClass="btn btn-sm" OnClick="imgRemoveAll_Click">
-                                                            <i class="fa fa-2x fa-angle-double-left text-info"></i>
-                                                            </asp:LinkButton>
-                                                        </div>
-                                                        <div class="form-group text-center">
-                                                            <asp:LinkButton ID="imgRemoveOne" runat="server" CssClass="btn btn-sm" OnClick="imgRemoveOne_Click">
-                                                             <i class="fa fa-2x fa-angle-left text-info"></i>
-                                                            </asp:LinkButton>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-5 col-md-5">
-                                                        <asp:TextBox ID="txtIncludedBuckets" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchIncludedBuckets()" onsearch="SearchIncludedBuckets()" MaxLength="80"
-                                                            runat="server" placeholder="Search"></asp:TextBox>
-                                                        <asp:ListBox ID="lstBucketsIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
-                                                    </div>
-                                                </asp:Panel>
-                                            </asp:Panel>
-
-                                            <div class="row form-group">
-                                                <div class="col-12 col-md-12 text-center">
-                                                    <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
-                                                </div>
+                                            <div class="card-footer text-right">
+                                                <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:CANCEL%>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnSave" runat="server" Text="<%$Resources:SAVE%>" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             </div>
-
-                                        </div>
-
-                                        <div class="card-footer text-right">
-                                            <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                            <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </asp:Panel>
 
                         <asp:HiddenField ID="hidID" runat="server" />
                         <asp:HiddenField ID="hidActiveFilter" runat="server" />
                         <asp:HiddenField ID="hidGroupName" runat="server" />
                         <asp:HiddenField ID="hidbtnAdd" runat="server" />
                         <asp:HiddenField ID="hdnSelectedBucket" runat="server" Value="" />
+                        <asp:HiddenField ID="hdnSelectedTripId" Value="" runat="server" ClientIDMode="Static" />
 
                         <asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
@@ -397,9 +266,8 @@
                             </ProgressTemplate>
                         </asp:UpdateProgress>
 
-                       
-
                     </ContentTemplate>
+
                 </asp:UpdatePanel>
             </div>
         </div>
@@ -445,7 +313,8 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="form-group col-12 col-md-12 text-center">
-                            <asp:Label ID="MessageLabel" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
+                            <asp:Label ID="lblInactivityDays" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
+                            <asp:Label ID="lblTripNotSelected" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Please select a trip definition to proceed." CssClass="displayNone"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -464,30 +333,9 @@
     <script type="text/javascript">
 
         function RenderMultiSelectDropDown() {
-
-            $('#<%=ddlProperty.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-                nonSelectedText: '----Select Property----',
-                nSelectedText: 'selected',
-                allSelectedText: 'All selected',
-                selectAllText: 'Select all'
-            });
         }
 
         $(document).ready(function () {
-            RenderMultiSelectDropDown();
-            $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
-
-            var prm = Sys.WebForms.PageRequestManager.getInstance();
-            prm.add_endRequest(function () {
-                RenderMultiSelectDropDown();
-                ToggleCard('true');
-            });
         });
 
 
@@ -501,15 +349,31 @@
 
                     if (parseInt(InactivityDays) > parseInt(maxDays)) {
                         $("#txtInactivity").val("");
-                        LaunchAlertPopUp();
+                        LaunchAlertPopUp(null);
                     }
                 });
             });
         });
 
-        function LaunchAlertPopUp() {
-            $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+        function LaunchAlertPopUp(sender) {
+            var isTripSelected = $("#hdnSelectedTripId").val() != "0" ? true : false;
+            if (sender != null && !isTripSelected) {
+                $('#lblInactivityDays').hide();
+                $('#lblTripNotSelected').show();
+                $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+                return false;
+            }
+            else if (sender == null) {
+                $('#lblInactivityDays').show();
+                $('#lblTripNotSelected').hide();
+                $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+            }
+            return true;
         }
 
+        function ShowWarningModal() {
+            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+        };
+       
     </script>
 </asp:Content>

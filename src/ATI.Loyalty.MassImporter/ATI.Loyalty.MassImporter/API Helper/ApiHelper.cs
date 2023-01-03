@@ -1,25 +1,28 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
-using Ati.BulkUpdateUtility.API_Helper;
-using Ati.BulkUpdateUtility.Entities.Enums;
-using HA.HALo.Common.Data.BucketsApiHelper;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
-using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using Ati.Buckets.Models.Messages.Request.BulkUploads;
-using OasisLoyalty.Common.Bus;
 using System.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Utiliy.Utilities;
-using System;
-using Ati.Buckets.Models.Messages.Request;
+using System.Linq;
+using System.Reflection;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.Messages;
+using Ati.Buckets.Models.Messages.Request;
+using Ati.Buckets.Models.Messages.Request.BulkUploads;
+using Ati.BulkUpdateUtility.API_Helper;
+using Ati.BulkUpdateUtility.Entities.Enums;
+using ATI.BulkUpdateUtility.Logger;
+using ATI.Loyalty.Common.Bus;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
-namespace HALo.BulkUpdateUtility.API_Helper
+namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
 {
     public class ApiHelper
     {
-        private const string DbConnectionString = "HALoCoreDB";
+        private const string DbConnectionString = GlobalConstants.LOYALTY_DB;
         private readonly long _userId;
         public string ConnectionString { get; } =
             ConfigurationManager.ConnectionStrings[DbConnectionString].ConnectionString;
@@ -30,6 +33,7 @@ namespace HALo.BulkUpdateUtility.API_Helper
         }
 
         private BucketApiAccessLayer BucketApiAccessLayer => new BucketApiAccessLayer(ConnectionString, this._userId);
+        private RestApiHelper RestApiHelper => new RestApiHelper(ConnectionString, LoggingManagerSerilog.Log, this._userId);
 
         #region " Get Bucket View With Condition "
 
@@ -185,19 +189,39 @@ namespace HALo.BulkUpdateUtility.API_Helper
         }
         #endregion
 
-        #region Bulk Bucket Adjustments
+        #region Bulk Bucket Adjustments - Publish to Transaction Service
         public long AddBucketAdjustment(AddBulkBucketAdjustmentRequestMessage addBulkBucketAdjustmentRequestMessage)
         {
-            return BucketApiAccessLayer.AddBucketAdjustment(addBulkBucketAdjustmentRequestMessage);
+            long result = 1;
+            try
+            {
+                RestApiHelper.PostPublisherMessage(addBulkBucketAdjustmentRequestMessage, "bulkupload", MessageType.AddBulkBucketAdjustment);
+            }
+            catch (Exception ex)
+            {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
+                result = -1;
+            }
+            return result;
         }
 
         #endregion
 
-        #region Issue Comp Bulk Adjustment
+        #region Issue Comp Bulk Adjustment- Publish to Transaction Service
 
         public long AddIssueCompAdjustment(IssueBulkCompRequestMessage bulkCompRequestMessage)
         {
-            return BucketApiAccessLayer.AddIssueCompAdjustment(bulkCompRequestMessage);
+            long result = 1;
+            try
+            {
+                RestApiHelper.PostPublisherMessage(bulkCompRequestMessage, "bulkupload", MessageType.IssueBulkComp);
+            }
+            catch (Exception ex)
+            {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
+                result = -1;
+            }
+            return result;
         }
 
         #endregion
@@ -208,10 +232,11 @@ namespace HALo.BulkUpdateUtility.API_Helper
             long result = 1;
             try
             {
-                BucketApiAccessLayer.PostPublisherMessage(updateRequestMessage, BusConstant.RoutingKey.BulkTierRoutingKey, "MASSTIERUPDATE");
+                RestApiHelper.PostPublisherMessage(updateRequestMessage, BusConstant.RoutingKey.BulkTierRoutingKey, "MASSTIERUPDATE");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;
@@ -222,10 +247,11 @@ namespace HALo.BulkUpdateUtility.API_Helper
             long result = 1;
             try
             {
-                BucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, transactionType);
+                RestApiHelper.PostPublisherMessage(transactionObject, routingKey, transactionType);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;
@@ -236,10 +262,11 @@ namespace HALo.BulkUpdateUtility.API_Helper
             long result = 1;
             try
             {
-                BucketApiAccessLayer.PostPublisherMessage(reprocessRetransmitRequestMessage, BusConstant.RoutingKey.BulkUpdatesRoutingKey, "MASSTIERUPDATE");
+                RestApiHelper.PostPublisherMessage(reprocessRetransmitRequestMessage, BusConstant.RoutingKey.BulkUpdatesRoutingKey, "MASSTIERUPDATE");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;

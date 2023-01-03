@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
 	public class ConfigBucketDetailDAL : IConfigBucketDetailDAL
 	{
@@ -18,7 +18,8 @@ namespace HA.HALo.WebApp.Business
 		public DataSet getAllProperty()
 		{
 			DataSet dsAllProperty = new DataSet();
-			Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_GetActive");
 			dsAllProperty = db.ExecuteDataSet(dbCommand);
 			return dsAllProperty;
@@ -31,7 +32,8 @@ namespace HA.HALo.WebApp.Business
 		public DataSet getBucket()
 		{
 			DataSet dsBucket = new DataSet();
-			Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Bucket_Get");
 			dsBucket = db.ExecuteDataSet(dbCommand);
 			return dsBucket;

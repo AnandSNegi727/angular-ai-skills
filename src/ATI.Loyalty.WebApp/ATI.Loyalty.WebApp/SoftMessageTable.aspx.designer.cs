@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp {
+namespace ATI.Loyalty.WebApp {
     
     
     public partial class SoftMessageTable {

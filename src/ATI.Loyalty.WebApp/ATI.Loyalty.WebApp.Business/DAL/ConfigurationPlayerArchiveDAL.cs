@@ -1,8 +1,8 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -12,6 +12,7 @@ using System.Data.SqlClient;
 using BUSINESS.PlayerArchiveModels;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Shared.Interface;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace BUSINESS.DAL
 {
@@ -19,12 +20,11 @@ namespace BUSINESS.DAL
     {
 
         private readonly Database _db;
-       
+
         private readonly ILoggingManagerWrapper _loggerDebug;
 
         #region String Constant
 
-        private const string Archive = "Archive";
         private const string SaveBulkPlayerArchives = "SaveBulkPlayerArchive";
         private const string SaveAndUpdateConfigurationPlayerArchiveDAL = "SaveAndUpdateConfigurationPlayerArchiveDAL";
         private const string SaveAndUpdateSchedulePlayerArchiveDAL = "SaveAndUpdateSchedulePlayerArchiveDAL";
@@ -41,9 +41,9 @@ namespace BUSINESS.DAL
 
         private const string UspPlayerArchivingRuleMrg = "usp_PlayerArchivingRule_mrg";
 
-        private const string UspPlayerArchivingSchedulesMrg = "usp_PlayerArchivingSchedules_mrg"; 
+        private const string UspPlayerArchivingSchedulesMrg = "usp_PlayerArchivingSchedules_mrg";
 
-        private const string UspPlayerArchivingSchedulesSel = "usp_PlayerArchivingSchedules_sel"; 
+        private const string UspPlayerArchivingSchedulesSel = "usp_PlayerArchivingSchedules_sel";
 
         #endregion
 
@@ -68,7 +68,7 @@ namespace BUSINESS.DAL
         private const string Frequency = "@Frequency";
         private const string Value = "@Value";
         private const string ScheduleMonth = "@ScheduleMonth";
-        
+
         private const string Source = "@source";
 
         #endregion
@@ -77,24 +77,25 @@ namespace BUSINESS.DAL
         /// <summary>Initializes a new instance of the <see cref="ConfigurationPlayerArchiveDAL" /> class.</summary>
         public ConfigurationPlayerArchiveDAL(ILoggingManagerWrapper logger)
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-           _loggerDebug = logger;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            _loggerDebug = logger;
 
 
         }
-       
+
         /// <summary>Gets the type of all player archival activities link.</summary>
         /// <returns></returns>
         public DataSet GetAllPlayerArchivalRuleEvents()
         {
-            
+
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.GetAllPlayerArchivalRuleEvents.Start");
             var ds = new DataSet();
             try
             {
-                
-                   DbCommand dbCommand = _db.GetStoredProcCommand(UspPlayerArchivingRuleEventsSel);
-                
+
+                DbCommand dbCommand = _db.GetStoredProcCommand(UspPlayerArchivingRuleEventsSel);
+
                 ds = _db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
@@ -114,13 +115,16 @@ namespace BUSINESS.DAL
         /// <param name="OperationType">OperationType.</param>
         /// 
         /// <returns>it will return total upload record and processed record and no of error and error list</returns>
-        public DataSet SaveBulkPlayerArchive(DataTable playerArchiveData, Int32 userId,string operationType, string authorizerId, string source)
+        public DataSet SaveBulkPlayerArchive(DataTable playerArchiveData, Int32 userId, string operationType, string authorizerId, string source)
         {
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveBulkPlayerArchive.Start");
 
             DataSet ds = new DataSet();
             string procName = string.Empty;
-            if (operationType == Archive)
+            if (operationType.Equals(PlayerArchiveOperationTypeEnum.ArchiveBulk.GetDescription(),StringComparison.InvariantCultureIgnoreCase) 
+                || operationType.Equals(PlayerArchiveOperationTypeEnum.Archive.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                || operationType.Equals(PlayerArchiveOperationTypeEnum.UnArchiveBulk.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                || operationType.Equals(PlayerArchiveOperationTypeEnum.UnArchive.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
             {
                 procName = UspPlayerArchivingDetailsMassUploadIns;
             }
@@ -130,23 +134,25 @@ namespace BUSINESS.DAL
             }
 
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             //long save = 0;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = new TransactionScope(TransactionScopeOption.RequiresNew, new TimeSpan(0, 5, 0)))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(procName))
+
                     {
                         database.AddInParameter(dbCommand, PlayerArchivalData, SqlDbType.Structured, playerArchiveData);
                         database.AddInParameter(dbCommand, UserID, DbType.Int64, userId);
                         database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
                         database.AddInParameter(dbCommand, AuthorizerID, DbType.String, authorizerId);
                         database.AddInParameter(dbCommand, Source, DbType.String, source);
-
+                        dbCommand.CommandTimeout = 300;
                         ds = database.ExecuteDataSet(dbCommand);
-                       
+                        
                         scope.Complete();
 
                     }
@@ -165,12 +171,13 @@ namespace BUSINESS.DAL
         /// <param name="PlayerConfugurationActivityData">The Configuration Activity Data.</param>
         /// <param name="userId">The user identifier.</param>
         /// <returns></returns>
-        public int SaveAndUpdatePlayerArchiveConfiguration(DataTable playerConfugurationActivityData, Int32 userId, int playerArchivingRuleID, int menudId,string playerArchivingRuleName, int inActivityPeriod,int timePeriodID,bool purgeBalance, bool activee)
+        public int SaveAndUpdatePlayerArchiveConfiguration(DataTable playerConfugurationActivityData, Int32 userId, int playerArchivingRuleID, int menudId, string playerArchivingRuleName, int inActivityPeriod, int timePeriodID, bool purgeBalance, bool activee)
         {
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdatePlayerArchiveConfiguration.Start");
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-           SqlDatabase database = new SqlDatabase(db.ConnectionString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
             long save = 0;
             try
             {
@@ -193,7 +200,7 @@ namespace BUSINESS.DAL
 
                         dbCommand.Parameters.Add(parameter);
                         database.AddInParameter(dbCommand, PlayerArchival_Rules, SqlDbType.Structured, playerConfugurationActivityData);
-                        database.AddInParameter(dbCommand, PlayerArchivingRuleName, DbType.String,playerArchivingRuleName);
+                        database.AddInParameter(dbCommand, PlayerArchivingRuleName, DbType.String, playerArchivingRuleName);
                         database.AddInParameter(dbCommand, InActivityPeriod, DbType.Int64, inActivityPeriod);
                         database.AddInParameter(dbCommand, TimePeriodID, DbType.Int64, timePeriodID);
                         database.AddInParameter(dbCommand, PurgeBalance, DbType.Int64, purgeBalance);
@@ -203,7 +210,7 @@ namespace BUSINESS.DAL
                         save = DBUtil.Parse<Int64>(database.ExecuteNonQuery(dbCommand));
                         playerArchivingRuleID = Convert.ToInt32(dbCommand.Parameters[PlayerArchivingRuleID].Value);
                         scope.Complete();
-  
+
                     }
                 }
             }
@@ -220,14 +227,15 @@ namespace BUSINESS.DAL
         /// <param name="PlayerScheduleData">The Schedule Data.</param>
         /// <param name="userId">The user identifier.</param>
         /// <returns></returns>
-        public int SaveAndUpdateSchedule(PlayerArchivingSchedule playerScheduleobj )
+        public int SaveAndUpdateSchedule(PlayerArchivingSchedule playerScheduleobj)
         {
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdateSchedule.Start");
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             int playerArchivingScheduleID = 0;
-           
+
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -238,7 +246,7 @@ namespace BUSINESS.DAL
                         SqlParameter parameter = new SqlParameter(PlayerArchivingScheduleID, SqlDbType.Int, 250)
                         {
                             Direction = ParameterDirection.InputOutput
-                           
+
                         };
                         if (playerScheduleobj.PlayerArchivingScheduleID != 0)
                         {
@@ -250,7 +258,7 @@ namespace BUSINESS.DAL
                         }
 
                         dbCommand.Parameters.Add(parameter);
-                        
+
                         database.AddInParameter(dbCommand, PlayerArchivingRuleID, DbType.Int64, playerScheduleobj.PlayerArchivingRuleID);
                         database.AddInParameter(dbCommand, ScheduleTypeID, DbType.Int64, playerScheduleobj.ScheduleTypeID);
                         database.AddInParameter(dbCommand, ScheduleDate, DbType.DateTime, playerScheduleobj.ScheduleDate);
@@ -258,15 +266,15 @@ namespace BUSINESS.DAL
                         database.AddInParameter(dbCommand, Frequency, DbType.Int64, playerScheduleobj.Frequency);
                         database.AddInParameter(dbCommand, Value, DbType.String, playerScheduleobj.Value);
                         database.AddInParameter(dbCommand, ScheduleMonth, DbType.Int32, playerScheduleobj.ScheduleMonth);
-                        database.AddInParameter(dbCommand, UserID, DbType.Int64, playerScheduleobj.UserID); 
+                        database.AddInParameter(dbCommand, UserID, DbType.Int64, playerScheduleobj.UserID);
                         database.AddInParameter(dbCommand, MenuID, DbType.Int64, playerScheduleobj.MenuID);
 
-                        DBUtil.Parse<Int64>(database.ExecuteNonQuery(dbCommand)); 
-                         playerArchivingScheduleID = Convert.ToInt32(dbCommand.Parameters[PlayerArchivingScheduleID].Value);
+                        DBUtil.Parse<Int64>(database.ExecuteNonQuery(dbCommand));
+                        playerArchivingScheduleID = Convert.ToInt32(dbCommand.Parameters[PlayerArchivingScheduleID].Value);
                         scope.Complete();
                     }
                 }
-                
+
             }
             catch (Exception ex)
             {
@@ -286,9 +294,9 @@ namespace BUSINESS.DAL
             var dt = new DataTable();
             try
             {
-                
+
                 DbCommand dbCommand = _db.GetStoredProcCommand(UspPlayerArchivingSchedulesSel);
-                 _db.AddInParameter(dbCommand, PlayerArchivingRuleID, DbType.Int64, playerArchivingRuleID);
+                _db.AddInParameter(dbCommand, PlayerArchivingRuleID, DbType.Int64, playerArchivingRuleID);
                 dt = _db.ExecuteDataSet(dbCommand).Tables[0];
             }
             catch (Exception ex)

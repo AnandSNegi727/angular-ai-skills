@@ -1,8 +1,8 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Transactions;
 using GiftPointsRedemptionClient.Enum;
-using HA.HALo.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -10,12 +10,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient.Common
 {
     public class APIHelper
     {
-        private const string DbConnectionString = "HALoCoreDB";      
+        private const string DbConnectionString = GlobalConstants.OasisLoyaltyDB;      
         public string ConnectionString { get; } =
             ConfigurationManager.ConnectionStrings[DbConnectionString].ConnectionString;
 

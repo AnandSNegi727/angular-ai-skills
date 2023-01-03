@@ -1,2 +1,0 @@
-﻿<%@ Assembly Name="HALo.SideCar.Service" %>
-<%@ ServiceHost Service="HALo.SideCar.Service.HALoSideCarService"%>

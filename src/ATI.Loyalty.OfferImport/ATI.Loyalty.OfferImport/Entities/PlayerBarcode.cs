@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace OfferUploadUtility.Entities
+namespace ATI.Loyalty.OfferImport.Entities
 {
     public class PlayerBarcode
     {

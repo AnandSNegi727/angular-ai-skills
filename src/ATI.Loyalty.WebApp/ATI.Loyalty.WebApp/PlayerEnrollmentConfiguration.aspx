@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="PlayerEnrollmentConfiguration.aspx.cs" Inherits="HA.HALo.WebApp.PlayerEnrollmentConfiguration" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="PlayerEnrollmentConfiguration.aspx.cs" Inherits="ATI.Loyalty.WebApp.PlayerEnrollmentConfiguration" %>
 
 <%@ Register Src="~/Player Enrollment Configuration/ucIdentification.ascx" TagName="ucIdentification"
     TagPrefix="uc1" %>
@@ -177,54 +177,44 @@
 </asp:Content>
 <asp:Content ID="contentBody" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
-    <div class="row">
-        <div class="col-12 col-md-12 col-sm-12">
-            <div class="card card-outline card-info">
-                <div class="row form-group">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <ul class="card-title nav nav-pills">
-                                    <li class="nav-item">
-                                        <asp:LinkButton ID="btnEnrollmentType" runat="server" CssClass="nav-link" Text="Enrollment Type" OnClick="imgBtn_OnClick" />
-                                    </li>
-                                    <li class="nav-item">
-                                        <asp:LinkButton ID="btnIdentification" runat="server" CssClass="nav-link" Text="Identification" OnClick="imgBtn_OnClick" />
-                                    </li>
-                                    <li class="nav-item">
-                                        <asp:LinkButton ID="btnDuplicate" runat="server" CssClass="nav-link" Text="Duplicate" OnClick="imgBtn_OnClick" />
-                                    </li>
-                                    <li class="nav-item">
-                                        <asp:LinkButton ID="btnOther" runat="server" CssClass="nav-link" Text="Other" OnClick="imgBtn_OnClick" />
-                                    </li>
-                                    <li class="nav-item">
-                                        <asp:LinkButton ID="btnEnrollmentDefaults" runat="server" CssClass="nav-link" Text="Enrollment Defaults" OnClick="imgBtn_OnClick" />
-                                    </li>
-                                </ul>
-                            </div>
+    <div class="card card-outline card-info">
+        <div class="card-header">
+            <ul class="card-title nav nav-pills">
+                <li class="nav-item">
+                    <asp:LinkButton ID="btnEnrollmentType" runat="server" CssClass="nav-link" Text="Enrollment Type" OnClick="imgBtn_OnClick" />
+                </li>
+                <li class="nav-item">
+                    <asp:LinkButton ID="btnIdentification" runat="server" CssClass="nav-link" Text="Identification" OnClick="imgBtn_OnClick" />
+                </li>
+                <li class="nav-item">
+                    <asp:LinkButton ID="btnDuplicate" runat="server" CssClass="nav-link" Text="Duplicate" OnClick="imgBtn_OnClick" />
+                </li>
+                <li class="nav-item">
+                    <asp:LinkButton ID="btnOther" runat="server" CssClass="nav-link" Text="Other" OnClick="imgBtn_OnClick" />
+                </li>
+                <li class="nav-item">
+                    <asp:LinkButton ID="btnEnrollmentDefaults" runat="server" CssClass="nav-link" Text="Enrollment Defaults" OnClick="imgBtn_OnClick" />
+                </li>
+            </ul>
+        </div>
 
-                            <div class="card-body">
-                                <div class="row form-group">
-                                    <div class="col-12 col-md-12">
-                                        <div id="divIdentificationControl" runat="server" visible="false">
-                                            <uc1:ucIdentification ID="ucIdentification" runat="server" />
-                                        </div>
-                                        <div id="divEnrollmentTypeControl" runat="server" visible="false">
-                                            <uc1:ucEnrollmentType ID="ucEnrollmentType" runat="server" />
-                                        </div>
-                                        <div id="divDuplicate" runat="server" visible="false">
-                                            <uc1:ucDuplicate ID="ucDuplicate" runat="server" />
-                                        </div>
-                                        <div id="divOther" runat="server" visible="false">
-                                            <uc1:ucOther ID="ucOther" runat="server" />
-                                        </div>
-                                        <div id="divEnrollmentDefaults" runat="server" visible="false">
-                                            <uc1:ucEnrollmentDefaults ID="ucEnrollmentDefaults" runat="server" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+        <div class="card-body">
+            <div class="row form-group">
+                <div class="col-12 col-md-12">
+                    <div id="divIdentificationControl" runat="server" visible="false">
+                        <uc1:ucIdentification ID="ucIdentification" runat="server" />
+                    </div>
+                    <div id="divEnrollmentTypeControl" runat="server" visible="false">
+                        <uc1:ucEnrollmentType ID="ucEnrollmentType" runat="server" />
+                    </div>
+                    <div id="divDuplicate" runat="server" visible="false">
+                        <uc1:ucDuplicate ID="ucDuplicate" runat="server" />
+                    </div>
+                    <div id="divOther" runat="server" visible="false">
+                        <uc1:ucOther ID="ucOther" runat="server" />
+                    </div>
+                    <div id="divEnrollmentDefaults" runat="server" visible="false">
+                        <uc1:ucEnrollmentDefaults ID="ucEnrollmentDefaults" runat="server" />
                     </div>
                 </div>
             </div>

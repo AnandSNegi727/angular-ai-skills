@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BrowseFile.aspx.cs" Inherits="HA.HALo.WebApp.BrowseFile" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BrowseFile.aspx.cs" Inherits="ATI.Loyalty.WebApp.BrowseFile" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
@@ -28,6 +28,10 @@
         //Hide Progress Bar
         function dvBrowseProgressHide() {
             document.getElementById('dvBrowseProgress').style.display = "none";
+        }
+        function HidePopUp() {
+            parent.hideModalPopup('lgCommonModalPopup1');
+
         }
 
     </script>

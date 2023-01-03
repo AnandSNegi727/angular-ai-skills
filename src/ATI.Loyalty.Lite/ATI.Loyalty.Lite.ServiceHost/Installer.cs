@@ -7,10 +7,10 @@ using System.Linq;
 using System.Configuration;
 using System.DirectoryServices;
 using System.Web.Configuration;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 
 
-namespace HALo.SideCar.ServiceHost
+namespace ATI.Loyalty.Lite.ServiceHost
 {
     [RunInstaller(true)]
     public partial class Installer : System.Configuration.Install.Installer

@@ -6,10 +6,10 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Transactions;
 using Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -47,7 +47,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public PrizeRedemptionDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion
@@ -304,7 +305,7 @@ namespace BUSINESS.DAL
                         dr["Country"] = redemptionDetail.Country;
                         dr["PhoneNumber"] = redemptionDetail.PhoneNumber;
                         dr["Email"] = redemptionDetail.Email;
-                        dr["IsChargable"] = redemptionDetail.IsChargable;
+                        dr["IsChargable"] = redemptionDetail.RedemptionAmount > 0 ? redemptionDetail.IsChargable : false;                        
                         dr["IsDropshipable"] = redemptionDetail.IsDropshipable;
                         dt.Rows.Add(dr);
                     }

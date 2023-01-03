@@ -1,3 +1,8 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,13 +10,8 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
-
-namespace HALo.SideCar.Client.UserControls
+using System.Windows.Media;
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerIdentification.xaml
@@ -22,7 +22,8 @@ namespace HALo.SideCar.Client.UserControls
         private long hdnPlayerIdentificationPrimaryID = 0;
         private Dictionary<long, long> IdentificationList = new Dictionary<long, long>();
         private bool IsCreditOrLimited = false;
-
+        private const string USA = "USA";
+        private const string CAN = "CAN";
         /// <summary>
         /// Is this id primary
         /// </summary>
@@ -45,32 +46,58 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        /// <summary>
+        /// Handles the OnLoaded event of the UserControl_Loaded control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    SetRequiredLabelVisibility(Visibility.Collapsed);
+                }
+            }
+            catch (Exception)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlPlayerAddress UctlPlayerAddress_OnLoaded");
+            }
+        }
+
+        private void SetRequiredLabelVisibility(Visibility visibility)
+        {
+            lblTypeRequired.Visibility = visibility;
+            lblIDRequired.Visibility = visibility;
+            lblDOBRequired.Visibility = visibility;
+            lblExpiryRequired.Visibility = visibility;
+            lblCountryRequired.Visibility = visibility;
+            lblStateRequired.Visibility = visibility;
+            lblNationalityRequired.Visibility = visibility;
+            lblGenderRequired.Visibility = visibility;
+        }
+
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if (objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
+            {
+                IsCreditOrLimited = true;
+            }
+
             BindIdentificationType(ClientManager.PropertyID);
             BindCountry(ClientManager.PropertyID, null);
             BindGender();
             GetNationalityList();
-            SetDefaultIntificationType();
-            if (ClientManager.EnrollmentMode == "edit")
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
             {
-                PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
-                if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
+                SetDefaultIntificationType();
+            }
+            if (ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    IsCreditOrLimited = true;
-                }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
-                {
-                    if (objEnrollmentInfo.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (objEnrollmentInfo.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
                     stkpnl.IsEnabled = false;
                     txtIDNumber.IsEnabled = false;
                     txtDOBDate.IsEnabled = false;
@@ -82,7 +109,6 @@ namespace HALo.SideCar.Client.UserControls
                     txtIDNumber.IsEnabled = true;
                     txtDOBDate.IsEnabled = true;
                     GenderComboBox.IsEnabled = true;
-                    lblHeaderMessage.Visibility = Visibility.Collapsed;
                 }
             }
         }
@@ -132,7 +158,7 @@ namespace HALo.SideCar.Client.UserControls
                     lst.Insert(0, new CountryCode { CountryName = "-- Select One --" });
                     CountryComboBox.ItemsSource = lst;
                     CountryComboBox.DisplayMemberPath = "CountryName";
-                    CountryComboBox.SelectedValuePath = "CountryCodeID";                    
+                    CountryComboBox.SelectedValuePath = "CountryCodeID";
                     CountryComboBox.SelectedIndex = 0;
                 }
             }
@@ -270,8 +296,10 @@ namespace HALo.SideCar.Client.UserControls
                 bool IDNumberIsRequired = criteria.IDNumberRequired;
                 bool DOBIsRequired = criteria.DOBRequired;
                 bool ExpiredateIsRequired = criteria.ExpirationDateRequired;
+                var selectedCountry = (CountryCode)CountryComboBox.SelectedItem;
                 bool CountryIsRequired = criteria.CountryRequired;
-                bool StateIsRequired = criteria.StateRequired;
+                
+                bool StateIsRequired = criteria.StateRequired || (selectedCountry != null && selectedCountry.CountryCodeName == USA) || (selectedCountry != null && selectedCountry.CountryCodeName == CAN);
                 bool NationalityIsRequired = criteria.NationalityRequired;
                 bool GenderIsRequired = criteria.GenderRequired;
                 bool IdentificationType = App.EnrollmentTypeCriteriaList.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Identification").IsRequired;
@@ -321,10 +349,9 @@ namespace HALo.SideCar.Client.UserControls
                 else
                     sb.Append(string.Format("{0}", string.Empty));
 
-                if (ExpiredateIsRequired)
-                    if (!FormValidator.IsValidDateTime(txtExpiryDate.Text, lbl, "Identification Expire Date"))
-                        if (Convert.ToDateTime(txtExpiryDate.Text) < DateTime.Today)
-                            sb.Append(string.Format("{0}", ",ID Expired"));
+                if (!FormValidator.IsValidDateTime(txtExpiryDate.Text, lbl, "Identification Expire Date"))
+                    if (Convert.ToDateTime(txtExpiryDate.Text) < DateTime.Today)
+                        sb.Append(string.Format("{0}", ",ID Expired"));
 
                 sb.Append(string.Format("{0}",
                     ExpiredateIsRequired == true
@@ -387,7 +414,7 @@ namespace HALo.SideCar.Client.UserControls
                 IdentificationCriteria criteria = App.IdentificationCriteria;
                 bool ExpiredateIsRequired = criteria.ExpirationDateRequired;
 
-                if(!criteria.ExpirationDateVisible)
+                if (!criteria.ExpirationDateVisible)
                 {
                     if (!string.IsNullOrEmpty(txtExpiryDate.Text) && Convert.ToDateTime(txtExpiryDate.Text) < DateTime.Today)
                         sb.Append(string.Format("{0}", ",ID Expired"));
@@ -667,7 +694,7 @@ namespace HALo.SideCar.Client.UserControls
                     GetIdentificationRequiredField(IdentificationTypeMasterID);
                     RequiredLabelAndIsOptInPerferredVisiblity();
                 }
-                txtIDNumber.Text = Originalvalue;
+                txtIDNumber.Text = !string.IsNullOrEmpty(Originalvalue) ? Originalvalue.Trim().ToUpper() : Originalvalue;
                 if (objIdentification.BirthDay != DateTime.MinValue)
                     txtDOBDate.Text = Convert.ToString(objIdentification.BirthDay);
 
@@ -733,7 +760,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
                     string encryptionKey = ClientManager.EncryptionKey;
-                    string hexvalue = EncryptionUtil.Encrypt(txtIDNumber.Text, encryptionKey);
+                    string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text, encryptionKey);
 
                     PlayerIdentification playerIdentification = new PlayerIdentification();
 
@@ -799,6 +826,8 @@ namespace HALo.SideCar.Client.UserControls
 
         private void CountryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            var selectedCountry = (CountryCode)CountryComboBox.SelectedItem;
+            
             List<StateCodeList> lst = new List<StateCodeList>();
             lst = clientManager.GetStateCodeList(Convert.ToInt64(CountryComboBox.SelectedValue));
             if (lst.Count > 0)
@@ -809,7 +838,7 @@ namespace HALo.SideCar.Client.UserControls
                 ComboState.SelectedValuePath = "StateCodeId";
                 ComboState.SelectedIndex = 0;
                 IdentificationCriteria criteria = App.IdentificationCriteria;
-                bool StateIsRequired = criteria.StateRequired;
+                bool StateIsRequired = criteria.StateRequired || (selectedCountry != null && selectedCountry.CountryCodeName == USA) || (selectedCountry != null && selectedCountry.CountryCodeName == CAN);
                 if (StateIsRequired)
                 {
                     lblStateRequired.Visibility = Visibility.Visible;
@@ -837,6 +866,10 @@ namespace HALo.SideCar.Client.UserControls
             ResetControlsToGray();
             lblExpiryRequired.Content = "Required";
             lblDOBRequired.Content = "Required";
+            if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
+            {
+                txtIDNumber_LostFocus(null, null);
+            }
         }
 
         public void GetIdentificationRequiredField(long SelectedValues)
@@ -1019,6 +1052,54 @@ namespace HALo.SideCar.Client.UserControls
                     else
                         lblExpiryRequired.Visibility = Visibility.Collapsed;
                 }
+            }
+        }
+
+        public PlayerIdentification GetIdentification()
+        {
+            PlayerIdentification identification = new PlayerIdentification();
+
+            if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
+            {
+                identification.IdentificationTypeId = Convert.ToInt32(TypeComboBox.SelectedValue); ;
+                identification.IDNumber = !string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text;
+            }
+
+            return identification;
+        }
+
+        public static FrameworkElement GetDescendantFromName(DependencyObject parent, string name)
+        {
+            int count = VisualTreeHelper.GetChildrenCount(parent);
+
+            if (count < 1)
+                return null;
+
+            FrameworkElement fe;
+
+            for (int i = 0; i < count; i++)
+            {
+                fe = VisualTreeHelper.GetChild(parent, i) as FrameworkElement;
+                if (fe != null)
+                {
+                    if (fe.Name == name)
+                        return fe;
+
+                    fe = GetDescendantFromName(fe, name);
+                    if (fe != null)
+                        return fe;
+                }
+            }
+
+            return null;
+        }
+
+        private void txtIDNumber_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
+            {
+                var home1 = (uctlEnrollPlayer)GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
+                home1.txtBox_LostFocus(null, null);
             }
         }
     }

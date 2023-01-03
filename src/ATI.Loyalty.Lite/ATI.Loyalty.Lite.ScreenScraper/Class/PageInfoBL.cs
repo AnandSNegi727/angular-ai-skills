@@ -9,9 +9,9 @@ using HALo.PersonalCommunications;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using System.Data;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 
-namespace HALo.ScreenScraper
+namespace ATI.Loyalty.Lite.ScreenScraper
 {
     public class ScreenScraperBL
     {
@@ -123,7 +123,8 @@ namespace HALo.ScreenScraper
             List<PageInfo> Pages = new List<PageInfo>();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create("WinOasisConnection");
                 DbCommand dbCommand = db.GetStoredProcCommand(storedProcedure);
 
 

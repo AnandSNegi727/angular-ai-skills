@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Transactions" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Transactions" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:complexType name="ArrayOfBucketBalanceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketBalanceInfo" nillable="true" type="tns:BucketBalanceInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketBalanceInfo" nillable="true" type="tns:ArrayOfBucketBalanceInfo" />
+  <xs:complexType name="BucketBalanceInfo">
+    <xs:sequence>
+      <xs:element name="_x003C_Balance_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_BucketId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_BucketName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsFrozen_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_PlayerId_x003E_k__BackingField" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketBalanceInfo" nillable="true" type="tns:BucketBalanceInfo" />
+  <xs:complexType name="ArrayOfBucketViewPropertyBucketBalance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketViewPropertyBucketBalance" nillable="true" type="tns:BucketViewPropertyBucketBalance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketViewPropertyBucketBalance" nillable="true" type="tns:ArrayOfBucketViewPropertyBucketBalance" />
+  <xs:complexType name="BucketViewPropertyBucketBalance">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketViewId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_PropertiesBucketBalanceInfoList_x003E_k__BackingField" nillable="true" type="tns:ArrayOfPropertiesBucketBalanceInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketViewPropertyBucketBalance" nillable="true" type="tns:BucketViewPropertyBucketBalance" />
+  <xs:complexType name="ArrayOfPropertiesBucketBalanceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PropertiesBucketBalanceInfo" nillable="true" type="tns:PropertiesBucketBalanceInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPropertiesBucketBalanceInfo" nillable="true" type="tns:ArrayOfPropertiesBucketBalanceInfo" />
+  <xs:complexType name="PropertiesBucketBalanceInfo">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketBalanceInfoList_x003E_k__BackingField" nillable="true" type="tns:ArrayOfBucketBalanceInfo" />
+      <xs:element name="_x003C_PropertyId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_TotalBalance_x003E_k__BackingField" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PropertiesBucketBalanceInfo" nillable="true" type="tns:PropertiesBucketBalanceInfo" />
+  <xs:complexType name="ArrayOfPlayerFrozenBucket">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerFrozenBucket" nillable="true" type="tns:PlayerFrozenBucket" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerFrozenBucket" nillable="true" type="tns:ArrayOfPlayerFrozenBucket" />
+  <xs:complexType name="PlayerFrozenBucket">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BucketViewID" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="FrozenDTO" type="q1:DateTimeOffset" />
+      <xs:element minOccurs="0" name="FrozenPropertyID" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerFrozenBucket" nillable="true" type="tns:PlayerFrozenBucket" />
+</xs:schema>

@@ -1,8 +1,8 @@
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -26,7 +26,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllUC_X_Tiers()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Tier_GetAllByFilter");
 
             try
@@ -45,7 +46,8 @@ namespace BUSINESS.DAL
         public DataSet GetTierConfigSliceDetails()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Tier_Get");
 
             try
@@ -64,7 +66,8 @@ namespace BUSINESS.DAL
         public DataSet GetTierConfigSliceOffDetails()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("SP");
             try
             {
@@ -86,7 +89,8 @@ namespace BUSINESS.DAL
         public int UpdateConfig(long tierID, string tierName, decimal TierThreshold, bool autoPromote, bool autoDemote, bool InvitationOnly, bool Visible, int SortOrder, bool activeFlag, string user, string ATITierID, string BallyTierID, string BallyTierID2, bool DiaplayExpiration, bool PrintExpirationDate)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Tier_Update");
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, tierID);
             db.AddInParameter(dbCommand, "@TierName", DbType.String, tierName);
@@ -127,7 +131,8 @@ namespace BUSINESS.DAL
         public int DeleteTierConfig(long tierID)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Tier_Delete");
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, tierID);
             try
@@ -146,7 +151,8 @@ namespace BUSINESS.DAL
         #region INSERT TIER CONFIG DETAIL
         public void insertTierConfig(long tierID, string tierName, decimal TierThreshold, bool autoPromote, bool autoDemote, bool InvitationOnly, bool Visible, int SortOrder, bool activeFlag, string user, string ATITierID, string BallyTierID, string BallyTierID2, bool DiaplayExpiration, bool PrintExpirationDate)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Tier_Insert");
             if (string.IsNullOrEmpty(tierName) == false)
             {
@@ -200,7 +206,8 @@ namespace BUSINESS.DAL
         public bool SaveTierBonusData(int? tierBonusId, long? tierId, decimal? bonus, string userName, int? expirationDays = null, char action = 'I', int? bucketViewId = null)
         {
             bool success = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_X_TIERBONUS_MRG);
 
             db.AddInParameter(dbCommand, "@TierBonusId", DbType.Int32, tierBonusId);
@@ -224,7 +231,8 @@ namespace BUSINESS.DAL
         public DataSet GetTierBonuses(long tierID)
         {
             DataSet tierBonusList = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_X_TIERBONUS_GET);
             db.AddInParameter(dbCommand, "@TierId", DbType.Int64, tierID);
             try

@@ -1,8 +1,8 @@
-﻿using HA.Common.Utilities;
-using HALo.BulkUpdateUtility.DAL;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 using System;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class CompImporter : BaseUploader
     {

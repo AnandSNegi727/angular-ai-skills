@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="OfferUploadUtility.Controls.uctlLoginPanel"
+﻿<UserControl x:Class="ATI.Loyalty.OfferImport.Controls.uctlLoginPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:lang="clr-namespace:Resources;assembly=ATI.Loyalty.OfferImport.Resources"
+             xmlns:lang="clr-namespace:ATI.Loyalty.OfferImport.Resources;assembly=ATI.Loyalty.OfferImport.Resources"
              mc:Ignorable="d"  Width="400" Height="700"
              d:DesignHeight="700" d:DesignWidth="400">
     <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2">
@@ -14,7 +14,7 @@
                     <RowDefinition Height="auto"></RowDefinition>
                 </Grid.RowDefinitions>
                 <StackPanel Grid.Row="0" VerticalAlignment="Center" >
-                    <Image Name="imglogo"  Source="/OfferUploadUtility;component/Images/HALo_Header.png" Height="250" Width="300" />
+                    <Image Name="imglogo"  Source="/ATI.Loyalty.OfferImport;component/Images/Loyalty_Header.png" Height="250" Width="300" />
                 </StackPanel>
                 <Grid Grid.Row="1" Width="300" VerticalAlignment="Top">
                     <Grid.RowDefinitions>
@@ -54,10 +54,10 @@
                                         <Image>
                                             <Image.Style>
                                                 <Style>
-                                                    <Setter Property="Image.Source" Value="/OfferUploadUtility;component/Images/arrowdown-light.png" />
+                                                    <Setter Property="Image.Source" Value="/ATI.Loyalty.OfferImport;component/Images/arrowdown-light.png" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" Value="True">
-                                                            <Setter Property="Image.Source" Value="/OfferUploadUtility;component/Images/arrowdown-gray.png"/>
+                                                            <Setter Property="Image.Source" Value="/ATI.Loyalty.OfferImport;component/Images/arrowdown-gray.png"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -76,7 +76,7 @@
                                         <RowDefinition Height="10"></RowDefinition>
                                         <RowDefinition></RowDefinition>
                                     </Grid.RowDefinitions>
-                                    <Image HorizontalAlignment="Right" Grid.Row="0" Source="/OfferUploadUtility;component/Images/topnotch-ddmenu.png" 
+                                    <Image HorizontalAlignment="Right" Grid.Row="0" Source="/ATI.Loyalty.OfferImport;component/Images/topnotch-ddmenu.png" 
                                        Width="20" Height="10" VerticalAlignment="Center"></Image>
 
                                     <Border Grid.Row="1" BorderThickness="1" BorderBrush="#282828" CornerRadius="5" Background="#282828">
@@ -129,10 +129,10 @@
                                             <Image>
                                                 <Image.Style>
                                                     <Style>
-                                                        <Setter Property="Image.Source" Value="/OfferUploadUtility;component/Images/checked-light_big.png" />
+                                                        <Setter Property="Image.Source" Value="/ATI.Loyalty.OfferImport;component/Images/checked-light_big.png" />
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" Value="True">
-                                                                <Setter Property="Image.Source" Value="/OfferUploadUtility;component/Images/checked-green.png"/>
+                                                                <Setter Property="Image.Source" Value="/ATI.Loyalty.OfferImport;component/Images/checked-green.png"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>

@@ -1,21 +1,20 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
+using Infragistics.Controls.Grids;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Entity;
-using Infragistics.Controls.Grids;
-using ATI.Loyalty.Common.Shared;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerAddActiveOffer.xaml
@@ -25,6 +24,11 @@ namespace HALo.SideCar.Client.UserControls
         ClientManager clientmanger = new ClientManager();
         decimal? offerAmount = 0;
         List<Offer> playerAssignedOffers = null;
+        private const string VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION = "SC_VIEWASSIGNPLAYERPRIVATEOFFER";
+        private const string ISPRIVATECOLUMNHEADERTEXT = "Private";
+        private const string PRIVATEOFFERCMBOXALL = "Select All";
+        private const string PRIVATEOFFERCMBOXYES = "Yes";
+        private const string PRIVATEOFFERCMBOXNO = "No";
         public uctAllOffers()
         {
             InitializeComponent();
@@ -33,8 +37,9 @@ namespace HALo.SideCar.Client.UserControls
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             try
-            {
-                ManageDisplayAddActiveOfferButton();
+            {                
+                if (IsViewAssignPrivateOfferPermissionExist())
+                    BindPrivateComboBox();
                 DialogTitleLabel.Text = string.Format("{0}                     {1}", ClientManager.AccountDetails.PlayerName, ClientManager.AccountDetails.UniversalId);
                 BindUnAssignedOffers();
                 ClientManager.logEvent(LogLevel.INFO, "uctAllOffers.xaml loaded.");
@@ -56,6 +61,7 @@ namespace HALo.SideCar.Client.UserControls
                 ConfirmBox.CancelButton.Foreground = Brushes.White;
                 ConfirmBox.CancelButton.Width = 50;
                 ConfirmBox.CancelButton.Background = Brushes.Black;
+                TogglePrivateOfferByPermission();
             }
             catch (Exception ex)
             {
@@ -63,16 +69,65 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        private void ManageDisplayAddActiveOfferButton()
+        private void BindPrivateComboBox()
         {
-            lbAddPlayerToOffer.Visibility = Visibility.Visible;
-            var addOfferToPlayerPermission = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOOFFER");
-            if (addOfferToPlayerPermission == null) { lbAddPlayerToOffer.Visibility = Visibility.Collapsed; }
-        }
+            PrivateCmbBox.Items.Add(PRIVATEOFFERCMBOXALL);
+            PrivateCmbBox.Items.Add(PRIVATEOFFERCMBOXYES);
+            PrivateCmbBox.Items.Add(PRIVATEOFFERCMBOXNO);
+        }        
 
-        private void BindUnAssignedOffers()
+        private void BindUnAssignedOffers(int skip = 0, int top = 1000, bool isPageChanged = false)
         {
-            playerAssignedOffers = clientmanger.GetAllActiveOffersNotAssociatedToPlayer(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID);
+            bool? isPrivate = IsPrivateOffer();
+            var vm = (MultiSelectSearchFiltersVM)this.DataContext;
+
+            List<long> selectedPropIds = vm.PropertyViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
+            List<long> allProperty = vm.PropertyViewModel.DropDownItems.Where(x => !x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
+
+            string propId = selectedPropIds.Count > 0 ? string.Join(",", selectedPropIds) : string.Join(",", allProperty);
+
+            if (!string.IsNullOrEmpty(txtFromDate.Text) && !string.IsNullOrEmpty(txtToDate.Text))
+            {
+                DateTime startDate = Convert.ToDateTime(txtFromDate.Text);
+                DateTime endDate = Convert.ToDateTime(txtToDate.Text);
+                if (startDate > endDate)
+                {
+                    allOffersXamGrid.ItemsSource = null;
+                    NoOffers.Content = "No active Offer exist";
+                    ClientManager.Message = GlobalConstants.INVALID_DATE_RANGE;
+                    ClientManager.Title = "Validation";
+                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                    Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
+                    return;
+                }
+            }
+
+            if (isPageChanged && ClientManager.allOffer.Count > 0 && top <= ClientManager.allOffer.Count)
+            {
+                playerAssignedOffers = ClientManager.allOffer;
+            }
+            else
+            {
+                skip = isPageChanged ? ClientManager.allOffer.Count : skip;
+                top = isPageChanged && top > ClientManager.allOffer.Count ? top - ClientManager.allOffer.Count : top;
+
+                playerAssignedOffers = clientmanger.GetAllActiveOffersNotAssociatedToPlayer(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, skip: skip, top: top, propertyIds: propId, offerName: txtOfferName.Text, fromDate: txtFromDate.SelectedDate, 
+                    toDate: txtToDate.SelectedDate, isPrivate: !IsViewAssignPrivateOfferPermissionExist() ? false : isPrivate);
+
+                if (isPageChanged && playerAssignedOffers != null && playerAssignedOffers.Any())
+                {
+                    ClientManager.allOffer.AddRange(playerAssignedOffers.Where(x => ClientManager.allOffer.FirstOrDefault(y => y.OfferMasterId == x.OfferMasterId) == null).ToList());
+                }
+                else if (playerAssignedOffers != null && playerAssignedOffers.Any())
+                {
+                    ClientManager.allOffer = new List<Offer>(playerAssignedOffers);
+                }
+                else if (!isPageChanged && (playerAssignedOffers == null || !playerAssignedOffers.Any()))
+                {
+                    ClientManager.allOffer = new List<Offer>();
+                }
+                playerAssignedOffers = ClientManager.allOffer;
+            }
             if (playerAssignedOffers.IsNullOrEmpty())
             {
                 lbViewOfferDetails.IsEnabled = false;
@@ -84,6 +139,7 @@ namespace HALo.SideCar.Client.UserControls
             }
             else
             {
+                allOffersXamGrid.ItemsSource = null;
                 allOffersXamGrid.ItemsSource = playerAssignedOffers;
                 allOffersXamGrid.Visibility = Visibility.Visible;
                 NoOffers.Content = "";
@@ -281,16 +337,27 @@ namespace HALo.SideCar.Client.UserControls
 
         private void allOffersXamGrid_CellClicked(object sender, CellClickedEventArgs e)
         {
+            Offer selectedOffer = (Offer)this.allOffersXamGrid.ActiveItem;
+            ADGroupFunctions function = null;
             if (e.Cell.Column.HeaderText.Equals("Restricted"))
-            {
-                Offer selectedOffer = (Offer)this.allOffersXamGrid.ActiveItem;
+            {                
                 if (selectedOffer.Restricted.Equals("R"))
                 {
                     ClientManager.CurrentSelectedOfferMasterId = selectedOffer.OfferMasterId;
                     ClientManager.CurrentSelectedPlayerOfferId = selectedOffer.PlayerOfferID;
                     this.OfferRestrictions.Visibility = Visibility.Visible;
-                }
+                }  
             }
+
+            if (selectedOffer.PrivateOffer.Equals(GlobalConstants.No))            
+                 function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOOFFER");
+            else if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes))            
+                 function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION);                
+            
+            if (function != null)
+                lbAddPlayerToOffer.Visibility = Visibility.Visible;
+            else
+                lbAddPlayerToOffer.Visibility = Visibility.Collapsed;
         }
 
         private void OfferRestrictions_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -304,45 +371,59 @@ namespace HALo.SideCar.Client.UserControls
         }
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-            var vm = (MultiSelectSearchFiltersVM)this.DataContext;
+            BindUnAssignedOffers();
+        }
+        private void allOffersXamGrid_PageIndexChanged(object sender, PageChangedEventArgs e)
+        {
+            int pageCount = 10;
+            int pageSize = allOffersXamGrid.PagerSettings.PageSize;
+            int pageIndex = allOffersXamGrid.PagerSettings.CurrentPageIndex;
+            int topRecords;
 
-            List<long> selectedPropIds = vm.PropertyViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
-            List<long> allProperty = vm.PropertyViewModel.DropDownItems.Where(x => !x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
-
-            string propId = selectedPropIds.Count > 0 ? string.Join(",", selectedPropIds) : string.Join(",", allProperty);            
-
-            if (!string.IsNullOrEmpty(txtFromDate.Text) && !string.IsNullOrEmpty(txtToDate.Text))
+            if (pageIndex % pageCount == 0)
             {
-                DateTime startDate = Convert.ToDateTime(txtFromDate.Text);
-                DateTime endDate = Convert.ToDateTime(txtToDate.Text);
-                if (startDate > endDate)
-                {
-                    allOffersXamGrid.ItemsSource = null;                   
-                    NoOffers.Content = "No active Offer exist";
-                    ClientManager.Message = GlobalConstants.INVALID_DATE_RANGE;
-                    ClientManager.Title = "Validation";
-                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                    Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
-                    return;
-                    
-                }
+                topRecords = pageIndex * pageSize + 1;
             }
-
-            playerAssignedOffers = clientmanger.GetAllActiveOffersNotAssociatedToPlayer(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, txtOfferName.Text, txtFromDate.SelectedDate, txtToDate.SelectedDate);
-            if (playerAssignedOffers.IsNullOrEmpty())
+            else if ((pageIndex - pageIndex % pageCount) <= 0)
             {
-                lbViewOfferDetails.IsEnabled = false;
-                lbAddPlayerToOffer.IsEnabled = false;
-                allOffersXamGrid.ItemsSource = playerAssignedOffers;                
-                NoOffers.Content = "No active offer exist";// ClientManager.Message;
+                topRecords = pageCount * pageSize + 1;
             }
             else
             {
-                allOffersXamGrid.ItemsSource = playerAssignedOffers;
-                allOffersXamGrid.Visibility = Visibility.Visible;
-                NoOffers.Content = "";
+                topRecords = ((pageIndex - pageIndex % pageCount) + pageCount) * pageSize + 1;
+            }
+
+            BindUnAssignedOffers(0, topRecords, true);
+        }
+
+        private bool? IsPrivateOffer()
+        {
+            bool? isPrivate = null;
+            if (!IsViewAssignPrivateOfferPermissionExist())
+                return isPrivate;
+            string privateCombobox = PrivateCmbBox.SelectedValue.ToString();
+            isPrivate = privateCombobox == PRIVATEOFFERCMBOXALL ? isPrivate : privateCombobox == PRIVATEOFFERCMBOXYES ? true : false;
+            return isPrivate;
+        }
+
+        private void TogglePrivateOfferByPermission()
+        {
+            string message = SECONDARY_AUTHORIZATION_MESSAGE;
+            PrivateCmbBox.Visibility = DialogLabelPrivateOffer.Visibility = Visibility.Visible; Search.Margin = new Thickness(790, 0, 0, 0);
+            if (!IsViewAssignPrivateOfferPermissionExist())
+            {
+                PrivateCmbBox.Visibility = DialogLabelPrivateOffer.Visibility = Visibility.Collapsed;
+                Search.Margin = new Thickness(675, 0, 0, 0);
+                if (allOffersXamGrid.Rows.Count > 0)
+                    allOffersXamGrid.Columns.Where(x => x.HeaderText == ISPRIVATECOLUMNHEADERTEXT).FirstOrDefault().Visibility = Visibility.Collapsed;
             }
         }
-       
+
+        private bool IsViewAssignPrivateOfferPermissionExist()
+        {
+            return ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION) != null;
+        }
+
+
     }
 }

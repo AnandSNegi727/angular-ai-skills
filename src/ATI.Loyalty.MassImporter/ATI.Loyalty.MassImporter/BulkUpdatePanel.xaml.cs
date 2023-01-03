@@ -1,4 +1,4 @@
-﻿/*=================================================================================    
+/*=================================================================================    
 * Author        : Unknown 
 * Created On    : Unknown   
 * Description   : Database Operation for Bulk Uploading
@@ -14,26 +14,26 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Ati.Buckets.Models.Messages.Request;
-using Ati.BulkUpdateUtility.HALoProcessor;
+using Ati.BulkUpdateUtility.ATILoyaltyProcessor;
 using Ati.BulkUpdateUtility.Uploader;
-using HA.HALo.Common.Shared;
-using HALo.BulkUpdateUtility.API_Helper;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Entities;
-using HALo.BulkUpdateUtility.HALoProcessor;
-using HALo.BulkUpdateUtility.Interfaces;
-using HALo.BulkUpdateUtility.Rollback;
-using HALo.BulkUpdateUtility.Uploader;
-using Resources;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.BulkUpdateUtility.API_Helper;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Entities;
+using ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.Rollback;
+using ATI.Loyalty.BulkUpdateUtility.Uploader;
+using ATI.Loyalty.MassImporter.Resources;
 
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     /// <summary>
     /// Interaction logic for BulkUpdatePanel.xaml
     /// </summary>
     public partial class BulkUpdatePanel : UserControl
     {
-        const string beginBulkUpdateImageInactivePath = "/BulkUpdateUtility;component/Images/buttonBeginBulkUpdateInactive.png";
+        const string beginBulkUpdateImageInactivePath = "/ATI.Loyalty.MassImporter;component/Images/buttonBeginBulkUpdateInactive.png";
         const string XLSXEXTENSION = ".xlsx";
         const string SampleFileName = "SampleFiles";
 
@@ -49,7 +49,7 @@ namespace HALo.BulkUpdateUtility
         public void WillShow()
         {
             UploadRegion.Visibility = Visibility.Hidden;
-            UpdateHALoRegion.Visibility = Visibility.Hidden;
+            UpdateATILoyaltyRegion.Visibility = Visibility.Hidden;
             CMSTransmittedProgressBar.Visibility = Visibility.Hidden;
             CMSTransmittedProgressLabel.Visibility = Visibility.Hidden;
             CMSErrorProgressBar.Visibility = Visibility.Hidden;
@@ -201,14 +201,14 @@ namespace HALo.BulkUpdateUtility
         {
             UploadProgressBar.Value = 0;
             UploadProgressLabel.Content = string.Empty;
-            HALoUpdateProgressBar.Value = 0;
-            HALoUpdateProgressLabel.Content = string.Empty;
-            HALoOpenProgressBar.Value = 0;
-            HALoOpenProgressLabel.Content = string.Empty;
-            HALoProcessedProgressBar.Value = 0;
-            HALoProcessedProgressLabel.Content = string.Empty;
-            HALoErrorProgressBar.Value = 0;
-            HALoErrorProgressLabel.Content = string.Empty;
+            ATILoyaltyUpdateProgressBar.Value = 0;
+            ATILoyaltyUpdateProgressLabel.Content = string.Empty;
+            ATILoyaltyOpenProgressBar.Value = 0;
+            ATILoyaltyOpenProgressLabel.Content = string.Empty;
+            ATILoyaltyProcessedProgressBar.Value = 0;
+            ATILoyaltyProcessedProgressLabel.Content = string.Empty;
+            ATILoyaltyErrorProgressBar.Value = 0;
+            ATILoyaltyErrorProgressLabel.Content = string.Empty;
             BtnReprocess.Visibility = System.Windows.Visibility.Hidden;
             BtnRetransmit.Visibility = System.Windows.Visibility.Hidden;
             CMSTransmittedProgressBar.Value = 0;
@@ -216,7 +216,7 @@ namespace HALo.BulkUpdateUtility
             CMSErrorProgressBar.Value = 0;
             CMSErrorProgressLabel.Content = string.Empty;
             UploadRegion.Visibility = System.Windows.Visibility.Collapsed;
-            UpdateHALoRegion.Visibility = Visibility.Collapsed;
+            UpdateATILoyaltyRegion.Visibility = Visibility.Collapsed;
 
             Mouse.OverrideCursor = null;
             BeginBulkUpdateButtonInactive.Visibility = Visibility.Collapsed;
@@ -234,13 +234,13 @@ namespace HALo.BulkUpdateUtility
                 _uploader = null;
             }
 
-            if (_haloProcessor != null)
+            if (_atiLoyaltyProcessor != null)
             {
-                _haloProcessor.ProgressUpdate -= HALoProcessProgressUpdate;
-                _haloProcessor.RecordUpdate -= HALoRecordUpdate;
-                _haloProcessor.ProcessError -= HALoProcessError;
-                _haloProcessor.ProcessComplete -= HALoProcessComplete;
-                _haloProcessor = null;
+                _atiLoyaltyProcessor.ProgressUpdate -= ATILoyaltyProcessProgressUpdate;
+                _atiLoyaltyProcessor.RecordUpdate -= ATILoyaltyRecordUpdate;
+                _atiLoyaltyProcessor.ProcessError -= ATILoyaltyProcessError;
+                _atiLoyaltyProcessor.ProcessComplete -= ATILoyaltyProcessComplete;
+                _atiLoyaltyProcessor = null;
             }
 
         }
@@ -476,7 +476,7 @@ namespace HALo.BulkUpdateUtility
         {
             Dispatcher.Invoke(new Action(() =>
             {
-                BeginProcessHALo(false, false);
+                BeginProcessATILoyalty(false, false);
 
                 UploaderStopped();
 
@@ -484,91 +484,91 @@ namespace HALo.BulkUpdateUtility
             }), null);
         }
 
-        IHALoProcessor _haloProcessor = null;
+        IATILoyaltyProcessor _atiLoyaltyProcessor = null;
 
         /// <summary>
         /// Begins the process ha lo.
         /// </summary>
         /// <param name="reprocess">if set to <c>true</c> [reprocess].</param>
-        void BeginProcessHALo(bool reprocess, bool retransmit)
+        void BeginProcessATILoyalty(bool reprocess, bool retransmit)
         {
             long updateTypeId = (long)UpdateTypeComboBox.SelectedValue;
 
             switch (updateTypeId)
             {
                 case (long)UpdateTypes.NCOA:
-                    _haloProcessor = new NCOAHALoProcessor();
+                    _atiLoyaltyProcessor = new NCOAATILoyaltyProcessor();
                     break;
                 case (long)UpdateTypes.Phone:
-                    _haloProcessor = new PhoneHALoProcessor();
+                    _atiLoyaltyProcessor = new PhoneATILoyaltyProcessor();
                     break;
                 case (long)UpdateTypes.Email:
-                    _haloProcessor = new EmailHALoProcessor();
+                    _atiLoyaltyProcessor = new EmailATILoyaltyProcessor();
                     break;
                 case (long)UpdateTypes.Tier:
-                    _haloProcessor = new CardTierHALoProcessor();
+                    _atiLoyaltyProcessor = new CardTierATILoyaltyProcessor();
                     break;
                 case (long)UpdateTypes.RemarksMemos:
-                    _haloProcessor = new RemarksMemosProcessor();
+                    _atiLoyaltyProcessor = new RemarksMemosProcessor();
                     break;
                 case (long)UpdateTypes.Optins:
-                    _haloProcessor = new OptinProcessor();
+                    _atiLoyaltyProcessor = new OptinProcessor();
                     break;
                 case (long)UpdateTypes.OfferMaster:
-                    _haloProcessor = new OfferMasterProcessor();
+                    _atiLoyaltyProcessor = new OfferMasterProcessor();
                     break;
                 case (long)UpdateTypes.Offer:
-                    _haloProcessor = new OfferProcessor();
+                    _atiLoyaltyProcessor = new OfferProcessor();
                     break;
                 case (long)UpdateTypes.OfferBlackOutDate:
-                    _haloProcessor = new OfferExclusionProcessor();
+                    _atiLoyaltyProcessor = new OfferExclusionProcessor();
                     break;
                 case (long)UpdateTypes.OfferMasterDisclaimer:
-                    _haloProcessor = new OfferMasterDisclaimerProcessor();
+                    _atiLoyaltyProcessor = new OfferMasterDisclaimerProcessor();
                     break;
                 case (long)UpdateTypes.BucketAdjustment:
-                    _haloProcessor = new BucketAdjustmentProcessor();
+                    _atiLoyaltyProcessor = new BucketAdjustmentProcessor();
                     break;
                 case (long)UpdateTypes.POSTerminalGroups:
-                    _haloProcessor = new POSTerminalGroupsProcessor();
+                    _atiLoyaltyProcessor = new POSTerminalGroupsProcessor();
                     break;
                 case (long)UpdateTypes.AwardType:
-                    _haloProcessor = new AwardTypeProcessor();
+                    _atiLoyaltyProcessor = new AwardTypeProcessor();
                     break;
                 case (long)UpdateTypes.PlayerAward:
-                    _haloProcessor = new PlayerAwardProcessor();
+                    _atiLoyaltyProcessor = new PlayerAwardProcessor();
                     break;
                 case (long)UpdateTypes.PlayerComps:
-                    _haloProcessor = new PlayerCompsHALoProcessor();
+                    _atiLoyaltyProcessor = new PlayerCompsATILoyaltyProcessor();
                     break;
                 case (long)UpdateTypes.PickXEntry:
-                    _haloProcessor = new PickXEntryHALoProcessor();
+                    _atiLoyaltyProcessor = new PickXEntryATILoyaltyProcessor();
                     break;
                 case (long)UpdateTypes.BucketAwardBlackout:
                 case (long)UpdateTypes.BucketAwardExcludedTimePeriod:
-                    _haloProcessor = new BucketAwardExclusionProcessor();
+                    _atiLoyaltyProcessor = new BucketAwardExclusionProcessor();
                     break;
                 default:
                     //unknown type;
                     break;
             }
 
-            _haloProcessor.RecordUpdate += HALoRecordUpdate;
-            _haloProcessor.ProgressUpdate += HALoProcessProgressUpdate;
-            _haloProcessor.ProcessError += HALoProcessError;
+            _atiLoyaltyProcessor.RecordUpdate += ATILoyaltyRecordUpdate;
+            _atiLoyaltyProcessor.ProgressUpdate += ATILoyaltyProcessProgressUpdate;
+            _atiLoyaltyProcessor.ProcessError += ATILoyaltyProcessError;
             if (reprocess)
-                _haloProcessor.ProcessComplete += HALoReprocessComplete;
+                _atiLoyaltyProcessor.ProcessComplete += ATILoyaltyReprocessComplete;
             else
-                _haloProcessor.ProcessComplete += HALoProcessComplete;
+                _atiLoyaltyProcessor.ProcessComplete += ATILoyaltyProcessComplete;
 
-            _haloProcessor.BeginProcess(_uploader.RunID, _uploader.UploadIdList, (UpdateTypes)updateTypeId, NewBulkUpdateRadioButton.IsChecked.Value, reprocess, retransmit);
+            _atiLoyaltyProcessor.BeginProcess(_uploader.RunID, _uploader.UploadIdList, (UpdateTypes)updateTypeId, NewBulkUpdateRadioButton.IsChecked.Value, reprocess, retransmit);
 
-            UpdateHALoRegion.Visibility = Visibility.Visible;
+            UpdateATILoyaltyRegion.Visibility = Visibility.Visible;
         }
 
-        void HALoProcessProgressUpdate(object sender, ProgressEventArgs args)
+        void ATILoyaltyProcessProgressUpdate(object sender, ProgressEventArgs args)
         {
-            IHALoProcessor processor = sender as IHALoProcessor;
+            IATILoyaltyProcessor processor = sender as IATILoyaltyProcessor;
 
             Dispatcher.Invoke(new Action(() =>
             {
@@ -579,20 +579,20 @@ namespace HALo.BulkUpdateUtility
                 double progress = 0;
 
                 progress = args.TotalCount == 0 ? 0 : ((args.OpenCount * 100.0) / args.TotalCount);
-                HALoOpenProgressBar.Value = progress;
-                HALoOpenProgressLabel.Content = String.Format("{0} / {1}", args.OpenCount, args.TotalCount);
+                ATILoyaltyOpenProgressBar.Value = progress;
+                ATILoyaltyOpenProgressLabel.Content = String.Format("{0} / {1}", args.OpenCount, args.TotalCount);
 
                 progress = args.TotalCount == 0 ? 0 : ((args.ProcessedCount * 100.0) / args.TotalCount);
-                HALoProcessedProgressBar.Value = progress;
-                HALoProcessedProgressLabel.Content = String.Format("{0} / {1}", args.ProcessedCount, args.TotalCount);
+                ATILoyaltyProcessedProgressBar.Value = progress;
+                ATILoyaltyProcessedProgressLabel.Content = String.Format("{0} / {1}", args.ProcessedCount, args.TotalCount);
 
                 progress = args.TotalCount == 0 ? 0 : ((args.ErrorCount * 100.0) / args.TotalCount);
-                HALoErrorProgressBar.Value = progress;
-                HALoErrorProgressLabel.Content = String.Format("{0} / {1}", args.ErrorCount, args.TotalCount);
+                ATILoyaltyErrorProgressBar.Value = progress;
+                ATILoyaltyErrorProgressLabel.Content = String.Format("{0} / {1}", args.ErrorCount, args.TotalCount);
 
                 progress = args.TotalCount == 0 ? 0 : ((args.ValidatedCount * 100.0) / args.TotalCount);
-                HALoUpdateProgressBar.Value = progress;
-                HALoUpdateProgressLabel.Content = String.Format("{0} / {1}", args.ValidatedCount, args.TotalCount);
+                ATILoyaltyUpdateProgressBar.Value = progress;
+                ATILoyaltyUpdateProgressLabel.Content = String.Format("{0} / {1}", args.ValidatedCount, args.TotalCount);
 
 
                 progress = args.TotalCount == 0 ? 0 : ((args.TransmittedCount * 100.0) / args.TotalCount);
@@ -622,21 +622,21 @@ namespace HALo.BulkUpdateUtility
             }), null);
         }
 
-        void HALoProcessError(object sender, EventArgs args)
+        void ATILoyaltyProcessError(object sender, EventArgs args)
         {
             Dispatcher.Invoke(new Action(() =>
             {
                 StopClockTimer();
-                LoggingManager.WriteError($"Error while processing {(_haloProcessor.RunID > 0 ? $"(Batch ID: {_haloProcessor.RunID})" : string.Empty)} : {_haloProcessor.ErrorString}");
-                HALoProcessorStopped();
+                LoggingManager.WriteError($"Error while processing {(_atiLoyaltyProcessor.RunID > 0 ? $"(Batch ID: {_atiLoyaltyProcessor.RunID})" : string.Empty)} : {_atiLoyaltyProcessor.ErrorString}");
+                ATILoyaltyProcessorStopped();
                 Mouse.OverrideCursor = null;
                 BeginBulkUpdateButtonInactive.Visibility = Visibility.Collapsed;
                 BeginBulkUpdateButton.Visibility = Visibility.Visible;
-                MessageBox.Show(App.MainWindow, _haloProcessor.ErrorString, Resource.ERROR);
+                MessageBox.Show(App.MainWindow, _atiLoyaltyProcessor.ErrorString, Resource.ERROR);
             }), null);
         }
 
-        void HALoRecordUpdate(object sender, UpdateEventArgs args)
+        void ATILoyaltyRecordUpdate(object sender, UpdateEventArgs args)
         {
             Dispatcher.Invoke(new Action(() =>
             {
@@ -647,15 +647,15 @@ namespace HALo.BulkUpdateUtility
                 double progress = 0;
 
                 progress = args.TotalCount == 0 ? 0 : ((args.ProcessedCount * 100.0) / args.TotalCount);
-                HALoUpdateProgressBar.Value = progress;
-                HALoUpdateProgressLabel.Content = String.Format("{0} / {1}", args.ProcessedCount, args.TotalCount);
+                ATILoyaltyUpdateProgressBar.Value = progress;
+                ATILoyaltyUpdateProgressLabel.Content = String.Format("{0} / {1}", args.ProcessedCount, args.TotalCount);
 
             }), null);
         }
 
-        void HALoReprocessComplete(object sender, EventArgs args)
+        void ATILoyaltyReprocessComplete(object sender, EventArgs args)
         {
-            _haloProcessor.SkippedCounts = 0;
+            _atiLoyaltyProcessor.SkippedCounts = 0;
             Dispatcher.Invoke(new Action(() =>
             {
                 if (App.bulkUpdateDone)
@@ -663,7 +663,7 @@ namespace HALo.BulkUpdateUtility
                     StopClockTimer();
                 }
 
-                HALoReprocessorStopped();
+                ATILoyaltyReprocessorStopped();
 
                 Mouse.OverrideCursor = null;
                 BeginBulkUpdateButtonInactive.Visibility = Visibility.Collapsed;
@@ -672,7 +672,7 @@ namespace HALo.BulkUpdateUtility
             }), null);
         }
 
-        void HALoProcessComplete(object sender, EventArgs args)
+        void ATILoyaltyProcessComplete(object sender, EventArgs args)
         {
             Dispatcher.Invoke(new Action(() =>
             {
@@ -687,15 +687,15 @@ namespace HALo.BulkUpdateUtility
                         _uploader.SkippedCounts = 0;
                     }
 
-                    if (_haloProcessor.SkippedCounts > 0)
+                    if (_atiLoyaltyProcessor.SkippedCounts > 0)
                     {
-                        messagePortion += $"\nWhile processing, {_haloProcessor.SkippedCounts} record(s) were skipped.";
+                        messagePortion += $"\nWhile processing, {_atiLoyaltyProcessor.SkippedCounts} record(s) were skipped.";
                         if (NewBulkUpdateRadioButton.IsChecked.Value)
                         {
                             messagePortion += $" See error logs.";
                         }
 
-                        _haloProcessor.SkippedCounts = 0;
+                        _atiLoyaltyProcessor.SkippedCounts = 0;
                     }
 
                     messagePortion = $"{Resource.BULKUPDATEFINISHED}.{messagePortion}";
@@ -707,7 +707,7 @@ namespace HALo.BulkUpdateUtility
 
                 MessageBox.Show(App.MainWindow, messagePortion, Resource.DONE);
 
-                HALoProcessorStopped();
+                ATILoyaltyProcessorStopped();
 
                 Mouse.OverrideCursor = null;
                 BeginBulkUpdateButtonInactive.Visibility = Visibility.Collapsed;
@@ -717,21 +717,21 @@ namespace HALo.BulkUpdateUtility
             isRetransmit = false;
         }
 
-        void HALoReprocessorStopped()
+        void ATILoyaltyReprocessorStopped()
         {
-            _haloProcessor.ProgressUpdate -= HALoProcessProgressUpdate;
-            _haloProcessor.RecordUpdate -= HALoRecordUpdate;
-            _haloProcessor.ProcessError -= HALoProcessError;
-            _haloProcessor.ProcessComplete -= HALoReprocessComplete;
+            _atiLoyaltyProcessor.ProgressUpdate -= ATILoyaltyProcessProgressUpdate;
+            _atiLoyaltyProcessor.RecordUpdate -= ATILoyaltyRecordUpdate;
+            _atiLoyaltyProcessor.ProcessError -= ATILoyaltyProcessError;
+            _atiLoyaltyProcessor.ProcessComplete -= ATILoyaltyReprocessComplete;
 
         }
 
-        void HALoProcessorStopped()
+        void ATILoyaltyProcessorStopped()
         {
-            _haloProcessor.ProgressUpdate -= HALoProcessProgressUpdate;
-            _haloProcessor.RecordUpdate -= HALoRecordUpdate;
-            _haloProcessor.ProcessError -= HALoProcessError;
-            _haloProcessor.ProcessComplete -= HALoProcessComplete;
+            _atiLoyaltyProcessor.ProgressUpdate -= ATILoyaltyProcessProgressUpdate;
+            _atiLoyaltyProcessor.RecordUpdate -= ATILoyaltyRecordUpdate;
+            _atiLoyaltyProcessor.ProcessError -= ATILoyaltyProcessError;
+            _atiLoyaltyProcessor.ProcessComplete -= ATILoyaltyProcessComplete;
 
         }
       
@@ -742,7 +742,7 @@ namespace HALo.BulkUpdateUtility
             {
                 StopClockTimer();
                 long runId = 0;
-                string error = _haloProcessor.ErrorString;
+                string error = _atiLoyaltyProcessor.ErrorString;
                 if (sender is CMSProcessor.CMSProcessor)
                 {
                     var cmsProcessor = sender as CMSProcessor.CMSProcessor;
@@ -773,15 +773,15 @@ namespace HALo.BulkUpdateUtility
                         _uploader.SkippedCounts = 0;
                     }
 
-                    if (_haloProcessor.SkippedCounts > 0)
+                    if (_atiLoyaltyProcessor.SkippedCounts > 0)
                     {
-                        messagePortion += $"\nWhile processing, {_haloProcessor.SkippedCounts} record(s) were skipped.";
+                        messagePortion += $"\nWhile processing, {_atiLoyaltyProcessor.SkippedCounts} record(s) were skipped.";
                         if (NewBulkUpdateRadioButton.IsChecked.Value)
                         {
                             messagePortion += $" See error logs.";
                         }
 
-                        _haloProcessor.SkippedCounts = 0;
+                        _atiLoyaltyProcessor.SkippedCounts = 0;
                     }
 
                     messagePortion = $"{Resource.BULKUPDATEFINISHED}.{messagePortion}";
@@ -884,7 +884,7 @@ namespace HALo.BulkUpdateUtility
 
         private void BtnReprocess_Click(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrEmpty(BatchIdTextBox.Text) && HALoErrorProgressBar.Value > 0)
+            if (!string.IsNullOrEmpty(BatchIdTextBox.Text) && ATILoyaltyErrorProgressBar.Value > 0)
             {
                 if (App.bulkUpdateDone)
                 {
@@ -914,7 +914,7 @@ namespace HALo.BulkUpdateUtility
                     }
                     requestMessage.MassUpdateType = UpdateTypeComboBox.Text.ToString();
                     isReprocessSuceeded = (objApiHelper.PostPublisherMessageForReprocessRetransmit(requestMessage)) > 0;
-                    BeginProcessHALo(true, false);
+                    BeginProcessATILoyalty(true, false);
                 }
             }
         }
@@ -950,7 +950,7 @@ namespace HALo.BulkUpdateUtility
                     requestMessage.MassUpdateType = UpdateTypeComboBox.Text.ToString();
                     isReprocessSuceeded = (objApiHelper.PostPublisherMessageForReprocessRetransmit(requestMessage)) > 0;
                     _uploader.UploadIdList.Clear();
-                    BeginProcessHALo(false, true);
+                    BeginProcessATILoyalty(false, true);
 
                 }
 

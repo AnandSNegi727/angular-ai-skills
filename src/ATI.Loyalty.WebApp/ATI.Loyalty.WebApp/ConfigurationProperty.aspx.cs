@@ -6,13 +6,14 @@ using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// 
@@ -49,7 +50,9 @@ namespace HA.HALo.WebApp
         private const string DiscretionaryCompMethodValidationMsg_Key = "DiscretionaryCompMethodValidationMsg";
         private const string CompExchangeLevelValidationMsg_Key = "CompExchangeLevelValidationMsg";
         private const string ZipCodeValidationMsg_Key = "ZipCodeValidationMsg";
-
+        private const string PropertyInfo = "PropertyInfo";
+        private const string InvalidPropertyCode = "InvalidPropertyCode";
+        private const string InvalidPropertyCodeMessage = "InvalidPropertyCodeMessage";
         #endregion
 
         /// <summary>
@@ -60,6 +63,8 @@ namespace HA.HALo.WebApp
         #region private variables
 
         private const long UNIVERSAL_PROPERTY_ID = 21;
+        private const string PROPERTIESINFO = "PropertiesInfo";
+
         /// <summary>
         /// The sb
         /// </summary>
@@ -82,7 +87,7 @@ namespace HA.HALo.WebApp
         /// The object configuration property manager
         /// </summary>
         ConfigurationPropertyManager objConfigurationPropertyManager = new ConfigurationPropertyManager();
-
+        
         #endregion
 
         #region SET PERMISSIONS
@@ -219,7 +224,16 @@ namespace HA.HALo.WebApp
                     //Display the parent property
                     lblParentProperty.Visible = !lblParentProperty.Visible;
                     dropDownListParentProperty.Visible = !dropDownListParentProperty.Visible;
-                    dropDownListParentProperty.SelectedValue = dsProperty.Tables[0].Rows[0]["ParentPropertyID"].ToString();
+                    try
+                    {
+                        if (dsProperty != null && dsProperty.Tables.Count > 0 && dsProperty.Tables[0].Rows.Count > 0 && dsProperty.Tables[0].Rows[0]["ParentPropertyID"] != null)
+                            dropDownListParentProperty.SelectedValue = dsProperty.Tables[0].Rows[0]["ParentPropertyID"].ToString();
+                    }
+                    catch(Exception ex)
+                    {                        
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                    }
+                    
                     dropDownListParentProperty.Enabled = false;
                 }
                 else
@@ -406,6 +420,33 @@ namespace HA.HALo.WebApp
         }
 
         /// <summary>
+        /// Validate if Property CorpProp & CorpProp Message is valid.
+        /// </summary>
+        /// <param name="corpProp"></param>
+        /// <param name="corpPropMessage"></param>
+        /// <returns></returns>
+        private bool IsValidPropertyCode(string corpProp, string corpPropMessage)
+        {
+            var configurationPropertyManager = new ConfigurationPropertyManager();
+            var prefixes = configurationPropertyManager.GetCardPrefix(null);
+            if(prefixes?.Exists(x => x.CardPrefix.Equals(corpProp, StringComparison.InvariantCultureIgnoreCase)) == true)
+            {
+                lblMessage.Text = string.Format(Localize(InvalidPropertyCode), corpProp);
+            }
+            else if (prefixes?.Exists(x => x.CardPrefix.Equals(corpPropMessage, StringComparison.InvariantCultureIgnoreCase)) == true)
+            {
+                lblMessage.Text = string.Format(Localize(InvalidPropertyCodeMessage), corpPropMessage);
+            }
+            else
+            {
+                lblMessage.Text = string.Empty;
+            }
+            
+            return !(prefixes?.Exists(x => x.CardPrefix.Equals(corpProp, StringComparison.InvariantCultureIgnoreCase) || x.CardPrefix.Equals(corpPropMessage, StringComparison.InvariantCultureIgnoreCase)) == true);
+        }
+        
+
+        /// <summary>
         /// Determines whether [is invalid property code] [the specified one].
         /// </summary>
         /// <param name="one">The one.</param>
@@ -461,7 +502,8 @@ namespace HA.HALo.WebApp
             if (IsInvalidOffset(txtTimeZoneDiff, Globalize(GlobalResourceKeys.Offset_Key))) return false;
             if (IsInvalidCompExchangeLevel(txtCompXchLevel, Localize(CompExchangeLevel_Key))) return false;
             if (IsRequired(txtboxOasisCasinoCode, Localize(OasisCasinoCode_Key)))  return false;
-            
+            if (!IsValidPropertyCode(txtCorpProp.Text, txtCorpPropMsg.Text)) return false;
+
             return true;
         }
 
@@ -751,29 +793,36 @@ namespace HA.HALo.WebApp
             string promoMethodSelected = MapPromoMethodDisplayToValue(ddPromoMethod.SelectedValue);
             if (IsPromoMethodValid(promoMethodSelected))
             {
+                string errorMessage = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
                 ConfigurationPropertyManager configManager = new ConfigurationPropertyManager();
                 long propID = Convert.ToInt64(txtID.Text);
 
                 if (Localize(PROPERTY_ADDED).Equals(saveStatus))
-                {
-                    int result = configManager.AddConfigurationProperty(propID, txtPropertyName.Text, txtPropertyDescription.Text, ddlRegion.SelectedItem.Text,
+                {                    
+                    bool result = configManager.AddConfigurationProperty(propID, txtPropertyName.Text, txtPropertyDescription.Text, ddlRegion.SelectedItem.Text,
                                     chkCalcTierPoints.Checked, chkCalcComps.Checked, chkCalcPoints.Checked, chkIncludeFreePlay.Checked,
                                     ddlTimeZone.SelectedValue, txtTimeZoneDiff.Text,
                                     String.Empty, chkActive.Checked.ToString(), DateTime.Now, objSessionInfo.LoginName,
                                     chkDaylightSavingEnabled.Checked, chkCompOnDAP.Checked, chkCompXchEnabled.Checked, txtCompXchLevel.Text, chkCompXchContributeForeign.Checked,
                                     txtZip.Text, null, chkDiscComp.Checked, txtPropCode.Text, txtCorpProp.Text, txtCorpPropMsg.Text, null,
                                     chkChildProperty.Checked, Convert.ToInt64(dropDownListParentProperty.SelectedValue), txtboxOasisCasinoCode.Text,
-                                    promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked);
-                    if (result == 0)
+                                    promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked, out errorMessage);
+                    if (result)
                     {
                         configManager.UpdateExclusionPropertyGroup(propID, chkActive.Checked, objSessionInfo.LoginName);
+                        lblMessage.Text = Localize(PROPERTY_ADDED);
+                        lblMessage.ForeColor = System.Drawing.Color.Green;
+                        this.SearchProperty();
+                        lstProperty.SelectedValue = propID.ToString();
+                        this.DisplayProperty(propID);
+                        btnSave.Visible = objGroupPermission.EDITPROPCONFIG;
+                        InvalidateCache();
                     }
-                    lblMessage.Text = Localize(PROPERTY_ADDED);
-                    lblMessage.ForeColor = System.Drawing.Color.Green;
-                    this.SearchProperty();
-                    lstProperty.SelectedValue = propID.ToString();
-                    this.DisplayProperty(propID);
-                    btnSave.Visible = objGroupPermission.EDITPROPCONFIG;
+                    else
+                    {
+                        lblMessage.Text = errorMessage;
+                        lblMessage.ForeColor = System.Drawing.Color.Red;
+                    }                    
                 }
                 else
                 {
@@ -783,15 +832,21 @@ namespace HA.HALo.WebApp
                             String.Empty, chkActive.Checked.ToString(), DateTime.Now, objSessionInfo.LoginName,
                             chkDaylightSavingEnabled.Checked, chkCompOnDAP.Checked, chkCompXchEnabled.Checked, txtCompXchLevel.Text, chkCompXchContributeForeign.Checked,
                             txtZip.Text, null, chkDiscComp.Checked, txtPropCode.Text, txtCorpProp.Text, txtCorpPropMsg.Text, null,
-                            chkChildProperty.Checked, Convert.ToInt64(dropDownListParentProperty.SelectedValue), txtboxOasisCasinoCode.Text,
-                            promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked);
+                            chkChildProperty.Checked, chkChildProperty.Checked ? Convert.ToInt64(dropDownListParentProperty.SelectedValue) : -1, txtboxOasisCasinoCode.Text,
+                            promoMethodSelected, IncludePromoPlayedCheckBox.Checked, chkNonCasino.Checked, out errorMessage);
                     if (result)
                     {
                         configManager.UpdateExclusionPropertyGroup(propID, chkActive.Checked, objSessionInfo.LoginName);
+                        lblMessage.Text = Localize(PROPERTY_UPDATED);
+                        lblMessage.ForeColor = System.Drawing.Color.Green;
+                        currentSavedPromoMethod = promoMethodSelected;
+                        InvalidateCache();
                     }
-                    lblMessage.Text = Localize(PROPERTY_UPDATED);
-                    lblMessage.ForeColor = System.Drawing.Color.Green;
-                    currentSavedPromoMethod = promoMethodSelected;
+                    else
+                    {
+                        lblMessage.Text = errorMessage;
+                        lblMessage.ForeColor = System.Drawing.Color.Red;                        
+                    }                    
                 }
                 lnkDeleteProperty.Visible = chkActive.Checked;
             }
@@ -971,6 +1026,22 @@ namespace HA.HALo.WebApp
             chkCompOnDAP.Text = string.Format(Localize("OnDAP"), DisplayName.GetEvalData("[CompName]"));
             chkCompXchEnabled.Text = string.Format(Localize("CompExchangeLevelPlaceholder"), DisplayName.GetEvalData("[CompName]"));
             chkDiscComp.Text = string.Format(Localize("DiscretionaryComps"), DisplayName.GetEvalData("[CompName]"));
+        }
+
+        private void InvalidateCache()
+        {
+            #region Invalidate cache
+            List<string> cacheKeys = new List<string>();
+            cacheKeys.Add(PROPERTIESINFO);
+            try
+            {
+                ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PropertyInfo);
+            }
+           catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+            #endregion
         }
         #endregion
 

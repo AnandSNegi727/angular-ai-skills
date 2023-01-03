@@ -1,26 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Infragistics.WebUI.Shared;
 using System.IO;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using Entity;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using BUSINESS.DAL;
 using System.Data;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.BUSINESS;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BrowseFile : System.Web.UI.Page
     {
         #region Variables
         GroupPermissionInfo _groupPermission;
+        ConfigADGroupManager adGroupManager;
         long _propertyId = 0;
         #endregion
         #region Private Constants
@@ -40,9 +37,8 @@ namespace HA.HALo.WebApp
         }
 
 
-        private bool ValidateFileExtension(string strFileType)
+        private bool ValidateFileExtension(string strFileType, string[] validFileTypes)
         {
-            string[] validFileTypes = { "csv" };
             bool isValidFile = false;
             for (int i = 0; i < validFileTypes.Length; i++)
             {
@@ -60,6 +56,10 @@ namespace HA.HALo.WebApp
             if (Request.QueryString["Parent"] != null)
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CORPORATEREWARD');", true);
+            }
+            else if (Request.QueryString["adgroupid"] != null)
+            {
+                ScriptManager.RegisterStartupScript(this, GetType(), "HidePopUp", "HidePopUp();", true);
             }
             else
             {
@@ -164,87 +164,254 @@ namespace HA.HALo.WebApp
                 {
                     _propertyId = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
                 }
+                SessionInfo sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                string UserName = sessionInfo.LoginName;
+                adGroupManager = new ConfigADGroupManager();
 
-                string strFileType = Path.GetExtension(FileuploadPlayer.FileName).ToLower();
-                if (!ValidateFileExtension(strFileType))
+                string[] validFileTypes = { "xlsx" };
+
+                if (Request.QueryString["adgroupid"] != null)
                 {
-                    lblError.Text = "Choose valid csv file.";
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), DV_BROWSEPROGRESS_HIDE, DV_BROWSEPROGRESS_HIDE_FUNCTION, true);
-                    return;
+                    HandlePermissionsBulkInsert(sessionInfo, UserName, validFileTypes);
                 }
                 else
                 {
-                    lblError.Text = string.Empty;
-                }
-                string path = Server.MapPath(".") + "\\" + Convert.ToString(System.Guid.NewGuid());
-                FileuploadPlayer.SaveAs(path);
-                List<string> fileData = ReadFileData(path);
-                
-                if (Request.QueryString["Parent"] != null)
-                {
-                    PlayerManager playerManager = new PlayerManager();
-                    CorporateRewardInfo _corporateRewardInfo = playerManager.GetPlayerCorporateRewardInfo(fileData, FailedToUploadIDs, _propertyId, _groupPermission.DAPOVERRIDE);
-
-                    if (_corporateRewardInfo != null)
+                    string strFileType = Path.GetExtension(FileuploadPlayer.FileName).ToLower();
+                    validFileTypes = new string[] { "csv" };
+                    if (!ValidateFileExtension(strFileType, validFileTypes))
                     {
-                        if (Session[CORPORATE_REWARD_ID] != null && !_corporateRewardInfo.AssociatedPlayers.IsNullOrEmpty<PlayerInfo>())
-                        {                            
-                            var RewardID = Convert.ToInt64(Session[CORPORATE_REWARD_ID].ToString());
-                            _corporateRewardInfo.CorporateRewardID = RewardID;
-                            
+                        lblError.Text = (string)GetLocalResourceObject("InvalidcsvError");
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), DV_BROWSEPROGRESS_HIDE, DV_BROWSEPROGRESS_HIDE_FUNCTION, true);
+                        return;
+                    }
+                    else
+                    {
+                        lblError.Text = string.Empty;
+                    }
+                    string path = Server.MapPath(".") + "\\" + Convert.ToString(System.Guid.NewGuid());
+                    FileuploadPlayer.SaveAs(path);
+                    List<string> fileData = ReadFileData(path);
 
-                            if (Session[USER_SESSION_DATA] != null)
+                    if (Request.QueryString["Parent"] != null)
+                    {
+                        PlayerManager playerManager = new PlayerManager();
+                        CorporateRewardInfo _corporateRewardInfo = playerManager.GetPlayerCorporateRewardInfo(fileData, FailedToUploadIDs, _propertyId, _groupPermission.DAPOVERRIDE);
+
+                        if (_corporateRewardInfo != null)
+                        {
+                            if (Session[CORPORATE_REWARD_ID] != null && !_corporateRewardInfo.AssociatedPlayers.IsNullOrEmpty<PlayerInfo>())
                             {
-                                SessionInfo sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-                                _corporateRewardInfo.UserName = sessionInfo.LoginName;
+                                var RewardID = Convert.ToInt64(Session[CORPORATE_REWARD_ID].ToString());
+                                _corporateRewardInfo.CorporateRewardID = RewardID;
+
+
+                                if (Session[USER_SESSION_DATA] != null)
+                                {
+                                    _corporateRewardInfo.UserName = sessionInfo.LoginName;
+                                }
+
+                                CorporateRewardManager _corporateRewardManager = new CorporateRewardManager();
+                                _corporateRewardManager.PlayerBulkInsert(_corporateRewardInfo);
                             }
 
-                            CorporateRewardManager _corporateRewardManager = new CorporateRewardManager();
-                            _corporateRewardManager.PlayerBulkInsert(_corporateRewardInfo);
-                        }
+                            if (!FailedToUploadIDs.IsNullOrEmpty<PlayerInfo>())
+                            {
+                                List<string> tempFailed = FailedToUploadIDs.Select(x => x.UniversalPlayerId).ToList<string>();
+                                Session["Failed_Player_IDs"] = string.Join(",", tempFailed);
+                            }
 
-                        if (!FailedToUploadIDs.IsNullOrEmpty<PlayerInfo>())
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CORPORATEREWARD');", true);
+                        }
+                        else
                         {
-                            List<string> tempFailed = FailedToUploadIDs.Select(x => x.UniversalPlayerId).ToList<string>();
-                            Session["Failed_Player_IDs"] = string.Join(",", tempFailed);
+                            lblError.Text = CONTENT_NOT_VALID;// Will be shown when file formatting error occurred while parsing file.
                         }
-
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('CORPORATEREWARD');", true);
                     }
                     else
                     {
-                        lblError.Text = CONTENT_NOT_VALID;// Will be shown when file formatting error occurred while parsing file.
+                        List<string> universalIDList = ProcessCSVFile(fileData);
+                        var duplicateKeys = universalIDList.GroupBy(x => x)
+                                  .Where(group => group.Count() > 1)
+                                  .Select(group => group.Key).ToList();
+                        foreach (string duplicate in duplicateKeys)
+                        {
+                            universalIDList.Remove(duplicate);
+                        }
+                        if (universalIDList[0] == CONTENT_NOT_VALID)
+                        {
+                            lblError.Text = universalIDList[0];
+                        }
+                        else
+                        {
+                            Session["Selected_Tour_Player"] = universalIDList;
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('TOUR');", true);
+                        }
                     }
-                }
-                else
-                {
-                    List<string> universalIDList = ProcessCSVFile(fileData);
-                    var duplicateKeys = universalIDList.GroupBy(x => x)
-                              .Where(group => group.Count() > 1)
-                              .Select(group => group.Key).ToList();
-                    foreach (string duplicate in duplicateKeys)
-                    {
-                        universalIDList.Remove(duplicate);
-                    }
-                    if (universalIDList[0] == CONTENT_NOT_VALID)
-                    {
-                        lblError.Text = universalIDList[0];
-                    }
-                    else
-                    {
-                        Session["Selected_Tour_Player"] = universalIDList;
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('TOUR');", true);
-                    }
-                }
 
-                File.Delete(path);
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), DV_BROWSEPROGRESS_HIDE, DV_BROWSEPROGRESS_HIDE_FUNCTION, true);
+                    File.Delete(path);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), DV_BROWSEPROGRESS_HIDE, DV_BROWSEPROGRESS_HIDE_FUNCTION, true);
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("btnOK_Click1", "BrowseFile", ex.Message);
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), DV_BROWSEPROGRESS_HIDE, DV_BROWSEPROGRESS_HIDE_FUNCTION, true);
             }
+        }
+
+        private void HandlePermissionsBulkInsert(SessionInfo sessionInfo, string UserName, string[] validFileTypes)
+        {
+            string strExtension = Path.GetExtension(FileuploadPlayer.FileName).ToLower();
+
+            string permissionFilePath = Server.MapPath(".") + "\\" + Convert.ToString(System.Guid.NewGuid());
+            if (!ValidateFileExtension(strExtension, validFileTypes))
+            {
+                lblError.Text = (string)GetLocalResourceObject("InvalidxlsxError");
+            }
+            else
+            {
+                //validate and process 
+                FileuploadPlayer.SaveAs(permissionFilePath);
+                DataSet result = null;
+                FileStream stream = File.Open(permissionFilePath, FileMode.Open, FileAccess.Read);
+                Excel.IExcelDataReader excelReader = Excel.ExcelReaderFactory.CreateOpenXmlReader(stream);
+                AccessControlManager objAccessControlManager = new AccessControlManager();
+
+                if (excelReader != null)
+                {
+                    excelReader.IsFirstRowAsColumnNames = true;
+                    result = excelReader.AsDataSet();
+
+                    if (result != null && result.Tables.Count > 0 && result.Tables.Count < 3)
+                    {
+                        IEnumerable<DataRow> _ADGroups = null;
+                        IEnumerable<DataRow> _GroupPemissions = null;
+
+                        //if only one table that means one of the sheet only contains headers or no data
+                        if (result.Tables.Count == 1)
+                        {
+                            if (result.Tables[0].TableName == "GroupPermissions")
+                            {
+                                //fill the permission dataset
+                                _GroupPemissions = result.Tables[0].Rows.OfType<DataRow>();
+                            }
+                            else
+                            {
+                                //fill ADgroups
+                                _ADGroups = result.Tables[0].Rows.OfType<DataRow>();
+                            }
+                        }
+                        else
+                        {
+                            //fill both
+                            _GroupPemissions = result.Tables[1].Rows.OfType<DataRow>();
+                            _ADGroups = result.Tables[0].Rows.OfType<DataRow>();
+
+                        }
+
+                        if (!_ADGroups.IsNullOrEmpty())
+                        {
+                            _ADGroups = BulkInsertADGroups(UserName, _ADGroups, adGroupManager);
+
+                        }
+                        if (!_GroupPemissions.IsNullOrEmpty())
+                        {
+                            BulkUpdateGroupPermissions(sessionInfo, adGroupManager, objAccessControlManager, _GroupPemissions);
+                        }
+                    }
+                    if (result != null && (result.Tables.Count == 0 || result.Tables.Count > 2))
+                    {
+                        lblError.Text = (string)GetLocalResourceObject("InvalidxlsxError");
+
+                    }
+                }
+
+                //delete the file once data is processed
+                File.Delete(permissionFilePath);
+                ScriptManager.RegisterStartupScript(this, GetType(), "HidePopUp", "HidePopUp();", true);
+            }
+        }
+
+        private void BulkUpdateGroupPermissions(SessionInfo sessionInfo, ConfigADGroupManager adGroupManager, AccessControlManager objAccessControlManager, IEnumerable<DataRow> _GroupPemissions)
+        {
+            DataTable dtPermissions = new DataTable();
+            dtPermissions.Columns.Add("ADGroupId", typeof(long));
+            dtPermissions.Columns.Add("FunctionId", typeof(long));
+            dtPermissions.Columns.Add("GlobalFlag", typeof(bool));
+
+            List<ADGroup> adGroupList = adGroupManager.GetADGroupList(null, null);
+            DataSet ds = objAccessControlManager.getFunctionsForUSerGroupAll(Convert.ToInt64(Request.QueryString["adgroupid"]), sessionInfo.GlobalPrivilege, null, false);
+            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                DataTable dt = ds.Tables[0];
+
+                Dictionary<string, long> dicPermissionFunction = new Dictionary<string, long>(StringComparer.InvariantCultureIgnoreCase);
+                string functionCode = string.Empty;
+                foreach (DataRow row in dt.Rows)
+                {
+                    functionCode = row["FunctionCode"].ToString();
+                    if (!dicPermissionFunction.ContainsKey(functionCode))
+                    {
+                        dicPermissionFunction.Add(functionCode, SafeDataUtil.SafeLong(row["FunctionId"]));
+                    }
+                }
+                string ADGroupName = string.Empty;
+                ADGroup ADGroupRecord = null;
+                string enable = string.Empty;
+                foreach (DataRow dr in _GroupPemissions)
+                {
+                    ADGroupName = dr["User Group"].ToString();
+                    functionCode = dr["Permission Name"].ToString();
+                    enable = dr["Enable(Y/N)"].ToString();
+                    ADGroupRecord = adGroupList.FirstOrDefault(a => a.Name.Equals(ADGroupName));
+                    if (dicPermissionFunction.ContainsKey(functionCode) && ADGroupRecord != null)
+                    {
+                        dtPermissions.Rows.Add(ADGroupRecord.ID, dicPermissionFunction[functionCode], SafeDataUtil.SafeBool(enable));
+
+
+                    }
+                }
+                if (dtPermissions != null && dtPermissions.Rows.Count > 0)
+                {
+                    objAccessControlManager.createFunctionGroup(dtPermissions, sessionInfo.LoginName);
+                }
+            }
+        }
+
+        private static IEnumerable<DataRow> BulkInsertADGroups(string UserName, IEnumerable<DataRow> _ADGroups, ConfigADGroupManager adGroupManager)
+        {
+            DataSet properties = adGroupManager.GetAllActiveProperties();
+            DataTable dtADGroups = new DataTable();
+            dtADGroups.Columns.Add("PropertyID", typeof(long));
+            dtADGroups.Columns.Add("ADGroupName", typeof(string));
+            dtADGroups.Columns.Add("GlobalFlag", typeof(bool));
+            dtADGroups.Columns.Add("ADGroupId", typeof(long));
+            dtADGroups.Columns.Add("IsDefaultProperty", typeof(bool));
+
+            Dictionary<string, long> dicProperty = new Dictionary<string, long>(StringComparer.InvariantCultureIgnoreCase);
+            foreach (DataRow row in properties.Tables[0].Rows)
+            {
+                if (!dicProperty.ContainsKey((string)row["PropertyName"]))
+                    dicProperty.Add((string)row["PropertyName"], (long)row["PropertyID"]);
+
+            }
+            _ADGroups = _ADGroups.DistinctBy(x => x.Field<string>("User Group"));
+            string propertyName = string.Empty;
+            foreach (var row in _ADGroups)
+            {
+                propertyName = (string)row["property"];
+                if (dicProperty.ContainsKey(propertyName))
+                {
+                    dtADGroups.Rows.Add(dicProperty[propertyName], row["User Group"], SafeDataUtil.SafeBool((string)row["Global(Y/N)"]), null);
+                }
+
+                if (dtADGroups != null && dtADGroups.Rows.Count > 0)
+                {
+                    adGroupManager.SaveADGroupPropertyList(dtADGroups, true, UserName, false, false);
+                }
+            }
+
+            return _ADGroups;
         }
     }
 }

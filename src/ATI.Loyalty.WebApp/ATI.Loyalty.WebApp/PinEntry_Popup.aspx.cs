@@ -1,23 +1,24 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.PlayerPin;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS;
+using BUSINESS.SyncPlayer;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.Web.UI;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
-using ATI.Loyalty.PlayerPin;
-using BUSINESS.SyncPlayer;
-using System.Threading;
-using ATI.Loyalty.Common.Shared;
 using System.Web;
+using System.Web.UI;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
-    public partial class PinEntry : Page
+    public partial class PinEntry : BasePage
     {
         #region Private Members
-        private PlayerPin _objPin;
+        private ATI.Loyalty.PlayerPin.PlayerPin _objPin;
         private long PinEntryMode
         {
             get { return (long)ViewState["PinEntryMode"]; }
@@ -43,8 +44,8 @@ namespace HA.HALo.WebApp
                 PlayerID = Convert.ToInt64(Session["PlayerId"]);
                 if (PlayerID != 0)
                 {
-                    _objPin = new PlayerPin();
-                    _objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                    _objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
+                    _objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     _objPin.PlayerID = PlayerID;
                     _objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     _objPin.GetPin();
@@ -77,6 +78,10 @@ namespace HA.HALo.WebApp
         {
             try
             {
+                PublishHelper publishHelper = new PublishHelper();
+                long loginUserId;
+                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                long.TryParse(loginId, out loginUserId);
                 if (Session["PlayerId"] != null)
                     PlayerID = Convert.ToInt64(Session["PlayerId"]);
                 if (PlayerID != 0)
@@ -133,7 +138,7 @@ namespace HA.HALo.WebApp
                                 objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                 if (objInfo != null)
                                 {
-                                    PlayerMode = (int)_objPin.PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                    PlayerMode = (int)_objPin.PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                 }
 
                                 if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)
@@ -143,6 +148,10 @@ namespace HA.HALo.WebApp
                                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                                     {
                                         dsBadPinTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
+                                        if (dsBadPinTransaction != null && dsBadPinTransaction.Tables.Count > 0)
+                                        {
+                                            publishHelper.PublishMessageToOutbound(dsBadPinTransaction, string.Empty, loginUserId);
+                                        }
                                     }
                                 }
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('PIN has been locked.');", true);
@@ -173,7 +182,7 @@ namespace HA.HALo.WebApp
                                     objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                     if (objInfo != null)
                                     {
-                                        PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                        PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                     }
                                     List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
                                     List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
@@ -186,13 +195,9 @@ namespace HA.HALo.WebApp
                                         {
                                             dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
 
-                                            if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                                            if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                             {
-                                                if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
-                                                {
-                                                    PlayerPinDAL.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
-                                                }
-                                                PushPlayerEnrollment(PlayerID, strUniversalPlayerId, propertyID);
+                                                publishHelper.PublishMessageToOutbound(dsTransaction, string.Empty, loginUserId);
                                             }
                                         }
                                     }
@@ -225,7 +230,7 @@ namespace HA.HALo.WebApp
                                 objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                 if (objInfo != null)
                                 {
-                                    PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                    PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                 }
                                 List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
                                 List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
@@ -238,13 +243,9 @@ namespace HA.HALo.WebApp
                                     {
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
 
-                                        if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                                        if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
-                                            {
-                                                PlayerPinDAL.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
-                                            }
-                                            PushPlayerEnrollment(PlayerID, strUniversalPlayerId, propertyID);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, string.Empty, loginUserId);
                                         }
                                     }
                                 }
@@ -276,7 +277,7 @@ namespace HA.HALo.WebApp
                                 objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                 if (objInfo != null)
                                 {
-                                    PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                    PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                 }
                                 List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
                                 List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
@@ -288,14 +289,9 @@ namespace HA.HALo.WebApp
                                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                                     {
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].Value, PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-
-                                        if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                                        if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
-                                            {
-                                                PlayerPinDAL.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
-                                            }
-                                            PushPlayerEnrollment(PlayerID, strUniversalPlayerId, propertyID);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, string.Empty, loginUserId);
                                         }
                                     }
                                 }
@@ -316,71 +312,70 @@ namespace HA.HALo.WebApp
             }
         }
 
-        public string ValidatePin(string StrPin)
+        private string ValidatePin(string strPin)
         {
             ValidatePin objValidate = new ValidatePin();
-            string strMessage = "";
+            string strMessage = string.Empty;
             try
             {
-                if (StrPin.Length >= 4)
+                if (!string.IsNullOrEmpty(strPin))
                 {
-                    if (!objValidate.AscSeqValidation(StrPin))
-                        strMessage = "The PIN cannot be sequential. Example 0123,1234,2345";
-                    else if (!objValidate.DescSeqValidation(StrPin))
-                        strMessage = "The PIN cannot be sequential. Example 0987,9876,8765...";
-                    else if (!objValidate.SameDigitVallidation(StrPin))
-                        strMessage = "The PIN cannot be all of the same digits. Example 0000, 1111, 2222...";
-                    else if (strMessage == "")
+                    if (!objValidate.HasOnlyFourDigitsInPin(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.NumericalPinValidationMsgKey).ToString();
+                    else if (!objValidate.AscSeqValidation(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.ASCSequentialPinValidationMsgKey).ToString();
+                    else if (!objValidate.DescSeqValidation(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.DESCSequentialPinValidationMsgKey).ToString();
+                    else if (!objValidate.SameDigitVallidation(strPin))
+                        strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameDigitPinValidationMsgKey).ToString();
+
+                    if (string.IsNullOrWhiteSpace(strMessage) && PlayerID != 0)
                     {
-                        if (PlayerID != 0)
+                        string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                        string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                        bool isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);
+                        if (!isPlayerPinValid)
                         {
-                            string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                            string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
-                            bool isPlayerPinValid;
+                            strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.SameAsPreviousPinValidationMsg).ToString();
+                        }
 
-                            isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);
-
-                            if (!isPlayerPinValid)
+                        if (string.IsNullOrWhiteSpace(strMessage))
+                        {
+                            DataSet dsPlayerHistory = PlayerDAL.GetPlayerHistory(PlayerID);
+                            if (dsPlayerHistory.Tables.Count > 0)
                             {
-                                strMessage = "The PIN cannot be the same as previous PINs.";
-                            }
-
-                            if (strMessage == "")
-                            {
-                                DataSet dsPlayerHistory = PlayerDAL.GetPlayerHistory(PlayerID);
-                                if (dsPlayerHistory.Tables.Count > 0)
+                                if (dsPlayerHistory.Tables[0].Rows.Count > 0)
                                 {
-                                    if (dsPlayerHistory.Tables[0].Rows.Count > 0)
+                                    if (dsPlayerHistory.Tables[0].Rows[0]["BirthDate"] != DBNull.Value)
                                     {
-                                        if (dsPlayerHistory.Tables[0].Rows[0]["BirthDate"] != DBNull.Value)
-                                        {
-                                            if (!objValidate.BirthdayCombinationValidation(StrPin, Convert.ToDateTime(dsPlayerHistory.Tables[0].Rows[0]["BirthDate"])))
-                                                strMessage = "The PIN cannot be a combination of the players date of birth month,day or year(MMDDYY).";
-                                        }
+                                        if (!objValidate.BirthdayCombinationValidation(strPin, Convert.ToDateTime(dsPlayerHistory.Tables[0].Rows[0]["BirthDate"])))
+                                            strMessage = (string)this.GetGlobalResourceObject(AppConstants.GlobalResourceKey, AppConstants.BDayCombinationPinValidationMsgKey).ToString();
                                     }
                                 }
                             }
                         }
                     }
-                    if (strMessage != "")
+
+                    if (!string.IsNullOrWhiteSpace(strMessage))
                     {
                         if (!string.IsNullOrEmpty(_objPin.Pin) && PinEntryMode == 2 && (Session["UnlockPin"] == null || Session["UnlockPin"].ToString() != "1"))
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), "OldPinEntry", "OldPinEntry();", true);
                         else
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), "NewPinEntry", "NewPinEntry();", true);
-                        txtNewPin.Text = "";
-                        txtConfirmPin.Text = "";
+                        txtNewPin.Text = string.Empty;
+                        txtConfirmPin.Text = string.Empty;
                     }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("ValidatePin", "PinEntry.aspx.cs", ex.Message);
+                ErrorLoggerDAL.ErrorLog("ValidatePin", "PinEntry.aspx.cs", ex.ToString());
             }
+
             return strMessage;
         }
 
-        private void PushPlayerEnrollment(long playerID, string universalPlayerID, long propertyId)
+        private void DeliveryPlayerEnrollment(long playerID, string universalPlayerID, long propertyId)
         {
             try
             {
@@ -391,7 +386,7 @@ namespace HA.HALo.WebApp
                 objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
                 SyncPlayerData syncPlayer = new SyncPlayerData(playerID, universalPlayerID, "", objSessionInfo.LoginName, propertyId, true, true, true, true, false, true, true);
-                syncPlayer.EnrollForeignPlayer(propertyId,loginUserId, true);
+                syncPlayer.EnrollForeignPlayer(propertyId, loginUserId, true);
             }
             catch (Exception ex)
             {

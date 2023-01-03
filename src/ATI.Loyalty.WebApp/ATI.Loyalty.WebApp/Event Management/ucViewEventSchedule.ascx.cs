@@ -1,8 +1,8 @@
 using BUSINESS.DAL;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
@@ -13,8 +13,9 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class ucViewEventSchedule : System.Web.UI.UserControl
     {
@@ -87,14 +88,14 @@ namespace HA.HALo.WebApp.Event_Management
         public void PopulateEventTypeDropdown()
         {
             EventScheduleSummaryDAL dal = new EventScheduleSummaryDAL();
-            List<HA.HALo.WebApp.Entity.EventType> eventTypeList = dal.GetEventTypes();
-            HA.HALo.WebApp.Entity.EventType selectEventType = new HA.HALo.WebApp.Entity.EventType { EventTypeName = "Select", EventTypeID = -1 };
+            List<ATI.Loyalty.WebApp.Entity.EventType> eventTypeList = dal.GetEventTypes();
+            ATI.Loyalty.WebApp.Entity.EventType selectEventType = new ATI.Loyalty.WebApp.Entity.EventType { EventTypeName = "Select", EventTypeID = -1 };
             eventTypeList.Insert(0, selectEventType);
             ddlEventType.DataSource = eventTypeList;
             ddlEventType.DataTextField = "EventTypeName";
             ddlEventType.DataValueField = "EventTypeID";
             ddlEventType.DataBind();
-        }
+        }        
 
         public void PopulateEventScheduleData(long? EventScheduleId)
         {
@@ -137,11 +138,14 @@ namespace HA.HALo.WebApp.Event_Management
                 hdnScheduleId.Value = EventScheduleId.ToString();
                 EventID = lstEventSchedule[0].EventId;
                 long OfferLevelID = lstEventSchedule[0].OfferLevelID;
-
-                if (OfferLevelID != 2)
+                //button add or change should only be active is offer level is shcedule and scheduleS is inactive
+                bool isMasterEventActive = awardDAL.GetMasterEventActiveStatus(lstEventSchedule[0].MasterEventID);
+                if (OfferLevelID != 2 || isMasterEventActive)
                 {
                     btnAddChange.Enabled = false;
                 }
+                else if (OfferLevelID == 2 && !isMasterEventActive)
+                    btnAddChange.Enabled = true;
             }
 
         }

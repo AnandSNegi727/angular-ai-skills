@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -27,15 +27,12 @@ namespace HA.HALo.Lounge.Client
 
         void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            if (this.Content == null)
-            {
-                this.Content = new SplashScreen();
-            }
+            vbContent.Child = new SplashScreen();
         }
 
-        public void NavigateTo(ContentControl control)
-        {
-            this.Content = control;
-        }
+        //public void NavigateTo(ContentControl control)
+        //{
+        //    vbContent.Child = control;
+        //}
     }
 }

@@ -1,9 +1,9 @@
-﻿using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System;
 using System.Windows;
 using System.Windows.Threading;
 
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     /// <summary>
     /// Interaction logic for App.xaml
@@ -95,5 +95,7 @@ namespace HALo.BulkUpdateUtility
         public static UC_X_Property UniverseProperty { get; set; }
         public static bool IsPrivateAwardUpload { get; set; }
         public static bool IsPrivateAwardAssignGranted { get; set; }
+        public static bool IsEditCreditAccountGranted { get; set; }
+             
     }
 }

@@ -5,17 +5,18 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Text;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Drawing;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.WebApp.App_Constants;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerEmail : System.Web.UI.UserControl
     {
@@ -26,6 +27,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
         public CheckBox OptIn { get { return chkOptIn; } }
         public HiddenField HdnId { get { return hdnId; } }
         public DropDownList DropDownType { get { return ddlEmailType; } }
+        public DropDownList DropDownStatus { get { return ddlStatus; } }
         public TextBox EmailAddress { get { return txtEmailAddress; } }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -53,7 +55,9 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 ViewState[GlobalConstants.EMAIL_TYPE] = ds;
                 BindDropDown(ddlEmailType, ds.Tables[0], "EmailTypeID", "EmailType");
                 ds = EnrollmentDAL.GetContactTypeStatus();
-                BindDropDown(ddlStatus, ds.Tables[0], "ID", "Description");
+                ds.Tables[0].DefaultView.Sort = AppConstants.ID_SortOrderASC;
+                var dataSource = ds.Tables[0].DefaultView.ToTable();
+                BindDropDown(ddlStatus, dataSource, GlobalConstants.ID, GlobalConstants.DESCRIPTION);
                 PlayerAddressFieldVisiblity();
                 var enroll = (EnrollNewPlayer)this.Page;
                 chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
@@ -66,8 +70,10 @@ namespace HA.HALo.WebApp.Player_Enrollment
                         break;
                     }
                 }
-
-                BindDefaultEmail();
+                if (Session["PlayerID"] == null)
+                {
+                    BindDefaultEmail();
+                }
             }
             catch (Exception ex)
             {
@@ -200,26 +206,33 @@ namespace HA.HALo.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", string.Empty));
                             txtEmailAddress.CssClass = txtEmailAddress.CssClass.Replace("ValidationError", "");
                         }
-                    }
-                    else if (string.IsNullOrEmpty(txtEmailAddress.Text))
-                    {
-                        if (ddlEmailType.SelectedIndex > 0)
-                        {
-                            //if (!(ddlStatus.SelectedItem.Text.ToLower() == "refused" || ddlStatus.SelectedItem.Text.ToLower() == "none provided"))
-                            if (!(ddlStatus.SelectedValue == "1" || ddlStatus.SelectedValue == "4"))
-                            {
-                                if (FormValidator.IsRequired(txtEmailAddress, lbl, "Email Address"))
-                                {
-                                    sb.Append(string.Format("{0}", ",Email Address"));
-                                    txtEmailAddress.CssClass += " ValidationError";
-                                }
 
-                            }
+                        if (FormValidator.IsDropdownSelected(ddlStatus, lbl, "Email Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",Email Status"));
+                            ddlStatus.CssClass += " ValidationError";
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            ddlStatus.CssClass = ddlStatus.CssClass.Replace("ValidationError", "");
                         }
                     }
                     else
                         sb.Append(string.Format("{0}", string.Empty));
                 }
+                
+                if (ddlStatus.SelectedValue.IsIn("4", "5") && (Prefered.Checked || OptIn.Checked))
+                {
+                    sb.Append(string.Format("{0}", $",Cannot be selected as preferred/Opt-In for {ddlStatus.SelectedItem.Text} status."));
+                    txtEmailAddress.CssClass += " ValidationError";
+                }
+                if (ddlStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtEmailAddress.Text))
+                {
+                    sb.Append(string.Format("{0}", $",{ddlStatus.SelectedItem.Text} status cannot have Email account."));
+                    txtEmailAddress.CssClass += " ValidationError";
+                }
+
                 _out = sb.ToString();
             }
             catch (Exception ex)
@@ -238,15 +251,13 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 drpObject.DataTextField = text;
                 drpObject.DataValueField = value;
                 drpObject.DataBind();
-                if (drpObject.ID != "ddlStatus")
-                {
-                    var li = new ListItem { Text = customSelectText, Value = "-1" };
-                    drpObject.Items.Insert(0, li);
-                }
+
+                var li = new ListItem { Text = customSelectText, Value = "-1" };
+                drpObject.Items.Insert(0, li);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindDropDown", "ucPlayerEmail", ex.Message);
+                ErrorLoggerDAL.ErrorLog("BindDropDown", "ucPlayerEmail", ex.ToString());
             }
         }
 
@@ -285,36 +296,40 @@ namespace HA.HALo.WebApp.Player_Enrollment
                     playerEmail.Preferred = rbtPerferred.Checked;
                     playerEmail.OptIn = chkOptIn.Checked;
                 }
-                if (!string.IsNullOrEmpty(hdnId.Value))
+                if(!string.IsNullOrEmpty(playerEmail.EmailAddress) || !ddlStatus.SelectedValue.IsIn("-1"))
                 {
-                    playerEmail.UpdatedBy = _objSessionInfo.LoginName;
-                    playerEmail.UpdatedDate = DateTime.Now;
-                    playerEmail.ID = Convert.ToInt64(hdnId.Value);
-                    playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                    playerEmail.userId = _objSessionInfo.LoginName;                   
-                    result = EnrollmentDAL.UpdateEmail(playerEmail);
-                    if (rbtPerferred.Checked)
+                    if (!string.IsNullOrEmpty(hdnId.Value))
                     {
-                        var enroll = (EnrollNewPlayer)this.Page;
-                        enroll.EmailId = result;
-                    }
-                }
-                else
-                {
-                    playerEmail.CreatedBy = _objSessionInfo.LoginName;
-                    playerEmail.CreatedDate = DateTime.Now;
-                    playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                    playerEmail.userId = _objSessionInfo.LoginName;                
-                    if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0)
-                    {
-                        result = EnrollmentDAL.InsertEmail(playerEmail);
+                        playerEmail.UpdatedBy = _objSessionInfo.LoginName;
+                        playerEmail.UpdatedDate = DateTime.Now;
+                        playerEmail.ID = Convert.ToInt64(hdnId.Value);
+                        playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                        playerEmail.userId = _objSessionInfo.LoginName;
+                        result = EnrollmentDAL.UpdateEmail(playerEmail);
                         if (rbtPerferred.Checked)
                         {
                             var enroll = (EnrollNewPlayer)this.Page;
                             enroll.EmailId = result;
                         }
                     }
+                    else
+                    {
+                        playerEmail.CreatedBy = _objSessionInfo.LoginName;
+                        playerEmail.CreatedDate = DateTime.Now;
+                        playerEmail.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                        playerEmail.userId = _objSessionInfo.LoginName;
+                        if (Convert.ToInt64(ddlEmailType.SelectedValue) > 0)
+                        {
+                            result = EnrollmentDAL.InsertEmail(playerEmail);
+                            if (rbtPerferred.Checked)
+                            {
+                                var enroll = (EnrollNewPlayer)this.Page;
+                                enroll.EmailId = result;
+                            }
+                        }
+                    }
                 }
+                
             }
             catch (Exception ex)
             {
@@ -347,6 +362,14 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
+                btnDelete.Attributes.Add("enabled", "true");
+                if (Session["CrLtPermission"] != null
+                    && Session["IsCreditOrLimited"] != null
+                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                {
+                    btnDelete.Attributes.Add("disabled", "true");
+                }
             }
             catch (Exception ex)
             {
@@ -363,6 +386,24 @@ namespace HA.HALo.WebApp.Player_Enrollment
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ShowOptInPrefferd", "ucPlayerEmail", ex.Message);
+            }
+        }
+
+        protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlStatus.SelectedItem != null)
+            {
+                if (ddlStatus.SelectedValue == AppConstants.FOUR)
+                {
+                    chkOptIn.Checked = false;
+                    Prefered.Checked = false;
+                    txtEmailAddress.Text = string.Empty;
+                }
+                else if (ddlStatus.SelectedValue == AppConstants.FIVE)
+                {
+                    chkOptIn.Checked = false;
+                    Prefered.Checked = false;
+                }
             }
         }
     }

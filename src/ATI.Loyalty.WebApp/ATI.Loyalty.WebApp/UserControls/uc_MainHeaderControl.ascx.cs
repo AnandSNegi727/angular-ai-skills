@@ -1,10 +1,10 @@
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Data;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class MainHeaderControl : System.Web.UI.UserControl
     {
@@ -13,6 +13,7 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("MainHeaderControl load start");
             SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
             PropertyDetailDAL propDetailDal = new PropertyDetailDAL();
@@ -26,6 +27,7 @@ namespace HA.HALo.WebApp.UserControls
                 ImgBadge.ImageUrl = "~/Images/greenbadge.png";
 
             loggedInUserName.InnerHtml = objSessionInfo?.LoginName;
+            LoggingManager.WriteInfo("MainHeaderControl load end");
         }
     }
 }

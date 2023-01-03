@@ -4,13 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Reflection;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business.Models;
 
 namespace BUSINESS.DAL
 {
@@ -24,7 +26,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllProperty(int ruleID)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_ListByRuleID_Get");
             if (ruleID != 0)
             {
@@ -36,7 +39,7 @@ namespace BUSINESS.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetAllProperty", "PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return dsProperty;
@@ -52,8 +55,9 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetNonPropPlayProperty(long? playerID, string strPropertyList, bool blGlobal)
         {
-            DataSet dssProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DataSet dsProperty = new DataSet();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_NotPlayed_Properties_Universal_Player_ID_Get");
             if (playerID != null)
             {
@@ -63,14 +67,20 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "Global", DbType.Boolean, blGlobal);
             try
             {
-                dssProperty = db.ExecuteDataSet(dbCommand);
+                dsProperty = db.ExecuteDataSet(dbCommand);
+                if (dsProperty != null && dsProperty.Tables.Count > 0 && dsProperty.Tables[0] != null)
+                {
+                    DataView dvProperty = dsProperty.Tables[0].DefaultView;
+                    dvProperty.Sort = "PropertyName ASC";
+                    dsProperty = new DataSet();
+                    dsProperty.Tables.Add(dvProperty.ToTable());
+                }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetActiveProperty", "PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-
-            return dssProperty;
+            return dsProperty;
 
         }
 
@@ -82,7 +92,8 @@ namespace BUSINESS.DAL
         public DataSet GetPropertyByRuleID(int ruleID)
         {
             DataSet dsRightProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRulePropertyXRef_Get");
             if (ruleID != 0)
             {
@@ -95,7 +106,7 @@ namespace BUSINESS.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPropertyByRuleID", "PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return dsRightProperty;
@@ -106,7 +117,8 @@ namespace BUSINESS.DAL
         {
             List<Property> lstProperties = new List<Property>();
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "@Global", DbType.Boolean, global);
 
@@ -135,6 +147,39 @@ namespace BUSINESS.DAL
             return lstProperties;
         }
 
+        /// <summary>
+        /// Retrieves the list of player flag related properties
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>list of properties related to the passed in player</returns>
+
+        public List<PropertyPlayerFlags> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        {
+            List<PropertyPlayerFlags> lstPropertyPlayerFlagInfo = new List<PropertyPlayerFlags>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagProperties_sel");
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
+            db.AddInParameter(dbCommand, "@FlagTypeName", DbType.String, playerFlagTypeName);
+            try
+            {
+                using (DataSet dsProperty = db.ExecuteDataSet(dbCommand))
+                {
+                    if (dsProperty.HasData(0))
+                    {
+                        lstPropertyPlayerFlagInfo= ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(dsProperty.Tables[0]);
+                        lstPropertyPlayerFlagInfo = lstPropertyPlayerFlagInfo.Where(x => x.Active).ToList();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return lstPropertyPlayerFlagInfo;
+        }
+
         #region Property Image Methods
         /// <summary>
         /// Inserts the property image.
@@ -144,7 +189,8 @@ namespace BUSINESS.DAL
         public long InsertPropertyImage(PropertyImage objPropertyImage)
         {
             long saved = 1;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyImage_Insert");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, objPropertyImage.PropertyId);
             db.AddInParameter(dbCommand, "@PropertyImage", DbType.Binary, objPropertyImage.PropImage);
@@ -170,7 +216,8 @@ namespace BUSINESS.DAL
         public PropertyImage GetPropertyImageByPropertyID(long propertyId)
         {
             PropertyImage objPropertyImage = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("UC_X_PropertyImage_GetByKey");
 
             db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
@@ -204,7 +251,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllListProperty()
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_List_GetAll");
             try
             {

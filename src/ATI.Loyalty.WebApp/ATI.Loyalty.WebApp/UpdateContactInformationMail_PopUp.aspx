@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UpdateContactInformationMail_PopUp.aspx.cs"
-    Inherits="HA.HALo.WebApp.UpdateContactInformationMail_PopUp" %>
+    Inherits="ATI.Loyalty.WebApp.UpdateContactInformationMail_PopUp" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ige" %>
@@ -104,11 +104,8 @@
 
         function enablePreference() {
             if ($('#chkpreferred').is(':checked')) {
-                $("#chkGlobalPreference").attr("disabled", false);
                 $('label[title = Preference]').css("background", "");
             } else {
-                $("#chkGlobalPreference").attr("disabled", true);
-                $("#chkGlobalPreference").attr("checked", false);
                 $('label[title = Preference]').css("background", "#DCDCDC");
             }
         }
@@ -317,7 +314,7 @@
                 <div class="row form-group" id="dvchkTemporaryAddress" runat="server">
                     <div class="col col-md mt-3">
                         <div class="form-check">
-                            <asp:CheckBox ID="chkTemporaryAddress" AutoPostBack="true" OnCheckedChanged="chkTemporaryAddress_CheckedChanged" runat="server" Text="This is a temporary address" />
+                            <asp:CheckBox ID="chkTemporaryAddress" AutoPostBack="true" OnCheckedChanged="chkTemporaryAddress_CheckedChanged" runat="server" Text="This is a seasonal address" />
                         </div>
                     </div>
                     <div class="col-7 col-md-7">
@@ -473,6 +470,29 @@
     <script type="text/javascript" src="Scripts/webapp-master.js"></script>
 
     <script type="text/javascript">
+
+        $('#<%= chkBadMail.ClientID %>').click(function () {
+            if ($('#<%=chkBadMail.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkpreferred.ClientID %>').prop('checked', false);
+                $('#<%=ChkOptin.ClientID %>').prop('checked', false);
+                $('#<%=chkGlobalPreference.ClientID %>').prop('checked', false);
+            }
+        });
+        $('#<%= chkpreferred.ClientID %>').click(function () {
+            if ($('#<%=chkpreferred.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkBadMail.ClientID %>').prop('checked', false);
+            }
+        });
+        $('#<%= ChkOptin.ClientID %>').click(function () {
+            if ($('#<%=ChkOptin.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkBadMail.ClientID %>').prop('checked', false);
+            }
+        });
+        $('#<%= chkGlobalPreference.ClientID %>').click(function () {
+            if ($('#<%=chkGlobalPreference.ClientID%>').prop('checked') == true ) {
+                $('#<%=chkBadMail.ClientID %>').prop('checked', false);
+            }
+        });
 
         function Cancel() {
             parent.hideModalPopup('lgCommonModalPopup1');

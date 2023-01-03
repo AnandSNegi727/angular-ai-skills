@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -309,7 +309,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.UserControls.uc_CustomGridview customViewExpenseBucketMapping;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview customViewExpenseBucketMapping;
 
         /// <summary>
         /// lblEBMessage control.
@@ -345,6 +345,6 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucMessage;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     public class PlayerDuplicateAccount
     {
@@ -36,6 +36,7 @@ namespace HALo.SideCar.Entity
         public bool IsSelfExclusion { get; set; }        
 
         public string Status { get; set; } = string.Empty;
+        public bool HasDapPlan { get; set; }
 
     }
 }

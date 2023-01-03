@@ -75,15 +75,12 @@ namespace HALoPBServerControl
             return now;
         }
 
-        public TimeSpan ElapsedTime
+        private TimeSpan ElapsedTime
         {
             get
             {
                 DateTime startTime = this.StartTime;
                 return DateTime.Now.Subtract(this.StartTime);
-            }
-            set
-            {
             }
         }
 

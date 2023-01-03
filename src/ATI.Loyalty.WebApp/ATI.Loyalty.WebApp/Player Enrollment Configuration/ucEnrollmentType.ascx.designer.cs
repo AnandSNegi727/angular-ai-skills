@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
 
 
@@ -78,13 +78,13 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         protected global::System.Web.UI.WebControls.Label lblProperty;
 
         /// <summary>
-        /// ddlProperty control.
+        /// lstProperty control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlProperty;
+        protected global::System.Web.UI.WebControls.ListBox lstProperty;
 
         /// <summary>
         /// lblPropertyName control.
@@ -876,7 +876,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucMessage;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
 
         /// <summary>
         /// hidActiveFilter control.

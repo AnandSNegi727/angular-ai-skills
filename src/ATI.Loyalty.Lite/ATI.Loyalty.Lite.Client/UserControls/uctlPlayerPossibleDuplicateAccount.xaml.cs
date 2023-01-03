@@ -12,12 +12,12 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using Infragistics.Controls.Grids;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerPossibleDuplicateAccount.xaml
@@ -55,7 +55,7 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     ViewPatronAccount.BindPlayerDetails(playerId.PlayerID);
                     App.PlayerID = playerId.PlayerID;
-                    UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ViewPatronAccount);
+                    UIHelper.LoadComponent(this.Parent, UIHelper.ViewPatronAccount);
                 }
             }
             catch (Exception ex)
@@ -115,7 +115,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (!String.IsNullOrEmpty(App.UniversalId))
                 {
                     ClientManager.CurrentLoadControl = UIHelper.PossibleDuplicateAccount;
-                    UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.CancelEnrollPlayerPopup);
+                    UIHelper.LoadComponent(this.Parent, UIHelper.CancelEnrollPlayerPopup);
                 }
             }
             catch (Exception ex)

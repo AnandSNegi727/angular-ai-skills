@@ -1,15 +1,15 @@
-﻿using System;
-using HALo.BulkUpdateUtility.DAL;
-using HA.Common.Utilities;
-using HALo.BulkUpdateUtility.Uploader;
-using HALo.BulkUpdateUtility;
+using System;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.BulkUpdateUtility.Uploader;
+using ATI.Loyalty.BulkUpdateUtility;
 using Ati.BulkUpdateUtility.Entities;
 using System.Collections.Generic;
-using HALo.BulkUpdateUtility.API_Helper;
+using ATI.Loyalty.BulkUpdateUtility.API_Helper;
 using System.Linq;
 using ATI.BulkUpdateUtility.Logger;
 using Ati.Buckets.Models.BO.BucketView;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace Ati.BulkUpdateUtility.Uploader
 {

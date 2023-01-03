@@ -1,4 +1,4 @@
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     public enum OverRideType
     {
@@ -51,8 +51,8 @@ namespace HA.HALo.WebApp.Entity
         InactiveAccountAuthorization = 60002,
         RedeemPrize = 60057,
         VoidRating = 60058,
-        RemoveConfigExclusion = 60061,
-        AddConfigExclusion = 60062,
+        RemoveConfigExclusion = 60059,
+        AddConfigExclusion = 60060,
         AdjustBucketBalance = 61000,
         VoidBucketBalance = 61001,
         ManualPlayerArchive = 80001,

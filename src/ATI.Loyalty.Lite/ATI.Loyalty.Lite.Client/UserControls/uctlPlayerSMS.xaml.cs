@@ -15,10 +15,11 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerSMS.xaml
@@ -27,6 +28,10 @@ namespace HALo.SideCar.Client.UserControls
     {
         ClientManager clientManager = new ClientManager();
         private long hdnSMSPrimaryID = 0;
+        /// <summary>
+        /// The is credit or limited
+        /// </summary>
+        private bool IsCreditOrLimited = false;
         public uctlPlayerSMS()
         {
             InitializeComponent();
@@ -36,7 +41,13 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    stkpnl.IsEnabled = false;
+                    lblTypeRequired.Visibility = Visibility.Collapsed;
+                    lblAccountRequired.Visibility = Visibility.Collapsed;
+                    lblStatusRequired.Visibility = Visibility.Collapsed;
+                }
             }
             catch (Exception ex)
             {
@@ -50,9 +61,17 @@ namespace HALo.SideCar.Client.UserControls
         }
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if (objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
+            {
+                IsCreditOrLimited = true;
+            }
             BindSMSType();
             bindStatus();
-            SetDefaultSMSType();
+            if (!ClientManager.EnrollmentMode.Equals(GlobalConstants.EDIT, StringComparison.InvariantCultureIgnoreCase))
+            {
+                SetDefaultSMSType();
+            }
             RequiredLabelAndIsOptInPerferredVisiblity();
         }
         public void ResetControl()
@@ -117,9 +136,10 @@ namespace HALo.SideCar.Client.UserControls
 
         private void bindStatus()
         {
-            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus().OrderBy(x => x.ID).ToList();
             if (lst.Count > 0)
             {
+                lst.Insert(0, new TelephoneStatus { Description = "-- Select One --" });
                 StatusComboBox.ItemsSource = lst;
                 StatusComboBox.DisplayMemberPath = "Description";
                 StatusComboBox.SelectedValuePath = "ID";
@@ -256,8 +276,52 @@ namespace HALo.SideCar.Client.UserControls
                     sb.Append(string.Format("{0}",
                         FormValidator.IsRequired(txtAccount, lbl, "SMS Account") && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4") ? ",SMS Account" : string.Empty));
                 }
-                
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtAccount.Text))
+                    {
+                        if (FormValidator.IsDropdownSelected(TypeComboBox, lbl, "SMS Type"))
+                        {
+                            sb.Append(string.Format("{0}", ",SMS Type"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                        if (FormValidator.IsValidLong(txtAccount.Text, lbl, "SMS Account"))
+                        {
+                            sb.Append(string.Format("{0}", ",SMS Account"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                        if (FormValidator.IsDropdownSelected(StatusComboBox, lbl, "SMS Status"))
+                        {
+                            sb.Append(string.Format("{0}", ",SMS Status"));
+                        }
+                        else
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                        }
+                    }
+                    else
+                        sb.Append(string.Format("{0}", string.Empty));
+                }
+
             }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4", "5") && (Preferred.IsChecked.GetValueOrDefault(false) || chkOptin.IsChecked.GetValueOrDefault(false)))
+            {
+                var msg = string.Format(Client.Resources.Resource.BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED, StatusComboBox.Text);
+                sb.Append(string.Format("{0}", msg));
+            }
+
+            if (StatusComboBox.SelectedItem != null && Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") && !string.IsNullOrEmpty(txtAccount.Text))
+            {
+                sb.Append(string.Format("{0}", $",{StatusComboBox.Text} status cannot have SMS account."));
+            }
+
             _out = sb.ToString();
             return _out;
         }
@@ -330,11 +394,24 @@ namespace HALo.SideCar.Client.UserControls
                 var tagvalue = ((Label)sender).Tag;
                 if (tagvalue != null)
                 {
+                    var lstObjPlayerInfo = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
                     Tag = tagvalue.ToString();
                     ContactSMS ide = new ContactSMS();
                     ide.PlayerSMSID = Convert.ToInt64(Tag);
                     ide.Status = false;
                     clientManager.DeleteSms(ide);
+
+                    var isPreferred = lstObjPlayerInfo.Any(x => x.PlayerSMSID == ide.PlayerSMSID && x.Preferred == true);
+                    if (isPreferred)
+                    {
+                        var newPreferredInfo = lstObjPlayerInfo.Where(p=> p.PlayerSMSID != ide.PlayerSMSID && !p.BadSMS && !p.ContactStatusDesc.IsIn(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), ContactStatusTypeEnum.Bad.GetDisplayName()))?.OrderByDescending(p => p.UpdatedDate)?.FirstOrDefault();
+                        if (newPreferredInfo != null)
+                        {
+                            newPreferredInfo.Preferred = true;
+                            newPreferredInfo.UpdatedDate = DateTime.Now;
+                            clientManager.UpdateContactInfoSMS(newPreferredInfo);
+                        }
+                    }
                 }
                 if (ClientManager.EnrollmentMode == "edit")
                 {
@@ -359,27 +436,21 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        private void chkOptin_Click(object sender, RoutedEventArgs e)
-        {
-            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
-            {
-                StatusComboBox.SelectedValue = "3";
-            }
-            if (chkOptin.IsChecked == true)
-            {
-                StatusComboBox.SelectedValue = "2";
-            }
-        }
         private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
         {
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            if (StatusComboBox.SelectedItem != null)
             {
-                chkOptin.IsChecked = false;
-            }
-
-            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
-            {
-                chkOptin.IsChecked = true;
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 4)
+                {
+                    txtAccount.Text = string.Empty;
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
+                if (Convert.ToInt16(StatusComboBox.SelectedValue) == 5)
+                {
+                    chkOptin.IsChecked = false;
+                    Preferred.IsChecked = false;
+                }
             }
         }
 
@@ -390,18 +461,44 @@ namespace HALo.SideCar.Client.UserControls
                 Label lbl = new Label();
                 if (!FormValidator.IsValidLong(txtAccount.Text, lbl, "Account"))
                 {
-                    StatusComboBox.Text = "Yes";
-                    chkOptin.IsChecked = true;
+                    switch (Convert.ToInt64(StatusComboBox.SelectedValue))
+                    {
+                        case 2:
+                            {
+                                StatusComboBox.SelectedValue = 2;
+                                chkOptin.IsChecked = true;
+                            }
+                            break;
+                        case 4:
+                            {
+                                StatusComboBox.SelectedValue = 0;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                        case 5:
+                            {
+                                StatusComboBox.SelectedValue = 5;
+                                chkOptin.IsChecked = false;
+                            }
+                            break;
+                    }
                 }
-            }
-            else
-            {
-                StatusComboBox.Text = "None Provided";
-                chkOptin.IsChecked = false;
             }
 
         }
 
-       
+        private void chkPreferred_Click(object sender, RoutedEventArgs e)
+        {
+            if (!chkOptin.IsChecked.GetValueOrDefault(false) && !Preferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 0;
+            }
+            else if (chkOptin.IsChecked.GetValueOrDefault(false) || Preferred.IsChecked.GetValueOrDefault(false))
+            {
+                StatusComboBox.SelectedValue = 2;
+            }
+        }
+
+
     }
 }

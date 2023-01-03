@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Text;
-using HA.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public class OverRide
     {

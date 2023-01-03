@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System.ComponentModel;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System.Windows;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class TheoEarningsCalcVM : INotifyPropertyChanged
     {

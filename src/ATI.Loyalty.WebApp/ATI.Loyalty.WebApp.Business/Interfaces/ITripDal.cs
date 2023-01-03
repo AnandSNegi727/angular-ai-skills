@@ -1,3 +1,5 @@
+using Ati.Buckets.Models.BO.TripConfiguration;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.ExtendedBucketModels;
 using System;
 using System.Collections.Generic;
@@ -12,14 +14,6 @@ namespace BUSINESS.Interfaces
     /// </summary>
     public interface ITripDal
     {
-        /// <summary>
-        /// Gets the trips details.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <returns></returns>
-        DataSet GetTripsDetails(int playerID, string user);
-
         /// <summary>
         /// Usps the uc pl trip history trips.
         /// </summary>
@@ -43,7 +37,7 @@ namespace BUSINESS.Interfaces
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long tripnumber, long propertyid);
+        DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, bool useGameDate, List<Property> propertyIds, List<RatingIds> dataPoints);
 
         /// <summary>
         /// Usps the uc x property get by key.

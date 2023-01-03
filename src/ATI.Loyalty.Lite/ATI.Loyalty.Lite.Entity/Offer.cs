@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class Offer
@@ -417,6 +417,12 @@ namespace HALo.SideCar.Entity
 
         [DataMember]
         public string IssuedAmountPresentation { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this offer is private.
+        /// </summary>
+        [DataMember]
+        public string PrivateOffer { get; set; }
     }
     [DataContract]
     public class OfferRedeemDetails

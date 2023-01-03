@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" MaintainScrollPositionOnPostback="true"
-    CodeBehind="ManageMasterOfferEdit.aspx.cs" Inherits="HA.HALo.WebApp.MasterOfferEdit" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" MaintainScrollPositionOnPostback="true"
+    CodeBehind="ManageMasterOfferEdit.aspx.cs" Inherits="ATI.Loyalty.WebApp.MasterOfferEdit" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.ListControls" TagPrefix="ig" %>
@@ -68,7 +68,7 @@
 
     </div>
 
-    <div class="row">
+    <div id="divHidePageBasedOnAccess" runat="server" class="row">
         <div class="col-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
@@ -83,13 +83,13 @@
                     <div>
                         <div class="row form-group">
                             <div class="col-8 col-md-8">
-                                Offer Name
+                                <%= Localize("OfferName") %>
                                  <label class="required"></label>
                                 <asp:TextBox ID="txtOfferName" MaxLength="50" class="form-control form-control-sm" runat="server" />
                             </div>
 
                             <div class="col col-md">
-                                Status
+                               <%= Localize("Status") %> 
                                     <asp:DropDownList ID="ddlStatus" class="form-control form-control-sm" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged">
                                     </asp:DropDownList>
                             </div>
@@ -97,16 +97,16 @@
 
                         <div class="row form-group">
                             <div class="col col-md">
-                                Offer Code
+                                <%= Localize("OfferCode") %> 
                                     <asp:TextBox ID="txtOfferCode" MaxLength="50" ReadOnly="true" class="form-control form-control-sm disableTextBox" runat="server" />
                             </div>
                             <div class="col col-md">
-                                Offer Master ID
+                               <%= Localize("OfferMasterID") %>  
                                     <asp:TextBox ID="txtOfferMasterID" MaxLength="50" ReadOnly="true" class="form-control form-control-sm disableTextBox"
                                         runat="server"></asp:TextBox>
                             </div>
                             <div class="col col-md">
-                                Property/Property Group
+                               <%= Localize("PropertyGroup") %>
                                     <label class="required"></label>
                                 <asp:DropDownList ID="chklstproperties" class="form-control form-control-sm" runat="server" AutoPostBack="true" OnSelectedIndexChanged="btnPropertyChanged_Click">
                                 </asp:DropDownList>
@@ -115,21 +115,21 @@
                         <div class="row form-group">
                             <div class="col col-md">
                                 <label class="required">
-                                    Offer Type</label>
+                                  <%= Localize("OfferType") %>  </label>
                                 <asp:DropDownList ID="ddlOfferType" class="form-control form-control-sm" runat="server" AutoPostBack="true"
                                     OnSelectedIndexChanged="ddlOfferType_SelectedIndexChanged">
                                 </asp:DropDownList>
                             </div>
                             <div class="col col-md">
                                 <label class="required">
-                                    Offer SubType</label>
+                                   <%= Localize("OfferSubType") %>  </label>
                                 <asp:DropDownList ID="ddlOfferSubType" class="form-control form-control" runat="server"
                                     AutoPostBack="true" OnSelectedIndexChanged="ddlOfferSubType_SelectedIndexChanged">
                                 </asp:DropDownList>
 
                             </div>
                             <div class="col col-md">
-                                <label class="required">Value</label>
+                                <label class="required"><%= Localize("Value") %></label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text input-group-text-sm">$</span>
@@ -142,7 +142,7 @@
                         <div id="basicScheduletime">
                             <div class="row form-group startTime">
                                 <div class="col col-md">
-                                    <label class="required">Valid From Date</label>
+                                    <label class="required"><%= Localize("ValidFromDate") %></label>
                                     <div class="input-group date datePicker" id="startDate1" data-target-input="nearest">
                                         <asp:TextBox ID="txtStartDate" onkeypress="return false;" class="form-control form-control-sm datetimepicker-input date start" runat="server" data-target="#startDate1" />
                                         <div class="input-group-append" data-target="#startDate1" data-toggle="datetimepicker">
@@ -152,7 +152,7 @@
                                     <span class="calendar-wrapper" id="startDate" runat="server" clientidmode="Static"></span>
                                 </div>
                                 <div class="col col-md">
-                                    <label class="required">Valid From Time</label>
+                                    <label class="required"><%= Localize("ValidFromTime") %></label>
                                     <div class="input-group date timePicker" id="startTime" data-target-input="nearest">
                                         <asp:TextBox ID="txtStarttime" MaxLength="8" CssClass="form-control form-control-sm datetimepicker-input time start" runat="server" data-target="#startTime"></asp:TextBox>
                                         <div class="input-group-append" data-target="#startTime" data-toggle="datetimepicker">
@@ -162,13 +162,13 @@
                                     <span id="startTimedata" clientidmode="Static" runat="server"></span>
                                 </div>
                                 <div class="col col-md">
-                                    <label>Visible Before Days</label>
+                                    <label><%= Localize("VisibleBeforeDays") %></label>
                                     <asp:TextBox ID="txtVisibleBeforeDays" runat="server" Enabled="true" ReadOnly="true" class="form-control form-control-sm disableTextBox" MaxLength="3"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="row form-group endTime">
                                 <div class="col-4 col-md-4">
-                                    <label class="required">Valid To Date</label>
+                                    <label class="required"><%= Localize("ValidToDate") %></label>
                                     <div class="input-group date datePicker" id="endDate1" data-target-input="nearest">
                                         <asp:TextBox ID="txtEndDate" onkeypress="return false;" class="form-control form-control-sm datetimepicker-input date end" runat="server" data-target="#endDate1" />
                                         <div class="input-group-append" data-target="#endDate1" data-toggle="datetimepicker">
@@ -179,7 +179,7 @@
 
                                 </div>
                                 <div class="col-4 col-md-4">
-                                    <label class="required">Valid To Time</label>
+                                    <label class="required"><%= Localize("ValidToTime") %></label>
                                     <div class="input-group date timePicker" id="endTime" data-target-input="nearest">
                                         <asp:TextBox ID="txtEndTime" class="form-control form-control-sm datetimepicker-input time end" runat="server" MaxLength="8" data-target="#endTime" />
                                         <div class="input-group-append" data-target="#endTime" data-toggle="datetimepicker">
@@ -217,11 +217,11 @@
                             <div class="row form-group">
                                 <div class="col col-md">
                                     <div class="form-check">
-                                        <asp:RadioButton runat="server" ID="rtbExpirationDate" AutoPostBack="True" Text="Expiration Date" OnCheckedChanged="rtbExpirationHours_CheckedChanged" />
+                                        <asp:RadioButton runat="server" ID="rtbExpirationDate" AutoPostBack="True" Text="<%$Resources:ExpirationDate %>" OnCheckedChanged="rtbExpirationHours_CheckedChanged" />
                                     </div>
                                 </div>
                                 <div class="col col-md expirationdate" id="dvExpirationdate" runat="server">
-                                    <asp:Label ID="lblValidExpirationDate" runat="server" Text="Valid Expiration Date"></asp:Label>
+                                    <asp:Label ID="lblValidExpirationDate" runat="server" Text="<%$Resources:ValidExpirationDate %>"></asp:Label>
                                     <div class="input-group date datePicker" id="expirationDate" data-target-input="nearest">
                                         <asp:TextBox ID="txtExpirationDate" onkeypress="return false;" class=" form-control form-control-sm datetimepicker-input date start" runat="server" data-target="#expirationDate" />
                                         <div class="input-group-append" data-target="#expirationDate" data-toggle="datetimepicker">
@@ -232,7 +232,7 @@
 
                                 </div>
                                 <div class="col col-md expirationtime" id="dvExpirationtime" runat="server">
-                                    <asp:Label ID="lblValidExpirationTime" runat="server" Text="Valid Expiration Time"></asp:Label>
+                                    <asp:Label ID="lblValidExpirationTime" runat="server" Text="<%$Resources:ValidExpirationTime %>"></asp:Label>
                                     <div class="input-group date timePicker" id="expirationTime" data-target-input="nearest">
                                         <asp:TextBox ID="txtExpirationTime" MaxLength="8" CssClass=" form-control form-control-sm datetimepicker-input time" runat="server" data-target="#expirationTime"></asp:TextBox>
                                         <div class="input-group-append" data-target="#expirationTime" data-toggle="datetimepicker">
@@ -247,43 +247,43 @@
                         <div class="row">
                             <div class="col col-md">
                                 <label>
-                                    Valid Days</label><br />
+                                    <%= Localize("ValidDays") %></label><br />
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col col-md">
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="ChkSunday" Text="Sunday" runat="server" />
+                                    <asp:CheckBox ID="ChkSunday" Text="<%$Resources:Sunday %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="ChkMonday" Text="Monday" runat="server" />
+                                    <asp:CheckBox ID="ChkMonday" Text="<%$Resources:Monday %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="ChkTuesday" Text="Tuesday" runat="server" />
+                                    <asp:CheckBox ID="ChkTuesday" Text="<%$Resources:Tuesday %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="ChkWednesday" Text="Wednesday" runat="server" />
+                                    <asp:CheckBox ID="ChkWednesday" Text="<%$Resources:Wednesday %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="ChkThursday" Text="Thursday" runat="server" />
+                                    <asp:CheckBox ID="ChkThursday" Text="<%$Resources:Thursday %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="ChkFriday" Text="Friday" runat="server" />
+                                    <asp:CheckBox ID="ChkFriday" Text="<%$Resources:Friday %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="ChkSaturday" Text="Saturday" runat="server" />
+                                    <asp:CheckBox ID="ChkSaturday" Text="<%$Resources:Saturday %>" runat="server" />
                                 </div>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col col-md">
-                                <strong>Revenue Center Group Mapping </strong>
+                                <strong><%= Localize("RevenueCenterGroupMapping") %> </strong>
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col-5 col-md-5">
-                                Not Included
+                                <%= Localize("NotIncluded") %>
                                    <asp:TextBox ID="txtNotIncludedSearch" runat="server" MaxLength="20" CssClass="form-control form-control-sm" placeholder="Search"></asp:TextBox>
                                 <asp:ImageButton ID="btnNotIncludedSearch" Style="margin: 0px 0 0 -3px; vertical-align: top; height: 21px; display: none;"
                                     runat="server" AlternateText="Apply Filter" ImageUrl="~/Images/buttonView.png" OnClick="btnNotIncludedSearch_Click" />
@@ -318,7 +318,7 @@
 
                             </div>
                             <div class="col-5 col-md-5">
-                                Included
+                             <%= Localize("Included") %>
                                  <asp:TextBox ID="txtIncludeRoleSearch" runat="server" MaxLength="20" CssClass="form-control form-control-sm" placeholder="Search"></asp:TextBox>
                                 <asp:ImageButton ID="btnIncludedSearch" Style="margin: 0px 0 0 -3px; vertical-align: top; height: 21px; display: none;"
                                     runat="server" AlternateText="Apply Filter" ImageUrl="~/Images/buttonView.png" OnClick="btnIncludedSearch_Click" />
@@ -330,31 +330,31 @@
                         <div class="row form-group">
                             <div class="col col-md">
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="chkPrintable" Text="Printable?" runat="server" />
+                                    <asp:CheckBox ID="chkPrintable" Text="<%$Resources:Printable %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="chkReserve" Text="Reservable" runat="server" />
+                                    <asp:CheckBox ID="chkReserve" Text="<%$Resources:Reservable %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="chkPartialRedemptions" Text="Partially Redeemable" runat="server" />
+                                    <asp:CheckBox ID="chkPartialRedemptions" Text="<%$Resources:PartiallyRedeemable %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="chkKiosk" Text="Kiosk" runat="server" />
+                                    <asp:CheckBox ID="chkKiosk" Text="<%$Resources:Kiosk %>" runat="server" />
                                 </div>
                                 <div class="form-check-inline">
-                                    <asp:CheckBox ID="chkIsPrivate" Text="Private" runat="server" />
+                                    <asp:CheckBox ID="chkIsPrivate" Text="<%$Resources:Private %>" runat="server" />
                                 </div>
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col col-md">
-                                <label>Description</label>
+                                <label><%= Localize("Description") %></label>
                                 <asp:TextBox ID="txtOfferDescription" Height="80px" class="form-control form-control-sm" TextMode="MultiLine" runat="server" />
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col col-md">
-                                <label>Alternate Description</label>
+                                <label><%= Localize("AlternateDescription") %></label>
                                 <asp:TextBox ID="txtAlternateOfferDescription" Height="80px" MaxLength="255" TextMode="MultiLine"
                                     class="form-control" runat="server" />
                             </div>
@@ -362,7 +362,7 @@
 
                         <div class="row form-group">
                             <div class="col-3 col-md-3">
-                                <span class="required">Disclaimer:</span>
+                                <span class="required"><%= Localize("Disclaimer_Colon") %></span>
                                 <asp:DropDownList ID="ddlDisclaimer" class="form-control form-control-sm" runat="server" Width="100%"
                                     AutoPostBack="true" OnSelectedIndexChanged="ddlDisclaimer_SelectedIndexChanged">
                                 </asp:DropDownList>
@@ -376,7 +376,7 @@
 
                         <div class="row form-group">
                             <div class="col col-md">
-                                <label>Distribution Channel</label>
+                                <label><%= Localize("DistributionChannel") %></label>
                                 <asp:CheckBoxList runat="server" ID="chkLstDistChannel" RepeatDirection="Horizontal" Width="50%" />
                             </div>
                         </div>
@@ -386,31 +386,31 @@
                             <asp:Panel ID="pnlHotel" runat="server" Visible="false">
                                 <div class="row">
                                     <div class="col col-md">
-                                        <strong>Hotel</strong>
+                                        <strong><%= Localize("Hotel") %></strong>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md">
-                                        <label>Billing Department</label>
+                                        <label><%= Localize("BillingDepartment") %></label>
                                         <asp:TextBox ID="txtHotelBillDept" class="form-control form-control-sm" runat="server" MaxLength="200"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvH_GeneralOffer" runat="server">
-                                        <label>General Offer</label>
+                                        <label><%= Localize("GeneralOffer") %></label>
                                         <asp:DropDownList ID="ddlHotelGenOffer" class="form-control form-control-sm" runat="server" OnSelectedIndexChanged="ddlHotelGenOffer_SelectedIndexChanged" AutoPostBack="true">
                                         </asp:DropDownList>
                                     </div>
                                     <div class="col col-md" id="dvH_Barcode" runat="server">
-                                        <label>General Offer Barcode</label>
+                                        <label><%= Localize("GeneralOfferBarcode") %></label>
                                         <asp:TextBox ID="txtHotelGenBarcode" MaxLength="255" runat="server" ReadOnly="true" class="form-control form-control-sm disableTextBox numeric"></asp:TextBox>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md" id="dvH_YieldRank" runat="server">
-                                        <label>Yield Rank</label>
+                                        <label><%= Localize("YieldRank") %></label>
                                         <asp:TextBox ID="txtHtlRank" class="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvH_ResnetCode" runat="server">
-                                        <label>Resnet Code</label>
+                                        <label><%= Localize("ResnetCode") %></label>
                                         <asp:TextBox ID="txtResnetCode" class="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                     </div>
                                     <div class="col col-md"></div>
@@ -421,22 +421,22 @@
 
                                 <div class="row">
                                     <div class="col col-md">
-                                        <strong>Food</strong>
+                                        <strong><%= Localize("Food") %></strong>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md">
                                         <label>
-                                            Billing Department</label>
+                                           <%= Localize("BillingDepartment") %></label>
                                         <asp:TextBox ID="txtFoodBillDept" class="form-control form-control-sm" runat="server" MaxLength="200"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvF_GeneralOffer" runat="server">
-                                        <label>General Offer</label>
+                                        <label><%= Localize("GeneralOffer") %></label>
                                         <asp:DropDownList ID="ddlFoodGenOffer" CssClass="form-control form-control-sm" runat="server" OnSelectedIndexChanged="ddlFoodGenOffer_SelectedIndexChanged" AutoPostBack="true">
                                         </asp:DropDownList>
                                     </div>
                                     <div class="col col-md" id="dvF_Barcode" runat="server">
-                                        <label>General Offer Barcode</label>
+                                        <label><%= Localize("GeneralOfferBarcode") %></label>
                                         <asp:TextBox ID="txtFoodGenBarcode" MaxLength="255" runat="server" ReadOnly="true" class="form-control form-control-sm disableTextBox numeric"></asp:TextBox>
                                     </div>
                                 </div>
@@ -446,21 +446,21 @@
                             <asp:Panel ID="pnlPromo" runat="server" Visible="false">
                                 <div class="row">
                                     <div class="col col-md">
-                                        <strong>Promo</strong>
+                                        <strong><%= Localize("Promo") %></strong>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md">
-                                        <label>Billing Department</label>
+                                        <label><%= Localize("BillingDepartment") %></label>
                                         <asp:TextBox ID="txtPromoBillDept" class="form-control form-control-sm" runat="server" MaxLength="200"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvPR_GeneralOffer" runat="server">
-                                        <label>General Offer</label>
+                                        <label><%= Localize("GeneralOffer") %></label>
                                         <asp:DropDownList ID="ddlPromoGeneralOffer" CssClass="form-control form-control-sm" runat="server" OnSelectedIndexChanged="ddlPromoGeneralOffer_SelectedIndexChanged" AutoPostBack="true">
                                         </asp:DropDownList>
                                     </div>
                                     <div class="col col-md" id="dvPR_Barcode" runat="server">
-                                        <label>General Offer Barcode</label>
+                                        <label><%= Localize("GeneralOfferBarcode") %></label>
                                         <asp:TextBox ID="txtPromoGenBarcode" MaxLength="255" runat="server" ReadOnly="true" class="form-control form-control-sm disableTextBox numeric"></asp:TextBox>
                                     </div>
                                 </div>
@@ -469,31 +469,31 @@
                             <asp:Panel ID="pnlGaming" runat="server" Visible="false">
                                 <div class="row">
                                     <div class="col col-md">
-                                        <strong>Gaming</strong>
+                                        <strong><%= Localize("Gaming") %></strong>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md">
-                                        <label>Billing Department</label>
+                                        <label><%= Localize("BillingDepartment") %></label>
                                         <asp:TextBox ID="txtGameBillDept" class="form-control form-control-sm" runat="server" MaxLength="200"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvG_GeneralOffer" runat="server">
-                                        <label>General Offer</label>
+                                        <label><%= Localize("GeneralOffer") %></label>
                                         <asp:DropDownList ID="ddlGameGenOffer" class="form-control form-control-sm" runat="server" OnSelectedIndexChanged="ddlGameGenOffer_SelectedIndexChanged" AutoPostBack="true">
                                         </asp:DropDownList>
                                     </div>
                                     <div class="col col-md" id="dvG_Barcode" runat="server">
-                                        <label>General Offer Barcode</label>
+                                        <label><%= Localize("GeneralOfferBarcode") %></label>
                                         <asp:TextBox ID="txtGameGenOffeBarcode" MaxLength="255" runat="server" ReadOnly="true" class="form-control form-control-sm disableTextBox "></asp:TextBox>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md" id="dvF_GroupCode" runat="server">
-                                        <label>Group Code</label>
+                                        <label><%= Localize("GroupCode") %></label>
                                         <asp:TextBox ID="txtGameGrpCode" class="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvF_Multiplier" runat="server">
-                                        <label>Multiplier</label>
+                                        <label><%= Localize("Multiplier") %></label>
                                         <asp:TextBox ID="txtGameMultiplier" class="form-control form-control-sm numeric" runat="server" MaxLength="4"></asp:TextBox>
                                     </div>
                                     <div class="col col-md"></div>
@@ -504,35 +504,35 @@
 
                                 <div class="row">
                                     <div class="col col-md">
-                                        <strong>Promotion</strong>
+                                        <strong><%= Localize("Promotion") %></strong>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md">
-                                        <label>Billing Department</label>
+                                        <label><%= Localize("BillingDepartment") %></label>
                                         <asp:TextBox ID="txtPromotionBillDept" class="form-control form-control-sm" runat="server" MaxLength="200"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvP_GeneralOffer" runat="server">
-                                        <label>General Offer</label>
+                                        <label><%= Localize("GeneralOffer") %></label>
                                         <asp:DropDownList ID="ddlPromoGenOffer" class="form-control form-control-sm" runat="server" OnSelectedIndexChanged="ddlPromoGenOffer_SelectedIndexChanged" AutoPostBack="true">
                                         </asp:DropDownList>
                                     </div>
                                     <div class="col col-md" id="dvP_Barcode" runat="server">
-                                        <label>General Offer Barcode</label>
+                                        <label><%= Localize("GeneralOfferBarcode") %></label>
                                         <asp:TextBox ID="txtPromoGenOfferBarcode" MaxLength="255" runat="server" ReadOnly="true" class="form-control form-control-sm disableTextBox "></asp:TextBox>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col col-md" id="dvP_MysteryPrize" runat="server">
-                                        <label>Mystery Prize</label>
+                                        <label><%= Localize("MysteryPrize") %></label>
                                         <asp:TextBox ID="txtPromoMysterypPrize" class="form-control form-control-sm" runat="server" MaxLength="200"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvP_SweepStakes" runat="server">
-                                        <label>Sweepstakes</label>
+                                        <label><%= Localize("Sweepstakes") %></label>
                                         <asp:TextBox ID="txtPromoSweepStakes" class="form-control form-control-sm" runat="server" MaxLength="200"></asp:TextBox>
                                     </div>
                                     <div class="col col-md" id="dvP_Entries" runat="server">
-                                        <label>Entries</label>
+                                        <label><%= Localize("Entries") %></label>
                                         <asp:TextBox ID="txtPromoEntry" runat="server" CssClass="form-control form-control-sm numeric" MaxLength="4"></asp:TextBox>
                                     </div>
                                 </div>
@@ -1030,6 +1030,9 @@
             $("#dvSuccessCommonModalPopup .modal-title").html('Manage Master Offer');
             $("#dvSuccessCommonModalPopup .modal-body").html(msg);
             $("#dvSuccessCommonModalPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+        function LogoutToMain() {
+            parent.RedirectToLogin();
         }
 
         function Close() {

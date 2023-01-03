@@ -1,6 +1,8 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEnrollmentType.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment_Configuration.ucEnrollmentType" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEnrollmentType.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucEnrollmentType" %>
 
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
+<script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
 <script type="text/javascript">
     //Search Filter TextBox
     function SearchList() {
@@ -18,10 +20,42 @@
         var newOptions = $el.data("options").filter(function () {
             var text = $(this).text();
             text = text.toLowerCase();
-            return text.match(str);
+            var matchedData = text.indexOf(str) >= 0 ? text : null;
+            return matchedData;
         });
         $el.empty().append(newOptions);
     };
+
+    function RenderMultiSelectDropDown() {
+
+        $('#<%=lstProperty.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left property-class',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            selectAllNumber: false,
+            nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
+                nSelectedText: '<%= Globalize("Selected") %>',
+                allSelectedText: '<%= Localize("AllPropertySelected") %>',
+                selectAllText: '<%= Globalize("SelectAll") %>'
+            });
+    }
+
+    function SetMultiselectDropdown() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+    }
+
+    $(document).ready(function () {
+        RenderMultiSelectDropDown();
+        SetMultiselectDropdown();
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_endRequest(function () {
+            RenderMultiSelectDropDown();
+            SetMultiselectDropdown();
+        })
+    });
 
 </script>
 
@@ -29,7 +63,7 @@
     <div class="col-12 col-md-12 col-sm-12">
         <div class="card card-outline">
              <div class="card-header">
-                 <h3 class="card-title">Enrollment Type</h3>
+                 <h3 class="card-title"><%= Localize("ENROLLMENT_TYPE") %></h3>
                 <div class="card-tools">
                     <button type="button" class="btn btn-tool" data-card-widget="maximize">
                         <i class="fas fa-expand"></i>
@@ -45,7 +79,7 @@
                             <asp:ListItem Text="Active" Value="Active"></asp:ListItem>
                             <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
                         </asp:DropDownList>
-                        <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchList()" onsearch="SearchList()" runat="server" placeholder="Search"
+                        <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchList()" onsearch="SearchList()" runat="server" placeholder="<%$Resources:SEARCH %>"
                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
                         <asp:ListBox ID="lstAccountType" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                             Style="height: 94%; border-top: none;" OnSelectedIndexChanged="lstAccountType_SelectedIndexChanged"></asp:ListBox>
@@ -55,7 +89,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-tools p-2">
-                                    <asp:LinkButton ID="btnAddEnrollmentType" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Enrollment Type" OnClick="btnAddEnrollmentType_Click">
+                                    <asp:LinkButton ID="btnAddEnrollmentType" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:ADD_ENROLLMENT_TYPE %>" OnClick="btnAddEnrollmentType_Click">
                                             <i class="fa fa-plus"></i>     
                                     </asp:LinkButton>
                                 </div>
@@ -64,16 +98,17 @@
                             <div class="card-body">
                                 <div class="row form-group">
                                     <div class="col-4 col-md-4">
-                                        <asp:Label ID="lblEnrollmentName" runat="server" Text="Enrollment Name"></asp:Label>
+                                        <asp:Label ID="lblEnrollmentName" runat="server" Text="<%$Resources:ENROLLMENT_NAME %>"></asp:Label>
                                         <asp:TextBox ID="txtEnrollmentName" MaxLength="25" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                     </div>
-                                    <div class="col-4 col-md-4">
-                                        <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
-                                        <asp:DropDownList ID="ddlProperty" runat="server" CssClass="form-control form-control-sm searchable">
-                                        </asp:DropDownList>
+                                    <div class="col-4 col-md-4 text-left">
+                                        <div class="form-group">
+                                            <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>"></asp:Label>                                            
+                                            <asp:ListBox ID="lstProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />                                            
+                                        </div>                                        
                                     </div>
                                     <div class="col-4 col-md-4">
-                                        <asp:Label ID="lblPropertyName" runat="server" Text="Account Type"></asp:Label>
+                                        <asp:Label ID="lblPropertyName" runat="server" Text="<%$Resources:ACCOUNT_TYPE %>"></asp:Label>
                                         <asp:DropDownList ID="ddlAccountType" runat="server" CssClass="form-control form-control-sm searchable">
                                         </asp:DropDownList>
                                     </div>                                     
@@ -81,7 +116,7 @@
 
                                 <div class="row">
                                     <div class="col-4 col-md-4">
-                                        <asp:CheckBox runat="server" ID="chkDefault" Text="Default" ></asp:checkbox>                        
+                                        <asp:CheckBox runat="server" ID="chkDefault" Text="<%$Resources:DEFAULT %>" ></asp:checkbox>                        
                                     </div>
                                 </div>
 
@@ -89,10 +124,10 @@
                                     <div class="col-12 col-md-12">
                                         <table class="table table-head-fixed text-nowrap">
                                             <tr>
-                                                <th>Information Available</th>
-                                                <th>Required</th>
-                                                <th>Optional</th>
-                                                <th>Not Visible</th>
+                                                <th><%= Localize("INFORMATION_AVAILABLE") %></th>
+                                                <th><%= Localize("REQUIRED") %></th>
+                                                <th><%= Localize("OPTIONAL") %></th>
+                                                <th><%= Localize("NOT_VISIBLE") %></th>
                                             </tr>
 
                                             <tr>
@@ -446,8 +481,8 @@
                             </div>
 
                             <div class="card-footer text-right">
-                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                <asp:Button ID="btnSave" runat="server" Text="Save" Visible="false" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global, Save %>" Visible="false" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                             </div>
                         </div>
                     </div>

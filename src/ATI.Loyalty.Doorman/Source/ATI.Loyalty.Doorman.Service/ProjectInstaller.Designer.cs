@@ -1,4 +1,4 @@
-﻿namespace HA.HALo.Lounge.Service
+namespace HA.HALo.Lounge.Service
 {
     partial class ProjectInstaller
     {

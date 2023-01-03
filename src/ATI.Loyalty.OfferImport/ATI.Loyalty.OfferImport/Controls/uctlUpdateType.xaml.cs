@@ -1,16 +1,17 @@
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Resources;
 using System.IO;
 using System.Net;
 using System.Reflection;
+using ATI.Loyalty.OfferImport.Enum;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for UctlUpdateType.xaml - Step 2
@@ -32,7 +33,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonBack_Click", "OfferUploadUtility.UctlUpdateType", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonBack_Click", "ATI.Loyalty.OfferImport.UctlUpdateType", ex.Message);
             }
         }
 
@@ -56,7 +57,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonNext_Click", "OfferUploadUtility.UctlUpdateType", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonNext_Click", "ATI.Loyalty.OfferImport.UctlUpdateType", ex.Message);
             }
         }
 
@@ -80,7 +81,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("BindDropDown", "OfferUploadUtility.uctlUpdateType", ex.Message);
+                ErrorLoggerDal.ErrorLog("BindDropDown", "ATI.Loyalty.OfferImport.uctlUpdateType", ex.Message);
             }
         }
 
@@ -103,7 +104,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ComboBoxUpdateType_SelectionChanged", "OfferUploadUtility.UctlUpdateType", ex.Message);
+                ErrorLoggerDal.ErrorLog("ComboBoxUpdateType_SelectionChanged", "ATI.Loyalty.OfferImport.UctlUpdateType", ex.Message);
             }
         }
 
@@ -115,7 +116,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UserControl_Loaded", "OfferUploadUtility.UctlUpdateType", ex.Message);
+                ErrorLoggerDal.ErrorLog("UserControl_Loaded", "ATI.Loyalty.OfferImport.UctlUpdateType", ex.Message);
             }
         }
 
@@ -159,13 +160,13 @@ namespace OfferUploadUtility.Controls
                     }
                     else
                     {
-                        ErrorLoggerDal.ErrorLog("DownloadSample_Click", "OfferUploadUtility.UctlUpdateType", Resource.FILENOTAVAILABLEFORDOWNLOAD);                                                
+                        ErrorLoggerDal.ErrorLog("DownloadSample_Click", "ATI.Loyalty.OfferImport.UctlUpdateType", Resource.FILENOTAVAILABLEFORDOWNLOAD);                                                
                     }
                 }
             }
             catch(Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("DownloadSample_Click", "OfferUploadUtility.UctlUpdateType", ex.ToString());
+                ErrorLoggerDal.ErrorLog("DownloadSample_Click", "ATI.Loyalty.OfferImport.UctlUpdateType", ex.ToString());
             }
         }
     }

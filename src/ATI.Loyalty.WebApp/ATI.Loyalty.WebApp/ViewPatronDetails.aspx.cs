@@ -3,15 +3,12 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.Messages;
-using Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS;
@@ -19,23 +16,29 @@ using BUSINESS.Enums;
 using BUSINESS.Utility;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Event_Management;
-using HA.HALo.WebApp.Utils;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Event_Management;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.Framework.Data;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-namespace HA.HALo.WebApp
+using ATI.Loyalty.WebApp.Resources;
+using BUSINESS.Manager;
+using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+
+namespace ATI.Loyalty.WebApp
 {
     public partial class ViewPatronDetails : BasePage
     {
@@ -56,6 +59,8 @@ namespace HA.HALo.WebApp
         SessionInfo objSessionInfo = new SessionInfo();
         GroupPermissionInfo _objGroupPermission;
         List<EventBlocks> _lstBlockDetails;
+        DashBoardOfferManager _objOffer = new DashBoardOfferManager();
+        PropertyGroupManager propGroupManager = null;
         private int SessionUserId
         {
             get
@@ -425,7 +430,7 @@ namespace HA.HALo.WebApp
                                     return;
                                 }
                             }
-                            if(lblerror.Text ==  string.Empty || lblerror.Visible == false)
+                            if (lblerror.Text == string.Empty || lblerror.Visible == false)
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
                         }
                     }
@@ -489,7 +494,7 @@ namespace HA.HALo.WebApp
                         if (_lstBlockDetails != null && _lstBlockDetails.FirstOrDefault(x => x.BlockAllocationID.ToString() == Session[BLOCK_ALLOCATION_ID].ToString() &&
                                   statusVal == Convert.ToInt64(AllocationStatus.PickedUp)) != null)
                         {
-                            lblerror.Text = Resources.Resource.TICKET_PICKED_UP_ERROR;
+                            lblerror.Text = Resource.TICKET_PICKED_UP_ERROR;
 
                             //Guests can still be added.
                             var values = pnlAddedGuest.Controls.OfType<ucViewPatronDetails>().ToList();
@@ -537,6 +542,42 @@ namespace HA.HALo.WebApp
 
                             _eventBlockManager.InsertBlockAllocation(Convert.ToInt64(Session["PlayerId"]), Scheduleid, statusVal, AllocationCountVal, strUserName, defaultPropertyID);
                         }
+
+                        string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
+                        List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(Scheduleid);
+                        PatronOffer patronOffer = CreatePatronOfferObj(lstBlockDetails, defaultPropertyID);
+                        OfferInsertPlayer offerInsertPlayer = new OfferInsertPlayer();
+                        if (!statusWithOffer.Contains(hdnAllocationStatus.Value) &&
+                            (statusVal == 1 || statusVal == 2 || statusVal == 7))
+                        {
+
+                            if (patronOffer != null)
+                            {
+                                List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
+                                offerInsertPlayer.PlayerId = playerId;
+                                lPlayerIds.Add(offerInsertPlayer);
+                                patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+
+                                DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
+                                if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                {
+                                    ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+                                }
+                            }
+                        }
+                        else if (statusWithOffer.Contains(hdnAllocationStatus.Value) && (statusVal == 3 || statusVal == 4 || statusVal == 8))
+                        {
+                            List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
+                            OfferInsertPlayer offerRemovetlayer = new OfferInsertPlayer();
+                            offerRemovetlayer.PlayerId = playerId;
+                            lPlayerIds.Add(offerRemovetlayer);
+                            DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer);
+
+                            if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
+
+                        }
                     }
                 }
             }
@@ -546,6 +587,63 @@ namespace HA.HALo.WebApp
             }
             return totalAmountToCharged;
         }
+        private List<PlayerOffer> GetMapPlayerOffer(DataTable dt)
+        {
+            List<PlayerOffer> lstPlayerOffer = new List<PlayerOffer>();
+
+            if (dt != null)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    PlayerOffer playerOffer = new PlayerOffer
+                    {
+                        PlayerOfferId = Convert.ToInt64(row["playerofferid"]),
+                        OfferMasterId = Convert.ToInt64(row["OfferMasterId"]),
+                        OfferTypeId = Convert.ToInt64(row["offertypeid"]),
+                        OfferName = row["offername"].ToString(),
+                        OfferCode = row["OfferCode"].ToString(),
+                        OfferTypeName = row["offertypename"].ToString(),
+                        OfferStatus = row["Status"].ToString(),
+                    };
+
+                    lstPlayerOffer.Add(playerOffer);
+                }
+            }
+            return lstPlayerOffer;
+        }
+        private PatronOffer CreatePatronOfferObj(List<EventBlockDetail> lstBlockDetails, long defaultPropertyID)
+        {
+            PatronOffer patronOffer = null;
+
+            DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "");
+            objSessionInfo = (SessionInfo)Session["UserSessionData"];
+
+            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
+            {
+                DataRow offer = dsOfferDetail.Tables[0].Rows[0];
+                if (SafeDataUtil.SafeBool(offer["IsPrivate"].ToString()) && !_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
+                    return null;
+
+                patronOffer = new PatronOffer();
+                propGroupManager = new PropertyGroupManager();
+                patronOffer.OfferName = lstBlockDetails[0].OfferName;
+                patronOffer.OfferType = SafeDataUtil.SafeString(offer["OfferType"]);
+                patronOffer.ExpirationDate = SafeDataUtil.SafeDateTime(offer["Expiration"]);
+                patronOffer.Amount = SafeDataUtil.SafeDecimal(offer["GrossAmount"]);
+                patronOffer.OfferMasterId = lstBlockDetails[0].OfferID;
+                patronOffer.TransactionDate = DateTime.Now;
+                patronOffer.Quantity = SafeDataUtil.SafeLong(offer["Quantity"]);
+                patronOffer.Status = 1;
+                patronOffer.UserId = objSessionInfo.LoginName;
+                patronOffer.AuthorizerId = objSessionInfo.LoginName;
+                patronOffer.SourcePropertyId = defaultPropertyID;
+                ITimeZoneWrapper _timeZoneWrapper = new TimeZoneWrapper();
+                patronOffer.GamingDate = _timeZoneWrapper.GetPropertyGamingDate(patronOffer.SourcePropertyId.Value, DateTimeOffset.Now);
+                patronOffer.AssignmentSource = "EventBlock";
+            }
+            return patronOffer;
+        }
+
 
         protected void btnProceed_OnClick(object sender, EventArgs e)
         {
@@ -942,7 +1040,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

@@ -1,7 +1,7 @@
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System.Collections.Generic;
 
-namespace HALo.SideCar.Client.Interfaces
+namespace ATI.Loyalty.Lite.Client.Interfaces
 {
     public interface IPlayerBusiness
     {

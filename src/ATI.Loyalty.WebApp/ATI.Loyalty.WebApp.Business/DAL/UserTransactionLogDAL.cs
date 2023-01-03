@@ -1,7 +1,7 @@
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,8 @@ namespace BUSINESS.DAL
         public static List<UserTransactionLogs> GetTransactionLog(string userId, string CorpPropCode, DateTime? fromDate, DateTime? toDate, long? TranID)
         {
             List<UserTransactionLogs> objList = new List<UserTransactionLogs>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_TransactionLog_GetByUser");
 
             dbCommand.CommandTimeout = 300;
@@ -80,7 +81,8 @@ namespace BUSINESS.DAL
         public static List<string> GetUserIds()
         {
             List<string> objList = new List<string>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_UserTransactionLog_GetUserID");
 
             try
@@ -105,7 +107,8 @@ namespace BUSINESS.DAL
         public static DataSet GetUsers()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_UserLogin_Sel");
             try
             {

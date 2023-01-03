@@ -3,9 +3,9 @@ using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -18,8 +18,9 @@ using System.Text;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageGroups : BasePage
     {
@@ -32,6 +33,8 @@ namespace HA.HALo.WebApp
         private readonly PropertyManager _objPropertyManager = new PropertyManager();
         private readonly PlayerManager _objPlayerManager = new PlayerManager();
         private readonly MergeAccountInquiryManager _objMergeAccountInquiryManager = new MergeAccountInquiryManager();
+        private const string PlayerGroups = "-PlayerGroups";
+        private const string PlayerInfo = "PlayerInfo";
 
         private enum ActiveFilter
         {
@@ -326,6 +329,9 @@ namespace HA.HALo.WebApp
                             _objManager.InsertGroupPlayer(InvitedPlayers, _objSessionInfo.LoginName);
                         }
                         string message = string.Format("Record {0} successfully", (hidID.Value == "0" ? "inserted" : "updated"));
+                        #region Invalidate Cache for Player Groups
+                        InvalidateCache(InvitedPlayers);
+                        #endregion
                         ClearControls();
                         EnableDisableControls(false);
                         ApplyListBoxFilter();
@@ -586,7 +592,7 @@ namespace HA.HALo.WebApp
                                 if (Session[DEFAULT_PROP] != null)
                                 {
                                     _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                                    _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                                     manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, PlayerID, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                                 }
                                 _Dap = manageGroupRestricted.IsRestricted;
@@ -638,6 +644,9 @@ namespace HA.HALo.WebApp
                         }
                         else
                         {
+                            #region Ivalidate Cache
+                            InvalidateCache(objDictionary);
+                            #endregion
                             if (Convert.ToString(Session["UploadFailedUniversalIds"]) != "" || Convert.ToString(Session["PlayerExistsUniversalIds"]) != "")
                             {
                                 string UploadFailedUniversalIds = string.Empty;
@@ -688,6 +697,28 @@ namespace HA.HALo.WebApp
             }
         }
 
+        private void InvalidateCache(Dictionary<string, PlayerGroupUpload> objDictionary)
+        {
+            List<string> cacheKeys = new List<string>();
+            foreach(var key in objDictionary.Keys)
+            {
+                cacheKeys.Add(key + PlayerGroups);
+            }
+
+            if(cacheKeys != null && cacheKeys.Count > 0)
+            {
+                try
+                {
+                    ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
+                }
+                catch(Exception ex)
+                {
+                    LoggingManager.WriteError(ex);
+                }
+               
+            }         
+        }
+
         /// <summary>
         /// Add Single Player to Invitation List
         /// </summary>
@@ -716,7 +747,7 @@ namespace HA.HALo.WebApp
                         if (Session[DEFAULT_PROP] != null)
                         {
                             _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                             manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, playerId, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                         }
                         dap = manageGroupRestricted.IsRestricted;
@@ -786,7 +817,11 @@ namespace HA.HALo.WebApp
                             else
                             {
                                 txtPlayerId.Text = string.Empty;
-                                ShowMessage(true, "Player Uploaded Successfully");                                
+                                ShowMessage(true, "Player Uploaded Successfully");
+                                if(Convert.ToInt64(hidID.Value) > 0)
+                                {
+                                    InvalidateCache(objDictionary);
+                                }                           
                                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                     "dismissPop();", true);
                                 if (Convert.ToInt64(hidID.Value) > 0)
@@ -839,8 +874,24 @@ namespace HA.HALo.WebApp
         {
             try
             {
+               
                 if (Convert.ToInt64(hidID.Value) > 0)
+                {
+                    Dictionary<string, PlayerGroupUpload> keys = new Dictionary<string, PlayerGroupUpload>();
+                    DataSet ds = _objManager.GetPlayerListByGroup(Convert.ToInt64(hidID.Value));
+                    if(ds != null && ds.Tables[0].Rows.Count > 0)
+                    {                     
+                        foreach (DataRow dr in ds.Tables[0].Rows)
+                        {
+                            keys.Add(dr["UniversalPlayerID"].ToString(), new PlayerGroupUpload());
+                        }                       
+                    }
+                    if(keys.Count > 0)
+                    {
+                        InvalidateCache(keys);
+                    }
                     _objManager.ClearList(new GroupDetail { Id = Convert.ToInt64(hidID.Value) });
+                }                   
                 else
                     InvitedPlayers = new Dictionary<string, PlayerGroupUpload>();
                 ShowMessage(true, "List Cleared");                

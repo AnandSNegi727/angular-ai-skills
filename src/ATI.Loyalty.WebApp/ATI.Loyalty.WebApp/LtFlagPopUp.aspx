@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="LtFlagPopUp.aspx.cs" Inherits="HA.HALo.WebApp.LtFlagPopUp" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="LtFlagPopUp.aspx.cs" Inherits="ATI.Loyalty.WebApp.LtFlagPopUp" %>
 
 <!DOCTYPE html>
 
@@ -26,9 +26,9 @@
              height: 60px;
             width: 70px;
             padding: 10px;
-            background-color: Black;
+            background-color: #D7BDE2;
             font-size: 24px;
-            color: White;
+            color: Black;
             text-align: center;
         }
     </style>
@@ -46,13 +46,13 @@
                 <div class="card card-outline card-info">
                     <div id="Div1" visible="true" runat="server" class="card-body" style="height: 200px;">
                         <div class="IncompleteBox">
-                            Lt
+                            LT
                         </div>
                         <div class="row form-group">
                             <div class="col-12 col-md-12">
                                 <table>
                                     <tr>
-                                        <td>Credit </td>
+                                        <td>Credit Limited </td>
                                     </tr>
                                     <tr>
                                         <td></td>

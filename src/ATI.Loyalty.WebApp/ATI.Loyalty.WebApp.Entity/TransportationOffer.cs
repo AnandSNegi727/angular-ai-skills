@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     /// <summary>
     /// 
@@ -35,6 +35,10 @@ namespace HA.HALo.WebApp.Entity
         public long ID { get; set; }
 
         public string Name { get; set; }
-
+        
+        /// <summary>
+        /// property defines wheather an award is private or not
+        /// </summary>
+        public bool IsPrivate { get; set; }
     }
 }

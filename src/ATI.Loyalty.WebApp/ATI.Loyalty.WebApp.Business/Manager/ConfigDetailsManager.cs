@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class ConfigDetailsManager
     {
@@ -201,13 +201,13 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool GetConfigPropDetailByConfigAndPropID(string configCode, long propertyID)
         {
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.HALOCoreCnnString);
+            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
             return configBll.GetConfigPropDetailByConfigAndPropID(configCode, propertyID);
         }
 
         public List<UC_X_ConfigPropDetail> GetPropertyConfig(string configCode, long? propertyID)
         {
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.HALOCoreCnnString);
+            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
             return configBll.GetPropertyConfigByCode(configCode, propertyID);
         }
         #endregion

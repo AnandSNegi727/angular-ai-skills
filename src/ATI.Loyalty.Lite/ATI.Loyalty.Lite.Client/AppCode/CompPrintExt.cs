@@ -5,9 +5,10 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client;
+using ATI.Loyalty.Lite.Client.Manager;
 
-namespace HALo.SideCar.Client.AppCode
+namespace ATI.Loyalty.Lite.Client.AppCode
 {
     public class CompPrintExt
     {

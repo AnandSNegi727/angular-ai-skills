@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -168,6 +168,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddlBucket;
 
         /// <summary>
+        /// lblCompValueCurrency control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblCompValueCurrency;
+
+        /// <summary>
         /// txtCompValue control.
         /// </summary>
         /// <remarks>
@@ -175,6 +184,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCompValue;
+
+        /// <summary>
+        /// lblInternalCompValCurrency control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblInternalCompValCurrency;
 
         /// <summary>
         /// txtInternalCompVal control.

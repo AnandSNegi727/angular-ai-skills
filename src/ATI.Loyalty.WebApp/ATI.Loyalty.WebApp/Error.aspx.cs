@@ -1,3 +1,4 @@
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,9 +6,9 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
-    public partial class Error : Page
+    public partial class Error : BasePage
     {
         protected void Page_Load(object sender, EventArgs e)
         {

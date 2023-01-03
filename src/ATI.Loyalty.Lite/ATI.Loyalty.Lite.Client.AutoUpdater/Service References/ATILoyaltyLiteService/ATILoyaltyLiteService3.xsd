@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Earnings" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Earnings" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:complexType name="ArrayOfPlayerEarnings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerEarnings" nillable="true" type="tns:PlayerEarnings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerEarnings" nillable="true" type="tns:ArrayOfPlayerEarnings" />
+  <xs:complexType name="PlayerEarnings">
+    <xs:sequence>
+      <xs:element name="_x003C_Amount_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_CurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DataPrecision_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_GamingDate_x003E_k__BackingField" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerEarnings" nillable="true" type="tns:PlayerEarnings" />
+  <xs:complexType name="ArrayOfPlayerEarningTransactions">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerEarningTransactions" nillable="true" type="tns:PlayerEarningTransactions" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerEarningTransactions" nillable="true" type="tns:ArrayOfPlayerEarningTransactions" />
+  <xs:complexType name="PlayerEarningTransactions">
+    <xs:sequence>
+      <xs:element name="_x003C_Action_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Amount_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_BucketViewId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_Bucket_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DataPrecision_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_EarnedOn_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_EarningTypeName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_FormattedAmount_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_GamingDate_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_InterfaceName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsRatingFailure_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_PropertyId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_Property_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_RatingID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_RuleId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_RuleName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Status_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/System" name="_x003C_TransactionDTO_x003E_k__BackingField" type="q1:DateTimeOffset" />
+      <xs:element name="_x003C_TransactionDateTime_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_TransactionID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_TransactionInitiator_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TransactionType_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerEarningTransactions" nillable="true" type="tns:PlayerEarningTransactions" />
+  <xs:complexType name="ArrayOfPeriodicAwardInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PeriodicAwardInfo" nillable="true" type="tns:PeriodicAwardInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPeriodicAwardInfo" nillable="true" type="tns:ArrayOfPeriodicAwardInfo" />
+  <xs:complexType name="PeriodicAwardInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ID" type="xs:long" />
+      <xs:element minOccurs="0" name="PeriodicAwardID" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PeriodicAwardInfo" nillable="true" type="tns:PeriodicAwardInfo" />
+</xs:schema>

@@ -194,7 +194,7 @@
     <value>saved</value>
   </data>
   <data name="Success" xml:space="preserve">
-    <value>Success !</value>
+    <value>Success!</value>
   </data>
   <data name="Timeframe" xml:space="preserve">
     <value>Timeframe</value>
@@ -391,58 +391,133 @@
   <data name="Account" xml:space="preserve">
     <value>Account#</value>
   </data>
-	<data name="AccountStatus" xml:space="preserve">
+  <data name="AccountStatus" xml:space="preserve">
     <value>Account Status</value>
   </data>
-	<data name="Address" xml:space="preserve">
+  <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
-	<data name="DOB" xml:space="preserve">
+  <data name="DOB" xml:space="preserve">
     <value>DOB</value>
   </data>
-	<data name="Email" xml:space="preserve">
+  <data name="Email" xml:space="preserve">
     <value>Email</value>
   </data>
-	<data name="Gender" xml:space="preserve">
+  <data name="Gender" xml:space="preserve">
     <value>Gender</value>
   </data>
-	<data name="Identification" xml:space="preserve">
+  <data name="Identification" xml:space="preserve">
     <value>Identification</value>
   </data>
-	<data name="PlayerIdentity" xml:space="preserve">
+  <data name="PlayerIdentity" xml:space="preserve">
     <value>Player Identity</value>
   </data>
-	<data name="SMS" xml:space="preserve">
+  <data name="SMS" xml:space="preserve">
     <value>SMS</value>
   </data>
-	<data name="SocialNetwork" xml:space="preserve">
+  <data name="SocialNetwork" xml:space="preserve">
     <value>Social Network</value>
   </data>
-	<data name="Telephone" xml:space="preserve">
+  <data name="Telephone" xml:space="preserve">
     <value>Telephone</value>
   </data>
-	<data name="TierLevel" xml:space="preserve">
+  <data name="TierLevel" xml:space="preserve">
     <value>Tier Level</value>
   </data>
-	<data name="CancelAndOpen" xml:space="preserve">
+  <data name="CancelAndOpen" xml:space="preserve">
     <value>Cancel &amp; Open</value>
   </data>
-	<data name="City" xml:space="preserve">
+  <data name="City" xml:space="preserve">
     <value>City</value>
   </data>
-	<data name="State" xml:space="preserve">
+  <data name="State" xml:space="preserve">
     <value>State</value>
   </data>
-	<data name="Ignore" xml:space="preserve">
+  <data name="Ignore" xml:space="preserve">
     <value>Ignore</value>
   </data>
-	<data name="MatchPercent" xml:space="preserve">
+  <data name="MatchPercent" xml:space="preserve">
     <value>Match %</value>
   </data>
-	<data name="TierName" xml:space="preserve">
+  <data name="TierName" xml:space="preserve">
     <value>Tier Name</value>
   </data>
   <data name="PlayerIdNameToolTip" xml:space="preserve">
     <value>Enter the Player ID or the Player name. Enter the full name or a part of name like: John M Smith or John Smith or Smith or John.</value>
+  </data>
+  <data name="EnrollPlayerButtonText" xml:space="preserve">
+    <value>Enroll Player</value>
+  </data>
+  <data name="BucketDetailsText" xml:space="preserve">
+    <value>Bucket Details</value>
+  </data>
+  <data name="PropertyText" xml:space="preserve">
+    <value>Property</value>
+  </data>
+  <data name="AddressType" xml:space="preserve">
+    <value>Address Type</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>Zip Code</value>
+  </data>
+  <data name="ZipCodeValidation" xml:space="preserve">
+    <value>Zip code +4 must be 4 digits</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="ReIssue" xml:space="preserve">
+    <value>Reissue</value>
+  </data>
+  <data name="EmailNotExist" xml:space="preserve">
+    <value>E-mail ID doesn't exist for player.</value>
+  </data>
+  <data name="EmailSuccess" xml:space="preserve">
+    <value>E-mail request is received and being processed.</value>
+  </data>
+  <data name="EmailError" xml:space="preserve">
+    <value>E-mail couldn't be sent, Please contact IT.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="EmailButtonText" xml:space="preserve">
+    <value>E-mail Report Data</value>
+  </data>
+  <data name="ReportDataNotAvailable" xml:space="preserve">
+    <value>Report couldn't be launched, Please contact IT.</value>
+  </data>
+  <data name="ReportEmailAuditMessage" xml:space="preserve">
+    <value>Report Generated Successfully and E-mailed to</value>
+  </data>
+  <data name="ReportGenerationSuccess" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ASCSequentialPinValidationMsg" xml:space="preserve">
+    <value>The Pin cannot be sequential. Example 0123 or 1234 or 2345</value>
+  </data>
+  <data name="BDayCombinationPinValidationMsg" xml:space="preserve">
+    <value>Pin cannot be a combination of month or day or year of player's Birth-date.</value>
+  </data>
+  <data name="DESCSequentialPinValidationMsg" xml:space="preserve">
+    <value>The Pin cannot be sequential. Example 0987 or 9876 or 8765...</value>
+  </data>
+  <data name="NumericalPinValidationMsg" xml:space="preserve">
+    <value>The Pin must be 4 digit number.</value>
+  </data>
+  <data name="SameAsPreviousPinValidationMsg" xml:space="preserve">
+    <value>The Pin cannot be the same as previous Pins</value>
+  </data>
+  <data name="SameDigitPinValidationMsg" xml:space="preserve">
+    <value>The Pin cannot be all of the same digits. Example 0000 or 1111 or 2222...</value>
+  </data>
+  <data name="OFFER_DATE_FORMAT_JS" xml:space="preserve">
+    <value>mm/dd/yyyy</value>
+  </data>
+  <data name="OFFER_DATE_FORMAT_CS" xml:space="preserve">
+    <value>MM/dd/yyyy</value>
   </data>
 </root>

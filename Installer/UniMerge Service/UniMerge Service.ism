@@ -253,8 +253,8 @@
 		<col key="yes" def="s72">Name</col>
 		<col def="V0">Data</col>
 		<col def="S255">ISBuildSourcePath</col>
-		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
-		<row><td>ISXMLCFG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isxmlcfg.dll</td></row>
+		<row><td>ISSCHRPL.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isschrpl.dll</td></row>
+		<row><td>ISSetupFilesHelper</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\SFHelper.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
 		<row><td>NewBinary11</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CustomSetupIco.ibd</td></row>
@@ -290,6 +290,7 @@
 		<col def="S64">Value</col>
 		<row><td>CHKBOX_TC</td><td>0</td></row>
 		<row><td>ISCHECKFORPRODUCTUPDATES</td><td>1</td></row>
+		<row><td>IS_ELASTICSEARCH</td><td>1</td></row>
 		<row><td>LAUNCHPROGRAM</td><td>1</td></row>
 	</table>
 
@@ -342,13 +343,9 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>{10C9E32B-E9B7-462B-8B61-EC0EC6755FC9}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.unimergeservice.</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>{8C46A7F9-4077-4615-8959-83408C932EE2}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{FE07A27B-49AB-4E83-A091-FBD2DF411B33}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>{10C9E32B-E9B7-462B-8B61-EC0EC6755FC9}</td><td>INSTALLDIR</td><td>264</td><td/><td>oasisloyalty.unimergeservice</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>{A5CBBE40-FADA-4FC7-8978-8A2EE08F6F4A}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>System.Reactive.Core.dll</td><td>{083850F7-8179-4071-9995-F4BFCCFA6D77}</td><td>INSTALLDIR</td><td>264</td><td/><td>system.reactive.core.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>System.Reactive.Interfaces.dll</td><td>{6F0C5C9E-484A-4CC8-A544-3F7455A0C47C}</td><td>INSTALLDIR</td><td>264</td><td/><td>system.reactive.interfaces.d</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>prometheus_net.dll</td><td>{6C069A7E-C2DA-4583-ADDC-E3ACE1517DC8}</td><td>INSTALLDIR</td><td>264</td><td/><td>prometheus_net.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>protobuf_net.dll</td><td>{DC5EFC81-90EE-409A-9795-E2F47D55CC5F}</td><td>INSTALLDIR</td><td>264</td><td/><td>protobuf_net.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -416,31 +413,50 @@
 		<row><td>ApplicationConfiguration</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Branding1</td><td>Text</td><td>4</td><td>271</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Branding2</td><td>Text</td><td>3</td><td>269</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>PushButton</td><td>299</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text4</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>PushButton</td><td>299</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Edit1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>ComboBox1</td><td>ComboBox</td><td>105</td><td>199</td><td>230</td><td>50</td><td>196611</td><td>CERTIFICATE_LIST</td><td/><td>Edit2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>275</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>104</td><td>52</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_SERVER</td><td/><td>Edit2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>104</td><td>52</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_SERVER</td><td/><td>Text1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>105</td><td>73</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_NAME</td><td/><td>Edit3</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>105</td><td>93</td><td>230</td><td>15</td><td>7</td><td>EDIT_DB_USER</td><td/><td>Edit4</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>105</td><td>113</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>Edit5</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>105</td><td>133</td><td>230</td><td>15</td><td>7</td><td>EDIT_IP</td><td/><td>Edit8</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>105</td><td>173</td><td>230</td><td>15</td><td>7</td><td>EDIT_SERVICE_USER</td><td/><td>Edit7</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit7</td><td>Edit</td><td>105</td><td>193</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_SERVICE_PASSWORD</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit8</td><td>Edit</td><td>106</td><td>154</td><td>230</td><td>15</td><td>7</td><td>EDIT_PORT</td><td/><td>Edit6</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>105</td><td>113</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>Edit8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>105</td><td>157</td><td>230</td><td>15</td><td>7</td><td>EDIT_SERVICE_USER</td><td/><td>Edit7</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit7</td><td>Edit</td><td>105</td><td>176</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_SERVICE_PASSWORD</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit8</td><td>Edit</td><td>105</td><td>137</td><td>230</td><td>15</td><td>7</td><td>EDIT_PORT</td><td/><td>Edit6</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Text9</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>20</td><td>55</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>20</td><td>75</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>20</td><td>95</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>20</td><td>75</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text3</td><td>Text</td><td>20</td><td>95</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Cancel</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text4</td><td>Text</td><td>20</td><td>115</td><td>85</td><td>15</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING13##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text5</td><td>Text</td><td>20</td><td>135</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING24##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>20</td><td>175</td><td>75</td><td>15</td><td>65539</td><td>NewProperty10</td><td>##NEW_STRING15##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>20</td><td>195</td><td>75</td><td>15</td><td>65539</td><td>NewProperty11</td><td>##NEW_STRING16##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>19</td><td>155</td><td>85</td><td>15</td><td>65539</td><td/><td>##NEW_STRING25##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>20</td><td>158</td><td>75</td><td>15</td><td>65539</td><td>NewProperty10</td><td>##NEW_STRING15##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>20</td><td>178</td><td>75</td><td>15</td><td>65539</td><td>NewProperty11</td><td>##NEW_STRING16##</td><td>ComboBox1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>20</td><td>139</td><td>85</td><td>15</td><td>65539</td><td/><td>##NEW_STRING25##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text9</td><td>Text</td><td>20</td><td>200</td><td>75</td><td>15</td><td>65539</td><td>NewProperty30</td><td>##NEW_STRING40##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Text</td><td>Text</td><td>48</td><td>15</td><td>194</td><td>30</td><td>131075</td><td/><td>##IDS__IsCancelDlg_ConfirmCancel##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>PushButton</td><td>62</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_Yes##</td><td>No</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Edit</td><td>163</td><td>108</td><td>211</td><td>22</td><td>3</td><td>LOGSTASH_HOSTNAME</td><td>##NEW_STRING33##</td><td>LogStashPortField</td><td>##NEW_STRING32##</td><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Edit</td><td>163</td><td>154</td><td>211</td><td>22</td><td>19</td><td>LOGSTASH_PORT</td><td>##NEW_STRING37##</td><td>Text5</td><td>##NEW_STRING36##</td><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Text7</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text1</td><td>Text</td><td>31</td><td>10</td><td>292</td><td>14</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING26##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text2</td><td>Text</td><td>31</td><td>22</td><td>292</td><td>17</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING27##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Text</td><td>172</td><td>135</td><td>121</td><td>17</td><td>65539</td><td>NewProperty26</td><td>##NEW_STRING34##</td><td>TxtFileBeatPresent</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Text</td><td>34</td><td>202</td><td>306</td><td>14</td><td>65538</td><td>NewProperty28</td><td>##NEW_STRING38##</td><td>chkElasticSearch</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>Text8</td><td>Text</td><td>31</td><td>215</td><td>343</td><td>13</td><td>65539</td><td>NewProperty29</td><td>##NEW_STRING39##</td><td>TxtLogStashHostname</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Text</td><td>171</td><td>85</td><td>139</td><td>16</td><td>65539</td><td>NewProperty24</td><td>##NEW_STRING30##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Text</td><td>34</td><td>110</td><td>121</td><td>16</td><td>65539</td><td>NewProperty25</td><td>##NEW_STRING31##</td><td>TxtLogStashServerPort</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Text</td><td>34</td><td>156</td><td>100</td><td>18</td><td>65539</td><td>NewProperty27</td><td>##NEW_STRING35##</td><td>Cancel</td><td/><td/><td/><td/><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>chkElasticSearch</td><td>CheckBox</td><td>34</td><td>81</td><td>104</td><td>16</td><td>3</td><td>IS_ELASTICSEARCH</td><td>##NEW_STRING28##</td><td>EdtLogStashHostname</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
 		<row><td>CustomSetup</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CustomSetup</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary1</td></row>
 		<row><td>CustomSetup</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
@@ -675,6 +691,17 @@
 		<row><td>ReadyToRemove</td><td>DlgText2</td><td>Text</td><td>21</td><td>102</td><td>330</td><td>24</td><td>3</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS__IsVerifyRemoveAllDlg_RemoveProgram##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>8388611</td><td/><td>##IDS__IsVerifyRemoveAllDlg_Remove##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>SelectTransport</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>27</td><td>82</td><td>302</td><td>109</td><td>16777219</td><td>TRANSPORT</td><td/><td>Cancel</td><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text1</td><td>Text</td><td>25</td><td>21</td><td>292</td><td>25</td><td>65539</td><td>NewProperty31</td><td>##NEW_STRING41##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text2</td><td>Text</td><td>30</td><td>68</td><td>292</td><td>25</td><td>65539</td><td>NewProperty32</td><td>##NEW_STRING42##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_BACK##</td><td>Finish</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>CheckShowMsiLog</td><td>CheckBox</td><td>151</td><td>172</td><td>10</td><td>9</td><td>2</td><td>ISSHOWMSILOG</td><td/><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
@@ -797,6 +824,22 @@
 		<col key="yes" def="s50">Control_</col>
 		<col key="yes" def="s50">Action</col>
 		<col key="yes" def="s255">Condition</col>
+		<row><td>ApplicationConfiguration</td><td>ComboBox1</td><td>Disable</td><td>TRANSPORT=1</td></row>
+		<row><td>ApplicationConfiguration</td><td>ComboBox1</td><td>Enable</td><td>TRANSPORT=2</td></row>
+		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>EdtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>LogStashPortField</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text5</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Text7</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Hide</td><td>FILEBEATALREADYINSTALLED="False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtFileBeatPresent</td><td>Show</td><td>FILEBEATALREADYINSTALLED="True"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashHostname</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Disable</td><td>IS_ELASTICSEARCH&lt;&gt;1 OR FILEBEATALREADYINSTALLED&lt;&gt;"False"</td></row>
+		<row><td>ConfigureElasticSearch</td><td>TxtLogStashServerPort</td><td>Enable</td><td>(IS_ELASTICSEARCH=1 AND EXISTING_LOGSTASH_HOSTNAME="@@LogstashHostname@@") OR (IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False")</td></row>
 		<row><td>CustomSetup</td><td>ChangeFolder</td><td>Hide</td><td>Installed</td></row>
 		<row><td>CustomSetup</td><td>Details</td><td>Hide</td><td>Installed</td></row>
 		<row><td>CustomSetup</td><td>InstallLabel</td><td>Hide</td><td>Installed</td></row>
@@ -907,12 +950,18 @@
 		<row><td>AdminNetworkLocation</td><td>InstallNow</td><td>SetTargetPath</td><td>TARGETDIR</td><td>1</td><td>1</td></row>
 		<row><td>AdminWelcome</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
-		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>DoAction</td><td>ValidateCertificate</td><td>TRANSPORT=2</td><td>3</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_NUM_INSTANCES = "" OR EDIT_SERVICE_USER = "" OR EDIT_SERVICE_PASSWORD = "" OR EDIT_DB_SERVER = ""</td><td>2</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>TRANSPORT=1 OR IS_CERTI_VALID="True"</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
+		<row><td>CancelSetup</td><td>Yes</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>DoAction</td><td>ValidateLogStashRequiredFields</td><td>1 </td><td>1</td></row>
+		<row><td>ConfigureElasticSearch</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>IS_ELASTICSEARCH &lt;&gt; "1" OR (IS_ELASTICSEARCH = "1" AND LOGSTASH_PORT &lt;&gt; "" AND LOGSTASH_HOSTNAME &lt;&gt; "" AND LOGSTASH_HOSTNAME &lt;&gt; "**hostname**")</td><td>2</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>MaintenanceType</td><td>Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Back</td><td>NewDialog</td><td>SetupType</td><td>NOT Installed</td><td>0</td></row>
 		<row><td>CustomSetup</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
@@ -935,7 +984,7 @@
 		<row><td>DestinationFolder</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>SpawnDialog</td><td>InstallChangeFolder</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td>1</td></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td/></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -1012,12 +1061,19 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType1]</td><td>Uninstalling</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType2]</td><td>uninstalled</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
+		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>ConfigureElasticSearch</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>GetCertificate</td><td>TRANSPORT=2</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>SetTransport</td><td>1</td><td>2</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>ApplicationConfiguration</td><td>1</td><td>3</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>[Suspend]</td><td>1</td><td>1</td><td>1</td></row>
+		<row><td>SetupCompleteError</td><td>Finish</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>SetupCompleteError</td><td>Finish</td><td>DoAction</td><td>ShowMsiLog</td><td>MsiLogFileLocation And (ISSHOWMSILOG="1")</td><td>3</td></row>
 		<row><td>SetupCompleteError</td><td>Finish</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
+		<row><td>SetupCompleteSuccess</td><td>OK</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>SetupCompleteSuccess</td><td>OK</td><td>DoAction</td><td>ShowMsiLog</td><td>MsiLogFileLocation And (ISSHOWMSILOG="1") And NOT ISENABLEDWUSFINISHDIALOG</td><td>6</td></row>
 		<row><td>SetupCompleteSuccess</td><td>OK</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
 		<row><td>SetupError</td><td>A</td><td>EndDialog</td><td>ErrorAbort</td><td>1</td><td>0</td></row>
@@ -1032,6 +1088,7 @@
 		<row><td>SetupInterrupted</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupInterrupted</td><td>Cancel</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
 		<row><td>SetupInterrupted</td><td>Cancel</td><td>[Suspend]</td><td>1</td><td>1</td><td>1</td></row>
+		<row><td>SetupInterrupted</td><td>Finish</td><td>DoAction</td><td>ISSetupFilesCleanup</td><td>1</td><td>200</td></row>
 		<row><td>SetupInterrupted</td><td>Finish</td><td>DoAction</td><td>ShowMsiLog</td><td>MsiLogFileLocation And (ISSHOWMSILOG="1")</td><td>3</td></row>
 		<row><td>SetupInterrupted</td><td>Finish</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
 		<row><td>SetupProgress</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
@@ -1061,6 +1118,109 @@
 		<col def="S0">Target</col>
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
+		<row><td>BindCertificate</td><td>38</td><td/><td>on error resume next
+port=Session.Property("EDIT_PORT")
+hashCode=Split(Session.Property("CERTIFICATE_LIST"),":")(1)
+pcode = Session.Property("ProductCode")
+
+if port="" or hashcode="" then
+	msgbox "Unable to bind certificate. Either Port or Selected certificate is empty.",16, "OASIS LOYALTY Unimerge Service"
+	LogFile "Unable to bind certificate. Either Port or Selected certificate is empty."
+else
+
+	LogFile "Port to Bind:" &amp; port
+	certiCommand = "netsh http show sslcert"
+	LogFile certiCommand
+	
+	ipPort=""
+	output=""
+	
+	
+	outputflag="0"
+	isPortBind="False"	
+		Set objStdOut = CreateObject("WScript.Shell").Exec(certiCommand).StdOut	
+		while not objStdOut.AtEndOfStream
+			strLine = objStdOut.ReadLine
+			splits=Split(strLine,":")
+			if (InStr(strLine,"IP:port")&gt;1)  then 
+				if (Trim(splits(uBound(splits)))=port) then
+					ipPort=Split(strLine,":",3)
+					strCommand="netsh http delete sslcert ipport="&amp; ipPort(Ubound(ipPort))
+					'msgbox "port="+port
+					'msgbox "while strCommand="+strCommand
+					LogFile strCommand
+					Set objStdOut2 = CreateObject("WScript.Shell").Exec(strCommand).StdOut
+					output=""
+					isPortBind="True"
+					while not objStdOut2.AtEndOfStream
+						output=output &amp; objStdOut2.ReadLine	
+					wend				
+					if output&lt;&gt;"" then
+						LogFile output
+					end if
+				end if
+			end if
+		wend
+		'strCommand="netsh http delete sslcert ipport="&amp; "0.0.0.0:"+port
+		'msgbox "strCommand="+strCommand
+		'Set objStdOut2 = CreateObject("WScript.Shell").Exec(strCommand).StdOut
+		if isPOrtBind="False" then
+				LogFile "No Certificate is bind to port " &amp; port 
+		end if
+			
+		output=""
+		ipPort="0.0.0.0:" &amp; port
+		strCommand="netsh http add sslcert ipport="&amp; ipPort &amp; " certstorename=Root certhash=" &amp; hashCode &amp; " appid=""" &amp;  pcode &amp; """"
+		LogFile strCommand
+		Set objStdOut3 = CreateObject("WScript.Shell").Exec(strCommand).StdOut
+		while not objStdOut3.AtEndOfStream
+			output=output &amp; objStdOut3.ReadLine
+		wend
+		if output&lt;&gt;"" then
+			LogFile outputCERTIFICATE_LIST
+			if InStr(output,"Error")&gt;1 then
+				outputflag=outputflag+1
+			end if
+		end if
+	if outputflag&gt;1 then
+		msgbox output,16,"OASIS LOYALTY Integration Gateway Service"
+	end if
+end if
+
+Function LogFile(strText)
+	Err.Clear
+	On Error Resume Next
+	outFileName="C:\Aristocrat.OasisLoyalty.Logs\Oasis Loyalty Unimerge Service\UnimergeServiceInstaller.log"
+	Set objFSO = CreateObject("Scripting.FileSystemObject")
+	logPath="C:\Aristocrat.Oasis.Logs"
+	If Not objFSO.FolderExists(logPath) Then 
+		objFSO.CreateFolder(logPath) 
+	end if
+	Set objTextFile = objFSO.OpenTextFile(outFileName, 8, True)
+	objTextFile.WriteLine(Day(Now) &amp; "-" &amp; Month(Now) &amp; "-" &amp; Year(Now) &amp; " " &amp; Hour(Now) &amp; ":" &amp; Minute(Now) &amp; ":" &amp; Second(Now) &amp; "  " &amp; strText)
+	objTextFile.Close
+End Function</td><td/><td/></row>
+		<row><td>CheckFileBeatInstalled</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+If objFSO.FileExists("C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml") Then
+	Session.Property("FILEBEATALREADYINSTALLED") = "True"
+else
+	Session.Property("FILEBEATALREADYINSTALLED") = "False"
+End If	
+</td><td/><td/></row>
+		<row><td>CheckLogTypeExist</td><td>1</td><td>SetLogTypeOnUninstall4.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
+		<row><td>CopyFileBeatymlfile</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+Set objShell = CreateObject("Wscript.shell")
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+src = Session.Property("SUPPORTDIR")&amp;"\filebeat.yml"
+target = "C:\ProgramData\Elastic\Beats\filebeat\"
+command = "Xcopy """&amp;src&amp;""" """&amp;target&amp;""" /y"
+objShell.run command, 0, True</td><td/><td/></row>
 		<row><td>CorrectINSTALLDIR</td><td>38</td><td/><td>Err.clear
 On error resume next
 
@@ -1075,25 +1235,206 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "OasisLoyalty.UniMergeService.ServiceHost"
+AppName = "ATI.Loyalty.UniMergeService.ServiceHost"
 
 Session.Property("ApplicationName") = AppName
 </td><td>0</td><td/></row>
+		<row><td>EnableExistingLogType</td><td>1</td><td>SetLogTypeOnUninstall8.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
+		<row><td>EnableLogType</td><td>1</td><td>SetLogTypeOnUninstall9.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C REN "[INSTALLDIR_MODIFIED]\[ApplicationName].exe.config" "Web.config" &amp; %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]" &amp; REN "[INSTALLDIR_MODIFIED]\Web.config" "[ApplicationName].exe.config"</td><td>0</td><td/></row>
+		<row><td>GetCertificate</td><td>38</td><td/><td>'Get Existing Installed Certificate
+Err.Clear
+On error resume next
+LogFile "##Getting Existing Certificate"
+Dim objView 
+Dim objRecord
+Dim lngOrder
+Dim dictObj 
+
+Dim objStdOut
+Dim strLine
+Dim hashString
+Dim certiCommand
+Dim certName
+Dim Counter
+Dim lastCertName
+
+Set certDict = CreateObject("Scripting.Dictionary")
+certiCommand = "certutil -store Root"
+Set objStdOut = CreateObject("WScript.Shell").Exec(certiCommand).StdOut
+LogFile certiCommand
+
+while not objStdOut.AtEndOfStream
+	strLine = objStdOut.ReadLine
+
+	if InStr(strLine, "Subject: CN") &gt; 0 then 
+		certName = trim(split(strLine, "=")(1))	
+		certDict.Add certName, ""
+		lastCertName = certName
+	end if	
+	
+	if InStr(strLine, "(sha1)") &gt; 0 then
+		hashString = trim(split(strLine, ":")(1))
+		hashString= Replace(hashString," ","") 
+		certDict(lastCertName) = hashString
+	end if		
+wend
+
+lngOrder = 1
+
+Set objView = Session.Database.OpenView("Select * from ComboBox WHERE ComboBox.Property='CERTIFICATE_LIST'")
+objView.Execute
+
+Set oRecord = objView.Fetch 
+If oRecord Is Nothing then
+    For Each objKey In certDict
+       Set objRecord = Session.Installer.CreateRecord(4) 
+	   objRecord.StringData(1) = "CERTIFICATE_LIST" ' property name 
+	   objRecord.IntegerData(2) = lngOrder ' order 
+	   objRecord.StringData(3) = CStr(objKey) &amp; ":" &amp; CStr(certDict(objKey))
+	   objRecord.StringData(4) = CStr(objKey)
+	   LogFile "Adding " &amp;	lngOrder &amp; "  " &amp; CStr(objKey) &amp; ":" &amp; CStr(certDict(objKey)) &amp; " to the Certificate list." 	 
+	   'now add the record to the table 
+	   objView.Modify 7, objRecord ' (7 = msiViewModifyInsertTemporary) 
+	   lngOrder = lngOrder + 1
+    Next 
+End if
+objView.Close
+Set objView = Nothing
+
+
+Function LogFile(strText)
+Err.Clear
+On Error Resume Next
+outFileName="C:\Aristocrat.OasisLoyalty.Logs\Oasis Loyalty Unimerge Service\UnimergeServiceInstaller.log"
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+logPath="C:\Aristocrat.Oasis.Logs"
+If Not objFSO.FolderExists(logPath) Then 
+	objFSO.CreateFolder(logPath) 
+end if
+Set objTextFile = objFSO.OpenTextFile(outFileName, 8, True)
+objTextFile.WriteLine(Day(Now) &amp; "-" &amp; Month(Now) &amp; "-" &amp; Year(Now) &amp; " " &amp; Hour(Now) &amp; ":" &amp; Minute(Now) &amp; ":" &amp; Second(Now) &amp; "  " &amp; strText)
+objTextFile.Close
+End Function</td><td/><td/></row>
+		<row><td>GetLogStashHostName</td><td>1</td><td>GetLogStashHostName.clr</td><td/><td/><td/></row>
+		<row><td>GetProductListforEnabled</td><td>1</td><td>SetLogTypeOnUninstall5.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.UpdateYAMLFileTag(...)</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
-		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
-		<row><td>ISXmlCosting</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlCosting</td><td/><td/></row>
-		<row><td>ISXmlFinalize</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlFinalize</td><td/><td/></row>
-		<row><td>ISXmlInstall</td><td>3073</td><td>ISXMLCFG.DLL</td><td>ISXmlInstall</td><td/><td/></row>
-		<row><td>ISXmlRollback</td><td>3329</td><td>ISXMLCFG.DLL</td><td>ISXmlRollback</td><td/><td/></row>
-		<row><td>ISXmlUnInstall</td><td>3073</td><td>ISXMLCFG.DLL</td><td>ISXmlUnInstall</td><td/><td/></row>
+		<row><td>ISSearchReplaceCosting</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceCosting</td><td/><td/></row>
+		<row><td>ISSearchReplaceFinalize</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceFinalize</td><td/><td/></row>
+		<row><td>ISSearchReplaceInstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceInstall</td><td/><td/></row>
+		<row><td>ISSearchReplaceRollback</td><td>3329</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceRollback</td><td/><td/></row>
+		<row><td>ISSearchReplaceUninstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceUninstall</td><td/><td/></row>
+		<row><td>ISSetupFilesCleanup</td><td>257</td><td>ISSetupFilesHelper</td><td>SFCleanupEx</td><td/><td/></row>
+		<row><td>ISSetupFilesExtract</td><td>257</td><td>ISSetupFilesHelper</td><td>SFStartupEx</td><td/><td/></row>
+		<row><td>InstallFileBeats</td><td>38</td><td/><td>Err.Clear
+On error resume next
+
+set oshell = CreateObject("WScript.Shell")
+strCommand = "cmd /c msiexec" &amp; " /i " &amp; Chr(34) &amp; Session.Property("SUPPORTDIR") &amp; "\filebeat-7.9.3-windows-x86_64.msi" &amp; Chr(34) &amp; " /Passive" &amp; " /quiet"
+
+oshell.Run strCommand
+set oshell = nothing
+
+Dim dteWait
+dteWait = DateAdd("s", 30, Now())
+Do Until (Now() &gt; dteWait)
+Loop</td><td/><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
+		<row><td>SetHostName</td><td>38</td><td/><td>Dim WshNetwork
+Dim sysInfo
+Dim hostName
+Set sysInfo = CreateObject("ADSystemInfo")
+Set WshNetwork = CreateObject("WScript.Network")
+hostName = LCase(wshNetwork.ComputerName)
+hostName = hostName &amp; "." &amp; sysInfo.DomainDNSName
+
+Session.Property("EDIT_HOST_NAME") = hostName</td><td/><td/></row>
+		<row><td>SetLogTypeOnUninstall</td><td>1</td><td>GetLogStashHostName3.clr</td><td>FileBeatYAMLParser.YAMLFileUpdater.GetHostNameForLogStash(...)</td><td/><td/></row>
+		<row><td>SetTransport</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+if Session.Property("TRANSPORT") = 1 then 
+   Session.Property("EDIT_PROTOCOL") = "http"
+   Session.Property("SECURITYMODE")= "None"
+	Session.Property("MEXBINDINGNAME")="mexHttpBinding"	
+else
+    Session.Property("EDIT_PROTOCOL") = "https"
+	Session.Property("SECURITYMODE")= "Transport"  
+   Session.Property("MEXBINDINGNAME")= "mexHttpsBinding"
+end if
+
+	 </td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
+		<row><td>SplitHostname</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+strLogstashHostname = Session.Property("LOGSTASHHOSTNAME")
+strLogstashHostname=Replace(strLogstashHostname,"""","")
+
+Hostname = trim(split(strLogstashHostname, ":")(0))	
+Port = trim(split(strLogstashHostname, ":")(1))
+
+Session.Property("EXISTING_LOGSTASH_HOSTNAME") = Hostname
+Session.Property("EXISTING_LOGSTASH_PORT") = Port
+
+Session.Property("LOGSTASH_HOSTNAME") = Hostname
+Session.Property("LOGSTASH_PORT") = Port
+
+</td><td/><td/></row>
+		<row><td>StartFileBeatService</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+Set objShell = CreateObject("Wscript.shell")
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+
+If objFSO.FileExists("C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml") Then
+	command = "sc stop filebeat"
+	objShell.run command, 0, True
+End If	
+
+command1 = "sc start filebeat"
+objShell.run command1, 0, True</td><td/><td/></row>
+		<row><td>UpdateFileBeatsYml</td><td>38</td><td/><td>Err.Clear
+On error resume next
+
+ymlFile = Session.Property("SUPPORTDIR") &amp; "\filebeat.yml"
+
+IF Session.Property("LOGSTASH_HOSTNAME") &lt;&gt; "**hostname**" then
+
+	Set objFSO = CreateObject("Scripting.FileSystemObject")
+	yml = objFSO.OpenTextFile(ymlFile).ReadAll
+	yml = Replace(yml, "@@LogstashHostname@@",""&amp;Session.Property("LOGSTASH_HOSTNAME")&amp;"")
+	yml = Replace(yml, "@@LogstashPort@@",""&amp;Session.Property("LOGSTASH_PORT")&amp;"")
+	objFSO.OpenTextFile(ymlFile, 2).Write(yml)
+	
+end if
+
+</td><td/><td/></row>
+		<row><td>ValidateCertificate</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+IsValid = True
+
+certificate = Split(Session.Property("CERTIFICATE_LIST"), ":")
+resString = certificate(1)  
+If Len(resString) = 0 Then
+  displayMessage = "Please select existing certificate from Dropdown."                            
+  IsValid = False
+End If
+If IsValid = True Then
+	Session.Property("IS_CERTI_VALID") = "True"             
+Else
+	Session.Property("IS_CERTI_VALID") = "False"  
+    MsgBox displayMessage
+End If</td><td/><td/></row>
+		<row><td>ValidateLogStashRequiredFields</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+If Session.Property("IS_ELASTICSEARCH") = "1" AND (Session.Property("LOGSTASH_PORT") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "" OR Session.Property("LOGSTASH_HOSTNAME") = "**hostname**") Then
+	MsgBox "Logstash server Hostname and Port are mandatory when Elasticsearch is enabled.", 16, "Error"
+End If</td><td>0</td><td>Validate LogStash Required Fields</td></row>
 		<row><td>setAllUsersProfile2K</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%ALLUSERSPROFILE]</td><td/><td/></row>
 		<row><td>setUserProfileNT</td><td>51</td><td>USERPROFILE</td><td>[%USERPROFILE]</td><td/><td/></row>
 	</table>
@@ -1118,6 +1459,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>AdminWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Administration Welcome</td><td/><td>0</td><td/></row>
 		<row><td>ApplicationConfiguration</td><td>50</td><td>50</td><td>373</td><td>307</td><td>3</td><td>##ID_STRING2##</td><td>Text1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>CancelSetup</td><td>50</td><td>50</td><td>260</td><td>85</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>No</td><td>No</td><td>No</td><td>Cancel</td><td/><td>0</td><td/></row>
+		<row><td>ConfigureElasticSearch</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING930##</td><td>Text7</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>CustomSetup</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Tree</td><td>Next</td><td>Cancel</td><td>Custom Selection</td><td/><td>0</td><td/></row>
 		<row><td>CustomSetupTips</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Custom Setup Tips</td><td/><td>0</td><td/></row>
 		<row><td>CustomerInformation</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>NameEdit</td><td>Next</td><td>Cancel</td><td>Identification</td><td/><td>0</td><td/></row>
@@ -1136,6 +1478,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>PatchWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS__IsPatchDlg_PatchWizard##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Patch Panel</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToInstall</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Ready to Install</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToRemove</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>RemoveNow</td><td>RemoveNow</td><td>Cancel</td><td>Verify Remove</td><td/><td>0</td><td/></row>
+		<row><td>SelectTransport</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING931##</td><td>RadioButtonGroup1</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteError</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Finish</td><td>Finish</td><td>Finish</td><td>Fatal Error</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteSuccess</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Exit</td><td/><td>0</td><td/></row>
 		<row><td>SetupError</td><td>50</td><td>50</td><td>270</td><td>110</td><td>65543</td><td>##IDS__IsErrorDlg_InstallerInfo##</td><td>ErrorText</td><td>O</td><td>C</td><td>Error</td><td/><td>0</td><td/></row>
@@ -1892,13 +2235,9 @@ Session.Property("ApplicationName") = AppName
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
+		<row><td>UniMergeService</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td></row>
+		<row><td>UniMergeService</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td></row>
 		<row><td>UniMergeService</td><td>AllDlls</td></row>
-		<row><td>UniMergeService</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td></row>
-		<row><td>UniMergeService</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td></row>
-		<row><td>UniMergeService</td><td>System.Reactive.Core.dll</td></row>
-		<row><td>UniMergeService</td><td>System.Reactive.Interfaces.dll</td></row>
-		<row><td>UniMergeService</td><td>prometheus_net.dll</td></row>
-		<row><td>UniMergeService</td><td>protobuf_net.dll</td></row>
 	</table>
 
 	<table name="File">
@@ -1913,12 +2252,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>oasisloyalty.unimergeservice</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>OASISL~1.EXE|OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>1</td><td/></row>
-		<row><td>oasisloyalty.unimergeservice1</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>OASISL~1.CON|OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>1</td><td/></row>
-		<row><td>prometheus_net.dll</td><td>prometheus_net.dll</td><td>PROMET~1.DLL|prometheus-net.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\prometheus-net.dll</td><td>1</td><td/></row>
-		<row><td>protobuf_net.dll</td><td>protobuf_net.dll</td><td>PROTOB~1.DLL|protobuf-net.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\protobuf-net.dll</td><td>1</td><td/></row>
-		<row><td>system.reactive.core.dll</td><td>System.Reactive.Core.dll</td><td>SYSTEM~1.DLL|System.Reactive.Core.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\System.Reactive.Core.dll</td><td>1</td><td/></row>
-		<row><td>system.reactive.interfaces.d</td><td>System.Reactive.Interfaces.dll</td><td>SYSTEM~1.DLL|System.Reactive.Interfaces.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\System.Reactive.Interfaces.dll</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimergeservice.</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>ATILOY~1.EXE|ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimergeservice.2</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>ATILOY~1.CON|ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -1985,6 +2320,49 @@ Session.Property("ApplicationName") = AppName
 		<col key="yes" def="s72">Action_</col>
 		<col key="yes" def="s72">Name</col>
 		<col def="S0">Value</col>
+		<row><td>CheckLogTypeExist</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>CheckLogTypeExist</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>CheckLogTypeExist</td><td>Method</td><td>IsLog_TypeExists</td></row>
+		<row><td>CheckLogTypeExist</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>CheckLogTypeExist</td><td>Param2</td><td>UniMergeService</td></row>
+		<row><td>CheckLogTypeExist</td><td>Return</td><td>IS_LOGTYPE_EXIST</td></row>
+		<row><td>CheckLogTypeExist</td><td>Type</td><td>0</td></row>
+		<row><td>EnableExistingLogType</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>EnableExistingLogType</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>EnableExistingLogType</td><td>Method</td><td>UpdateYAMLFileTags</td></row>
+		<row><td>EnableExistingLogType</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>EnableExistingLogType</td><td>Param2</td><td>[GET_PRODUCT_LIST]</td></row>
+		<row><td>EnableExistingLogType</td><td>Param3</td><td>True</td></row>
+		<row><td>EnableExistingLogType</td><td>Return</td><td>-</td></row>
+		<row><td>EnableExistingLogType</td><td>Type</td><td>0</td></row>
+		<row><td>EnableLogType</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>EnableLogType</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>EnableLogType</td><td>Method</td><td>UpdateYAMLFileTag</td></row>
+		<row><td>EnableLogType</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>EnableLogType</td><td>Param2</td><td>UniMergeService</td></row>
+		<row><td>EnableLogType</td><td>Param3</td><td>True</td></row>
+		<row><td>EnableLogType</td><td>Return</td><td>-</td></row>
+		<row><td>EnableLogType</td><td>Type</td><td>0</td></row>
+		<row><td>GetLogStashHostName</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>GetLogStashHostName</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>GetLogStashHostName</td><td>Method</td><td>GetHostNameForLogStash</td></row>
+		<row><td>GetLogStashHostName</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>GetLogStashHostName</td><td>Return</td><td>LOGSTASHHOSTNAME</td></row>
+		<row><td>GetLogStashHostName</td><td>Type</td><td>0</td></row>
+		<row><td>GetProductListforEnabled</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>GetProductListforEnabled</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>GetProductListforEnabled</td><td>Method</td><td>GetProductsListEnabledForLogging</td></row>
+		<row><td>GetProductListforEnabled</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>GetProductListforEnabled</td><td>Return</td><td>GET_PRODUCT_LIST</td></row>
+		<row><td>GetProductListforEnabled</td><td>Type</td><td>0</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Assembly</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Class</td><td>FileBeatYAMLParser.YAMLFileUpdater</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Method</td><td>UpdateYAMLFileTag</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Param1</td><td>C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Param2</td><td>UniMergeService</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Param3</td><td>False</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Return</td><td>-</td></row>
+		<row><td>SetLogTypeOnUninstall</td><td>Type</td><td>0</td></row>
 	</table>
 
 	<table name="ISComCatalogAttribute">
@@ -2066,13 +2444,9 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td/><td/><td>_0047FEA8_E9C7_4025_BEEC_6C73FE113EDC_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td/><td/><td>_5A252849_43E2_422F_BEE8_C536A6D90634_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllDlls</td><td/><td/><td>_AF6F0E75_9347_4E4D_A77F_359F4A76D10B_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td/><td/><td>_0047FEA8_E9C7_4025_BEEC_6C73FE113EDC_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td/><td/><td>_12AD906D_8041_4FBD_86D0_82E73D5B7FC3_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>System.Reactive.Core.dll</td><td/><td/><td>_218D811E_0DA7_4A31_B840_E51CA1879CAC_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>System.Reactive.Interfaces.dll</td><td/><td/><td>_4BD7ED45_CDDA_40FB_B3BC_3B518E3FA787_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>prometheus_net.dll</td><td/><td/><td>_1F6DE88A_1B55_41CC_ACFE_D9C81EF0CDD2_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>protobuf_net.dll</td><td/><td/><td>_0BD08992_4A4F_44C5_A8F5_8A6E66211459_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2165,7 +2539,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll, *.config, *.json</td><td/><td>10</td></row>
+		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll, *.config, *.json</td><td/><td>2</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2239,6 +2613,9 @@ Session.Property("ApplicationName") = AppName
 		<col key="yes" def="s72">ISLinkerLibrary</col>
 		<col def="s255">Library</col>
 		<col def="i4">Order</col>
+		<row><td>_IfxObl</td><td>&lt;ISProductFolder&gt;\Script\ifx\Lib\ifx.obl</td><td>3</td></row>
+		<row><td>_IsrtObl</td><td>&lt;ISProductFolder&gt;\Script\ISRT\Lib\isrt.obl</td><td>2</td></row>
+		<row><td>_IswiObl</td><td>&lt;ISProductFolder&gt;\Script\ISWi\Lib\iswi.obl</td><td>1</td></row>
 		<row><td>isrt.obl</td><td>isrt.obl</td><td>2</td></row>
 		<row><td>iswi.obl</td><td>iswi.obl</td><td>1</td></row>
 	</table>
@@ -2405,10 +2782,12 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
 		<row><td>PATH_TO_CERTUTIL_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\CertUtil</td><td/><td>2</td></row>
 		<row><td>PATH_TO_ENTERPRISELIBRA_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\EnterpriseLibrary</td><td/><td>2</td></row>
+		<row><td>PATH_TO_FILEBEATYAMLPAR_FILES</td><td>&lt;ISProjectFolder&gt;Support\FileBeatYAMLParser</td><td/><td>2</td></row>
+		<row><td>PATH_TO_FILEBEAT_FILES</td><td>&lt;ISProjectFolder&gt;..\..\Filebeat\ExtendedBuckets\Installer\Support\Filebeat</td><td/><td>2</td></row>
 		<row><td>PATH_TO_NTRIGHTS_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\NTRights</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\Packages\Encryption1.1\release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.Business\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.ServiceHost\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.Business\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.ServiceHost\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -2681,6 +3060,15 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">Replace</col>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
+		<row><td>DBName</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBNAME**</td><td>[EDIT_DB_NAME]</td><td>1</td><td>2</td></row>
+		<row><td>DBPass</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBPASSWORD**</td><td>[EDIT_DB_PASSWORD]</td><td>1</td><td>4</td></row>
+		<row><td>DBServer</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>1</td><td>1</td></row>
+		<row><td>DBUser</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>1</td><td>3</td></row>
+		<row><td>Host</td><td>URLChangeset</td><td>**HOST_NAME_WITH_DOMAIN**</td><td>[EDIT_HOST_NAME]</td><td>1</td><td>2</td></row>
+		<row><td>MexBindingName</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**mexHttpBinding_NAME**</td><td>[MEXBINDINGNAME]</td><td>1</td><td>7</td></row>
+		<row><td>Port</td><td>URLChangeset</td><td>**PORT**</td><td>[EDIT_PORT]</td><td>1</td><td>1</td></row>
+		<row><td>Protocol</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**PROTOCOL**</td><td>[EDIT_PROTOCOL]</td><td>1</td><td>6</td></row>
+		<row><td>SECURITYMODE</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**SECURITY_MODE**</td><td>[SECURITYMODE]</td><td>1</td><td>5</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -2692,6 +3080,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
+		<row><td>DB_CONNECTIONSTRING_Changeset</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>URLChangeset</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>2</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -2708,6 +3098,9 @@ Session.Property("ApplicationName") = AppName
 		<col def="S50">Language</col>
 		<col def="I2">Splash</col>
 		<col def="S0">Path</col>
+		<row><td>SetupFile1</td><td>FileBeatYAMLParser.dll</td><td/><td>0</td><td>0</td><td>&lt;PATH_TO_FILEBEATYAMLPAR_FILES&gt;\FileBeatYAMLParser.dll</td></row>
+		<row><td>SetupFile2</td><td>filebeat.yml</td><td/><td>0</td><td>0</td><td>&lt;PATH_TO_FILEBEAT_FILES&gt;\filebeat.yml</td></row>
+		<row><td>SetupFile3</td><td>filebeat-7.9.3-windows-x86_64.msi</td><td/><td>0</td><td>0</td><td>&lt;ProgramFilesFolder&gt;\InstallShield\2014 SAB\SetupPrerequisites\WindowsServer2012R2\filebeat-7.9.3-windows-x86_64.msi</td></row>
 	</table>
 
 	<table name="ISSetupPrerequisites">
@@ -4586,7 +4979,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING764</td><td>1033</td><td>value</td><td>0</td><td/><td>-198791762</td></row>
 		<row><td>ID_STRING765</td><td>1033</td><td>3020</td><td>0</td><td/><td>-198791762</td></row>
 		<row><td>ID_STRING766</td><td>1033</td><td>add[@key="Port" and @value="3020"]</td><td>0</td><td/><td>-198791762</td></row>
-		<row><td>ID_STRING767</td><td>1033</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td>1713817774</td></row>
+		<row><td>ID_STRING767</td><td>1033</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td>1646940279</td></row>
 		<row><td>ID_STRING768</td><td>1033</td><td>configuration</td><td>0</td><td/><td>1713817774</td></row>
 		<row><td>ID_STRING769</td><td>1033</td><td>configSections</td><td>0</td><td/><td>1713817774</td></row>
 		<row><td>ID_STRING77</td><td>1033</td><td>name</td><td>0</td><td/><td>581280814</td></row>
@@ -4596,7 +4989,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING773</td><td>1033</td><td>true</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING774</td><td>1033</td><td>type</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING775</td><td>1033</td><td>Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.LoggingSettings, Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35</td><td>0</td><td/><td>1713819822</td></row>
-		<row><td>ID_STRING776</td><td>1033</td><td>section[@name="loggingConfiguration" and @requirePermission="true" and @type="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.LoggingSettings, Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"]</td><td>0</td><td/><td>1713819822</td></row>
+		<row><td>ID_STRING776</td><td>1033</td><td>section[@name="loggingConfiguration" and @requirePermission="true" and @type="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.LoggingSettings, Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf38</td><td>0</td><td/><td>581624841</td></row>
 		<row><td>ID_STRING777</td><td>1033</td><td>connectionStrings</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING778</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING779</td><td>1033</td><td>data source=[EDIT_DB_SERVER];initial catalog=[EDIT_DB_NAME];user id=[EDIT_DB_USER];password=[EDIT_DB_PASSWORD];multipleactiveresultsets=True</td><td>0</td><td/><td>1713826030</td></row>
@@ -4768,6 +5161,8 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING928</td><td>1033</td><td>add[@key="Port" and @value="3020"]</td><td>0</td><td/><td>1713782990</td></row>
 		<row><td>ID_STRING929</td><td>1033</td><td>Required .Net Framework (4.6.2) is not installed. Please install and retry.</td><td>0</td><td/><td>455561742</td></row>
 		<row><td>ID_STRING93</td><td>1033</td><td>Unprocessed Category</td><td>0</td><td/><td>581280814</td></row>
+		<row><td>ID_STRING930</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>-332744911</td></row>
+		<row><td>ID_STRING931</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>-324350197</td></row>
 		<row><td>ID_STRING94</td><td>1033</td><td>switchValue</td><td>0</td><td/><td>581280814</td></row>
 		<row><td>ID_STRING95</td><td>1033</td><td>All</td><td>0</td><td/><td>581280814</td></row>
 		<row><td>ID_STRING96</td><td>1033</td><td>notProcessed[@name="Unprocessed Category" and @switchValue="All"]</td><td>0</td><td/><td>581280814</td></row>
@@ -4793,8 +5188,27 @@ Session.Property("ApplicationName") = AppName
 		<row><td>NEW_STRING23</td><td>1033</td><td>{1}</td><td>0</td><td/><td>581273006</td></row>
 		<row><td>NEW_STRING24</td><td>1033</td><td>Service IP Address</td><td>0</td><td/><td>-207179029</td></row>
 		<row><td>NEW_STRING25</td><td>1033</td><td>Service Port</td><td>0</td><td/><td>-207224053</td></row>
+		<row><td>NEW_STRING26</td><td>1033</td><td>{&amp;MSSansBold8}Configure Elasticsearch</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING27</td><td>1033</td><td>Enter details for Elasticsearch configuration</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING28</td><td>1033</td><td>Enable Elasticsearch</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING29</td><td>1033</td><td>Check to enable filebeat|</td><td>0</td><td/><td>-332761263</td></row>
 		<row><td>NEW_STRING3</td><td>1033</td><td>Please enter a valid User ID which will run the service|</td><td>0</td><td/><td>2091029616</td></row>
+		<row><td>NEW_STRING30</td><td>1033</td><td>Filebeat already present</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING31</td><td>1033</td><td>Logstash (ELK) Server Hostname</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING32</td><td>1033</td><td>Please enter hostname for Log Stash Server.|</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING33</td><td>1033</td><td/><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING34</td><td>1033</td><td>FQDN is required</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING35</td><td>1033</td><td>Logstash (ELK) Server Port</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING36</td><td>1033</td><td>Please enter Port for Log Stash Server.|</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING37</td><td>1033</td><td/><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING38</td><td>1033</td><td>{&amp;TahomaBold8}Note: Hostname and port can be modified manually from filebeat.yml</td><td>0</td><td/><td>-332761263</td></row>
+		<row><td>NEW_STRING39</td><td>1033</td><td>{&amp;Tahoma8}Filebeat.yml path: C:\ProgramData\Elastic\Beats\filebeat\filebeat.yml </td><td>0</td><td/><td>-332761263</td></row>
 		<row><td>NEW_STRING4</td><td>1033</td><td/><td>0</td><td/><td>2091029616</td></row>
+		<row><td>NEW_STRING40</td><td>1033</td><td>Certificate</td><td>0</td><td/><td>-324390902</td></row>
+		<row><td>NEW_STRING41</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>-324395189</td></row>
+		<row><td>NEW_STRING42</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>-324395189</td></row>
+		<row><td>NEW_STRING43</td><td>1033</td><td>Http</td><td>0</td><td/><td>-324395189</td></row>
+		<row><td>NEW_STRING44</td><td>1033</td><td>Https</td><td>0</td><td/><td>-324395189</td></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
@@ -4876,12 +5290,6 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<row><td>ISXmlElement1</td><td>NoISXmlFile</td><td/><td>##ID_STRING11##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement10</td><td>NoISXmlFile</td><td>ISXmlElement7</td><td>##ID_STRING68##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement100</td><td>ISXmlFile1</td><td>ISXmlElement98</td><td>##ID_STRING911##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement101</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING912##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement102</td><td>ISXmlFile1</td><td>ISXmlElement101</td><td>##ID_STRING917##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement103</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING918##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement104</td><td>ISXmlFile1</td><td>ISXmlElement103</td><td>##ID_STRING923##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement105</td><td>ISXmlFile1</td><td>ISXmlElement103</td><td>##ID_STRING928##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement11</td><td>NoISXmlFile</td><td>ISXmlElement10</td><td>##ID_STRING75##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement12</td><td>NoISXmlFile</td><td>ISXmlElement7</td><td>##ID_STRING76##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement13</td><td>NoISXmlFile</td><td>ISXmlElement12</td><td>##ID_STRING81##</td><td/><td>9</td></row>
@@ -4939,46 +5347,9 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISXmlElement60</td><td>NoISXmlFile</td><td>ISXmlElement59</td><td>##ID_STRING396##</td><td>##ID_STRING397##</td><td>25</td></row>
 		<row><td>ISXmlElement61</td><td>NoISXmlFile</td><td>ISXmlElement32</td><td>##ID_STRING398##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement62</td><td>NoISXmlFile</td><td>ISXmlElement61</td><td>##ID_STRING403##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement63</td><td>ISXmlFile1</td><td/><td>##ID_STRING768##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement64</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING769##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement65</td><td>ISXmlFile1</td><td>ISXmlElement64</td><td>##ID_STRING776##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement66</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING777##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement67</td><td>ISXmlFile1</td><td>ISXmlElement66</td><td>##ID_STRING784##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement68</td><td>ISXmlFile1</td><td>ISXmlElement66</td><td>##ID_STRING791##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement69</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING798##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement7</td><td>NoISXmlFile</td><td>ISXmlElement1</td><td>##ID_STRING43##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement70</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING799##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement71</td><td>ISXmlFile1</td><td>ISXmlElement70</td><td>##ID_STRING818##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement72</td><td>ISXmlFile1</td><td>ISXmlElement70</td><td>##ID_STRING837##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement73</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING838##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement74</td><td>ISXmlFile1</td><td>ISXmlElement73</td><td>##ID_STRING845##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement75</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING846##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement76</td><td>ISXmlFile1</td><td>ISXmlElement75</td><td>##ID_STRING851##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement77</td><td>ISXmlFile1</td><td>ISXmlElement76</td><td>##ID_STRING852##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement78</td><td>ISXmlFile1</td><td>ISXmlElement77</td><td>##ID_STRING855##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement79</td><td>ISXmlFile1</td><td>ISXmlElement77</td><td>##ID_STRING858##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement8</td><td>NoISXmlFile</td><td>ISXmlElement7</td><td>##ID_STRING44##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement80</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING859##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement81</td><td>ISXmlFile1</td><td>ISXmlElement80</td><td>##ID_STRING864##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement82</td><td>ISXmlFile1</td><td>ISXmlElement80</td><td>##ID_STRING869##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement83</td><td>ISXmlFile1</td><td>ISXmlElement80</td><td>##ID_STRING874##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement84</td><td>ISXmlFile1</td><td>ISXmlElement83</td><td>##ID_STRING875##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement85</td><td>ISXmlFile1</td><td>ISXmlElement84</td><td>##ID_STRING878##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement86</td><td>ISXmlFile1</td><td>ISXmlElement84</td><td>##ID_STRING881##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement87</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING882##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement88</td><td>ISXmlFile1</td><td>ISXmlElement87</td><td>##ID_STRING883##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement89</td><td>ISXmlFile1</td><td>ISXmlElement88</td><td>##ID_STRING886##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement9</td><td>NoISXmlFile</td><td>ISXmlElement8</td><td>##ID_STRING67##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement90</td><td>ISXmlFile1</td><td>ISXmlElement89</td><td>##ID_STRING887##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement91</td><td>ISXmlFile1</td><td>ISXmlElement90</td><td>##ID_STRING888##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement92</td><td>ISXmlFile1</td><td>ISXmlElement91</td><td>##ID_STRING891##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement93</td><td>ISXmlFile1</td><td>ISXmlElement89</td><td>##ID_STRING898##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement94</td><td>ISXmlFile1</td><td>ISXmlElement93</td><td>##ID_STRING899##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement95</td><td>ISXmlFile1</td><td>ISXmlElement94</td><td>##ID_STRING902##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement96</td><td>ISXmlFile1</td><td>ISXmlElement87</td><td>##ID_STRING903##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement97</td><td>ISXmlFile1</td><td>ISXmlElement96</td><td>##ID_STRING904##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement98</td><td>ISXmlFile1</td><td>ISXmlElement97</td><td>##ID_STRING905##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement99</td><td>ISXmlFile1</td><td>ISXmlElement98</td><td>##ID_STRING908##</td><td/><td>128</td></row>
 	</table>
 
 	<table name="ISXmlElementAttrib">
@@ -4989,64 +5360,11 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<row><td>ISXmlElementAttrib1</td><td>ISXmlElement3</td><td>##ID_STRING13##</td><td>##ID_STRING14##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib10</td><td>ISXmlElement7</td><td>##ID_STRING35##</td><td>##ID_STRING36##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib100</td><td>ISXmlElement68</td><td>##ID_STRING785##</td><td>##ID_STRING786##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib101</td><td>ISXmlElement68</td><td>##ID_STRING787##</td><td>##ID_STRING788##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib102</td><td>ISXmlElement68</td><td>##ID_STRING789##</td><td>##ID_STRING790##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib103</td><td>ISXmlElement69</td><td>##ID_STRING792##</td><td>##ID_STRING793##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib104</td><td>ISXmlElement69</td><td>##ID_STRING794##</td><td>##ID_STRING795##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib105</td><td>ISXmlElement69</td><td>##ID_STRING796##</td><td>##ID_STRING797##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib106</td><td>ISXmlElement71</td><td>##ID_STRING800##</td><td>##ID_STRING801##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib107</td><td>ISXmlElement71</td><td>##ID_STRING802##</td><td>##ID_STRING803##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib108</td><td>ISXmlElement71</td><td>##ID_STRING804##</td><td>##ID_STRING805##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib109</td><td>ISXmlElement71</td><td>##ID_STRING806##</td><td>##ID_STRING807##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib11</td><td>ISXmlElement7</td><td>##ID_STRING37##</td><td>##ID_STRING38##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib110</td><td>ISXmlElement71</td><td>##ID_STRING808##</td><td>##ID_STRING809##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib111</td><td>ISXmlElement71</td><td>##ID_STRING810##</td><td>##ID_STRING811##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib112</td><td>ISXmlElement71</td><td>##ID_STRING812##</td><td>##ID_STRING813##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib113</td><td>ISXmlElement71</td><td>##ID_STRING814##</td><td>##ID_STRING815##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib114</td><td>ISXmlElement71</td><td>##ID_STRING816##</td><td>##ID_STRING817##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib115</td><td>ISXmlElement72</td><td>##ID_STRING819##</td><td>##ID_STRING820##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib116</td><td>ISXmlElement72</td><td>##ID_STRING821##</td><td>##ID_STRING822##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib117</td><td>ISXmlElement72</td><td>##ID_STRING823##</td><td>##ID_STRING824##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib118</td><td>ISXmlElement72</td><td>##ID_STRING825##</td><td>##ID_STRING826##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib119</td><td>ISXmlElement72</td><td>##ID_STRING827##</td><td>##ID_STRING828##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib12</td><td>ISXmlElement7</td><td>##ID_STRING39##</td><td>##ID_STRING40##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib120</td><td>ISXmlElement72</td><td>##ID_STRING829##</td><td>##ID_STRING830##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib121</td><td>ISXmlElement72</td><td>##ID_STRING831##</td><td>##ID_STRING832##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib122</td><td>ISXmlElement72</td><td>##ID_STRING833##</td><td>##ID_STRING834##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib123</td><td>ISXmlElement72</td><td>##ID_STRING835##</td><td>##ID_STRING836##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib124</td><td>ISXmlElement74</td><td>##ID_STRING839##</td><td>##ID_STRING840##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib125</td><td>ISXmlElement74</td><td>##ID_STRING841##</td><td>##ID_STRING842##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib126</td><td>ISXmlElement74</td><td>##ID_STRING843##</td><td>##ID_STRING844##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib127</td><td>ISXmlElement76</td><td>##ID_STRING847##</td><td>##ID_STRING848##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib128</td><td>ISXmlElement76</td><td>##ID_STRING849##</td><td>##ID_STRING850##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib129</td><td>ISXmlElement78</td><td>##ID_STRING853##</td><td>##ID_STRING854##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib13</td><td>ISXmlElement7</td><td>##ID_STRING41##</td><td>##ID_STRING42##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib130</td><td>ISXmlElement79</td><td>##ID_STRING856##</td><td>##ID_STRING857##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib131</td><td>ISXmlElement81</td><td>##ID_STRING860##</td><td>##ID_STRING861##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib132</td><td>ISXmlElement81</td><td>##ID_STRING862##</td><td>##ID_STRING863##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib133</td><td>ISXmlElement82</td><td>##ID_STRING865##</td><td>##ID_STRING866##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib134</td><td>ISXmlElement82</td><td>##ID_STRING867##</td><td>##ID_STRING868##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib135</td><td>ISXmlElement83</td><td>##ID_STRING870##</td><td>##ID_STRING871##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib136</td><td>ISXmlElement83</td><td>##ID_STRING872##</td><td>##ID_STRING873##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib137</td><td>ISXmlElement85</td><td>##ID_STRING876##</td><td>##ID_STRING877##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib138</td><td>ISXmlElement86</td><td>##ID_STRING879##</td><td>##ID_STRING880##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib139</td><td>ISXmlElement89</td><td>##ID_STRING884##</td><td>##ID_STRING885##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib14</td><td>ISXmlElement9</td><td>##ID_STRING45##</td><td>##ID_STRING46##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib140</td><td>ISXmlElement92</td><td>##ID_STRING889##</td><td>##ID_STRING890##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib141</td><td>ISXmlElement93</td><td>##ID_STRING892##</td><td>##ID_STRING893##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib142</td><td>ISXmlElement93</td><td>##ID_STRING894##</td><td>##ID_STRING895##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib143</td><td>ISXmlElement93</td><td>##ID_STRING896##</td><td>##ID_STRING897##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib144</td><td>ISXmlElement95</td><td>##ID_STRING900##</td><td>##ID_STRING901##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib145</td><td>ISXmlElement99</td><td>##ID_STRING906##</td><td>##ID_STRING907##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib146</td><td>ISXmlElement100</td><td>##ID_STRING909##</td><td>##ID_STRING910##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib147</td><td>ISXmlElement102</td><td>##ID_STRING913##</td><td>##ID_STRING914##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib148</td><td>ISXmlElement102</td><td>##ID_STRING915##</td><td>##ID_STRING916##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib149</td><td>ISXmlElement104</td><td>##ID_STRING919##</td><td>##ID_STRING920##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib15</td><td>ISXmlElement9</td><td>##ID_STRING47##</td><td>##ID_STRING48##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib150</td><td>ISXmlElement104</td><td>##ID_STRING921##</td><td>##ID_STRING922##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib151</td><td>ISXmlElement105</td><td>##ID_STRING924##</td><td>##ID_STRING925##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib152</td><td>ISXmlElement105</td><td>##ID_STRING926##</td><td>##ID_STRING927##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib16</td><td>ISXmlElement9</td><td>##ID_STRING49##</td><td>##ID_STRING50##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib17</td><td>ISXmlElement9</td><td>##ID_STRING51##</td><td>##ID_STRING52##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib18</td><td>ISXmlElement9</td><td>##ID_STRING53##</td><td>##ID_STRING54##</td><td>5</td></row>
@@ -5133,12 +5451,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISXmlElementAttrib91</td><td>ISXmlElement59</td><td>##ID_STRING393##</td><td>##ID_STRING394##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib92</td><td>ISXmlElement62</td><td>##ID_STRING399##</td><td>##ID_STRING400##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib93</td><td>ISXmlElement62</td><td>##ID_STRING401##</td><td>##ID_STRING402##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib94</td><td>ISXmlElement65</td><td>##ID_STRING770##</td><td>##ID_STRING771##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib95</td><td>ISXmlElement65</td><td>##ID_STRING772##</td><td>##ID_STRING773##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib96</td><td>ISXmlElement65</td><td>##ID_STRING774##</td><td>##ID_STRING775##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib97</td><td>ISXmlElement67</td><td>##ID_STRING778##</td><td>##ID_STRING779##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib98</td><td>ISXmlElement67</td><td>##ID_STRING780##</td><td>##ID_STRING781##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib99</td><td>ISXmlElement67</td><td>##ID_STRING782##</td><td>##ID_STRING783##</td><td>5</td></row>
 	</table>
 
 	<table name="ISXmlFile">
@@ -5149,7 +5461,6 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<col def="S0">SelectionNamespaces</col>
 		<col def="S255">Encoding</col>
-		<row><td>ISXmlFile1</td><td>##ID_STRING767##</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>4</td><td/><td/></row>
 	</table>
 
 	<table name="ISXmlLocator">
@@ -5196,28 +5507,33 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<row><td>AllocateRegistrySpace</td><td>NOT Installed</td><td>1550</td><td>AllocateRegistrySpace</td><td/></row>
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
+		<row><td>BindCertificate</td><td>TRANSPORT=2 AND NOT REMOVE</td><td>6612</td><td/><td/></row>
 		<row><td>BindImage</td><td/><td>4300</td><td>BindImage</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
-		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
+		<row><td>CheckFileBeatInstalled</td><td>REMOVE="ALL"</td><td>1502</td><td/><td/></row>
+		<row><td>CheckLogTypeExist</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
+		<row><td>CopyFileBeatymlfile</td><td>IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>6605</td><td/><td/></row>
+		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6609</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
 		<row><td>CreateFolders</td><td/><td>3700</td><td>CreateFolders</td><td/></row>
 		<row><td>CreateShortcuts</td><td/><td>4500</td><td>CreateShortcuts</td><td/></row>
 		<row><td>DeleteServices</td><td>VersionNT</td><td>2000</td><td>DeleteServices</td><td/></row>
 		<row><td>DuplicateFiles</td><td/><td>4210</td><td>DuplicateFiles</td><td/></row>
-		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
+		<row><td>EnableExistingLogType</td><td>NOT REMOVE</td><td>6606</td><td/><td/></row>
+		<row><td>EnableLogType</td><td>IS_ELASTICSEARCH=1</td><td>6607</td><td/><td/></row>
+		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6610</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
+		<row><td>GetProductListforEnabled</td><td>NOT REMOVE</td><td>6603</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
-		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td/><td>6604</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
-		<row><td>ISXmlCosting</td><td/><td>1502</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlFinalize</td><td/><td>6603</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlInstall</td><td/><td>4001</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlRollback</td><td/><td>1503</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlUnInstall</td><td/><td>3501</td><td>This action is required for XML configuration to function properly.</td><td/></row>
+		<row><td>ISSearchReplaceCosting</td><td/><td>1500</td><td/><td/></row>
+		<row><td>ISSearchReplaceFinalize</td><td/><td>6611</td><td/><td/></row>
+		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
+		<row><td>ISSearchReplaceRollback</td><td/><td>1504</td><td/><td/></row>
+		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
+		<row><td>ISSetupFilesCleanup</td><td/><td>6613</td><td/><td/></row>
+		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
@@ -5261,7 +5577,10 @@ Session.Property("ApplicationName") = AppName
 		<row><td>SelfUnregModules</td><td/><td>2200</td><td>SelfUnregModules</td><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td/><td>1100</td><td>SetARPINSTALLLOCATION</td><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>VersionNT = 400</td><td>970</td><td/><td/></row>
+		<row><td>SetHostName</td><td>NOT REMOVE</td><td>5</td><td/><td/></row>
+		<row><td>SetLogTypeOnUninstall</td><td>REMOVE="ALL"</td><td>6601</td><td/><td/></row>
 		<row><td>SetODBCFolders</td><td/><td>1200</td><td>SetODBCFolders</td><td/></row>
+		<row><td>StartFileBeatService</td><td>(IS_ELASTICSEARCH=1 AND FILEBEATALREADYINSTALLED="False") OR FILEBEATALREADYINSTALLED="True"</td><td>6608</td><td/><td/></row>
 		<row><td>StartServices</td><td>VersionNT</td><td>5900</td><td>StartServices</td><td/></row>
 		<row><td>StopServices</td><td>VersionNT</td><td>1900</td><td>StopServices</td><td/></row>
 		<row><td>UnpublishComponents</td><td/><td>1700</td><td>UnpublishComponents</td><td/></row>
@@ -5273,6 +5592,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>UnregisterMIMEInfo</td><td/><td>3000</td><td>UnregisterMIMEInfo</td><td/></row>
 		<row><td>UnregisterProgIdInfo</td><td/><td>2900</td><td>UnregisterProgIdInfo</td><td/></row>
 		<row><td>UnregisterTypeLibraries</td><td/><td>2300</td><td>UnregisterTypeLibraries</td><td/></row>
+		<row><td>UpdateFileBeatsYml</td><td>NOT REMOVE</td><td>6604</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
 		<row><td>WriteEnvironmentStrings</td><td/><td>5200</td><td>WriteEnvironmentStrings</td><td/></row>
 		<row><td>WriteIniValues</td><td/><td>5100</td><td>WriteIniValues</td><td/></row>
@@ -5326,12 +5646,17 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="I4">ISAttributes</col>
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
+		<row><td>CheckFileBeatInstalled</td><td>NOT REMOVE</td><td>5</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
 		<row><td>ExecuteAction</td><td/><td>1300</td><td>ExecuteAction</td><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td/><td>430</td><td>FindRelatedProducts</td><td/></row>
+		<row><td>GetLogStashHostName</td><td>FILEBEATALREADYINSTALLED="True"</td><td>202</td><td/><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
+		<row><td>ISSetupFilesCleanup</td><td/><td>1301</td><td/><td/></row>
+		<row><td>ISSetupFilesExtract</td><td/><td>3</td><td/><td/></row>
+		<row><td>InstallFileBeats</td><td>FILEBEATALREADYINSTALLED="False" AND IS_ELASTICSEARCH=1 AND NOT REMOVE</td><td>1270</td><td/><td/></row>
 		<row><td>InstallWelcome</td><td>Not Installed</td><td>1210</td><td>InstallWelcome</td><td/></row>
 		<row><td>IsolateComponents</td><td/><td>950</td><td>IsolateComponents</td><td/></row>
 		<row><td>LaunchConditions</td><td>Not Installed</td><td>410</td><td>LaunchConditions</td><td/></row>
@@ -5347,6 +5672,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>SetupInterrupted</td><td/><td>-2</td><td>SetupInterrupted</td><td/></row>
 		<row><td>SetupProgress</td><td/><td>1240</td><td>SetupProgress</td><td/></row>
 		<row><td>SetupResume</td><td>Installed And (RESUME Or Preselected) And Not PATCH</td><td>1220</td><td>SetupResume</td><td/></row>
+		<row><td>SplitHostname</td><td>FILEBEATALREADYINSTALLED="True"</td><td>301</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
 		<row><td>setAllUsersProfile2K</td><td>VersionNT &gt;= 500</td><td>980</td><td/><td/></row>
 		<row><td>setUserProfileNT</td><td>VersionNT</td><td>960</td><td/><td/></row>
@@ -5618,6 +5944,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>AgreeToLicense</td><td>No</td><td/></row>
 		<row><td>ApplicationName</td><td/><td/></row>
 		<row><td>ApplicationUsers</td><td>AllUsers</td><td/></row>
+		<row><td>CERTIFICATE_LIST</td><td/><td/></row>
 		<row><td>CMD_PATH</td><td>C:\Windows\System32\cmd.exe</td><td/></row>
 		<row><td>DOTNETVERSIONCHECK</td><td/><td/></row>
 		<row><td>DWUSINTERVAL</td><td>30</td><td/></row>
@@ -5641,24 +5968,32 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_SERVER</td><td/><td/></row>
 		<row><td>EDIT_DB_USER</td><td/><td/></row>
 		<row><td>EDIT_DB_USER1</td><td>0</td><td/></row>
+		<row><td>EDIT_HOST_NAME</td><td/><td/></row>
 		<row><td>EDIT_IP</td><td/><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
-		<row><td>EDIT_PORT</td><td/><td/></row>
+		<row><td>EDIT_PORT</td><td>2300</td><td/></row>
+		<row><td>EDIT_PROTOCOL</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_USER</td><td/><td/></row>
 		<row><td>EDIT_SVC_PWD</td><td/><td/></row>
 		<row><td>EDIT_SVC_USER</td><td/><td/></row>
+		<row><td>EXISTING_LOGSTASH_HOSTNAME</td><td/><td/></row>
+		<row><td>EXISTING_LOGSTASH_PORT</td><td/><td/></row>
 		<row><td>ErrorDialog</td><td>SetupError</td><td/></row>
+		<row><td>GET_PRODUCT_LIST</td><td/><td/></row>
 		<row><td>INSTALLDIR_MODIFIED</td><td/><td/></row>
 		<row><td>INSTALLLEVEL</td><td>100</td><td/></row>
 		<row><td>ISCHECKFORPRODUCTUPDATES</td><td>1</td><td/></row>
 		<row><td>ISENABLEDWUSFINISHDIALOG</td><td/><td/></row>
 		<row><td>ISSHOWMSILOG</td><td/><td/></row>
 		<row><td>ISVROOT_PORT_NO</td><td>0</td><td/></row>
+		<row><td>IS_CERTI_VALID</td><td>"True"</td><td/></row>
 		<row><td>IS_COMPLUS_PROGRESSTEXT_COST</td><td>##IDS_COMPLUS_PROGRESSTEXT_COST##</td><td/></row>
 		<row><td>IS_COMPLUS_PROGRESSTEXT_INSTALL</td><td>##IDS_COMPLUS_PROGRESSTEXT_INSTALL##</td><td/></row>
 		<row><td>IS_COMPLUS_PROGRESSTEXT_UNINSTALL</td><td>##IDS_COMPLUS_PROGRESSTEXT_UNINSTALL##</td><td/></row>
 		<row><td>IS_ConfivSvcURLValid</td><td>False</td><td/></row>
+		<row><td>IS_ELASTICSEARCH</td><td/><td/></row>
+		<row><td>IS_LOGTYPE_EXIST</td><td>True</td><td/></row>
 		<row><td>IS_PREVENT_DOWNGRADE_EXIT</td><td>##IDS_PREVENT_DOWNGRADE_EXIT##</td><td/></row>
 		<row><td>IS_PROGMSG_TEXTFILECHANGS_REPLACE</td><td>##IDS_PROGMSG_TEXTFILECHANGS_REPLACE##</td><td/></row>
 		<row><td>IS_PROGMSG_XML_COSTING</td><td>##IDS_PROGMSG_XML_COSTING##</td><td/></row>
@@ -5673,6 +6008,10 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>IS_SQLSERVER_SERVER</td><td/><td/></row>
 		<row><td>IS_SQLSERVER_USERNAME</td><td>sa</td><td/></row>
 		<row><td>InstallChoice</td><td>AR</td><td/></row>
+		<row><td>LOGSTASHHOSTNAME</td><td/><td/></row>
+		<row><td>LOGSTASH_HOSTNAME</td><td>**hostname**</td><td/></row>
+		<row><td>LOGSTASH_PORT</td><td>5044</td><td/></row>
+		<row><td>MEXBINDINGNAME</td><td/><td/></row>
 		<row><td>MSIFASTINSTALL</td><td>1</td><td/></row>
 		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
 		<row><td>NewProperty1</td><td>0</td><td/></row>
@@ -5689,7 +6028,18 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty2</td><td>0</td><td/></row>
 		<row><td>NewProperty20</td><td>0</td><td/></row>
 		<row><td>NewProperty21</td><td>0</td><td/></row>
+		<row><td>NewProperty22</td><td>0</td><td/></row>
+		<row><td>NewProperty23</td><td>0</td><td/></row>
+		<row><td>NewProperty24</td><td>0</td><td/></row>
+		<row><td>NewProperty25</td><td>0</td><td/></row>
+		<row><td>NewProperty26</td><td>0</td><td/></row>
+		<row><td>NewProperty27</td><td>0</td><td/></row>
+		<row><td>NewProperty28</td><td>0</td><td/></row>
+		<row><td>NewProperty29</td><td>0</td><td/></row>
 		<row><td>NewProperty3</td><td>0</td><td/></row>
+		<row><td>NewProperty30</td><td>0</td><td/></row>
+		<row><td>NewProperty31</td><td>0</td><td/></row>
+		<row><td>NewProperty32</td><td>0</td><td/></row>
 		<row><td>NewProperty4</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
 		<row><td>NewProperty6</td><td>0</td><td/></row>
@@ -5732,9 +6082,11 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RebootYesNo</td><td>Yes</td><td/></row>
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
+		<row><td>SECURITYMODE</td><td/><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_SERVICE_USER;EDIT_SERVICE_PASSWORD;NEW_DIRECTORY1;EDIT_IP;EDIT_PORT;DOTNETVERSIONCHECK</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;EDIT_SERVICE_USER;EDIT_SERVICE_PASSWORD;NEW_DIRECTORY1;EDIT_PORT;DOTNETVERSIONCHECK;IS_ELASTICSEARCH;LOGSTASH_HOSTNAME;LOGSTASH_PORT;CERTIFICATE_LIST;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{DBA53967-198B-4814-9F0A-B5C2ED8C9572}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
 		<row><td>_IsSetupTypeMin</td><td>Typical</td><td/></row>
@@ -5765,6 +6117,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ApplicationUsers</td><td>2</td><td>OnlyCurrentUser</td><td>1</td><td>23</td><td>290</td><td>14</td><td>##IDS__IsRegisterUserDlg_OnlyMe##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>45</td><td>21</td><td>172</td><td>17</td><td>##NEW_STRING43##</td><td/><td>0</td></row>
+		<row><td>TRANSPORT</td><td>2</td><td>2</td><td>45</td><td>72</td><td>172</td><td>22</td><td>##NEW_STRING44##</td><td/><td>0</td></row>
 		<row><td>_IsMaintenance</td><td>1</td><td>Change</td><td>0</td><td>0</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Modify##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>2</td><td>Reinstall</td><td>0</td><td>60</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Repair##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>3</td><td>Remove</td><td>0</td><td>120</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Remove##</td><td/><td/></row>
@@ -5844,7 +6198,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="I2">Wait</col>
 		<col def="s72">Component_</col>
-		<row><td>NewEvent1</td><td>UniMerge_Service_Instance</td><td>160</td><td/><td>1</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td></row>
+		<row><td>NewEvent1</td><td>UniMerge_Service_Instance</td><td>160</td><td/><td>1</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td></row>
 	</table>
 
 	<table name="ServiceInstall">
@@ -5861,7 +6215,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="s72">Component_</col>
 		<col def="L255">Description</col>
-		<row><td>UniMerge_Service_Instance</td><td>UniMerge_Service_Instance</td><td>##ID_STRING406##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td>UniMerge_Service_Instance</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>##ID_STRING405##</td></row>
+		<row><td>UniMerge_Service_Instance</td><td>UniMerge_Service_Instance</td><td>##ID_STRING406##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td>UniMerge_Service_Instance</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>##ID_STRING405##</td></row>
 	</table>
 
 	<table name="Shortcut">

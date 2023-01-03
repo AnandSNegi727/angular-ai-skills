@@ -1,5 +1,5 @@
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
@@ -85,6 +85,19 @@ namespace WebApp.UnitTest.Manager
                 //Assert
                 Assert.AreEqual(typeof(SqlException), ex.GetType());
             }
+        }
+
+        [TestMethod]
+        public void Execute_GetAllBucket()
+        {
+            //Arrange
+            _dal.Setup(fake => fake.getBucket()).Returns(new DataSet());
+
+            //Act
+            DataSet result = _manager.GetBucket();
+
+            //Assert
+            Assert.IsNotNull(result);
         }
         #endregion
     }

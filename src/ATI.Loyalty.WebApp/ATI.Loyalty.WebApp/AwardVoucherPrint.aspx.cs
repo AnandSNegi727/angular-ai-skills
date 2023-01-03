@@ -4,16 +4,16 @@ using System.Data;
 using System.Reflection;
 using System.Xml;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Text;
 using System.IO;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Authentication;
 using System.Configuration;
 using System.Web.UI;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AwardVoucherPrint : System.Web.UI.Page
     {
@@ -93,7 +93,7 @@ namespace HA.HALo.WebApp
         public void PrintRedeemPrize(long voucherId, long prizeRedemptionDetailId)
         {
             string universalPlayerID = Session["str_RedeemUniversalPlayerID"].ToString();
-            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString);
+            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString);
             string prntTemplate = universalPlayerID + "$" + voucherId.ToString() + "$" + prizeRedemptionDetailId.ToString();
             string script = "printAwardRedeemPrize('" + prntTemplate + "');";
             ScriptManager.RegisterStartupScript(this, this.GetType(), "PrintRedeemPrize", script, true);

@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
 using GiftPointsRedemptionClient.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using GiftPointsRedemptionClient.Common;
+using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient.DAL
 {
@@ -25,7 +26,8 @@ namespace GiftPointsRedemptionClient.DAL
         {
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.OasisLoyaltyDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_L_ErrorLog_Insert");
                 db.AddInParameter(dbCommand, "@LogType", DbType.AnsiString, logType);
                 db.AddInParameter(dbCommand, "@SourceType", DbType.AnsiString, sourceType);

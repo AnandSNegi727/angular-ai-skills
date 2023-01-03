@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfUC_X_Config">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UC_X_Config" nillable="true" type="tns:UC_X_Config" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUC_X_Config" nillable="true" type="tns:ArrayOfUC_X_Config" />
+  <xs:complexType name="UC_X_Config">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConfigCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigID" type="xs:long" />
+      <xs:element minOccurs="0" name="ConfigValue1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigValue2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GroupDictionary" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GroupFlag" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UpdatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UpdatedDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UC_X_Config" nillable="true" type="tns:UC_X_Config" />
+  <xs:complexType name="UserLoginDataStore">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountCreated" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="AccountDisabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="AccountLocked" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Company" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Department" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Domain" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastLogOn" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastUpdateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LockoutTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PasswordLastSet" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TimeZone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Title" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserGroups" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserLoginDataStore" nillable="true" type="tns:UserLoginDataStore" />
+  <xs:simpleType name="CoreCommonEnums.BucketType">
+    <xs:annotation>
+      <xs:appinfo>
+        <ActualType Name="long" Namespace="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TierPoints">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Points">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="CompDollars">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DiscretionaryComps">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="LoyaltyCredits">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="InventoryCash">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Promo">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Money">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Int">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CoreCommonEnums.BucketType" nillable="true" type="tns:CoreCommonEnums.BucketType" />
+  <xs:complexType name="ArrayOfUC_X_Property">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UC_X_Property" nillable="true" type="tns:UC_X_Property" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUC_X_Property" nillable="true" type="tns:ArrayOfUC_X_Property" />
+  <xs:complexType name="UC_X_Property">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Active" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CalcComps" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CalcPoints" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CalcTierPoints" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CompOnDAP" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CompXchContributeForeign" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CompXchEnabled" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CompXchLevel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorpProp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorpPropMsg" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DayLightSavingEnabled" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IncludeFreePlay" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsNonCasino" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OasisCasinoCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PBTPromoMethod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentPropertyID" type="xs:long" />
+      <xs:element minOccurs="0" name="PropertyDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PropertyID" type="xs:long" />
+      <xs:element minOccurs="0" name="PropertyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="TimeZone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TimeZoneDiff" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UpdatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UpdatedDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UC_X_Property" nillable="true" type="tns:UC_X_Property" />
+  <xs:complexType name="ArrayOfUC_X_ConfigPropDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UC_X_ConfigPropDetail" nillable="true" type="tns:UC_X_ConfigPropDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUC_X_ConfigPropDetail" nillable="true" type="tns:ArrayOfUC_X_ConfigPropDetail" />
+  <xs:complexType name="UC_X_ConfigPropDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActiveFlag" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ConfigID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="ConfigPropDetailID" type="xs:long" />
+      <xs:element minOccurs="0" name="ConfigValue1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigValue2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigValue3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigValue4" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigValue5" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigValue6" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PropertyID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="UpdatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UpdatedDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UC_X_ConfigPropDetail" nillable="true" type="tns:UC_X_ConfigPropDetail" />
+  <xs:complexType name="ArrayOfUC_ST_OutboundTransaction">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UC_ST_OutboundTransaction" nillable="true" type="tns:UC_ST_OutboundTransaction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUC_ST_OutboundTransaction" nillable="true" type="tns:ArrayOfUC_ST_OutboundTransaction" />
+  <xs:complexType name="UC_ST_OutboundTransaction">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MassUpdateTransactionId" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="MassUpdateType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MessageID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="OutboundQueue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OutboundTransactionID" type="xs:long" />
+      <xs:element minOccurs="0" name="OutboundTransactionTypeID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="ParentTransactionID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="PlayerID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="PlayerMod" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PropertyID" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="PropertyMod" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TransactionDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransactionTypeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransactionXML" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UpdatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UpdatedDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UC_ST_OutboundTransaction" nillable="true" type="tns:UC_ST_OutboundTransaction" />
+</xs:schema>

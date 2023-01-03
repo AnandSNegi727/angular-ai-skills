@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     public class PlayerInfo
     {
@@ -485,6 +485,8 @@ namespace HA.HALo.WebApp.Entity
 
         public string UniversalPlayerId { get; set; }
 
+        public string Reason { get; set; }
+
         public bool IsPlayerDiscreet { get; set; }
 
         public bool IsPlayerVIP { get; set; }
@@ -587,6 +589,7 @@ namespace HA.HALo.WebApp.Entity
         }
         public bool IsCredit { get; set; }
         public bool IsLimited { get; set; }
+        public bool IsFrozenOasis { get; set; }
         public string EnrollCoreId { get; set; }
         public string NineDigitExternalID { get; set; }
         public int UserId { get; set; }

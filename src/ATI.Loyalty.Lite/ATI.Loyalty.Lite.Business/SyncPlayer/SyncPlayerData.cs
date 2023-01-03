@@ -9,6 +9,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration.Gateway;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
@@ -16,10 +17,13 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Business;
 using HALo.SideCar.Business;
-using HALo.SideCar.Entity;
-using static HALo.SideCar.Entity.Constants;
+using ATI.Loyalty.Lite.Entity;
+using static ATI.Loyalty.Lite.Entity.Constants;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace BUSINESS.SyncPlayer
 {
@@ -30,6 +34,7 @@ namespace BUSINESS.SyncPlayer
         /// </summary>
         private PennUnivDBDB db = new PennUnivDBDB();
         private IExclusionManager _exclusionManager = new ExclusionManager(GlobalConstants.PennDB);
+        private const string PlayerInfo = "PlayerInfo";
 
         /// <summary>
         /// The property identifier
@@ -90,6 +95,11 @@ namespace BUSINESS.SyncPlayer
         private int PushEngineTotalPlayerMOD;
 
         /// <summary>
+        /// Default country code in case country country code coming blank or null for SSN type
+        /// </summary>
+        private const string DEFAULTCOUNTRYCODE = "USA";
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SyncPlayerData"/> class.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
@@ -129,7 +139,7 @@ namespace BUSINESS.SyncPlayer
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
-        public void SyncPlayer(long userId)
+        public void SyncPlayer(long userId, string universalPlayerId)
         {
             try
             {
@@ -158,10 +168,8 @@ namespace BUSINESS.SyncPlayer
                     {
                         var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
-                        DataTable dt = GetOutboundTransactionDataTable(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(property.PropertyID));
-                        DataSet ds = new DataSet();
-                        ds.Tables.Add(dt);
-                        PostPublisherMessage(ds, userId);
+                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        PostPublisherMessage(ds, userId, universalPlayerId);
                     }
                     catch (Exception ex)
                     {
@@ -172,7 +180,7 @@ namespace BUSINESS.SyncPlayer
                         objErr.LogType = "SyncPlayerData.SyncPlayer";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
                 foreach (UC_X_Property property in otherBallyPropertyList)
@@ -181,10 +189,8 @@ namespace BUSINESS.SyncPlayer
                     {
                         var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
-                        DataTable dt = GetOutboundTransactionDataTable(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(property.PropertyID));
-                        DataSet ds = new DataSet();
-                        ds.Tables.Add(dt);
-                        PostPublisherMessage(ds,userId);
+                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        PostPublisherMessage(ds, userId, string.Empty);
                     }
                     catch (Exception ex)
                     {
@@ -195,7 +201,7 @@ namespace BUSINESS.SyncPlayer
                         objErr.LogType = "SyncPlayerData.SyncPlayer";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
             }
@@ -208,28 +214,8 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.SyncPlayer";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
-        }
-
-        private DataTable GetOutboundTransactionDataTable(long messageID, long propertyID, long playerId, int playerModValue, long outboundTransactionType, string transactionXML, string createdBy, string outBoundQueue, int propertyModValue)
-        {
-            DataTable dataTable = new DataTable();
-            dataTable.Columns.Add("MessageID", typeof(long));
-            dataTable.Columns.Add("PropertyID", typeof(long));
-            dataTable.Columns.Add("PlayerID", typeof(long));
-            dataTable.Columns.Add("PlayerMod", typeof(int));
-            dataTable.Columns.Add("OutboundTransactionTypeID", typeof(long));
-            dataTable.Columns.Add("TransactionXML", typeof(string));
-            dataTable.Columns.Add("CreatedBy", typeof(string));
-            dataTable.Columns.Add("OutboundQueue", typeof(string));
-            dataTable.Columns.Add("PropertyMod", typeof(int));
-            dataTable.Columns.Add("TransactionDateTime", typeof(DateTime));
-            dataTable.Columns.Add("CreatedDate", typeof(DateTime));
-            dataTable.Columns.Add("UpdatedBy", typeof(string));
-            dataTable.Columns.Add("UpdatedDate", typeof(DateTime));
-            dataTable.Rows.Add(messageID, propertyID, playerId, playerModValue, outboundTransactionType, transactionXML, createdBy, outBoundQueue, propertyModValue, DateTime.Now, DateTime.Now, createdBy, DateTime.Now);
-            return dataTable;
         }
 
         /// <summary>
@@ -241,7 +227,7 @@ namespace BUSINESS.SyncPlayer
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
-        public void EnrollForeignPlayer(long pushEnrollmentPropertyId,long userId, long? sourceProperty = null)
+        public void EnrollForeignPlayer(long pushEnrollmentPropertyId, long userId, string universalPlayerId, long? sourceProperty = null)
         {
             try
             {
@@ -306,38 +292,30 @@ namespace BUSINESS.SyncPlayer
                         {
                             var s2smessage126Enroll = ToPlayerEnrollmentS2SMessage126(playerObj, out messageID, playerObj.PropertyIDCode);
                             string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126Enroll, S2SVersion.S2S126);
-                            DataTable dt = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), outBoundMessageEnroll, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
-                            DataSet ds = new DataSet();
-                            ds.Tables.Add(dt);
-                            PostPublisherMessage(ds,userId);
+                            DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), DateTime.Now, outBoundMessageEnroll, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
+                            PostPublisherMessage(ds, userId, string.Empty);
 
                             var s2smessage126 = ToPlayerUpdateS2SMessage126(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
-                            DataTable dtNew = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
-                            DataSet dsNew = new DataSet();
-                            dsNew.Tables.Add(dtNew);
-                            PostPublisherMessage(dsNew,userId);
+                            DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
+                            PostPublisherMessage(dsNew, userId, universalPlayerId);
                         }
                         else
                         {
                             var s2smessage151Enroll = ToPlayerEnrollmentS2SMessage151(playerObj, playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyAddPlayerRequest.s2sMessage>(s2smessage151Enroll, S2SVersion.S2S151);
-                            DataTable dt = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), outBoundMessageEnroll, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
-                            DataSet ds = new DataSet();
-                            ds.Tables.Add(dt);
-                            PostPublisherMessage(ds,userId);
+                            DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), DateTime.Now, outBoundMessageEnroll, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
+                            PostPublisherMessage(ds, userId, string.Empty);
 
                             var s2smessage151 = ToPlayerUpdateS2SMessage151(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
-                            DataTable dtNew = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
-                            DataSet dsNew = new DataSet();
-                            dsNew.Tables.Add(dtNew);
-                            PostPublisherMessage(dsNew,userId);
+                            DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
+                            PostPublisherMessage(dsNew, userId, string.Empty);
                         }
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId, true);
+                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId, universalPlayerId, true);
                         }
                     }
                 }
@@ -351,7 +329,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.EnrollForeignPlayer";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
         /// <summary>
@@ -472,24 +450,65 @@ namespace BUSINESS.SyncPlayer
                 if (AddressChanged)
                 {
                     List<UC_PL_Address> playerAddresses = GetConvertedAddress();//playerBLL.GetPlayerAddressWithPlayerID(PlayerId);
-
+                    long? addressToRemove = null;
                     if (playerAddresses != null && playerAddresses.Count() > 0)
                     {
+                        foreach (var playerAddress in playerAddresses)
+                        {
+                            var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(playerAddress.AddressTypeID.Value, propertyID);
+                            if (addresstype.AddressTypeMasterID == 4)
+                            {
+                                addressToRemove = playerAddress.PlayerAddrID;
+                            }
+                        }
+
+                        playerAddresses = playerAddresses.Where(x => x.PlayerAddrID != addressToRemove).ToList();
                         var scrubber = new ATIAddressScrubber(propertyID);
 
                         playerAddresses = scrubber.ValidateAddresses(playerAddresses);
 
                         var objPatronProfileList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress>();
+                        var preferredAddress = playerAddresses.Where(x => x.Preferred == true);
+                        if (preferredAddress?.Any() == true)
+                        {
+                            var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(preferredAddress.FirstOrDefault().AddressTypeID.Value, propertyID);
+                            if (addresstype != null && addresstype.AddressTypeMasterID == 1)
+                            {
+                                playerAddresses = playerAddresses.Where(x => x.PlayerAddrID == preferredAddress.FirstOrDefault().PlayerAddrID).ToList();
+                                playerAddresses.Add(new UC_PL_Address
+                                {
+                                    AddressTypeID = playerAddresses.FirstOrDefault().AddressTypeID,
+                                    Preferred = false,
+                                    Active = playerAddresses.FirstOrDefault().Active,
+                                    Address1 = playerAddresses.FirstOrDefault().Address1,
+                                    Address2 = playerAddresses.FirstOrDefault().Address2,
+                                    Address3 = playerAddresses.FirstOrDefault().Address3,
+                                    City = playerAddresses.FirstOrDefault().City,
+                                    CountryCodeID = playerAddresses.FirstOrDefault().CountryCodeID,
+                                    OptIn = playerAddresses.FirstOrDefault().OptIn,
+                                    PlayerAddrID = playerAddresses.FirstOrDefault().PlayerAddrID,
+                                    Primary = playerAddresses.FirstOrDefault().Primary,
+                                    Returned = playerAddresses.FirstOrDefault().Returned,
+                                    StateCodeID = playerAddresses.FirstOrDefault().StateCodeID,
+                                    ZipCode = playerAddresses.FirstOrDefault().ZipCode,
+                                    ZipPlusFour = playerAddresses.FirstOrDefault().ZipPlusFour
 
+                                });
+                            }
+                        }
                         foreach (UC_PL_Address address in playerAddresses)
                         {
                             var objPatronProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress();
 
                             var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(address.AddressTypeID.Value, propertyID);
-                            if (addresstype.AddressTypeMasterID == scrubber.Mailing.AddressTypeMasterID)
-                                objPatronProfile.patronAddressId = scrubber.Mailing.AddressType;
-                            else
-                                objPatronProfile.patronAddressId = scrubber.Business.AddressType;
+                            if (address.Preferred.HasValue && address.Preferred.Value == true)
+                            {
+                                objPatronProfile.patronAddressId = GlobalConstants.MAIL;
+                            }
+                            else if (addresstype.AddressTypeMasterID == scrubber.Resi.AddressTypeMasterID)
+                            {
+                                objPatronProfile.patronAddressId = GlobalConstants.RESI;
+                            }
 
                             objPatronProfile.addressCity = address.City.Trim();
 
@@ -523,8 +542,8 @@ namespace BUSINESS.SyncPlayer
                             objPatronProfile.addressActive = address.Active ?? false;
                             objPatronProfile.addressPrimary = address.Primary ?? false;
                             objPatronProfile.addressMailTo = address.Active ?? false;
-
-                            objPatronProfileList.Add(objPatronProfile);
+                            if (!string.IsNullOrEmpty(objPatronProfile.patronAddressId))
+                                objPatronProfileList.Add(objPatronProfile);
                         }
 
                         if (objPatronProfileList != null && objPatronProfileList.Count > 0)
@@ -540,7 +559,7 @@ namespace BUSINESS.SyncPlayer
             {
                 if (PhoneChanged)
                 {
-                    List<UC_PL_Phone> playerPhonees = playerBLL.GetPlayerPhoneWithPlayerID(PlayerId);
+                    List<UC_PL_Phone> playerPhonees = playerBLL.GetPlayerPhoneWithPlayerID(PlayerId).Where(x => x.ContactStatusTypeID != 4).ToList();
 
                     if (playerPhonees != null && playerPhonees.Count() > 0)
                     {
@@ -585,22 +604,23 @@ namespace BUSINESS.SyncPlayer
             {
                 if (EmailChanged)
                 {
-                    List<UC_PL_Email> playerEmailes = playerBLL.GetPlayerEmailWithPlayerID(PlayerId);
-                    if (playerEmailes != null && playerEmailes.Count() > 0)
+                    List<UC_PL_Email> playerEmails = playerBLL.GetPlayerEmailWithPlayerID(PlayerId).Where(x => x.ContactStatusTypeID != 4).ToList();
+                    playerEmails = playerEmails.Where(x => x.Preferred == true)?.ToList();
+                    if (playerEmails != null && playerEmails.Count() > 0)
                     {
                         var objPatronEmailList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail>();
 
-                        for (var iCount = 0; iCount < playerEmailes.Count; ++iCount)
+                        for (var iCount = 0; iCount < playerEmails.Count; ++iCount)
                         {
-                            var emailType = playerBLL.GetPlayerEmailTypeWithTypeID(playerEmailes[iCount].EmailTypeID ?? 0, propertyID);
+                            var emailType = playerBLL.GetPlayerEmailTypeWithTypeID(playerEmails[iCount].EmailTypeID ?? 0, propertyID);
 
                             if (emailType != null)
                             {
                                 var objPatronEmail = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail();
-                                objPatronEmail.emailAddress = playerEmailes[iCount].EmailAddress;
-                                objPatronEmail.emailActive = playerEmailes[iCount].Active ?? false;
-                                objPatronEmail.emailPrimary = playerEmailes[iCount].Primary ?? false;
-                                objPatronEmail.emailExclude = playerEmailes[iCount].ExcludeEmail ?? false;
+                                objPatronEmail.emailAddress = playerEmails[iCount].EmailAddress;
+                                objPatronEmail.emailActive = playerEmails[iCount].Active ?? false;
+                                objPatronEmail.emailPrimary = playerEmails[iCount].Primary ?? false;
+                                objPatronEmail.emailExclude = playerEmails[iCount].ExcludeEmail ?? false;
                                 objPatronEmail.patronEmailId = emailType.EmailType;
                                 objPatronEmailList.Add(objPatronEmail);
                             }
@@ -644,6 +664,9 @@ namespace BUSINESS.SyncPlayer
                                 var country = playerBLL.GetPlayerDestinationCountryCode((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].CountryCodeID)), propertyID);
                                 if (country != null)
                                     objPatronIdent.countryId = country.CountryCode;
+
+                                if (IsSSN && country == null)
+                                    objPatronIdent.countryId = DEFAULTCOUNTRYCODE;
 
                                 //Not setting ExpirationDate and State in case of Identification type is SSN
                                 if (!IsSSN)
@@ -746,6 +769,17 @@ namespace BUSINESS.SyncPlayer
 
 
                     }
+                    //Checking MAXCARD Enable Status and existance of Player's OCR
+                    string playerOCR = string.Empty;
+                    UC_X_Config configEnableMaxCard = LoadConfigurationByName(ConfigSectionNames.ENABLEMAXCARD);
+                    if (configEnableMaxCard != null && configEnableMaxCard.ConfigValue1.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        var lstPlayerCardSeeds = db.PlayerCardSeedsGetAll(PlayerId);
+                        if (!lstPlayerCardSeeds.IsNullOrEmpty())
+                        {
+                            playerOCR = lstPlayerCardSeeds.Where(x => x.Active).FirstOrDefault()?.OCRNumber;
+                        }
+                    }
 
                     ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom playerCardCustom = null;
                     UC_PL_Card playerCard = playerBLL.GetPlayerCard(PlayerId);
@@ -758,8 +792,16 @@ namespace BUSINESS.SyncPlayer
                     if (String.IsNullOrEmpty(playerCardCustom.patronCustomValue))
                         playerCardCustom.patronCustomValue = "0";
 
-                    patronInfo.patronCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom[1];
+                    patronInfo.patronCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom[string.IsNullOrEmpty(playerOCR) ? 1 : 2];
                     patronInfo.patronCustom[0] = playerCardCustom;
+
+                    if (!string.IsNullOrEmpty(playerOCR))
+                    {
+                        playerCardCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom();
+                        playerCardCustom.patronCustomId = GlobalConstants.OCR;
+                        playerCardCustom.patronCustomValue = playerOCR;
+                        patronInfo.patronCustom[1] = playerCardCustom;
+                    }
                 }
             }
             #endregion
@@ -904,7 +946,7 @@ namespace BUSINESS.SyncPlayer
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
-        public void SyncPlayerPin(string pin, long sourcePropertyId,long userId, bool isForeignEnrollment = false)
+        public void SyncPlayerPin(string pin, long sourcePropertyId, long userId, string universalPlayerId, bool isForeignEnrollment = false)
         {
             long messageId = 0;
 
@@ -961,10 +1003,8 @@ namespace BUSINESS.SyncPlayer
 
                 outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
 
-                DataTable dtNew = GetOutboundTransactionDataTable(messageId, property.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), outBoundMessage, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(property.PropertyID));
-                DataSet dsNew = new DataSet();
-                dsNew.Tables.Add(dtNew);
-                PostPublisherMessage(dsNew,userId);
+                DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageId, propertyforpin.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(propertyforpin.PropertyID));
+                PostPublisherMessage(dsNew, userId, universalPlayerId);
             }
 
             foreach (UC_X_Property propertyforpin in otherBallyPropertyList)
@@ -973,10 +1013,8 @@ namespace BUSINESS.SyncPlayer
 
                 outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
 
-                DataTable dtNew = GetOutboundTransactionDataTable(messageId, property.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), outBoundMessage, GlobalConstants.OasisLoyaltyLiteApp, string.Empty, PUSHPropertyMODValue(property.PropertyID));
-                DataSet dsNew = new DataSet();
-                dsNew.Tables.Add(dtNew);
-                PostPublisherMessage(dsNew,userId);
+                DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageId, propertyforpin.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(propertyforpin.PropertyID));
+                PostPublisherMessage(dsNew, userId, string.Empty);
             }
         }
 
@@ -1452,7 +1490,7 @@ namespace BUSINESS.SyncPlayer
 
             if (includeEmail)
             {
-                List<UC_PL_Email> playerEmailes = playerbll.GetPlayerEmailWithPlayerID(playerId);
+                List<UC_PL_Email> playerEmailes = playerbll.GetPlayerEmailWithPlayerID(playerId).Where(x => x.ContactStatusTypeID != 4).ToList();
                 if (playerEmailes != null && playerEmailes.Count() > 0)
                 {
 
@@ -1572,7 +1610,7 @@ namespace BUSINESS.SyncPlayer
 
             if (includePhone)
             {
-                List<UC_PL_Phone> playerPhonees = playerbll.GetPlayerPhoneWithPlayerID(playerId);
+                List<UC_PL_Phone> playerPhonees = playerbll.GetPlayerPhoneWithPlayerID(playerId).Where(x => x.ContactStatusTypeID != 4).ToList();
 
                 if (playerPhonees != null && playerPhonees.Count() > 0)
                 {
@@ -1683,7 +1721,7 @@ namespace BUSINESS.SyncPlayer
             try
             {
                 PlayerBLL playerBLL = new PlayerBLL();
-                var addresses = HALoSideCarDataAccess.getPlayerAddress(UniversalPlayerId);
+                var addresses = ATILoyaltyLiteDataAccess.getPlayerAddress(UniversalPlayerId);
 
                 addresses = addresses.Where(X => !X.IsTempAddress || (X.IsTempAddress && X.TempAddressStartDateTime <= DateTime.Now && X.TempAddressEndDateTime >= DateTime.Now)).ToList();
 
@@ -1707,7 +1745,9 @@ namespace BUSINESS.SyncPlayer
                         Active = address.Active,
                         CountryCodeID = address.CountryCodeID,
                         StateCodeID = address.StateCodeID,
-                        Primary = address.Preferred
+                        Primary = address.Preferred,
+                        OptIn = address.OptIn,
+                        Preferred = address.Preferred
                     });
                 }
             }
@@ -1720,7 +1760,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.GetConvertedAddress";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return plAddresses;
         }
@@ -1856,10 +1896,13 @@ namespace BUSINESS.SyncPlayer
 
         }
 
-        private void PostPublisherMessage(DataSet ds, long? sessionUserId)
-        {         
+        private void PostPublisherMessage(DataSet ds, long? sessionUserId, string universalPlayerId)
+        {
+
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
+                List<string> cacheKeys = new List<string>();
+                string routingKey = BusConstant.RoutingKey.OutboundMessage;
                 UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -1867,16 +1910,73 @@ namespace BUSINESS.SyncPlayer
                 transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
                 transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
                 transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
-                transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                {
+                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                }
                 transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
-                transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                {
+                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                }
                 transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
-                transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                {
+                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                }
+                if ((transactionObject.OutboundTransactionTypeID == TransactionType.PlayerUpdate.ToInteger() || transactionObject.OutboundTransactionTypeID == TransactionType.ForceUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
+                {
+                    cacheKeys.Add(universalPlayerId + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
+                    try
+                    {
+                        AtiBackendApiHelper.AccessApi(sessionUserId).InvalidateCache(cacheKeys, PlayerInfo);
+                    }
+                    catch(Exception ex)
+                    {
+                        ErrorLogInfo objErr = new ErrorLogInfo();
+                        objErr.Active = true;
+                        objErr.LogDate = DateTime.Now;
+                        objErr.LogMessage = ex.Message;
+                        objErr.LogType = "PostPublisherMessage";
+                        objErr.SourceType = "Oasis.LoyaltyLiteClient";
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
+                    }
+
+                    //Modify TransactionXML
+                    string masterPropertyCode = string.Empty;
+                    ConfigurationBLL configBll = new ConfigurationBLL();
+                    List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode("ATIMULTIPROPERTY", transactionObject.PropertyID);
+                    if (propertyConfig != null && propertyConfig.Count > 0)
+                    {
+                        if (!string.IsNullOrEmpty(propertyConfig[0].ConfigValue2))
+                        {
+                            var propertyDetails = configBll.GetPropertyByPropID(Convert.ToInt64(propertyConfig[0].ConfigValue2));
+                            if (propertyDetails != null)
+                            {
+                                masterPropertyCode = propertyDetails.CorpProp;
+                                //Changing the outbound header propertyId to master Property Id
+                                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("<propertyID>" + transactionObject.PropertyID + "</propertyID>", "<propertyID>" + propertyDetails.PropertyID + "</propertyID>");
+                                transactionObject.PropertyID = propertyDetails.PropertyID;
+                            }
+                        }
+                    }
+
+                    string[] transactionXML = transactionObject.TransactionXML.Split('|');
+                    if (transactionXML.Length == 2)
+                    {
+                        ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform transactionXMLTransform = new ATI.Loyalty.Common.Shared.Helpers.TransactionXMLTransform();
+                        transactionObject.TransactionXML = transactionXML[0] + "|" + transactionXMLTransform.GetTransformedTransactionXML(transactionXML[1], masterPropertyCode);
+
+                    }
+
+                }
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
-           
+
         }
 
         public ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage ToPlayerEnrollmentS2SMessage126(EnrollForeignPlayerTransaction obj, out long messageID, string propId = "")
@@ -1970,7 +2070,8 @@ namespace BUSINESS.SyncPlayer
             patronInfo.firstName = SafeDataUtil.SafeString(player.FirstName).ToUpper();
             patronInfo.lastName = SafeDataUtil.SafeString(player.LastName).ToUpper();
             patronInfo.birthDate = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
-            patronInfo.middleName = SafeDataUtil.SafeString(player.MiddleName).ToUpper();
+            string middleName = SafeDataUtil.SafeString(player.MiddleName).ToUpper();
+            patronInfo.middleName = middleName.Length > 1 ? middleName.Substring(0, 1) : middleName;
 
             return result;
         }
