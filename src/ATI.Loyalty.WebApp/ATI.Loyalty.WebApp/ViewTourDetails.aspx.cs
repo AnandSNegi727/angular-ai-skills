@@ -1728,7 +1728,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void PopulateBucketAward()
         {
-            List<TransportationOffer> bucketAwardList = new TransportationOffersDAL().GetActiveBucketAwardOffer();
+            List<TransportationOffer> bucketAwardList = new TransportationOffersDAL().GetActiveBucketAwardOffer().Where(x=>!x.IsKiosk).ToList();
             bucketAwardList.Insert(0, new TransportationOffer { OfferType = "O", Name = Localize("SelectTxt"), ID = -1 });
             if (bucketAwardList != null && bucketAwardList.Count > 0)
             {
