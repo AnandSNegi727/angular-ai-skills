@@ -812,8 +812,10 @@
     </Compile>
     <Compile Include="Utilities\CardReader.cs" />
     <Compile Include="Utilities\ContactInformationHelper.cs" />
+    <Compile Include="Utilities\MaskedTextBox.cs" />
     <Compile Include="Utilities\RelayCommand.cs" />
     <Compile Include="Utilities\StringModifier.cs" />
+    <Compile Include="Utilities\TextBoxMask.cs" />
     <Compile Include="Utilities\UIHelper.cs" />
     <Compile Include="Utilities\ViewModelBasecs.cs" />
     <Compile Include="ViewModel\BucketAwardViewModel.cs" />

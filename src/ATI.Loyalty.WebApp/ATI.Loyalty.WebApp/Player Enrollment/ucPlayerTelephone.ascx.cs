@@ -174,7 +174,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         sb.Append(string.Format("{0}", ",Telephone Number too short"));
                         txtTelephoneNumber.CssClass += " ValidationError";
                     }
-                    else if (txtTelephoneNumber.Text.Length > 13)
+                    else if (txtTelephoneNumber.Text.Length > 14)
                     {
                         sb.Append(string.Format("{0}", ",Telephone Number too long"));
                         txtTelephoneNumber.CssClass += " ValidationError";
@@ -225,7 +225,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             sb.Append(string.Format("{0}", ",Telephone Number too short"));
                             txtTelephoneNumber.CssClass += " ValidationError";
                         }
-                        else if (txtTelephoneNumber.Text.Length > 13)
+                        else if (txtTelephoneNumber.Text.Length > 14)
                         {
                             sb.Append(string.Format("{0}", ",Telephone Number too long"));
                             txtTelephoneNumber.CssClass += " ValidationError";
