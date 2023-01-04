@@ -40,9 +40,11 @@
                                     </Grid.RowDefinitions>
                                     <TextBlock Grid.Row="0" Name="RedeemTextLabel" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap" FontSize="12" Margin="5,0,0,0" FontWeight="Black"> Do you want to Redeem ##OFFERNAME## for Player Id ##PLAYERID##?.</TextBlock>
                                     <TextBlock Grid.Row="1" HorizontalAlignment="Left" FontSize="12" Margin="95,10,0,0" FontWeight="Black">Cost To Player:</TextBlock>
-                                    <TextBox Grid.Row="1" Name="OfferValueTextBox" IsEnabled="False" Background="#DAD1D1" TextAlignment="Center" Padding="0,7" FontSize="12" Width="100" Height="35" />
+                                    <TextBox Grid.Row="1" Name="OfferValueActualTextBox" IsEnabled="False" Background="#DAD1D1" TextAlignment="Left" Padding="0,7" Margin="-60,0,0,0" FontSize="12" Width="40" Height="35" />
+                                    <TextBox Grid.Row="1" Name="OfferValueTextBox" IsEnabled="False" Background="#DAD1D1" TextAlignment="Right" Padding="0,7" FontSize="12" Margin="40,0,0,0" Width="60" Height="35" />
                                     <TextBlock Grid.Row="2" HorizontalAlignment="Left" FontSize="12" Margin="49,20,0,0" FontWeight="Black">Amount to Redeem:</TextBlock>
-                                    <TextBox Grid.Row="2" Name="RedeemValueTextBox" FontSize="12" Width="100" Height="35" Margin="0,10,0,0" TextAlignment="Center" MaxLength="10" PreviewTextInput="RedeemValueTextBox_PreviewTextInput" Padding="0,7" TextChanged="RedeemValueTextBox_TextChanged" />
+                                    <TextBox Grid.Row="2" Name="RedeemActualValueTextBox" IsEnabled="False" Background="#DAD1D1" FontSize="12" TextAlignment="Left" Width="40" Height="35" Margin="-60,10,0,0" MaxLength="10" Padding="0,7"   />
+                                    <TextBox Grid.Row="2" Name="RedeemValueTextBox" FontSize="12" Width="62" Height="35"  TextAlignment="Right"  Margin="40,10,0,0" MaxLength="10" PreviewTextInput="RedeemValueTextBox_PreviewTextInput" Padding="0,7" TextChanged="RedeemValueTextBox_TextChanged" />
                                 </Grid>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left"  Margin="0,0,0,25">

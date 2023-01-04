@@ -175,7 +175,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (bucketInfo.IsComp)
                 {
                     List<PlayerCompTransaction> playerCompTransactions = _clientManager.GetPlayerCompTransactions(ClientManager.AccountDetails.PlayerId, playerTransactionSearchOption);
-                    playerCompTransactions = GetModifiedPlayerCompTransaction(playerCompTransactions);
+                    playerCompTransactions = GetModifiedPlayerCompTransaction(playerCompTransactions, bucketInfo);
                     CompTransactionsxamGrid.Columns["Bucket"].Visibility = bucketInfo.IsConsolidatedBucketView ? Visibility.Visible : Visibility.Collapsed;
                     CompTransactionsxamGrid.ItemsSource = playerCompTransactions;
                     CompTransactionsxamGrid.Visibility = Visibility.Visible;
@@ -220,8 +220,24 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
-        private List<PlayerCompTransaction> GetModifiedPlayerCompTransaction(List<PlayerCompTransaction> lstPLayerComp)
+        private List<PlayerCompTransaction> GetModifiedPlayerCompTransaction(List<PlayerCompTransaction> lstPLayerComp, BucketViewInfo bucketViewInfo)
         {
+            bool _isNumericBucket = false;
+            decimal _numericBucketCoversionRate = 0;
+            string _numericBucketCurrencySymbol = String.Empty;
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                _isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
             foreach (var playerComp in lstPLayerComp)
             {
                 playerComp.TransactionDateTime = playerComp.TransactionDTO.LocalDateTime;
@@ -241,6 +257,32 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 playerComp.Outlet = string.IsNullOrEmpty(playerComp.Outlet) ? "N/A" : playerComp.Outlet;
 
                 ModifyTransactionInformation(playerComp);
+
+                if (_isNumericBucket)
+                {
+                    if (playerComp.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                        && playerComp.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                        InterfacesEnum.MassImport.GetDescription()))
+                    {
+                        playerComp.FormattedCompValue = GetFormattedAmount(playerComp.CompAmount * _numericBucketCoversionRate,
+                            playerComp.DataPrecision, _numericBucketCurrencySymbol);
+                    }
+                    else
+                    {
+                        playerComp.FormattedCompValue = "N/A";
+                    }
+                }
+                else if (playerComp.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                        && playerComp.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                        InterfacesEnum.MassImport.GetDescription()))
+                {
+                    playerComp.FormattedCompValue = playerComp.FormattedCompAmount;
+                }
+                else
+                {
+                    playerComp.FormattedCompValue = "N/A";
+                }
+
                 playerComp.Status = playerComp.Status == playerComp.TransactionType ? "N/A" : playerComp.Status;
                 playerComp.ApprovedBy = string.IsNullOrWhiteSpace(playerComp.ApprovedBy) ? "N/A" : playerComp.ApprovedBy;
             }
@@ -421,6 +463,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         RedeemedDate = transactionDetail.RedeemedDate.HasValue ? transactionDetail.RedeemedDate.Value.LocalDateTime.ToShortDateString() : string.Empty,
                         Status = _selectedRow.Status ?? transactionDetail.TransactionStatus,
                         VoidedDate = transactionDetail.VoidedDate.HasValue ? transactionDetail.VoidedDate.Value.LocalDateTime.ToString() : string.Empty,
+                        ActualIssuedAmount = GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
+                        ActualRedeemedAmount = GetActualRedeemAmount(_selectedRow, transactionDetail.RedeemedAmount),
+                        ActualCostToPlayer = GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
+                        ActualCompRemaining = GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
+                        IsNumericBucket = CheckIfNumericBucket(_selectedRow)
                     };
                     ClientManager.playerCompTransaction = tranDetail;
                     ViewCompDetails.Visibility = Visibility.Visible;
@@ -428,6 +475,81 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
 
             EnableButtons(_selectedRow);
+        }
+
+        private bool CheckIfNumericBucket(PlayerCompTransaction selectedRow)
+        {
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(selectedRow.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
+            return bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric;
+        }
+
+        private string GetActualRedeemAmount(PlayerCompTransaction selectedRow, decimal? redeemedAmount)
+        {
+            string res = string.Empty;
+
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(selectedRow.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
+            bool _isNumericBucket = false;
+            decimal _numericBucketCoversionRate = 0;
+            string _numericBucketCurrencySymbol = String.Empty;
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                _isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
+
+            if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                   InterfacesEnum.MassImport.GetDescription()) &&
+                    _isNumericBucket && redeemedAmount.HasValue)
+            {
+                res = GetFormattedAmount(redeemedAmount.Value * _numericBucketCoversionRate, selectedRow.DataPrecision, _numericBucketCurrencySymbol);
+            }
+
+            return res;
+        }
+
+        private string GetActualIssuedAmount(PlayerCompTransaction selectedRow, decimal amt)
+        {
+            string res = string.Empty;
+
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(selectedRow.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
+            bool _isNumericBucket = false;
+            decimal _numericBucketCoversionRate = 0;
+            string _numericBucketCurrencySymbol = String.Empty;
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                _isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
+
+            if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                   InterfacesEnum.MassImport.GetDescription()) &&
+                _isNumericBucket)
+            {
+                res = GetFormattedAmount(amt * _numericBucketCoversionRate, selectedRow.DataPrecision, _numericBucketCurrencySymbol);
+            }
+
+            return res;
         }
 
         private string GetCostToPlayerAmount(PlayerCompTransactionDetail detail, string currencySymbol, int dataPrecisionValue)
@@ -561,7 +683,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var playerTransactionDetail = _clientManager.GetPlayerCompTransactionsDetail(selectedComps.TransactionID);
                 if (playerTransactionDetail == null) return;
 
-                ClientManager.ConfirmUpdateMessage = string.Format("Void {0} for {1} at the {2} on the {3}", playerTransactionDetail.CompItem, selectedComps.FormattedCompAmount, selectedComps.Outlet, selectedComps.Property);
+                var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName == selectedComps.Bucket).FirstOrDefault();
+
+                bool isnumeric = false;
+
+                if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric
+                    && selectedComps.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                        && selectedComps.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                        InterfacesEnum.MassImport.GetDescription()))
+                {
+                    isnumeric = true;
+                }
+
+                ClientManager.ConfirmUpdateMessage = string.Format("Void {0} for {1} at the {2} on the {3}", playerTransactionDetail.CompItem, isnumeric ? selectedComps.FormattedCompValue : selectedComps.FormattedCompAmount, selectedComps.Outlet, selectedComps.Property);
 
                 ConfirmBox.Visibility = Visibility.Visible;
             }

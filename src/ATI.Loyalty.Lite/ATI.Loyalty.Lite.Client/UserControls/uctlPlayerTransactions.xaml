@@ -136,7 +136,8 @@
                                 <ig:TextColumn Key="ApprovedBy" TextWrapping="Wrap" IsResizable="False"  HeaderText="Compor ID" MinimumWidth="95" Width="95" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionType" TextWrapping="Wrap" IsResizable="False"  HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="127" Width="127" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="Status" HeaderText="Status" IsResizable="False"  IsReadOnly="True" MinimumWidth="72" Width="72" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="FormattedCompAmount" IsResizable="False"  HeaderText="Comp Amount" CellStyle="{StaticResource CompAmountCellStyle}" IsReadOnly="True" MinimumWidth="115" Width="115" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="FormattedCompValue" IsResizable="False"  HeaderText="Comp Value" CellStyle="{StaticResource CompAmountCellStyle}"  IsReadOnly="True" MinimumWidth="95" Width="95" HorizontalContentAlignment="Right" ></ig:TextColumn>
+                                <ig:TextColumn Key="FormattedCompAmount" IsResizable="False"  HeaderText="Bucket Amount" CellStyle="{StaticResource CompAmountCellStyle}" IsReadOnly="True" MinimumWidth="115" Width="115" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="Action" IsResizable="False"  HeaderText="Action" IsReadOnly="True" MinimumWidth="75" Width="*" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             </ig:XamGrid.Columns>
                             <ig:XamGrid.EditingSettings>

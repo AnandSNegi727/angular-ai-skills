@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
@@ -201,6 +202,36 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             RedeemValueTextBox.Background = Brushes.White;
             RedeemValueTextBox.Foreground = Brushes.Black;
             PlayerCompTransactionDetail transaction = ClientManager.PlayerTransactionDetail(ClientManager.playerEBTransaction.TransactionID).FirstOrDefault();
+
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName == ClientManager.playerEBTransaction.Bucket).FirstOrDefault();
+
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                RedeemActualValueTextBox.Visibility = Visibility.Visible;
+                OfferValueActualTextBox.Visibility = Visibility.Visible;
+                RedeemActualValueTextBox.Text = ClientManager.playerEBTransaction.FormattedCompAmount;
+                OfferValueActualTextBox.Text = ClientManager.playerEBTransaction.FormattedCompAmount;
+
+                OfferValueActualTextBox.Width = 40;
+                OfferValueTextBox.Margin = new Thickness(-60, 0, 0, 0);
+                OfferValueTextBox.Width = 60;
+                OfferValueTextBox.Margin = new Thickness(40, 0, 0, 0);
+
+                RedeemActualValueTextBox.Width = 40;
+                RedeemActualValueTextBox.Margin = new Thickness(-60, 10, 0, 0);
+                RedeemValueTextBox.Width = 62;
+                RedeemValueTextBox.Margin = new Thickness(40, 10, 0, 0);
+            }
+            else
+            {
+                RedeemActualValueTextBox.Visibility = Visibility.Collapsed;
+                OfferValueActualTextBox.Visibility = Visibility.Collapsed;
+                OfferValueTextBox.Width = 100;
+                OfferValueTextBox.Margin = new Thickness(-2, 0, 0, 0);
+                RedeemValueTextBox.Width = 100;
+                RedeemValueTextBox.Margin = new Thickness(0, 10, 0, 0);
+
+            }
 
             if (transaction != null)
             {

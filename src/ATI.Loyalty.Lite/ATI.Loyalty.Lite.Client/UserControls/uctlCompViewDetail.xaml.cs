@@ -14,6 +14,8 @@ using ATI.Loyalty.Lite.Client.BusinessLogics;
 using Ati.Buckets.Models.BO;
 using ATI.Loyalty.Lite.Entity.Enums;
 using System.Linq;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -97,6 +99,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (type != null && type.Equals("DComp", StringComparison.InvariantCultureIgnoreCase))
             {
                 PlayerCompTransactionDetail transaction = ClientManager.PlayerTransactionDetail(transactionId).FirstOrDefault();
+                var dcompTrnsactionDetail = ClientManager.CurrentSelectedCompTransaction;
+
                 if (transaction != null)
                 {
                     txtOutletType.Text = transaction.OutletType;
@@ -122,6 +126,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     txtCostToPlayer.Text = GetCostToPlayerAmount(transaction, currencySymbol, DataPercision);
                     txtReason.Text = transaction.Reason;
                     txtComments.Text = transaction.Comment;
+                    txtActualAmount.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);                    
+                    txtActualRedeemAmount.Text = GetActualRedeemAmount(dcompTrnsactionDetail, transaction.RedeemedAmount);
+                    txtActualCostToPlayerAmount.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
+                    txtActualCompRemaining.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
                 }
                 else
                 {
@@ -154,6 +162,78 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 txtCostToPlayer.Text = cd.CostToPlayer;
                 txtReason.Text = cd.Reason;
                 txtComments.Text = cd.Comments;
+
+                if (cd.IsNumericBucket)
+                {
+                    txtCompValue.TextAlignment = TextAlignment.Left;
+                }
+                else
+                {
+                    txtCompValue.TextAlignment = TextAlignment.Right;
+                }
+
+                if (!string.IsNullOrEmpty(cd.ActualIssuedAmount))
+                {
+                    txtActualAmount.Visibility = Visibility.Visible;
+                    txtActualAmount.Text = cd.ActualIssuedAmount;
+                    txtActualAmount.Width = 50;
+                    txtActualAmount.Margin = new Thickness(140, 0, 0, 0);
+                    txtIssuedAmount.Width = 140;
+                    //txtIssuedAmount.Margin = new Thickness(140, 0, 0, 0);
+                }
+                else
+                {
+                    txtActualAmount.Visibility = Visibility.Collapsed;
+                    txtIssuedAmount.Width = 190;
+                    txtIssuedAmount.Margin = new Thickness(0);
+                }
+                if (!string.IsNullOrEmpty(cd.ActualIssuedAmount))
+                {
+                    txtActualRedeemAmount.Visibility = Visibility.Visible;
+                    txtActualRedeemAmount.Text = cd.ActualRedeemedAmount;
+                    txtActualRedeemAmount.Width = 50;
+                    txtActualRedeemAmount.Margin = new Thickness(140, 0, 0, 0);
+                    txtRedeemedAmount.Width = 140;
+                    txtRedeemedAmount.Margin = new Thickness(0);
+                }
+                else
+                {
+                    txtActualRedeemAmount.Visibility = Visibility.Collapsed;
+                    txtRedeemedAmount.Width = 190;
+                    txtRedeemedAmount.Margin = new Thickness(0);
+                }
+
+                if (!string.IsNullOrEmpty(cd.ActualCostToPlayer))
+                {
+                    txtActualCostToPlayerAmount.Visibility = Visibility.Visible;
+                    txtActualCostToPlayerAmount.Text = cd.ActualCostToPlayer;
+                    txtActualCostToPlayerAmount.Width = 50;
+                    txtActualCostToPlayerAmount.Margin = new Thickness(140, 0, 0, 0);
+                    txtCostToPlayer.Width = 140;
+                }
+                else
+                {
+                    txtActualCostToPlayerAmount.Visibility = Visibility.Collapsed;
+                    txtCostToPlayer.Width = 190;
+                    txtCostToPlayer.Margin = new Thickness(0);
+                }
+
+
+                if (!string.IsNullOrEmpty(cd.ActualCompRemaining))
+                {
+                    txtActualCompRemaining.Visibility = Visibility.Visible;
+                    txtActualCompRemaining.Text = cd.ActualCompRemaining;
+                    txtActualCompRemaining.Width = 50;
+                    txtActualCompRemaining.Margin = new Thickness(140, 0, 0, 0);
+                    txtCompRemaining.Width = 140;
+                }
+                else
+                {
+                    txtActualCompRemaining.Visibility = Visibility.Collapsed;
+                    txtCompRemaining.Width = 190;
+                    txtCompRemaining.Margin = new Thickness(0);
+                }
+
             }
 
 
@@ -164,6 +244,78 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return amount != 0 ? ((amount < 0) ? "(" + _common.CurrencySymbol() + (amount * (-1)).ToString(System.Globalization.CultureInfo.GetCultureInfo("en-us")) + ")" : _common.CurrencySymbol() + amount.ToString(System.Globalization.CultureInfo.GetCultureInfo("en-us"))) : _common.CurrencySymbol() + amount;
         }
 
+        private string GetActualRedeemAmount(PlayerCompTransaction selectedRow, decimal? redeemedAmount)
+        {
+            string res = string.Empty;
+
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(selectedRow.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
+            bool _isNumericBucket = false;
+            decimal _numericBucketCoversionRate = 0;
+            string _numericBucketCurrencySymbol = String.Empty;
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                _isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
+
+            if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                   InterfacesEnum.MassImport.GetDescription()) &&
+                    _isNumericBucket && redeemedAmount.HasValue)
+            {
+                decimal amt = redeemedAmount.Value;
+                if (redeemedAmount.Value < 0)
+                    amt = redeemedAmount.Value * -1;
+                res = GetFormattedAmount(_numericBucketCurrencySymbol, amt * _numericBucketCoversionRate, selectedRow.DataPrecision);
+            }
+
+            return res;
+        }
+
+        private string GetActualIssuedAmount(PlayerCompTransaction selectedRow, decimal amt)
+        {
+            string res = string.Empty;
+
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(selectedRow.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
+            bool _isNumericBucket = false;
+            decimal _numericBucketCoversionRate = 0;
+            string _numericBucketCurrencySymbol = String.Empty;
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                _isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
+
+            if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                   InterfacesEnum.MassImport.GetDescription()) &&
+                _isNumericBucket)
+            {
+                if (amt < 0)
+                    amt = amt * -1;
+                res = GetFormattedAmount(_numericBucketCurrencySymbol, amt * _numericBucketCoversionRate, selectedRow.DataPrecision);
+            }
+
+            return res;
+        }
 
         private string GetFormattedAmount(string symbol, decimal amount, int precision)
         {

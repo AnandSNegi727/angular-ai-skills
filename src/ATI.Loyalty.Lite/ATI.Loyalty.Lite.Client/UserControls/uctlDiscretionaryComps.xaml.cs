@@ -1,4 +1,5 @@
 using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -204,6 +205,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void btnViewCompDetail_Click(object sender, RoutedEventArgs e)
         {
+            PlayerCompTransaction DComp = (PlayerCompTransaction)this.DiscretionaryCompsxamGrid.ActiveItem;
+            ClientManager.CurrentSelectedCompTransaction = DComp;
             ViewCompDetails.Visibility = Visibility.Visible;
         }
 
@@ -541,6 +544,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             foreach (var playerComp in lstPLayerComp)
             {
                 playerComp.CompAmount = Convert.ToDecimal(GetFormattedAmount(null, playerComp.CompAmount, playerComp.DataPrecision));
+                bool isNegativeAmount = playerComp.CompAmount < 0;
                 if (TimeZoneInfo.Local != null)
                 {
                     playerComp.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(playerComp.TransactionDTO.UtcDateTime), TimeZoneInfo.Local);
@@ -552,6 +556,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (playerComp.Status.ToUpper() == TransactionType.Issue.ToString().ToUpper()
                    || playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
                 {
+                    isNegativeAmount = false;
                     playerComp.CompAmount = Math.Abs(playerComp.CompAmount);
                     playerComp.FormattedCompAmount = FormatUtility.GetFormattedAmount(playerComp.CompAmount, playerComp.DataPrecision, playerComp.CurrencySymbol);
                 }
@@ -563,6 +568,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     playerComp.CurrencySymbol = string.Empty;
                 }
+                GetFormattedCompValue(playerComp, isNegativeAmount);
             }
 
             if (lstPLayerComp.Count == 0)
@@ -580,6 +586,46 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 NoDiscretionaryComps.Content = "";
             }
         }
+
+
+        private void GetFormattedCompValue(PlayerCompTransaction compTransaction, bool isNegativeAmount)
+        {
+            bool isNumericBucket = false;
+            decimal numericBucketCoversionRate = 1;
+            string numericBucketCurrencySymbol = String.Empty;
+            string formattedCompValue = string.Empty;
+            var bucketViewInfo  = ClientManager.BucketViewInfoCollection.Where(x => x.DisplayName == compTransaction.Bucket).FirstOrDefault();
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
+            if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase) && isNumericBucket)
+            {
+                bool isNegative = compTransaction.CompAmount < 0;
+                if (compTransaction.CompAmount < 0)
+                    compTransaction.CompAmount = compTransaction.CompAmount * -1;
+                bool isValidInterface = compTransaction.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
+                                                          InterfacesEnum.LoyaltyLite.GetDescription(),
+                                                          InterfacesEnum.MassImport.GetDescription());
+                string compValue = FormatUtility.GetFormattedAmount(numericBucketCurrencySymbol, Math.Abs(compTransaction.CompAmount * (isValidInterface ? numericBucketCoversionRate : 1)), compTransaction.DataPrecision);
+                compTransaction.FormattedCompValue = isNegativeAmount? $"{"(" + compValue + ")"}" : compValue;
+            }
+            else
+            {
+                compTransaction.FormattedCompValue = "N/A";
+            }
+        }
+
+
 
         private string GetFormattedAmount(string symbol, decimal amount, int precision)
         {
