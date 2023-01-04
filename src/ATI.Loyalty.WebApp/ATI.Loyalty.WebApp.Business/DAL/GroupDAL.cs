@@ -305,7 +305,7 @@ namespace ATI.Loyalty.WebApp.Business
         public static long InsertGroupPlayer(Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
         {
             long saved;
-            int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
+            int timeout = 1800; // 20 minutes CommandTimeOut as bulkupload might take time.
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
