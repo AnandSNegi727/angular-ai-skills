@@ -343,14 +343,14 @@ namespace ATI.Loyalty.WebApp.Business
                             saved = 1;
                         }
 
-                        InsertUserTransactionData(objSqlCon, lstPlayer, userID);
+                        InsertUserTransactionData(objSqlCon, lstPlayer, userID, timeout);
                         scope.Complete();
                     }
 
                 }
                 catch (Exception ex)
                 {
-                    ErrorLoggerDAL.ErrorLog("InsertPlayerGroup", "PlayerGroupDAL", ex.Message);
+                    ErrorLoggerDAL.ErrorLog("InsertPlayerGroup", "PlayerGroupDAL", ex.ToString());
                     return 0;
                 }
                 finally
@@ -367,7 +367,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="objSqlCon">The object SQL con.</param>
         /// <param name="lstPlayer">The LST player.</param>
         /// <param name="userID">The user identifier.</param>
-        private static void InsertUserTransactionData(SqlConnection objSqlCon, Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
+        private static void InsertUserTransactionData(SqlConnection objSqlCon, Dictionary<string, PlayerGroupUpload> lstPlayer, string userID, int timeout)
         {
             DataTable tvpDatatable = new DataTable();
             tvpDatatable.Columns.Add("PlayerID", typeof(long));
@@ -378,6 +378,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
 
             SqlCommand sqlCommand = new SqlCommand("dbo.usp_UC_PL_TransactionLogPlayerGroupMapping_ins", objSqlCon);
+            sqlCommand.CommandTimeout = timeout;
             sqlCommand.CommandType = CommandType.StoredProcedure;
             SqlParameter tvpParam = sqlCommand.Parameters.AddWithValue("@PL_PlayerGroupMapping", tvpDatatable);
             tvpParam.SqlDbType = SqlDbType.Structured;
