@@ -285,15 +285,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnCurSymbol;
 
         /// <summary>
-        /// hdnDataPrecision control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnDataPrecision;
-
-        /// <summary>
         /// hdnCompValue control.
         /// </summary>
         /// <remarks>
@@ -337,6 +328,33 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnInterfaceName;
+
+        /// <summary>
+        /// hdnRedeemDataPrecision control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemDataPrecision;
+
+        /// <summary>
+        /// hdnRedeemNumericCurrency control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemNumericCurrency;
+
+        /// <summary>
+        /// hdnRedeemCoversionRate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCoversionRate;
 
         /// <summary>
         /// lblActualAmountToRedeem control.

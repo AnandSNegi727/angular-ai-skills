@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ACTION_HEADER" xml:space="preserve">
+    <value>Action</value>
+  </data>
   <data name="AllPropertySelected" xml:space="preserve">
     <value>All Properties</value>
   </data>
@@ -133,7 +136,7 @@
     <value>Bucket</value>
   </data>
   <data name="BUCKET_AMOUNT" xml:space="preserve">
-    <value>Bucket Amount</value>
+    <value>Bucket&lt;br/&gt;Amount</value>
   </data>
   <data name="BUCKET_COLON" xml:space="preserve">
     <value>Bucket:</value>
@@ -166,7 +169,7 @@
     <value>Comp Value:</value>
   </data>
   <data name="COMP_VALUE_HEADER" xml:space="preserve">
-    <value>Comp Value</value>
+    <value>Comp&lt;br/&gt;Value</value>
   </data>
   <data name="COST_TO_PLAYER" xml:space="preserve">
     <value>Cost To Player:</value>
@@ -292,7 +295,7 @@
     <value>Outlet</value>
   </data>
   <data name="OUTLET_EGM" xml:space="preserve">
-    <value>Outlet/EGM (SlotmastID)</value>
+    <value>Outlet/&lt;br/&gt;EGM (SlotmastID)</value>
   </data>
   <data name="OUTLET_EGM_COLON" xml:space="preserve">
     <value>Outlet/EGM:</value>

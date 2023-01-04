@@ -969,13 +969,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCompValue;
 
         /// <summary>
-        /// hdnRedeemInterfaceName control.
+        /// hdnRedeemNumericCurrency control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemInterfaceName;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemNumericCurrency;
+
+        /// <summary>
+        /// hdnRedeemCoversionRate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCoversionRate;
 
         /// <summary>
         /// lblActualAmountToRedeem control.

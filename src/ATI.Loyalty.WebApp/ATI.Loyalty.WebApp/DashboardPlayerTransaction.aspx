@@ -57,7 +57,7 @@
         }
 
         function formatedRedeemAmount(object) {
-            var curSymbol = $.trim($("#hdnCurSymbol").val());
+            var curSymbol = $.trim($("#hdnRedeemCurSymbol").val());
             if (curSymbol != ""
                 && object.value.indexOf(curSymbol) < 0) {
                 object.value = curSymbol + object.value;
@@ -201,7 +201,7 @@
                                                         </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderStyle-Width="10%">
+                                                <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
                                                         <div class="text-center">
                                                             <%= Localize("TRANSACTION_DATETIME") %>
@@ -214,7 +214,7 @@
                                                         </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderStyle-Width="12%">
+                                                <asp:TemplateField HeaderStyle-Width="10%">
                                                     <HeaderTemplate>
                                                         <div class="text-center">
                                                             <%= Localize("Bucket") %>
@@ -222,11 +222,11 @@
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
                                                         <asp:Label runat="server" ToolTip='<%# DataBinder.Eval(Container.DataItem, "Bucket").ToString()%>'>
-                                    <%# DataBinder.Eval(Container.DataItem, "Bucket").ToString().Length > 20 ? DataBinder.Eval(Container.DataItem, "Bucket").ToString().Substring(0,20) + "..." : DataBinder.Eval(Container.DataItem, "Bucket")%>
+                                    <%# DataBinder.Eval(Container.DataItem, "Bucket").ToString().Length > 18 ? DataBinder.Eval(Container.DataItem, "Bucket").ToString().Substring(0,15) + "..." : DataBinder.Eval(Container.DataItem, "Bucket")%>
                                                         </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderStyle-Width="10%">
+                                                <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
                                                         <div class="text-center">
                                                             <%= Localize("PROPERTY") %>
@@ -238,7 +238,7 @@
                                                         </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderStyle-Width="10%">
+                                                <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
                                                         <div class="col text-center">
                                                             <%= Localize("OUTLET_EGM") %>
@@ -265,7 +265,7 @@
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
 
-                                                <asp:TemplateField HeaderStyle-Width="10%">
+                                                <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
@@ -309,7 +309,7 @@
                                                         </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>                                                
-                                                <asp:TemplateField HeaderStyle-Width="10%">
+                                                <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
@@ -321,11 +321,12 @@
                                                         <asp:Label runat="server" ID="lblActualCompValue"></asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderStyle-Width="10%">
+                                                <asp:TemplateField HeaderStyle-Width="9%">
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
                                                                 <%= Localize("BUCKET_AMOUNT") %>
+                                                                
                                                             </div>
                                                         </div>
                                                     </HeaderTemplate>
@@ -351,7 +352,7 @@
                                                 <asp:TemplateField HeaderStyle-Width="10%">
                                                     <HeaderTemplate>
                                                         <div>
-                                                            Action
+                                                            <%= Localize("ACTION_HEADER") %>
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
@@ -920,8 +921,9 @@
                                                                 </div> 
                                                                 <input type="hidden" id="hdnRedeemCurSymbol" runat="server" />
                                                                 <input type="hidden" id="hdnRedeemDataPrecision" runat="server" />
-                                                                <input type="hidden" id="hdnRedeemCompValue" runat="server" />                                                                
-                                                                <input type="hidden" id="hdnRedeemInterfaceName" runat="server" />
+                                                                <input type="hidden" id="hdnRedeemCompValue" runat="server" />                                                             
+                                                                <input type="hidden" id="hdnRedeemNumericCurrency" runat="server" />                                                                
+                                                                <input type="hidden" id="hdnRedeemCoversionRate" runat="server" />
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -934,7 +936,7 @@
                                                                         <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                                     </div>
                                                                     <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" 
-                                                                    onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" AutoPostBack="true" OnTextChanged="txtAmounttoRedeem_TextChanged"></asp:TextBox>
+                                                                    onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" onchange="return ActualAmountToRedeem(this);" ></asp:TextBox>
                                                                 </div> 
 
                                                             </td>
@@ -1205,6 +1207,32 @@
 			$(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
 			$(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
 		}
+
+        function ActualAmountToRedeem(e) {
+            if ($("#lblActualIssueCompValue").length > 0 && $("#lblActualIssueCompValue").text().length > 0 && e.value.length > 0 && e.value != ".") {
+                var numericCurrencySymbol = $.trim($("#hdnRedeemNumericCurrency").val());
+                var numericDataPrecision = $.trim($("#hdnRedeemDataPrecision").val());
+                var numericCoversionRate = $.trim($("#hdnRedeemCoversionRate").val());
+                var amount = parseFloat(e.value) * parseFloat(numericCoversionRate);
+                var param = "{'currency': '" + numericCurrencySymbol + "','amount': '" + amount + "','precision': '" + numericDataPrecision + "'}";
+                try {
+                    $.ajax({
+                        type: "POST",
+                        url: 'DashboardPlayerTransaction.aspx/GetFormattedAmount',
+                        data: param,
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.d != null) {
+                                $('#lblActualAmountToRedeem').text(data.d);
+                            }
+                        }
+                    });
+                }
+                catch (e) {
+                }
+            }
+        }
 
         $(document).ready(function () {
             DateRangeOnChnage();

@@ -58,7 +58,7 @@
         }
 
         function formatedRedeemAmount(object) {
-            var curSymbol = $.trim($("#hdnCurrency").val());
+            var curSymbol = $.trim($("#ctl00_ContentPlaceHolder1_hdnCurrency").val());
             if (curSymbol != ""
                 && object.value.indexOf(curSymbol) < 0) {
                 object.value = curSymbol + object.value;
@@ -196,6 +196,10 @@
                                     <asp:HiddenField ID="hdnOutlet" runat="server" />
                                     <asp:HiddenField ID="hdnProperty" runat="server" />
                                     <asp:HiddenField ID="hdnSelectedBucket" runat="server" Value="" />
+
+                                    <input type="hidden" id="hdnRedeemDataPrecision" runat="server" />
+                                    <input type="hidden" id="hdnRedeemNumericCurrency" runat="server" />                                                                
+                                    <input type="hidden" id="hdnRedeemCoversionRate" runat="server" />
                                 </div>
                             </div>
                             <div class="row">
@@ -430,7 +434,6 @@
                                                             </div>
                                                             <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
                                                         </div> 
-                                                    
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -443,9 +446,8 @@
                                                                 <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
                                                             </div>
                                                             <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" 
-                                                            onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);" AutoPostBack="true" OnTextChanged="txtAmounttoRedeem_TextChanged"></asp:TextBox>
+                                                            onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);"  onchange="return ActualAmountToRedeem(this);"></asp:TextBox>  <%--AutoPostBack="true" OnTextChanged="txtAmounttoRedeem_TextChanged"--%>
                                                         </div> 
-
                                                     </td>
                                                 </tr>
                                             </table>
@@ -722,6 +724,33 @@
                 SetMultiselectDropdown();                
             })
         });
+
+        function ActualAmountToRedeem(e) {
+            if ($("#ctl00_ContentPlaceHolder1_lblActualIssueCompValue").length > 0 && $("#ctl00_ContentPlaceHolder1_lblActualIssueCompValue").text().length > 0 && e.value.length > 0 && e.value != ".") {
+                var numericCurrencySymbol = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemNumericCurrency").val());
+                var numericDataPrecision = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemDataPrecision").val());
+                var numericCoversionRate = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemCoversionRate").val());
+                var amount = parseFloat(e.value) * parseFloat(numericCoversionRate);
+                alert(amount);
+                var param = "{'currency': '" + numericCurrencySymbol + "','amount': '" + amount + "','precision': '" + numericDataPrecision + "'}";
+                try {
+                    $.ajax({
+                        type: "POST",
+                        url: 'DashBoardDiscretionaryComps.aspx/GetFormattedAmount',
+                        data: param,
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.d != null) {
+                                $('#ctl00_ContentPlaceHolder1_lblActualAmountToRedeem').text(data.d);
+                            }
+                        }
+                    });
+                }
+                catch (e) {
+                }
+            }
+        }
     </script>
    
 

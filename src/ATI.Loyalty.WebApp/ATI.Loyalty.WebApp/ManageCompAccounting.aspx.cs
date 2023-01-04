@@ -38,6 +38,8 @@ using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 using ATI.Loyalty.WebApp.Common;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
+using System.Web.Services;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -266,6 +268,7 @@ namespace ATI.Loyalty.WebApp
             lblRedeemError.Text = string.Empty;
             if (viewRow != null)
             {
+                Session["RedeemedAmount"] = null;
                 string currencySymbol = (viewRow.FindControl("gvHdnCurrencySymbol") as HiddenField).Value;
                 string compItem = ((viewRow.FindControl("gvHdnCompItem") as HiddenField).Value).ToString();
                 string universalPlayerId = ((viewRow.FindControl("gvHdnUniversalPlayerId") as HiddenField).Value).ToString();
@@ -281,7 +284,7 @@ namespace ATI.Loyalty.WebApp
                 txtrCompValue.Text = CurrencyHelper.GetFormattedAmount(currencySymbol, issuedAmount, dataPrecision);
                 txtAmounttoRedeem.Text = CurrencyHelper.GetFormattedAmount(currencySymbol, issuedAmount, dataPrecision);
                 hdnCurSymbol.Value = currencySymbol;
-                hdnDataPrecision.Value = dataPrecision.ToString();
+                hdnRedeemDataPrecision.Value = dataPrecision.ToString();
                 hdnCompValue.Value = issuedAmount.ToString();
                 hdnRedeemPlayerId.Value = (viewRow.FindControl("gvHdnPlayerID") as HiddenField).Value;
                 hdnRedeemTransactionId.Value = (viewRow.FindControl("gvHdnTransactionID") as HiddenField).Value;
@@ -289,6 +292,8 @@ namespace ATI.Loyalty.WebApp
                 hdnInterfaceName.Value = interfaceName;
                 if (_isNumericBucket)
                 {
+                    hdnRedeemNumericCurrency.Value = _numericBucketCurrencySymbol;
+                    hdnRedeemCoversionRate.Value = Convert.ToString(_numericBucketCoversionRate);
                     lblActualIssueCompValue.Visible = lblActualAmountToRedeem.Visible = true;
                     lblActualIssueCompValue.Text = lblActualAmountToRedeem.Text = compValue;
                 }
@@ -396,7 +401,8 @@ namespace ATI.Loyalty.WebApp
                     (bool isSuccess, string apiMessage) = BucketApiHandler.ApiAccess.RedeemComp(redeem);
                     if (isSuccess)
                     {
-                        string message = string.Format(IsDiscCompBucket ? Localize("DCOMP_REDEEM_MSG") : Localize("COMP_REDEEM_MSG"), hdnRedeemCompItem.Value, (_isNumericBucket ? lblActualAmountToRedeem.Text : txtAmounttoRedeem.Text), hdnRedeemUnvPlayerId.Value);
+                        string redeemAmount = Session["RedeemedAmount"] != null ? Convert.ToString(Session["RedeemedAmount"]) : lblActualAmountToRedeem.Text;
+                        string message = string.Format(IsDiscCompBucket ? Localize("DCOMP_REDEEM_MSG") : Localize("COMP_REDEEM_MSG"), hdnRedeemCompItem.Value, (_isNumericBucket ? redeemAmount : txtAmounttoRedeem.Text), hdnRedeemUnvPlayerId.Value);
                         ShowAlert(message, isSuccess);
                     }
                     else
@@ -534,8 +540,8 @@ namespace ATI.Loyalty.WebApp
                     TransactionLocalDate = GetDate(localZone, r.TransactionDate),
                     IssuedLocalDate = GetDate(localZone, r.IssuedDate),
                     RedeemLocalDate = r.RedeemDate.HasValue ? GetDate(localZone, r.RedeemDate.Value) : null,
-                    Bucket = ddlBucket.SelectedItem.Text.Replace(DCOMP, string.Empty).Replace(COMP, string.Empty)//,
-                    //InterfaceName = r.InterfaceName
+                    Bucket = ddlBucket.SelectedItem.Text.Replace(DCOMP, string.Empty).Replace(COMP, string.Empty),
+                    InterfaceName = r.InterfaceName
                 }).ToList();
 
                 if (Session["CompTransactions"] != null)
@@ -1306,7 +1312,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 var curSymbol = hdnCurSymbol.Value;
-                int.TryParse(hdnDataPrecision.Value, out int dataPrecision);
+                int.TryParse(hdnRedeemDataPrecision.Value, out int dataPrecision);
                 NumberFormatInfo setPrecision = new NumberFormatInfo() { NumberDecimalDigits = dataPrecision };
                 string lblcompvalueMin = $"{curSymbol}{ Convert.ToDecimal(0.ToString("N", setPrecision)) }";
                 string lblMax = $"{curSymbol}{Convert.ToDecimal(hdnCompValue.Value).ToString("N", setPrecision)}";
@@ -1572,31 +1578,12 @@ namespace ATI.Loyalty.WebApp
             return groupList;
         }
 
-        protected void txtAmounttoRedeem_TextChanged(object sender, EventArgs e)
+        [WebMethod]
+        public static string GetFormattedAmount(string currency, string amount, string precision)
         {
-            decimal.TryParse(txtAmounttoRedeem.Text, out decimal redeemAmount);
-            int.TryParse(hdnDataPrecision.Value, out int dataPrecision);
-            if (_isNumericBucket)
-            {
-                lblActualAmountToRedeem.Visible = true;
-                if (!string.IsNullOrWhiteSpace(hdnInterfaceName.Value) &&
-                hdnInterfaceName.Value.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
-                                                InterfacesEnum.LoyaltyLite.GetDescription(),
-                                                InterfacesEnum.MassImport.GetDescription()))
-                {
-                    lblActualAmountToRedeem.Text = CurrencyHelper.GetFormattedAmount(_numericBucketCurrencySymbol, redeemAmount * _numericBucketCoversionRate, dataPrecision);
-                }
-                else
-                {
-                    lblActualAmountToRedeem.Text = CurrencyHelper.GetFormattedAmount(_numericBucketCurrencySymbol, redeemAmount, dataPrecision);
-                }
-            }
-            else
-            {
-                lblActualAmountToRedeem.Visible = false;
-                lblActualAmountToRedeem.Text = string.Empty;
-            }
-            pnlManageCompRedeemModalPopup.Update();
+            string redeemedAmount = CurrencyHelper.GetFormattedAmount(currency, Convert.ToDecimal(amount), Convert.ToInt32(precision));
+            HttpContext.Current.Session["RedeemedAmount"] = redeemedAmount;
+            return redeemedAmount;
         }
 
         #region Overridelogin

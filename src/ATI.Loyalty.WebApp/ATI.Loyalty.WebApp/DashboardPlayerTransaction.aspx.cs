@@ -41,6 +41,9 @@ using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using TransactionType = Entity.Enums.TransactionType;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using System.Web.Services;
+using BUSINESS.Utitlity;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -762,8 +765,8 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                Session["RedeemedAmount"] = null;
                 lblRedeemError.Text = string.Empty;
-
                 LinkButton linkButton = (LinkButton)sender;
                 GridViewRow selectedRow = (GridViewRow)linkButton.NamingContainer;
 
@@ -807,7 +810,19 @@ namespace ATI.Loyalty.WebApp
                         hdnRedeemCurSymbol.Value = hdnGridCurrencySymbol.Value;
                         hdnRedeemDataPrecision.Value = hdnGridDataPrecision.Value;
                         hdnRedeemCompValue.Value = hdnGridCompAmount.Value;
-                        hdnRedeemInterfaceName.Value = hdnGridInterfaceName.Value;
+                        if (!string.IsNullOrWhiteSpace(hdnGridInterfaceName.Value) &&
+                                                hdnGridInterfaceName.Value.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
+                                                InterfacesEnum.LoyaltyLite.GetDescription(),
+                                                InterfacesEnum.MassImport.GetDescription()))
+                        {
+                            hdnRedeemCoversionRate.Value = Convert.ToString(_numericBucketCoversionRate);
+
+                        }
+                        else
+                        {
+                            hdnRedeemCoversionRate.Value = "1";
+                        }
+                        hdnRedeemNumericCurrency.Value = _numericBucketCurrencySymbol;
                     }
 
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowCompModalPopup('redeem', '" + Localize("REDEEM_COMP_HEADER") + "');", true);
@@ -859,7 +874,8 @@ namespace ATI.Loyalty.WebApp
                     var result = BucketApiHandler.ApiAccess.RedeemComp(redeem);
                     if (result.Item1)
                     {
-                        string message = string.Format(COMP_REDEEM_MSG, hdnRedeemCompItem.Value, (_isNumericBucket? lblActualAmountToRedeem.Text : txtAmounttoRedeem.Text), UniversalPlayerID);
+                        string redeemAmount = Session["RedeemedAmount"] != null ? Convert.ToString(Session["RedeemedAmount"]) : lblActualAmountToRedeem.Text;
+                        string message = string.Format(COMP_REDEEM_MSG, hdnRedeemCompItem.Value, (_isNumericBucket ? redeemAmount : txtAmounttoRedeem.Text), UniversalPlayerID);
                         ShowAlert(message, result.Item1);
                     }
                     else
@@ -909,7 +925,7 @@ namespace ATI.Loyalty.WebApp
 
                     if (detail != null && detail.Count > 0)
                     {
-                        string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), isNonComp ? Localize("NON_COMP") : detail.First().CompItem, lblActualCompValue.ToolTip, outlet, lblProperty.ToolTip);
+                        string voidDescription = string.Format(Localize("MSG_VOID_DESCRIPTION"), isNonComp ? Localize("NON_COMP") : detail.First().CompItem, lblActualCompValue.ToolTip.Replace("(","").Replace(")", ""), outlet, lblProperty.ToolTip);
                         lblTransStatusType.Value = lblTransType;
                         hdnVoidTransactionId.Value = transactionID.ToString();
                         lblCompDesc.Text = voidDescription;
@@ -2285,30 +2301,12 @@ namespace ATI.Loyalty.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
         }
 
-        protected void txtAmounttoRedeem_TextChanged(object sender, EventArgs e)
+        [WebMethod]
+        public static string GetFormattedAmount(string currency, string amount, string precision)
         {
-            decimal.TryParse(txtAmounttoRedeem.Text, out decimal redeemAmount);
-            int.TryParse(hdnRedeemDataPrecision.Value, out int dataPrecision);
-            if (_isNumericBucket)
-            {
-                lblActualAmountToRedeem.Visible = true;
-                if (!string.IsNullOrWhiteSpace(hdnRedeemInterfaceName.Value) &&
-                hdnRedeemInterfaceName.Value.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
-                                                InterfacesEnum.LoyaltyLite.GetDescription(),
-                                                InterfacesEnum.MassImport.GetDescription()))
-                {
-                    lblActualAmountToRedeem.Text = GetFormattedAmount(_numericBucketCurrencySymbol, redeemAmount * _numericBucketCoversionRate, dataPrecision);
-                }
-                else
-                {
-                    lblActualAmountToRedeem.Text = GetFormattedAmount(_numericBucketCurrencySymbol, redeemAmount, dataPrecision);
-                }
-            }
-            else
-            {
-                lblActualAmountToRedeem.Visible = false;
-                lblActualAmountToRedeem.Text = string.Empty;
-            }
+            string redeemedAmount = CurrencyHelper.GetFormattedAmount(currency, Convert.ToDecimal(amount), Convert.ToInt32(precision));
+            HttpContext.Current.Session["RedeemedAmount"] = redeemedAmount;
+            return redeemedAmount;
         }
     }
 }
