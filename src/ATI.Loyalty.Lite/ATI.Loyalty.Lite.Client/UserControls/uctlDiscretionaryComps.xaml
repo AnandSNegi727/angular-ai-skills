@@ -125,7 +125,29 @@
                             <ig:TextColumn Key="UserName" TextWrapping="Wrap" HeaderText="User" MinimumWidth="100" Width="80" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="TransactionInitiator" HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="75" Width="75" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Status" HeaderText="Status" IsReadOnly="True" MinimumWidth="70" Width="70" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="FormattedCompAmount" HeaderText="Comp Amount" IsReadOnly="True" MinimumWidth="100" Width="100" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}">
+                            <ig:TextColumn Key="FormattedCompValue" HeaderText="Comp Value" IsReadOnly="True" MinimumWidth="100" Width="100" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}">
+                                <ig:TextColumn.HeaderTemplate >
+                                    <DataTemplate>
+                                        <TextBlock Text="Comp Value" TextWrapping="Wrap"/>
+                                    </DataTemplate>
+                                </ig:TextColumn.HeaderTemplate>
+                                <ig:TextColumn.CellStyle>
+                                    <Style>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Path=FormattedCompValue, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ig:TextColumn.CellStyle>
+                            </ig:TextColumn>
+
+                            <ig:TextColumn Key="FormattedCompAmount" HeaderText="Bucket Amount" MinimumWidth="100" Width="100" IsReadOnly="True" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}">
+                                <ig:TextColumn.HeaderTemplate >
+                                    <DataTemplate>
+                                        <TextBlock Text="Bucket Amount" TextWrapping="Wrap"/>
+                                    </DataTemplate>
+                                </ig:TextColumn.HeaderTemplate>
                                 <ig:TextColumn.CellStyle>
                                     <Style>
                                         <Style.Triggers>
