@@ -227,7 +227,7 @@
                                         </div>
                                         <div class="col col-md">
                                             Comp Count
-                            <asp:TextBox ID="TxtCompCount" TabIndex="8" runat="server" BorderStyle="Solid" BorderWidth="1" onchange="ShowProgress();" AutoPostBack="true" OnTextChanged="TxtCompCount_TextChanged" onkeypress="return isKeyPressValid();" onkeyup="return ValidateCompCount(this);" ondrop="return false;" onpaste="return false;" CssClass="form-control form-control-sm"></asp:TextBox>
+                            <asp:TextBox ID="TxtCompCount" TabIndex="8" runat="server" BorderStyle="Solid" BorderWidth="1" onchange="ShowProgress();" AutoPostBack="true" OnTextChanged="TxtCompCount_TextChanged" onkeypress="return isKeyPressValid();" onkeyup="return ValidateCompCount(this);" ondrop="return false;" onpaste="return false;" CssClass="form-control form-control-sm" MaxLength="9"></asp:TextBox>
                                         </div>
                                     </div>
 
