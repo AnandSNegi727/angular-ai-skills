@@ -131,13 +131,37 @@
                                 <ig:TextColumn Key="Bucket" TextWrapping="Wrap" IsResizable="False"  HeaderText="Bucket" MinimumWidth="85" Width="85" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionID" TextWrapping="Wrap" IsResizable="False"  HeaderText="TransactionID" MinimumWidth="0" Width="0" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="Property" TextWrapping="Wrap" IsResizable="False"  HeaderText="Property" MinimumWidth="85" Width="85" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Outlet" TextWrapping="Wrap" IsResizable="False"  HeaderText="Outlet/EGM (SlotmastID)" MinimumWidth="182" Width="182" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Outlet" TextWrapping="Wrap" IsResizable="True"  HeaderText="Outlet/EGM (SlotmastID)" MinimumWidth="105" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}">
+                                    <ig:TextColumn.HeaderTemplate >
+                                        <DataTemplate>
+                                            <TextBlock Text="Outlet/EGM (SlotmastID)" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ig:TextColumn.HeaderTemplate>
+                                </ig:TextColumn>
                                 <ig:TextColumn Key="UserName" TextWrapping="Wrap" IsResizable="False"  HeaderText="User" MinimumWidth="65" Width="65" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="ApprovedBy" TextWrapping="Wrap" IsResizable="False"  HeaderText="Compor ID" MinimumWidth="95" Width="95" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="TransactionType" TextWrapping="Wrap" IsResizable="False"  HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="127" Width="127" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="TransactionType" TextWrapping="Wrap" IsResizable="True"  HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="100" Width="100" HeaderStyle="{StaticResource ColumnColor}">
+                                    <ig:TextColumn.HeaderTemplate >
+                                        <DataTemplate>
+                                            <TextBlock Text="Transaction Type" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ig:TextColumn.HeaderTemplate>
+                                </ig:TextColumn>
                                 <ig:TextColumn Key="Status" HeaderText="Status" IsResizable="False"  IsReadOnly="True" MinimumWidth="72" Width="72" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="FormattedCompValue" IsResizable="False"  HeaderText="Comp Value" CellStyle="{StaticResource CompAmountCellStyle}"  IsReadOnly="True" MinimumWidth="95" Width="95" HorizontalContentAlignment="Right" ></ig:TextColumn>
-                                <ig:TextColumn Key="FormattedCompAmount" IsResizable="False"  HeaderText="Bucket Amount" CellStyle="{StaticResource CompAmountCellStyle}" IsReadOnly="True" MinimumWidth="115" Width="115" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="FormattedCompValue" IsResizable="True"  HeaderText="Comp Value" CellStyle="{StaticResource CompAmountCellStyle}"  IsReadOnly="True" MinimumWidth="80" Width="80" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}" >
+                                    <ig:TextColumn.HeaderTemplate >
+                                        <DataTemplate>
+                                            <TextBlock Text="Comp Value" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ig:TextColumn.HeaderTemplate>
+                                </ig:TextColumn>
+                                <ig:TextColumn Key="FormattedCompAmount" IsResizable="True"  HeaderText="Bucket Amount" CellStyle="{StaticResource CompAmountCellStyle}" IsReadOnly="True" MinimumWidth="90" Width="80" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}">
+                                    <ig:TextColumn.HeaderTemplate >
+                                        <DataTemplate>
+                                            <TextBlock Text="Bucket Amount" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ig:TextColumn.HeaderTemplate>
+                                </ig:TextColumn>
                                 <ig:TextColumn Key="Action" IsResizable="False"  HeaderText="Action" IsReadOnly="True" MinimumWidth="75" Width="*" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             </ig:XamGrid.Columns>
                             <ig:XamGrid.EditingSettings>

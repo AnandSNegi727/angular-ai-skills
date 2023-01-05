@@ -101,6 +101,25 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 PlayerCompTransactionDetail transaction = ClientManager.PlayerTransactionDetail(transactionId).FirstOrDefault();
                 var dcompTrnsactionDetail = ClientManager.CurrentSelectedCompTransaction;
 
+                var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(dcompTrnsactionDetail.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
+                bool _isNumericBucket = false;
+                decimal _numericBucketCoversionRate = 0;
+                string _numericBucketCurrencySymbol = String.Empty;
+                if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+                {
+                    _isNumericBucket = true;
+                    var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                           where bucket.IsPrimaryBucket
+                                           select bucket.Id)?.FirstOrDefault();
+                    var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                    if (bucketInfo != null)
+                    {
+                        _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                        _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                    }
+                }
+
                 if (transaction != null)
                 {
                     txtOutletType.Text = transaction.OutletType;
@@ -122,14 +141,86 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     txtExpirationDate.Text = transaction.TransactionStatus.Equals("EXPIRED", StringComparison.InvariantCultureIgnoreCase) ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(transaction.ExpirationDate.Value.UtcDateTime), TimeZoneInfo.Local).ToString() : string.Empty; ;
                     txtVoidedBy.Text = transaction.VoidedBy;
                     txtVoidedDate.Text = transaction.VoidedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(transaction.VoidedDate.Value.UtcDateTime), TimeZoneInfo.Local).ToString() : string.Empty;
-                    txtCompValue.Text = transaction.CompValue != null ? GetFormattedAmount(currencySymbol, Math.Abs(transaction.CompValue.Value), DataPercision) : string.Empty;
+                    txtCompValue.Text = transaction.CompValue != null ? GetFormattedAmount(_isNumericBucket ? _numericBucketCurrencySymbol : currencySymbol, Math.Abs(transaction.CompValue.Value * transaction.CompCount), DataPercision) : string.Empty;
                     txtCostToPlayer.Text = GetCostToPlayerAmount(transaction, currencySymbol, DataPercision);
                     txtReason.Text = transaction.Reason;
                     txtComments.Text = transaction.Comment;
-                    txtActualAmount.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);                    
+
+
+                    txtActualAmount.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
                     txtActualRedeemAmount.Text = GetActualRedeemAmount(dcompTrnsactionDetail, transaction.RedeemedAmount);
-                    txtActualCostToPlayerAmount.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
+                    txtActualCostToPlayerAmount.Text = transaction.RedeemedAmount.HasValue ? GetActualRedeemAmount(dcompTrnsactionDetail, transaction.RedeemedAmount) : GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
                     txtActualCompRemaining.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
+
+
+
+                    if (!string.IsNullOrEmpty(txtActualAmount.Text))
+                    {
+                        txtActualAmount.Visibility = Visibility.Visible;
+                        //txtActualAmount.Text = cd.ActualIssuedAmount;
+                        txtActualAmount.Width = 50;
+                        txtActualAmount.Margin = new Thickness(140, 0, 0, 0);
+                        txtIssuedAmount.Width = 140;
+                        //txtIssuedAmount.Margin = new Thickness(140, 0, 0, 0);
+
+                        txtCompValue.TextAlignment = TextAlignment.Left;
+                    }
+                    else
+                    {
+                        txtActualAmount.Visibility = Visibility.Collapsed;
+                        txtIssuedAmount.Width = 190;
+                        txtIssuedAmount.Margin = new Thickness(0);
+
+                        txtCompValue.TextAlignment = TextAlignment.Right;
+                    }
+                    if (!string.IsNullOrEmpty(txtActualRedeemAmount.Text))
+                    {
+                        txtActualRedeemAmount.Visibility = Visibility.Visible;
+                        //txtActualRedeemAmount.Text = cd.ActualRedeemedAmount;
+                        txtActualRedeemAmount.Width = 50;
+                        txtActualRedeemAmount.Margin = new Thickness(140, 0, 0, 0);
+                        txtRedeemedAmount.Width = 140;
+                        txtRedeemedAmount.Margin = new Thickness(0);
+                    }
+                    else
+                    {
+                        txtActualRedeemAmount.Visibility = Visibility.Collapsed;
+                        txtRedeemedAmount.Width = 190;
+                        txtRedeemedAmount.Margin = new Thickness(0);
+                    }
+
+                    if (!string.IsNullOrEmpty(txtActualCostToPlayerAmount.Text))
+                    {
+                        txtActualCostToPlayerAmount.Visibility = Visibility.Visible;
+                        //txtActualCostToPlayerAmount.Text = cd.ActualCostToPlayer;
+                        txtActualCostToPlayerAmount.Width = 50;
+                        txtActualCostToPlayerAmount.Margin = new Thickness(140, 0, 0, 0);
+                        txtCostToPlayer.Width = 140;
+                    }
+                    else
+                    {
+                        txtActualCostToPlayerAmount.Visibility = Visibility.Collapsed;
+                        txtCostToPlayer.Width = 190;
+                        txtCostToPlayer.Margin = new Thickness(0);
+                    }
+
+
+                    if (!string.IsNullOrEmpty(txtActualCompRemaining.Text) && !string.IsNullOrWhiteSpace(txtCompRemaining.Text))
+                    {
+                        txtActualCompRemaining.Visibility = Visibility.Visible;
+                        //txtActualCompRemaining.Text = cd.ActualCompRemaining;
+                        txtActualCompRemaining.Width = 50;
+                        txtActualCompRemaining.Margin = new Thickness(140, 0, 0, 0);
+                        txtCompRemaining.Width = 140;
+                    }
+                    else
+                    {
+                        txtActualCompRemaining.Visibility = Visibility.Collapsed;
+                        txtCompRemaining.Width = 190;
+                        txtCompRemaining.Margin = new Thickness(0);
+                    }
+
+
                 }
                 else
                 {
@@ -187,7 +278,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     txtIssuedAmount.Width = 190;
                     txtIssuedAmount.Margin = new Thickness(0);
                 }
-                if (!string.IsNullOrEmpty(cd.ActualIssuedAmount))
+                if (!string.IsNullOrEmpty(cd.ActualRedeemedAmount))
                 {
                     txtActualRedeemAmount.Visibility = Visibility.Visible;
                     txtActualRedeemAmount.Text = cd.ActualRedeemedAmount;
@@ -219,7 +310,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
 
-                if (!string.IsNullOrEmpty(cd.ActualCompRemaining))
+                if (!string.IsNullOrEmpty(cd.ActualCompRemaining) && !string.IsNullOrWhiteSpace(txtCompRemaining.Text))
                 {
                     txtActualCompRemaining.Visibility = Visibility.Visible;
                     txtActualCompRemaining.Text = cd.ActualCompRemaining;
@@ -265,18 +356,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
                     _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
                 }
+
+                if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+               && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                  InterfacesEnum.MassImport.GetDescription()) &&
+                   _isNumericBucket && redeemedAmount.HasValue)
+                {
+                    decimal amt = redeemedAmount.Value;
+                    if (redeemedAmount.Value < 0)
+                        amt = redeemedAmount.Value * -1;
+                    res = GetFormattedAmount(_numericBucketCurrencySymbol, amt * _numericBucketCoversionRate, selectedRow.DataPrecision);
+                }
+                else if (redeemedAmount.HasValue)
+                {
+                    decimal amt = redeemedAmount.Value;
+                    if (redeemedAmount.Value < 0)
+                        amt = redeemedAmount.Value * -1;
+                    res = GetFormattedAmount(_numericBucketCurrencySymbol, amt, selectedRow.DataPrecision);
+                }
             }
 
-            if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
-                && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
-                   InterfacesEnum.MassImport.GetDescription()) &&
-                    _isNumericBucket && redeemedAmount.HasValue)
-            {
-                decimal amt = redeemedAmount.Value;
-                if (redeemedAmount.Value < 0)
-                    amt = redeemedAmount.Value * -1;
-                res = GetFormattedAmount(_numericBucketCurrencySymbol, amt * _numericBucketCoversionRate, selectedRow.DataPrecision);
-            }
+
 
             return res;
         }
@@ -302,17 +402,25 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
                     _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
                 }
+
+                if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+              && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
+                 InterfacesEnum.MassImport.GetDescription()) &&
+              _isNumericBucket)
+                {
+                    if (amt < 0)
+                        amt = amt * -1;
+                    res = GetFormattedAmount(_numericBucketCurrencySymbol, amt * _numericBucketCoversionRate, selectedRow.DataPrecision);
+                }
+                else
+                {
+                    if (amt < 0)
+                        amt = amt * -1;
+                    res = GetFormattedAmount(_numericBucketCurrencySymbol, amt, selectedRow.DataPrecision);
+                }
             }
 
-            if (selectedRow.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
-                && selectedRow.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
-                   InterfacesEnum.MassImport.GetDescription()) &&
-                _isNumericBucket)
-            {
-                if (amt < 0)
-                    amt = amt * -1;
-                res = GetFormattedAmount(_numericBucketCurrencySymbol, amt * _numericBucketCoversionRate, selectedRow.DataPrecision);
-            }
+
 
             return res;
         }
@@ -330,7 +438,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private string GetRemainingComp(string transactionStatus, string issuedAmount)
         {
-            string remainingComp = "0";
+            string remainingComp = string.Empty;
             try
             {
                 if (transactionStatus.Equals(TransactionType.Adjustment.ToString(), StringComparison.InvariantCultureIgnoreCase))

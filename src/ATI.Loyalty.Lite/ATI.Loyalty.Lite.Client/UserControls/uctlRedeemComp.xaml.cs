@@ -167,15 +167,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 RedeemActualValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompValue;
                 OfferValueActualTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompValue;
 
-                OfferValueActualTextBox.Width = 40;
-                OfferValueTextBox.Margin = new Thickness(-60, 0, 0, 0);
-                OfferValueTextBox.Width = 60;
-                OfferValueTextBox.Margin = new Thickness(40, 0, 0, 0);
+                OfferValueActualTextBox.Width = 90;
+                OfferValueActualTextBox.Margin = new Thickness(-10, 0, 0, 0);
+                OfferValueTextBox.Width = 120;
+                OfferValueTextBox.Margin = new Thickness(200, 0, 0, 0);
 
-                RedeemActualValueTextBox.Width = 40;
-                RedeemActualValueTextBox.Margin = new Thickness(-60, 10, 0, 0);
-                RedeemValueTextBox.Width = 62;
-                RedeemValueTextBox.Margin = new Thickness(40, 10, 0, 0);
+                RedeemActualValueTextBox.Width = 90;
+                RedeemActualValueTextBox.Margin = new Thickness(-10, 10, 0, 0);
+                RedeemValueTextBox.Width = 120;
+                RedeemValueTextBox.Margin = new Thickness(200, 10, 0, 0);
 
             }
             else
@@ -183,9 +183,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 RedeemActualValueTextBox.Visibility = Visibility.Collapsed;
                 OfferValueActualTextBox.Visibility = Visibility.Collapsed;
                 OfferValueTextBox.Width = 100;
-                OfferValueTextBox.Margin = new Thickness(-2, 0, 0, 0);
+                OfferValueTextBox.Margin = new Thickness(20, 0, 0, 0);
                 RedeemValueTextBox.Width = 100;
-                RedeemValueTextBox.Margin = new Thickness(0, 10, 0, 0);
+                RedeemValueTextBox.Margin = new Thickness(20, 10, 0, 0);
             }
 
 
@@ -220,7 +220,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
 
             var compTransaction = ClientManager.CurrentSelectedCompTransaction;
-            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.Name.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
             if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
             {
                 bool _isNumericBucket = true;
@@ -235,12 +235,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
                     _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
                 }
-                decimal amt = Convert.ToDecimal(RedeemValueTextBox.Text);
-                string res = GetFormattedAmount(amt * _numericBucketCoversionRate, compTransaction.DataPrecision, compTransaction.CurrencySymbol);
-
-                if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase) && _isNumericBucket)
+                if (!string.IsNullOrEmpty(RedeemValueTextBox.Text))
                 {
-                    RedeemActualValueTextBox.Text = $"{_numericBucketCurrencySymbol}{res}";
+                    decimal amt = Convert.ToDecimal(RedeemValueTextBox.Text);
+                    string res = GetFormattedAmount(amt * _numericBucketCoversionRate, compTransaction.DataPrecision, compTransaction.CurrencySymbol);
+
+                    if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase) && _isNumericBucket)
+                    {
+                        RedeemActualValueTextBox.Text = $"{_numericBucketCurrencySymbol}{res}";
+                    }
                 }
             }
         }
@@ -352,7 +355,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (ClientManager.CurrentSelectedCompTransaction == null) return;
             var compTransaction = ClientManager.CurrentSelectedCompTransaction;
 
-            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.Name.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
 
             bool _isNumericBucket = false;
             decimal _numericBucketCoversionRate = 0;

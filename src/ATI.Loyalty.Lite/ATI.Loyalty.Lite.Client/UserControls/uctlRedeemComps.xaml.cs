@@ -79,7 +79,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (result && string.IsNullOrEmpty(errorMessage))
                 {
                     RedeemPanel.Visibility = Visibility.Hidden;
-                    OverrideConfirmTextLabel.Text = string.Format("Comp {0} has been redeemed for {1}{2} for account {3}", playerCompTransactionDetail.CompItem, currencySymbol, amt.ToString(decimalFormat), ClientManager.objPlayerSearch.UniversalPlayerId);
+                    OverrideConfirmTextLabel.Text = string.Format("Comp {0} has been redeemed for {1}{2} for account {3}", playerCompTransactionDetail.CompItem, currencySymbol, string.IsNullOrWhiteSpace(RedeemActualValueTextBox.Text) ? amt.ToString(decimalFormat) : RedeemActualValueTextBox.Text, ClientManager.objPlayerSearch.UniversalPlayerId);
                     OverrideConfirmPanel.Visibility = Visibility.Visible;
                 }
                 else
@@ -209,27 +209,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 RedeemActualValueTextBox.Visibility = Visibility.Visible;
                 OfferValueActualTextBox.Visibility = Visibility.Visible;
-                RedeemActualValueTextBox.Text = ClientManager.playerEBTransaction.FormattedCompAmount;
-                OfferValueActualTextBox.Text = ClientManager.playerEBTransaction.FormattedCompAmount;
+                RedeemActualValueTextBox.Text = ClientManager.playerEBTransaction.FormattedCompValue;
+                OfferValueActualTextBox.Text = ClientManager.playerEBTransaction.FormattedCompValue;
 
-                OfferValueActualTextBox.Width = 40;
-                OfferValueTextBox.Margin = new Thickness(-60, 0, 0, 0);
-                OfferValueTextBox.Width = 60;
-                OfferValueTextBox.Margin = new Thickness(40, 0, 0, 0);
+                OfferValueActualTextBox.Width = 90;
+                OfferValueActualTextBox.Margin = new Thickness(-10, 0, 0, 0);
+                OfferValueTextBox.Width = 120;
+                OfferValueTextBox.Margin = new Thickness(200, 0, 0, 0);
 
-                RedeemActualValueTextBox.Width = 40;
-                RedeemActualValueTextBox.Margin = new Thickness(-60, 10, 0, 0);
-                RedeemValueTextBox.Width = 62;
-                RedeemValueTextBox.Margin = new Thickness(40, 10, 0, 0);
+                RedeemActualValueTextBox.Width = 90;
+                RedeemActualValueTextBox.Margin = new Thickness(-10, 10, 0, 0);
+                RedeemValueTextBox.Width = 120;
+                RedeemValueTextBox.Margin = new Thickness(200, 10, 0, 0);
             }
             else
             {
                 RedeemActualValueTextBox.Visibility = Visibility.Collapsed;
                 OfferValueActualTextBox.Visibility = Visibility.Collapsed;
                 OfferValueTextBox.Width = 100;
-                OfferValueTextBox.Margin = new Thickness(-2, 0, 0, 0);
+                OfferValueTextBox.Margin = new Thickness(20, 0, 0, 0);
                 RedeemValueTextBox.Width = 100;
-                RedeemValueTextBox.Margin = new Thickness(0, 10, 0, 0);
+                RedeemValueTextBox.Margin = new Thickness(20, 10, 0, 0);
 
             }
 
@@ -303,6 +303,43 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             UIHelper.RemoveComponent(parentControl);
             this.Visibility = Visibility.Collapsed;
             UIHelper.LoadComponent(parentControl, UIHelper.DISCRETIONARYCOMPTRANSACTIONS);
+        }
+
+        private void RedeemValueTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (ClientManager.CurrentSelectedCompTransaction == null) return;
+            var curSymbol = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol;
+            if (!string.IsNullOrEmpty(curSymbol)
+                && !RedeemValueTextBox.Text.Contains(curSymbol))
+            {
+                RedeemValueTextBox.Text = curSymbol + RedeemValueTextBox.Text;
+            }
+            var compTransaction = ClientManager.CurrentSelectedCompTransaction;
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                bool _isNumericBucket = true;
+                decimal _numericBucketCoversionRate = 0;
+                string _numericBucketCurrencySymbol = String.Empty;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+                decimal amt = Convert.ToDecimal(RedeemValueTextBox.Text);
+                string res = FormatUtility.GetFormattedAmount(amt * _numericBucketCoversionRate, compTransaction.DataPrecision, compTransaction.CurrencySymbol);
+
+
+
+                if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase) && _isNumericBucket)
+                {
+                    RedeemActualValueTextBox.Text = $"{_numericBucketCurrencySymbol}{res}";
+                }
+            }
         }
     }
 }
