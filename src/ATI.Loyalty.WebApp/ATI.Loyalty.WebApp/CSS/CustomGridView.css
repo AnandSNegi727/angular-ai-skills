@@ -140,3 +140,16 @@
 .rowHeaderPadding th {
     padding: 0.45rem;
 }
+
+.text-align-right {
+    text-align: end !important;
+}
+
+.left-radius {
+    border-top-left-radius: 3px !important;
+    border-bottom-left-radius: 3px !important;
+}
+.input-group-text {
+    font-size: .875rem !important;
+    z-index: 1000;
+}

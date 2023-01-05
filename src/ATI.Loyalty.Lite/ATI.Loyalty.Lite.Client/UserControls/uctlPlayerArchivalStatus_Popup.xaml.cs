@@ -168,7 +168,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     }
                                     if (archiveStatus && operationType == Archive)
                                     {
-                                        lblMessage.Content = ArchiveSuccessMessage;
+                                        lblMessage.Text = ArchiveSuccessMessage;
                                         lblMessage.Visibility = Visibility.Visible;
                                         lblMessage.Foreground = Brushes.Green;
                                         UserControl_Loaded(sender, e);
@@ -183,7 +183,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     }
                                     else
                                     {
-                                        lblMessage.Content = operationType == Archive ? ArchiveErrorMessage : UnArchiveErrorMessage;
+                                        lblMessage.Text = operationType == Archive ? ArchiveErrorMessage : UnArchiveErrorMessage;
                                         lblMessage.Visibility = Visibility.Visible;
                                         lblMessage.Foreground = Brushes.Red;
                                     }
@@ -210,7 +210,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             catch (Exception ex)
             {
-                lblMessage.Content = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
+                lblMessage.Text = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
                 lblMessage.Visibility = Visibility.Visible;
                 lblMessage.Foreground = Brushes.Red;
                 ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
@@ -219,7 +219,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void SetUIErrorMessage(string errorMsg, Visibility visibility, SolidColorBrush colorBrush)
         {
-            lblMessage.Content = errorMsg;
+            lblMessage.Text = errorMsg;
             lblMessage.Visibility = visibility;
             lblMessage.Foreground = colorBrush;
         }
@@ -257,7 +257,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 if (flagDoNotArchive)
                 {
-                    lblMessage.Content = PendingArchiveMessage;
+                    lblMessage.Text = PendingArchiveMessage;
                     lblMessage.Visibility = Visibility.Visible;
                     lblMessage.Foreground = Brushes.Red;
                 }
@@ -274,7 +274,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         if (notarchived)
                         {
-                            lblMessage.Content = SuccessMessage;
+                            lblMessage.Text = SuccessMessage;
                             lblMessage.Visibility = Visibility.Visible;
                             lblMessage.Foreground = Brushes.Green;
                             UserControl_Loaded(sender, null);
@@ -286,13 +286,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                             if (RemoveDoNotArchiveButton.Visibility == Visibility.Hidden)
                             {
-                                lblMessage.Content = ErrorMessage;
+                                lblMessage.Text = ErrorMessage;
                                 lblMessage.Visibility = Visibility.Visible;
                                 lblMessage.Foreground = Brushes.Red;
                             }
                             else
                             {
-                                lblMessage.Content = RemoveDoNotArchiveMessage;
+                                lblMessage.Text = RemoveDoNotArchiveMessage;
                                 lblMessage.Visibility = Visibility.Visible;
                                 lblMessage.Foreground = Brushes.Green;
                                 UserControl_Loaded(sender, null);
@@ -305,14 +305,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         if (RemoveDoNotArchiveButton.Visibility == Visibility.Hidden)
                         {
-                            lblMessage.Content = ErrorMessage;
+                            lblMessage.Text = ErrorMessage;
                             lblMessage.Visibility = Visibility.Visible;
                             lblMessage.Foreground = Brushes.Red;
 
                         }
                         else
                         {
-                            lblMessage.Content = RemoveDoNotFailure;
+                            lblMessage.Text = RemoveDoNotFailure;
                             lblMessage.Visibility = Visibility.Visible;
                             lblMessage.Foreground = Brushes.Red;
                         }
@@ -322,7 +322,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             catch (Exception ex)
             {
-                lblMessage.Content = ErrorMessage;
+                lblMessage.Text = ErrorMessage;
                 lblMessage.Visibility = Visibility.Visible;
                 lblMessage.Foreground = Brushes.Red;
                 ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
@@ -334,7 +334,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             bool archived = false;
             bool doNotArchive = false;
             DataTable dtArchive = new DataTable();
-            lblMessage.Content = sender.GetType().Name == this.GetType().Name ? string.Empty : lblMessage.Content;
+            lblMessage.Text = sender.GetType().Name == this.GetType().Name ? string.Empty : lblMessage.Text;
             lblPlayerActivity.Content = string.Empty;
             try
             {
@@ -454,18 +454,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 // password required but nothing entered
                 if (PasswordRequiredTextBlock.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() == string.Empty)
                 {
-                    lblMessage.Content = "Password required.";
+                    lblMessage.Text = "Password required.";
                     success = false;
                 }
                 // reason required but nothing chosen
                 else if (AuthReasonCodeRequiredTextBlock.Visibility == Visibility.Visible && AuthReasonCodeComboBox.SelectedIndex == -1)
                 {
-                    lblMessage.Content = "Reason required.";
+                    lblMessage.Text = "Reason required.";
                     success = false;
                 }
                 else if (CommentRequiredTextBlock.Visibility == Visibility.Visible && CommentTextBox.Text.Trim() == string.Empty)
                 {
-                    lblMessage.Content = "Comment required.";
+                    lblMessage.Text = "Comment required.";
                     success = false;
                 }
 
@@ -491,7 +491,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     validated = _clientManager.validateUser(App.UserName, PasswordTextBox.Password.Trim(), App.DomainName);
                     if (!validated)
                     {
-                        lblMessage.Content = "Invalid password.";
+                        lblMessage.Text = "Invalid password.";
                         success = false;
                     }
                     else
