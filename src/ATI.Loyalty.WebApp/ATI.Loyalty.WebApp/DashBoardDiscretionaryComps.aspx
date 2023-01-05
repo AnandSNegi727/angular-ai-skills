@@ -731,7 +731,6 @@
                 var numericDataPrecision = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemDataPrecision").val());
                 var numericCoversionRate = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemCoversionRate").val());
                 var amount = parseFloat(e.value) * parseFloat(numericCoversionRate);
-                alert(amount);
                 var param = "{'currency': '" + numericCurrencySymbol + "','amount': '" + amount + "','precision': '" + numericDataPrecision + "'}";
                 try {
                     $.ajax({
