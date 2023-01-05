@@ -42,6 +42,14 @@
         {
             text-align:end !important;
         }
+        .left-radius {
+            border-top-left-radius: 3px !important;
+            border-bottom-left-radius: 3px !important;
+        }
+        .input-group-text {
+            font-size: .875rem !important;
+            z-index: 1000;
+        }
     </style>
 
     <!-- jQuery/ jQuery UI 1.11.4 -->
@@ -234,21 +242,33 @@
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             Total Comp Value
-                                            <asp:TextBox ID="txtTotalCompValue" ReadOnly="true" BorderStyle="Solid" BorderWidth="1" onkeyup="javascript:ValidateText(this)" runat="server" CssClass="form-control form-control-sm text-align-right" TabIndex="9"></asp:TextBox>
-                                            <asp:HiddenField ID="hdnTotalCompValue" runat="server" /> 
-                                            <asp:Label ID="lblActualTotalCompValue" runat="server" CssClass="label-over-textbox"></asp:Label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <asp:Label ID="lblActualTotalCompValue" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                </div>
+                                                <asp:TextBox ID="txtTotalCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" ReadOnly="true" onkeyup="javascript:ValidateText(this)" TabIndex="9"></asp:TextBox>
+                                            </div> 
+                                            <asp:HiddenField ID="hdnTotalCompValue" runat="server" />
                                         </div>
                                         <div class="col col-md">
                                             Balance Availability
-                               <asp:Label ID="lblBalanceAvailability" runat="server" Text="" Style="background-color: rgba(242, 242, 242, 1) !important;" CssClass="form-control form-control-sm text-align-right"></asp:Label>
-                                            <asp:Label ID="lblActualBalanceAvailability" runat="server" CssClass="label-over-textbox"></asp:Label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <asp:Label ID="lblActualBalanceAvailability" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                </div>
+                                                <asp:TextBox ID="txtBalanceAvailability" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
+                                            </div> 
                                         </div>
                                     </div>
                                     <div class="row form-group">
                                         <div class="col col-md">
                                             Balance Remaining
-                               <asp:Label ID="lblBalanceRemaining" runat="server" Text="" Style="background-color: rgba(242, 242, 242, 1) !important;" CssClass="form-control form-control-sm text-align-right"></asp:Label>
-                                            <asp:Label ID="lblActualBalanceRemaining" runat="server" CssClass="label-over-textbox"></asp:Label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <asp:Label ID="lblActualBalanceRemaining" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                </div>
+                                                <asp:TextBox ID="txtBalanceRemaining" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
+                                            </div> 
                                         </div>
                                         <div class="col col-md">
                                             Issued Date
