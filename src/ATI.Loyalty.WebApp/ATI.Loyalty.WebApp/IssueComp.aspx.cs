@@ -787,14 +787,15 @@ namespace ATI.Loyalty.WebApp
                         bool isDcomp = buckets?.FirstOrDefault(x => x.BucketViewInfos.Any(y => y.BucketViewId == compIssueInfo.BucketViewId))?.IsPointInTime == true;
                         Int64.TryParse(ddlCompItem.SelectedValue, out long compItemId);
                         var selectedCompItem = _compItems?.FirstOrDefault(com => com.ID.Equals(compItemId));
+                        string currencySymbol = GetCurrencySymbol(bucketInfo);
                         if (selectedCompItem.CustomerValue.Equals(default(decimal)))
                         {
-                            compIssueInfo.CompValue = selectedCompItem.InternalValue * compIssueInfo.CompCount;
+                            formattedValue = formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol??String.Empty, selectedCompItem.InternalValue * compIssueInfo.CompCount, bucketInfo.DataPrecision);
                         }
-                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, _currencySymbol, compIssueInfo.CompValue.ToString());
+                        string amt = formattedValue.Replace(currencySymbol, string.Empty);                                           
+                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, currencySymbol, amt);
                         Session[GlobalConstants.ISSUE_COMP_DCOMP] = true;
                     }
-
                     ResetControls();
                 }
                 else
@@ -824,6 +825,11 @@ namespace ATI.Loyalty.WebApp
                     ShowPopupMessage(compMessage);
                 }
             }
+        }
+
+        private string GetCurrencySymbol(BucketInfo bucketInfo)
+        {
+            return bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol;
         }
 
         private bool IsValidCompItem()
@@ -1700,6 +1706,10 @@ namespace ATI.Loyalty.WebApp
         /// <param name="StrMsg">The string MSG.</param>
         public void PrintComp(long transactionId, string strUserName, string strAutheriser, string StrMsg, long formId, bool isDcomp, int compCount, long outletId, string currSymbol, string compValue)
         {
+            Encoding enc = Encoding.GetEncoding("UTF-8");            
+            byte[] utf8Byte = enc.GetBytes(currSymbol);
+            currSymbol = enc.GetString(utf8Byte);
+
             string universalPlayerID = Session[Str_UniversalPlayerID].ToString();
             string prntTemplate = universalPlayerID + "$" + transactionId + "$" + strUserName + "$" + strAutheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId + "$" + currSymbol + "$" + compValue;
             string script = $"parent.printCompSlip(' {prntTemplate} ');";

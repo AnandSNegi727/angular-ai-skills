@@ -19,6 +19,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -803,11 +804,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// <param name="outletId">outlet Id</param>
         private void PrintComp(long transactionId, string userName, string autheriser, long formId, bool isDcomp, int compCount, long outletId, string currSymbol, string compAmount)
         {
-
             System.Diagnostics.Process proc = new System.Diagnostics.Process();
             proc.EnableRaisingEvents = false;
             proc.StartInfo.CreateNoWindow = true;
             proc.StartInfo.UseShellExecute = false;
+            Encoding enc = Encoding.GetEncoding("UTF-8");           
+            byte[] utf8Byte = enc.GetBytes(currSymbol);
+            currSymbol = enc.GetString(utf8Byte);
             string prntTemplate = ClientManager.AccountDetails.UniversalId.Trim() + "$" + transactionId + "$" + userName + "$" + autheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId + "$" + currSymbol + "$" + compAmount;
 
             proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetLoyaltyConnectionString() + "] [" + prntTemplate + "] [C]";
@@ -994,7 +997,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     compLimits?.ForEach(comp =>
                     {
-                        dictAuthorizedOutletsAndBuckets.Add(comp.BucketViewID, selectedOutletId);
+                        if (!dictAuthorizedOutletsAndBuckets.ContainsKey(comp.BucketViewID))
+                            dictAuthorizedOutletsAndBuckets.Add(comp.BucketViewID, selectedOutletId);
                     });
                 }
 
@@ -1657,7 +1661,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 compIssueInfo.PlayerId = PlayerId;
                 compIssueInfo.UserPropertyId = ClientManager.PropertyID;
                 compIssueInfo.PropertyId = (Convert.ToInt64(cmbProperty.SelectedValue)).ToString();
-                compIssueInfo.InterfaceId = InterfacesEnum.LoyaltyLite; 
+                compIssueInfo.InterfaceId = InterfacesEnum.LoyaltyLite;
                 compIssueInfo.ADGroupIDs = clientManager.GetAdgroupIds();
                 compIssueInfo.AutoSet = isAutoSet;
                 ///compIssueInfo.UserIp = GetUserIP();
@@ -1766,8 +1770,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
 
                     if (formId != 0 && formId != No_Print)
-                    {                       
-                        PrintComp(transactionId, App.UserName, string.IsNullOrEmpty(App.SecondaryAuthorizer) ? user : App.SecondaryAuthorizer, formId, bucketInfo.IsPointInTime, compIssueInfo.CompCount, outletId, bucketInfo?.ConversionCurrencySymbol ?? bucketInfo?.CurrencySymbol, actualCompValue.ToString());
+                    {
+                        string currencySymbol = GetCurrencySymbol(bucketInfo);
+                        if(selectedCompItem.CustomerValue.Equals(default(decimal)))
+                        {
+                            formattedValue = ClientManager.GetFormatedBalance(actualCompValue, bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol ?? bucketInfo?.CurrencySymbol ?? string.Empty);
+                        }
+                        string amt = formattedValue.Replace(currencySymbol, string.Empty);
+                        PrintComp(transactionId, App.UserName, string.IsNullOrEmpty(App.SecondaryAuthorizer) ? user : App.SecondaryAuthorizer, formId, bucketInfo.IsPointInTime, compIssueInfo.CompCount, outletId, currencySymbol, amt);
                     }
                     DialogPanel.Visibility = Visibility.Visible;
                     SuccessPanel.Visibility = Visibility.Visible;
@@ -1808,7 +1818,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
 
         }
-
+        private string GetCurrencySymbol(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo)
+        {
+            return bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol;
+        }
         private void CompItemSearchButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender != null && string.IsNullOrEmpty(CompItemSearchTextBox.Text))
