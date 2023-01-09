@@ -52,10 +52,11 @@ namespace ATI.Loyalty.BulkUpdateUtility
             string backendApiUrl = ConfigurationManager.AppSettings["BackendApiUrl"].ToString();
             string identityServerUrl = ConfigurationManager.AppSettings["IdentityServerUrl"].ToString();
             string clientSecret = ConfigurationManager.AppSettings["ClientSecret"].ToString();
+            string clientId = ConfigurationManager.AppSettings["ClientId"].ToString();
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
-                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, "Mass Importer");
+                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Mass Importer");
                 var settings = ConfigurationManager.ConnectionStrings;
                 var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
                 collection.SetValue(settings, false);
