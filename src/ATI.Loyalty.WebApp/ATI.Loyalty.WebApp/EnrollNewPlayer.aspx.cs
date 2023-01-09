@@ -648,6 +648,7 @@ namespace ATI.Loyalty.WebApp
                     hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
                     Session["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
+                    ViewState["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
 
                     propertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
@@ -3012,7 +3013,7 @@ namespace ATI.Loyalty.WebApp
             SessionInfo _objSessionInfo = new SessionInfo();
 
             bool result = false;
-            bool IsUpdate = false;
+            bool isUpdate = false;
             var objEnrollmentSpyder = new EnrollmentSpyder();
             try
             {
@@ -3166,7 +3167,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         string universalPlayerId = string.Empty;
 
-                        objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
+                        objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
                         PlayerId = objEnrollmentSpyder.PlayerId;
 
                         if (string.IsNullOrEmpty(UniversalPlayerId))
@@ -3207,7 +3208,7 @@ namespace ATI.Loyalty.WebApp
                             return false;
                         }
 
-                        if (PlayerId > 0 && !IsUpdate)
+                        if (PlayerId > 0 && !isUpdate)
                         {
                             //Add a Dominant Property for the Enrolled Player. The same is done in PatronLogix while enrolling from Super.
                             int propertyId = Session[GlobalConstants.EnrollmentPropertyString] != null ? Convert.ToInt32(Session[GlobalConstants.EnrollmentPropertyString]) : 0;
@@ -3315,7 +3316,8 @@ namespace ATI.Loyalty.WebApp
                         Session[SECONDARY_AUTH_CONFIG_CODE] = null;
 
                         #endregion
-                        if (IsUpdate)
+                        bool.TryParse(ViewState["TempPlayer"]?.ToString(), out bool isTemporaryAccount); 
+                        if (isUpdate && !isTemporaryAccount)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
@@ -4151,9 +4153,8 @@ namespace ATI.Loyalty.WebApp
                         if (pnlGlobalPreference.Visible)
                             global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
 
-
-
-                        if (isUpdate)
+                        bool.TryParse(ViewState["empPlayer"]?.ToString(), out bool isTemporaryAccount);
+                        if (isUpdate && !isTemporaryAccount)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
