@@ -647,8 +647,8 @@ namespace ATI.Loyalty.WebApp
                     hidScanDataKey.Value = Guid.NewGuid().ToString();
                     hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
-                    Session["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
-                    ViewState["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
+                    Session[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
+                    ViewState[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
 
                     propertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
@@ -3316,7 +3316,7 @@ namespace ATI.Loyalty.WebApp
                         Session[SECONDARY_AUTH_CONFIG_CODE] = null;
 
                         #endregion
-                        bool.TryParse(ViewState["TempPlayer"]?.ToString(), out bool isTemporaryAccount); 
+                        bool.TryParse(ViewState[App_Constants.AppConstants.TemporaryPlayer]?.ToString(), out bool isTemporaryAccount); 
                         if (isUpdate && !isTemporaryAccount)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
@@ -3357,8 +3357,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             SyncPlayerAfterEnrollment(objEnrollmentSpyder);
                         }
-                    }
-
+                    }                    
                 }
                 else
                 {
@@ -4153,7 +4152,7 @@ namespace ATI.Loyalty.WebApp
                         if (pnlGlobalPreference.Visible)
                             global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
 
-                        bool.TryParse(ViewState["empPlayer"]?.ToString(), out bool isTemporaryAccount);
+                        bool.TryParse(ViewState[App_Constants.AppConstants.TemporaryPlayer]?.ToString(), out bool isTemporaryAccount);
                         if (isUpdate && !isTemporaryAccount)
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);

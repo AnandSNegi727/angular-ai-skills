@@ -73,6 +73,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         #region Player Enrollment
         internal const string Enroll_Command = "EnrollCommand";
+        public const string TemporaryPlayer = "TempPlayer";
         #endregion
 
         #region Promo Awards
