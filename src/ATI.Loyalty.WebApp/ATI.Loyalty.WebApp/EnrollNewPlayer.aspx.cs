@@ -647,7 +647,6 @@ namespace ATI.Loyalty.WebApp
                     hidScanDataKey.Value = Guid.NewGuid().ToString();
                     hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
-                    Session[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
                     ViewState[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
 
