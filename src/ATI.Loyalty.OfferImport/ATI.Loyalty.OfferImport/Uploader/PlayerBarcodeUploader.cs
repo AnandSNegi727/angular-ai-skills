@@ -50,7 +50,7 @@ namespace ATI.Loyalty.OfferImport.Uploader
                     rowCount++;
                     if (!BulkUploadUtlity.AreAllColumnsEmpty(line))
                     {
-                        //LoggingManager.WriteInfo(String.Format("Associated offers : {0}", line["OfferId"]));
+                        LoggingManager.WriteInfo(String.Format("Associated offers : {0} with barcode {1}", line["Associated Offers"], line["Barcode"]));
                         var barcode = new PlayerBarcode
                         {
                             RunId = App.RunId,
