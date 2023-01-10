@@ -269,12 +269,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        playerComp.FormattedCompValue = $"{_numericBucketCurrencySymbol}{playerComp.FormattedCompAmount}";
+                        playerComp.FormattedCompValue = "N/A";
                     }
                 }
-                else if (playerComp.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
-                        && playerComp.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
-                        InterfacesEnum.MassImport.GetDescription()))
+                else if (playerComp.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
                 {
                     playerComp.FormattedCompValue = playerComp.FormattedCompAmount;
                 }
@@ -466,7 +464,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         Comments = transactionDetail.Comment,
                         CompItem = string.IsNullOrEmpty(transactionDetail.CompItem) ? _selectedRow.TransactionInitiator : transactionDetail.CompItem,
                         CompNumber = transactionDetail.CompNumber,
-                        CompValue = transactionDetail.CompValue.HasValue ? GetFormattedAmount(transactionDetail.CompValue.Value * transactionDetail.CompCount, _selectedRow.DataPrecision, _isNumericBucket ? _numericBucketCurrencySymbol : _selectedRow.CurrencySymbol) : string.Empty,
+                        CompValue = transactionDetail.CompValue.HasValue ? GetFormattedAmount(transactionDetail.CompValue.Value * transactionDetail.CompCount, _selectedRow.DataPrecision, _isNumericBucket && _selectedRow.FormattedCompValue != "N/A" ? _numericBucketCurrencySymbol : _selectedRow.CurrencySymbol) : string.Empty,
                         CostToPlayer = GetCostToPlayerAmount(transactionDetail, _selectedRow.CurrencySymbol, _selectedRow.DataPrecision),
                         ExpirationDate = transactionDetail.TransactionStatus.Equals("EXPIRED", StringComparison.InvariantCultureIgnoreCase) ? transactionDetail.ExpirationDate.HasValue ? transactionDetail.ExpirationDate.Value.LocalDateTime.ToString() : string.Empty : string.Empty,
                         IssuedAmount = _selectedRow.TransactionInitiator.IsIn(TransactionType.Adjustment.ToString(), TransactionInitiatorsEnum.TierBonus.GetDescription())
@@ -485,10 +483,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         RedeemedDate = transactionDetail.RedeemedDate.HasValue ? transactionDetail.RedeemedDate.Value.LocalDateTime.ToShortDateString() : string.Empty,
                         Status = _selectedRow.Status ?? transactionDetail.TransactionStatus,
                         VoidedDate = transactionDetail.VoidedDate.HasValue ? transactionDetail.VoidedDate.Value.LocalDateTime.ToString() : string.Empty,
-                        ActualIssuedAmount = GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
-                        ActualRedeemedAmount = GetActualRedeemAmount(_selectedRow, transactionDetail.RedeemedAmount),
-                        ActualCostToPlayer = transactionDetail.RedeemedAmount.HasValue ? GetActualRedeemAmount(_selectedRow, transactionDetail.RedeemedAmount): GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
-                        ActualCompRemaining = GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
+                       
+                        ActualIssuedAmount = _selectedRow.FormattedCompValue == "N/A" ? string.Empty : GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
+                        ActualRedeemedAmount = _selectedRow.FormattedCompValue == "N/A" ? string.Empty : GetActualRedeemAmount(_selectedRow, transactionDetail.RedeemedAmount),
+                        ActualCostToPlayer = _selectedRow.FormattedCompValue == "N/A" ? string.Empty : transactionDetail.RedeemedAmount.HasValue ? GetActualRedeemAmount(_selectedRow, transactionDetail.RedeemedAmount) : GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
+                        ActualCompRemaining = _selectedRow.FormattedCompValue == "N/A" ? string.Empty : GetActualIssuedAmount(_selectedRow, transactionDetail.IssuedAmount),
                         IsNumericBucket = CheckIfNumericBucket(_selectedRow)
                     };                    
 

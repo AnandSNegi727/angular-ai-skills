@@ -199,7 +199,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 return;
             }
-
+            PlayerCompTransaction DComp = (PlayerCompTransaction)this.DiscretionaryCompsxamGrid.ActiveItem;
+            ClientManager.CurrentSelectedCompTransaction = DComp;
             RedeemComp.Visibility = Visibility.Visible;
         }
 
@@ -636,12 +637,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bool isValidInterface = compTransaction.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
                                                           InterfacesEnum.LoyaltyLite.GetDescription(),
                                                           InterfacesEnum.MassImport.GetDescription());
-                string compValue = FormatUtility.GetFormattedAmount(numericBucketCurrencySymbol, Math.Abs(compTransaction.CompAmount * (isValidInterface ? numericBucketCoversionRate : 1)), compTransaction.DataPrecision);
-                compTransaction.FormattedCompValue = isNegativeAmount ? $"{"(" + compValue + ")"}" : compValue;
+                if (isValidInterface)
+                {
+                    string compValue = FormatUtility.GetFormattedAmount(numericBucketCurrencySymbol, Math.Abs(compTransaction.CompAmount * numericBucketCoversionRate), compTransaction.DataPrecision);
+                    compTransaction.FormattedCompValue = isNegativeAmount ? $"{"(" + compValue + ")"}" : compValue;
+                }
+                else
+                {
+                    compTransaction.FormattedCompValue = "N/A";
+                }
             }
-            else if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
-                      && compTransaction.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(), InterfacesEnum.LoyaltyLite.GetDescription(),
-                      InterfacesEnum.MassImport.GetDescription()))
+            else if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
             {
                 compTransaction.FormattedCompValue = compTransaction.FormattedCompAmount;
             }

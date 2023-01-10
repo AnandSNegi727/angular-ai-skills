@@ -327,6 +327,9 @@
   <data name="NON_COMP" xml:space="preserve">
     <value>Non Comp</value>
   </data>
+  <data name="NotApplicableText" xml:space="preserve">
+    <value>N/A</value>
+  </data>
   <data name="NO_TRANS_AVAILABLE" xml:space="preserve">
     <value>No Transactions Available</value>
   </data>

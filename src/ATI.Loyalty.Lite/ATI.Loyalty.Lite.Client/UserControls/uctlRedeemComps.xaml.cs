@@ -205,7 +205,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName == ClientManager.playerEBTransaction.Bucket).FirstOrDefault();
 
-            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric
+                && ClientManager.playerEBTransaction.FormattedCompValue != "N/A")
             {
                 RedeemActualValueTextBox.Visibility = Visibility.Visible;
                 OfferValueActualTextBox.Visibility = Visibility.Visible;
@@ -316,7 +317,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             var compTransaction = ClientManager.CurrentSelectedCompTransaction;
             var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
-            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric
+                && ClientManager.CurrentSelectedCompTransaction.FormattedCompValue != "N/A")
             {
                 bool _isNumericBucket = true;
                 decimal _numericBucketCoversionRate = 0;
