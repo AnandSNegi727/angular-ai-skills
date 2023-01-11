@@ -200,7 +200,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 return;
             }
             PlayerCompTransaction DComp = (PlayerCompTransaction)this.DiscretionaryCompsxamGrid.ActiveItem;
-            ClientManager.CurrentSelectedCompTransaction = DComp;
+            ClientManager.CurrentSelectedCompTransaction = ClientManager.playerEBTransaction = DComp;
             RedeemComp.Visibility = Visibility.Visible;
         }
 

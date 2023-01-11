@@ -113,7 +113,7 @@
                 <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
 
                     <ig:XamGrid  Background="GhostWhite" 
-                            Margin="0,0,0,0" x:Name="DiscretionaryCompsxamGrid" CellClicked="DiscretionaryComps_Clicked"  
+                            Margin="0,0,0,0" x:Name="DiscretionaryCompsxamGrid" CellClicked="DiscretionaryComps_Clicked"   
                             Height="400" VerticalAlignment="Top"   AutoGenerateColumns="False" ColumnWidth="*" RowHeight="50" PageIndexChanged="DiscretionaryCompsxamGrid_PageIndexChanged" >
 
                         <ig:XamGrid.Columns>
@@ -121,9 +121,9 @@
                             <ig:TextColumn Key="Bucket" HeaderText="Bucket" IsResizable="True" IsReadOnly="True" MinimumWidth="110" Width="110" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
 
                             <ig:TextColumn Key="Property" TextWrapping="Wrap" HeaderText="Property" IsResizable="True" MinimumWidth="90" Width="90" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="Outlet" TextWrapping="Wrap" HeaderText="Outlet" IsResizable="True" MinimumWidth="90" Width="90" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="Outlet" TextWrapping="Wrap" HeaderText="Outlet" IsResizable="True" MinimumWidth="95" Width="95" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="UserName" TextWrapping="Wrap" HeaderText="User" IsResizable="True" MinimumWidth="80" Width="80" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="TransactionInitiator" HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="90" Width="90" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="TransactionInitiator" HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="95" Width="95" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Status" HeaderText="Status" IsReadOnly="True" MinimumWidth="80" Width="80" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="FormattedCompValue" HeaderText="Comp Value" IsResizable="True" IsReadOnly="True" MinimumWidth="90" Width="90" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}">
                                 <ig:TextColumn.HeaderTemplate >
