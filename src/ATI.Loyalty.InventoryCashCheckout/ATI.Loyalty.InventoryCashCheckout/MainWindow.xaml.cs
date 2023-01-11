@@ -50,13 +50,7 @@ namespace GiftPointsRedemptionClient
                 settings.Add(new ConnectionStringSettings
                 {
                     ConnectionString = connectionString,
-                    Name = GlobalConstants.LOYALTY_DB,
-                    ProviderName = "System.Data.SqlClient"
-                });
-                settings.Add(new ConnectionStringSettings
-                {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.PennDB,
+                    Name = GlobalConstants.OasisLoyaltyDB,
                     ProviderName = "System.Data.SqlClient"
                 });
 
