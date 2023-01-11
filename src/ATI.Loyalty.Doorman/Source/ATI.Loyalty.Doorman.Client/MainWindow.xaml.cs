@@ -1,6 +1,10 @@
+using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
+using ATI.Loyalty.Common.Shared;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,13 +25,45 @@ namespace HA.HALo.Lounge.Client
     {
         public MainWindow()
         {
-            InitializeComponent();
-            this.Loaded += new RoutedEventHandler(MainWindow_Loaded);
+            if(SetConnectionStringValues())
+            {
+                InitializeComponent();
+                this.Loaded += new RoutedEventHandler(MainWindow_Loaded);
+            }   
         }
+
 
         void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             vbContent.Child = new SplashScreen();
+        }
+
+        private bool SetConnectionStringValues()
+        {
+            bool AreValuesSet = false;
+            ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
+            string backendApiUrl = ConfigurationManager.AppSettings["BackendApiUrl"].ToString();
+            string identityServerUrl = ConfigurationManager.AppSettings["IdentityServerUrl"].ToString();
+            string clientSecret = ConfigurationManager.AppSettings["ClientSecret"].ToString();
+            string clientId = ConfigurationManager.AppSettings["ClientId"].ToString();
+
+            if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
+            {
+                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Offer Import");
+                var settings = ConfigurationManager.ConnectionStrings;
+                var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                collection.SetValue(settings, false);
+                settings.Add(new ConnectionStringSettings
+                {
+                    ConnectionString = connectionString,
+                    Name = GlobalConstants.OasisLoyaltyDB,
+                    ProviderName = "System.Data.SqlClient"
+                });
+                collection.SetValue(settings, true);
+                AreValuesSet = true;
+            }
+
+            return AreValuesSet;
         }
 
         //public void NavigateTo(ContentControl control)
