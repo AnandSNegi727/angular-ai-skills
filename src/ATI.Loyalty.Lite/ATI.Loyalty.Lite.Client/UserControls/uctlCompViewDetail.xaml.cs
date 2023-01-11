@@ -230,7 +230,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 else
                 {
                     lblError.Text = "Unable to find Comp Item. ";
-                    string errorString = string.Format("Error in  uctlCompViewDetail UserControl_IsVisibleChanged. compID:{0}, type:{1}", compDetailId.ToString(), type);
+                    string errorString = string.Format("Error in  uctlCompViewDetail UserControl_IsVisibleChanged. compID:{0}, type:{1}", transactionId.ToString(), type);
                     ClientManager.logEvent(LogLevel.ERROR, errorString);
                 }
 

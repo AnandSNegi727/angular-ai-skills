@@ -138,7 +138,7 @@
                                         </DataTemplate>
                                     </ig:TextColumn.HeaderTemplate>
                                 </ig:TextColumn>
-                                <ig:TextColumn Key="UserName" TextWrapping="Wrap" IsResizable="False"  HeaderText="User" MinimumWidth="65" Width="65" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="UserName" TextWrapping="Wrap" IsResizable="False"  HeaderText="User" MinimumWidth="75" Width="75" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="ApprovedBy" TextWrapping="Wrap" IsResizable="False"  HeaderText="Compor ID" MinimumWidth="95" Width="95" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionType" TextWrapping="Wrap" IsResizable="True"  HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="100" Width="100" HeaderStyle="{StaticResource ColumnColor}">
                                     <ig:TextColumn.HeaderTemplate >
@@ -162,7 +162,7 @@
                                         </DataTemplate>
                                     </ig:TextColumn.HeaderTemplate>
                                 </ig:TextColumn>
-                                <ig:TextColumn Key="Action" IsResizable="False"  HeaderText="Action" IsReadOnly="True" MinimumWidth="75" Width="*" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Action" IsResizable="False"  HeaderText="Action" IsReadOnly="True" MinimumWidth="75" Width="75" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             </ig:XamGrid.Columns>
                             <ig:XamGrid.EditingSettings>
                                 <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
