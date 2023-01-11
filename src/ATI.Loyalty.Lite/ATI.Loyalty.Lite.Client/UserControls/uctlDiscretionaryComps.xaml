@@ -7,7 +7,7 @@
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls" xmlns:cnvrtr1="clr-namespace:ATI.Loyalty.Lite.Client.AppCode"
-             mc:Ignorable="d" Height="600" Width="950" Background="GhostWhite" Loaded="UserControl_Loaded"  Unloaded="UserControl_Unloaded">
+             mc:Ignorable="d" Height="600" Width="1032" Background="GhostWhite" Loaded="UserControl_Loaded"  Unloaded="UserControl_Unloaded">
     <Grid>
         <Grid.Resources>
             <cnvrtr:NegativeNumberSignToBoolConvertor x:Key="negativeToBoolConvertor"></cnvrtr:NegativeNumberSignToBoolConvertor>
@@ -117,14 +117,14 @@
                             Height="400" VerticalAlignment="Top"   AutoGenerateColumns="False" ColumnWidth="*" RowHeight="50" PageIndexChanged="DiscretionaryCompsxamGrid_PageIndexChanged" >
 
                         <ig:XamGrid.Columns>
-                            <ig:TextColumn Key="TransactionDateTime" HeaderText="Transaction Date/Time" IsResizable="True" IsReadOnly="True" MinimumWidth="125" Width="158" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="TransactionDateTime" HeaderText="Transaction Date/Time" IsResizable="True" IsReadOnly="True" MinimumWidth="125" Width="125" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Bucket" HeaderText="Bucket" IsResizable="True" IsReadOnly="True" MinimumWidth="110" Width="110" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
 
                             <ig:TextColumn Key="Property" TextWrapping="Wrap" HeaderText="Property" IsResizable="True" MinimumWidth="90" Width="90" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="Outlet" TextWrapping="Wrap" HeaderText="Outlet" IsResizable="True" MinimumWidth="90" Width="90" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="UserName" TextWrapping="Wrap" HeaderText="User" IsResizable="True" MinimumWidth="80" Width="80" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="TransactionInitiator" HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="75" Width="75" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                            <ig:TextColumn Key="Status" HeaderText="Status" IsReadOnly="True" MinimumWidth="75" Width="75" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="TransactionInitiator" HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="90" Width="90" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="Status" HeaderText="Status" IsReadOnly="True" MinimumWidth="80" Width="80" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             <ig:TextColumn Key="FormattedCompValue" HeaderText="Comp Value" IsResizable="True" IsReadOnly="True" MinimumWidth="90" Width="90" HorizontalContentAlignment="Right" HeaderStyle="{StaticResource ColumnColor}">
                                 <ig:TextColumn.HeaderTemplate >
                                     <DataTemplate>
