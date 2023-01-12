@@ -206,6 +206,8 @@ namespace ATI.Loyalty.OfferImport
         /// </value>
         public static List<UploadError> UploadErrorList { get; set; }
 
+        public static bool IsConnectionStringFetched { get; set; }
+
         /// <summary>
         /// Gets the logo image.
         /// </summary>

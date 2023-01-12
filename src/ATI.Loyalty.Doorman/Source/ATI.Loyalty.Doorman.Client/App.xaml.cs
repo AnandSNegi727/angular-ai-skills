@@ -13,6 +13,7 @@ namespace HA.HALo.Lounge.Client
     /// </summary>
     public partial class App : Application
     {
+        public static bool IsConnectionStringFetched { get; set; }
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             string colorTheme = LoungeConfiguration.ColorTheme;

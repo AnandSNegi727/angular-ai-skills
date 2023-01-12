@@ -13,11 +13,28 @@ namespace BulkCardPrint
     {
         public MainWindow()
         {
-            if(SetConnectionStringValues())
+            try
             {
-                App.mainWindow = this;
-                InitializeComponent();
+                if (SetConnectionStringValues())
+                {
+                    App.IsConnectionStringFetched = true;
+                    App.mainWindow = this;
+                    InitializeComponent();
+                }
+                else
+                {
+                    App.IsConnectionStringFetched = false;
+                    MessageBox.Show("Error Initialising the app");
+                    return;
+                }
             }
+            catch
+            {
+                App.IsConnectionStringFetched = false;
+                MessageBox.Show("Error Initialising the app");
+                return;
+            }
+           
         }
 
         private bool SetConnectionStringValues()
@@ -31,25 +48,33 @@ namespace BulkCardPrint
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
-                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl,clientId, "Bulk Card Print");
-                var settings = ConfigurationManager.ConnectionStrings;
-                var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
-                collection.SetValue(settings, false);
-                settings.Add(new ConnectionStringSettings
+                try
                 {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.LOYALTY_DB,
-                    ProviderName = "System.Data.SqlClient"
-                });
-                settings.Add(new ConnectionStringSettings
-                {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.PennDB,
-                    ProviderName = "System.Data.SqlClient"
-                });
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Bulk Card Print");
+                    var settings = ConfigurationManager.ConnectionStrings;
+                    var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                    collection.SetValue(settings, false);
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.LOYALTY_DB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.PennDB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
 
-                collection.SetValue(settings, true);
-                AreValuesSet = true;
+                    collection.SetValue(settings, true);
+                    AreValuesSet = true;
+                }
+                catch
+                {
+                    AreValuesSet = false;
+                }
+               
             }
 
             return AreValuesSet;
@@ -57,8 +82,11 @@ namespace BulkCardPrint
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            //Load Data
-            App.LoadData();
+            if(App.IsConnectionStringFetched)
+            {
+                //Load Data
+                App.LoadData();
+            }
         }
     }
 }

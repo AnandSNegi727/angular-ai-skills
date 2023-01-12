@@ -22,6 +22,7 @@ namespace ATI.Loyalty.BulkUpdateUtility
             {
                 if(SetConnectionStringValues())
                 {
+                    App.IsConnectionStringFetched = true;
                     if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["DefaultCulture"]))
                     {
                         CultureInfo culture = new CultureInfo(ConfigurationManager.AppSettings["DefaultCulture"]);
@@ -34,10 +35,17 @@ namespace ATI.Loyalty.BulkUpdateUtility
                         Thread.CurrentThread.CurrentCulture = cul;
                         Thread.CurrentThread.CurrentUICulture = cul;
                     }
-                }            
+                }
+                else
+                {
+                    App.IsConnectionStringFetched = false;
+                    MessageBox.Show("Error Initializing Language, Please Restart !!");
+                    return;
+                }
             }
             catch
             {
+                App.IsConnectionStringFetched = false;
                 MessageBox.Show("Error Initializing Language, Please Restart !!");
                 return;
             }
@@ -56,25 +64,33 @@ namespace ATI.Loyalty.BulkUpdateUtility
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
-                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Mass Importer");
-                var settings = ConfigurationManager.ConnectionStrings;
-                var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
-                collection.SetValue(settings, false);
-                settings.Add(new ConnectionStringSettings
+                try
                 {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.LOYALTY_DB,
-                    ProviderName = "System.Data.SqlClient"
-                });
-                settings.Add(new ConnectionStringSettings
-                {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.PennDB,
-                    ProviderName = "System.Data.SqlClient"
-                });
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Mass Importer");
+                    var settings = ConfigurationManager.ConnectionStrings;
+                    var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                    collection.SetValue(settings, false);
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.LOYALTY_DB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.PennDB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
 
-                collection.SetValue(settings, true);
-                AreValuesSet = true;
+                    collection.SetValue(settings, true);
+                    AreValuesSet = true;
+                }
+                catch
+                {
+                    AreValuesSet = false;
+                }
+               
             }
 
             return AreValuesSet;
@@ -82,7 +98,14 @@ namespace ATI.Loyalty.BulkUpdateUtility
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            LoginPanel.WillShow();
+            if(App.IsConnectionStringFetched)
+            {
+                LoginPanel.WillShow();
+            } 
+            else
+            {
+                CloseButton_Click(null, null);
+            }
         }
 
         private void LoginPanel_LoginSuccessful(object sender, EventArgs e)

@@ -22,14 +22,31 @@ namespace GiftPointsRedemptionClient
         /// </summary>
         public MainWindow()
         {
-            if(SetConnectionStringValues())
+            try
             {
-                InitializeComponent();
-                App.ObjAwardPurchasesDetail = new Entities.AwardPurchasesDetail();
-                DataContext = App.ObjAwardPurchasesDetail;
-                App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
-                App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
-            }           
+                if (SetConnectionStringValues())
+                {
+                    App.IsConnectionStringFetched = true;
+                    InitializeComponent();
+                    App.ObjAwardPurchasesDetail = new Entities.AwardPurchasesDetail();
+                    DataContext = App.ObjAwardPurchasesDetail;
+                    App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
+                    App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
+                }
+                else
+                {
+                    App.IsConnectionStringFetched=false;
+                    MessageBox.Show("Connection string could not be fetched. Please ver");
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                App.IsConnectionStringFetched=false;
+                MessageBox.Show("Error in initialising app");
+                return;
+            }
+                
         }
 
         private bool SetConnectionStringValues()
@@ -43,19 +60,26 @@ namespace GiftPointsRedemptionClient
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
-                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Inventory Cash Checkout");
-                var settings = ConfigurationManager.ConnectionStrings;
-                var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
-                collection.SetValue(settings, false);
-                settings.Add(new ConnectionStringSettings
+                try
                 {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.OasisLoyaltyDB,
-                    ProviderName = "System.Data.SqlClient"
-                });
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Inventory Cash Checkout");
+                    var settings = ConfigurationManager.ConnectionStrings;
+                    var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                    collection.SetValue(settings, false);
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.OasisLoyaltyDB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
 
-                collection.SetValue(settings, true);
-                AreValuesSet = true;
+                    collection.SetValue(settings, true);
+                    AreValuesSet = true;
+                }
+               catch
+                {
+                    AreValuesSet= false;
+                }
             }
 
             return AreValuesSet;
@@ -98,11 +122,14 @@ namespace GiftPointsRedemptionClient
         {
             try
             {
-                if (string.IsNullOrEmpty(App.EncryptionKey))
+                if(App.IsConnectionStringFetched)
                 {
-                    App.EncryptionKey = ConfigDal.Get("PIN_ENCRYPTION_KEY").ConfigValue1;
-                }                    
-                App.BadPinLimit = Convert.ToInt32(ConfigDal.Get("BadPinValidateLimit").ConfigValue1);            
+                    if (string.IsNullOrEmpty(App.EncryptionKey))
+                    {
+                        App.EncryptionKey = ConfigDal.Get("PIN_ENCRYPTION_KEY").ConfigValue1;
+                    }
+                    App.BadPinLimit = Convert.ToInt32(ConfigDal.Get("BadPinValidateLimit").ConfigValue1);
+                }
             }
             catch (Exception)
             {

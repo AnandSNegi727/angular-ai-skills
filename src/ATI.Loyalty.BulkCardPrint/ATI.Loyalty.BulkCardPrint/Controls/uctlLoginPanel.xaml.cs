@@ -85,10 +85,14 @@ namespace BulkCardPrint.Controls
         {
             try
             {
-                HostName = Dns.GetHostName();
-                IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
-                LoadDomains();
-                txtUserName.Focus();
+                if(App.IsConnectionStringFetched)
+                {
+                    HostName = Dns.GetHostName();
+                    IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
+                    LoadDomains();
+                    txtUserName.Focus();
+                }
+               
             }
             catch (Exception ex)
             {

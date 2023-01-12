@@ -25,6 +25,7 @@ namespace GiftPointsRedemptionClient
         public static long PropertyId { get; set; }
 
 		public const string InventoryCashCheckout = "Inventory Cash Checkout";
+        public static bool  IsConnectionStringFetched { get; set; }
         #endregion
 
         /// <summary>

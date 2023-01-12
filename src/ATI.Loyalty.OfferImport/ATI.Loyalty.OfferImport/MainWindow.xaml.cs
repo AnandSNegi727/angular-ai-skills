@@ -21,6 +21,7 @@ namespace ATI.Loyalty.OfferImport
             {
                 if (SetConnectionStringValues())
                 {
+                    App.IsConnectionStringFetched = true;
                     if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["DefaultCulture"]))
                     {
                         CultureInfo culture = new CultureInfo(ConfigurationManager.AppSettings["DefaultCulture"]);
@@ -34,9 +35,16 @@ namespace ATI.Loyalty.OfferImport
                         Thread.CurrentThread.CurrentUICulture = cul;
                     }
                 }
+                else
+                {
+                    App.IsConnectionStringFetched = false;
+                    MessageBox.Show("Error Initializing Language, Please Restart !!");
+                    return;
+                }
             }
             catch
             {
+                App.IsConnectionStringFetched=false;
                 MessageBox.Show("Error Initializing Language, Please Restart !!");
                 return;
             }
@@ -56,25 +64,33 @@ namespace ATI.Loyalty.OfferImport
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
-                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Offer Import");
-                var settings = ConfigurationManager.ConnectionStrings;
-                var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
-                collection.SetValue(settings, false);
-                settings.Add(new ConnectionStringSettings
+                try
                 {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.LOYALTY_DB,
-                    ProviderName = "System.Data.SqlClient"
-                });
-                settings.Add(new ConnectionStringSettings
-                {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.PennDB,
-                    ProviderName = "System.Data.SqlClient"
-                });
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Offer Import");
+                    var settings = ConfigurationManager.ConnectionStrings;
+                    var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                    collection.SetValue(settings, false);
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.LOYALTY_DB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.PennDB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
 
-                collection.SetValue(settings, true);
-                AreValuesSet = true;
+                    collection.SetValue(settings, true);
+                    AreValuesSet = true;
+                }
+                catch
+                {
+                    AreValuesSet = false;
+                }
+                
             }
 
             return AreValuesSet;

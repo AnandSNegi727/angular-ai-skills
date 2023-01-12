@@ -27,15 +27,25 @@ namespace HA.HALo.Lounge.Client
         {
             if(SetConnectionStringValues())
             {
+                App.IsConnectionStringFetched = true;
                 InitializeComponent();
                 this.Loaded += new RoutedEventHandler(MainWindow_Loaded);
-            }   
+            }
+            else
+            {
+                App.IsConnectionStringFetched = false;
+                MessageBox.Show("Error in inii");
+                return;
+            }
         }
 
 
         void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            vbContent.Child = new SplashScreen();
+            if(App.IsConnectionStringFetched)
+            {
+                vbContent.Child = new SplashScreen();
+            }      
         }
 
         private bool SetConnectionStringValues()
@@ -49,26 +59,29 @@ namespace HA.HALo.Lounge.Client
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
-                string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Offer Import");
-                var settings = ConfigurationManager.ConnectionStrings;
-                var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
-                collection.SetValue(settings, false);
-                settings.Add(new ConnectionStringSettings
+                try
                 {
-                    ConnectionString = connectionString,
-                    Name = GlobalConstants.OasisLoyaltyDB,
-                    ProviderName = "System.Data.SqlClient"
-                });
-                collection.SetValue(settings, true);
-                AreValuesSet = true;
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Offer Import");
+                    var settings = ConfigurationManager.ConnectionStrings;
+                    var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                    collection.SetValue(settings, false);
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.OasisLoyaltyDB,
+                        ProviderName = "System.Data.SqlClient"
+                    });
+                    collection.SetValue(settings, true);
+                    AreValuesSet = true;
+                }
+                catch
+                {
+                    AreValuesSet = false;
+                }
+              
             }
 
             return AreValuesSet;
         }
-
-        //public void NavigateTo(ContentControl control)
-        //{
-        //    vbContent.Child = control;
-        //}
     }
 }
