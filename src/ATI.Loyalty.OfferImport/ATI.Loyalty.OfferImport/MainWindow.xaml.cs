@@ -38,7 +38,7 @@ namespace ATI.Loyalty.OfferImport
                 else
                 {
                     App.IsConnectionStringFetched = false;
-                    MessageBox.Show("Error Initializing Language, Please Restart !!");
+                    MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
                     return;
                 }
             }
@@ -57,10 +57,10 @@ namespace ATI.Loyalty.OfferImport
         {
             bool AreValuesSet = false;
             ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
-            string backendApiUrl = ConfigurationManager.AppSettings["BackendApiUrl"].ToString();
-            string identityServerUrl = ConfigurationManager.AppSettings["IdentityServerUrl"].ToString();
-            string clientSecret = ConfigurationManager.AppSettings["ClientSecret"].ToString();
-            string clientId = ConfigurationManager.AppSettings["ClientId"].ToString();
+            string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
+            string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
+            string clientSecret = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_SECRET].ToString();
+            string clientId = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_ID].ToString();
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
@@ -74,13 +74,13 @@ namespace ATI.Loyalty.OfferImport
                     {
                         ConnectionString = connectionString,
                         Name = GlobalConstants.LOYALTY_DB,
-                        ProviderName = "System.Data.SqlClient"
+                        ProviderName = GlobalConstants.PROVIDER_NAME
                     });
                     settings.Add(new ConnectionStringSettings
                     {
                         ConnectionString = connectionString,
                         Name = GlobalConstants.PennDB,
-                        ProviderName = "System.Data.SqlClient"
+                        ProviderName = GlobalConstants.PROVIDER_NAME
                     });
 
                     collection.SetValue(settings, true);
