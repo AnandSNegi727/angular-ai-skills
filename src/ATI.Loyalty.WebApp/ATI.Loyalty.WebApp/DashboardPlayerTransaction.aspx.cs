@@ -1495,7 +1495,7 @@ namespace ATI.Loyalty.WebApp
             txtCompRemaining.Text = GetRemainingComp(detail.TransactionStatus, txtIssuedAmount.Text);
             txtCostToPlayer.Text = GetCostToPlayerAmount(detail, currencySymbol, dataPrecisionValue);
 
-            txtCompValue.Text = detail.CompValue != null ? GetFormattedAmount(_isNumericBucket ? _numericBucketCurrencySymbol : currencySymbol, Math.Abs(detail.CompValue.Value * detail.CompCount), dataPrecisionValue) : string.Empty;
+            txtCompValue.Text = detail.CompValue != null ? GetFormattedAmount(_isNumericBucket && isValidInterface ? _numericBucketCurrencySymbol : currencySymbol, Math.Abs(detail.CompValue.Value * detail.CompCount), dataPrecisionValue) : string.Empty;
 
             txtIssuedBy.Text = detail.IssuedBy;
             txtRedeemedBy.Text = detail.RedeemedBy;
