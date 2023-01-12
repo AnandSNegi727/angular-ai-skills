@@ -13,38 +13,28 @@ namespace BulkCardPrint
     {
         public MainWindow()
         {
-            try
+            if (SetConnectionStringValues())
             {
-                if (SetConnectionStringValues())
-                {
-                    App.IsConnectionStringFetched = true;
-                    App.mainWindow = this;
-                    InitializeComponent();
-                }
-                else
-                {
-                    App.IsConnectionStringFetched = false;
-                    MessageBox.Show("Error Initialising the app");
-                    return;
-                }
+                App.IsConnectionStringFetched = true;
+                App.mainWindow = this;
+                InitializeComponent();
             }
-            catch
+            else
             {
                 App.IsConnectionStringFetched = false;
-                MessageBox.Show("Error Initialising the app");
+                MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
                 return;
             }
-           
         }
 
         private bool SetConnectionStringValues()
         {
             bool AreValuesSet = false;
             ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
-            string backendApiUrl = ConfigurationManager.AppSettings["BackendApiUrl"].ToString();
-            string identityServerUrl = ConfigurationManager.AppSettings["IdentityServerUrl"].ToString();
-            string clientSecret = ConfigurationManager.AppSettings["ClientSecret"].ToString();
-            string clientId = ConfigurationManager.AppSettings["ClientId"].ToString();
+            string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
+            string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
+            string clientSecret = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_SECRET].ToString();
+            string clientId = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_ID].ToString();
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
@@ -58,13 +48,13 @@ namespace BulkCardPrint
                     {
                         ConnectionString = connectionString,
                         Name = GlobalConstants.LOYALTY_DB,
-                        ProviderName = "System.Data.SqlClient"
+                        ProviderName = GlobalConstants.PROVIDER_NAME
                     });
                     settings.Add(new ConnectionStringSettings
                     {
                         ConnectionString = connectionString,
                         Name = GlobalConstants.PennDB,
-                        ProviderName = "System.Data.SqlClient"
+                        ProviderName = GlobalConstants.PROVIDER_NAME
                     });
 
                     collection.SetValue(settings, true);
