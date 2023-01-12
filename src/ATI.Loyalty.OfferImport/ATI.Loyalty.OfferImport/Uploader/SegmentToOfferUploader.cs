@@ -213,12 +213,15 @@ namespace ATI.Loyalty.OfferImport.Uploader
                 LoggingManager.WriteInfo($"ending - validation of private and non private offers in each segment .");
 
                 objOfferList.Remove("");
-                foreach (DataRow item in dtOffers.Rows)
+                if (dtOffers != null)
                 {
-                    string strOfferID = Convert.ToString(item["Offer #"]);
-                    if (strOfferID != "" && !objOfferList.Contains(strOfferID))
+                    foreach (DataRow item in dtOffers.Rows)
                     {
-                        BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Offer Id " + strOfferID + " does not belong to any segment"));
+                        string strOfferID = Convert.ToString(item["Offer #"]);
+                        if (strOfferID != "" && !objOfferList.Contains(strOfferID))
+                        {
+                            BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Offer Id " + strOfferID + " does not belong to any segment"));
+                        }
                     }
                 }
             }
