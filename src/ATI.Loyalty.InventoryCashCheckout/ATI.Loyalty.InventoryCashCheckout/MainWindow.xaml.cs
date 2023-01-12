@@ -22,8 +22,6 @@ namespace GiftPointsRedemptionClient
         /// </summary>
         public MainWindow()
         {
-            try
-            {
                 if (SetConnectionStringValues())
                 {
                     App.IsConnectionStringFetched = true;
@@ -36,27 +34,19 @@ namespace GiftPointsRedemptionClient
                 else
                 {
                     App.IsConnectionStringFetched=false;
-                    MessageBox.Show("Connection string could not be fetched. Please ver");
+                    MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
                     return;
-                }
-            }
-            catch (Exception ex)
-            {
-                App.IsConnectionStringFetched=false;
-                MessageBox.Show("Error in initialising app");
-                return;
-            }
-                
+                }  
         }
 
         private bool SetConnectionStringValues()
         {
             bool AreValuesSet = false;
             ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
-            string backendApiUrl = ConfigurationManager.AppSettings["BackendApiUrl"].ToString();
-            string identityServerUrl = ConfigurationManager.AppSettings["IdentityServerUrl"].ToString();
-            string clientSecret = ConfigurationManager.AppSettings["ClientSecret"].ToString();
-            string clientId = ConfigurationManager.AppSettings["ClientId"].ToString();
+            string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
+            string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
+            string clientSecret = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_SECRET].ToString();
+            string clientId = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_ID].ToString();
 
             if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
             {
@@ -70,7 +60,7 @@ namespace GiftPointsRedemptionClient
                     {
                         ConnectionString = connectionString,
                         Name = GlobalConstants.OasisLoyaltyDB,
-                        ProviderName = "System.Data.SqlClient"
+                        ProviderName = GlobalConstants.PROVIDER_NAME
                     });
 
                     collection.SetValue(settings, true);
