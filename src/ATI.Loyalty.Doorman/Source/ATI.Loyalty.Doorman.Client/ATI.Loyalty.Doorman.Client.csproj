@@ -40,6 +40,18 @@
     </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup>
+    <ManifestCertificateThumbprint>94DA93F2E4BEB05FCD2457EA040088445603BDFE</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>HA.HALo.Lounge.Client_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>false</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
     <ApplicationIcon>logo.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
