@@ -84,7 +84,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition></ColumnDefinition>
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center">
+                                <StackPanel Name="EventBlockPanel" Visibility="Visible" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center">
                                     <ig:XamGrid Background="GhostWhite" x:Name="PatronxamGrid" Margin="0,0,0,0"  HorizontalAlignment="Left"
                                          VerticalAlignment="Top" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" Width="550" Height="250">
                                       

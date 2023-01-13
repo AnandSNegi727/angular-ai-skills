@@ -384,57 +384,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         if (rsvpValidation)
                         {
-                            EventSheduleBlock eventSheduleBlock = (EventSheduleBlock)this.PatronxamGrid.ActiveItem;
-                            ClientManager.Message = string.Empty;
-                            bool result = Save(out decimal totalAmountToCharged);
-                            if (result && totalAmountToCharged > 0)
-                            {
-                                ClientManager.Message = string.Empty;
-                                decimal amountTobeDeducted = 0;
-                                long parentTransId = 0;
-
-                                if (stasusVal.Equals(2)) // Adjustment in picked up status
-                                {
-                                    amountTobeDeducted = totalAmountToCharged;
-                                }
-                                else if (stasusVal != 2) // Reversal when status is Any Allocation Status
-                                {
-                                    amountTobeDeducted = totalAmountToCharged;
-                                    if (Math.Sign(amountTobeDeducted).Equals(1))
-                                        parentTransId = eventSheduleBlock.TransactionId;
-                                    //     Convert.ToInt64(hdnTranId.Value);
-                                }
-
-                                //API call for transaction
-                                long transactionId = GetAdjustmentDoneAfterDBSuccess(amountTobeDeducted, out string errorMsg, parentTransId);
-
-                                if (!string.IsNullOrEmpty(errorMsg))
-                                {
-                                    clientManager.UpdateBlockAllocation(ClientManager.BlockAllocationID, GetStatusValue(ClientManager.EventStatus), AllocationCountVal, ClientManager.LogedInUser);
-
-                                    ClientManager.Message = errorMsg;
-                                    ConfirmBoxRemove.Visibility = Visibility.Visible;
-
-                                    return;
-                                }
-
-                                //If API call get success save transaction id
-                                if (transactionId > 0)
-                                {
-                                    clientManager.UpdateBlockAllocation(ClientManager.BlockAllocationID, stasusVal, AllocationCountVal, ClientManager.LogedInUser, transactionId);
-                                    ConfirmBoxRemove.Visibility = Visibility.Visible;
-                                }
-                                //If get fail for Redeem or reversal
-                                else
-                                {
-                                    ClientManager.Message = errorMsg;
-
-                                    //If transaction get failed status should be revert
-                                    clientManager.UpdateBlockAllocation(ClientManager.BlockAllocationID, GetStatusValue(ClientManager.EventStatus), AllocationCountVal, ClientManager.LogedInUser);
-                                    ConfirmBoxRemove.Visibility = Visibility.Visible;
-                                    return;
-                                }
-                            }
+                            ClientManager.OverrideType = ClientManager.OverRideType.EventBlock;
+                            this.AuthorizationBox.Visibility = Visibility.Visible;
                         }
                     }
                 }

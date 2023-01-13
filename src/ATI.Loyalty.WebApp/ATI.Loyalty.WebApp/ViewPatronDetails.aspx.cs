@@ -385,53 +385,9 @@ namespace ATI.Loyalty.WebApp
 
                         if (rsvpValidation)
                         {
-                            decimal result = SaveData();
-                            if (result > 0)
-                            {
-                                decimal amountTobeDeducted = 0;
-                                long parentTransId = 0;
-
-                                if (statusVal.Equals(2)) // Adjustment in picked up status
-                                {
-                                    amountTobeDeducted = result;
-                                }
-                                else if (statusVal != 2) // Reversal when status is Any Allocation Status
-                                {
-                                    amountTobeDeducted = result;
-                                    if (Math.Sign(amountTobeDeducted).Equals(1))
-                                        parentTransId = Convert.ToInt64(hdnTranId.Value);
-                                }
-
-                                //API call for transaction
-                                long transactionId = GetAdjustmentDoneAfterDBSuccess(amountTobeDeducted, out string errorMsg, parentTransId);
-
-                                //If Session object is null
-                                if (!string.IsNullOrEmpty(errorMsg))
-                                {
-                                    lblerror.Text = errorMsg;
-                                    lblerror.ForeColor = System.Drawing.Color.Red;
-                                    _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), GetStatusValue(hdnAllocationStatus.Value), AllocationCountVal, Convert.ToString(objSessionInfo.LoginName));
-                                    return;
-                                }
-
-                                //If API call get success save transaction id
-                                if (transactionId > 0)
-                                {
-                                    _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), statusVal, AllocationCountVal, Convert.ToString(objSessionInfo.LoginName), transactionId);
-                                }
-                                //If get fail for Redeem or reversal
-                                else
-                                {
-                                    lblerror.Text = "Bucket Limit exceeded for the transaction.";
-                                    lblerror.ForeColor = System.Drawing.Color.Red;
-
-                                    //If transaction get failed status should be revert
-                                    _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), GetStatusValue(hdnAllocationStatus.Value), AllocationCountVal, Convert.ToString(objSessionInfo.LoginName));
-                                    return;
-                                }
-                            }
-                            if (lblerror.Text == string.Empty || lblerror.Visible == false)
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
+                            ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divUpdateStatus');", true);
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Validate');", true);
                         }
                     }
                 }
@@ -753,16 +709,17 @@ namespace ATI.Loyalty.WebApp
                             {
                                 lblerror.Text = errorMsg;
                                 lblerror.ForeColor = System.Drawing.Color.Red;
+                                _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), GetStatusValue(hdnAllocationStatus.Value), AllocationCountVal, Convert.ToString(objSessionInfo.LoginName));
                                 return;
                             }
 
-                            if (transactionId > 0)
+                            if (transactionId > 0)  //If API call get success save transaction id
                             {
                                 _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), GetStatusValue(hdnAllocationStatus.Value), AllocationCountVal, Convert.ToString(objSessionInfo.LoginName), transactionId);
                             }
-                            else
+                            else    //If get fail for Redeem or reversal
                             {
-                                lblerror.Text = Localize("ErrorLogMsg");
+                                lblerror.Text = "Bucket Limit exceeded for the transaction.";
                                 lblerror.ForeColor = System.Drawing.Color.Red;
 
                                 //If transaction get failed status should be revert
@@ -770,7 +727,8 @@ namespace ATI.Loyalty.WebApp
                                 return;
                             }
                         }
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
+                        if (lblerror.Text == string.Empty || lblerror.Visible == false)
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
                     }
                 }
 
