@@ -387,7 +387,8 @@ namespace ATI.Loyalty.WebApp
                         {
                             ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
                             ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divUpdateStatus');", true);
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Validate');", true);
+                            if (ucOverride1.ShowUI)
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Authorization');", true); //need to validate
                         }
                     }
                 }
@@ -613,7 +614,7 @@ namespace ATI.Loyalty.WebApp
             ucOverride1.OverrideTypeID = (long)OverRideType.EventBlock;
             if (ucOverride1.ShowUI)
             {
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Validate');", true);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Authorization');", true);
                 updPnlAuthenticate.Update();
             }
         }
@@ -627,7 +628,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void ucOverride1_OnCancel(object sender, EventArgs e)
         {
-            ucOverride1.OverrideTypeID = (long)OverRideType.EventBlock;
+            ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divAuthentication');", true);
         }
         protected void ucOverride1_OnOK(object sender, OverrideEventArgs e)
@@ -715,7 +716,7 @@ namespace ATI.Loyalty.WebApp
 
                             if (transactionId > 0)  //If API call get success save transaction id
                             {
-                                _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), GetStatusValue(hdnAllocationStatus.Value), AllocationCountVal, Convert.ToString(objSessionInfo.LoginName), transactionId);
+                                _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), statusVal, AllocationCountVal, Convert.ToString(objSessionInfo.LoginName), transactionId);
                             }
                             else    //If get fail for Redeem or reversal
                             {

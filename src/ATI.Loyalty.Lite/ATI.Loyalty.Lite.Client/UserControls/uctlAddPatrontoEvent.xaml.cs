@@ -14,6 +14,8 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using ATI.Loyalty.Lite.Business.PlayerArchiveModels;
+using System.Data;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -24,6 +26,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
     {
         #region Constants
         private const string UPDATE_TICKET_STATUS_PERMISSION = "SC_EVENTBLOCKEDIT_PATRONTICKETSTATUS";
+        private const string VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION = "SC_VIEWASSIGNPLAYERPRIVATEOFFER";
         private const string TICKETS_PICKUP_ACCESS_DENIED = "Access Denied. You do not have appropriate permission.";
         private const string RSVP_STATUS = "RSVP";
         #endregion
@@ -62,7 +65,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// <summary>
         /// The stasus value
         /// </summary>
-        private long stasusVal = 0;
+        private long statusVal = 0;
         /// <summary>
         /// The allocation count value
         /// </summary>
@@ -305,11 +308,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         var Status = (ComboBox)GetDescendantFromName(item.Control, "StatusName");
                         if (Status.SelectionBoxItem != null && Convert.ToString(Status.SelectionBoxItem) != "")
                         {
-                            stasusVal = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatusID;
+                            statusVal = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatusID;
                             allocationStatus = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatus;
                         }
                         else
-                            stasusVal = 0;
+                            statusVal = 0;
 
                         if (RSVP_STATUS.Equals(allocationStatus, StringComparison.InvariantCultureIgnoreCase) && UIHelper.ValidatePlayerRestriction(Restrictions.RsvpEventBlockManagementReservations, this.Parent))
                         {
@@ -328,7 +331,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         else
                             MaxAllowed = 0;
 
-                        if (stasusVal > 0 && AllocationCountVal > 0)
+                        if (statusVal > 0 && AllocationCountVal > 0)
                             Count = Count + 1;
                         if (AllocationCountVal > MaxAllowed)
                         {
@@ -384,7 +387,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         if (rsvpValidation)
                         {
-                            ClientManager.OverrideType = ClientManager.OverRideType.EventBlock;
+                            ClientManager.OverrideType = ClientManager.OverRideType.EBMUpdateStatus;
                             this.AuthorizationBox.Visibility = Visibility.Visible;
                         }
                     }
@@ -418,11 +421,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         var Status = (ComboBox)GetDescendantFromName(item.Control, "StatusName");
                         if (Status.SelectionBoxItem != null && Convert.ToString(Status.SelectionBoxItem) != string.Empty)
                         {
-                            stasusVal = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatusID;
+                            statusVal = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatusID;
                         }
                         else
                         {
-                            stasusVal = 0;
+                            statusVal = 0;
                         }
 
                         var AllocationCount = (TextBox)GetDescendantFromName(item.Control, "Count");
@@ -437,9 +440,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         else
                             Scheduleid = 0;
 
-                        if (stasusVal > 0 && AllocationCountVal > 0 && Scheduleid > 0 && ClientManager.BlockAllocationID > 0)
+                        if (statusVal > 0 && AllocationCountVal > 0 && Scheduleid > 0 && ClientManager.BlockAllocationID > 0)
                         {
-                            totalAmountToCharged = clientManager.UpdateBlockAllocation(ClientManager.BlockAllocationID, stasusVal, AllocationCountVal, ClientManager.LogedInUser);
+                            totalAmountToCharged = clientManager.UpdateBlockAllocation(ClientManager.BlockAllocationID, statusVal, AllocationCountVal, ClientManager.LogedInUser);
 
                             if (ClientManager.BlockAllocationID > 0)
                             {
@@ -463,10 +466,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 result = true;
                             }
                         }
-
-                        else if (stasusVal > 0 && AllocationCountVal > 0 && Scheduleid > 0 && ClientManager.BlockAllocationID == 0)
+                        else if (statusVal > 0 && AllocationCountVal > 0 && Scheduleid > 0 && ClientManager.BlockAllocationID == 0)
                         {
-                            blockAllocationID = clientManager.InsertBlockAllocation(ClientManager.AccountDetails.PlayerId, Scheduleid, stasusVal, AllocationCountVal, ClientManager.LogedInUser, ClientManager.PropertyID);
+                            blockAllocationID = clientManager.InsertBlockAllocation(ClientManager.AccountDetails.PlayerId, Scheduleid, statusVal, AllocationCountVal, ClientManager.LogedInUser, ClientManager.PropertyID);
                             if (blockAllocationID > 0)
                             {
                                 string playerid = ClientManager.EventGuestPlayerIDs;
@@ -484,6 +486,41 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 result = true;
                             }
                         }
+                        string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
+                        List<EventSheduleBlock> lstBlockDetails = clientmanger.GetEventBlockDetail(Scheduleid);
+                        List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
+                        PatronOffer patronOffer = CreatePatronOfferObj(lstBlockDetails, ClientManager.PropertyID); 
+                        OfferInsertPlayer offerInsertPlayer = new OfferInsertPlayer();
+                        long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                        
+                        if (!statusWithOffer.Contains(ClientManager.EventStatus) &&        
+                            (statusVal == 1 || statusVal == 2 || statusVal == 7))
+                        {
+                            if(patronOffer != null)
+                            {
+                                offerInsertPlayer.PlayerId = playerId;
+                                lPlayerIds.Add(offerInsertPlayer);
+                                patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                                DataSet dsResult = clientManager.AssignSameOffertoMultiplePatron(patronOffer);
+                                if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                {
+                                    ClientManager.LogPlayerOfferInsertErrors(dsResult);
+                                }
+                            }
+                        }
+                        else if (statusWithOffer.Contains(ClientManager.EventStatus) && (statusVal == 3 || statusVal == 4 || statusVal == 8))   
+                        {
+                            OfferInsertPlayer offerRemovetlayer = new OfferInsertPlayer();
+                            offerRemovetlayer.PlayerId = playerId;
+                            lPlayerIds.Add(offerRemovetlayer);
+                            DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                            DataSet dsResult = clientManager.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferId, dtPlayerIds, patronOffer.UserId, ClientManager.PropertyID, patronOffer.AuthorizerId, "EventBlock", "::1", AuthorizationBox.CommentTextBox.Text,StaticGlobalInfo.longornull(AuthorizationBox.AuthReasonCodeComboBox.SelectedValue), (long)ClientManager.OverRideType.DeleteOffer);
+
+                            if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                            {
+                                ClientManager.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferId);
+                            }
+                        }
                     }
                 }
             }
@@ -494,6 +531,40 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             return result;
         }
 
+        private PatronOffer CreatePatronOfferObj(List<EventSheduleBlock> lstBlockDetails, long defaultPropertyID)
+        {
+            PatronOffer patronOffer = null;
+            Offer offerDetail = clientManager.GetOfferDetails(lstBlockDetails[0].OfferId, 0);
+            
+            if (offerDetail != null)
+            {
+                if (SafeDataUtil.SafeBool(offerDetail.PrivateOffer.ToString()) &&
+                                    (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION) != null))
+                   return null;
+
+                patronOffer = new PatronOffer();
+                patronOffer.OfferName = offerDetail.OfferName;
+                patronOffer.OfferType = offerDetail.OfferType;
+                patronOffer.ExpirationDate = offerDetail.ExpirationDate;
+                patronOffer.Amount = offerDetail.Amount;
+                patronOffer.OfferMasterId = lstBlockDetails[0].OfferId;
+                patronOffer.TransactionDate = DateTime.Now;
+                patronOffer.Quantity = offerDetail.Quantity;
+                patronOffer.Status = 1;
+                patronOffer.UserId = offerDetail.UserID;
+                patronOffer.AuthorizerId = offerDetail.UserID;
+                patronOffer.SourcePropertyId = defaultPropertyID;
+                patronOffer.GamingDate = DateTime.Now;
+                patronOffer.AssignmentSource = "EventBlock";
+                patronOffer.IPAddress = "::1";                                          //need to correct
+                patronOffer.OverrideTypeId = (long)ClientManager.OverRideType.AssignOffer;
+                patronOffer.Comments = AuthorizationBox.CommentTextBox.Text;
+                patronOffer.PasswordUsed = true;
+                patronOffer.ReasonId = Convert.ToInt64(AuthorizationBox.AuthReasonCodeComboBox.SelectedValue); 
+            }
+            return patronOffer;
+        }
+
         /// <summary>
         /// Confirms the box user confirmed.
         /// </summary>
@@ -502,7 +573,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 ConfirmBox.Visibility = Visibility.Hidden;
-                ClientManager.OverrideType = ClientManager.OverRideType.EventBlock;
+                ClientManager.OverrideType = ClientManager.OverRideType.EBMUpdateStatus;
                 AuthorizationBox.Visibility = Visibility.Visible;
             }
             catch (Exception ex)
@@ -614,11 +685,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         decimal amountTobeDeducted = 0;
                         long parentTransId = 0;
 
-                        if (stasusVal.Equals(2)) // Adjustment in picked up status
+                        if (statusVal.Equals(2)) // Adjustment in picked up status
                         {
                             amountTobeDeducted = totalAmountToCharged;
                         }
-                        else if (stasusVal != 2) // Reversal when status is Any Allocation Status
+                        else if (statusVal != 2) // Reversal when status is Any Allocation Status
                         {
                             amountTobeDeducted = totalAmountToCharged;
                             if (Math.Sign(amountTobeDeducted).Equals(1))
@@ -642,7 +713,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         //If API call get success save transaction id
                         if (transactionId > 0)
                         {
-                            clientManager.UpdateBlockAllocation(ClientManager.BlockAllocationID, stasusVal, AllocationCountVal, ClientManager.LogedInUser, transactionId);
+                            clientManager.UpdateBlockAllocation(ClientManager.BlockAllocationID, statusVal, AllocationCountVal, ClientManager.LogedInUser, transactionId);
                             ConfirmBoxRemove.Visibility = Visibility.Visible;
                         }
                         //If get fail for Redeem or reversal
