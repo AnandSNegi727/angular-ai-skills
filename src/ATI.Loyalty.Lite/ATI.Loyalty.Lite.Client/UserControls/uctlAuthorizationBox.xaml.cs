@@ -417,6 +417,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;
                     AuthReasonCodeComboBox.SelectedValuePath = REASONCODE_ID;
                     break;
+                case ClientManager.OverRideType.EBMUpdateStatus:
+                    AuthReasonCodeComboBox.ItemsSource = App.ReasonCodeEventBlockStatusList;
+                    AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;
+                    AuthReasonCodeComboBox.SelectedValuePath = REASONCODE_ID;
+                    break;
                 case ClientManager.OverRideType.LoyaltyLiteTheoEarning:
                     AuthReasonCodeComboBox.ItemsSource = App.ReasonCodeTheoEarningCreditList;
                     AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;

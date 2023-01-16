@@ -16,6 +16,7 @@ using ATI.Loyalty.WebApp.Player_Enrollment;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.DAL;
+using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
@@ -648,7 +649,17 @@ namespace ATI.Loyalty.WebApp
                     hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
                     Session[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
-                    ViewState[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer] != null ? Session[App_Constants.AppConstants.TemporaryPlayer].ToString() : "";
+                    if (Session[App_Constants.AppConstants.TemporaryPlayer] != null && !string.IsNullOrWhiteSpace(Session[App_Constants.AppConstants.TemporaryPlayer].ToString()))
+                    {
+                        ViewState[App_Constants.AppConstants.TemporaryPlayer] = Session[App_Constants.AppConstants.TemporaryPlayer].ToString();
+                    }
+
+                    if (ViewState[App_Constants.AppConstants.TemporaryPlayer] == null || string.IsNullOrWhiteSpace(ViewState[App_Constants.AppConstants.TemporaryPlayer].ToString()))
+                    {
+                        IPlayerDAL playerDAL = new PlayerDAL();
+                        ViewState[App_Constants.AppConstants.TemporaryPlayer] = playerDAL.IsTempPlayer(PlayerId);
+                    }
+
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
 
                     propertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;

@@ -677,7 +677,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divUpdateStatus');", true);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Validate');", true);
+                    if(ucOverride1.ShowUI)
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Authorization');", true);
                 }
                 else
                 {

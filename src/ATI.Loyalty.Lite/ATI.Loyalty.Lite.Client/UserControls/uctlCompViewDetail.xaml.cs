@@ -141,17 +141,22 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     txtExpirationDate.Text = transaction.TransactionStatus.Equals("EXPIRED", StringComparison.InvariantCultureIgnoreCase) ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(transaction.ExpirationDate.Value.UtcDateTime), TimeZoneInfo.Local).ToString() : string.Empty; ;
                     txtVoidedBy.Text = transaction.VoidedBy;
                     txtVoidedDate.Text = transaction.VoidedDate != null ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(transaction.VoidedDate.Value.UtcDateTime), TimeZoneInfo.Local).ToString() : string.Empty;
-                    txtCompValue.Text = transaction.CompValue != null ? GetFormattedAmount(_isNumericBucket ? _numericBucketCurrencySymbol : currencySymbol, Math.Abs(transaction.CompValue.Value * transaction.CompCount), DataPercision) : string.Empty;
+                    txtCompValue.Text = transaction.CompValue != null ? GetFormattedAmount(_isNumericBucket && dcompTrnsactionDetail.FormattedCompValue != "N/A" ? _numericBucketCurrencySymbol : currencySymbol, Math.Abs(transaction.CompValue.Value * transaction.CompCount), DataPercision) : string.Empty;
                     txtCostToPlayer.Text = GetCostToPlayerAmount(transaction, currencySymbol, DataPercision);
                     txtReason.Text = transaction.Reason;
                     txtComments.Text = transaction.Comment;
 
-
-                    txtActualAmount.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
-                    txtActualRedeemAmount.Text = GetActualRedeemAmount(dcompTrnsactionDetail, transaction.RedeemedAmount);
-                    txtActualCostToPlayerAmount.Text = transaction.RedeemedAmount.HasValue ? GetActualRedeemAmount(dcompTrnsactionDetail, transaction.RedeemedAmount) : GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
-                    txtActualCompRemaining.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
-
+                    if (dcompTrnsactionDetail.FormattedCompValue == "N/A")
+                    {
+                        txtActualAmount.Text = txtActualRedeemAmount.Text = txtActualCostToPlayerAmount.Text = txtActualCompRemaining.Text = string.Empty;
+                    }
+                    else
+                    {
+                        txtActualAmount.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
+                        txtActualRedeemAmount.Text = GetActualRedeemAmount(dcompTrnsactionDetail, transaction.RedeemedAmount);
+                        txtActualCostToPlayerAmount.Text = transaction.RedeemedAmount.HasValue ? GetActualRedeemAmount(dcompTrnsactionDetail, transaction.RedeemedAmount) : GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
+                        txtActualCompRemaining.Text = GetActualIssuedAmount(dcompTrnsactionDetail, transaction.IssuedAmount);
+                    }
 
 
                     if (!string.IsNullOrEmpty(txtActualAmount.Text))
@@ -225,7 +230,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 else
                 {
                     lblError.Text = "Unable to find Comp Item. ";
-                    string errorString = string.Format("Error in  uctlCompViewDetail UserControl_IsVisibleChanged. compID:{0}, type:{1}", compDetailId.ToString(), type);
+                    string errorString = string.Format("Error in  uctlCompViewDetail UserControl_IsVisibleChanged. compID:{0}, type:{1}", transactionId.ToString(), type);
                     ClientManager.logEvent(LogLevel.ERROR, errorString);
                 }
 
@@ -254,7 +259,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 txtReason.Text = cd.Reason;
                 txtComments.Text = cd.Comments;
 
-                if (cd.IsNumericBucket)
+                if (cd.IsNumericBucket && !string.IsNullOrEmpty(cd.ActualIssuedAmount))
                 {
                     txtCompValue.TextAlignment = TextAlignment.Left;
                 }
