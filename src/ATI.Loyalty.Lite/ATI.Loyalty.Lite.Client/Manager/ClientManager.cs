@@ -1409,6 +1409,10 @@ namespace ATI.Loyalty.Lite.Client.Manager
             /// </summary>
             EventBlock = 40055,
             /// <summary>
+            /// 
+            /// </summary>
+            EBMUpdateStatus = 40056,
+            /// <summary>
             /// The redeem offer
             /// </summary>
             RedeemOffer = 20018,
@@ -3081,6 +3085,51 @@ namespace ATI.Loyalty.Lite.Client.Manager
                         LoggingManager.WriteDebug(description, callerMethodName, FiilePath, lineNumber);
                     }
                     break;
+            }
+        }
+
+        /// <summary>
+        /// function to log the errors occoured during offer assignment 
+        /// </summary>
+        /// <param name="dsResult"></param>
+        public static void LogPlayerOfferInsertErrors(DataSet dsResult)
+        {
+            long playerId = 0;
+            long campaignId = 0;
+            bool isDuplicateOffer = false;
+            bool isSameCampaignOffer = false;
+            string offerName = string.Empty;
+            foreach (DataRow row in dsResult.Tables[0].Rows)
+            {
+                playerId = (long)row["PlayerID"];
+                campaignId = (long)row["CampaignID"];
+                isDuplicateOffer = (bool)row["DuplicateOffer"];
+                isSameCampaignOffer = (bool)row["CampaignOffer"];
+                offerName = (string)row["OfferName"];
+                if (isDuplicateOffer)
+                {
+                    LoggingManager.WriteInfo(string.Format("For playerid:{0} Offer '{1}' can not be assigned as the same offer already exists.;", playerId, offerName));
+                }
+                else if (isSameCampaignOffer)
+                {
+                    LoggingManager.WriteInfo(string.Format("For playerid:{0} Offer '{1}' can not be assigned as another offer of campaginId {2} already exists.;", playerId, offerName, campaignId));
+                }
+            }
+        }
+
+        /// <summary>
+        /// function to log the erros occoured while removing the offers.
+        /// </summary>
+        /// <param name="dsResult"></param>
+        public static void LogPlayerOfferRemovalErrors(DataSet dsResult, long? offerId)
+        {
+            long playerId = 0;
+
+            foreach (DataRow row in dsResult.Tables[0].Rows)
+            {
+                playerId = (long)row["PlayerID"];
+                LoggingManager.WriteInfo(string.Format("For playerid:{0} Offer '{1}' can not be removed as the offer is either not active or offer is not assigned form the same source;", playerId, offerId));
+
             }
         }
 
@@ -11275,6 +11324,36 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static long GetContactStatusId(ContactStatusTypeEnum contactStatus)
         {
             return ATILoyaltyLiteService.GetContactStatusId(contactStatus);
+        }
+
+        public DataSet AssignSameOffertoMultiplePatron(PatronOffer offer)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                ds = ATILoyaltyLiteService.AssignSameOffertoMultiplePatron(offer);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager AssignSameOffertoMultiplePatron :: " + ex.ToString());
+            }
+
+            return ds;
+        }
+
+        public DataSet RemoveOfferFromMultiPlePlayers(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                ds = ATILoyaltyLiteService.RemoveOfferFromMultiPlePlayers(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment,reasonId ,overrideTypeId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager AssignSameOffertoMultiplePatron :: " + ex.ToString());
+            }
+
+            return ds;
         }
     }
 

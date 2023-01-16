@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -333,6 +333,7 @@
     <Compile Include="ATILoyaltyLiteDataAccess.cs" />
     <Compile Include="Interface\IATILoyaltyLiteDataAccess.cs" />
     <Compile Include="LogDAL.cs" />
+    <Compile Include="PlayerArchiveModels\OfferInsertPlayer.cs" />
     <Compile Include="PlayerInformationSyncManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">

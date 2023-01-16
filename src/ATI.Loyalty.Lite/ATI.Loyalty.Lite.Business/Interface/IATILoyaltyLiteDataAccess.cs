@@ -445,5 +445,28 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="contactStatus">the contact status</param>
         /// <returns>Returns the id corresponding to the passed in contact status</returns>
         long GetContactStatusId(ContactStatusTypeEnum contactStatus);
+
+        /// <summary>
+        /// insert an offer aginst multiple player
+        /// </summary>
+        /// <param name="patronOffer"></param>
+        /// <returns></returns>
+        DataSet PlayerOfferBulkUploadInsert(PatronOffer patronOffer);
+        /// <summary>
+        /// Update an offer aginst multiple player
+        /// </summary>
+        /// <param name="offerMasterId"></param>
+        /// <param name="playerIds"></param>
+        /// <param name="updatedBy"></param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <param name="assignmentSource"></param>
+        /// <param name="ipAddress"></param>
+        /// <param name="comment"></param>
+        /// <param name="reasonId"></param>
+        /// <param name="overrideTypeId"></param>
+        /// <returns></returns>
+        DataSet PlayerOfferBulkUpdate(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
+
     }
 }
