@@ -16,6 +16,8 @@ using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
 using ATI.Loyalty.WebApp.CommonBase;
 using System.Data.SqlTypes;
 using ATI.Loyalty.WebApp.Utils;
+using System.Web;
+using System.Globalization;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -103,9 +105,8 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                HiddenField hdnDateFormat = (HiddenField)(Page.Master as PUMA).FindControl("hdnDateFormat");
-                if (hdnDateFormat == null) return string.Empty;
-                return hdnDateFormat.Value.Replace('D', 'd');
+                CultureInfo cultureInfo = new CultureInfo(HttpContext.Current.Request.UserLanguages[0]);
+                return cultureInfo.DateTimeFormat.ShortDatePattern;
             }
         }
 
