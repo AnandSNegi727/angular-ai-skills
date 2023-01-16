@@ -2038,11 +2038,10 @@ namespace ATI.Loyalty.WebApp
             if (isNumericBucket && isConversionRequired)
             {
                 decimal actualValue;
-                string formattedValue = string.Empty;
                 var bucketInfo = PrimaryBucketDetail(bucketName);
 
-                actualValue = Convert.ToDecimal(isNegativeAmount ? (compAmount * (isConversionRequired? bucketInfo.ConversionRate : 1) * -1) : (compAmount * (isConversionRequired ? bucketInfo.ConversionRate : 1)));
-                formattedValue = GetFormattedAmount(bucketInfo.ConversionCurrencySymbol ?? string.Empty, actualValue, bucketInfo.DataPrecision);
+                actualValue = Convert.ToDecimal(isNegativeAmount ? compAmount * bucketInfo.ConversionRate * -1 : compAmount * bucketInfo.ConversionRate);
+                string formattedValue = GetFormattedAmount(bucketInfo.ConversionCurrencySymbol ?? string.Empty, actualValue, bucketInfo.DataPrecision);
                 e.Row.Cells[(int)RowIndex.CompValue].ToolTip = isNegativeAmount ? "(" + formattedValue + ")" : formattedValue;
                 formattedValue = formattedValue.Length > 10 ? formattedValue.Substring(0, 10) + "..." : formattedValue;
                 e.Row.Cells[(int)RowIndex.CompValue].Text = isNegativeAmount ? "(" + formattedValue + ")" : formattedValue;
