@@ -71,7 +71,6 @@ namespace ATI.Loyalty.Doorman.Service
 
                 //string hostURL = _config.GetConfigValue(DoormanConstants.DoormanServiceURIConfigName);
                 string hostURL = _config.GetConfigPropDetailValue(DoormanConstants.DoormanServiceURIConfigName);
-                hostURL = "http://localhost:9917/DoormanService";
                 if (!string.IsNullOrWhiteSpace(hostURL))
                 {
                     if (!Uri.IsWellFormedUriString(hostURL, UriKind.Absolute))
