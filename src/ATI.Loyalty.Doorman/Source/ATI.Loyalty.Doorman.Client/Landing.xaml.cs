@@ -529,7 +529,6 @@ namespace ATI.Loyalty.Doorman.Client
             try
             {
                 ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service start.");
-
                 //Removing existing value from config of card reader service
                 _cardServiceClient.RemoveCardSwipe();
                 while (!_cardSwipeEnabled.IsCancellationRequested)
