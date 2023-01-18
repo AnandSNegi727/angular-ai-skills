@@ -266,29 +266,6 @@ namespace ATI.Loyalty.Doorman.Data
             #endregion
 
 
-            #region Schema
-        	if(_dataProvider.Schema.Tables.Count == 0)
-			{
-                _dataProvider.Schema.Tables.Add(new UC_X_ConfigTable(_dataProvider));
-                _dataProvider.Schema.Tables.Add(new UC_PL_TierTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_PlayerTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanTierHistTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanTierTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanRedemptionTypeTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanOverrideScheduleHistTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_TierTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_ReasonCodeHistTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_ReasonCodeTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanScheduleHistTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanScheduleTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanOverrideScheduleTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanRedemptionTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_PL_DoormanRedemptionOverrideTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_StoredProcReturnTypeTable(_dataProvider));
-            	_dataProvider.Schema.Tables.Add(new UC_X_DoormanHistTable(_dataProvider));
-                _dataProvider.Schema.Tables.Add(new UC_X_DoormanTable(_dataProvider));
-            }
-            #endregion
         }
     }
 }
