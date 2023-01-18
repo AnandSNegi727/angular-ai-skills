@@ -1,4 +1,4 @@
-namespace BatchEnrollCardPrint
+namespace BulkCardPrint
 {
     partial class ClientInstaller
     {

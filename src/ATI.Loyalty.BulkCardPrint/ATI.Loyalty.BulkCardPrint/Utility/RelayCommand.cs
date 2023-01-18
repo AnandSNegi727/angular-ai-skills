@@ -5,7 +5,7 @@ using System.Text;
 using System.Windows.Input;
 using System.Diagnostics;
 
-namespace BatchEnrollCardPrint.Utility
+namespace BulkCardPrint.Utility
 {
     public class RelayCommand : ICommand 
     { 
