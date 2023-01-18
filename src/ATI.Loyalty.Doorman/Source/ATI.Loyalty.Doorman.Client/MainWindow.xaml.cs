@@ -50,7 +50,7 @@ namespace HA.HALo.Lounge.Client
 
         private bool SetConnectionStringValues()
         {
-            bool AreValuesSet = false;
+            bool areValuesSet = false;
             ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
             string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
             string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
@@ -72,16 +72,16 @@ namespace HA.HALo.Lounge.Client
                         ProviderName = GlobalConstants.PROVIDER_NAME
                     });
                     collection.SetValue(settings, true);
-                    AreValuesSet = true;
+                    areValuesSet = true;
                 }
                 catch
                 {
-                    AreValuesSet = false;
+                    areValuesSet = false;
                 }
               
             }
 
-            return AreValuesSet;
+            return areValuesSet;
         }
     }
 }

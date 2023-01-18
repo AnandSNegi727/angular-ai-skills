@@ -55,7 +55,7 @@ namespace ATI.Loyalty.BulkUpdateUtility
 
         private bool SetConnectionStringValues()
         {
-            bool AreValuesSet = false;
+            bool areValuesSet = false;
             ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
             string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
             string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
@@ -84,16 +84,16 @@ namespace ATI.Loyalty.BulkUpdateUtility
                     });
 
                     collection.SetValue(settings, true);
-                    AreValuesSet = true;
+                    areValuesSet = true;
                 }
                 catch
                 {
-                    AreValuesSet = false;
+                    areValuesSet = false;
                 }
                
             }
 
-            return AreValuesSet;
+            return areValuesSet;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
