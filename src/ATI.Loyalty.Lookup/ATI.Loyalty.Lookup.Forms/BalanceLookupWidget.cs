@@ -1,22 +1,19 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using BalanceLookupWidgetForms.DAL;
-using BalanceLookupWidgetForms.Entity;
-using BalanceLookupWidgetForms.svcOpen;
+using LookupForms.DAL;
+using LookupForms.Entity;
 using System.Threading;
 using ATI.Loyalty.Lookup.Forms.Properties;
+using LookupForms.svcOpen;
 
-namespace BalanceLookupWidgetForms
+namespace LookupForms
 {
-    public partial class BalanceLookupWidget : Form
+    public partial class Lookup : Form
     {
 
-        public BalanceLookupWidget()
+        public Lookup()
         {
             InitializeComponent();
 
@@ -219,7 +216,7 @@ namespace BalanceLookupWidgetForms
             try
             {
 
-                using (OpenGatewayMessage client = new svcOpen.OpenGatewayMessage())
+                using (OpenGatewayMessage client = new OpenGatewayMessage())
                 {
                     bool error;
                     bool errorSpecified;

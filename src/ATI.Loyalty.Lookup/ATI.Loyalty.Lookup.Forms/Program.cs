@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Threading;
 
-namespace BalanceLookupWidgetForms
+namespace LookupForms
 {
     static class Program
     {
@@ -23,7 +23,7 @@ namespace BalanceLookupWidgetForms
             if (!created)
                 MessageBox.Show("Another instance is already running.");
             else
-                Application.Run(new BalanceLookupWidget());
+                Application.Run(new Lookup());
         }
     }
 }

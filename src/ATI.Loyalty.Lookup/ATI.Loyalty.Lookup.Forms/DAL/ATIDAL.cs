@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using BalanceLookupWidgetForms.Entity;
+using LookupForms.Entity;
 using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Lookup.Forms.Properties;
 
-namespace BalanceLookupWidgetForms.DAL
+namespace LookupForms.DAL
 {
     public class ATIDAL
     {

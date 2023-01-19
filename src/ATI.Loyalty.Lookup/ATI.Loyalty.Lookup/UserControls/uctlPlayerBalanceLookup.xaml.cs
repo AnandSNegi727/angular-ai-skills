@@ -7,9 +7,8 @@ using System.Windows;
 using System.Windows.Controls;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
-using BalanceLookupWidget.DAL;
-using BalanceLookupWidget.Entity;
-using BalanceLookupWidget.svcOpen;
+using Lookup.DAL;
+using Lookup.Entity;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
@@ -21,8 +20,9 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using commonBusinessObject = ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Lookup.Properties;
+using BalanceLookupWidget.svcOpen;
 
-namespace BalanceLookupWidget.UserConrols
+namespace Lookup.UserConrols
 {
     /// <summary>
     /// Interaction logic for uctlPlayerBalanceLookup.xaml
@@ -332,7 +332,7 @@ namespace BalanceLookupWidget.UserConrols
             ContextCorrelator.CurrentUniversalPlayerID = uPlayerID;
             try
             {
-                using (OpenGatewayMessageClient client = new svcOpen.OpenGatewayMessageClient())
+                using (OpenGatewayMessageClient client = new OpenGatewayMessageClient())
                 {
                     bool error;
                     string errmsg;

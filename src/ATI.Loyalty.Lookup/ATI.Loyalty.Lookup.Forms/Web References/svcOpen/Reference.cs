@@ -13,7 +13,7 @@
 // 
 #pragma warning disable 1591
 
-namespace BalanceLookupWidgetForms.svcOpen {
+namespace LookupForms.svcOpen {
     using System;
     using System.Web.Services;
     using System.Diagnostics;
@@ -90,7 +90,7 @@ namespace BalanceLookupWidgetForms.svcOpen {
         
         /// <remarks/>
         public OpenGatewayMessage() {
-            this.Url = Settings.Default.BalanceLookupWidgetForms_svcOpen_OpenGatewayMessage;
+            this.Url = Settings.Default.LookupForms_svcOpen_IntegrationGatewayMessage;
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;

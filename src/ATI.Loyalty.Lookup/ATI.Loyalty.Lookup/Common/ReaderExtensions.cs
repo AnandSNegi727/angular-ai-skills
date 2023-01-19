@@ -1,7 +1,7 @@
 using System;
 using System.Data;
 
-namespace BalanceLookupWidget.Common
+namespace Lookup.Common
 {
     /// <summary>
     /// Reader Extension for better exception handling and safe data
