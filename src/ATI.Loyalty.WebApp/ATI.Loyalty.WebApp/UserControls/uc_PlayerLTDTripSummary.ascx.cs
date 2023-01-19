@@ -763,21 +763,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LastTripCount = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCulture) ? Convert.ToInt16(txtTripPeriodValue.Text) : (short)0
             };
 
-            switch (ddldbTripsDateRange.SelectedItem.Text)
+            if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture))
             {
-                case AppConstants.CURRENT_TRIP:
-                    searchOption.TripStatusID = (int)TripStatus.Open;
-                    break;
-
-                case AppConstants.LastTripPeriodAttribute:
-                    searchOption.TripStatusID = (int)TripStatus.Closed;
-                    break;
-
-                default:
-                    searchOption.TripStatusID = null;
-                    break;
+                searchOption.TripStatusID = (int)TripStatus.Open;
             }
-
+            else
+            {
+                searchOption.TripStatusID = null;
+            }
 
             return searchOption;
         }

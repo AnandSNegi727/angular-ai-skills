@@ -496,10 +496,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     switch (dataPointName)
                     {
-                        case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                            RatedDaysRowFormatting(gridViewRow);
-                            break;
-
                         case AppConstants.PropertySettingKey:
                             PropertyRowFormatting(gridViewRow);
                             break;
@@ -616,39 +612,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 CommonShared.LoggingManager.WriteError(ex.ToString());
             }
             return stringBuilder.ToString();
-        }
-
-        /// <summary>
-        /// Apply formatting on Rated days data point row.
-        /// </summary>
-        /// <param name="gridViewRow"></param>
-        private void RatedDaysRowFormatting(GridViewRow gridViewRow)
-        {
-            try
-            {
-                for (int i = 4; i < gvTripList.Columns.Count; i++) //Stating index from 4 index as initial 3 rows data are fixed.
-                {
-                    if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
-                    {
-                        gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + CommonShared.GlobalConstants.SPACE + Localize("DAY");
-                    }
-                    else
-                    {
-                        if (gridViewRow.Cells[i].Text.Equals("1") || gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO))
-                        {
-                            gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + CommonShared.GlobalConstants.SPACE + Localize("DAY");
-                        }
-                        else
-                        {
-                            gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + CommonShared.GlobalConstants.SPACE + Localize("DAYS");
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                CommonShared.LoggingManager.WriteError(ex.ToString());
-            }
         }
 
         /// <summary>
@@ -825,12 +788,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     GetPlayerTripSummary(tripStartDate, tripEndDate, isCustomSearch);
                     if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
-                    {
-                        List<PlayerTripDetail> closedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();                        
+                    {            
                         playerTripsDT = AddingFixedRows(playerTripsDT);
                         int currentTripCount = 0;
                         List<PlayerTripDetail> periodicalTripDetail = new List<PlayerTripDetail>();
-                        TripStatus tripStatus = TripStatus.Closed;
                         foreach (var periodAttributes in tripSummaryViewConfiguration.PeriodAttributeValues)
                         {
                             TripPeriodAttributes tripPeriodDetail = tripPeriodMappings.Where(x => x.TripPeriodAttributeID == periodAttributes.TripPeriodAttributeID).FirstOrDefault();
@@ -840,7 +801,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
                             
                             List<PlayerTripDetail> distinctCurrentTrips = null;
-                            List<PlayerTripDetail> distinctTrips = closedTrips?
+                            List<PlayerTripDetail> distinctTrips = PlayerTripSummary?
                                 .DistinctBy(x => x.TripNumber)
                                 .OrderByDescending(x => x.TripNumber)
                                 .ToList();
@@ -848,7 +809,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                             switch (tripPeriodDetail.TripPeriodAttributeDisplayName)
                             {
                                 case AppConstants.CURRENT_TRIP:
-                                    tripStatus = TripStatus.Open;
                                     periodicalTripDetail = new List<PlayerTripDetail>();
                                     var openedTrips = PlayerTripSummary.Where(x => x.TripStatusID == (int)TripStatus.Open)
                                         .OrderByDescending(x => x.TripNumber)
@@ -872,7 +832,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     }
                                     break;
                                 case AppConstants.LastTripPeriodAttribute:
-                                    tripStatus = TripStatus.Closed;
                                     periodicalTripDetail = new List<PlayerTripDetail>();
                                     if (distinctTrips.IsNullOrEmpty())
                                     {
@@ -895,21 +854,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     }
                                     break;
                                 default:
-                                    tripStatus = TripStatus.Closed;
                                     periodicalTripDetail = new List<PlayerTripDetail>();
-                                    if (closedTrips.IsNullOrEmpty())
-                                    {
-                                        break;
-                                    }
-                                    else
-                                    {
-                                        periodicalTripDetail = closedTrips
+                                        periodicalTripDetail = PlayerTripSummary
                                             .Where(x => (x.TripStartDTO.ToUniversalTime().Date >= fromDate.Date && x.TripStartDTO.ToUniversalTime().Date <= toDate.Date)
                                             || (x.TripEndDTO.ToUniversalTime().Date >= fromDate.Date && x.TripEndDTO.ToUniversalTime().Date <= toDate.Date))
                                             .OrderByDescending(x => x.TripNumber)
                                             .ToList();
                                         distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).ToList();
-                                    }
                                     break;
                             }
 
@@ -920,7 +871,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 foreach (var dataPoint in tripDataPoints)
                                 {
                                     SetTotalValue(columnHeader, periodicalTripDetail, dataPoint,
-                                         ratingTypeGrouped, playerTripsDT, tripStatus);
+                                         ratingTypeGrouped, playerTripsDT);
                                 }
 
                                 (string propCode, string propName) = GetProperty(periodicalTripDetail);
@@ -929,27 +880,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
 
-                                switch (tripPeriodDetail.TripPeriodAttributeDisplayName)
-                                {
-                                    case AppConstants.LastTripPeriodAttribute:
-                                        dateRow[0][columnHeader] = $"{GetFormatedDateTime(distinctTrips.Min(trip => trip.TripStartDTO))} " +
-                                            $"- {GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO))}";
-                                        break;
-                                        case AppConstants.CURRENT_TRIP:
-                                        dateRow[0][columnHeader] = $"{GetFormatedDateTime(distinctCurrentTrips.Min(trip => trip.TripStartDTO))}" +
-                                            $" - {GetFormatedDateTime(distinctCurrentTrips.Max(trip => trip.TripEndDTO))}";
-                                        break;
-                                    default:
-                                        DateTime maxTripEndDate = Convert.ToDateTime(GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO))).Date;
-
-                                        if (!toDate.Date.Equals(maxTripEndDate))
-                                        {
-                                            toDate = toDate.AddDays(-1);
-                                        }
-                                        dateRow[0][columnHeader] = $"{GetFormatedPropertyDateTime(fromDate)}" +
-                                            $" - {GetFormatedPropertyDateTime(toDate)}";
-                                        break;
-                                }
+                                dateRow[0][columnHeader] =
+                                    tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute ?
+                                    $"{GetFormatedDateTime(distinctTrips.Min(trip => trip.TripStartDTO))} - {GetFormatedDateTime(distinctTrips.Max(trip => trip.TripEndDTO))}"
+                                    : tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
+                                    $"{GetFormatedDateTime(distinctCurrentTrips.Min(trip => trip.TripStartDTO))} - {GetFormatedDateTime(distinctCurrentTrips.Max(trip => trip.TripEndDTO))}"
+                                    : $"{GetFormatedPropertyDateTime(fromDate)} - {GetFormatedPropertyDateTime(toDate)}";
 
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTrips}'");
                                 NumberofTripRow[0][columnHeader] = tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ?
@@ -1100,7 +1036,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void SetTotalValue(string columnHeader, List<PlayerTripDetail> playerTripSummaryView,
             TripDataPoints dataPoint, List<IGrouping<string, PlayerTripDetail>> ratingWisePlayerDetails,
-            DataTable playerTripDT, TripStatus tripStatus)
+            DataTable playerTripDT)
         {
             string dataPointName = dataPoint.TripDataPointName.Trim();
             bool ratingFound = false;
@@ -1497,11 +1433,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     foundRow[0][columnHeader] = totalAmounts;
                     break;
 
-                case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    foundRow[0][columnHeader] = playerTripSummaryView.Where(x => x.TripStatusID.Equals((int)tripStatus)
-                    && x.NumberOfDays != null).DistinctBy(x => x.TripNumber).Sum(x => x.NumberOfDays);
-                    break;
-
                 case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.UniversalPromoAdjusted);
                     break;
@@ -1774,10 +1705,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             string datapointDisplayName;
             switch (dataPointName)
             {
-                case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    datapointDisplayName = $"{AppConstants.TRIP} {dataPointsDispName}";
-                    break;
-
                 case TripDataPointsConstants.ACTUAL_WIN_LOSS:
                 case TripDataPointsConstants.SPEND:
                 case TripDataPointsConstants.ADS:
