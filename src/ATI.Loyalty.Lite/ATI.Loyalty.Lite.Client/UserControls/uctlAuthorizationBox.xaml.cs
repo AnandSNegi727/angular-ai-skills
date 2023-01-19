@@ -254,7 +254,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         App.CompIssueInfo.SupervisorComments = App.Comment;
                         App.CompIssueInfo.UserId = sessionUserId;
                         //success = IssueComp(App.IsComp, UserIDTextBox.Text, string.Join(",", adGroups), App.CompValue, App.CompAvailable);
-                        success = IssueComp(App.CompValue, App.CompAvailable);
+                        success = IssueComp(App.CompValue, App.CompAvailable, App.IsChargelessComp);
                     }
                     else
                     {
@@ -607,7 +607,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// </summary>
         /// <param name="compValue">The comp value.</param>
         /// <param name="compAvailable">The comp available.</param>
-        private bool IssueComp(decimal compValue, decimal compAvailable)
+        private bool IssueComp(decimal compValue, decimal compAvailable, bool isChargelessComp)
         {
             bool success = false;
             try
@@ -634,7 +634,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     lblErrors.Text = GUEST_LIMIT_OVERRIDE;
                 }
-                else if (compAvailable - compValue >= (negativeLimit * -1) && negativeLimit == 0 && App.NegativeLimitExhausted)
+                else if (!isChargelessComp && compAvailable - compValue >= (negativeLimit * -1) && negativeLimit == 0 && App.NegativeLimitExhausted)
                 {
                     lblErrors.Text = NEGATIVE_LIMIT_OVERRIDE;
                 }
@@ -650,7 +650,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     lblErrors.Text = GUEST_LIMIT_REACHED;
                 }
-                else if (compAvailable - compValue < (negativeLimit * -1))
+                else if (!isChargelessComp && compAvailable - compValue < (negativeLimit * -1))
                 {
                     lblErrors.Text = NEGATIVE_LIMIT_REACHED;
                 }
