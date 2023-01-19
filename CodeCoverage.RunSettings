@@ -7,10 +7,10 @@
 					<CodeCoverage>
 						<ModulePaths>
 							<Exclude>								
-								<ModulePath>.*ATI.Loyalty.WebApp.Rewards.DAL\.dll$</ModulePath>																
-								<ModulePath>.*ATI.Loyalty.WebApp.Rewards.Data\.dll$</ModulePath>																
-								<ModulePath>.*serilog.plumbing\.dll$</ModulePath>																
-								<ModulePath>.*ATI.Loyalty.WebApp\.dll$</ModulePath>																
+								<ModulePath>.*ATI\.Loyalty\.WebApp\.Rewards\.DAL\.dll$</ModulePath>																
+								<ModulePath>.*ATI\.Loyalty\.WebApp\.Rewards\.Data\.dll$</ModulePath>																
+								<ModulePath>.*serilog\.plumbing\.dll$</ModulePath>																
+								<ModulePath>.*ATI\.Loyalty\.WebApp\.dll$</ModulePath>																
 							</Exclude>
 						</ModulePaths>
 						<Attributes>
@@ -35,12 +35,6 @@
 						<CollectFromChildProcesses>True</CollectFromChildProcesses>
 						<!-- When set to True, restarts the IIS process and collects coverage information from it. -->
 						<CollectAspDotNet>False</CollectAspDotNet>
-						<!-- When set to True, static native instrumentation will be enabled. -->
-						<EnableStaticNativeInstrumentation>True</EnableStaticNativeInstrumentation>
-						<!-- When set to True, dynamic native instrumentation will be enabled. -->
-						<EnableDynamicNativeInstrumentation>True</EnableDynamicNativeInstrumentation>
-						<!-- When set to True, instrumented binaries on disk are removed and original files are restored. -->
-						<EnableStaticNativeInstrumentationRestore>True</EnableStaticNativeInstrumentationRestore>
 					</CodeCoverage>
 				</Configuration>
 			</DataCollector>
