@@ -1427,7 +1427,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
                 // getting  remaining bucket balance
-                remainingBalance = (availableBucketBalance - (isChargeLessComp ? selectedCompItem.InternalValue * compCount : totalCompValue));
+                remainingBalance = availableBucketBalance - totalCompValue;
                 List<long> adGroupIds = clientManager.GetAdgroupIds();
 
                 // getting ADGroup Comp Limit Details
