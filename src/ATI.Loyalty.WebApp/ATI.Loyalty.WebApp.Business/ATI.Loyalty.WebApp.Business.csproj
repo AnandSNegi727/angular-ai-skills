@@ -890,6 +890,14 @@
   </Target>
   -->
   <ItemGroup>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
+      <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
+      <Project>{ec895cd9-2efd-49a2-9a3a-33da57870d8a}</Project>
+      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
       <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
