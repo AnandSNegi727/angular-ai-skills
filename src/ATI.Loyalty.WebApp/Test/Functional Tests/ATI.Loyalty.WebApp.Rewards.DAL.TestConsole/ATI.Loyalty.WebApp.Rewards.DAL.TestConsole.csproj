@@ -54,10 +54,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
-      <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
-      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49C7-82C3-AB6B9915C8DE}</Project>
       <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
