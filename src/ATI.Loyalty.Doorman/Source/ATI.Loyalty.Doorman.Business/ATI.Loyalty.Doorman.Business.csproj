@@ -313,9 +313,6 @@
     <None Include="app.config" />
     <None Include="packages.config" />
     <None Include="Service References\ActivityService\ActivityService.wsdl" />
-    <None Include="Service References\ActivityService\HA.HALo.Lounge.Business.ActivityService.ActivityLookupResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ActivityService\item.wsdl" />
     <None Include="Service References\ActivityService\item.xsd">
       <SubType>Designer</SubType>
@@ -333,12 +330,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlayerCompService\ConsolePlayerCompService.wsdl" />
-    <None Include="Service References\PlayerCompService\HA.HALo.Lounge.Business.PlayerCompService.c_playerCompAction.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlayerCompService\HA.HALo.Lounge.Business.PlayerCompService.playerCompList.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PlayerCompService\item.wsdl" />
     <None Include="Service References\PlayerCompService\item.xsd">
       <SubType>Designer</SubType>
