@@ -10,7 +10,7 @@ namespace ATI.Loyalty.Doorman.Common.Constants
         /// <summary>
         /// The Doorman service URI configuration name
         /// </summary>
-        public const string DoormanServiceURIConfigName = "LoungeServiceURI";
+        public const string DoormanServiceURIConfigName = "DoormanServiceURI";
 
         /// <summary>
         /// The player activity service URL configuration name
@@ -55,12 +55,12 @@ namespace ATI.Loyalty.Doorman.Common.Constants
         /// <summary>
         /// The Doorman employee identifier
         /// </summary>
-        public const string DoormanEmployeeID = "LoungeEmployeeID";
+        public const string DoormanEmployeeID = "DoormanEmployeeID";
 
         /// <summary>
         /// The Doorman default purpose identifier
         /// </summary>
-        public const string DoormanDefaultPurposeID = "LoungeDefaultPurposeID";
+        public const string DoormanDefaultPurposeID = "DoormanDefaultPurposeID";
 
         /// <summary>
         /// The s2 s money151

@@ -60,12 +60,12 @@ namespace ATI.Loyalty.Doorman.Common.Data
         /// <summary>
         /// The dont allow excluded
         /// </summary>
-        public const String DontAllowExcluded = "Lounge_DontAllowExcluded";
+        public const String DontAllowExcluded = "Doorman_DontAllowExcluded";
 
         /// <summary>
         /// The dont allow suspended
         /// </summary>
-        public const String DontAllowSuspended = "Lounge_DontAllowSuspended";
+        public const String DontAllowSuspended = "Doorman_DontAllowSuspended";
 
         /// <summary>
         /// The host mode Loyalty core

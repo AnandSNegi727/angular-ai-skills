@@ -207,7 +207,7 @@ namespace ATI.Loyalty.Doorman.Data
         /// <returns></returns>
         public string GetConfigDetailValue(string configDetailCode)
         {
-            UC_X_ConfigDetail configDetail = db.USP_UC_X_ConfigDetail_GetByConfigDetailCode("LOUNGE_CONFIG", configDetailCode);
+            UC_X_ConfigDetail configDetail = db.USP_UC_X_ConfigDetail_GetByConfigDetailCode("DOORMAN_CONFIG", configDetailCode);
             if (configDetail != null)
             {
                 return configDetail.ConfigValue3;
@@ -275,7 +275,7 @@ namespace ATI.Loyalty.Doorman.Data
         {
             if (!_doormanConfigId.HasValue)
             {
-                var objConfig = db.USP_UC_X_Config_Get(null, "LOUNGE_CONFIG");
+                var objConfig = db.USP_UC_X_Config_Get(null, "DOORMAN_CONFIG");
                 if (objConfig != null)
                 {
                     _doormanConfigId = objConfig.ConfigID;

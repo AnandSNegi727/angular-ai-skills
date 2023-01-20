@@ -29,15 +29,15 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <summary>
         /// The Doorman login permission
         /// </summary>
-        static String Doorman_LOGINPERMISSION = "LOUNGELOGIN";
+        static String Doorman_LOGINPERMISSION = "DOORMANLOGIN";
         /// <summary>
         /// The Doorman entry override
         /// </summary>
-        static String Doorman_ENTRY_OVERRIDE = "LOUNGE_ENTRY_OVERRIDE";
+        static String Doorman_ENTRY_OVERRIDE = "DOORMAN_ENTRY_OVERRIDE";
         /// <summary>
         /// The Doorman void non play trip
         /// </summary>
-        static String Doorman_VOIDNONPLAYTRIP = "LOUNGE_VOIDNONPLAYTRIP";
+        static String Doorman_VOIDNONPLAYTRIP = "DOORMAN_VOIDNONPLAYTRIP";
 
         /// <summary>
         /// The user login attempt

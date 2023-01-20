@@ -656,7 +656,7 @@ namespace ATI.Loyalty.WebApp.Business
                                 objInfo.ReportServer = Convert.ToString(ReportServer);
                                 objInfo.ReportServerId = DataParser.GetSafeLong(dataReader, "ConfigID", 0);
                             }
-                            if (strConfigCode.ToUpper() == "LOUNGE_CONFIG")
+                            if (strConfigCode.ToUpper() == "DOORMAN_CONFIG")
                             {
                                 objInfo.LOUNGE_CONFIG_ID = DataParser.GetSafeLong(dataReader, "ConfigID", 0);
                             }
