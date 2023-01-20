@@ -1402,7 +1402,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         var tripDetails = playerTripSummaryView.Where(x => x.TripNumber.Equals(tripNumber)).ToList();
                         foreach (var item in filteredRatingsToDisp)
                         {
-                            var ratingData = tripDetails.Where(td => td.RatingTypeName != null && td.RatingTypeName.Equals(item.RatingTypeName, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+                            var ratingData = tripDetails.Where(td => td.RatingTypeName != null && td.RatingTypeName.Equals(item.RatingTypeName, StringComparison.InvariantCultureIgnoreCase)
+                            && td.AverageBet > 0).FirstOrDefault();
                             if (ratingData != null)
                             {
                                 if (ratingData.RatingTypeName.Equals(RatingTypesEnum.Tables.ToString(), StringComparison.InvariantCultureIgnoreCase))
