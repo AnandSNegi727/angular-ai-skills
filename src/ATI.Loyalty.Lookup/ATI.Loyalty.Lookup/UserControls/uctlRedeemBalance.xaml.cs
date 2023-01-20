@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using ATI.Loyalty.Lookup.Properties;
-using BalanceLookupWidget.svcOpen;
+using Lookup.svcOpen;
 using Lookup.Common;
 using Lookup.DAL;
 using Lookup.Entity;

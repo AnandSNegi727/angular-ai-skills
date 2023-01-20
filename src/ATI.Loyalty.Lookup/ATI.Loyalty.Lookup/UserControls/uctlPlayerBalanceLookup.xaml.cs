@@ -20,7 +20,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using commonBusinessObject = ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Lookup.Properties;
-using BalanceLookupWidget.svcOpen;
+using Lookup.svcOpen;
 
 namespace Lookup.UserConrols
 {
