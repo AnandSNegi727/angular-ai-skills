@@ -50,6 +50,7 @@ namespace ATI.Loyalty.Doorman.Client
             this.Loaded += new RoutedEventHandler(DoormanAccessPanel_Loaded);
             _handleCardSwipe = new DoormanAccessPanel.HandleCardSwipeDelegate(HandleCardSwipe);
             AddHandler(Keyboard.KeyDownEvent, (KeyEventHandler)HandleKeyDownEvent);
+
             ChannelFactory<ICardService> factory = new ChannelFactory<ICardService>(CARDREADERSERVICE_CONFIGURATION_NAME);
             _cardServiceClient = factory.CreateChannel();
         }
