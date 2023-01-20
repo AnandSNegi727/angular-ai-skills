@@ -84,21 +84,27 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public bool Process()
         {
             bool success, resultMergeStopCode, resultMergePlayerInfo, resultMergePlayerEBBuckets, resultMergeTierPoints, resultMergePlayerHosts,
-                resultMergeEventBlock, resultMergeTransportationManagement, resultMergeStatus, survivorResultRebuildTrips = false, victimResultRebuildTrips = false;
+                resultMergeEventBlock, resultMergeTransportationManagement, resultMergeStatus, survivorResultRebuildTrips = false, victimResultRebuildTrips = false,
+                resultMergeRunningBalancesProperty=false, resultMergeRunningBalancesAwardsOffers = false;
 
             var propertyId = (ApplicationVariables.UserDefaultProperty > 0) ? ApplicationVariables.UserDefaultProperty : _data.PropertyId;
 
             try
             {
+                string survivorUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId);
+                string victimUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId);
+
                 resultMergeStopCode = _unimergeServiceDAL.MergeStopCode(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 resultMergePlayerInfo = _unimergeServiceDAL.MergePlayerInfo(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 resultMergePlayerEBBuckets = _unimergeServiceDAL.MergePlayerEBBuckets(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
+                resultMergeRunningBalancesProperty = _unimergeServiceDAL.ReprocessPlayerRunningBalances(_data.MergeActionId, survivorUniversalid, victimUniversalid, _data.MergeDetailID);
+                resultMergeRunningBalancesAwardsOffers = _unimergeServiceDAL.ReprocessPlayerRunningBalancesAwardOffers(_data.MergeActionId, survivorUniversalid, victimUniversalid, _data.MergeDetailID);
                 resultMergeTierPoints = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0);
                 resultMergePlayerHosts = _unimergeServiceDAL.MergePlayerHosts(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 resultMergeEventBlock = _unimergeServiceDAL.MergeEventBlock(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0);
                 resultMergeTransportationManagement = _unimergeServiceDAL.MergeTransportationManagement(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0);
                 resultMergeStatus = _unimergeServiceDAL.MergeStatus(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, _data.MergeDetailID)
-                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_M, _data.SurvivorPlayerId);
+                    && _playerMergeS2SMessage151.SendMergeToServiceBus(survivorUniversalid, victimUniversalid, propertyId, TXT_M, _data.SurvivorPlayerId);
 
                 bool resultMergePlay = _unimergeServiceDAL.MergePlay(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 if (resultMergePlay)
@@ -107,8 +113,10 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     victimResultRebuildTrips = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, GlobalConstants.UniMerge);
                 }
 
-                success = resultMergeStopCode && resultMergePlayerInfo && resultMergePlayerEBBuckets && resultMergeTierPoints && resultMergePlayerHosts &&
-                resultMergeEventBlock && resultMergeTransportationManagement && resultMergeStatus && survivorResultRebuildTrips && victimResultRebuildTrips && resultMergePlay;
+                success = resultMergeStopCode && resultMergePlayerInfo && resultMergePlayerEBBuckets && resultMergeTierPoints 
+                    && resultMergePlayerHosts && resultMergeEventBlock && resultMergeTransportationManagement && resultMergeStatus 
+                    && survivorResultRebuildTrips && victimResultRebuildTrips && resultMergePlay && resultMergeRunningBalancesProperty
+                    && resultMergeRunningBalancesAwardsOffers;
 
                 string sendStopCode = _unimergeServiceDAL.GetConfigDetailsByConfigCode(STOP_CODE_FOR_UNIMERGE);
                 bool stopCodeSent = false;
