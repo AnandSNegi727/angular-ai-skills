@@ -583,19 +583,17 @@
 		<row><td>IntergrationGatewayConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##NEW_STRING34##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##NEW_STRING33##</td><td/><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit1</td><td>Edit</td><td>142</td><td>56</td><td>211</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_SCHEME</td><td/><td>Edit2</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit2</td><td>Edit</td><td>142</td><td>81</td><td>211</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_HOST</td><td/><td>Edit3</td><td>##NEW_STRING44##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit3</td><td>Edit</td><td>142</td><td>106</td><td>211</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_PORT</td><td/><td>Edit4</td><td>##NEW_STRING45##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit4</td><td>Edit</td><td>142</td><td>131</td><td>211</td><td>16</td><td>7</td><td>OFFER_POS_TERMINAL_ID</td><td/><td>Edit5</td><td>##NEW_STRING46##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit5</td><td>Edit</td><td>205</td><td>161</td><td>147</td><td>16</td><td>7</td><td>INTEGRATION_GATEWAY_SESSION_CLIENT</td><td/><td>Edit6</td><td>##NEW_STRING48##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit6</td><td>Edit</td><td>205</td><td>181</td><td>147</td><td>16</td><td>2097159</td><td>INTEGRATION_GATEWAY_SESSION_PASSWORD</td><td/><td>Back</td><td>##NEW_STRING49##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit2</td><td>Edit</td><td>142</td><td>56</td><td>211</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_HOST</td><td/><td>Edit3</td><td>##NEW_STRING44##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit3</td><td>Edit</td><td>142</td><td>81</td><td>211</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_PORT</td><td/><td>Edit4</td><td>##NEW_STRING45##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit4</td><td>Edit</td><td>142</td><td>106</td><td>211</td><td>16</td><td>7</td><td>OFFER_POS_TERMINAL_ID</td><td/><td>Edit5</td><td>##NEW_STRING46##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit5</td><td>Edit</td><td>205</td><td>131</td><td>147</td><td>16</td><td>7</td><td>INTEGRATION_GATEWAY_SESSION_CLIENT</td><td/><td>Edit6</td><td>##NEW_STRING48##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit6</td><td>Edit</td><td>205</td><td>161</td><td>147</td><td>16</td><td>2097159</td><td>INTEGRATION_GATEWAY_SESSION_PASSWORD</td><td/><td>Back</td><td>##NEW_STRING49##</td><td/><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text1</td><td>Text</td><td>24</td><td>56</td><td>114</td><td>15</td><td>65539</td><td>NewProperty30</td><td>##NEW_STRING35##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text2</td><td>Text</td><td>24</td><td>83</td><td>108</td><td>16</td><td>65539</td><td>NewProperty31</td><td>##NEW_STRING36##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text3</td><td>Text</td><td>24</td><td>106</td><td>101</td><td>16</td><td>65539</td><td>NewProperty32</td><td>##NEW_STRING37##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text4</td><td>Text</td><td>24</td><td>131</td><td>101</td><td>16</td><td>65539</td><td>NewProperty33</td><td>##NEW_STRING38##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text5</td><td>Text</td><td>24</td><td>161</td><td>151</td><td>16</td><td>65539</td><td>NewProperty34</td><td>##NEW_STRING39##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text6</td><td>Text</td><td>24</td><td>181</td><td>171</td><td>16</td><td>65539</td><td>NewProperty37</td><td>##NEW_STRING42##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text2</td><td>Text</td><td>24</td><td>56</td><td>108</td><td>16</td><td>65539</td><td>NewProperty31</td><td>##NEW_STRING36##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text3</td><td>Text</td><td>24</td><td>83</td><td>101</td><td>16</td><td>65539</td><td>NewProperty32</td><td>##NEW_STRING37##</td><td>Edit2</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text4</td><td>Text</td><td>24</td><td>106</td><td>101</td><td>16</td><td>65539</td><td>NewProperty33</td><td>##NEW_STRING38##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text5</td><td>Text</td><td>24</td><td>131</td><td>151</td><td>16</td><td>65539</td><td>NewProperty34</td><td>##NEW_STRING39##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text6</td><td>Text</td><td>24</td><td>161</td><td>171</td><td>16</td><td>65539</td><td>NewProperty37</td><td>##NEW_STRING42##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
 		<row><td>LicenseAgreement</td><td>Agree</td><td>RadioButtonGroup</td><td>8</td><td>190</td><td>291</td><td>40</td><td>3</td><td>AgreeToLicense</td><td/><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>LicenseAgreement</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>LicenseAgreement</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary1</td></row>
@@ -692,6 +690,17 @@
 		<row><td>ReadyToRemove</td><td>DlgText2</td><td>Text</td><td>21</td><td>102</td><td>330</td><td>24</td><td>3</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS__IsVerifyRemoveAllDlg_RemoveProgram##</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>8388611</td><td/><td>##IDS__IsVerifyRemoveAllDlg_Remove##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>RadioButtonGroup1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td>NewBinary1</td></row>
+		<row><td>SelectTransport</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>RadioButtonGroup1</td><td>RadioButtonGroup</td><td>30</td><td>113</td><td>302</td><td>109</td><td>16777219</td><td>TRANSPORT</td><td/><td>Next</td><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text1</td><td>Text</td><td>38</td><td>63</td><td>292</td><td>25</td><td>65539</td><td>NewProperty39</td><td>##NEW_STRING50##</td><td/><td/><td/><td/><td/><td/></row>
+		<row><td>SelectTransport</td><td>Text2</td><td>Text</td><td>29</td><td>13</td><td>292</td><td>25</td><td>65539</td><td>NewProperty40</td><td>##NEW_STRING53##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_BACK##</td><td>Finish</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>1</td><td/><td>##IDS_CANCEL##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>SetupCompleteError</td><td>CheckShowMsiLog</td><td>CheckBox</td><td>151</td><td>172</td><td>10</td><td>9</td><td>2</td><td>ISSHOWMSILOG</td><td/><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
@@ -939,7 +948,7 @@
 		<row><td>CustomerInformation</td><td>Back</td><td>NewDialog</td><td>InstallWelcome</td><td>1</td><td>1</td></row>
 		<row><td>CustomerInformation</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
 		<row><td>CustomerInformation</td><td>Next</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
-		<row><td>DatabaseDetail</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>DatabaseDetail</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>DatabaseDetail</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DatabaseDetail</td><td>Next</td><td>DoAction</td><td>GetEncryptionKeyFromDB</td><td>1</td><td>1</td></row>
 		<row><td>DatabaseDetail</td><td>Next</td><td>DoAction</td><td>RunRequiredDBFieldValidation</td><td>PROCEED_AHEAD = "1"</td><td>2</td></row>
@@ -954,7 +963,7 @@
 		<row><td>DestinationFolder</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>SpawnDialog</td><td>InstallChangeFolder</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>DatabaseDetail</td><td>1</td><td>1</td></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -1038,6 +1047,10 @@
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType1]</td><td>Uninstalling</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType2]</td><td>uninstalled</td><td>1</td><td>0</td></row>
 		<row><td>ReadyToRemove</td><td>RemoveNow</td><td>[ProgressType3]</td><td>uninstalls</td><td>1</td><td>0</td></row>
+		<row><td>SelectTransport</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>DoAction</td><td>SetTransport</td><td>1</td><td>1</td></row>
+		<row><td>SelectTransport</td><td>Next</td><td>NewDialog</td><td>DatabaseDetail</td><td>1 </td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>SetupCompleteError</td><td>Back</td><td>[Suspend]</td><td>{}</td><td>1</td><td>1</td></row>
 		<row><td>SetupCompleteError</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
@@ -1061,6 +1074,7 @@
 		<row><td>SetupInterrupted</td><td>Finish</td><td>DoAction</td><td>ShowMsiLog</td><td>MsiLogFileLocation And (ISSHOWMSILOG="1")</td><td>3</td></row>
 		<row><td>SetupInterrupted</td><td>Finish</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
 		<row><td>SetupProgress</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
+		<row><td>SetupProgress</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
 		<row><td>SetupResume</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
 		<row><td>SetupResume</td><td>Next</td><td>DoAction</td><td>ReadConfigValues</td><td>1 </td><td>4</td></row>
 		<row><td>SetupResume</td><td>Next</td><td>EndDialog</td><td>Return</td><td>OutOfNoRbDiskSpace &lt;&gt; 1</td><td>1</td></row>
@@ -1184,6 +1198,18 @@ Set objFSO = nothing
 		<row><td>RunRequiredIGFieldValidation</td><td>1</td><td>ISSetup.dll</td><td>f2</td><td>0</td><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
+		<row><td>SetTransport</td><td>38</td><td/><td>Err.clear
+On error resume next
+
+if Session.Property("TRANSPORT") = 1 then 
+   Session.Property("EDIT_OPENGATEWAY_SCHEME") = "http"
+   Session.Property("SECURITYMODE")= "None"
+else
+    Session.Property("EDIT_OPENGATEWAY_SCHEME") = "https"
+	Session.Property("SECURITYMODE")= "Transport"
+end if
+
+	 </td><td>0</td><td>SetTransport</td></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
 		<row><td>setAllUsersProfile2K</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%ALLUSERSPROFILE]</td><td/><td/></row>
 		<row><td>setUserProfileNT</td><td>51</td><td>USERPROFILE</td><td>[%USERPROFILE]</td><td/><td/></row>
@@ -1228,6 +1254,7 @@ Set objFSO = nothing
 		<row><td>PatchWelcome</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS__IsPatchDlg_PatchWizard##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Patch Panel</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToInstall</td><td>50</td><td>50</td><td>374</td><td>266</td><td>35</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>InstallNow</td><td>InstallNow</td><td>Cancel</td><td>Ready to Install</td><td/><td>0</td><td/></row>
 		<row><td>ReadyToRemove</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>RemoveNow</td><td>RemoveNow</td><td>Cancel</td><td>Verify Remove</td><td/><td>0</td><td/></row>
+		<row><td>SelectTransport</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##ID_STRING3731##</td><td>Next</td><td>Next</td><td>Cancel</td><td>Interior</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteError</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>Finish</td><td>Finish</td><td>Finish</td><td>Fatal Error</td><td/><td>0</td><td/></row>
 		<row><td>SetupCompleteSuccess</td><td>50</td><td>50</td><td>374</td><td>266</td><td>3</td><td>##IDS_PRODUCTNAME_INSTALLSHIELD##</td><td>OK</td><td>OK</td><td>OK</td><td>Exit</td><td/><td>0</td><td/></row>
 		<row><td>SetupError</td><td>50</td><td>50</td><td>270</td><td>110</td><td>65543</td><td>##IDS__IsErrorDlg_InstallerInfo##</td><td>ErrorText</td><td>O</td><td>C</td><td>Error</td><td/><td>0</td><td/></row>
@@ -2782,6 +2809,7 @@ Set objFSO = nothing
 		<row><td>LoyaltyDBServerChange</td><td>LookupConfiguration</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>3</td><td>1</td></row>
 		<row><td>LoyaltyDBUserChange</td><td>LookupConfiguration</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>3</td><td>6</td></row>
 		<row><td>OfferPOSTerminalIdChange</td><td>LookupConfiguration</td><td>**OFFER_POS_TERMINAL_ID**</td><td>[OFFER_POS_TERMINAL_ID]</td><td>3</td><td>2</td></row>
+		<row><td>SECURITYMODE</td><td>LookupConfiguration</td><td>**SECURITY_MODE**</td><td>[SECURITYMODE]</td><td>1</td><td>13</td></row>
 		<row><td>WinOasisDBNameChange</td><td>LookupConfiguration</td><td>**WinOasisDBName**</td><td>[EDIT_ATIDB_NAME]</td><td>3</td><td>9</td></row>
 		<row><td>WinOasisDBPasswordChange</td><td>LookupConfiguration</td><td>**WinOasisDBPassword**</td><td>[EDIT_ATIDB_PASSWORD]</td><td>3</td><td>11</td></row>
 		<row><td>WinOasisDBServerChange</td><td>LookupConfiguration</td><td>**WinOasisDBSERVER**</td><td>[EDIT_ATIDB_SERVER]</td><td>3</td><td>8</td></row>
@@ -6986,6 +7014,7 @@ Set objFSO = nothing
 		<row><td>ID_STRING3729</td><td>1033</td><td>Oasis Loyalty Lookup</td><td>0</td><td/><td>866739624</td></row>
 		<row><td>ID_STRING373</td><td>1033</td><td>maxSizeRollBackups[@value="1"]</td><td>0</td><td/><td>1118166254</td></row>
 		<row><td>ID_STRING3730</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>866748200</td></row>
+		<row><td>ID_STRING3731</td><td>1033</td><td>[ProductName] - InstallShield Wizard</td><td>0</td><td/><td>-1733594414</td></row>
 		<row><td>ID_STRING374</td><td>1033</td><td>value</td><td>0</td><td/><td>1118166254</td></row>
 		<row><td>ID_STRING375</td><td>1033</td><td>2MB</td><td>0</td><td/><td>1118166254</td></row>
 		<row><td>ID_STRING376</td><td>1033</td><td>maximumFileSize[@value="2MB"]</td><td>0</td><td/><td>1118166254</td></row>
@@ -7726,6 +7755,10 @@ Set objFSO = nothing
 		<row><td>NEW_STRING48</td><td>1033</td><td>Integration Gateway Session Client|</td><td>0</td><td/><td>866738698</td></row>
 		<row><td>NEW_STRING49</td><td>1033</td><td>Integration Gateway Session Authorization Key|</td><td>0</td><td/><td>866746890</td></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
+		<row><td>NEW_STRING50</td><td>1033</td><td>Please select Http or Https option</td><td>0</td><td/><td>-1733573934</td></row>
+		<row><td>NEW_STRING51</td><td>1033</td><td>Http</td><td>0</td><td/><td>-1733572141</td></row>
+		<row><td>NEW_STRING52</td><td>1033</td><td>Https</td><td>0</td><td/><td>-1733598733</td></row>
+		<row><td>NEW_STRING53</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>-1733598701</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING8</td><td>1033</td><td>ATI DB Server</td><td>0</td><td/><td>1940200144</td></row>
@@ -10107,7 +10140,9 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty36</td><td>0</td><td/></row>
 		<row><td>NewProperty37</td><td>0</td><td/></row>
 		<row><td>NewProperty38</td><td>0</td><td/></row>
+		<row><td>NewProperty39</td><td>0</td><td/></row>
 		<row><td>NewProperty4</td><td>0</td><td/></row>
+		<row><td>NewProperty40</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
 		<row><td>NewProperty6</td><td>0</td><td/></row>
 		<row><td>NewProperty7</td><td>0</td><td/></row>
@@ -10152,9 +10187,11 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RebootYesNo</td><td>Yes</td><td/></row>
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
+		<row><td>SECURITYMODE</td><td>None</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;EDIT_ATIDB_SERVER;EDIT_ATIDB_NAME;EDIT_ATIDB_USER;EDIT_ATIDB_PASSWORD;EDIT_OPENGATEWAY_SCHEME;EDIT_OPENGATEWAY_HOST;EDIT_OPENGATEWAY_PORT;OFFER_POS_TERMINAL_ID;INTEGRATION_GATEWAY_SESSION_CLIENT;INTEGRATION_GATEWAY_SESSION_PASSWORD</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;EDIT_ATIDB_SERVER;EDIT_ATIDB_NAME;EDIT_ATIDB_USER;EDIT_ATIDB_PASSWORD;EDIT_OPENGATEWAY_HOST;EDIT_OPENGATEWAY_PORT;OFFER_POS_TERMINAL_ID;INTEGRATION_GATEWAY_SESSION_CLIENT;INTEGRATION_GATEWAY_SESSION_PASSWORD;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
+		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{175B21BC-18A2-4AD9-B99B-011B64D71DA5}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>
 		<row><td>_IsSetupTypeMin</td><td>Typical</td><td/></row>
@@ -10185,6 +10222,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ApplicationUsers</td><td>2</td><td>OnlyCurrentUser</td><td>1</td><td>23</td><td>290</td><td>14</td><td>##IDS__IsRegisterUserDlg_OnlyMe##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>1</td><td>CloseRestart</td><td>6</td><td>9</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_CloseRestart##</td><td/><td/></row>
 		<row><td>RestartManagerOption</td><td>2</td><td>Reboot</td><td>6</td><td>21</td><td>331</td><td>14</td><td>##IDS__IsMsiRMFilesInUse_RebootAfter##</td><td/><td/></row>
+		<row><td>TRANSPORT</td><td>1</td><td>1</td><td>36</td><td>25</td><td>64</td><td>11</td><td>##NEW_STRING51##</td><td/><td>0</td></row>
+		<row><td>TRANSPORT</td><td>2</td><td>2</td><td>36</td><td>65</td><td>76</td><td>16</td><td>##NEW_STRING52##</td><td/><td>0</td></row>
 		<row><td>_IsMaintenance</td><td>1</td><td>Change</td><td>0</td><td>0</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Modify##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>2</td><td>Reinstall</td><td>0</td><td>60</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Repair##</td><td/><td/></row>
 		<row><td>_IsMaintenance</td><td>3</td><td>Remove</td><td>0</td><td>120</td><td>290</td><td>14</td><td>##IDS__IsMaintenanceDlg_Remove##</td><td/><td/></row>

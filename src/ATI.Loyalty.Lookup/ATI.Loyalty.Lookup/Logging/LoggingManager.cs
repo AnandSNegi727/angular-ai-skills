@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using Shared = ATI.Loyalty.Common.Shared;
 
 
-namespace BalanceLookupWidget.Logging
+namespace Lookup.Logging
 {
     /// <summary>
     /// Flat file exception and information logger

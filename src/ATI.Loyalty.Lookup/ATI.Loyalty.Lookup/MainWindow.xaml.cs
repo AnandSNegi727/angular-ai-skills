@@ -11,10 +11,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using BalanceLookupWidget.DAL;
-using BalanceLookupWidget.Common;
+using Lookup.DAL;
+using Lookup.Common;
 
-namespace BalanceLookupWidget
+namespace Lookup
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

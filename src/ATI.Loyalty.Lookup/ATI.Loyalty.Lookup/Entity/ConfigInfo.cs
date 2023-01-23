@@ -1,4 +1,4 @@
-namespace BalanceLookupWidget.Entity
+namespace Lookup.Entity
 {
     /// <summary>
     /// Application Configuration

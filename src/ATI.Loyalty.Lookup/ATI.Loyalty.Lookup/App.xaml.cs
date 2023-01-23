@@ -2,12 +2,12 @@ using System;
 using System.Configuration;
 using System.Threading;
 using System.Windows;
-using BalanceLookupWidget.Logging;
+using Lookup.Logging;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace BalanceLookupWidget
+namespace Lookup
 {
     /// <summary>
     /// Interaction logic for App.xaml

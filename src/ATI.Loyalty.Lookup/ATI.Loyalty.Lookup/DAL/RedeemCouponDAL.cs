@@ -1,12 +1,12 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using BalanceLookupWidget.Common;
-using BalanceLookupWidget.Entity;
-using BalanceLookupWidget.Logging;
+using Lookup.Common;
+using Lookup.Entity;
+using Lookup.Logging;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace BalanceLookupWidget.DAL
+namespace Lookup.DAL
 {
     public static class RedeemCouponDAL
     {
@@ -18,7 +18,7 @@ namespace BalanceLookupWidget.DAL
         private static Database InitializeDB()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            return factory.Create(Constants.HaLoCoreDb);
+            return factory.Create(Constants.LoyaltyDb);
         }
 
         /// <summary>

@@ -6,7 +6,7 @@ using System.Net;
 using System.IO;
 using System.Security.Cryptography;
 
-namespace BalanceLookupWidget.Common
+namespace Lookup.Common
 {
     public class EncryptionUtil
     {

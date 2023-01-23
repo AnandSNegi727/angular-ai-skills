@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using BalanceLookupWidget.Entity;
+using Lookup.Entity;
 
-namespace BalanceLookupWidget.DAL
+namespace Lookup.DAL
 {
     public class ATIDAL
     {

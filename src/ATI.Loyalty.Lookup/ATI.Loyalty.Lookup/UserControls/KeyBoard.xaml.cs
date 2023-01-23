@@ -12,7 +12,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace BalanceLookupWidget.UserConrols
+namespace Lookup.UserConrols
 {
     public delegate void OnScreenKeyboardEventHandler(object sender, RoutedEventArgs e);
 
