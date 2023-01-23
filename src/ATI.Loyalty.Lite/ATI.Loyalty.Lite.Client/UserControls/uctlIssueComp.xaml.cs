@@ -1478,7 +1478,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     isValidComp = false;
                 }
                 else if (!isChargeLessComp && RDCompEarning.IsChecked.GetValueOrDefault() && !allowIssueCompNeg
-                    && (remainingBalance <= 0))
+                    && (remainingBalance < 0))
                 {
                     ClientManager.Message = ISSUE_COMP_NEGATIVE_MESSAGE;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1545,7 +1545,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     isValidComp = false;
                 }
                 else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !allowIssueDiscCompNeg
-                    && (remainingBalance <= 0))
+                    && (remainingBalance < 0))
                 {
                     ClientManager.Message = IssueDcompNegativeMessage;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1553,7 +1553,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
                 else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault()
                     && (!isNegativeBucketBalanceAllowed) // || !groupPermission.FNISSUEEARNEDCOMPNEG
-                    && ((remainingBalance <= 0) && totalCompValue != 0) && txtTotalCompValue.IsEnabled)
+                    && ((remainingBalance < 0) && totalCompValue != 0) && txtTotalCompValue.IsEnabled)
                 {
                     ClientManager.Message = IssueDcompNegativeMessage;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
