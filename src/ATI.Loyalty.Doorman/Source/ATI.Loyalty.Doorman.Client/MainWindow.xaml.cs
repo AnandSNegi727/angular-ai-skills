@@ -1,6 +1,10 @@
+using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
+using ATI.Loyalty.Common.Shared;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,18 +25,63 @@ namespace HA.HALo.Lounge.Client
     {
         public MainWindow()
         {
-            InitializeComponent();
-            this.Loaded += new RoutedEventHandler(MainWindow_Loaded);
+            if(SetConnectionStringValues())
+            {
+                App.IsConnectionStringFetched = true;
+                InitializeComponent();
+                this.Loaded += new RoutedEventHandler(MainWindow_Loaded);
+            }
+            else
+            {
+                App.IsConnectionStringFetched = false;
+                MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
+                return;
+            }
         }
+
 
         void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            vbContent.Child = new SplashScreen();
+            if(App.IsConnectionStringFetched)
+            {
+                vbContent.Child = new SplashScreen();
+            }      
         }
 
-        //public void NavigateTo(ContentControl control)
-        //{
-        //    vbContent.Child = control;
-        //}
+        private bool SetConnectionStringValues()
+        {
+            bool areValuesSet = false;
+            ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
+            string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
+            string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
+            string clientSecret = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_SECRET].ToString();
+            string clientId = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_ID].ToString();
+
+            if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
+            {
+                try
+                {
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Offer Import");
+                    var settings = ConfigurationManager.ConnectionStrings;
+                    var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                    collection.SetValue(settings, false);
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.OasisLoyaltyDB,
+                        ProviderName = GlobalConstants.PROVIDER_NAME
+                    });
+                    collection.SetValue(settings, true);
+                    areValuesSet = true;
+                }
+                catch
+                {
+                    areValuesSet = false;
+                }
+              
+            }
+
+            return areValuesSet;
+        }
     }
 }

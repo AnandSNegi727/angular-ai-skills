@@ -17,7 +17,11 @@
                 <localControls:uctlHeader x:Name="Header" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Row="1" VerticalAlignment="Top" Name="GrdContentPanel">
-                <localControls:uctlLoginPanel x:Name="LoginPanel"></localControls:uctlLoginPanel>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="18*"/>
+                    <ColumnDefinition Width="5*"/>
+                </Grid.ColumnDefinitions>
+                <localControls:uctlLoginPanel x:Name="LoginPanel" Grid.ColumnSpan="2"></localControls:uctlLoginPanel>
             </Grid>
         </Grid>
     </Grid>

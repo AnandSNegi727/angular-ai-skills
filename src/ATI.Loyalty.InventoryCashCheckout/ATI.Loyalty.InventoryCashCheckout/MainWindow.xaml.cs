@@ -5,6 +5,10 @@ using GiftPointsRedemptionClient.Entities;
 using System;
 using System.Windows;
 using GiftPointsRedemptionClient.Logging;
+using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
+using System.Configuration;
+using System.Reflection;
+using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient
 {
@@ -18,11 +22,57 @@ namespace GiftPointsRedemptionClient
         /// </summary>
         public MainWindow()
         {
-            InitializeComponent();
-            App.ObjAwardPurchasesDetail = new Entities.AwardPurchasesDetail();
-            DataContext = App.ObjAwardPurchasesDetail;
-            App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
-            App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
+                if (SetConnectionStringValues())
+                {
+                    App.IsConnectionStringFetched = true;
+                    InitializeComponent();
+                    App.ObjAwardPurchasesDetail = new Entities.AwardPurchasesDetail();
+                    DataContext = App.ObjAwardPurchasesDetail;
+                    App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
+                    App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
+                }
+                else
+                {
+                    App.IsConnectionStringFetched=false;
+                    MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
+                    return;
+                }  
+        }
+
+        private bool SetConnectionStringValues()
+        {
+            bool areValuesSet = false;
+            ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
+            string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
+            string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
+            string clientSecret = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_SECRET].ToString();
+            string clientId = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_ID].ToString();
+
+            if (!string.IsNullOrEmpty(backendApiUrl) && !string.IsNullOrEmpty(identityServerUrl) && !string.IsNullOrEmpty(clientSecret))
+            {
+                try
+                {
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Inventory Cash Checkout");
+                    var settings = ConfigurationManager.ConnectionStrings;
+                    var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
+                    collection.SetValue(settings, false);
+                    settings.Add(new ConnectionStringSettings
+                    {
+                        ConnectionString = connectionString,
+                        Name = GlobalConstants.OasisLoyaltyDB,
+                        ProviderName = GlobalConstants.PROVIDER_NAME
+                    });
+
+                    collection.SetValue(settings, true);
+                    areValuesSet = true;
+                }
+               catch
+                {
+                    areValuesSet= false;
+                }
+            }
+
+            return areValuesSet;
         }
         /// <summary>
         /// Logout button ecent
@@ -40,7 +90,7 @@ namespace GiftPointsRedemptionClient
             }
             else
             {                
-                LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerLogout, App.ObjAwardPurchasesDetail.PlayerInformation.UniversalPlayerId));
+               GiftPointsRedemptionClient.Logging.LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerLogout, App.ObjAwardPurchasesDetail.PlayerInformation.UniversalPlayerId));
                 App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
                 App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
@@ -62,11 +112,14 @@ namespace GiftPointsRedemptionClient
         {
             try
             {
-                if (string.IsNullOrEmpty(App.EncryptionKey))
+                if(App.IsConnectionStringFetched)
                 {
-                    App.EncryptionKey = ConfigDal.Get("PIN_ENCRYPTION_KEY").ConfigValue1;
-                }                    
-                App.BadPinLimit = Convert.ToInt32(ConfigDal.Get("BadPinValidateLimit").ConfigValue1);            
+                    if (string.IsNullOrEmpty(App.EncryptionKey))
+                    {
+                        App.EncryptionKey = ConfigDal.Get("PIN_ENCRYPTION_KEY").ConfigValue1;
+                    }
+                    App.BadPinLimit = Convert.ToInt32(ConfigDal.Get("BadPinValidateLimit").ConfigValue1);
+                }
             }
             catch (Exception)
             {
