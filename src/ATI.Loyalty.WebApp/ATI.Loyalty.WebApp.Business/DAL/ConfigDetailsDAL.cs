@@ -658,7 +658,7 @@ namespace ATI.Loyalty.WebApp.Business
                             }
                             if (strConfigCode.ToUpper() == "DOORMAN_CONFIG")
                             {
-                                objInfo.LOUNGE_CONFIG_ID = DataParser.GetSafeLong(dataReader, "ConfigID", 0);
+                                objInfo.DOORMAN_CONFIG_ID = DataParser.GetSafeLong(dataReader, "ConfigID", 0);
                             }
                             if (strConfigCode.ToUpper() == "DAPDELETEPROPERTYID")
                             {
