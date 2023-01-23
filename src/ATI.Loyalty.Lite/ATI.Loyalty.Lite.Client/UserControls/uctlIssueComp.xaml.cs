@@ -257,7 +257,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             App.CompValue = 0;
             App.CompItemId = 0;
             App.CompTypeId = 0;
-            App.OutletId = 0;
+            App.OutletId = 0; 
+            App.IsChargelessComp = false;
             App.SecondaryUserADGroup = 0;
             App.IsSecondaryAuthorizationRequired = false;
             App.SecondaryAuthorizer = string.Empty;
@@ -326,7 +327,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 App.CompValue = 0;
                 App.CompItemId = 0;
                 App.CompTypeId = 0;
-                App.OutletId = 0;
+                App.OutletId = 0; 
+                App.IsChargelessComp = false;
                 App.SecondaryUserADGroup = 0;
                 App.IsSecondaryAuthorizationRequired = false;
                 App.SecondaryAuthorizer = string.Empty;
@@ -808,7 +810,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             proc.EnableRaisingEvents = false;
             proc.StartInfo.CreateNoWindow = true;
             proc.StartInfo.UseShellExecute = false;
-            Encoding enc = Encoding.GetEncoding("UTF-8");           
+            Encoding enc = Encoding.GetEncoding("UTF-8");
             byte[] utf8Byte = enc.GetBytes(currSymbol);
             currSymbol = enc.GetString(utf8Byte);
             string prntTemplate = ClientManager.AccountDetails.UniversalId.Trim() + "$" + transactionId + "$" + userName + "$" + autheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId + "$" + currSymbol + "$" + compAmount;
@@ -1377,6 +1379,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsValidCompItem()
         {
             bool isValidComp = true;
+            bool isChargeLessComp = false;
             try
             {
                 if (!IsValidBucketAndCompItem())
@@ -1394,6 +1397,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
                 var selectedCompItem = (CompItem)cmbCompItem.SelectedValue;
+
+                if (selectedCompItem.CustomerValue.Equals(0))
+                {
+                    isChargeLessComp = true;
+                }
+
                 var selectedBucketView = (BucketViewInfo)cmbBucket.SelectedValue;
 
                 String currentDate = DateTime.Now.ToString(MM_DD_YYYY_FORMAT);
@@ -1418,7 +1427,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
                 // getting  remaining bucket balance
-                remainingBalance = (availableBucketBalance - totalCompValue);
+                remainingBalance = availableBucketBalance - totalCompValue;
                 List<long> adGroupIds = clientManager.GetAdgroupIds();
 
                 // getting ADGroup Comp Limit Details
@@ -1468,8 +1477,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDCompEarning.IsChecked.GetValueOrDefault() && !allowIssueCompNeg
-                    && (remainingBalance <= 0))
+                else if (!isChargeLessComp && RDCompEarning.IsChecked.GetValueOrDefault() && !allowIssueCompNeg
+                    && (remainingBalance < 0))
                 {
                     ClientManager.Message = ISSUE_COMP_NEGATIVE_MESSAGE;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1509,19 +1518,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !isNegativeBucketBalanceAllowed && remainingBalance < 0)
+                else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !isNegativeBucketBalanceAllowed && remainingBalance < 0)
                 {
                     ClientManager.Message = MSG_BUCKET_LIMIT_NEGATIVE;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (isNegativeBucketBalanceAllowed && txtTotalCompValue.IsEnabled && (!bucketNegativeAmount.Equals(0) && remainingBalance < (bucketNegativeAmount * -1)))
+                else if (!isChargeLessComp && isNegativeBucketBalanceAllowed && txtTotalCompValue.IsEnabled && (!bucketNegativeAmount.Equals(0) && remainingBalance < (bucketNegativeAmount * -1)))
                 {
                     ClientManager.Message = MSG_BUCKET_LIMIT_NEGATIVE;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDCompEarning.IsChecked.GetValueOrDefault()
+                else if (!isChargeLessComp && RDCompEarning.IsChecked.GetValueOrDefault()
                     && (!isNegativeBucketBalanceAllowed) // || !groupPermission.FNISSUEEARNEDCOMPNEG
                     && (availableBucketBalance - totalCompValue < 0) && totalCompValue != 0 && txtTotalCompValue.IsEnabled)
                 {
@@ -1535,16 +1544,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !allowIssueDiscCompNeg
-                    && (remainingBalance <= 0))
+                else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !allowIssueDiscCompNeg
+                    && (remainingBalance < 0))
                 {
                     ClientManager.Message = IssueDcompNegativeMessage;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDDiscretionaryComp.IsChecked.GetValueOrDefault()
+                else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault()
                     && (!isNegativeBucketBalanceAllowed) // || !groupPermission.FNISSUEEARNEDCOMPNEG
-                    && ((remainingBalance <= 0) && totalCompValue != 0) && txtTotalCompValue.IsEnabled)
+                    && ((remainingBalance < 0) && totalCompValue != 0) && txtTotalCompValue.IsEnabled)
                 {
                     ClientManager.Message = IssueDcompNegativeMessage;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1584,7 +1593,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         App.PerGuestLimitExhausted = true;
                     }
-                    if ((availableBucketBalance - totalCompValue) < (negativeLimit * -1))
+                    if (!isChargeLessComp && (availableBucketBalance - totalCompValue) < (negativeLimit * -1))
                     {
                         App.NegativeLimitExhausted = true;
                     }
@@ -1596,6 +1605,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     App.CompValue = totalCompValue;
                     App.CompItemId = selectedCompItem.ID;
                     App.OutletId = outletId;
+                    App.IsChargelessComp = isChargeLessComp;
                     App.CompTypeId = ((ATI.Loyalty.Lite.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
                     ClientManager.OverrideType = ClientManager.OverRideType.IssueComp;
                     ClientManager.SecondaryAuthOperation = AUTHOPERATION_ISSUECOMP;
@@ -1799,6 +1809,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 App.CompItemId = 0;
                 App.CompTypeId = 0;
                 App.OutletId = 0;
+                App.IsChargelessComp = false;
                 App.SecondaryUserADGroup = 0;
                 App.IsSecondaryAuthorizationRequired = false;
                 App.SecondaryAuthorizer = string.Empty;

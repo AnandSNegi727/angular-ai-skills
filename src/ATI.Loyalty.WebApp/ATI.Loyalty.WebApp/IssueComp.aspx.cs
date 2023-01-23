@@ -792,7 +792,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             formattedValue = formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol??String.Empty, selectedCompItem.InternalValue * compIssueInfo.CompCount, bucketInfo.DataPrecision);
                         }
-                        string amt = formattedValue.Replace(currencySymbol, string.Empty);                                           
+                        string amt = formattedValue.Replace(currencySymbol, string.Empty);
                         PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, currencySymbol, amt);
                         Session[GlobalConstants.ISSUE_COMP_DCOMP] = true;
                     }
@@ -835,6 +835,7 @@ namespace ATI.Loyalty.WebApp
         private bool IsValidCompItem()
         {
             bool isValidComp = true;
+            bool isChargeLessComp = false;
             try
             {
                 if (!IsValidBucketAndCompItem())
@@ -863,6 +864,7 @@ namespace ATI.Loyalty.WebApp
 
                 decimal availableBucketBalance = 0, remainingBalance = 0;
                 decimal.TryParse(hdnTotalCompValue.Value, out decimal totalCompValue);
+                int.TryParse(ddlBucket.SelectedValue, out int bucketViewId);
 
                 // for the chargeless comp item
                 if (!txtTotalCompValue.Enabled)
@@ -870,9 +872,15 @@ namespace ATI.Loyalty.WebApp
                     decimal.TryParse(hdnCompInternalValue.Value, out decimal internalValue);
                     int.TryParse(TxtCompCount.Text, out int compCount);
                     totalCompValue += (internalValue * compCount);
-                }
+                    BucketInfo bucketInfo = PrimaryBucketDetail(bucketViewId);
 
-                int.TryParse(ddlBucket.SelectedValue, out int bucketViewId);
+                    // update totalCompValue with conversion rate
+                    if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                    {
+                        totalCompValue = totalCompValue / (bucketInfo.ConversionRate ?? 1);
+                    }
+                    isChargeLessComp = true;
+                }
 
                 if (rdoCompEarning.Checked)
                 {
@@ -993,7 +1001,7 @@ namespace ATI.Loyalty.WebApp
                     lblStatus.ForeColor = Color.Red;
                     isValidComp = false;
                 }
-                else if (isNegativeBucketBalanceAllowed && remainingBalance < (bucketNegativeAmount * -1))
+                else if (isNegativeBucketBalanceAllowed && remainingBalance < (bucketNegativeAmount * -1) && !isChargeLessComp)
                 {
                     lblStatus.Text = Localize("MSG_BUCKET_LIMIT_NEGATIVE");
                     lblStatus.ForeColor = Color.Red;
@@ -1001,7 +1009,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if (rdoCompEarning.Checked
                     && (!isNegativeBucketBalanceAllowed || !groupPermission.FNISSUEEARNEDCOMPNEG)
-                    && (remainingBalance < 0))
+                    && (remainingBalance < 0) && !isChargeLessComp)
                 {
                     lblStatus.Text = !groupPermission.FNISSUEEARNEDCOMPNEG ? ISSUE_COMP_NEGATIVE_MESSAGE : ALLOW_NEGATIVE_NOT_CHECKED;
                     lblStatus.ForeColor = Color.Red;
@@ -1014,13 +1022,13 @@ namespace ATI.Loyalty.WebApp
                     isValidComp = false;
                 }
                 else if (rdoDiscretionaryComp.Checked && !groupPermission.FNISSUEDISCOMPNEG
-                    && (remainingBalance < 0))
+                    && (remainingBalance < 0) && !isChargeLessComp)
                 {
                     lblStatus.Text = Localize("IssueDcompNegativeMessage"); ;
                     lblStatus.ForeColor = Color.Red;
                     isValidComp = false;
                 }
-                else if (rdoDiscretionaryComp.Checked && !isNegativeBucketBalanceAllowed && remainingBalance < 0)
+                else if (rdoDiscretionaryComp.Checked && !isNegativeBucketBalanceAllowed && remainingBalance < 0 && !isChargeLessComp)
                 {
                     lblStatus.Text = Localize("MSG_BUCKET_LIMIT_NEGATIVE");
                     lblStatus.ForeColor = Color.Red;
@@ -1083,7 +1091,8 @@ namespace ATI.Loyalty.WebApp
                 FunctionValue6 = totalCompValue.ToString(),
                 FunctionValue7 = availableBucketBalance.ToString(),
                 PlayerFunctionType = Entity.OverRideType.IssueComp,
-                PlayerID = PlayerId.ToString()
+                PlayerID = PlayerId.ToString(),
+                IsChargelessComp = isChargeless
             };
 
             if (totalCompValue > transactionLimit)
@@ -1098,7 +1107,7 @@ namespace ATI.Loyalty.WebApp
             {
                 playerFunction.PerGuestLimitExhausted = true;
             }
-            if ((availableBucketBalance - totalCompValue) < (negativeLimit * -1))
+            if (!isChargeless && (availableBucketBalance - totalCompValue) < (negativeLimit * -1))
             {
                 playerFunction.NegativeLimitExhausted = true;
             }
@@ -1706,7 +1715,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="StrMsg">The string MSG.</param>
         public void PrintComp(long transactionId, string strUserName, string strAutheriser, string StrMsg, long formId, bool isDcomp, int compCount, long outletId, string currSymbol, string compValue)
         {
-            Encoding enc = Encoding.GetEncoding("UTF-8");            
+            Encoding enc = Encoding.GetEncoding("UTF-8");
             byte[] utf8Byte = enc.GetBytes(currSymbol);
             currSymbol = enc.GetString(utf8Byte);
 

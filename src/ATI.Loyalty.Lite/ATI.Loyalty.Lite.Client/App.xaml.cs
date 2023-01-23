@@ -164,6 +164,14 @@ namespace ATI.Loyalty.Lite.Client
         /// </value>
         public static decimal CompValue { get; set; } = 0;
         /// <summary>
+        /// Gets or sets the Is Chargeless Comp value.
+        /// </summary>
+        /// <value>
+        /// The Is Chargeless Comp.
+        /// </value>
+        public static bool IsChargelessComp { get; set; } = false;
+        
+        /// <summary>
         /// Gets or sets the comp item identifier.
         /// </summary>
         /// <value>
