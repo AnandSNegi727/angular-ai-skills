@@ -48,9 +48,9 @@ namespace ATI.Loyalty.OfferImport
                 MessageBox.Show("Error Initializing Language, Please Restart !!");
                 return;
             }
-            InitializeComponent();
-            App.LstError = new List<ErrorLog>();
-            App.UploadErrorList = new List<UploadError>();
+                InitializeComponent();
+                App.LstError = new List<ErrorLog>();
+                App.UploadErrorList = new List<UploadError>();         
         }
 
         private bool SetConnectionStringValues()
@@ -96,5 +96,12 @@ namespace ATI.Loyalty.OfferImport
             return areValuesSet;
         }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            if(!App.IsConnectionStringFetched)
+            {
+                Close();
+            }
+        }
     }
 }

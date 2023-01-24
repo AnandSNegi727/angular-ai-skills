@@ -3,9 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:localControls="clr-namespace:ATI.Loyalty.OfferImport.Controls" WindowStartupLocation="CenterScreen"
         Title="Offer Import" Height="800" Width="400" Background="Transparent" AllowsTransparency="True" 
-        WindowStyle="None" HorizontalAlignment="Center" VerticalAlignment="Center" ResizeMode="NoResize" Icon="logo.ico">
+        WindowStyle="None" HorizontalAlignment="Center" Loaded="Window_Loaded" VerticalAlignment="Center" ResizeMode="NoResize" Icon="logo.ico">
     <Grid>
-        <Grid HorizontalAlignment="Left">
+        <Grid HorizontalAlignment="Left" Name="MainGrid" Visibility="Visible">
             <Grid.RowDefinitions>
                 <RowDefinition Height="50" />
                 <RowDefinition />

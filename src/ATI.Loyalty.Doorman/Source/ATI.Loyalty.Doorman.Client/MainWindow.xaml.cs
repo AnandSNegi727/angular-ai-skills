@@ -45,7 +45,11 @@ namespace HA.HALo.Lounge.Client
             if(App.IsConnectionStringFetched)
             {
                 vbContent.Child = new SplashScreen();
-            }      
+            }
+            else
+            {
+                Close();
+            }
         }
 
         private bool SetConnectionStringValues()

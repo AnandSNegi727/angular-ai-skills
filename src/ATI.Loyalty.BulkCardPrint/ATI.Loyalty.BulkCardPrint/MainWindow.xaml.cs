@@ -77,6 +77,10 @@ namespace BulkCardPrint
                 //Load Data
                 App.LoadData();
             }
+            else
+            {
+                Close();
+            }
         }
     }
 }
