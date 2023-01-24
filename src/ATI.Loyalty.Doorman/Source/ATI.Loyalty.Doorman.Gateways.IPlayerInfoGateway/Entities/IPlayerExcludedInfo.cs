@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Gateways.IPlayerInfoGateway.Entities.Enums;
+using ATI.Gateways.IPlayerInfoGateway.Entities.Enums;
 
-namespace HA.Gateways.IPlayerInfoGateway.Entities
+namespace ATI.Gateways.IPlayerInfoGateway.Entities
 {
     public interface IPlayerExcludedInfo : IGatewayResponse
     {

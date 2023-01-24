@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Entity
+namespace ATI.Loyalty.Doorman.Common.Entity
 {
     public enum RedemptionType
     {
@@ -24,8 +24,8 @@ namespace HA.HALo.Lounge.Common.Entity
     public class RedeemRequest
     {
         public string UserId { get; set; }
-        public long LoungeId { get; set; }
-        public string LoungeName { get; set; }
+        public long DoormanId { get; set; }
+        public string DoormanName { get; set; }
         public decimal EntryAmount { get; set; }
 
         public long PlayerId { get; set; }

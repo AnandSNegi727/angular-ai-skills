@@ -77,8 +77,8 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindBucketName()
         {
-            ConfigInfo objConfig = ConfigDetailsDAL.Get("LOUNGE_CONFIG");
-            List<ConfigDetailValues> list = ConfigDetailsDAL.GetConfigDetailsListById(objConfig.LOUNGE_CONFIG_ID);
+            ConfigInfo objConfig = ConfigDetailsDAL.Get("DOORMAN_CONFIG");
+            List<ConfigDetailValues> list = ConfigDetailsDAL.GetConfigDetailsListById(objConfig.DOORMAN_CONFIG_ID);
             ConfigDetailValues one = list.Find(x => x.ConfigValue1.ToUpper() == "BUCKET");
             if (one != null)
             {

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Common.Enums;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
 
-namespace HA.HALo.Lounge.Common.Interfaces
+namespace ATI.Loyalty.Doorman.Common.Interfaces
 {
     public interface IConfig
     {
@@ -19,9 +19,9 @@ namespace HA.HALo.Lounge.Common.Interfaces
         String SinglePropertyCorpProp { get; }
         HostMode HostMode { get; }
         long S2SMoney { get; }
-        String LoungeEmployeeID { get;  }
-        String LoungeDefaultPurposeID { get; }
-        List<Entity.LoungeLocation> GetLoungeDetail(long loungeId);
+        String DoormanEmployeeID { get;  }
+        String DoormanDefaultPurposeID { get; }
+        List<Entity.DoormanLocation> GetDoormanDetail(long doormanId);
         ApplicationData GetApplicationData();
         OverrideInfo GetOVerrideType(long overrideTypeId);
     }

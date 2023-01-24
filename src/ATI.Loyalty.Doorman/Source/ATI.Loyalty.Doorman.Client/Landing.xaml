@@ -1,7 +1,7 @@
-﻿<UserControl x:Class="HA.HALo.Lounge.Client.Landing"
+<UserControl x:Class="ATI.Loyalty.Doorman.Client.Landing"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
-             xmlns:local="clr-namespace:HA.HALo.Lounge.Client"
+             xmlns:local="clr-namespace:ATI.Loyalty.Doorman.Client"
              >
     <Grid Background="Black">
         <Grid  Width="1024" Height="768" >
@@ -53,11 +53,11 @@
                                     <ColumnDefinition ></ColumnDefinition>
                                     <ColumnDefinition Width="384"></ColumnDefinition>
                                 </Grid.ColumnDefinitions>
-                                <ToggleButton IsTabStop="False" Name="TglBtnVoidLounge" Grid.Column="0" IsThreeState="False" Style="{StaticResource stlToggleVoidPlay}" Height="41" Width="369" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0">
+                                <ToggleButton IsTabStop="False" Name="TglBtnVoidDoorman" Grid.Column="0" IsThreeState="False" Style="{StaticResource stlToggleVoidPlay}" Height="41" Width="369" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0">
                                 </ToggleButton>
-                                <StackPanel Visibility="{Binding LastLoungEntryVisibility}" Grid.Column="1" Orientation="Vertical">
+                                <StackPanel Visibility="{Binding LastDoormanEntryVisibility}" Grid.Column="1" Orientation="Vertical">
                                     <Label Content="Lounge access granted to:" Style="{StaticResource StlBoldStyle}"></Label>
-                                    <Label Content="{Binding LastLoungEntryAllowed}" Style="{StaticResource StlBoldStyle}"></Label>
+                                    <Label Content="{Binding LastDoormanEntryAllowed}" Style="{StaticResource StlBoldStyle}"></Label>
                                 </StackPanel>
                             </Grid>
 
@@ -92,7 +92,7 @@
                     </Grid>
                     <!--///////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
                     <local:ctrlOverride IsTabStop="False" x:Name="CtrlOverride" Visibility="Collapsed" Grid.RowSpan="5" OnOverride="CtrlOverride_OnOverride" OnClose="CtrlOverride_OnClose"></local:ctrlOverride>
-                    <local:ctrlVoidLounge IsTabStop="False" x:Name="CtrlVoidLounge" Visibility="Collapsed" Grid.RowSpan="5" OnClose="CtrlVoidLounge_OnClose"></local:ctrlVoidLounge>
+                    <local:ctrlVoidDoorman IsTabStop="False" x:Name="CtrlVoidDoorman" Visibility="Collapsed" Grid.RowSpan="5" OnClose="CtrlVoidDoorman_OnClose"></local:ctrlVoidDoorman>
                     <Border Grid.ColumnSpan="2" Name="bdrAdmitGuest" Visibility="Collapsed"  >
                     </Border>
                 </Grid>

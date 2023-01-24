@@ -2,17 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Common.Interfaces;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Common;
-using HA.HALo.Lounge.PlayerInfoGatewayClient.Entities;
-using HA.HALo.Lounge.PlayerInfoGatewayClient;
-using HA.HALo.Lounge.Common.Enums;
-using HA.HALo.Lounge.Data;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.Doorman.PlayerInfoGatewayClient.Entities;
+using ATI.Loyalty.Doorman.PlayerInfoGatewayClient;
+using ATI.Loyalty.Doorman.Common.Enums;
+using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Common.Container;
-using HA.Gateways.IPlayerInfoGateway.Entities;
+using ATI.Gateways.IPlayerInfoGateway.Entities;
 
-namespace HA.HALo.Lounge.Business.PlayerInfoManager
+namespace ATI.Loyalty.Doorman.Business.PlayerInfoManager
 {
     public class MSPlayerInfoManager : PlayerInfoManager, IPlayerInfoManager
     {
@@ -35,15 +35,15 @@ namespace HA.HALo.Lounge.Business.PlayerInfoManager
                 //Lookup Exclusion Message
                 if (playerInfo.IsExcluded)
                 {
-                    LoungeMessageType messageType = LoungeMessageType.DontAllowPatron;
+                    DoormanMessageType messageType = DoormanMessageType.DontAllowPatron;
 
                     switch (playerExcludedInfo.ExclusionType)
                     {
                         case Gateways.IPlayerInfoGateway.Entities.Enums.ExclusionType.AccountFrozen:
-                            messageType = LoungeMessageType.AccountFrozen;
+                            messageType = DoormanMessageType.AccountFrozen;
                             break;
                         case Gateways.IPlayerInfoGateway.Entities.Enums.ExclusionType.DontAllowPatron:
-                            messageType = LoungeMessageType.DontAllowPatron;
+                            messageType = DoormanMessageType.DontAllowPatron;
                             break;
                     }
 

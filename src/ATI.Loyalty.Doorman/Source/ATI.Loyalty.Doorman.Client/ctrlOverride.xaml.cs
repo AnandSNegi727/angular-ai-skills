@@ -11,15 +11,15 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Client.Model;
+using ATI.Loyalty.Doorman.Client.ViewModel;
+using ATI.Loyalty.Doorman.Client.Model;
 using System.ComponentModel;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 using System.Windows.Threading;
-using HA.HALo.Lounge.Common.Enums;
-using HA.HALo.Lounge.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Enums;
+using ATI.Loyalty.Doorman.Common.Constants;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
     public delegate void CloseOverrideBox();
     /// <summary>
@@ -33,8 +33,8 @@ namespace HA.HALo.Lounge.Client
 
         string UserID { get; set; }
         string Domain { get; set; }
-        long LoungeID { get; set; }
-        LoungeAccess LoungeData { get; set; }
+        long DoormanID { get; set; }
+        DoormanAccess DoormanData { get; set; }
 
         public ctrlOverride()
         {
@@ -60,8 +60,8 @@ namespace HA.HALo.Lounge.Client
             if (!DesignerProperties.GetIsInDesignMode(this))
             {
                 this.IsVisibleChanged += new DependencyPropertyChangedEventHandler(ctrlOverride_IsVisibleChanged);
-                cboReasonCode.ItemsSource = LoungeConfiguration.Instance().ConfigData.ReasonCodes.Where(x => x.AccountID == 0);
-                overrideinfo = LoungeModel.GetOVerrideType(LoungeConstants.LoungeExcludedOverrideTypeID);
+                cboReasonCode.ItemsSource = DoormanConfiguration.Instance().ConfigData.ReasonCodes.Where(x => x.AccountID == 0);
+                overrideinfo = DoormanModel.GetOVerrideType(DoormanConstants.DoormanExcludedOverrideTypeID);
                 Reset();
             }
         }
@@ -95,7 +95,7 @@ namespace HA.HALo.Lounge.Client
                     return;
                 }
 
-                LoginResponse response = LoungeModel.Login(UserID, txtPassword.Password, Domain, 0);
+                LoginResponse response = DoormanModel.Login(UserID, txtPassword.Password, Domain, 0);
                 if (response != null && response.Success)
                 {
                     OnOverride();
@@ -104,17 +104,17 @@ namespace HA.HALo.Lounge.Client
                 else
                 {
                     lblErrorMessage.Content = Constants.INVALID_PASSWORD;
-                    tripInfoOverRideScreen.Show(LoungeData);
+                    tripInfoOverRideScreen.Show(DoormanData);
                 }
             }
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {
-            if (LoungeData.DenialReasonCode == DenialReasonCode.DNQ)
-                LoungeModel.DenyLoungeTrip(LoungeID, LoungeData.PlayerID, "DNQ", UserID);
-            else if (LoungeData.DenialReasonCode == DenialReasonCode.EXCLUDED)
-                LoungeModel.DenyLoungeTrip(LoungeID, LoungeData.PlayerID, "Excluded", UserID);
+            if (DoormanData.DenialReasonCode == DenialReasonCode.DNQ)
+                DoormanModel.DenyDoormanTrip(DoormanID, DoormanData.PlayerID, "DNQ", UserID);
+            else if (DoormanData.DenialReasonCode == DenialReasonCode.EXCLUDED)
+                DoormanModel.DenyDoormanTrip(DoormanID, DoormanData.PlayerID, "Excluded", UserID);
 
             this.Visibility = System.Windows.Visibility.Collapsed;
 
@@ -159,25 +159,25 @@ namespace HA.HALo.Lounge.Client
             }
         }
 
-        public void Show(string message, string userId, string domain, LoungeAccess loungeData, long? loungeId, long overrideTypeId)
+        public void Show(string message, string userId, string domain, DoormanAccess doormanData, long? doormanId, long overrideTypeId)
         {
             this.Visibility = System.Windows.Visibility.Visible;
             BdrDenialMessage.Visibility = Visibility.Collapsed;
             TxtMessage.Text = message.ToUpper();
             UserID = userId;
             Domain = domain;
-            LoungeData = loungeData;
-            LoungeID = loungeId == (long?)null ? 0 : loungeId.Value;
-            gridPlayerInfo.DataContext = LoungeData;
-            if (!string.IsNullOrEmpty(LoungeData.DenialReason))
+            DoormanData = doormanData;
+            DoormanID = doormanId == (long?)null ? 0 : doormanId.Value;
+            gridPlayerInfo.DataContext = DoormanData;
+            if (!string.IsNullOrEmpty(DoormanData.DenialReason))
             {
                 BdrDenialMessage.Visibility = Visibility.Visible;
-                lblDenialMessage.Text = LoungeData.DenialReason;
+                lblDenialMessage.Text = DoormanData.DenialReason;
             }
-            tripInfoOverRideScreen.Show(loungeData);
-            overrideinfo = LoungeModel.GetOVerrideType(overrideTypeId);
+            tripInfoOverRideScreen.Show(doormanData);
+            overrideinfo = DoormanModel.GetOVerrideType(overrideTypeId);
 
-            if (overrideTypeId == LoungeConstants.VoidLoungeTripOverrideTypeID)
+            if (overrideTypeId == DoormanConstants.VoidDoormanTripOverrideTypeID)
                 Override.Style = (Style)Application.Current.Resources["stlBtnVoid"];
             else
                 Override.Style = (Style)Application.Current.Resources["stlBtnOverride"];

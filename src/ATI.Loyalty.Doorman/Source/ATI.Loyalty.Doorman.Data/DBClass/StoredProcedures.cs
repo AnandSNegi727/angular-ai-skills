@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Transactions;
-using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Entity;
 using SubSonic.Schema;
 
-namespace HA.HALo.Lounge.Data
+namespace ATI.Loyalty.Doorman.Data
 {
-    public partial class HALoLoungeDBDB
+    public partial class LoyaltyDoormanDBDB
     {
         /// <summary>
         /// The propertyid parameter
@@ -17,10 +17,7 @@ namespace HA.HALo.Lounge.Data
         /// The userid
         /// </summary>
         private const string USERID = "@userId";
-        /// <summary>
-        /// The overridelog loginresult
-        /// </summary>
-        private const string OVERRIDELOG_LOGINRESULT = "HALoSideCarDataAccess.USP_UC_L_OverrideLog_LoginResult";
+
         /// <summary>
         /// The applicationname parameter
         /// </summary>
@@ -171,36 +168,36 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Usps the uc l lounge log insert.
+        /// Usps the uc l Doorman log insert.
         /// </summary>
         /// <param name="LogLevel">The log level.</param>
         /// <param name="Message">The message.</param>
         /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="LoungeID">The lounge identifier.</param>
-        public void usp_UC_L_LoungeLog_Insert(int? LogLevel = null, string Message = null, long PlayerID = 0, long LoungeID = 0)
+        /// <param name="doormanID">The Doorman identifier.</param>
+        public void usp_UC_L_DoormanLog_Insert(int? LogLevel = null, string Message = null, long PlayerID = 0, long doormanID = 0)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_L_LoungeLog_Insert", this.Provider);
             sp.Command.AddParameter("LogLevel", LogLevel, DbType.Int32);
             sp.Command.AddParameter("Message", Message, DbType.AnsiString);
             sp.Command.AddParameter("PlayerID", PlayerID, DbType.Int64);
-            sp.Command.AddParameter("LoungeID", LoungeID, DbType.Int64);
+            sp.Command.AddParameter("LoungeID", doormanID, DbType.Int64);
             sp.Execute();
         }
 
 
         /// <summary>
-        /// Usps the uc pl lookup lounge player.
+        /// Usps the uc pl lookup Doorman player.
         /// </summary>
         /// <param name="UniversalID">The universal identifier.</param>
         /// <param name="propertyID">The property identifier.</param>
-        /// <param name="loungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <returns></returns>
-        public PlayerInfoResponse usp_UC_PL_LookupLoungePlayer(string UniversalID = null, long? propertyID = null, long? loungeID = null, bool hasDapOverridePermission = false)
+        public PlayerInfoResponse usp_UC_PL_LookupDoormanPlayer(string UniversalID = null, long? propertyID = null, long? doormanID = null, bool hasDapOverridePermission = false)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_LookupLoungePlayer", this.Provider);
             sp.Command.AddParameter("UniversalID", UniversalID, DbType.AnsiString);
             sp.Command.AddParameter("PropertyID", propertyID, DbType.Int64);
-            sp.Command.AddParameter("LoungeID", loungeID, DbType.Int64);
+            sp.Command.AddParameter("LoungeID", doormanID, DbType.Int64);
             sp.Command.AddParameter("IsDapOverrideGranted", hasDapOverridePermission, DbType.Boolean);
 
             var tempList = sp.ExecuteTypedList<PlayerInfoResponse>();
@@ -212,13 +209,13 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Usps the uc pl lookup lounge guest player.
+        /// Usps the uc pl lookup Doorman guest player.
         /// </summary>
         /// <param name="PrimaryUniversalID">The primary universal identifier.</param>
         /// <param name="GuestUniversalID">The guest universal identifier.</param>
-        /// <param name="LoungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <returns></returns>
-        public PlayerInfoResponse usp_UC_PL_LookupLoungeGuestPlayer(string PrimaryUniversalID = null, string GuestUniversalID = null, long? LoungeID = null)
+        public PlayerInfoResponse usp_UC_PL_LookupDoormanGuestPlayer(string PrimaryUniversalID = null, string GuestUniversalID = null, long? doormanID = null)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_LookupLoungeGuestPlayer", this.Provider);
             sp.Command.AddParameter("GuestUniversalID", GuestUniversalID, DbType.AnsiString);
@@ -231,11 +228,11 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Usps the uc pl lounge redemption insert.
+        /// Usps the uc pl Doorman redemption insert.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <param name="userId">The user identifier.</param>
-        /// <param name="loungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <param name="redemptionType">Type of the redemption.</param>
         /// <param name="entryAmount">The entry amount.</param>
         /// <param name="entryCount">The entry count.</param>
@@ -245,7 +242,7 @@ namespace HA.HALo.Lounge.Data
         /// <param name="hostName">Name of the host.</param>
         /// <param name="isOverride">The is override.</param>
         /// <returns></returns>
-        public long usp_UC_PL_LoungeRedemption_Insert(long? playerId = null, string userId = null, long? loungeId = null, int? redemptionType = null, decimal? entryAmount = null, int? entryCount = null, long? reasonCodeId = null, string comporID = null, long? refID = null, String hostName = null, bool? isOverride = null,long? TransactionId=null)
+        public long usp_UC_PL_DoormanRedemption_Insert(long? playerId = null, string userId = null, long? doormanId = null, int? redemptionType = null, decimal? entryAmount = null, int? entryCount = null, long? reasonCodeId = null, string comporID = null, long? refID = null, String hostName = null, bool? isOverride = null,long? TransactionId=null)
         {
             long returnId = 0;
             using (TransactionScope scope = new TransactionScope())
@@ -254,7 +251,7 @@ namespace HA.HALo.Lounge.Data
                     StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_LoungeRedemption_Insert", this.Provider);
                     sp.Command.AddParameter("playerId", playerId, DbType.Int64);
                     sp.Command.AddParameter("userId", userId, DbType.String);
-                    sp.Command.AddParameter("loungeId", loungeId, DbType.Int64);
+                    sp.Command.AddParameter("loungeId", doormanId, DbType.Int64);
                     sp.Command.AddParameter("redemptionType", redemptionType, DbType.Int32);
                     sp.Command.AddParameter("entryAmount", entryAmount, DbType.Decimal);
                     sp.Command.AddParameter("entryCount", entryCount, DbType.Int32);
@@ -270,12 +267,12 @@ namespace HA.HALo.Lounge.Data
             return returnId;
         } 
         /// <summary>
-        /// Usps the uc pl lounge redemption guest insert.
+        /// Usps the uc pl Doorman redemption guest insert.
         /// </summary>
         /// <param name="redemptionId">The redemption identifier.</param>
         /// <param name="universalPlayerId">The universal player identifier.</param>
         /// <returns></returns>
-        public string usp_UC_PL_LoungeRedemptionGuest_Insert(long? redemptionId, string universalPlayerId)
+        public string usp_UC_PL_DoormanRedemptionGuest_Insert(long? redemptionId, string universalPlayerId)
         {
             StoredProcedure sp = new StoredProcedure("[LNG].[usp_UC_PL_LoungeRedemptionGuest_Insert]", this.Provider);
             sp.Command.AddParameter("@RedemptionId", redemptionId, DbType.Int64);
@@ -284,35 +281,35 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Usps the uc x get lounge entry price.
+        /// Usps the uc x get Doorman entry price.
         /// </summary>
-        /// <param name="LoungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <returns></returns>
-        public long usp_UC_X_GetLoungeEntryPrice(long? LoungeID = null)
+        public long usp_UC_X_GetDoormanEntryPrice(long? doormanID = null)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_X_GetLoungeEntryPrice", this.Provider);
-            sp.Command.AddParameter("LoungeID", LoungeID, DbType.Int64);
+            sp.Command.AddParameter("LoungeID", doormanID, DbType.Int64);
             return sp.ExecuteScalar<long>();
         }
 
 
         /// <summary>
-        /// Usps the uc x lounge get.
+        /// Usps the uc x Doorman get.
         /// </summary>
-        /// <param name="LoungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <param name="PropertyID">The property identifier.</param>
         /// <returns></returns>
-        public List<LoungeLocation> usp_UC_X_Lounge_Get(long? LoungeID = null, long? PropertyID = null)
+        public List<DoormanLocation> usp_UC_X_Doorman_Get(long? doormanID = null, long? PropertyID = null)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_X_Lounge_Get", this.Provider);
-            sp.Command.AddParameter("LoungeID", LoungeID, DbType.Int64);
+            sp.Command.AddParameter("LoungeID", doormanID, DbType.Int64);
             sp.Command.AddParameter("PropertyID", PropertyID, DbType.Int64);
-            return sp.ExecuteTypedList<LoungeLocation>();
+            return sp.ExecuteTypedList<DoormanLocation>();
         }
 
 
         /// <summary>
-        /// Usps the uc x lounge insert.
+        /// Usps the uc x Doorman insert.
         /// </summary>
         /// <param name="Name">The name.</param>
         /// <param name="Description">The description.</param>
@@ -321,7 +318,7 @@ namespace HA.HALo.Lounge.Data
         /// <param name="RevenueCenter">The revenue center.</param>
         /// <param name="CreatedBy">The created by.</param>
         /// <returns></returns>
-        public long usp_UC_X_Lounge_Insert(string Name = null, string Description = null, bool? Active = null, decimal? NonGamingCompPrice = null, string RevenueCenter = null, string CreatedBy = null)
+        public long usp_UC_X_Doorman_Insert(string Name = null, string Description = null, bool? Active = null, decimal? NonGamingCompPrice = null, string RevenueCenter = null, string CreatedBy = null)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_X_Lounge_Insert", this.Provider);
             sp.Command.AddParameter("Name", Name, DbType.String);
@@ -371,9 +368,9 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Usps the uc x lounge update.
+        /// Usps the uc x Doorman update.
         /// </summary>
-        /// <param name="LoungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <param name="Name">The name.</param>
         /// <param name="Description">The description.</param>
         /// <param name="Active">The active.</param>
@@ -381,10 +378,10 @@ namespace HA.HALo.Lounge.Data
         /// <param name="RevenueCenter">The revenue center.</param>
         /// <param name="UpdatedBy">The updated by.</param>
         /// <returns></returns>
-        public int usp_UC_X_Lounge_Update(long? LoungeID = null, string Name = null, string Description = null, bool? Active = null, decimal? NonGamingCompPrice = null, string RevenueCenter = null, string UpdatedBy = null)
+        public int usp_UC_X_Doorman_Update(long? doormanID = null, string Name = null, string Description = null, bool? Active = null, decimal? NonGamingCompPrice = null, string RevenueCenter = null, string UpdatedBy = null)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_X_Lounge_Update", this.Provider);
-            sp.Command.AddParameter("LoungeID", LoungeID, DbType.Int64);
+            sp.Command.AddParameter("LoungeID", doormanID, DbType.Int64);
             sp.Command.AddParameter("Name", Name, DbType.String);
             sp.Command.AddParameter("Description", Description, DbType.String);
             sp.Command.AddParameter("Active", Active, DbType.Boolean);
@@ -396,15 +393,15 @@ namespace HA.HALo.Lounge.Data
 
 
         /// <summary>
-        /// Usps the uc x reason code get lounge.
+        /// Usps the uc x reason code get Doorman.
         /// </summary>
         /// <param name="ID">The identifier.</param>
         /// <returns></returns>
-        public List<LoungeReasonCode> usp_UC_X_ReasonCode_Get_Lounge(long? ID = null)
+        public List<DoormanReasonCode> usp_UC_X_ReasonCode_Get_Doorman(long? ID = null)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_X_ReasonCode_Get_Lounge", this.Provider);
             sp.Command.AddParameter("ID", ID, DbType.Int64);
-            return sp.ExecuteTypedList<LoungeReasonCode>();
+            return sp.ExecuteTypedList<DoormanReasonCode>();
         }
 
         /// <summary>
@@ -423,9 +420,9 @@ namespace HA.HALo.Lounge.Data
         /// Usps the uc x property get all.
         /// </summary>
         /// <returns></returns>
-        public List<LoungeProperty> usp_uc_x_property_getAll()
+        public List<DoormanProperty> usp_uc_x_property_getAll()
         {
-            List<LoungeProperty> list = new List<LoungeProperty>();
+            List<DoormanProperty> list = new List<DoormanProperty>();
 
             StoredProcedure sp = new StoredProcedure("dbo.usp_uc_x_property_getAll", this.Provider);
             sp.Command.AddParameter("@Active", true, DbType.Boolean);
@@ -434,7 +431,7 @@ namespace HA.HALo.Lounge.Data
 
             while (reader.Read())
             {
-                LoungeProperty data = new LoungeProperty();
+                DoormanProperty data = new DoormanProperty();
                 data.PropCode = Convert.ToString(reader["CorpProp"]);
                 list.Add(data);
             }
@@ -442,15 +439,15 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Usps the uc pl validate lounge player.
+        /// Usps the uc pl validate Doorman player.
         /// </summary>
-        /// <param name="loungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <param name="universalPlayerId">The universal player identifier.</param>
         /// <returns></returns>
-        public ValidateResponse usp_UC_PL_ValidateLoungePlayer(long loungeId, string universalPlayerId)
+        public ValidateResponse usp_UC_PL_ValidateDoormanPlayer(long doormanId, string universalPlayerId)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_ValidateLoungePlayer", this.Provider);
-            sp.Command.AddParameter("LoungeID", loungeId, DbType.Int64);
+            sp.Command.AddParameter("LoungeID", doormanId, DbType.Int64);
             sp.Command.AddParameter("UniversalPlayerID", universalPlayerId, DbType.AnsiString);
 
             var tempList = sp.ExecuteTypedList<ValidateResponse>();
@@ -464,13 +461,13 @@ namespace HA.HALo.Lounge.Data
         /// Usps the uc pl non play trips get.
         /// </summary>
         /// <param name="universalPlayerId">The universal player identifier.</param>
-        /// <param name="LoungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <returns></returns>
-        public List<PlayerTrip> usp_UC_PL_NonPlayTrips_Get(string universalPlayerId, long? LoungeId)
+        public List<PlayerTrip> usp_UC_PL_NonPlayTrips_Get(string universalPlayerId, long? doormanId)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_NonPlayTrips_Get", this.Provider);
             sp.Command.AddParameter("UniversalPlayerID", universalPlayerId, DbType.AnsiString);
-            sp.Command.AddParameter("LoungeId", LoungeId, DbType.Int64);
+            sp.Command.AddParameter("LoungeId", doormanId, DbType.Int64);
             return sp.ExecuteTypedList<PlayerTrip>();
 
         }
@@ -479,13 +476,13 @@ namespace HA.HALo.Lounge.Data
         /// Usps the uc pl trips get.
         /// </summary>
         /// <param name="universalPlayerId">The universal player identifier.</param>
-        /// <param name="loungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <returns></returns>
-        public List<PlayerTrip> usp_UC_PL_Trips_Get(string universalPlayerId, long loungeId)
+        public List<PlayerTrip> usp_UC_PL_Trips_Get(string universalPlayerId, long doormanId)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_Trips_Get", this.Provider);
             sp.Command.AddParameter("UniversalPlayerID", universalPlayerId, DbType.AnsiString);
-            sp.Command.AddParameter("LoungeID", loungeId, DbType.Int64);
+            sp.Command.AddParameter("LoungeID", doormanId, DbType.Int64);
             return sp.ExecuteTypedList<PlayerTrip>();
 
         }
@@ -517,17 +514,17 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Usps the uc pl denied lounge trip ins.
+        /// Usps the uc pl denied Doorman trip ins.
         /// </summary>
-        /// <param name="LoungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <param name="PlayerId">The player identifier.</param>
         /// <param name="Reason">The reason.</param>
         /// <param name="CreatedBy">The created by.</param>
         /// <returns></returns>
-        public bool usp_UC_PL_DeniedLoungeTrip_Ins(long? LoungeId = null, long? PlayerId = null, string Reason = null, string CreatedBy = null)
+        public bool usp_UC_PL_DeniedDoormanTrip_Ins(long? doormanId = null, long? PlayerId = null, string Reason = null, string CreatedBy = null)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_DeniedLoungeTrip_Ins", this.Provider);
-            sp.Command.AddParameter("LoungeId", LoungeId, DbType.Int64);
+            sp.Command.AddParameter("LoungeId", doormanId, DbType.Int64);
             sp.Command.AddParameter("PlayerId", PlayerId, DbType.Int64);
             sp.Command.AddParameter("Reason", Reason, DbType.String);
             sp.Command.AddParameter("CreatedBy", CreatedBy, DbType.String);
@@ -538,13 +535,13 @@ namespace HA.HALo.Lounge.Data
         /// <summary>
         /// Usps the uc pl entries redeemed get.
         /// </summary>
-        /// <param name="LoungeId">The lounge identifier.</param>
+        /// <param name="doormanId">The Doorman identifier.</param>
         /// <param name="PlayerId">The player identifier.</param>
         /// <returns></returns>
-        public int usp_UC_PL_EntriesRedeemed_Get(long? LoungeId, long? PlayerId)
+        public int usp_UC_PL_EntriesRedeemed_Get(long? doormanId, long? PlayerId)
         {
             StoredProcedure sp = new StoredProcedure("LNG.usp_UC_PL_EntriesRedeemed_Get", this.Provider);
-            sp.Command.AddParameter("LoungeId", LoungeId, DbType.Int64);
+            sp.Command.AddParameter("LoungeId", doormanId, DbType.Int64);
             sp.Command.AddParameter("PlayerId", PlayerId, DbType.Int64);
 
             return sp.ExecuteScalar<int>();
@@ -603,7 +600,7 @@ namespace HA.HALo.Lounge.Data
         }
 
         /// <summary>
-        /// Add or Update AD user login into the halocore DB uc_x_login
+        /// Add or Update AD user login into the Loyaltycore DB uc_x_login
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="user"></param>

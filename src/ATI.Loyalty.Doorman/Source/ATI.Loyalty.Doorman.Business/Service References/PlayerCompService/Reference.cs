@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.Lounge.Business.PlayerCompService {
+namespace ATI.Loyalty.Doorman.Business.PlayerCompService {
     
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -24,7 +24,7 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseElement))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseExtension))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="getNonGamingCompInfo")]
-        HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompInfoResponse getNonGamingCompInfo(HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompInfo request);
+        ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompInfoResponse getNonGamingCompInfo(ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompInfo request);
         
         // CODEGEN: Parameter 'cPlayerCompAction' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v1.1.0/pcs/PlayerCompService/issuePlayerC" +
@@ -35,7 +35,7 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseElement))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseExtension))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="cPlayerCompAction")]
-        HA.HALo.Lounge.Business.PlayerCompService.issuePlayerCompResponse issuePlayerComp(HA.HALo.Lounge.Business.PlayerCompService.issuePlayerComp request);
+        ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerCompResponse issuePlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerComp request);
         
         // CODEGEN: Parameter 'getNonGamingComps' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v1.1.0/pcs/PlayerCompService/getNonGaming" +
@@ -46,7 +46,7 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseElement))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseExtension))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="getNonGamingComps")]
-        HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompsResponse getNonGamingComps(HA.HALo.Lounge.Business.PlayerCompService.getNonGamingComps request);
+        ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompsResponse getNonGamingComps(ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingComps request);
         
         // CODEGEN: Parameter 'getNonGamingCompInfo' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v1.1.0/pcs/PlayerCompService/getCompCashD" +
@@ -57,7 +57,7 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseElement))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseExtension))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="getNonGamingCompInfo")]
-        HA.HALo.Lounge.Business.PlayerCompService.getCompCashDetailsResponse getCompCashDetails(HA.HALo.Lounge.Business.PlayerCompService.getCompCashDetails request);
+        ATI.Loyalty.Doorman.Business.PlayerCompService.getCompCashDetailsResponse getCompCashDetails(ATI.Loyalty.Doorman.Business.PlayerCompService.getCompCashDetails request);
         
         // CODEGEN: Parameter 'playerCompAction' requires additional schema information that cannot be captured using the parameter mode. The specific attribute is 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.business.mohegansun.com/v1.1.0/pcs/PlayerCompService/voidPlayerCo" +
@@ -68,7 +68,7 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseElement))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(c_baseExtension))]
         [return: System.ServiceModel.MessageParameterAttribute(Name="playerCompAction")]
-        HA.HALo.Lounge.Business.PlayerCompService.voidPlayerCompResponse voidPlayerComp(HA.HALo.Lounge.Business.PlayerCompService.voidPlayerComp request);
+        ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerCompResponse voidPlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerComp request);
     }
     
     /// <remarks/>
@@ -13243,12 +13243,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp;
         
         public getNonGamingCompInfo() {
         }
         
-        public getNonGamingCompInfo(HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp) {
+        public getNonGamingCompInfo(ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp) {
             this.getPlayerComp = getPlayerComp;
         }
     }
@@ -13261,12 +13261,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingCompInfo;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingCompInfo;
         
         public getNonGamingCompInfoResponse() {
         }
         
-        public getNonGamingCompInfoResponse(HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingCompInfo) {
+        public getNonGamingCompInfoResponse(ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingCompInfo) {
             this.getNonGamingCompInfo = getNonGamingCompInfo;
         }
     }
@@ -13279,12 +13279,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Name="issuePlayerComp", Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.issuePlayerCompReqest issuePlayerComp1;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerCompReqest issuePlayerComp1;
         
         public issuePlayerComp() {
         }
         
-        public issuePlayerComp(HA.HALo.Lounge.Business.PlayerCompService.issuePlayerCompReqest issuePlayerComp1) {
+        public issuePlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerCompReqest issuePlayerComp1) {
             this.issuePlayerComp1 = issuePlayerComp1;
         }
     }
@@ -13297,12 +13297,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.c_playerCompAction cPlayerCompAction;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.c_playerCompAction cPlayerCompAction;
         
         public issuePlayerCompResponse() {
         }
         
-        public issuePlayerCompResponse(HA.HALo.Lounge.Business.PlayerCompService.c_playerCompAction cPlayerCompAction) {
+        public issuePlayerCompResponse(ATI.Loyalty.Doorman.Business.PlayerCompService.c_playerCompAction cPlayerCompAction) {
             this.cPlayerCompAction = cPlayerCompAction;
         }
     }
@@ -13315,12 +13315,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp;
         
         public getNonGamingComps() {
         }
         
-        public getNonGamingComps(HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp) {
+        public getNonGamingComps(ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp) {
             this.getPlayerComp = getPlayerComp;
         }
     }
@@ -13333,12 +13333,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingComps;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingComps;
         
         public getNonGamingCompsResponse() {
         }
         
-        public getNonGamingCompsResponse(HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingComps) {
+        public getNonGamingCompsResponse(ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingComps) {
             this.getNonGamingComps = getNonGamingComps;
         }
     }
@@ -13351,12 +13351,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp;
         
         public getCompCashDetails() {
         }
         
-        public getCompCashDetails(HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp) {
+        public getCompCashDetails(ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp) {
             this.getPlayerComp = getPlayerComp;
         }
     }
@@ -13369,12 +13369,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingCompInfo;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingCompInfo;
         
         public getCompCashDetailsResponse() {
         }
         
-        public getCompCashDetailsResponse(HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingCompInfo) {
+        public getCompCashDetailsResponse(ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingCompInfo) {
             this.getNonGamingCompInfo = getNonGamingCompInfo;
         }
     }
@@ -13387,12 +13387,12 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Name="voidPlayerComp", Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.voidPlayerCompRequest voidPlayerComp1;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerCompRequest voidPlayerComp1;
         
         public voidPlayerComp() {
         }
         
-        public voidPlayerComp(HA.HALo.Lounge.Business.PlayerCompService.voidPlayerCompRequest voidPlayerComp1) {
+        public voidPlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerCompRequest voidPlayerComp1) {
             this.voidPlayerComp1 = voidPlayerComp1;
         }
     }
@@ -13405,23 +13405,23 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.business.mohegansun.com/v1.1.0/pcs", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public HA.HALo.Lounge.Business.PlayerCompService.c_playerCompAction playerCompAction;
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.c_playerCompAction playerCompAction;
         
         public voidPlayerCompResponse() {
         }
         
-        public voidPlayerCompResponse(HA.HALo.Lounge.Business.PlayerCompService.c_playerCompAction playerCompAction) {
+        public voidPlayerCompResponse(ATI.Loyalty.Doorman.Business.PlayerCompService.c_playerCompAction playerCompAction) {
             this.playerCompAction = playerCompAction;
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface PlayerCompServiceChannel : HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService, System.ServiceModel.IClientChannel {
+    public interface PlayerCompServiceChannel : ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class PlayerCompServiceClient : System.ServiceModel.ClientBase<HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService>, HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService {
+    public partial class PlayerCompServiceClient : System.ServiceModel.ClientBase<ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService>, ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService {
         
         public PlayerCompServiceClient() {
         }
@@ -13443,62 +13443,62 @@ namespace HA.HALo.Lounge.Business.PlayerCompService {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompInfoResponse HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService.getNonGamingCompInfo(HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompInfo request) {
+        ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompInfoResponse ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService.getNonGamingCompInfo(ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompInfo request) {
             return base.Channel.getNonGamingCompInfo(request);
         }
         
-        public HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingCompInfo(HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp) {
-            HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompInfo inValue = new HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompInfo();
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingCompInfo(ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp) {
+            ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompInfo inValue = new ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompInfo();
             inValue.getPlayerComp = getPlayerComp;
-            HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompInfoResponse retVal = ((HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService)(this)).getNonGamingCompInfo(inValue);
+            ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompInfoResponse retVal = ((ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService)(this)).getNonGamingCompInfo(inValue);
             return retVal.getNonGamingCompInfo;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.PlayerCompService.issuePlayerCompResponse HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService.issuePlayerComp(HA.HALo.Lounge.Business.PlayerCompService.issuePlayerComp request) {
+        ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerCompResponse ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService.issuePlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerComp request) {
             return base.Channel.issuePlayerComp(request);
         }
         
-        public HA.HALo.Lounge.Business.PlayerCompService.c_playerCompAction issuePlayerComp(HA.HALo.Lounge.Business.PlayerCompService.issuePlayerCompReqest issuePlayerComp1) {
-            HA.HALo.Lounge.Business.PlayerCompService.issuePlayerComp inValue = new HA.HALo.Lounge.Business.PlayerCompService.issuePlayerComp();
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.c_playerCompAction issuePlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerCompReqest issuePlayerComp1) {
+            ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerComp inValue = new ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerComp();
             inValue.issuePlayerComp1 = issuePlayerComp1;
-            HA.HALo.Lounge.Business.PlayerCompService.issuePlayerCompResponse retVal = ((HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService)(this)).issuePlayerComp(inValue);
+            ATI.Loyalty.Doorman.Business.PlayerCompService.issuePlayerCompResponse retVal = ((ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService)(this)).issuePlayerComp(inValue);
             return retVal.cPlayerCompAction;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompsResponse HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService.getNonGamingComps(HA.HALo.Lounge.Business.PlayerCompService.getNonGamingComps request) {
+        ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompsResponse ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService.getNonGamingComps(ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingComps request) {
             return base.Channel.getNonGamingComps(request);
         }
         
-        public HA.HALo.Lounge.Business.PlayerCompService.playerCompList getNonGamingComps(HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp) {
-            HA.HALo.Lounge.Business.PlayerCompService.getNonGamingComps inValue = new HA.HALo.Lounge.Business.PlayerCompService.getNonGamingComps();
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getNonGamingComps(ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp) {
+            ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingComps inValue = new ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingComps();
             inValue.getPlayerComp = getPlayerComp;
-            HA.HALo.Lounge.Business.PlayerCompService.getNonGamingCompsResponse retVal = ((HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService)(this)).getNonGamingComps(inValue);
+            ATI.Loyalty.Doorman.Business.PlayerCompService.getNonGamingCompsResponse retVal = ((ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService)(this)).getNonGamingComps(inValue);
             return retVal.getNonGamingComps;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.PlayerCompService.getCompCashDetailsResponse HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService.getCompCashDetails(HA.HALo.Lounge.Business.PlayerCompService.getCompCashDetails request) {
+        ATI.Loyalty.Doorman.Business.PlayerCompService.getCompCashDetailsResponse ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService.getCompCashDetails(ATI.Loyalty.Doorman.Business.PlayerCompService.getCompCashDetails request) {
             return base.Channel.getCompCashDetails(request);
         }
         
-        public HA.HALo.Lounge.Business.PlayerCompService.playerCompList getCompCashDetails(HA.HALo.Lounge.Business.PlayerCompService.getPlayerComps getPlayerComp) {
-            HA.HALo.Lounge.Business.PlayerCompService.getCompCashDetails inValue = new HA.HALo.Lounge.Business.PlayerCompService.getCompCashDetails();
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.playerCompList getCompCashDetails(ATI.Loyalty.Doorman.Business.PlayerCompService.getPlayerComps getPlayerComp) {
+            ATI.Loyalty.Doorman.Business.PlayerCompService.getCompCashDetails inValue = new ATI.Loyalty.Doorman.Business.PlayerCompService.getCompCashDetails();
             inValue.getPlayerComp = getPlayerComp;
-            HA.HALo.Lounge.Business.PlayerCompService.getCompCashDetailsResponse retVal = ((HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService)(this)).getCompCashDetails(inValue);
+            ATI.Loyalty.Doorman.Business.PlayerCompService.getCompCashDetailsResponse retVal = ((ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService)(this)).getCompCashDetails(inValue);
             return retVal.getNonGamingCompInfo;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        HA.HALo.Lounge.Business.PlayerCompService.voidPlayerCompResponse HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService.voidPlayerComp(HA.HALo.Lounge.Business.PlayerCompService.voidPlayerComp request) {
+        ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerCompResponse ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService.voidPlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerComp request) {
             return base.Channel.voidPlayerComp(request);
         }
         
-        public HA.HALo.Lounge.Business.PlayerCompService.c_playerCompAction voidPlayerComp(HA.HALo.Lounge.Business.PlayerCompService.voidPlayerCompRequest voidPlayerComp1) {
-            HA.HALo.Lounge.Business.PlayerCompService.voidPlayerComp inValue = new HA.HALo.Lounge.Business.PlayerCompService.voidPlayerComp();
+        public ATI.Loyalty.Doorman.Business.PlayerCompService.c_playerCompAction voidPlayerComp(ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerCompRequest voidPlayerComp1) {
+            ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerComp inValue = new ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerComp();
             inValue.voidPlayerComp1 = voidPlayerComp1;
-            HA.HALo.Lounge.Business.PlayerCompService.voidPlayerCompResponse retVal = ((HA.HALo.Lounge.Business.PlayerCompService.PlayerCompService)(this)).voidPlayerComp(inValue);
+            ATI.Loyalty.Doorman.Business.PlayerCompService.voidPlayerCompResponse retVal = ((ATI.Loyalty.Doorman.Business.PlayerCompService.PlayerCompService)(this)).voidPlayerComp(inValue);
             return retVal.playerCompAction;
         }
     }

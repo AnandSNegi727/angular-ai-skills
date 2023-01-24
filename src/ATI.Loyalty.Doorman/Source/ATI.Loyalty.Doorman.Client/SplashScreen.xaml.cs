@@ -1,10 +1,10 @@
 using System.Windows;
 using System.Windows.Controls;
-using HA.HALo.Lounge.Client.Model;
+using ATI.Loyalty.Doorman.Client.Model;
 using System.Threading;
 using System.Windows.Threading;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
     /// <summary>
     /// Interaction logic for SplashScreen.xaml
@@ -22,7 +22,7 @@ namespace HA.HALo.Lounge.Client
         {
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new ThreadStart(() =>
             {
-                if (LoungeConfiguration.Instance().IsSuccess)
+                if (DoormanConfiguration.Instance().IsSuccess)
                 {
                     Utility.Utility.NavigateTo(new Login());                    
                 }

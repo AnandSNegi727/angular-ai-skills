@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Gateways.IPlayerInfoGateway.Entities;
+using ATI.Gateways.IPlayerInfoGateway.Entities;
 
-namespace HA.HALo.Lounge.PlayerInfoGatewayClient.Entities
+namespace ATI.Loyalty.Doorman.PlayerInfoGatewayClient.Entities
 {
     public class PlayerStopList : GatewayResponse, IPlayerStopList
     {

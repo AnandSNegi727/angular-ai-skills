@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Lounge.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Utilities;
 
-namespace HA.HALo.Lounge.Common
+namespace ATI.Loyalty.Doorman.Common
 {
     public class UniversalPlayerIDConverter
     {

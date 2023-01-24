@@ -185,12 +185,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Constants\LoungeConstants.cs" />
+    <Compile Include="Constants\DoormanConstants.cs" />
     <Compile Include="Data\Constants.cs" />
     <Compile Include="Entity\AdjustmentRequests.cs" />
     <Compile Include="Entity\BucketType.cs" />
-    <Compile Include="Entity\DeniedLoungeTrip.cs" />
-    <Compile Include="Entity\LoungeProperty.cs" />
+    <Compile Include="Entity\DeniedDoormanTrip.cs" />
+    <Compile Include="Entity\DoormanProperty.cs" />
     <Compile Include="Entity\OverrideInfo.cs" />
     <Compile Include="Entity\OverrideLogInfo.cs" />
     <Compile Include="Entity\OverrideReason.cs" />
@@ -210,18 +210,18 @@
     <Compile Include="Entity\Domain.cs" />
     <Compile Include="Entity\LoginResponse.cs" />
     <Compile Include="Entity\LogLevel.cs" />
-    <Compile Include="Entity\LoungeListAccess.cs" />
-    <Compile Include="Entity\LoungeLocation.cs" />
-    <Compile Include="Entity\LoungeReasonCode.cs" />
+    <Compile Include="Entity\DoormanListAccess.cs" />
+    <Compile Include="Entity\DoormanLocation.cs" />
+    <Compile Include="Entity\DoormanReasonCode.cs" />
     <Compile Include="Entity\PlayerInfoResponse.cs" />
     <Compile Include="Entity\PriceResponse.cs" />
     <Compile Include="Entity\RedeemRequest.cs" />
     <Compile Include="Entity\RedeemResponse.cs" />
-    <Compile Include="Enums\LoungeMessageType.cs" />
+    <Compile Include="Enums\DoormanMessageType.cs" />
     <Compile Include="Interfaces\IConfig.cs" />
     <Compile Include="Interfaces\ILogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ServiceContract\ILoungeService.cs" />
+    <Compile Include="ServiceContract\IDoormanService.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

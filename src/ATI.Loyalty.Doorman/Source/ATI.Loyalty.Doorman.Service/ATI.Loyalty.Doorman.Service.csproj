@@ -155,12 +155,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="LoungeService.cs" />
-    <Compile Include="LoungeAppService.cs">
+    <Compile Include="DoormanService.cs" />
+    <Compile Include="DoormanAppService.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="LoungeAppService.Designer.cs">
-      <DependentUpon>LoungeAppService.cs</DependentUpon>
+    <Compile Include="DoormanAppService.Designer.cs">
+      <DependentUpon>DoormanAppService.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="ProjectInstaller.cs">
@@ -183,6 +183,7 @@
   <ItemGroup>
     <EmbeddedResource Include="ProjectInstaller.resx">
       <DependentUpon>ProjectInstaller.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

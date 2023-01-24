@@ -4,9 +4,9 @@ using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Windows;
-using HA.HALo.Lounge.Client.Model;
+using ATI.Loyalty.Doorman.Client.Model;
 
-namespace HA.HALo.Lounge.Client
+namespace ATI.Loyalty.Doorman.Client
 {
     /// <summary>
     /// Interaction logic for App.xaml
@@ -16,7 +16,7 @@ namespace HA.HALo.Lounge.Client
         public static bool IsConnectionStringFetched { get; set; }
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            string colorTheme = LoungeConfiguration.ColorTheme;
+            string colorTheme = DoormanConfiguration.ColorTheme;
             if (string.IsNullOrEmpty(colorTheme))
             {
                 colorTheme = "#001F5F";
