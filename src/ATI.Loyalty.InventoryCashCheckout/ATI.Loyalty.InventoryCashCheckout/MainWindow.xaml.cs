@@ -9,6 +9,7 @@ using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
 using System.Configuration;
 using System.Reflection;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace GiftPointsRedemptionClient
 {
@@ -22,21 +23,23 @@ namespace GiftPointsRedemptionClient
         /// </summary>
         public MainWindow()
         {
-                if (SetConnectionStringValues())
-                {
-                    App.IsConnectionStringFetched = true;
-                    InitializeComponent();
-                    App.ObjAwardPurchasesDetail = new Entities.AwardPurchasesDetail();
-                    DataContext = App.ObjAwardPurchasesDetail;
-                    App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
-                    App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
-                }
-                else
-                {
-                    App.IsConnectionStringFetched=false;
-                    MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
-                    return;
-                }  
+            if (SetConnectionStringValues())
+            {
+                App.IsConnectionStringFetched = true;
+                ConfigurationBLL configurationBLL = new ConfigurationBLL(GlobalConstants.OasisLoyaltyDB);
+                App.PropertyId = configurationBLL.GetPropertyIdFromCode(CardSwipeConfig.CorpProp);
+                InitializeComponent();
+                App.ObjAwardPurchasesDetail = new Entities.AwardPurchasesDetail();
+                DataContext = App.ObjAwardPurchasesDetail;
+                App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
+                App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
+            }
+            else
+            {
+                App.IsConnectionStringFetched = false;
+                MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
+                return;
+            }
         }
 
         private bool SetConnectionStringValues()
@@ -66,9 +69,9 @@ namespace GiftPointsRedemptionClient
                     collection.SetValue(settings, true);
                     areValuesSet = true;
                 }
-               catch
+                catch
                 {
-                    areValuesSet= false;
+                    areValuesSet = false;
                 }
             }
 
@@ -89,13 +92,13 @@ namespace GiftPointsRedemptionClient
                 ControlUtility.Redirect(ControlConstants.UcCartMessage);
             }
             else
-            {                
-               GiftPointsRedemptionClient.Logging.LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerLogout, App.ObjAwardPurchasesDetail.PlayerInformation.UniversalPlayerId));
+            {
+                GiftPointsRedemptionClient.Logging.LoggingManager.LogEvent(LogLevel.Info, string.Format(MessageConstants.MsgErrPlayerLogout, App.ObjAwardPurchasesDetail.PlayerInformation.UniversalPlayerId));
                 App.ObjAwardPurchasesDetail.HeaderMessage = MessageConstants.MsgPlayerLogOn;
                 App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded = false;
                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
 
-                btnLogOut.Visibility = App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded ? Visibility.Visible : Visibility.Collapsed;                
+                btnLogOut.Visibility = App.ObjAwardPurchasesDetail.PlayerInformation.IsPlayerLoaded ? Visibility.Visible : Visibility.Collapsed;
                 App.ObjAwardPurchasesDetail.ActivePrizeInfo = new PrizeInfo();
                 App.ObjAwardPurchasesDetail.ActiveShippingAddress = new ShippingAddress();
                 App.ObjAwardPurchasesDetail.ShoppingCart = new ObservableCollection<PrizeInfo>();
@@ -112,13 +115,17 @@ namespace GiftPointsRedemptionClient
         {
             try
             {
-                if(App.IsConnectionStringFetched)
+                if (App.IsConnectionStringFetched)
                 {
                     if (string.IsNullOrEmpty(App.EncryptionKey))
                     {
                         App.EncryptionKey = ConfigDal.Get("PIN_ENCRYPTION_KEY").ConfigValue1;
                     }
                     App.BadPinLimit = Convert.ToInt32(ConfigDal.Get("BadPinValidateLimit").ConfigValue1);
+                }
+                else
+                {
+                    Close();
                 }
             }
             catch (Exception)
