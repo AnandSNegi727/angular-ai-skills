@@ -655,10 +655,6 @@ namespace ATI.Loyalty.WebApp
                     columnName = $"{AppConstants.TOTAL} {tripDataPointDisplayName}";
                     break;
 
-                case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    columnName = $"{AppConstants.TRIP} {tripDataPointDisplayName}";
-                    break;
-
                 case TripDataPointsConstants.WAGER:
                     columnName = $"{AppConstants.TOTAL} {TripDataPointsConstants.WAGER}";
                     break;
@@ -686,7 +682,7 @@ namespace ATI.Loyalty.WebApp
 
                 _playerTripDetails = (dateRangeFilterText.Equals(AppConstants.CURRENT_TRIP))
                     ? _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList()
-                    : _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Closed).ToList();
+                    : _playerTripDetails.ToList();
 
                 var playerTripGroups = _playerTripDetails?
                     .OrderByDescending(t => t.TripNumber)?
@@ -701,6 +697,9 @@ namespace ATI.Loyalty.WebApp
                 if (dateRangeFilterText.Equals(AppConstants.LastTripPeriodAttribute)
                     && int.TryParse(txtTripPeriodValue.Text, out int value))
                 {
+                    playerTripGroups = _playerTripDetails
+                    .OrderByDescending(t => t.TripNumber)?
+                    .GroupBy(p => p.TripNumber);
                     playerTripGroups = playerTripGroups?.Take(value).ToList();
                 }
 
@@ -952,10 +951,6 @@ namespace ATI.Loyalty.WebApp
                     result = GenerateContent(tripHistoryDetail.Jackpot, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
 
-                case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    result = isRatingRow ? GetContent(string.Empty, "-", isRatingRow) : GetContent(string.Empty, tripHistoryDetail.NumberOfDays);
-                    break;
-
                 case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
                     result = GenerateContent(tripHistoryDetail.UniversalPromoAdjusted, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
                     break;
@@ -1120,11 +1115,6 @@ namespace ATI.Loyalty.WebApp
                         case TripDataPointsConstants.JACKPOT:
                             var jackpot = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.Jackpot));
                             stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, jackpot.ToString())));
-                            break;
-
-                        case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                            var numberOfDays = _playerTripHistoryDetail.Sum(p => Convert.ToInt32(p.NumberOfDays));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, numberOfDays.ToString())));
                             break;
 
                         case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
