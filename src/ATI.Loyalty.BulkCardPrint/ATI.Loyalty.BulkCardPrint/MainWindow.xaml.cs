@@ -1,5 +1,8 @@
+using ATI.Loyalty.Common.Authentication.Business;
+using ATI.Loyalty.Common.Authentication.Interfaces;
 using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
 using ATI.Loyalty.Common.Shared;
+using System;
 using System.Configuration;
 using System.Reflection;
 using System.Windows;
@@ -22,7 +25,15 @@ namespace BulkCardPrint
             else
             {
                 App.IsConnectionStringFetched = false;
-                MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
+                if (!App.IsClientSecretDecrypted)
+                {
+                    MessageBox.Show("Error in Decrypting the client secret.");
+                }
+                else
+                {
+                    MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
+                }
+               
                 return;
             }
         }
@@ -40,6 +51,13 @@ namespace BulkCardPrint
             {
                 try
                 {
+                    bool isClientSecretDecrypted = configurationServiceHelper.DecryptClientSecret(clientSecret);
+                    if(!isClientSecretDecrypted)
+                    {
+                        App.IsClientSecretDecrypted = false;
+                        return false;
+                    }
+                    App.IsClientSecretDecrypted = true;
                     string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Bulk Card Print");
                     var settings = ConfigurationManager.ConnectionStrings;
                     var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -60,8 +78,9 @@ namespace BulkCardPrint
                     collection.SetValue(settings, true);
                     areValuesSet = true;
                 }
-                catch
+                catch(Exception ex)
                 {
+                    LoggingManager.WriteError(ex);
                     areValuesSet = false;
                 }
                
