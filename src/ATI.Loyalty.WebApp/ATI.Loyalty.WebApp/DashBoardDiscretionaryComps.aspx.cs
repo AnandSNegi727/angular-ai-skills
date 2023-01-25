@@ -333,6 +333,8 @@ namespace ATI.Loyalty.WebApp
                     e.Row.Cells[(int)RowIndex.CurrencySymbol].Text = $@"{e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Substring(0, 18)}..";
                 }
                 string compAmount = e.Row.Cells[(int)RowIndex.CompAmount].Text;
+                SetGridColumnCompValue(e, Convert.ToDecimal(compAmount));
+                e.Row.Cells[(int)RowIndex.CompAmount].Text = GetFormattedAmount(null, Convert.ToDecimal(compAmount), Convert.ToInt32(e.Row.Cells[(int)RowIndex.DataPrecision].Text));
                 if (Decimal.Parse(compAmount, CultureInfo.InvariantCulture) >= 0)
                 {
                     e.Row.Cells[(int)RowIndex.CompAmount].Text = (e.Row.Cells[(int)RowIndex.CurrencySymbol].Text != null ? String.Format(e.Row.Cells[(int)RowIndex.CurrencySymbol].Text.Replace("&nbsp;", "").Trim(), CultureInfo.CurrentCulture) : String.Empty) + (e.Row.Cells[(int)RowIndex.CompAmount].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.CompAmount].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.CompAmount].Text);
@@ -344,7 +346,7 @@ namespace ATI.Loyalty.WebApp
                     e.Row.Cells[(int)RowIndex.CompAmount].ForeColor = Color.Red;
                     e.Row.Cells[(int)RowIndex.CompAmount].ToolTip = e.Row.Cells[(int)RowIndex.CompAmount].Text;                   
                 }
-                SetGridColumnCompValue(e, Convert.ToDecimal(compAmount));
+                
                 if (e.Row.Cells[(int)RowIndex.TransactionID].Text.Length > 10)
                 {
                     e.Row.Cells[(int)RowIndex.TransactionID].Text = $@"{e.Row.Cells[(int)RowIndex.TransactionID].Text.Substring(0, 8)}..";
@@ -1440,7 +1442,6 @@ namespace ATI.Loyalty.WebApp
             }
             foreach (var playerComp in lstPLayerComp)
             {
-                playerComp.CompAmount = Convert.ToDecimal(GetFormattedAmount(null, playerComp.CompAmount, playerComp.DataPrecision));
                 if (localZone != null)
                 {
                     playerComp.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(playerComp.TransactionDTO.UtcDateTime), localZone);

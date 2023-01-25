@@ -565,7 +565,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             foreach (var playerComp in lstPLayerComp)
             {
-                playerComp.CompAmount = Convert.ToDecimal(GetFormattedAmount(null, playerComp.CompAmount, playerComp.DataPrecision));
                 bool isNegativeAmount = playerComp.CompAmount < 0;
                 if (TimeZoneInfo.Local != null)
                 {
@@ -591,6 +590,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     playerComp.CurrencySymbol = string.Empty;
                 }
                 GetFormattedCompValue(playerComp, isNegativeAmount, skip);
+                playerComp.CompAmount = Convert.ToDecimal(GetFormattedAmount(null, playerComp.CompAmount, playerComp.DataPrecision));
             }
 
             if (lstPLayerComp.Count == 0)
