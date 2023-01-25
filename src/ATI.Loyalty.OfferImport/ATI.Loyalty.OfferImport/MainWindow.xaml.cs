@@ -38,6 +38,14 @@ namespace ATI.Loyalty.OfferImport
                 else
                 {
                     App.IsConnectionStringFetched = false;
+                    if (!App.IsClientSecretDecrypted)
+                    {
+                        MessageBox.Show("Error in Decrypting the client secret.");
+                    }
+                    else
+                    {
+                        MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
+                    }
                     MessageBox.Show(GlobalConstants.CONNECTION_STRING_ERROR);
                     return;
                 }
@@ -66,6 +74,13 @@ namespace ATI.Loyalty.OfferImport
             {
                 try
                 {
+                    bool isClientSecretDecrypted = configurationServiceHelper.DecryptClientSecret(clientSecret);
+                    if (!isClientSecretDecrypted)
+                    {
+                        App.IsClientSecretDecrypted = false;
+                        return false;
+                    }
+                    App.IsClientSecretDecrypted = true;
                     string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Offer Import");
                     var settings = ConfigurationManager.ConnectionStrings;
                     var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
