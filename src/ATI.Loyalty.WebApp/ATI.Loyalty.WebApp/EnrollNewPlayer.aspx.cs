@@ -4482,34 +4482,43 @@ namespace ATI.Loyalty.WebApp
                                         .ToList()
                                         .ForEach(x => pnlAddress.Controls.RemoveAt(x));
                                     var addressPropertyIDList = new Dictionary<Guid, long>();
-                                    var addresses = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
+                                    var addresses = new List<PlayerAddress>();
+                                    if (PlayerId > 0)
+                                    {
+                                        addresses = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
+                                    }
                                     bool isEditMode = Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT;
                                     AddressList.Clear();
                                     AddressIds.Clear();
-                                    foreach (var addr in addresses)
+                                    if (addresses.Count > 0)
                                     {
-                                        var userContAdd = new ucPlayerAddress();
-                                        tempList = AddressList;
-                                        tempList[lastKey] = "ucPlayerAddress" + lastKey.ToString().Replace('-', '_');
-                                        AddressList = tempList;
-                                        userContAdd = (ucPlayerAddress)LoadControl("~/Player Enrollment/ucPlayerAddress.ascx");
-                                        ((HiddenField)userContAdd.FindControl("hdnCounter")).Value = AddressList.Count.ToString();
-                                        userContAdd.ID = AddressList[lastKey];
-                                        userContAdd.BindData(false, addr.PropertyId, isEditMode);
-                                        userContAdd.BindAddress(addr);
-                                        pnlAddress.Controls.AddAt(index, userContAdd);
-                                        BindAddressCalendar(userContAdd);
-                                        userContAdd.ShowDelete(lastKey);
-                                        tempIds = AddressIds;
-                                        tempIds.Add(lastKey, addr.ID);
-                                        addressPropertyIDList.Add(lastKey, addr.PropertyId);
-                                        AddressIds = tempIds;
-                                        index++;
-                                        lastKey = Guid.NewGuid();
+                                        foreach (var addr in addresses)
+                                        {
+                                            var userContAdd = new ucPlayerAddress();
+                                            tempList = AddressList;
+                                            tempList[lastKey] = "ucPlayerAddress" + lastKey.ToString().Replace('-', '_');
+                                            AddressList = tempList;
+                                            userContAdd = (ucPlayerAddress)LoadControl("~/Player Enrollment/ucPlayerAddress.ascx");
+                                            ((HiddenField)userContAdd.FindControl("hdnCounter")).Value = AddressList.Count.ToString();
+                                            userContAdd.ID = AddressList[lastKey];
+                                            userContAdd.BindData(false, addr.PropertyId, isEditMode);
+                                            userContAdd.BindAddress(addr);
+                                            pnlAddress.Controls.AddAt(index, userContAdd);
+                                            BindAddressCalendar(userContAdd);
+                                            userContAdd.ShowDelete(lastKey);
+                                            tempIds = AddressIds;
+                                            tempIds.Add(lastKey, addr.ID);
+                                            addressPropertyIDList.Add(lastKey, addr.PropertyId);
+                                            AddressIds = tempIds;
+                                            index++;
+                                            lastKey = Guid.NewGuid();
+                                        }
+                                        AddressPropertyIDList = addressPropertyIDList;
                                     }
-                                    AddressPropertyIDList = addressPropertyIDList;
-                                    if (addresses.Count == 0)
+                                    else
+                                    {
                                         btnAdd_Click(btnAddress, null);
+                                    }
                                 }
                             }
                         }
@@ -4540,28 +4549,37 @@ namespace ATI.Loyalty.WebApp
                             TelephoneList.Clear();
                             TelephoneIds.Clear();
                             var phoneTypeIds = new Dictionary<Guid, long>();
-                            List<PlayerPhone> telephones = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
-                            foreach (var telephone in telephones)
+                            var telephones = new List<PlayerPhone>();
+                            if (!string.IsNullOrWhiteSpace(UniversalPlayerId))
                             {
-                                tempList = TelephoneList;
-                                tempList[lastKey] = "ucPlayerTelephone" + lastKey.ToString().Replace('-', '_');
-                                TelephoneList = tempList;
-                                var userCont = (ucPlayerTelephone)LoadControl("~/Player Enrollment/ucPlayerTelephone.ascx");
-                                userCont.ID = TelephoneList[lastKey];
-                                userCont.BindData(telephone.PropertyId);
-                                userCont.BindTelephone(telephone);
-                                pnlTelephone.Controls.AddAt(index, userCont);
-                                tempIds = TelephoneIds;
-                                tempIds.Add(lastKey, telephone.ID);
-                                phoneTypeIds.Add(lastKey, telephone.PropertyId);
-                                TelephoneIds = tempIds;
-                                userCont.ShowDelete(lastKey);
-                                index++;
-                                lastKey = Guid.NewGuid();
+                                telephones = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
                             }
-                            PhoneTypeIDList = phoneTypeIds;
-                            if (telephones.Count == 0)
+                            if (telephones.Count > 0)
+                            {
+                                foreach (var telephone in telephones)
+                                {
+                                    tempList = TelephoneList;
+                                    tempList[lastKey] = "ucPlayerTelephone" + lastKey.ToString().Replace('-', '_');
+                                    TelephoneList = tempList;
+                                    var userCont = (ucPlayerTelephone)LoadControl("~/Player Enrollment/ucPlayerTelephone.ascx");
+                                    userCont.ID = TelephoneList[lastKey];
+                                    userCont.BindData(telephone.PropertyId);
+                                    userCont.BindTelephone(telephone);
+                                    pnlTelephone.Controls.AddAt(index, userCont);
+                                    tempIds = TelephoneIds;
+                                    tempIds.Add(lastKey, telephone.ID);
+                                    phoneTypeIds.Add(lastKey, telephone.PropertyId);
+                                    TelephoneIds = tempIds;
+                                    userCont.ShowDelete(lastKey);
+                                    index++;
+                                    lastKey = Guid.NewGuid();
+                                }
+                                PhoneTypeIDList = phoneTypeIds;
+                            }
+                            else
+                            {
                                 btnAdd_Click(btnTelephone, null);
+                            }
                         }
                     }
                     else
@@ -4591,28 +4609,37 @@ namespace ATI.Loyalty.WebApp
                             EmailList.Clear();
                             EmailIds.Clear();
                             var emailTypeIds = new Dictionary<Guid, long>();
-                            List<PlayerEmail> emails = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
-                            foreach (var email in emails)
+                            var emails = new List<PlayerEmail>();
+                            if (!string.IsNullOrWhiteSpace(UniversalPlayerId))
                             {
-                                tempList = EmailList;
-                                tempList[lastKey] = "ucPlayerEmail" + lastKey.ToString().Replace('-', '_');
-                                EmailList = tempList;
-                                var userCont = (ucPlayerEmail)LoadControl("~/Player Enrollment/ucPlayerEmail.ascx");
-                                userCont.ID = EmailList[lastKey];
-                                userCont.BindData(email.PropertyId);
-                                userCont.BindEmail(email);
-                                pnlEmail.Controls.AddAt(index, userCont);
-                                tempIds = EmailIds;
-                                tempIds.Add(lastKey, email.ID);
-                                emailTypeIds.Add(lastKey, email.PropertyId);
-                                EmailIds = tempIds;
-                                userCont.ShowDelete(lastKey);
-                                index++;
-                                lastKey = Guid.NewGuid();
+                                emails = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
                             }
-                            EmailTypeIDList = emailTypeIds;
-                            if (emails.Count == 0)
+                            if (emails.Count > 0)
+                            {
+                                foreach (var email in emails)
+                                {
+                                    tempList = EmailList;
+                                    tempList[lastKey] = "ucPlayerEmail" + lastKey.ToString().Replace('-', '_');
+                                    EmailList = tempList;
+                                    var userCont = (ucPlayerEmail)LoadControl("~/Player Enrollment/ucPlayerEmail.ascx");
+                                    userCont.ID = EmailList[lastKey];
+                                    userCont.BindData(email.PropertyId);
+                                    userCont.BindEmail(email);
+                                    pnlEmail.Controls.AddAt(index, userCont);
+                                    tempIds = EmailIds;
+                                    tempIds.Add(lastKey, email.ID);
+                                    emailTypeIds.Add(lastKey, email.PropertyId);
+                                    EmailIds = tempIds;
+                                    userCont.ShowDelete(lastKey);
+                                    index++;
+                                    lastKey = Guid.NewGuid();
+                                }
+                                EmailTypeIDList = emailTypeIds;
+                            }
+                            else
+                            {
                                 btnAdd_Click(btnEmail, null);
+                            }
                         }
                     }
                     else
@@ -4628,8 +4655,11 @@ namespace ATI.Loyalty.WebApp
                     pnlSocialCard.Visible = pnlSocial.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Social Network").IsNotVisible;
                     Label lblSocial = (Label)ucGlobalPreference.FindControl("lblSocial");
                     RadioButton rbSocial = (RadioButton)ucGlobalPreference.FindControl("rbSocial");
-                    List<ContactSocial> socials = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
-
+                    var socials = new List<ContactSocial>();
+                    if (PlayerId > 0)
+                    {
+                        socials = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
+                    }
                     index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlSocial.Visible)
@@ -4643,26 +4673,31 @@ namespace ATI.Loyalty.WebApp
                                 .ForEach(x => pnlSocial.Controls.RemoveAt(x));
                             SocialList.Clear();
                             SocialIds.Clear();
-                            foreach (var social in socials)
+                            if (socials.Count > 0)
                             {
-                                tempList = SocialList;
-                                tempList[lastKey] = "ucPlayerSocial" + lastKey.ToString().Replace('-', '_');
-                                SocialList = tempList;
-                                var userCont = (ucPlayerSocial)LoadControl("~/Player Enrollment/ucPlayerSocial.ascx");
-                                userCont.ID = SocialList[lastKey];
-                                userCont.BindData(false);
-                                userCont.BindSocialPlayer(social);
-                                pnlSocial.Controls.AddAt(index, userCont);
-                                tempIds = SocialIds;
-                                tempIds.Add(lastKey, social.PlayerSocialID);
-                                SocialIds = tempIds;
-                                userCont.ShowDelete(lastKey);
-                                index++;
-                                lastKey = Guid.NewGuid();
+                                foreach (var social in socials)
+                                {
+                                    tempList = SocialList;
+                                    tempList[lastKey] = "ucPlayerSocial" + lastKey.ToString().Replace('-', '_');
+                                    SocialList = tempList;
+                                    var userCont = (ucPlayerSocial)LoadControl("~/Player Enrollment/ucPlayerSocial.ascx");
+                                    userCont.ID = SocialList[lastKey];
+                                    userCont.BindData(false);
+                                    userCont.BindSocialPlayer(social);
+                                    pnlSocial.Controls.AddAt(index, userCont);
+                                    tempIds = SocialIds;
+                                    tempIds.Add(lastKey, social.PlayerSocialID);
+                                    SocialIds = tempIds;
+                                    userCont.ShowDelete(lastKey);
+                                    index++;
+                                    lastKey = Guid.NewGuid();
 
+                                }
                             }
-                            if (socials.Count == 0)
+                            else
+                            {
                                 btnAdd_Click(btnSocial, null);
+                            }
                         }
                     }
                     else
@@ -4678,7 +4713,11 @@ namespace ATI.Loyalty.WebApp
                     pnlSMSCard.Visible = pnlSMS.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "SMS").IsNotVisible;
                     Label lblSMS = (Label)ucGlobalPreference.FindControl("lblSMS");
                     RadioButton rbSMS = (RadioButton)ucGlobalPreference.FindControl("rbSMS");
-                    List<ContactSMS> messages = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
+                    var messages = new List<ContactSMS>();
+                    if (PlayerId > 0)
+                    {
+                        messages = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
+                    }
                     index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlSMS.Visible)
@@ -4692,25 +4731,30 @@ namespace ATI.Loyalty.WebApp
                                 .ForEach(x => pnlSMS.Controls.RemoveAt(x));
                             SmsList.Clear();
                             SmsIds.Clear();
-                            foreach (var sms in messages)
+                            if (messages.Count > 0)
                             {
-                                tempList = SmsList;
-                                tempList[lastKey] = "ucPlayerSMS" + lastKey.ToString().Replace('-', '_');
-                                SmsList = tempList;
-                                var userCont = (ucPlayerSMS)LoadControl("~/Player Enrollment/ucPlayerSMS.ascx");
-                                userCont.ID = SmsList[lastKey];
-                                userCont.BindData(false);
-                                userCont.BindSMSPlayer(sms);
-                                pnlSMS.Controls.AddAt(index, userCont);
-                                tempIds = SmsIds;
-                                tempIds.Add(lastKey, sms.PlayerSMSID);
-                                SmsIds = tempIds;
-                                userCont.ShowDelete(lastKey);
-                                index++;
-                                lastKey = Guid.NewGuid();
+                                foreach (var sms in messages)
+                                {
+                                    tempList = SmsList;
+                                    tempList[lastKey] = "ucPlayerSMS" + lastKey.ToString().Replace('-', '_');
+                                    SmsList = tempList;
+                                    var userCont = (ucPlayerSMS)LoadControl("~/Player Enrollment/ucPlayerSMS.ascx");
+                                    userCont.ID = SmsList[lastKey];
+                                    userCont.BindData(false);
+                                    userCont.BindSMSPlayer(sms);
+                                    pnlSMS.Controls.AddAt(index, userCont);
+                                    tempIds = SmsIds;
+                                    tempIds.Add(lastKey, sms.PlayerSMSID);
+                                    SmsIds = tempIds;
+                                    userCont.ShowDelete(lastKey);
+                                    index++;
+                                    lastKey = Guid.NewGuid();
+                                }
                             }
-                            if (messages.Count == 0)
+                            else
+                            {
                                 btnAdd_Click(btnSMS, null);
+                            }
                         }
                     }
                     else
@@ -4792,7 +4836,10 @@ namespace ATI.Loyalty.WebApp
                     case "Address":
                         List<PlayerAddress> lstObjPlayerInfo = new List<PlayerAddress>();
                         PlayerAddress lstObjPlayerInfo1 = new PlayerAddress();
-                        lstObjPlayerInfo = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
+                        if (PlayerId > 0)
+                        {
+                            lstObjPlayerInfo = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
+                        }
                         if (id != 0)
                             lstObjPlayerInfo1 = lstObjPlayerInfo.FirstOrDefault(x => x.ID == id);
                         lstObjPlayerInfo = lstObjPlayerInfo.Where(x => x.TempAddressStartDateTime == DateTime.MinValue && x.TempAddressEndDateTime == DateTime.MinValue).ToList();
@@ -4844,7 +4891,11 @@ namespace ATI.Loyalty.WebApp
                             btnAdd_Click(btnAddress, null);
                         break;
                     case "Email":
-                        List<PlayerEmail> lstPlayerEmailCI = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
+                        var lstPlayerEmailCI = new List<PlayerEmail>();
+                        if (PlayerId > 0)
+                        {
+                            lstPlayerEmailCI = UpdateContactInformationDAL.GetAllEmail(UniversalPlayerId);
+                        }
                         if (id != 0)
                         {
                             isPreferred = lstPlayerEmailCI != null && lstPlayerEmailCI.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
@@ -4883,7 +4934,11 @@ namespace ATI.Loyalty.WebApp
                             btnAdd_Click(btnEmail, null);
                         break;
                     case "Telephone":
-                        List<PlayerPhone> lstPlayerPhoneCI = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
+                        var lstPlayerPhoneCI = new List<PlayerPhone>();
+                        if (!string.IsNullOrWhiteSpace(UniversalPlayerId))
+                        {
+                            lstPlayerPhoneCI = UpdateContactInformationDAL.getPlayerPhone(UniversalPlayerId);
+                        }
                         if (id != 0)
                         {
                             isPreferred = lstPlayerPhoneCI != null && lstPlayerPhoneCI.Any(x => x.ID == id && x.Active == true && x.Preferred == true);
@@ -4921,7 +4976,11 @@ namespace ATI.Loyalty.WebApp
                             btnAdd_Click(btnTelephone, null);
                         break;
                     case "Social":
-                        List<ContactSocial> listPlayerSocial = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
+                        var listPlayerSocial = new List<ContactSocial>();
+                        if (PlayerId > 0)
+                        {
+                           listPlayerSocial = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
+                        }
                         if (id != 0)
                         {
                             isPreferred = listPlayerSocial != null && listPlayerSocial.Any(x => x.PlayerSocialID == id && x.Status == true && x.Preferred == true);
@@ -4950,7 +5009,11 @@ namespace ATI.Loyalty.WebApp
                             btnAdd_Click(btnSocial, null);
                         break;
                     case "SMS":
-                        List<ContactSMS> lstPlayerSMSCI = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
+                        var lstPlayerSMSCI = new List<ContactSMS>();
+                        if (PlayerId > 0)
+                        {
+                            lstPlayerSMSCI = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
+                        }
                         if (id != 0)
                         {
                             isPreferred = lstPlayerSMSCI != null && lstPlayerSMSCI.Any(x => x.PlayerSMSID == id && x.Status == true && x.Preferred == true);
