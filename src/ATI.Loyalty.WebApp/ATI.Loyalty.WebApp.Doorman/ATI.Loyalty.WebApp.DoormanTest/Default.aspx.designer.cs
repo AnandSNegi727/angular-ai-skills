@@ -31,31 +31,31 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.HiddenField hidCurrentMonth;
         
         /// <summary>
-        /// hidLoungeScheduleID control.
+        /// hidDoormanScheduleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidLoungeScheduleID;
+        protected global::System.Web.UI.WebControls.HiddenField hidDoormanScheduleID;
         
         /// <summary>
-        /// hidLoungeOverrideScheduleID control.
+        /// hidDoormanOverrideScheduleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidLoungeOverrideScheduleID;
+        protected global::System.Web.UI.WebControls.HiddenField hidDoormanOverrideScheduleID;
         
         /// <summary>
-        /// hidLoungeID control.
+        /// hidDoormanID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidLoungeID;
+        protected global::System.Web.UI.WebControls.HiddenField hidDoormanID;
         
         /// <summary>
         /// btnNormal control.
@@ -76,13 +76,13 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.ImageButton btnOverride;
         
         /// <summary>
-        /// btnManageLounge control.
+        /// btnManageDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnManageLounge;
+        protected global::System.Web.UI.WebControls.ImageButton btnManageDoorman;
         
         /// <summary>
         /// lblSubHeader control.
@@ -139,13 +139,13 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.Label Label2;
         
         /// <summary>
-        /// ddlLounge control.
+        /// ddlDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlLounge;
+        protected global::System.Web.UI.WebControls.DropDownList ddlDoorman;
         
         /// <summary>
         /// pnlNormal control.
@@ -445,13 +445,13 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.ImageButton btnSave;
         
         /// <summary>
-        /// pnlManageLounge control.
+        /// pnlManageDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlManageLounge;
+        protected global::System.Web.UI.WebControls.Panel pnlManageDoorman;
         
         /// <summary>
         /// lblLocation2 control.
@@ -472,40 +472,40 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.DropDownList ddlLocation2;
         
         /// <summary>
-        /// txtFilterLounge control.
+        /// txtFilterDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFilterLounge;
+        protected global::System.Web.UI.WebControls.TextBox txtFilterDoorman;
         
         /// <summary>
-        /// lstLounge control.
+        /// lstDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstLounge;
+        protected global::System.Web.UI.WebControls.ListBox lstDoorman;
         
         /// <summary>
-        /// btnAddLounge control.
+        /// btnAddDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnAddLounge;
+        protected global::System.Web.UI.WebControls.ImageButton btnAddDoorman;
         
         /// <summary>
-        /// txtLoungeName control.
+        /// txtDoormanName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtLoungeName;
+        protected global::System.Web.UI.WebControls.TextBox txtDoormanName;
         
         /// <summary>
         /// txtNonGamingCompPrice control.
@@ -526,13 +526,13 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.TextBox txtRevenueCenter;
         
         /// <summary>
-        /// txtLoungeDescription control.
+        /// txtDoormanDescription control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtLoungeDescription;
+        protected global::System.Web.UI.WebControls.TextBox txtDoormanDescription;
         
         /// <summary>
         /// lblMessage2 control.
@@ -544,30 +544,30 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.Label lblMessage2;
         
         /// <summary>
-        /// btnCancelLounge control.
+        /// btnCancelDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnCancelLounge;
+        protected global::System.Web.UI.WebControls.ImageButton btnCancelDoorman;
         
         /// <summary>
-        /// btnSaveLounge control.
+        /// btnSaveDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnSaveLounge;
+        protected global::System.Web.UI.WebControls.ImageButton btnSaveDoorman;
         
         /// <summary>
-        /// btnDeleteLounge control.
+        /// btnDeleteDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnDeleteLounge;
+        protected global::System.Web.UI.WebControls.ImageButton btnDeleteDoorman;
     }
 }

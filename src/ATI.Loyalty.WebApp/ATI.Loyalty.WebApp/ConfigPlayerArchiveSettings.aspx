@@ -4,7 +4,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
     <link href="JS/jquery-ui.css" rel="stylesheet" type="text/css" />
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <link href="CSS/app.css" rel="stylesheet" type="text/css" />
     <link href="CSS/font-awesome.min.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>

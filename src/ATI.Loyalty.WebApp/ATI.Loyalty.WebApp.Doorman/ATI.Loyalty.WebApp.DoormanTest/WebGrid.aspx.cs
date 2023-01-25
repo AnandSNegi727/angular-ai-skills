@@ -14,15 +14,15 @@ namespace DoormanTest
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            string loungecnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();            
-            conn = new SqlDbConnectFactory(loungecnn);
-            BindLounge(1);
+            string doormancnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();            
+            conn = new SqlDbConnectFactory(doormancnn);
+            BindDoorman(1);
         }
 
-        private void BindLounge(long PropertyID)
+        private void BindDoorman(long PropertyID)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
+            List<DoormanObject> list = dal.GetDoormanList(null, PropertyID);
             WebDataGrid1.DataSource = list;
             WebDataGrid1.DataBind();
         }

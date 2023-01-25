@@ -3194,15 +3194,15 @@
     <Content Include="ucDiscretionartyCompMatrixTier.ascx" />
     <Content Include="UnlinkPlayer_Popup.aspx" />
     <Content Include="CSS\FancyButton.css" />
-    <Content Include="CSS\lounge.css" />
+    <Content Include="CSS\doorman.css" />
     <Content Include="CSS\PUMAStyles.css" />
     <Content Include="CSS\reset.css" />
     <Content Include="Default.aspx" />
     <Content Include="Images\AddEvent.png" />
     <Content Include="Images\buttonCancel.png" />
     <Content Include="Images\buttonCancel_ON.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost_ON.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost_ON.png" />
     <Content Include="Images\buttonSave.png" />
     <Content Include="Images\buttonSave_ON.png" />
     <Content Include="Images\icon-collapse.png" />
@@ -8468,7 +8468,7 @@
     </Content>
     <Content Include="App_LocalResources\PlayerDashBoardDetails.aspx.resx" />
     <Content Include="App_LocalResources\AwardReturnPrizes.aspx.resx" />
-    <Content Include="App_LocalResources\ManageLoungeCalendar.aspx.resx" />
+    <Content Include="App_LocalResources\ManageDoormanCalendar.aspx.resx" />
     <Content Include="App_LocalResources\ConfigBucketView.aspx.resx">
       <SubType>Designer</SubType>
     </Content>

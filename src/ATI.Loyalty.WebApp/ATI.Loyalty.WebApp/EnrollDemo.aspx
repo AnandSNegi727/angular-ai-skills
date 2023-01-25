@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="EnrollDemo.aspx.cs" Inherits="ATI.Loyalty.WebApp.EnrollDemo" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <link href="CSS/layout.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" type="text/css" href="css/demoButtons.css" />
     <script type="text/javascript" src="js/wacom/BigInt.js"></script>

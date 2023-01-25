@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="CSS/reset.css" type="text/css" />
     <link rel="stylesheet" href="CSS/PUMAStyles.css" type="text/css" />
     <link rel="stylesheet" href="CSS/layout.css" type="text/css" />
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
 
 <%--<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.2/jquery.min.js"></script>
 --%>
