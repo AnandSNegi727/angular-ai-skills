@@ -117,11 +117,11 @@ namespace ATI.Loyalty.Rewards.DAL
         public static readonly string usp_UC_PL_InvitedPatrons_CommitRun = "lng.usp_UC_PL_InvitedPatrons_CommitRun";
         public static readonly string usp_UC_PL_InvitedPatrons_ClearList = "lng.usp_UC_PL_InvitedPatrons_ClearList";
         public static readonly string usp_UC_PL_InvitedPatrons_ListPatronForPlayer = "lng.usp_UC_PL_InvitedPatrons_ListPatronForPlayer";
-        public static readonly string usp_UC_PL_InvitedPatrons_ListPatronsForLounge = "lng.usp_UC_PL_InvitedPatrons_ListPatronsForLounge";
-        public static readonly string usp_UC_PL_InvitedPatrons_ListPatronsForLoungeCount = "lng.usp_UC_PL_InvitedPatrons_ListPatronsForLoungeCount";
+        public static readonly string usp_UC_PL_InvitedPatrons_ListPatronsForDoorman = "lng.usp_UC_PL_InvitedPatrons_ListPatronsForLounge";
+        public static readonly string usp_UC_PL_InvitedPatrons_ListPatronsForDoormanCount = "lng.usp_UC_PL_InvitedPatrons_ListPatronsForLoungeCount";
 
-        public static readonly string usp_UC_X_LoungeAccess_Get = "lng.usp_UC_X_Lounge_Get";
-        public static readonly string usp_UC_X_LoungeAccess_Update = "lng.usp_UC_X_Lounge_Update";
+        public static readonly string usp_UC_X_DoormanAccess_Get = "lng.usp_UC_X_Lounge_Get";
+        public static readonly string usp_UC_X_DoormanAccess_Update = "lng.usp_UC_X_Lounge_Update";
 
         public static readonly string usp_UC_X_ExchangeExpirePeriodType_Get = "exc.usp_UC_X_ExchangeExpirePeriodType_Get";
         public static readonly string usp_UC_X_ExchangeSlotPlayConfig_Delete = "exc.usp_UC_X_ExchangeSlotPlayConfig_Delete";

@@ -1088,7 +1088,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForLoungeCount);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForDoormanCount);
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanId);
                 db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, blackListed);
@@ -1117,7 +1117,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForLounge);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForDoorman);
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanId);
                 db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, blackListed);
@@ -1173,7 +1173,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_LoungeAccess_Get);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_DoormanAccess_Get);
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
 
@@ -1200,7 +1200,7 @@ namespace ATI.Loyalty.Doorman.DAL
         {
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_LoungeAccess_Update);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_DoormanAccess_Update);
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, one.ID);
                 db.AddInParameter(cmd, "@UpdatedBy", DbType.String, one.UpdatedBy);

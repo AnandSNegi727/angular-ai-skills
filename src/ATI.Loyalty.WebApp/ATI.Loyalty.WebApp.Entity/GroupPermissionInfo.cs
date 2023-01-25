@@ -609,35 +609,53 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if editdoormanschedule; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITLOUNGESCHEDULE { get; set; }
+        public bool EDITDOORMANSCHEDULE { get; set; }
+
+        private bool eDITDOORMANOVERRIDE;
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanoverride.
         /// </summary>
-        /// <value>
+        /// <returns>
         ///   <c>true</c> if editdoormanoverride; otherwise, <c>false</c>.
-        /// </value>
-        public bool EDITLOUNGEOVERRIDE { get; set; }
+        /// </returns>
+        public bool GetEDITDOORMANOVERRIDE()
+        {
+            return eDITDOORMANOVERRIDE;
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanoverride.
+        /// </summary>
+        /// <param name="value">
+        ///   <c>true</c> if editdoormanoverride; otherwise, <c>false</c>.
+        /// </param>
+        public void SetEDITDOORMANOVERRIDE(bool value)
+        {
+            eDITDOORMANOVERRIDE = value;
+        }
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormans.
         /// </summary>
         /// <value>
         ///   <c>true</c> if editdoormans; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITLOUNGES { get; set; }
+        public bool EDITDOORMANS { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormantier.
         /// </summary>
         /// <value>
         ///   <c>true</c> if editdoormantier; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITLOUNGETIER { get; set; }
+        public bool EDITDOORMANTIER { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanlist.
         /// </summary>
         /// <value>
         ///   <c>true</c> if editdoormanlist; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITLOUNGELIST { get; set; }
+        public bool EDITDOORMANLIST { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is adjchoicecredit.

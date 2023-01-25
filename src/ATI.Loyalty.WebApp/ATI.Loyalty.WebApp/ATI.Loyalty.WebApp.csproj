@@ -3211,7 +3211,7 @@
     <Content Include="Images\popoverBurst.jpg" />
     <Content Include="Images\search-btn.jpg" />
     <Content Include="ManageAwardInventory.aspx" />
-    <Content Include="ManageLoungeCalendar.aspx" />
+    <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ConfigScreen.aspx" />
     <Content Include="UploadPropertyImage.aspx" />
     <Content Include="Uploads\Campaign\Images\ImageText.txt" />
@@ -5439,12 +5439,12 @@
     <Compile Include="ManageAwardInventory.aspx.designer.cs">
       <DependentUpon>ManageAwardInventory.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.designer.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.designer.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
     </Compile>
     <Compile Include="PinEntry_Popup.aspx.cs">
       <DependentUpon>PinEntry_Popup.aspx</DependentUpon>
