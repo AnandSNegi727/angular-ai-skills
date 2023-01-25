@@ -29,8 +29,8 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                string loungecnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
-                conn = new SqlDbConnectFactory(loungecnn);
+                string doormancnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+                conn = new SqlDbConnectFactory(doormancnn);
                 if (hidCurrentMonth.Value == "")
                 {
                     hidCurrentMonth.Value = DateTime.Now.Date.ToString();
@@ -47,9 +47,9 @@ namespace ATI.Loyalty.WebApp
                     BindProperty();
                     BindRuleTier();
                     ddlLocation_SelectedIndexChanged(null, null);
-                    ddlLounge_SelectedIndexChanged(null, null);
+                    ddlDoorman_SelectedIndexChanged(null, null);
 
-                    if (ddlLounge.SelectedIndex != -1)
+                    if (ddlDoorman.SelectedIndex != -1)
                     {
                         BindMonth();
                     }
@@ -63,12 +63,12 @@ namespace ATI.Loyalty.WebApp
                 lblMessageList.Text = "";
                 lblMessageTier.Text = "";
                 txtFilter.Text = "";
-                txtFilterLounge.Text = "";
-                txtFilterLoungeList.Text = "";
+                txtFilterDoorman.Text = "";
+                txtFilterDoormanList.Text = "";
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Page_Load", "Manage Lounge Calendar", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Page_Load", "Manage Doorman Calendar", ex.Message);
             }
         }
 
@@ -110,12 +110,12 @@ namespace ATI.Loyalty.WebApp
         private void ResetTab()
         {
             btnNormal.RemoveCssClass("bg-color");
-            btnManageLounge.RemoveCssClass("bg-color");
+            btnManageDoorman.RemoveCssClass("bg-color");
             btnOverride.RemoveCssClass("bg-color");
-            btnManageLoungeTier.RemoveCssClass("bg-color");
-            btnManageLoungeList.RemoveCssClass("bg-color");
+            btnManageDoormanTier.RemoveCssClass("bg-color");
+            btnManageDoormanList.RemoveCssClass("bg-color");
             pnlManageCost.Visible = false;
-            pnlManageLounge.Visible = false;
+            pnlManageDoorman.Visible = false;
             pnlManageTier.Visible = false;
             pnlManageList.Visible = false;
         }
@@ -123,13 +123,13 @@ namespace ATI.Loyalty.WebApp
         {
             if (rblAccessType.SelectedValue == "R")
             {
-                btnNormal.Text = "Manage Lounge Access Rule";
+                btnNormal.Text = "Manage Doorman Access Rule";
                 btnOverride.Text = "Manage High Volumn Period";
                 btnOverrideDetail.Text = "Rule";
             }
             else
             {
-                btnNormal.Text = "Manage Lounge Access Cost";
+                btnNormal.Text = "Manage Doorman Access Cost";
                 btnOverride.Text = "Manage Override Cost";
                 btnOverrideDetail.Text = "Cost";
             }
@@ -177,15 +177,15 @@ namespace ATI.Loyalty.WebApp
                     }
                     setPermissions();
                     break;
-                case "Lounge":
-                    pnlManageLounge.Visible = true;
+                case "Doorman":
+                    pnlManageDoorman.Visible = true;
                     setPermissions();
                     break;
                 case "Tier":
                     pnlManageTier.Visible = true;
                     setPermissions();
                     break;
-                case "LoungeList":
+                case "DoormanList":
                     pnlManageList.Visible = true;
                     setPermissions();
                     break;
@@ -195,7 +195,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnOverride_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Override Cost";
+            lblSubHeader.Text = "Doorman Calendar Control - Override Cost";
             ResetTab();
             btnOverride.AddCssClass("bg-color");
             hidActiveTab.Value = "Override";
@@ -203,7 +203,7 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnNormal_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Manage Peak and Non-Peak Cost";
+            lblSubHeader.Text = "Doorman Calendar Control - Manage Peak and Non-Peak Cost";
             ResetTab();
             btnNormal.AddCssClass("bg-color");
             hidActiveTab.Value = "Schedule";
@@ -211,30 +211,30 @@ namespace ATI.Loyalty.WebApp
         }
 
 
-        protected void btnManageLounge_Click(object sender, EventArgs e)
+        protected void btnManageDoorman_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Manage Lounge";
+            lblSubHeader.Text = "Doorman Calendar Control - Manage Doorman";
             ResetTab();
-            btnManageLounge.AddCssClass("bg-color");
-            hidActiveTab.Value = "Lounge";
+            btnManageDoorman.AddCssClass("bg-color");
+            hidActiveTab.Value = "Doorman";
             DisplayTab();
         }
-        protected void btnManageLoungeTier_Click(object sender, EventArgs e)
+        protected void btnManageDoormanTier_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Manage Tier";
+            lblSubHeader.Text = "Doorman Calendar Control - Manage Tier";
             ResetTab();
-            btnManageLoungeTier.AddCssClass("bg-color");
+            btnManageDoormanTier.AddCssClass("bg-color");
             BindTier();
             btnCancelTier_Click(null, null);
             hidActiveTab.Value = "Tier";
             DisplayTab();
         }
-        protected void btnManageLoungeList_Click(object sender, EventArgs e)
+        protected void btnManageDoormanList_Click(object sender, EventArgs e)
         {
-            lblSubHeader.Text = "Lounge Calendar Control - Manage White List";
+            lblSubHeader.Text = "Doorman Calendar Control - Manage White List";
             ResetTab();
-            btnManageLoungeList.AddCssClass("bg-color");
-            hidActiveTab.Value = "LoungeList";
+            btnManageDoormanList.AddCssClass("bg-color");
+            hidActiveTab.Value = "DoormanList";
             DisplayTab();
         }
         #endregion
@@ -247,13 +247,13 @@ namespace ATI.Loyalty.WebApp
             if (rblAccessType.SelectedValue == "R")
             {
                 month.SetSchedule(new ScheduleObject());
-                long loungeId = Convert.ToInt64(ddlLounge.SelectedValue == "" ? "0" : ddlLounge.SelectedValue);
-                List<UC_X_LoungeOverrideTierRule> twos = dal.GetLoungeOverrideTierRule(Convert.ToInt64(ddlRuleTier.SelectedValue), loungeId);
+                long doormanId = Convert.ToInt64(ddlDoorman.SelectedValue == "" ? "0" : ddlDoorman.SelectedValue);
+                List<UC_X_DoormanOverrideTierRule> twos = dal.GetDoormanOverrideTierRule(Convert.ToInt64(ddlRuleTier.SelectedValue), doormanId);
                 month.highvolumelist = twos;
             }
             else
             {
-                List<ScheduleObject> ones = dal.GetLoungeSchedule(Convert.ToInt64(value: hidLoungeScheduleID == null || hidLoungeScheduleID.Value.ToString(CultureInfo.InvariantCulture) == string.Empty ? "0" : hidLoungeScheduleID.Value), null);
+                List<ScheduleObject> ones = dal.GetDoormanSchedule(Convert.ToInt64(value: hidDoormanScheduleID == null || hidDoormanScheduleID.Value.ToString(CultureInfo.InvariantCulture) == string.Empty ? "0" : hidDoormanScheduleID.Value), null);
                 var one = new ScheduleObject();
                 if (ones.Count > 0)
                 {
@@ -261,8 +261,8 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 month.SetSchedule(one);
-                long loungeId = Convert.ToInt64(ddlLounge.SelectedValue == "" ? "0" : ddlLounge.SelectedValue);
-                List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, loungeId);
+                long doormanId = Convert.ToInt64(ddlDoorman.SelectedValue == "" ? "0" : ddlDoorman.SelectedValue);
+                List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, doormanId);
                 month.overridelist = twos;
             }
             Literal1.Text = month.innerHtml();
@@ -298,14 +298,14 @@ namespace ATI.Loyalty.WebApp
         }
 
 
-        private void BindLounge(long PropertyID)
+        private void BindDoorman(long PropertyID)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
-            ddlLounge.DataSource = list;
-            ddlLounge.DataTextField = "Name";
-            ddlLounge.DataValueField = "ID";
-            ddlLounge.DataBind();
+            List<DoormanObject> list = dal.GetDoormanList(null, PropertyID);
+            ddlDoorman.DataSource = list;
+            ddlDoorman.DataTextField = "Name";
+            ddlDoorman.DataValueField = "ID";
+            ddlDoorman.DataBind();
         }
 
         private void BindSchedule(ScheduleObject one)
@@ -319,7 +319,7 @@ namespace ATI.Loyalty.WebApp
             chkDay5.Checked = one.Friday;
             chkDay6.Checked = one.Saturday;
             chkDay7.Checked = one.Sunday;
-            hidLoungeScheduleID.Value = one.ScheduleID.ToString();
+            hidDoormanScheduleID.Value = one.ScheduleID.ToString();
             displaymonth();
         }
 
@@ -335,7 +335,7 @@ namespace ATI.Loyalty.WebApp
             lstOverrideEvent1.DataBind();
             ResetOverride();
         }
-        private void BindOverrideTierRuleList(List<UC_X_LoungeOverrideTierRule> ones)
+        private void BindOverrideTierRuleList(List<UC_X_DoormanOverrideTierRule> ones)
         {
             lstOverrideEvent.DataSource = ones;
             lstOverrideEvent.DataTextField = "Name";
@@ -350,8 +350,8 @@ namespace ATI.Loyalty.WebApp
 
         private void ResetOverride()
         {
-            hidLoungeOverrideScheduleID.Value = "";
-            hidLoungeOverrideTierRuleID.Value = "";
+            hidDoormanOverrideScheduleID.Value = "";
+            hidDoormanOverrideTierRuleID.Value = "";
             txtEventName.Text = "";
             txtFrom.Text = "";
             txtTo.Text = "";
@@ -366,19 +366,19 @@ namespace ATI.Loyalty.WebApp
             btnDeleteEvent.Visible = false;
         }
 
-        private void ResetLounge()
+        private void ResetDoorman()
         {
-            hidLoungeID.Value = "";
-            txtLoungeName.Text = "";
-            txtLoungeDescription.Text = "";
+            hidDoormanID.Value = "";
+            txtDoormanName.Text = "";
+            txtDoormanDescription.Text = "";
             txtNonGamingCompPrice.Text = "";
             txtRevenueCenter.Text = "";
             lblMessage2.Text = "";
-            btnDeleteLounge.Visible = false;
+            btnDeleteDoorman.Visible = false;
             BindOutletList(Convert.ToInt64(ddlLocation2.SelectedValue));
         }
 
-        private void ResetLoungeList()
+        private void ResetDoormanList()
         {
             chkListBasedAccess.Checked = false;
             rblFreeEntryWithListAccess.SelectedValue = "0";
@@ -405,19 +405,19 @@ namespace ATI.Loyalty.WebApp
         {
             if (ddlLocation.SelectedIndex != -1)
             {
-                BindLounge(Convert.ToInt64(ddlLocation.SelectedValue));
-                ddlLounge_SelectedIndexChanged(null, null);
-                if (hidLoungeScheduleID.Value != "")
+                BindDoorman(Convert.ToInt64(ddlLocation.SelectedValue));
+                ddlDoorman_SelectedIndexChanged(null, null);
+                if (hidDoormanScheduleID.Value != "")
                 {
                     BindMonth();
                     btnNormal_Click(null, null);
                 }
             }
         }
-        protected void ddlLounge_SelectedIndexChanged(object sender, EventArgs e)
+        protected void ddlDoorman_SelectedIndexChanged(object sender, EventArgs e)
         {
             btnSave.Enabled = true;
-            if (ddlLounge.SelectedValue == string.Empty)
+            if (ddlDoorman.SelectedValue == string.Empty)
             {
                 txtPeak.Text = string.Empty;
                 txtOffPeak.Text = string.Empty;
@@ -428,16 +428,16 @@ namespace ATI.Loyalty.WebApp
                 chkDay5.Checked = false;
                 chkDay6.Checked = false;
                 chkDay7.Checked = false;
-                hidLoungeScheduleID.Value = string.Empty;
+                hidDoormanScheduleID.Value = string.Empty;
                 month.SetSchedule(new ScheduleObject());
                 displaymonth();
                 btnSave.Enabled = false;
             }
-            if (ddlLounge.SelectedIndex != -1)
+            if (ddlDoorman.SelectedIndex != -1)
             {
                 DoormanDAL dal = new DoormanDAL(conn);
                 {
-                    List<DoormanObject> oneL = dal.GetLoungeList(Convert.ToInt64(ddlLounge.SelectedValue), null);
+                    List<DoormanObject> oneL = dal.GetDoormanList(Convert.ToInt64(ddlDoorman.SelectedValue), null);
                     hidAccessType.Value = oneL[0].AccessType;
                     rblAccessType.SelectedValue = hidAccessType.Value == "R" ? "R" : "C";
                 }
@@ -449,8 +449,8 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    DisplaySelectedLoungeSchedule();
-                    List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+                    DisplaySelectedDoormanSchedule();
+                    List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
                     BindOverrideSchedule(twos);
                     pnlRight.Visible = true;
                 }
@@ -468,7 +468,7 @@ namespace ATI.Loyalty.WebApp
                 DisplaySelectedOverrideTierRule();
             }
             else
-                DisplaySelectedLoungeSchedule();
+                DisplaySelectedDoormanSchedule();
             DisplayTab();
         }
 
@@ -482,10 +482,10 @@ namespace ATI.Loyalty.WebApp
         {
             DoormanDAL dal = new DoormanDAL(conn);
 
-            List<UC_X_LoungeTierRule> ones = dal.GetLoungeTierRule(Convert.ToInt64(ddlRuleTier.SelectedValue), Convert.ToInt64(ddlLounge.SelectedValue));
+            List<UC_X_DoormanTierRule> ones = dal.GetDoormanTierRule(Convert.ToInt64(ddlRuleTier.SelectedValue), Convert.ToInt64(ddlDoorman.SelectedValue));
             if (ones == null || ones.Count == 0)
             {
-                BindTierRule(new UC_X_LoungeTierRule());
+                BindTierRule(new UC_X_DoormanTierRule());
             }
             else
             {
@@ -496,22 +496,22 @@ namespace ATI.Loyalty.WebApp
         {
             DoormanDAL dal = new DoormanDAL(conn);
 
-            List<UC_X_LoungeOverrideTierRule> ones = dal.GetLoungeOverrideTierRule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+            List<UC_X_DoormanOverrideTierRule> ones = dal.GetDoormanOverrideTierRule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
             BindOverrideTierRuleList(ones);
         }
 
-        private void BindTierRule(UC_X_LoungeTierRule one)
+        private void BindTierRule(UC_X_DoormanTierRule one)
         {
-            hidLoungeTierRuleID.Value = one.ID.ToString();
+            hidDoormanTierRuleID.Value = one.ID.ToString();
             txtEarnedPoints.Text = string.Format("{0:N0}", one.EarnedPoints);
             txtEarnedTripsCount.Text = string.Format("{0:N0}", one.EarnedTripsCount);
             txtLostAmount.Text = string.Format("{0:N0}", one.LostAmount);
             txtLostInDays.Text = string.Format("{0:N0}", one.LostInDays);
             txtDisplayPointsForTrips.Text = string.Format("{0:N0}", one.DisplayPointsForTrips);
         }
-        private void BindOverrideTierRule(UC_X_LoungeOverrideTierRule one)
+        private void BindOverrideTierRule(UC_X_DoormanOverrideTierRule one)
         {
-            hidLoungeOverrideTierRuleID.Value = one.ID.ToString();
+            hidDoormanOverrideTierRuleID.Value = one.ID.ToString();
             txtEventName.Text = one.Name;
             txtFrom.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", one.StartTime);
             txtTo.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", one.EndTime);
@@ -524,17 +524,17 @@ namespace ATI.Loyalty.WebApp
             txtDisplayPointsForTripsO.Text = string.Format("{0:N0}", one.DisplayPointsForTrips);
         }
 
-        private void DisplaySelectedLoungeSchedule()
+        private void DisplaySelectedDoormanSchedule()
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            List<ScheduleObject> ones = dal.GetLoungeSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+            List<ScheduleObject> ones = dal.GetDoormanSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
             ScheduleObject one;
             if (ones == null || ones.Count == 0)
             {
                 one = new ScheduleObject();
                 one.ScheduleID = 0;
-                one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
-                one.Name = ddlLounge.SelectedItem.Text;
+                one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
+                one.Name = ddlDoorman.SelectedItem.Text;
                 one.Description = one.Name;
                 one.Monday = false;
                 one.Tuesday = false;
@@ -547,7 +547,7 @@ namespace ATI.Loyalty.WebApp
                 one.OffPeakPrice = 0;
                 one.Active = true;
                 one.UpdatedBy = objSessionInfo.LoginName;
-                one = dal.InsUpdLoungeSchedule(one);
+                one = dal.InsUpdDoormanSchedule(one);
                 if (one == null)
                 {
                     return;
@@ -564,16 +564,16 @@ namespace ATI.Loyalty.WebApp
         {
             if (rblAccessType.SelectedValue == "R")
             {
-                hidLoungeOverrideTierRuleID.Value = lstOverrideEvent.SelectedValue;
+                hidDoormanOverrideTierRuleID.Value = lstOverrideEvent.SelectedValue;
                 DoormanDAL dal = new DoormanDAL(conn);
-                List<UC_X_LoungeOverrideTierRule> ones = dal.GetLoungeOverrideTierRule(null, null, Convert.ToInt64(hidLoungeOverrideTierRuleID.Value));
+                List<UC_X_DoormanOverrideTierRule> ones = dal.GetDoormanOverrideTierRule(null, null, Convert.ToInt64(hidDoormanOverrideTierRuleID.Value));
                 BindOverrideTierRule(ones[0]);
             }
             else
             {
-                hidLoungeOverrideScheduleID.Value = lstOverrideEvent.SelectedValue;
+                hidDoormanOverrideScheduleID.Value = lstOverrideEvent.SelectedValue;
                 DoormanDAL dal = new DoormanDAL(conn);
-                List<OverrideScheduleObject> ones = dal.GetLoungeOverrideSchedule(Convert.ToInt64(hidLoungeOverrideScheduleID.Value), null);
+                List<OverrideScheduleObject> ones = dal.GetDoormanOverrideSchedule(Convert.ToInt64(hidDoormanOverrideScheduleID.Value), null);
                 txtEventName.Text = ones[0].Name;
                 txtFrom.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", ones[0].StartTime);
                 txtTo.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", ones[0].EndTime);
@@ -593,12 +593,12 @@ namespace ATI.Loyalty.WebApp
             DoormanDAL dal = new DoormanDAL(conn);
             if (rblAccessType.SelectedValue == "R")
             {
-                UC_X_LoungeOverrideTierRule one = new UC_X_LoungeOverrideTierRule();
-                one.ID = Convert.ToInt64(hidLoungeOverrideTierRuleID.Value);
+                UC_X_DoormanOverrideTierRule one = new UC_X_DoormanOverrideTierRule();
+                one.ID = Convert.ToInt64(hidDoormanOverrideTierRuleID.Value);
                 one.UpdatedBy = objSessionInfo.LoginName;
-                if (dal.DelLoungeOverrideTierRule(one))
+                if (dal.DelDoormanOverrideTierRule(one))
                 {
-                    List<UC_X_LoungeOverrideTierRule> twos = dal.GetLoungeOverrideTierRule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+                    List<UC_X_DoormanOverrideTierRule> twos = dal.GetDoormanOverrideTierRule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
                     BindOverrideTierRuleList(twos);
                     displaymonth();
                     lblMessage.Text = "Override Rule Deleted";
@@ -608,11 +608,11 @@ namespace ATI.Loyalty.WebApp
             {
 
                 OverrideScheduleObject one = new OverrideScheduleObject();
-                one.OverrideScheduleID = Convert.ToInt64(hidLoungeOverrideScheduleID.Value);
+                one.OverrideScheduleID = Convert.ToInt64(hidDoormanOverrideScheduleID.Value);
                 one.UpdatedBy = objSessionInfo.LoginName;
-                if (dal.DelLoungeOverrideSchedule(one))
+                if (dal.DelDoormanOverrideSchedule(one))
                 {
-                    List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+                    List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
                     BindOverrideSchedule(twos);
                     displaymonth();
                     lblMessage.Text = "Override Event Deleted";
@@ -647,15 +647,15 @@ namespace ATI.Loyalty.WebApp
             }
 
             DoormanDAL dal = new DoormanDAL(conn);
-            List<UC_X_LoungeOverrideTierRule> twos = dal.GetLoungeOverrideTierRule(Convert.ToInt64(ddlRuleTierO.SelectedValue) , Convert.ToInt64(ddlLounge.SelectedValue));
-            foreach (UC_X_LoungeOverrideTierRule two in twos)
+            List<UC_X_DoormanOverrideTierRule> twos = dal.GetDoormanOverrideTierRule(Convert.ToInt64(ddlRuleTierO.SelectedValue) , Convert.ToInt64(ddlDoorman.SelectedValue));
+            foreach (UC_X_DoormanOverrideTierRule two in twos)
             {
                 if (tmpStart > tmpEnd)
                 {
                     lblMessage.Text = "From Time cannot be after To Time";
                     return false;
                 }
-                if ((hidLoungeOverrideTierRuleID.Value == "") || (two.ID != Convert.ToInt64(hidLoungeOverrideTierRuleID.Value)))
+                if ((hidDoormanOverrideTierRuleID.Value == "") || (two.ID != Convert.ToInt64(hidDoormanOverrideTierRuleID.Value)))
                 {
                     if (tmpStart.Date <= two.StartTime.Date && tmpEnd.Date >= two.StartTime.Date)
                     {
@@ -693,8 +693,8 @@ namespace ATI.Loyalty.WebApp
             {
                 if (hidAccessType.Value != "R")
                 {
-                    DoormanObject one = new DoormanObject() { ID = Convert.ToInt64(ddlLounge.SelectedValue), Active = true, AccessType = "R", UpdatedBy = objSessionInfo.LoginName };
-                    dal.InsUpdDelLounge(one);
+                    DoormanObject one = new DoormanObject() { ID = Convert.ToInt64(ddlDoorman.SelectedValue), Active = true, AccessType = "R", UpdatedBy = objSessionInfo.LoginName };
+                    dal.InsUpdDelDoorman(one);
                 }
                 if (hidActiveTab.Value == "Override")
                 {
@@ -702,10 +702,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         // Save Peak/OffPeak Value
 
-                        UC_X_LoungeOverrideTierRule one = new UC_X_LoungeOverrideTierRule();
-                        one.ID = hidLoungeOverrideTierRuleID.Value == "" ? 0 : Convert.ToInt64(hidLoungeOverrideTierRuleID.Value);
+                        UC_X_DoormanOverrideTierRule one = new UC_X_DoormanOverrideTierRule();
+                        one.ID = hidDoormanOverrideTierRuleID.Value == "" ? 0 : Convert.ToInt64(hidDoormanOverrideTierRuleID.Value);
                         one.TierID = Convert.ToInt64(ddlRuleTierO.SelectedValue);
-                        one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
+                        one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
                         one.Name = txtEventName.Text;
                         one.Description = txtEventName.Text;
                         one.StartTime = Convert.ToDateTime(txtFrom.Text);
@@ -717,8 +717,8 @@ namespace ATI.Loyalty.WebApp
                         one.DisplayPointsForTrips = Convert.ToInt32(txtDisplayPointsForTripsO.Text);
                         one.Active = true;
                         one.UpdatedBy = objSessionInfo.LoginName;
-                        long oneID = dal.InsUpdLoungeOverrideTierRule(one);
-                        List<UC_X_LoungeOverrideTierRule> twos = dal.GetLoungeOverrideTierRule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+                        long oneID = dal.InsUpdDoormanOverrideTierRule(one);
+                        List<UC_X_DoormanOverrideTierRule> twos = dal.GetDoormanOverrideTierRule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
                         BindOverrideTierRuleList(twos);
                         displaymonth();
                         lblMessage.Text = "Override Rule Saved!";
@@ -730,10 +730,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         // Save Peak/OffPeak Value
 
-                        UC_X_LoungeTierRule one = new UC_X_LoungeTierRule();
-                        one.ID = hidLoungeTierRuleID.Value==""?0:Convert.ToInt64(hidLoungeTierRuleID.Value);
+                        UC_X_DoormanTierRule one = new UC_X_DoormanTierRule();
+                        one.ID = hidDoormanTierRuleID.Value==""?0:Convert.ToInt64(hidDoormanTierRuleID.Value);
                         one.TierID = Convert.ToInt64(ddlRuleTier.SelectedValue);
-                        one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
+                        one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
                         one.EarnedPoints = Convert.ToDecimal(txtEarnedPoints.Text);
                         one.EarnedTripsCount = Convert.ToInt32(txtEarnedTripsCount.Text);
                         one.LostAmount = Convert.ToDecimal(txtLostAmount.Text);
@@ -741,7 +741,7 @@ namespace ATI.Loyalty.WebApp
                         one.DisplayPointsForTrips = Convert.ToInt32(txtDisplayPointsForTrips.Text);
                         one.Active = true;
                         one.UpdatedBy = objSessionInfo.LoginName;
-                        long oneID = dal.InsUpdLoungeTierRule(one);
+                        long oneID = dal.InsUpdDoormanTierRule(one);
                         displaymonth();
                         lblMessage.Text = "Access Rule Saved!";
                     }
@@ -751,8 +751,8 @@ namespace ATI.Loyalty.WebApp
             {
                 if (hidAccessType.Value == "R")
                 {
-                    DoormanObject one = new DoormanObject() { ID = Convert.ToInt64(ddlLounge.SelectedValue), Active = true, AccessType = "C", UpdatedBy = objSessionInfo.LoginName };
-                    dal.InsUpdDelLounge(one);
+                    DoormanObject one = new DoormanObject() { ID = Convert.ToInt64(ddlDoorman.SelectedValue), Active = true, AccessType = "C", UpdatedBy = objSessionInfo.LoginName };
+                    dal.InsUpdDelDoorman(one);
                 }
                 if (pnlOverride.Visible)
                 {
@@ -761,24 +761,24 @@ namespace ATI.Loyalty.WebApp
                     if (ValidOverrideSchedule())
                     {
                         OverrideScheduleObject one = new OverrideScheduleObject();
-                        if (hidLoungeOverrideScheduleID.Value == "")
+                        if (hidDoormanOverrideScheduleID.Value == "")
                         {
                             one.OverrideScheduleID = 0;
                         }
                         else
                         {
-                            one.OverrideScheduleID = Convert.ToInt64(hidLoungeOverrideScheduleID.Value);
+                            one.OverrideScheduleID = Convert.ToInt64(hidDoormanOverrideScheduleID.Value);
                         }
                         one.Name = txtEventName.Text;
                         one.Description = txtEventName.Text;
-                        one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
+                        one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
                         one.StartTime = Convert.ToDateTime(txtFrom.Text);
                         one.EndTime = Convert.ToDateTime(txtTo.Text);
                         one.Price = Convert.ToDecimal(txtCost.Text);
                         one.Active = true;
                         one.UpdatedBy = objSessionInfo.LoginName;
-                        dal.InsUpdLoungeOverrideSchedule(one);
-                        List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+                        dal.InsUpdDoormanOverrideSchedule(one);
+                        List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
                         BindOverrideSchedule(twos);
                         displaymonth();
                         lblMessage.Text = "Override Event Saved!";
@@ -790,9 +790,9 @@ namespace ATI.Loyalty.WebApp
                     {
                         // Save Peak/OffPeak Value
                         ScheduleObject one = new ScheduleObject();
-                        one.ScheduleID = Convert.ToInt64(hidLoungeScheduleID.Value);
-                        one.LoungeID = Convert.ToInt64(ddlLounge.SelectedValue);
-                        one.Name = ddlLounge.SelectedItem.Text;
+                        one.ScheduleID = Convert.ToInt64(hidDoormanScheduleID.Value);
+                        one.DoormanID = Convert.ToInt64(ddlDoorman.SelectedValue);
+                        one.Name = ddlDoorman.SelectedItem.Text;
                         one.Description = one.Name;
                         one.Monday = chkDay1.Checked;
                         one.Tuesday = chkDay2.Checked;
@@ -805,7 +805,7 @@ namespace ATI.Loyalty.WebApp
                         one.OffPeakPrice = Convert.ToDecimal(txtOffPeak.Text);
                         one.Active = true;
                         one.UpdatedBy = objSessionInfo.LoginName;
-                        dal.InsUpdLoungeSchedule(one);
+                        dal.InsUpdDoormanSchedule(one);
                         displaymonth();
                         lblMessage.Text = "Peak and Non-Peak Cost Saved!";
                     }
@@ -814,7 +814,7 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            ddlLounge_SelectedIndexChanged(null, null);
+            ddlDoorman_SelectedIndexChanged(null, null);
         }
 
         private bool ValidSchedule()
@@ -859,7 +859,7 @@ namespace ATI.Loyalty.WebApp
             }
 
             DoormanDAL dal = new DoormanDAL(conn);
-            List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
+            List<OverrideScheduleObject> twos = dal.GetDoormanOverrideSchedule(null, Convert.ToInt64(ddlDoorman.SelectedValue));
             foreach (OverrideScheduleObject two in twos)
             {
                 if (tmpStart > tmpEnd)
@@ -867,7 +867,7 @@ namespace ATI.Loyalty.WebApp
                     lblMessage.Text = "From Time cannot be after To Time";
                     return false;
                 }
-                if ((hidLoungeOverrideScheduleID.Value == "") || (two.OverrideScheduleID != Convert.ToInt64(hidLoungeOverrideScheduleID.Value)))
+                if ((hidDoormanOverrideScheduleID.Value == "") || (two.OverrideScheduleID != Convert.ToInt64(hidDoormanOverrideScheduleID.Value)))
                 {
                     if (tmpStart.Date <= two.StartTime.Date && tmpEnd.Date >= two.StartTime.Date)
                     {
@@ -890,12 +890,12 @@ namespace ATI.Loyalty.WebApp
 
         private void setPermissions()
         {
-            btnManageLounge.Visible = objGroupPermission.EDITLOUNGES;
-            btnManageLoungeTier.Visible = objGroupPermission.EDITLOUNGETIER;
-            btnManageLoungeList.Visible = objGroupPermission.EDITLOUNGELIST;
+            btnManageDoorman.Visible = objGroupPermission.EDITDOORMANS;
+            btnManageDoormanTier.Visible = objGroupPermission.EDITDOORMANTIER;
+            btnManageDoormanList.Visible = objGroupPermission.EDITDOORMANLIST;
             if (!pnlOverride.Visible)
             {
-                if (!objGroupPermission.EDITLOUNGESCHEDULE)
+                if (!objGroupPermission.EDITDOORMANSCHEDULE)
                 {
                     pnlNormal.Enabled = false;
                     btnSave.Enabled = false;
@@ -908,7 +908,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                if (!objGroupPermission.EDITLOUNGEOVERRIDE)
+                if (!objGroupPermission.EDITDOORMANOVERRIDE)
                 {
                     btnSave.Enabled = false;
                     pnlOverride.Enabled = false;
@@ -927,38 +927,38 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
                 
-        #region Action for Manage Lounges
+        #region Action for Manage Doormans
         protected void ddlLocation2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            BindManageLounge(Convert.ToInt64(ddlLocation2.SelectedValue));
-            ResetLounge();
+            BindManageDoorman(Convert.ToInt64(ddlLocation2.SelectedValue));
+            ResetDoorman();
         }
-        private void BindManageLounge(long PropertyID)
+        private void BindManageDoorman(long PropertyID)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
-            lstLounge.DataSource = list;
-            lstLounge.DataTextField = "Name";
-            lstLounge.DataValueField = "ID";
-            lstLounge.DataBind();
-            lstLounge1.DataSource = list;
-            lstLounge1.DataTextField = "Name";
-            lstLounge1.DataValueField = "ID";
-            lstLounge1.DataBind();
+            List<DoormanObject> list = dal.GetDoormanList(null, PropertyID);
+            lstDoorman.DataSource = list;
+            lstDoorman.DataTextField = "Name";
+            lstDoorman.DataValueField = "ID";
+            lstDoorman.DataBind();
+            lstDoorman1.DataSource = list;
+            lstDoorman1.DataTextField = "Name";
+            lstDoorman1.DataValueField = "ID";
+            lstDoorman1.DataBind();
         }
-        protected void lstLounge_SelectedIndexChanged(object sender, EventArgs e)
+        protected void lstDoorman_SelectedIndexChanged(object sender, EventArgs e)
         {
-            hidLoungeID.Value = lstLounge.SelectedValue;
+            hidDoormanID.Value = lstDoorman.SelectedValue;
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> ones = dal.GetLoungeList(Convert.ToInt64(hidLoungeID.Value), null);
-            txtLoungeName.Text = ones[0].Name;
+            List<DoormanObject> ones = dal.GetDoormanList(Convert.ToInt64(hidDoormanID.Value), null);
+            txtDoormanName.Text = ones[0].Name;
             txtNonGamingCompPrice.Text = string.Format("{0}", ones[0].NonGamingCompPrice);
             txtRevenueCenter.Text = ones[0].RevenueCenter;
-            txtLoungeDescription.Text = ones[0].Description;
+            txtDoormanDescription.Text = ones[0].Description;
             ddlOutletList.SelectedValue = activeOutlet(ones[0].OutletID) ? ones[0].OutletID.ToString() : "0";
             hidAccessType.Value = ones[0].AccessType;
 
-            btnDeleteLounge.Visible = true;
+            btnDeleteDoorman.Visible = true;
 
         }
 
@@ -983,64 +983,64 @@ namespace ATI.Loyalty.WebApp
 
             return active;
         }
-        protected void btnDeleteLounge_Click(object sender, EventArgs e)
+        protected void btnDeleteDoorman_Click(object sender, EventArgs e)
         {
             DoormanDAL dal = new DoormanDAL(conn);
 
             DoormanObject one = new DoormanObject();
-            one.ID = Convert.ToInt64(hidLoungeID.Value);
+            one.ID = Convert.ToInt64(hidDoormanID.Value);
             one.Active = false;
             one.UpdatedBy = objSessionInfo.LoginName;
-            dal.InsUpdDelLounge(one);
-            BindManageLounge(Convert.ToInt64(ddlLocation2.SelectedValue));
-            BindLounge(Convert.ToInt64(ddlLocation.SelectedValue));
-            ddlLounge_SelectedIndexChanged(null, null);
-            ResetLounge();
-            lblMessage2.Text = "Lounge Deleted!";
+            dal.InsUpdDelDoorman(one);
+            BindManageDoorman(Convert.ToInt64(ddlLocation2.SelectedValue));
+            BindDoorman(Convert.ToInt64(ddlLocation.SelectedValue));
+            ddlDoorman_SelectedIndexChanged(null, null);
+            ResetDoorman();
+            lblMessage2.Text = "Doorman Deleted!";
         }
-        protected void btnSaveLounge_Click(object sender, EventArgs e)
+        protected void btnSaveDoorman_Click(object sender, EventArgs e)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            if (ValidLounge())
+            if (ValidDoorman())
             {
                 DoormanObject one = new DoormanObject();
-                if (hidLoungeID.Value == "")
+                if (hidDoormanID.Value == "")
                 {
                     one.ID = 0;
                 }
                 else
                 {
-                    one.ID = Convert.ToInt64(hidLoungeID.Value);
+                    one.ID = Convert.ToInt64(hidDoormanID.Value);
                 }
-                one.Name = txtLoungeName.Text;
-                one.Description = txtLoungeDescription.Text;
+                one.Name = txtDoormanName.Text;
+                one.Description = txtDoormanDescription.Text;
                 one.NonGamingCompPrice = Convert.ToDecimal(txtNonGamingCompPrice.Text);
                 one.RevenueCenter = txtRevenueCenter.Text;
                 one.Active = true;
                 one.PropertyID = Convert.ToInt64(ddlLocation2.SelectedValue);
                 one.UpdatedBy = objSessionInfo.LoginName;
                 one.OutletID = ddlOutletList.SelectedValue == "0" ? 0 : Convert.ToInt64(ddlOutletList.SelectedValue);
-                dal.InsUpdDelLounge(one);
-                BindManageLounge(Convert.ToInt64(ddlLocation2.SelectedValue));
-                BindLounge(Convert.ToInt64(ddlLocation.SelectedValue));
+                dal.InsUpdDelDoorman(one);
+                BindManageDoorman(Convert.ToInt64(ddlLocation2.SelectedValue));
+                BindDoorman(Convert.ToInt64(ddlLocation.SelectedValue));
                 ddlLocationList_SelectedIndexChanged(null, null);
-                ddlLounge_SelectedIndexChanged(null, null);
-                ResetLounge();
+                ddlDoorman_SelectedIndexChanged(null, null);
+                ResetDoorman();
                 DisplayTab();
-                lblMessage2.Text = "Lounge Saved!";
+                lblMessage2.Text = "Doorman Saved!";
             }
         }
-        protected void btnAddLounge_Click(object sender, EventArgs e)
+        protected void btnAddDoorman_Click(object sender, EventArgs e)
         {
-            lstLounge.SelectedIndex = -1;
-            ResetLounge();
+            lstDoorman.SelectedIndex = -1;
+            ResetDoorman();
 
         }
-        private bool ValidLounge()
+        private bool ValidDoorman()
         {
-            if (txtLoungeName.Text == "")
+            if (txtDoormanName.Text == "")
             {
-                lblMessage2.Text = "Lounge Name is required";
+                lblMessage2.Text = "Doorman Name is required";
                 return false;
             }
             decimal tmp;
@@ -1052,18 +1052,18 @@ namespace ATI.Loyalty.WebApp
             return true;
         }
 
-        protected void btnCancelLounge_Click(object sender, EventArgs e)
+        protected void btnCancelDoorman_Click(object sender, EventArgs e)
         {
             ddlLocation2_SelectedIndexChanged(null, null);
         }
         #endregion
 
-        #region Manage Lounge Tier
+        #region Manage Doorman Tier
         protected void lstTier_SelectedIndexChanged(object sender, EventArgs e)
         {
             long tierID = Convert.ToInt64(lstTier.SelectedValue);
             DoormanDAL dal = new DoormanDAL(conn);
-            List<LoungeTier> list = dal.GetLoungeTier(null, tierID, null, null);
+            List<DoormanTier> list = dal.GetDoormanTier(null, tierID, null, null);
             if (list == null || list.Count == 0)
             {
                 chkFreeEntry.Checked = false;
@@ -1090,14 +1090,14 @@ namespace ATI.Loyalty.WebApp
         {
             if (ValidTier())
             {
-                LoungeTier one = new LoungeTier();
+                DoormanTier one = new DoormanTier();
                 one.TierID = Convert.ToInt64(lstTier.SelectedValue);
                 one.FreeEntry = chkFreeEntry.Checked;
                 one.EntriesPerDay = Convert.ToInt32(txtEntriesPerDay.Text);
                 one.CompanionsPerDay = Convert.ToInt32(txtCompanionsPerDay.Text);
                 one.UpdatedBy = objSessionInfo.LoginName;
                 DoormanDAL dal = new DoormanDAL(conn);
-                if (dal.UpdLoungeTier(one))
+                if (dal.UpdDoormanTier(one))
                 {
                     lblMessageTier.Text = "Tier Saved!";
                 }
@@ -1136,16 +1136,16 @@ namespace ATI.Loyalty.WebApp
         }
         #endregion
 
-        #region Manage Lounge White/Black List
+        #region Manage Doorman White/Black List
 
         #region Display
         protected void ddlLocationList_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ddlLocationList.SelectedIndex != -1)
             {
-                BindManageLoungeList(Convert.ToInt64(ddlLocationList.SelectedValue));
-                ResetLoungeList();
-                lstLoungeList_SelectedIndexChanged(null, null);
+                BindManageDoormanList(Convert.ToInt64(ddlLocationList.SelectedValue));
+                ResetDoormanList();
+                lstDoormanList_SelectedIndexChanged(null, null);
             }
         }
         private void BindOutletList(long PropertyID)
@@ -1158,33 +1158,33 @@ namespace ATI.Loyalty.WebApp
             ddlOutletList.DataBind();
             ddlOutletList.Items.Insert(0, new ListItem("Select Outlet", "0"));
         }
-        private void BindManageLoungeList(long PropertyID)
+        private void BindManageDoormanList(long PropertyID)
         {
             DoormanDAL dal = new DoormanDAL(conn);
-            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
-            lstLoungeList.DataSource = list;
-            lstLoungeList.DataTextField = "Name";
-            lstLoungeList.DataValueField = "ID";
-            lstLoungeList.DataBind();
-            lstLoungeList1.DataSource = list;
-            lstLoungeList1.DataTextField = "Name";
-            lstLoungeList1.DataValueField = "ID";
-            lstLoungeList1.DataBind();
+            List<DoormanObject> list = dal.GetDoormanList(null, PropertyID);
+            lstDoormanList.DataSource = list;
+            lstDoormanList.DataTextField = "Name";
+            lstDoormanList.DataValueField = "ID";
+            lstDoormanList.DataBind();
+            lstDoormanList1.DataSource = list;
+            lstDoormanList1.DataTextField = "Name";
+            lstDoormanList1.DataValueField = "ID";
+            lstDoormanList1.DataBind();
         }
-        protected void lstLoungeList_SelectedIndexChanged(object sender, EventArgs e)
+        protected void lstDoormanList_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
-                long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);
-                LoungeListDAL dal = new LoungeListDAL();
-                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(LoungeID, false).ToString();
+                long DoormanID = Convert.ToInt64(lstDoormanList.SelectedValue);
+                DoormanListDAL dal = new DoormanListDAL();
+                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(DoormanID, false).ToString();
                 txtBrowserWhitelist.Text = btnWhiteListCount.Text;
                 txtFindPlayerWhitelist.Text = btnWhiteListCount.Text;
-                btnBlackListCount.Text = dal.GetInvitedPlayersCount(LoungeID, true).ToString();
+                btnBlackListCount.Text = dal.GetInvitedPlayersCount(DoormanID, true).ToString();
                 txtBrowserBlacklist.Text = btnBlackListCount.Text;
                 txtFindPlayerBlacklist.Text = btnBlackListCount.Text;
 
-                LoungeAccess one = dal.GetLoungeAccess(LoungeID);
+                DoormanAccess one = dal.GetDoormanAccess(DoormanID);
                 chkListBasedAccess.Checked = one.ListBasedAccess;
                 rblFreeEntryWithListAccess.SelectedValue = one.FreeEntryWithListAccess ? "1" : "0";
                 chkListBasedAccess.Enabled = true;
@@ -1194,7 +1194,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                ResetLoungeList();
+                ResetDoormanList();
                 chkListBasedAccess.Enabled = false;
                 pnlWhiteList.Enabled = false;
                 pnlListOrTier.Enabled = false;
@@ -1204,23 +1204,23 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnSaveList_Click(object sender, EventArgs e)
         {
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
-                long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);
-                LoungeListDAL dal = new LoungeListDAL();
-                LoungeAccess one = new LoungeAccess();
-                one.ID = LoungeID;
+                long DoormanID = Convert.ToInt64(lstDoormanList.SelectedValue);
+                DoormanListDAL dal = new DoormanListDAL();
+                DoormanAccess one = new DoormanAccess();
+                one.ID = DoormanID;
                 one.ListBasedAccess = chkListBasedAccess.Checked;
                 one.FreeEntryWithListAccess = rblFreeEntryWithListAccess.SelectedValue == "1";
                 one.UpdatedBy = objSessionInfo.LoginName;
-                dal.UpdateLoungeAccess(one);
-                lblMessageList.Text = "Lounge Access Updated";
+                dal.UpdateDoormanAccess(one);
+                lblMessageList.Text = "Doorman Access Updated";
             }
         }
         protected void btnCancelList_Click(object sender, EventArgs e)
         {
-            lstLoungeList.SelectedIndex = -1;
-            lstLoungeList_SelectedIndexChanged(null, null);
+            lstDoormanList.SelectedIndex = -1;
+            lstDoormanList_SelectedIndexChanged(null, null);
         }
         protected void chkListBasedAccess_CheckedChanged(object sender, EventArgs e)
         {
@@ -1264,37 +1264,37 @@ namespace ATI.Loyalty.WebApp
         }
         private void ProcessingUploadedFile(string uploadfilecontent)
         {
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
-                long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);
+                long DoormanID = Convert.ToInt64(lstDoormanList.SelectedValue);
                 string[] line = uploadfilecontent.Split(Environment.NewLine.ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
 
                 DoormanPatronsRun oneRun = new DoormanPatronsRun();
                 oneRun.ListFile = FileUpload1.FileName;
-                oneRun.LoungeID = LoungeID;
+                oneRun.DoormanID = DoormanID;
                 oneRun.RunDate = DateTime.Now;
                 oneRun.User = objSessionInfo.LoginName;
 
-                LoungeListDAL dal = new LoungeListDAL();
-                dal.BeginLoungeInvitedPatronsRun(oneRun);
+                DoormanListDAL dal = new DoormanListDAL();
+                dal.BeginDoormanInvitedPatronsRun(oneRun);
 
                 string externalPlayerID = string.Empty;
                 foreach (string row in line)
                 {
-                    LoungePatrons one = new LoungePatrons();
+                    DoormanPatrons one = new DoormanPatrons();
                     one.BlackListed = (rbWhitelist.SelectedValue == "1");
-                    one.LoungeID = oneRun.LoungeID;
+                    one.DoormanID = oneRun.DoormanID;
                     one.InvitedDate = oneRun.RunDate;
                     one.RunID = oneRun.ID;
                     one.UniversalPlayerID = Utitlity.StringModifier.AdjustUniversalPlayerIdLength(row, out externalPlayerID);
-                    dal.AddLoungeInvitedPatron(oneRun.ID, oneRun.LoungeID, one);
+                    dal.AddDoormanInvitedPatron(oneRun.ID, oneRun.DoormanID, one);
                 }
-                dal.CompleteLoungeInvitedPatronsRun(oneRun.ID);
+                dal.CompleteDoormanInvitedPatronsRun(oneRun.ID);
 
-                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(LoungeID, false).ToString();
+                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(DoormanID, false).ToString();
                 txtBrowserWhitelist.Text = btnWhiteListCount.Text;
                 txtFindPlayerWhitelist.Text = btnWhiteListCount.Text;
-                btnBlackListCount.Text = dal.GetInvitedPlayersCount(LoungeID, true).ToString();
+                btnBlackListCount.Text = dal.GetInvitedPlayersCount(DoormanID, true).ToString();
                 txtBrowserBlacklist.Text = btnBlackListCount.Text;
                 txtFindPlayerBlacklist.Text = btnBlackListCount.Text;
             }
@@ -1319,14 +1319,14 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnClearYes_Click(object sender, EventArgs e)
         {
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
-                long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);
+                long DoormanID = Convert.ToInt64(lstDoormanList.SelectedValue);
 
-                LoungeListDAL dal = new LoungeListDAL();
-                dal.ClearLoungeInvitedPatrons(LoungeID);
-                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(LoungeID, false).ToString();
-                btnBlackListCount.Text = dal.GetInvitedPlayersCount(LoungeID, true).ToString();
+                DoormanListDAL dal = new DoormanListDAL();
+                dal.ClearDoormanInvitedPatrons(DoormanID);
+                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(DoormanID, false).ToString();
+                btnBlackListCount.Text = dal.GetInvitedPlayersCount(DoormanID, true).ToString();
                 txtBrowserWhitelist.Text = btnWhiteListCount.Text;
                 txtBrowserBlacklist.Text = btnBlackListCount.Text;
                 txtFindPlayerWhitelist.Text = btnWhiteListCount.Text;
@@ -1360,17 +1360,17 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddPlayerSave_Click(object sender, EventArgs e)
         {
             if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtAddPlayerPlayerID, "Player ID", lblAddPlayerMessage)) return;
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
                 string externalPlayerID = string.Empty;
-                long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);
-                LoungePatrons one = new LoungePatrons();
+                long DoormanID = Convert.ToInt64(lstDoormanList.SelectedValue);
+                DoormanPatrons one = new DoormanPatrons();
                 one.BlackListed = (rbWhitelist.SelectedValue == "1");
-                one.LoungeID = LoungeID;
+                one.DoormanID = DoormanID;
                 one.InvitedDate = DateTime.Now;
                 one.RunID = 0;
                 one.UniversalPlayerID = Utitlity.StringModifier.AdjustUniversalPlayerIdLength(txtAddPlayerPlayerID.Text, out externalPlayerID);
-                LoungeListDAL dal = new LoungeListDAL();
+                DoormanListDAL dal = new DoormanListDAL();
                 long playerId = dal.FindPlayerID(one.UniversalPlayerID);
                 if (playerId == 0)
                 {
@@ -1378,11 +1378,11 @@ namespace ATI.Loyalty.WebApp
                     return;
                 }
                 one.BlackListed = chkAddPlayerBlacklist.Checked;
-                dal.AddLoungeInvitedPatron(0, LoungeID, one);
-                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(LoungeID, false).ToString();
+                dal.AddDoormanInvitedPatron(0, DoormanID, one);
+                btnWhiteListCount.Text = dal.GetInvitedPlayersCount(DoormanID, false).ToString();
                 txtBrowserWhitelist.Text = btnWhiteListCount.Text;
                 txtFindPlayerWhitelist.Text = btnWhiteListCount.Text;
-                btnBlackListCount.Text = dal.GetInvitedPlayersCount(LoungeID, true).ToString();
+                btnBlackListCount.Text = dal.GetInvitedPlayersCount(DoormanID, true).ToString();
                 txtBrowserBlacklist.Text = btnBlackListCount.Text;
                 txtFindPlayerBlacklist.Text = btnBlackListCount.Text;
 
@@ -1404,13 +1404,13 @@ namespace ATI.Loyalty.WebApp
         protected void btnFindPlayerSave_Click(object sender, EventArgs e)
         {
             if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtFindPlayerPlayerID, "Player ID", lblFindPlayerMessage)) return;
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
-                long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);
+                long DoormanID = Convert.ToInt64(lstDoormanList.SelectedValue);
                 string externalPlayerID = string.Empty;
-                LoungeListDAL dal = new LoungeListDAL();
+                DoormanListDAL dal = new DoormanListDAL();
                 wdgList.ClearDataSource();
-                wdgList.DataSource = dal.ListPlayerInvitedEvents(Utitlity.StringModifier.AdjustUniversalPlayerIdLength(txtFindPlayerPlayerID.Text,out externalPlayerID), LoungeID, 100, 1);
+                wdgList.DataSource = dal.ListPlayerInvitedEvents(Utitlity.StringModifier.AdjustUniversalPlayerIdLength(txtFindPlayerPlayerID.Text,out externalPlayerID), DoormanID, 100, 1);
                 wdgList.DataBind();
                 wdwFindPlayerList.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 wdwFindPlayerList.Visible = true;
@@ -1424,9 +1424,9 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnWhiteListCount_Click(object sender, EventArgs e)
         {
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
-                Session["LoungeID"] = lstLoungeList.SelectedValue;
+                Session["DoormanID"] = lstDoormanList.SelectedValue;
                 Session["BlackList"] = false;
                 wdwBrowserList.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 wdwBrowserList.Visible = true;
@@ -1434,9 +1434,9 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnBlackListCount_Click(object sender, EventArgs e)
         {
-            if (lstLoungeList.SelectedItem != null)
+            if (lstDoormanList.SelectedItem != null)
             {
-                Session["LoungeID"] = lstLoungeList.SelectedValue;
+                Session["DoormanID"] = lstDoormanList.SelectedValue;
                 Session["BlackList"] = true;
                 wdwBrowserList.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                 wdwBrowserList.Visible = true;
