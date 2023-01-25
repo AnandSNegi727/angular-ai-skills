@@ -24,49 +24,49 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hidCurrentMonth;
 
         /// <summary>
-        /// hidDoormanScheduleID control.
+        /// hidLoungeScheduleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidDoormanScheduleID;
+        protected global::System.Web.UI.WebControls.HiddenField hidLoungeScheduleID;
 
         /// <summary>
-        /// hidDoormanOverrideScheduleID control.
+        /// hidLoungeOverrideScheduleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidDoormanOverrideScheduleID;
+        protected global::System.Web.UI.WebControls.HiddenField hidLoungeOverrideScheduleID;
 
         /// <summary>
-        /// hidDoormanTierRuleID control.
+        /// hidLoungeTierRuleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidDoormanTierRuleID;
+        protected global::System.Web.UI.WebControls.HiddenField hidLoungeTierRuleID;
 
         /// <summary>
-        /// hidDoormanOverrideTierRuleID control.
+        /// hidLoungeOverrideTierRuleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidDoormanOverrideTierRuleID;
+        protected global::System.Web.UI.WebControls.HiddenField hidLoungeOverrideTierRuleID;
 
         /// <summary>
-        /// hidDoormanID control.
+        /// hidLoungeID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidDoormanID;
+        protected global::System.Web.UI.WebControls.HiddenField hidLoungeID;
 
         /// <summary>
         /// hidAccessType control.
@@ -114,31 +114,31 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnOverride;
 
         /// <summary>
-        /// btnManageDoorman control.
+        /// btnManageLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnManageDoorman;
+        protected global::System.Web.UI.WebControls.Button btnManageLounge;
 
         /// <summary>
-        /// btnManageDoormanTier control.
+        /// btnManageLoungeTier control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnManageDoormanTier;
+        protected global::System.Web.UI.WebControls.Button btnManageLoungeTier;
 
         /// <summary>
-        /// btnManageDoormanList control.
+        /// btnManageLoungeList control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnManageDoormanList;
+        protected global::System.Web.UI.WebControls.Button btnManageLoungeList;
 
         /// <summary>
         /// lblSubHeader control.
@@ -195,13 +195,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label Label2;
 
         /// <summary>
-        /// ddlDoorman control.
+        /// ddlLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlDoorman;
+        protected global::System.Web.UI.WebControls.DropDownList ddlLounge;
 
         /// <summary>
         /// pnlBasic control.
@@ -699,13 +699,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnSave;
 
         /// <summary>
-        /// pnlManageDoorman control.
+        /// pnlManageLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlManageDoorman;
+        protected global::System.Web.UI.WebControls.Panel pnlManageLounge;
 
         /// <summary>
         /// lblLocation2 control.
@@ -726,49 +726,49 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddlLocation2;
 
         /// <summary>
-        /// txtFilterDoorman control.
+        /// txtFilterLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFilterDoorman;
+        protected global::System.Web.UI.WebControls.TextBox txtFilterLounge;
 
         /// <summary>
-        /// lstDoorman control.
+        /// lstLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstDoorman;
+        protected global::System.Web.UI.WebControls.ListBox lstLounge;
 
         /// <summary>
-        /// lstDoorman1 control.
+        /// lstLounge1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstDoorman1;
+        protected global::System.Web.UI.WebControls.ListBox lstLounge1;
 
         /// <summary>
-        /// btnAddDoorman control.
+        /// btnAddLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnAddDoorman;
+        protected global::System.Web.UI.WebControls.ImageButton btnAddLounge;
 
         /// <summary>
-        /// txtDoormanName control.
+        /// txtLoungeName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDoormanName;
+        protected global::System.Web.UI.WebControls.TextBox txtLoungeName;
 
         /// <summary>
         /// ddlOutletList control.
@@ -798,13 +798,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtRevenueCenter;
 
         /// <summary>
-        /// txtDoormanDescription control.
+        /// txtLoungeDescription control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDoormanDescription;
+        protected global::System.Web.UI.WebControls.TextBox txtLoungeDescription;
 
         /// <summary>
         /// lblMessage2 control.
@@ -816,31 +816,31 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblMessage2;
 
         /// <summary>
-        /// btnCancelDoorman control.
+        /// btnCancelLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnCancelDoorman;
+        protected global::System.Web.UI.WebControls.Button btnCancelLounge;
 
         /// <summary>
-        /// btnSaveDoorman control.
+        /// btnSaveLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSaveDoorman;
+        protected global::System.Web.UI.WebControls.Button btnSaveLounge;
 
         /// <summary>
-        /// btnDeleteDoorman control.
+        /// btnDeleteLounge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDeleteDoorman;
+        protected global::System.Web.UI.WebControls.Button btnDeleteLounge;
 
         /// <summary>
         /// pnlManageTier control.
@@ -951,31 +951,31 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddlLocationList;
 
         /// <summary>
-        /// txtFilterDoormanList control.
+        /// txtFilterLoungeList control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFilterDoormanList;
+        protected global::System.Web.UI.WebControls.TextBox txtFilterLoungeList;
 
         /// <summary>
-        /// lstDoormanList control.
+        /// lstLoungeList control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstDoormanList;
+        protected global::System.Web.UI.WebControls.ListBox lstLoungeList;
 
         /// <summary>
-        /// lstDoormanList1 control.
+        /// lstLoungeList1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstDoormanList1;
+        protected global::System.Web.UI.WebControls.ListBox lstLoungeList1;
 
         /// <summary>
         /// chkListBasedAccess control.
