@@ -517,6 +517,7 @@ namespace ATI.Loyalty.WebApp
             }
             foreach (var playerComp in lstPLayerComp)
             {
+                playerComp.BalanceCompAmount = playerComp.CompAmount;
                 playerComp.CompAmount = Convert.ToDecimal(GetFormattedAmount(null, playerComp.CompAmount, playerComp.DataPrecision));
                 if (localZone != null)
                 {
@@ -1189,7 +1190,7 @@ namespace ATI.Loyalty.WebApp
             {
                 decimal actualValue;
 
-                bool isNegativeAmount = item.CompAmount < 0;
+                bool isNegativeAmount = item.BalanceCompAmount < 0;
                 if (item.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
                 {
                     string formattedValue = string.Empty;
@@ -1197,7 +1198,7 @@ namespace ATI.Loyalty.WebApp
                                                     InterfacesEnum.LoyaltyLite.GetDescription(),
                                                     InterfacesEnum.MassImport.GetDescription()))
                     {
-                        actualValue = Convert.ToDecimal(isNegativeAmount ? (item.CompAmount * _numericBucketCoversionRate * -1) : (item.CompAmount * _numericBucketCoversionRate));
+                        actualValue = Convert.ToDecimal(isNegativeAmount ? (item.BalanceCompAmount * _numericBucketCoversionRate * -1) : (item.BalanceCompAmount * _numericBucketCoversionRate));
                         formattedValue = GetFormattedAmount(_numericBucketCurrencySymbol ?? string.Empty, actualValue, item.DataPrecision);
                         valueToolTip = isNegativeAmount ? "(" + formattedValue + ")" : formattedValue;
                         formattedValue = formattedValue.Length > 10 ? formattedValue.Substring(0, 10) + "..." : formattedValue;
@@ -1209,7 +1210,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else  //Money Bucket
                     {
-                        actualValue = Convert.ToDecimal(isNegativeAmount ? item.CompAmount * -1 : item.CompAmount);
+                        actualValue = Convert.ToDecimal(isNegativeAmount ? item.BalanceCompAmount * -1 : item.BalanceCompAmount);
                         formattedValue = GetFormattedAmount(item.CurrencySymbol ?? string.Empty, actualValue, item.DataPrecision);
                         valueToolTip = isNegativeAmount ? "(" + formattedValue + ")" : formattedValue;
                         formattedValue = formattedValue.Length > 10 ? formattedValue.Substring(0, 10) + "..." : formattedValue;
