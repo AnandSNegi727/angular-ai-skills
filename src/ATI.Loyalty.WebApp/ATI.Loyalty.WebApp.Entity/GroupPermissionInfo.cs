@@ -610,31 +610,13 @@ namespace ATI.Loyalty.WebApp.Entity
         ///   <c>true</c> if editdoormanschedule; otherwise, <c>false</c>.
         /// </value>
         public bool EDITDOORMANSCHEDULE { get; set; }
-
-        private bool eDITDOORMANOVERRIDE;
-
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanoverride.
         /// </summary>
-        /// <returns>
+        /// <value>
         ///   <c>true</c> if editdoormanoverride; otherwise, <c>false</c>.
-        /// </returns>
-        public bool GetEDITDOORMANOVERRIDE()
-        {
-            return eDITDOORMANOVERRIDE;
-        }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanoverride.
-        /// </summary>
-        /// <param name="value">
-        ///   <c>true</c> if editdoormanoverride; otherwise, <c>false</c>.
-        /// </param>
-        public void SetEDITDOORMANOVERRIDE(bool value)
-        {
-            eDITDOORMANOVERRIDE = value;
-        }
-
+        /// </value>
+        public bool EDITDOORMANOVERRIDE { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormans.
         /// </summary>

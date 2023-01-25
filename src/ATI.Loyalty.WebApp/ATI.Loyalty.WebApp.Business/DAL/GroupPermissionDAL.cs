@@ -310,7 +310,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANOVERRIDE")
                         {
-                            ObjGroupPermissionInfo.SetEDITDOORMANOVERRIDE(true);
+                            ObjGroupPermissionInfo.EDITDOORMANOVERRIDE = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANSCHEDULE")
                         {

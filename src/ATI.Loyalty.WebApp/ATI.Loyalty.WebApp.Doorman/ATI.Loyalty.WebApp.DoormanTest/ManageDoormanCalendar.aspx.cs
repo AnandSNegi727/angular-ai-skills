@@ -908,7 +908,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                if (!objGroupPermission.GetEDITDOORMANOVERRIDE())
+                if (!objGroupPermission.EDITDOORMANOVERRIDE)
                 {
                     btnSave.Enabled = false;
                     pnlOverride.Enabled = false;

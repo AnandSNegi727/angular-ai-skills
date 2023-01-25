@@ -25,7 +25,7 @@ namespace DoormanTest
             {
                 Session["ADGroupList"] = "UC_Admin";
                 objGroupPermission = new GroupPermissionInfo();
-                objGroupPermission.SetEDITDOORMANOVERRIDE(false);
+                objGroupPermission.EDITDOORMANOVERRIDE = false;
                 objGroupPermission.EDITDOORMANSCHEDULE = true;
                 objGroupPermission.EDITDOORMANS = true;
 
@@ -468,7 +468,7 @@ namespace DoormanTest
             }
             else
             {
-                if (!objGroupPermission.GetEDITDOORMANOVERRIDE())
+                if (!objGroupPermission.EDITDOORMANOVERRIDE)
                 {
                     btnSave.Enabled = false;
                     pnlOverride.Enabled = false;
