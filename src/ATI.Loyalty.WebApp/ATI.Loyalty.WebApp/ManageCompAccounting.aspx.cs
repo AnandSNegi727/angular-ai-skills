@@ -516,14 +516,14 @@ namespace ATI.Loyalty.WebApp
                     CurrencySymbol = r.CurrencySymbol,
                     DataPrecision = r.DataPrecision,
                     IssuedAmount = Math.Abs(r.IssuedAmount),
-                    FormatedIssuedAmount = CurrencyHelper.GetFormattedAmount(r.CurrencySymbol, Math.Abs(r.IssuedAmount), r.DataPrecision),
+                    FormatedIssuedAmount = CurrencyHelper.GetFormattedAmountWOScaling(r.CurrencySymbol, Math.Abs(r.IssuedAmount), r.DataPrecision),
                     IssuedBy = r.IssuedBy,
                     IssuedDate = r.IssuedDate,
                     OutletName = r.OutletName,
                     PlayerFullName = $"{r.FirstName} {r.LastName}",
                     PlayerId = r.PlayerId,
                     RedeemAmount = Math.Abs(r.RedeemAmount),
-                    FormatedRedeemAmount = CurrencyHelper.GetFormattedAmount(r.CurrencySymbol, Math.Abs(r.RedeemAmount), r.DataPrecision),
+                    FormatedRedeemAmount = CurrencyHelper.GetFormattedAmountWOScaling(r.CurrencySymbol, Math.Abs(r.RedeemAmount), r.DataPrecision),
                     PropertyName = r.PropertyName,
                     RedeemDate = r.RedeemDate,
                     Status = r.Status,
@@ -1012,7 +1012,7 @@ namespace ATI.Loyalty.WebApp
                                                    InterfacesEnum.MassImport.GetDescription());
                 if (_isNumericBucket && isConversionRequired)
                 {
-                    compValue = Convert.ToDecimal(item.IssuedAmount * _numericBucketCoversionRate);
+                    compValue = Convert.ToDecimal((item.Status.Equals("Issue", StringComparison.InvariantCultureIgnoreCase) ? item.IssuedAmount : item.RedeemAmount) * _numericBucketCoversionRate);
                     formattedValue = CurrencyHelper.GetFormattedAmount(_numericBucketCurrencySymbol ?? string.Empty, compValue, item.DataPrecision);
                 }
                 else if (_isNumericBucket)
@@ -1021,7 +1021,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else  //Money Bucket
                 {
-                    compValue = item.IssuedAmount;
+                    compValue = item.Status.Equals("Issue", StringComparison.InvariantCultureIgnoreCase)? item.IssuedAmount : item.RedeemAmount;
                     formattedValue = CurrencyHelper.GetFormattedAmount(item.CurrencySymbol ?? string.Empty, compValue, item.DataPrecision);
                 }
                 lblCompValue.Text = lblCompValue.ToolTip = formattedValue;
