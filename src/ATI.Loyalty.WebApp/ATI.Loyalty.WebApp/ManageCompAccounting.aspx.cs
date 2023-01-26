@@ -1012,7 +1012,7 @@ namespace ATI.Loyalty.WebApp
                                                    InterfacesEnum.MassImport.GetDescription());
                 if (_isNumericBucket && isConversionRequired)
                 {
-                    compValue = Convert.ToDecimal((item.Status.Equals("Issue", StringComparison.InvariantCultureIgnoreCase) ? item.IssuedAmount : item.RedeemAmount) * _numericBucketCoversionRate);
+                    compValue = Convert.ToDecimal(((item.Status.Equals("Issue", StringComparison.InvariantCultureIgnoreCase) || item.RedeemAmount == 0) ? item.IssuedAmount : item.RedeemAmount) * _numericBucketCoversionRate);
                     formattedValue = CurrencyHelper.GetFormattedAmount(_numericBucketCurrencySymbol ?? string.Empty, compValue, item.DataPrecision);
                 }
                 else if (_isNumericBucket)
@@ -1021,7 +1021,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else  //Money Bucket
                 {
-                    compValue = item.Status.Equals("Issue", StringComparison.InvariantCultureIgnoreCase)? item.IssuedAmount : item.RedeemAmount;
+                    compValue = (item.Status.Equals("Issue", StringComparison.InvariantCultureIgnoreCase) || item.RedeemAmount == 0) ? item.IssuedAmount : item.RedeemAmount;
                     formattedValue = CurrencyHelper.GetFormattedAmount(item.CurrencySymbol ?? string.Empty, compValue, item.DataPrecision);
                 }
                 lblCompValue.Text = lblCompValue.ToolTip = formattedValue;
