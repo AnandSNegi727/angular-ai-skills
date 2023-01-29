@@ -1015,6 +1015,7 @@ namespace ATI.Loyalty.WebApp.Business
                         objPlayerInfo.EnrollCoreId = DataParser.GetSafeString(dataReader, "EnrollCoreID", string.Empty);
                         objPlayerInfo.Occupation = DataParser.GetSafeString(dataReader, "Occupation", string.Empty);
                         objPlayerInfo.NineDigitExternalID = DataParser.GetSafeString(dataReader, "NineDigitExternalID", string.Empty);
+                        objPlayerInfo.TITLE = DataParser.GetSafeString(dataReader, "Title", string.Empty);
                         lstPlayerInfo.Add(objPlayerInfo);
                     }
                 }

@@ -76,7 +76,8 @@
                         <TextBlock Grid.Row="5" Name="txtIssuedDate" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>
                         <Label Grid.Row="6" Height="10"></Label>
                         <Label Grid.Row="7" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right" >Issued Amount:</Label>
-                        <TextBlock Grid.Row="7" Name="txtIssuedAmount" Width="190" HorizontalAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="7" Name="txtActualAmount" Width="50" TextAlignment="Left"  Margin="140 0 0 0" HorizontalAlignment="Left" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="7" Name="txtIssuedAmount" Width="140" TextAlignment="Right"   HorizontalAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
                         <Label Grid.Row="8" Height="10"></Label>
                         <Label Grid.Row="9" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Issued By:</Label>
                         <TextBlock Grid.Row="9" Name="txtIssuedBy" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>
@@ -94,7 +95,8 @@
                         <TextBlock Grid.Row="17" Name="txtCompValue" Width="190" HorizontalAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
                         <Label Grid.Row="18" Height="10"></Label>
                         <Label Grid.Row="19" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Cost To Player:</Label>
-                        <TextBlock Grid.Row="19" Name="txtCostToPlayer" Width="190" HorizontalAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="19" Name="txtActualCostToPlayerAmount" Width="50" TextAlignment="Left"  Margin="140 0 0 0" HorizontalAlignment="Left" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="19" Name="txtCostToPlayer" Width="140" TextAlignment="Right" HorizontalAlignment="Right"  Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
                         <Label Grid.Row="20" Height="10"></Label>
                         <Label Grid.Row="21" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Reason:</Label>
                         <TextBlock Grid.Row="21" Name="txtReason" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>
@@ -136,13 +138,15 @@
                         <TextBlock Grid.Row="5" Name="txtRedeemedDate" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>
                         <Label Grid.Row="6" Height="10"></Label>
                         <Label Grid.Row="7" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right" >Redeemed Amount:</Label>
-                        <TextBlock Grid.Row="7" Name="txtRedeemedAmount" Width="190" HorizontalAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="7" Name="txtActualRedeemAmount" Width="50" TextAlignment="Left"  Margin="140 0 0 0" HorizontalAlignment="Left" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="7" Name="txtRedeemedAmount" Width="140" TextAlignment="Right" HorizontalAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
                         <Label Grid.Row="8" Height="10"></Label>
                         <Label Grid.Row="9" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Redeemed By:</Label>
                         <TextBlock Grid.Row="9" Name="txtRedeemedBy" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>
                         <Label Grid.Row="10" Height="10"></Label>
                         <Label Grid.Row="11" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Comp Remaining:</Label>
-                        <TextBlock Grid.Row="11" Name="txtCompRemaining" Width="190" HorizontalAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="11" Name="txtActualCompRemaining" Margin="140 0 0 0"  Width="50" TextAlignment="Left" HorizontalAlignment="Left" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
+                        <TextBlock Grid.Row="11" Name="txtCompRemaining" Width="140" HorizontalAlignment="Right" TextAlignment="Right" Background="White" Style="{StaticResource AmountCellStyle}"></TextBlock>
                         <Label Grid.Row="12" Height="10"></Label>
                         <Label Grid.Row="13" Width="130" HorizontalAlignment="Left" HorizontalContentAlignment="Right">Expiration Date:</Label>
                         <TextBlock Grid.Row="13" Name="txtExpirationDate" Width="190" HorizontalAlignment="Right" Background="White"></TextBlock>

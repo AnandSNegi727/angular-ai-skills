@@ -37,6 +37,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private int ONERECORD = 1;
         private const string CAPTUREIMAGEPREVIEW = "Capture Image";
         private const string IMAGEPREVIEW = "Image Preview";
+        private bool isTemporaryPlayer = false;
 
         ClientManager clientManager = new ClientManager();
         List<string> lstGetLengthFAL = new List<string>();
@@ -192,6 +193,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     txtFirstName.Focus();
                     ClientManager.TempAccount = false;
+                    isTemporaryPlayer = true;
                 }
 
 
@@ -736,7 +738,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     int resultInsert = clientManager.ImageToDatabase(PlayerId, playerIDImage, CardIDImageBytes);
                 }
 
-                if (IsUpdate)
+                if (IsUpdate && !isTemporaryPlayer)
                 {
                     SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
                 }
@@ -1026,7 +1028,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (stkpnlGlobalPreference.IsVisible)
                         global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
 
-                    if (IsUpdate)
+                    if (IsUpdate && !isTemporaryPlayer)
                     {
                         SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
                     }
@@ -1101,6 +1103,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     playerId = Convert.ToInt64(clientManager.UpdatePlayer(objPlayerInfo));
                     objEnrollmentSpyder.PlayerId = playerId;
                     objEnrollmentSpyder.UniversalPlayerID = ClientManager.AccountDetails.UniversalId;
+                    objEnrollmentSpyder.EnrolledPropertyId = objPlayerInfo.EnrollmentPropertyId;
                 }
                 else
                 {

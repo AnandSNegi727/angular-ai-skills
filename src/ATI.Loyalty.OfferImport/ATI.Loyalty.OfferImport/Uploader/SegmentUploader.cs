@@ -24,6 +24,7 @@ namespace ATI.Loyalty.OfferImport.Uploader
             base.BeginUpload(dt, Constants.UpdateTypesSegments, UploadSegment);
         }
 
+        const string  campaignIdCol = "Campaign #";
         /// <summary>
         /// Uploads the segment.
         /// </summary>
@@ -142,7 +143,17 @@ namespace ATI.Loyalty.OfferImport.Uploader
 
                 if (!(dt.Columns.Contains("Associated Campaign #")))
                     BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesSegments, rowIndex.ToString(), String.Format("[Associated Campaign #] is Required."));
+                DataTable dtSgmentToOffer = null;
+                dtSgmentToOffer = App.SheetDataSet.Tables["Campaigns"];
+                Dictionary<string, bool> dicCampaigns = new Dictionary<string, bool>();
 
+                if (dtSgmentToOffer != null)
+                {
+                    foreach (DataRow row in dtSgmentToOffer.Rows)
+                    {
+                        dicCampaigns.Add(row[campaignIdCol].ToString(), true);
+                    }
+                }
 
                 foreach (DataRow line in dt.Rows)
                 {
@@ -161,7 +172,7 @@ namespace ATI.Loyalty.OfferImport.Uploader
                         if (!string.IsNullOrEmpty(Convert.ToString(line["Associated Campaign #"])))
                         {
                             var associatedIDs = Convert.ToString(line["Associated Campaign #"]);
-                            if (!BulkUploadUtlity.ValidateAssociatedIDs(associatedIDs, SheetName.Campaign))
+                            if (!BulkUploadUtlity.ValidateAssociatedIDs(associatedIDs, dicCampaigns))
                             {
                                 BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesSegments, rowIndex.ToString(), String.Format("Invalid Associated Campaign IDs."));
                             }

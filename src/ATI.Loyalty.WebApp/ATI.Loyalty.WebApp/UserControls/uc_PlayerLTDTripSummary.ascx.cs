@@ -1,18 +1,21 @@
 ﻿using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.TripConfiguration;
+using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Config.TripConfiguration.LTDTripHistory;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
+using ATI.Loyalty.Models.Enums;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity.Trips;
 using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
@@ -20,16 +23,10 @@ using System.Data;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using CommonShared = ATI.Loyalty.Common.Shared;
 using CommonDataHelper = ATI.Loyalty.Common.Data.Helper;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
-using ATI.Loyalty.Models.BO.Config.TripConfiguration.LTDTripHistory;
-using ATI.Loyalty.WebApp.Entity.Trips;
-using ATI.Loyalty.Models.Enums;
+using CommonShared = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -763,9 +760,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 Properties = GetSelectedProperties(),
                 RatingTypes = GetSelectedRatingTypes(),
-                TripStatusID = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture) ? (int)TripStatus.Open : (int)TripStatus.Closed,
                 LastTripCount = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCulture) ? Convert.ToInt16(txtTripPeriodValue.Text) : (short)0
             };
+
+            if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture))
+            {
+                searchOption.TripStatusID = (int)TripStatus.Open;
+            }
+            else
+            {
+                searchOption.TripStatusID = null;
+            }
 
             return searchOption;
         }

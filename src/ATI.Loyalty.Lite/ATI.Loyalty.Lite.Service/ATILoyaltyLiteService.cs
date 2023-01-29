@@ -10869,6 +10869,48 @@ namespace ATI.Loyalty.Lite.Service
             return _cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(cardSwipe));
 
         }
+
+        public DataSet AssignSameOffertoMultiplePatron(PatronOffer offer)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                ds = _dataAccessLayer.PlayerOfferBulkUploadInsert(offer);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+
+            return ds;
+        }
+
+        public DataSet RemoveOfferFromMultiPlePlayers(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                ds = _dataAccessLayer.PlayerOfferBulkUpdate(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);   
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+
+            return ds;
+        }
         #endregion
     }
 }

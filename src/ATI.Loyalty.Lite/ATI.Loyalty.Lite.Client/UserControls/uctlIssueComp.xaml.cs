@@ -19,6 +19,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -256,7 +257,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             App.CompValue = 0;
             App.CompItemId = 0;
             App.CompTypeId = 0;
-            App.OutletId = 0;
+            App.OutletId = 0; 
+            App.IsChargelessComp = false;
             App.SecondaryUserADGroup = 0;
             App.IsSecondaryAuthorizationRequired = false;
             App.SecondaryAuthorizer = string.Empty;
@@ -325,7 +327,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 App.CompValue = 0;
                 App.CompItemId = 0;
                 App.CompTypeId = 0;
-                App.OutletId = 0;
+                App.OutletId = 0; 
+                App.IsChargelessComp = false;
                 App.SecondaryUserADGroup = 0;
                 App.IsSecondaryAuthorizationRequired = false;
                 App.SecondaryAuthorizer = string.Empty;
@@ -803,11 +806,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// <param name="outletId">outlet Id</param>
         private void PrintComp(long transactionId, string userName, string autheriser, long formId, bool isDcomp, int compCount, long outletId, string currSymbol, string compAmount)
         {
-
             System.Diagnostics.Process proc = new System.Diagnostics.Process();
             proc.EnableRaisingEvents = false;
             proc.StartInfo.CreateNoWindow = true;
             proc.StartInfo.UseShellExecute = false;
+            Encoding enc = Encoding.GetEncoding("UTF-8");
+            byte[] utf8Byte = enc.GetBytes(currSymbol);
+            currSymbol = enc.GetString(utf8Byte);
             string prntTemplate = ClientManager.AccountDetails.UniversalId.Trim() + "$" + transactionId + "$" + userName + "$" + autheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId + "$" + currSymbol + "$" + compAmount;
 
             proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetLoyaltyConnectionString() + "] [" + prntTemplate + "] [C]";
@@ -994,7 +999,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     compLimits?.ForEach(comp =>
                     {
-                        dictAuthorizedOutletsAndBuckets.Add(comp.BucketViewID, selectedOutletId);
+                        if (!dictAuthorizedOutletsAndBuckets.ContainsKey(comp.BucketViewID))
+                            dictAuthorizedOutletsAndBuckets.Add(comp.BucketViewID, selectedOutletId);
                     });
                 }
 
@@ -1373,6 +1379,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private bool IsValidCompItem()
         {
             bool isValidComp = true;
+            bool isChargeLessComp = false;
             try
             {
                 if (!IsValidBucketAndCompItem())
@@ -1390,6 +1397,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
                 var selectedCompItem = (CompItem)cmbCompItem.SelectedValue;
+
+                if (selectedCompItem.CustomerValue.Equals(0))
+                {
+                    isChargeLessComp = true;
+                }
+
                 var selectedBucketView = (BucketViewInfo)cmbBucket.SelectedValue;
 
                 String currentDate = DateTime.Now.ToString(MM_DD_YYYY_FORMAT);
@@ -1414,7 +1427,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 }
 
                 // getting  remaining bucket balance
-                remainingBalance = (availableBucketBalance - totalCompValue);
+                remainingBalance = availableBucketBalance - totalCompValue;
                 List<long> adGroupIds = clientManager.GetAdgroupIds();
 
                 // getting ADGroup Comp Limit Details
@@ -1464,8 +1477,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDCompEarning.IsChecked.GetValueOrDefault() && !allowIssueCompNeg
-                    && (remainingBalance <= 0))
+                else if (!isChargeLessComp && RDCompEarning.IsChecked.GetValueOrDefault() && !allowIssueCompNeg
+                    && (remainingBalance < 0))
                 {
                     ClientManager.Message = ISSUE_COMP_NEGATIVE_MESSAGE;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1505,19 +1518,19 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !isNegativeBucketBalanceAllowed && remainingBalance < 0)
+                else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !isNegativeBucketBalanceAllowed && remainingBalance < 0)
                 {
                     ClientManager.Message = MSG_BUCKET_LIMIT_NEGATIVE;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (isNegativeBucketBalanceAllowed && txtTotalCompValue.IsEnabled && (!bucketNegativeAmount.Equals(0) && remainingBalance < (bucketNegativeAmount * -1)))
+                else if (!isChargeLessComp && isNegativeBucketBalanceAllowed && txtTotalCompValue.IsEnabled && (!bucketNegativeAmount.Equals(0) && remainingBalance < (bucketNegativeAmount * -1)))
                 {
                     ClientManager.Message = MSG_BUCKET_LIMIT_NEGATIVE;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDCompEarning.IsChecked.GetValueOrDefault()
+                else if (!isChargeLessComp && RDCompEarning.IsChecked.GetValueOrDefault()
                     && (!isNegativeBucketBalanceAllowed) // || !groupPermission.FNISSUEEARNEDCOMPNEG
                     && (availableBucketBalance - totalCompValue < 0) && totalCompValue != 0 && txtTotalCompValue.IsEnabled)
                 {
@@ -1531,16 +1544,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !allowIssueDiscCompNeg
-                    && (remainingBalance <= 0))
+                else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault() && !allowIssueDiscCompNeg
+                    && (remainingBalance < 0))
                 {
                     ClientManager.Message = IssueDcompNegativeMessage;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     isValidComp = false;
                 }
-                else if (RDDiscretionaryComp.IsChecked.GetValueOrDefault()
+                else if (!isChargeLessComp && RDDiscretionaryComp.IsChecked.GetValueOrDefault()
                     && (!isNegativeBucketBalanceAllowed) // || !groupPermission.FNISSUEEARNEDCOMPNEG
-                    && ((remainingBalance <= 0) && totalCompValue != 0) && txtTotalCompValue.IsEnabled)
+                    && ((remainingBalance < 0) && totalCompValue != 0) && txtTotalCompValue.IsEnabled)
                 {
                     ClientManager.Message = IssueDcompNegativeMessage;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
@@ -1580,7 +1593,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         App.PerGuestLimitExhausted = true;
                     }
-                    if ((availableBucketBalance - totalCompValue) < (negativeLimit * -1))
+                    if (!isChargeLessComp && (availableBucketBalance - totalCompValue) < (negativeLimit * -1))
                     {
                         App.NegativeLimitExhausted = true;
                     }
@@ -1592,6 +1605,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     App.CompValue = totalCompValue;
                     App.CompItemId = selectedCompItem.ID;
                     App.OutletId = outletId;
+                    App.IsChargelessComp = isChargeLessComp;
                     App.CompTypeId = ((ATI.Loyalty.Lite.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
                     ClientManager.OverrideType = ClientManager.OverRideType.IssueComp;
                     ClientManager.SecondaryAuthOperation = AUTHOPERATION_ISSUECOMP;
@@ -1657,7 +1671,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 compIssueInfo.PlayerId = PlayerId;
                 compIssueInfo.UserPropertyId = ClientManager.PropertyID;
                 compIssueInfo.PropertyId = (Convert.ToInt64(cmbProperty.SelectedValue)).ToString();
-                compIssueInfo.InterfaceId = InterfacesEnum.LoyaltyLite; 
+                compIssueInfo.InterfaceId = InterfacesEnum.LoyaltyLite;
                 compIssueInfo.ADGroupIDs = clientManager.GetAdgroupIds();
                 compIssueInfo.AutoSet = isAutoSet;
                 ///compIssueInfo.UserIp = GetUserIP();
@@ -1766,8 +1780,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
 
                     if (formId != 0 && formId != No_Print)
-                    {                       
-                        PrintComp(transactionId, App.UserName, string.IsNullOrEmpty(App.SecondaryAuthorizer) ? user : App.SecondaryAuthorizer, formId, bucketInfo.IsPointInTime, compIssueInfo.CompCount, outletId, bucketInfo?.ConversionCurrencySymbol ?? bucketInfo?.CurrencySymbol, actualCompValue.ToString());
+                    {
+                        string currencySymbol = GetCurrencySymbol(bucketInfo);
+                        if(selectedCompItem.CustomerValue.Equals(default(decimal)))
+                        {
+                            formattedValue = ClientManager.GetFormatedBalance(actualCompValue, bucketInfo?.DataPrecision ?? 0, bucketInfo?.ConversionCurrencySymbol ?? bucketInfo?.CurrencySymbol ?? string.Empty);
+                        }
+                        string amt = formattedValue.Replace(currencySymbol, string.Empty);
+                        PrintComp(transactionId, App.UserName, string.IsNullOrEmpty(App.SecondaryAuthorizer) ? user : App.SecondaryAuthorizer, formId, bucketInfo.IsPointInTime, compIssueInfo.CompCount, outletId, currencySymbol, amt);
                     }
                     DialogPanel.Visibility = Visibility.Visible;
                     SuccessPanel.Visibility = Visibility.Visible;
@@ -1789,6 +1809,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 App.CompItemId = 0;
                 App.CompTypeId = 0;
                 App.OutletId = 0;
+                App.IsChargelessComp = false;
                 App.SecondaryUserADGroup = 0;
                 App.IsSecondaryAuthorizationRequired = false;
                 App.SecondaryAuthorizer = string.Empty;
@@ -1808,7 +1829,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
 
         }
-
+        private string GetCurrencySymbol(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo)
+        {
+            return bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol;
+        }
         private void CompItemSearchButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender != null && string.IsNullOrEmpty(CompItemSearchTextBox.Text))

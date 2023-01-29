@@ -23,6 +23,8 @@ namespace ATI.Loyalty.OfferImport.Uploader
         {
             base.BeginUpload(dt, Constants.UpdateTypesOfferBlackOut, UploadOfferBlackout);
         }
+        private const string IsPrivate = "Is Private";
+
         /// <summary>
         /// Uploads the offer blackout.
         /// </summary>
@@ -204,7 +206,17 @@ namespace ATI.Loyalty.OfferImport.Uploader
 
                 if (!(dt.Columns.Contains("Associated Offers")))
                     BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOfferBlackOut, rowIndex.ToString(), String.Format("[Associated Offers] Column is Required."));
-
+                List<string> objOfferList = new List<string>();
+                Dictionary<string, bool> dicOfferType = new Dictionary<string, bool>();
+                DataTable dtOffers = null;
+                dtOffers = App.SheetDataSet.Tables["Offers"];
+                if (dtOffers != null)
+                {
+                    foreach (DataRow row in dtOffers.Rows)
+                    {
+                        dicOfferType.Add(row[0].ToString(), SafeDataUtil.SafeBool((string)row[IsPrivate]));
+                    }
+                }
                 foreach (DataRow line in dt.Rows)
                 {
                     if (App.IsUploadCancel)
@@ -231,7 +243,7 @@ namespace ATI.Loyalty.OfferImport.Uploader
                         if (!string.IsNullOrEmpty(Convert.ToString(line["Associated Offers"])))
                         {
                             var associatedIDs = Convert.ToString(line["Associated Offers"]);
-                            if (!BulkUploadUtlity.ValidateAssociatedIDs(associatedIDs, SheetName.Offer))
+                            if (!BulkUploadUtlity.ValidateAssociatedIDs(associatedIDs, dicOfferType))
                             {
                                 BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOfferBlackOut, rowIndex.ToString(), String.Format("Invalid Associated Offer IDs."));
                             }

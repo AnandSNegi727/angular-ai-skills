@@ -77,10 +77,13 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public bool Process()
         {
             bool success, resultUnMergePersonalInfo, resultUnMergePlayerEBBuckets, resultUnMergeTierPointsSurvivor, resultUnMergeTierPointsVictim
-                , resultRebuildTripsSurvivor, resultRebuildTripsVictim = false;
+                , resultRebuildTripsSurvivor, resultRebuildTripsVictim = false, resultUnMergeRunningBalancesProperty = false, resultUnMergeRunningBalancesAwardsOffers = false;
 
             try
             {
+                string survivorUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId);
+                string victimUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId);
+
                 long mergeActionID = 0,
                     propertyId = (ApplicationVariables.UserDefaultProperty > 0) ? ApplicationVariables.UserDefaultProperty : _data.PropertyId;
 
@@ -95,15 +98,17 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
                     dataReader.Close();
                 }
                 resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0)
-                    && _playerMergeS2SMessage151.SendMergeToServiceBus(_unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId), _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId), propertyId, TXT_D, _data.SurvivorPlayerId);
+                    && _playerMergeS2SMessage151.SendMergeToServiceBus(survivorUniversalid, victimUniversalid, propertyId, TXT_D, _data.SurvivorPlayerId);
                 resultUnMergePlayerEBBuckets = _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
+                resultUnMergeRunningBalancesProperty = _unimergeServiceDAL.ReprocessPlayerRunningBalances(_data.MergeActionId, survivorUniversalid, victimUniversalid, _data.MergeDetailID);
+                resultUnMergeRunningBalancesAwardsOffers = _unimergeServiceDAL.ReprocessPlayerRunningBalancesAwardOffers(_data.MergeActionId, survivorUniversalid, victimUniversalid, _data.MergeDetailID);
                 resultUnMergeTierPointsVictim = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.VictimPlayerId, propertyId, 0);
                 resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0, true);
                 resultRebuildTripsSurvivor = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, GlobalConstants.UniMerge);
                 resultRebuildTripsVictim = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, GlobalConstants.UniMerge);
 
                 success = resultUnMergePersonalInfo && resultUnMergePlayerEBBuckets && resultUnMergeTierPointsVictim && resultUnMergeTierPointsSurvivor
-                    && resultRebuildTripsSurvivor && resultRebuildTripsVictim;
+                    && resultRebuildTripsSurvivor && resultRebuildTripsVictim && resultUnMergeRunningBalancesProperty && resultUnMergeRunningBalancesAwardsOffers;
 
                 _unimergeServiceDAL.InsertMergeSessionValues((success) ? SUCCESS : FAILED,
                                                                 _data.VictimPlayerId,

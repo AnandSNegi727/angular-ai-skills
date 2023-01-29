@@ -2475,7 +2475,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             LoadIdVerificationPopup(playerId);
                             LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                             LoadCommentPopup(ClientManager.objPlayerSearch);
-                            DashBoardLoading(ClientManager.objPlayerSearch, true);
+                            DashBoardLoading(ClientManager.objPlayerSearch, true);                            
                             DockableControl.IsPlayerSelected = true;
                             ClientManager.logEvent(LogLevel.INFO, "Player Information loaded into the dashboard.");
                         }
@@ -2674,6 +2674,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bool checkDeceased = ClientManager.CheckDeceasedFlag(PlayerID);
                 bool checkDNC = ClientManager.CheckDoNotContactFlag(PlayerID);
                 bool brdTempAcVisible = _clientManager.CheckTempAccount(PlayerID);
+                ClientManager.TempAccount = brdTempAcVisible;
                 bool brdTempAddressVisible = _clientManager.CheckTempAddressFlag(PlayerID);
                 DataTable res = new DataTable();
                 res = _clientManager.GetPlayerArchivalActivity(PlayerID);
