@@ -14,6 +14,7 @@ using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -363,7 +364,7 @@ namespace ATI.Loyalty.WebApp
             UpdateSMSDetails.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
             UpdateSMSDetails.OptIn = chkOptin.Checked;
             UpdateSMSDetails.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
-            UpdateSMSDetails.BadSMS = Convert.ToInt64(ddlStatus.SelectedValue) == 5;
+            UpdateSMSDetails.BadSMS = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
             return UpdateSMSDetails;
         }
 

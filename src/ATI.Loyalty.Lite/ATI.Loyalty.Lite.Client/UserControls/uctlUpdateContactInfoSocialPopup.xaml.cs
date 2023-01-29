@@ -9,6 +9,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -172,7 +173,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _social.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _social.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _social.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _social.BadSocial = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _social.BadSocial = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
 
             if (Validate())
             {
