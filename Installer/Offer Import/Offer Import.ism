@@ -2699,7 +2699,6 @@ Set objFSO = nothing</td><td/><td/></row>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<row><td>EDIT_BACKEND_URL</td><td>ConnectionString</td><td>**BACKENDAPIURL**</td><td>[EDIT_BACKEND_URL]</td><td>1</td><td>1</td></row>
-		<row><td>EDIT_CLIENT_SECRET</td><td>ConnectionString</td><td>**CLIENTSECRET**</td><td>[EDIT_CLIENT_SECRET]</td><td>1</td><td>3</td></row>
 		<row><td>EDIT_IDSERVER_URL</td><td>ConnectionString</td><td>**IDENTITYSERVERURL**</td><td>[EDIT_IDSERVER_URL]</td><td>1</td><td>2</td></row>
 	</table>
 
