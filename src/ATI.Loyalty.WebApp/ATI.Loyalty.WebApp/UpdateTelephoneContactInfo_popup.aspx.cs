@@ -17,6 +17,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -527,7 +528,8 @@ namespace ATI.Loyalty.WebApp
             playerPhone.OptIn = ChkOptin.Checked;
             playerPhone.Preferred = chkPrefered.Checked;
             playerPhone.GlobalPrefrence = chkPreference.Checked;
-            playerPhone.BadPhone = Convert.ToInt32(drpTelephoneStatus.SelectedValue) == 5;
+            playerPhone.BadPhone = drpTelephoneStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+            playerPhone.ExcludePhone = drpTelephoneStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(),StringComparison.InvariantCultureIgnoreCase);
             return playerPhone;
         }
         #endregion
