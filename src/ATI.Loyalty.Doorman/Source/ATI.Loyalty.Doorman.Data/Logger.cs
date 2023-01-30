@@ -1,15 +1,15 @@
 using System.Runtime.CompilerServices;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.Lounge.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Interfaces;
 
-namespace HA.HALo.Lounge.Data
+namespace ATI.Loyalty.Doorman.Data
 {
     public class Logger : ILogger
     {
         /// <summary>
         /// The database
         /// </summary>
-        static HALoLoungeDBDB db = new HALoLoungeDBDB();
+        static LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
 
         /// <summary>
         /// Logs the message.
@@ -17,17 +17,17 @@ namespace HA.HALo.Lounge.Data
         /// <param name="logLevel"></param>
         /// <param name="message"></param>
         /// <param name="playerID"></param>
-        /// <param name="loungeID"></param>
+        /// <param name="doormanID"></param>
         /// <param name="callerMethodName"></param>
         /// <param name="FiilePath"></param>
         /// <param name="lineNumber"></param>
-        public void LogMessage(Common.Entity.LogLevel logLevel, string message, long playerID = 0, long loungeID = 0, [CallerMemberName] string callerMethodName = "",
+        public void LogMessage(Common.Entity.LogLevel logLevel, string message, long playerID = 0, long doormanID = 0, [CallerMemberName] string callerMethodName = "",
             [CallerFilePath] string FiilePath = "",
             [CallerLineNumber] int lineNumber = 0)
         {
             string playerDetail = playerID > 0 ? $"PlayerId: {playerID} | " : string.Empty;
-            string loungeDetail = loungeID > 0 ? $"LoungeID: {loungeID} | " : string.Empty;
-            string messageTolog = $"{loungeDetail}{playerDetail}{message}";
+            string doormanDetail = doormanID > 0 ? $"DoormanID: {doormanID} | " : string.Empty;
+            string messageTolog = $"{doormanDetail}{playerDetail}{message}";
             switch (logLevel)
             {
                 case Common.Entity.LogLevel.Error:

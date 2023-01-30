@@ -1,4 +1,4 @@
-namespace BalanceLookupWidgetForms
+namespace LookupForms
 {
     partial class BalancePopup
     {

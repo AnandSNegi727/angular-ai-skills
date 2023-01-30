@@ -1,4 +1,4 @@
-﻿<#@ template language="C#v3.5" debug="True" hostspecific="True" #>
+<#@ template language="C#v3.5" debug="True" hostspecific="True" #>
 <#@ assembly name="EnvDTE" #>
 <#@ assembly name="System.Core.dll" #>
 <#@ assembly name="System.Data" #>
@@ -18,9 +18,9 @@
 
 <#+
 
-	const string Namespace = "HA.Mohegan.Data";
-	const string ModelNamespace = "HA.Mohegan.Data";
-	const string ConnectionStringName = "MoheganLoungeDB";
+	const string Namespace = "ATI.Mohegan.Data";
+	const string ModelNamespace = "ATI.Mohegan.Data";
+	const string ConnectionStringName = "MoheganDoormanDB";
 	
 	//The mapping table should have the 2 columns - SP_NAME and SP_RETURN_TYPE
 	const string SpParamMappingTable = "UC_X_StoredProcReturnType";
@@ -29,7 +29,7 @@
 	
 	//This is the name of your database and is used in naming
 	//the repository. By default we set it to the connection string name
-	const string DatabaseName = "HALoCoreDB";
+	const string DatabaseName = "LoyaltyDB";
 	
 	const string dbObjectName = "LNG.";
 

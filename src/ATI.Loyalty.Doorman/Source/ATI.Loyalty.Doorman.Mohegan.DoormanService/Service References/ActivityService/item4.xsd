@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:tns="http://services.business.mohegansun.com" elementFormDefault="qualified" targetNamespace="http://services.business.mohegansun.com" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:element name="responseupdated" type="xs:boolean" />
-  <xs:element name="responseCreated" type="xs:boolean" />
-  <xs:element name="PropertyId" type="xs:string" />
-  <xs:element name="EmployeeNumber" type="xs:int" />
-  <xs:element name="EnteredBy" type="xs:string" />
-</xs:schema>

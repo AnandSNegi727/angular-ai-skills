@@ -6,20 +6,20 @@ using System.Configuration.Install;
 using System.Configuration;
 
 
-namespace BalanceLookupWidgetForms
+namespace LookupForms
 {
     [RunInstaller(true)]
-    public partial class BalanceLookupWidgetFormInstaller : System.Configuration.Install.Installer
+    public partial class LookupFormInstaller : System.Configuration.Install.Installer
     {
-        public BalanceLookupWidgetFormInstaller()
+        public LookupFormInstaller()
         {
             InitializeComponent();
         }
 
         const string TARGET_DIRECTORY = "TARGETDIR";
-        const string OPENGATEWAY_KEYVALUE_CLIENT = "OGKVCLIENT";
-        const string OPENGATEWAY_KEYVALUE_AUTHORIZATION_KEY = "OGKVAUTHORIZATIONKEY";
-        const string OPENGATEWAY_URL = "OGURL";
+        const string IntegrationGateway_KEYVALUE_CLIENT = "OGKVCLIENT";
+        const string IntegrationGateway_KEYVALUE_AUTHORIZATION_KEY = "OGKVAUTHORIZATIONKEY";
+        const string IntegrationGateway_URL = "OGURL";
         const string ATI_DB_CONNECTION_STRING = "ATIDBCONNSTRING";
         const string WIN_OASIS_CONNECTION = "WinOasisConnection";
 
@@ -29,9 +29,9 @@ namespace BalanceLookupWidgetForms
 
             // retrieve configuration settings
             string targetDirectory = Context.Parameters[TARGET_DIRECTORY];
-            string ogKeyValueClient = Context.Parameters[OPENGATEWAY_KEYVALUE_CLIENT];
-            string ogKeyValueAuthKey = Context.Parameters[OPENGATEWAY_KEYVALUE_AUTHORIZATION_KEY];
-            string ogUrl = Context.Parameters[OPENGATEWAY_URL];
+            string ogKeyValueClient = Context.Parameters[IntegrationGateway_KEYVALUE_CLIENT];
+            string ogKeyValueAuthKey = Context.Parameters[IntegrationGateway_KEYVALUE_AUTHORIZATION_KEY];
+            string ogUrl = Context.Parameters[IntegrationGateway_URL];
             string atiDBConnString = Context.Parameters[ATI_DB_CONNECTION_STRING];
 
             if (string.IsNullOrEmpty(ogKeyValueClient))
@@ -62,7 +62,7 @@ namespace BalanceLookupWidgetForms
 
                 config.ConnectionStrings.ConnectionStrings[WIN_OASIS_CONNECTION].ConnectionString = atiDBConnString;
 
-                config.AppSettings.Settings["BalanceLookupWidgetForms_svcOpen_OpenGatewayMessage"].Value = ogUrl;
+                config.AppSettings.Settings["LookupForms_svcOpen_IntegrationGatewayMessage"].Value = ogUrl;
                 config.AppSettings.Settings["Client"].Value = ogKeyValueClient;
                 config.AppSettings.Settings["AuthorizationKey"].Value = ogKeyValueAuthKey;
 

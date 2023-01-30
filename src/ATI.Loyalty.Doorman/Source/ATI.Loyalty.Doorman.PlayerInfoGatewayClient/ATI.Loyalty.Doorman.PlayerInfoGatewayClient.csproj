@@ -72,7 +72,7 @@
     <Compile Include="Entities\PlayerExcludedInfo.cs" />
     <Compile Include="Entities\PlayerStopInfo.cs" />
     <Compile Include="Entities\PlayerStopList.cs" />
-    <Compile Include="HALoLoungePlayerInfo.cs" />
+    <Compile Include="ATIDoormanPlayerInfo.cs" />
     <Compile Include="PlayerInfoGateway.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -1,6 +1,6 @@
-namespace BalanceLookupWidgetForms
+namespace LookupForms
 {
-    partial class BalanceLookupWidgetFormInstaller
+    partial class LookupFormInstaller
     {
         /// <summary>
         /// Required designer variable.

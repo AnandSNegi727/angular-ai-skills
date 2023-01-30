@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.HALo.Lounge.Common.Enums
+namespace ATI.Loyalty.Doorman.Common.Enums
 {
     public enum HostMode
     {

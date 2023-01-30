@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HA.HALo.Lounge.Client.ctrlTripInfo"
+<UserControl x:Class="ATI.Loyalty.Doorman.Client.ctrlTripInfo"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -44,7 +44,7 @@
                 <DataGridTemplateColumn Header="Lounge Visit" IsReadOnly="True" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Path=OveridedLoungeVisit}" />
+                            <TextBlock Text="{Binding Path=OveridedDoormanVisit}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

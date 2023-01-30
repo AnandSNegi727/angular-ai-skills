@@ -1,6 +1,6 @@
-namespace BalanceLookupWidget
+namespace Lookup
 {
-    partial class BalanceLookupWidgetInstaller
+    partial class LookupInstaller
     {
         /// <summary>
         /// Required designer variable.

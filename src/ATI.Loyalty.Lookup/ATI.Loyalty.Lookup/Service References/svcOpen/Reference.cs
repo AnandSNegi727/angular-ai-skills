@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace BalanceLookupWidget.svcOpen {
+namespace Lookup.svcOpen {
     using System.Runtime.Serialization;
     using System;
     
@@ -17,38 +17,38 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RequestBase", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerInfoExtRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerBalanceRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerTripsRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.QueryPlayerInfoRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetUniversalConfigRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PushForeignPlayerRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.UpdatePlayerPinRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCompIssuanceRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCompSettlementRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCompVoidRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RatingInfoSlotsRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RatingInfoTablesRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.UpdatePlayerInfoRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerBalanceTransferRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerBalanceUpdateRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.BalanceRequestByPropertyRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.KeepAliveRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetMFBalancesRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.ValidatePINRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GamingActivityRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.HostLookupRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerCompsRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.NonCompSpendTrackingRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCardInRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.ListPlayerPromotionsRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RedeemDrawingEntriesRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RedeemAchieverPrizeRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.StartPromoGameRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.AwardPromoGamePrizeRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.MessageDeliveredRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerOfferSettlementRequest))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerInfoRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerInfoExtRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerBalanceRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerTripsRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.QueryPlayerInfoRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetUniversalConfigRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PushForeignPlayerRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.UpdatePlayerPinRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCompIssuanceRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCompSettlementRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCompVoidRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RatingInfoSlotsRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RatingInfoTablesRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.UpdatePlayerInfoRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerBalanceTransferRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerBalanceUpdateRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.BalanceRequestByPropertyRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.KeepAliveRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetMFBalancesRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.ValidatePINRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GamingActivityRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.HostLookupRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerCompsRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.NonCompSpendTrackingRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCardInRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.ListPlayerPromotionsRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RedeemDrawingEntriesRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RedeemAchieverPrizeRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.StartPromoGameRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.AwardPromoGamePrizeRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.MessageDeliveredRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerOfferSettlementRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerInfoRequest))]
     public partial class RequestBase : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -78,7 +78,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPlayerInfoExtRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetPlayerInfoExtRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class GetPlayerInfoExtRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -101,7 +101,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerBalanceRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerBalanceRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerBalanceRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool includeAllField;
@@ -156,7 +156,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPlayerTripsRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetPlayerTripsRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class GetPlayerTripsRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PropertyIdField;
@@ -211,7 +211,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="QueryPlayerInfoRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class QueryPlayerInfoRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class QueryPlayerInfoRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AddressCityField;
@@ -474,14 +474,14 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUniversalConfigRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetUniversalConfigRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class GetUniversalConfigRequest : Lookup.svcOpen.RequestBase {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PushForeignPlayerRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PushForeignPlayerRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PushForeignPlayerRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string enrollSourceField;
@@ -520,7 +520,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UpdatePlayerPinRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class UpdatePlayerPinRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class UpdatePlayerPinRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pinActiveField;
@@ -575,7 +575,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCompIssuanceRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCompIssuanceRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerCompIssuanceRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long accountBalanceField;
@@ -870,7 +870,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCompSettlementRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCompSettlementRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerCompSettlementRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long accountBalanceField;
@@ -1165,7 +1165,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCompVoidRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCompVoidRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerCompVoidRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerCompIdField;
@@ -1220,7 +1220,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RatingInfoSlotsRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RatingInfoSlotsRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class RatingInfoSlotsRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -1235,16 +1235,16 @@ namespace BalanceLookupWidget.svcOpen {
         private string ratingStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.RatingTransData ratingTransDataField;
+        private Lookup.svcOpen.RatingTransData ratingTransDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ratingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.SlotAction slotActionField;
+        private Lookup.svcOpen.SlotAction slotActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.SlotSession slotSessionField;
+        private Lookup.svcOpen.SlotSession slotSessionField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string playerId {
@@ -1299,7 +1299,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.RatingTransData ratingTransData {
+        public Lookup.svcOpen.RatingTransData ratingTransData {
             get {
                 return this.ratingTransDataField;
             }
@@ -1325,7 +1325,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.SlotAction slotAction {
+        public Lookup.svcOpen.SlotAction slotAction {
             get {
                 return this.slotActionField;
             }
@@ -1338,7 +1338,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.SlotSession slotSession {
+        public Lookup.svcOpen.SlotSession slotSession {
             get {
                 return this.slotSessionField;
             }
@@ -1355,7 +1355,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RatingInfoTablesRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RatingInfoTablesRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class RatingInfoTablesRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -1373,13 +1373,13 @@ namespace BalanceLookupWidget.svcOpen {
         private string ratingStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.RatingTransData ratingTransDataField;
+        private Lookup.svcOpen.RatingTransData ratingTransDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.TableAction tableActionField;
+        private Lookup.svcOpen.TableAction tableActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.TableSession tableSessionField;
+        private Lookup.svcOpen.TableSession tableSessionField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string playerId {
@@ -1447,7 +1447,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.RatingTransData ratingTransData {
+        public Lookup.svcOpen.RatingTransData ratingTransData {
             get {
                 return this.ratingTransDataField;
             }
@@ -1460,7 +1460,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.TableAction tableAction {
+        public Lookup.svcOpen.TableAction tableAction {
             get {
                 return this.tableActionField;
             }
@@ -1473,7 +1473,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.TableSession tableSession {
+        public Lookup.svcOpen.TableSession tableSession {
             get {
                 return this.tableSessionField;
             }
@@ -1490,40 +1490,40 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UpdatePlayerInfoRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class UpdatePlayerInfoRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class UpdatePlayerInfoRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerAddress[] playerAddressListField;
+        private Lookup.svcOpen.PlayerAddress[] playerAddressListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerCaliberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerEmail[] playerEmailListField;
+        private Lookup.svcOpen.PlayerEmail[] playerEmailListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerIdent[] playerIdentListField;
+        private Lookup.svcOpen.PlayerIdent[] playerIdentListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerPhone[] playerPhoneListField;
+        private Lookup.svcOpen.PlayerPhone[] playerPhoneListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerProfile playerProfileField;
+        private Lookup.svcOpen.PlayerProfile playerProfileField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerPropertyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerStop[] playerStopListField;
+        private Lookup.svcOpen.PlayerStop[] playerStopListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerTag[] playerTagListField;
+        private Lookup.svcOpen.PlayerTag[] playerTagListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerAddress[] playerAddressList {
+        public Lookup.svcOpen.PlayerAddress[] playerAddressList {
             get {
                 return this.playerAddressListField;
             }
@@ -1549,7 +1549,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerEmail[] playerEmailList {
+        public Lookup.svcOpen.PlayerEmail[] playerEmailList {
             get {
                 return this.playerEmailListField;
             }
@@ -1575,7 +1575,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerIdent[] playerIdentList {
+        public Lookup.svcOpen.PlayerIdent[] playerIdentList {
             get {
                 return this.playerIdentListField;
             }
@@ -1588,7 +1588,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerPhone[] playerPhoneList {
+        public Lookup.svcOpen.PlayerPhone[] playerPhoneList {
             get {
                 return this.playerPhoneListField;
             }
@@ -1601,7 +1601,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerProfile playerProfile {
+        public Lookup.svcOpen.PlayerProfile playerProfile {
             get {
                 return this.playerProfileField;
             }
@@ -1627,7 +1627,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerStop[] playerStopList {
+        public Lookup.svcOpen.PlayerStop[] playerStopList {
             get {
                 return this.playerStopListField;
             }
@@ -1640,7 +1640,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerTag[] playerTagList {
+        public Lookup.svcOpen.PlayerTag[] playerTagList {
             get {
                 return this.playerTagListField;
             }
@@ -1657,7 +1657,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerBalanceTransferRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerBalanceTransferRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerBalanceTransferRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AccountIdField;
@@ -1920,7 +1920,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerBalanceUpdateRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerBalanceUpdateRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerBalanceUpdateRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AccountIdField;
@@ -2135,7 +2135,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BalanceRequestByPropertyRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class BalanceRequestByPropertyRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class BalanceRequestByPropertyRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IncludeAllField;
@@ -2190,7 +2190,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="KeepAliveRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class KeepAliveRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class KeepAliveRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long KeepAliveIDField;
@@ -2213,7 +2213,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetMFBalancesRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetMFBalancesRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class GetMFBalancesRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool includeAllField;
@@ -2268,7 +2268,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ValidatePINRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class ValidatePINRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class ValidatePINRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -2307,10 +2307,10 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GamingActivityRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GamingActivityRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class GamingActivityRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.GamingActivityDataFormat DataFormatField;
+        private Lookup.svcOpen.GamingActivityDataFormat DataFormatField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime FromDateField;
@@ -2325,7 +2325,7 @@ namespace BalanceLookupWidget.svcOpen {
         private System.DateTime ToDateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.GamingActivityDataFormat DataFormat {
+        public Lookup.svcOpen.GamingActivityDataFormat DataFormat {
             get {
                 return this.DataFormatField;
             }
@@ -2394,7 +2394,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="HostLookupRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class HostLookupRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class HostLookupRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CorpPropField;
@@ -2481,7 +2481,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPlayerCompsRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetPlayerCompsRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class GetPlayerCompsRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ClientIdField;
@@ -2680,13 +2680,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="NonCompSpendTrackingRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class NonCompSpendTrackingRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class NonCompSpendTrackingRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PlayerIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.SalesItemizer[] SalesItemizersField;
+        private Lookup.svcOpen.SalesItemizer[] SalesItemizersField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long TransAmountField;
@@ -2738,7 +2738,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.SalesItemizer[] SalesItemizers {
+        public Lookup.svcOpen.SalesItemizer[] SalesItemizers {
             get {
                 return this.SalesItemizersField;
             }
@@ -2911,7 +2911,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCardInRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCardInRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerCardInRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime CardInDateTimeField;
@@ -2966,7 +2966,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ListPlayerPromotionsRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class ListPlayerPromotionsRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class ListPlayerPromotionsRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PlayerIDField;
@@ -3005,7 +3005,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RedeemDrawingEntriesRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RedeemDrawingEntriesRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class RedeemDrawingEntriesRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int EntryCountField;
@@ -3060,7 +3060,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RedeemAchieverPrizeRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RedeemAchieverPrizeRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class RedeemAchieverPrizeRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long AchieverPrizeIDField;
@@ -3147,7 +3147,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="StartPromoGameRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class StartPromoGameRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class StartPromoGameRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PlayerIDField;
@@ -3186,7 +3186,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="AwardPromoGamePrizeRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class AwardPromoGamePrizeRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class AwardPromoGamePrizeRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long AwardIDField;
@@ -3289,13 +3289,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="MessageDeliveredRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class MessageDeliveredRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class MessageDeliveredRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerMessage MessageField;
+        private Lookup.svcOpen.PlayerMessage MessageField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerMessage Message {
+        public Lookup.svcOpen.PlayerMessage Message {
             get {
                 return this.MessageField;
             }
@@ -3312,7 +3312,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerOfferSettlementRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerOfferSettlementRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class PlayerOfferSettlementRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long accountBalanceField;
@@ -3607,7 +3607,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPlayerInfoRequest", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetPlayerInfoRequest : BalanceLookupWidget.svcOpen.RequestBase {
+    public partial class GetPlayerInfoRequest : Lookup.svcOpen.RequestBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool includeAddressesField;
@@ -6559,38 +6559,38 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseBase", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerBalanceResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerTripHistoryList))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.QueryPlayerInfoResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetUniversalConfigResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PushForeignPlayerResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.UpdatePlayerPinResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCompIssuanceResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCompSettlementResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCompVoidResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RatingInfoSlotsResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RatingInfoTablesResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.UpdatePlayerInfoResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerBalanceTransferResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerBalanceUpdateResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.BalanceRequestByPropertyResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.KeepAliveResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetMFBalancesResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.ValidatePINResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GamingActivityResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.HostLookupResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerCompsResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.NonCompSpendTrackingResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerCardInResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.ListPlayerPromotionsResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RedeemDrawingEntriesResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.RedeemAchieverPrizeResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.StartPromoGameResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.AwardPromoGamePrizeResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.MessageDeliveredResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PlayerOfferSettlementResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerInfoResponse))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerInfoExtResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerBalanceResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerTripHistoryList))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.QueryPlayerInfoResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetUniversalConfigResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PushForeignPlayerResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.UpdatePlayerPinResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCompIssuanceResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCompSettlementResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCompVoidResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RatingInfoSlotsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RatingInfoTablesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.UpdatePlayerInfoResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerBalanceTransferResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerBalanceUpdateResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.BalanceRequestByPropertyResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.KeepAliveResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetMFBalancesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.ValidatePINResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GamingActivityResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.HostLookupResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerCompsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.NonCompSpendTrackingResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerCardInResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.ListPlayerPromotionsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RedeemDrawingEntriesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.RedeemAchieverPrizeResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.StartPromoGameResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.AwardPromoGamePrizeResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.MessageDeliveredResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PlayerOfferSettlementResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerInfoResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerInfoExtResponse))]
     public partial class ResponseBase : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -6652,16 +6652,16 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerBalanceResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerBalanceResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerBalanceResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerBalance[] playerBalanceListField;
+        private Lookup.svcOpen.PlayerBalance[] playerBalanceListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerBalance[] playerBalanceList {
+        public Lookup.svcOpen.PlayerBalance[] playerBalanceList {
             get {
                 return this.playerBalanceListField;
             }
@@ -6691,7 +6691,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerTripHistoryList", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerTripHistoryList : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerTripHistoryList : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long TripCountField;
@@ -6706,7 +6706,7 @@ namespace BalanceLookupWidget.svcOpen {
         private string playerIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerTripHistory[] playerTripHistoryListField;
+        private Lookup.svcOpen.PlayerTripHistory[] playerTripHistoryListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long TripCount {
@@ -6761,7 +6761,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerTripHistory[] playerTripHistoryList {
+        public Lookup.svcOpen.PlayerTripHistory[] playerTripHistoryList {
             get {
                 return this.playerTripHistoryListField;
             }
@@ -6778,13 +6778,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="QueryPlayerInfoResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class QueryPlayerInfoResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class QueryPlayerInfoResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int currentResultsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerResult[] playerResultListField;
+        private Lookup.svcOpen.PlayerResult[] playerResultListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int currentResults {
@@ -6800,7 +6800,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerResult[] playerResultList {
+        public Lookup.svcOpen.PlayerResult[] playerResultList {
             get {
                 return this.playerResultListField;
             }
@@ -6817,13 +6817,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUniversalConfigResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetUniversalConfigResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class GetUniversalConfigResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.GetUniversalConfigResponse.UniversalConfig[] universalConfigListField;
+        private Lookup.svcOpen.GetUniversalConfigResponse.UniversalConfig[] universalConfigListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.GetUniversalConfigResponse.UniversalConfig[] universalConfigList {
+        public Lookup.svcOpen.GetUniversalConfigResponse.UniversalConfig[] universalConfigList {
             get {
                 return this.universalConfigListField;
             }
@@ -6848,7 +6848,7 @@ namespace BalanceLookupWidget.svcOpen {
             private string UniversalConfigurationIdField;
             
             [System.Runtime.Serialization.OptionalFieldAttribute()]
-            private BalanceLookupWidget.svcOpen.GetUniversalConfigResponse.ConfigDetailItem[] configDetailItemField;
+            private Lookup.svcOpen.GetUniversalConfigResponse.ConfigDetailItem[] configDetailItemField;
             
             public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
                 get {
@@ -6873,7 +6873,7 @@ namespace BalanceLookupWidget.svcOpen {
             }
             
             [System.Runtime.Serialization.DataMemberAttribute()]
-            public BalanceLookupWidget.svcOpen.GetUniversalConfigResponse.ConfigDetailItem[] configDetailItem {
+            public Lookup.svcOpen.GetUniversalConfigResponse.ConfigDetailItem[] configDetailItem {
                 get {
                     return this.configDetailItemField;
                 }
@@ -6960,7 +6960,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PushForeignPlayerResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PushForeignPlayerResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PushForeignPlayerResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsSuccessField;
@@ -6983,13 +6983,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UpdatePlayerPinResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class UpdatePlayerPinResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class UpdatePlayerPinResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerPinAction playerPinActionField;
+        private Lookup.svcOpen.PlayerPinAction playerPinActionField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerPinAction playerPinAction {
+        public Lookup.svcOpen.PlayerPinAction playerPinAction {
             get {
                 return this.playerPinActionField;
             }
@@ -7006,7 +7006,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCompIssuanceResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCompIssuanceResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerCompIssuanceResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long playerCompIdField;
@@ -7045,7 +7045,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCompSettlementResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCompSettlementResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerCompSettlementResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long playerCompIdField;
@@ -7084,7 +7084,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCompVoidResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCompVoidResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerCompVoidResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerCompIdField;
@@ -7123,7 +7123,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RatingInfoSlotsResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RatingInfoSlotsResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class RatingInfoSlotsResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -7146,7 +7146,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RatingInfoTablesResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RatingInfoTablesResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class RatingInfoTablesResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -7169,7 +7169,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UpdatePlayerInfoResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class UpdatePlayerInfoResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class UpdatePlayerInfoResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -7192,13 +7192,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerBalanceTransferResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerBalanceTransferResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerBalanceTransferResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PromoCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.AuthorizeTransfer authorizeTransferField;
+        private Lookup.svcOpen.AuthorizeTransfer authorizeTransferField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string clientIdField;
@@ -7274,7 +7274,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.AuthorizeTransfer authorizeTransfer {
+        public Lookup.svcOpen.AuthorizeTransfer authorizeTransfer {
             get {
                 return this.authorizeTransferField;
             }
@@ -7551,10 +7551,10 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerBalanceUpdateResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerBalanceUpdateResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerBalanceUpdateResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.AuthorizeTransfer authorizeTransferField;
+        private Lookup.svcOpen.AuthorizeTransfer authorizeTransferField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string clientIdField;
@@ -7617,7 +7617,7 @@ namespace BalanceLookupWidget.svcOpen {
         private bool transDateTimeSpecifiedField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.AuthorizeTransfer authorizeTransfer {
+        public Lookup.svcOpen.AuthorizeTransfer authorizeTransfer {
             get {
                 return this.authorizeTransferField;
             }
@@ -7894,13 +7894,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BalanceRequestByPropertyResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class BalanceRequestByPropertyResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class BalanceRequestByPropertyResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PropertyPlayerBalance[] playerBalanceListField;
+        private Lookup.svcOpen.PropertyPlayerBalance[] playerBalanceListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PropertyPlayerBalance[] playerBalanceList {
+        public Lookup.svcOpen.PropertyPlayerBalance[] playerBalanceList {
             get {
                 return this.playerBalanceListField;
             }
@@ -7917,7 +7917,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="KeepAliveResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class KeepAliveResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class KeepAliveResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool DatabaseConnectedField;
@@ -8004,7 +8004,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetMFBalancesResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetMFBalancesResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class GetMFBalancesResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PlayerIdField;
@@ -8022,7 +8022,7 @@ namespace BalanceLookupWidget.svcOpen {
         private long ConversionRatePointsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.MFBalance[] MFBalanceListField;
+        private Lookup.svcOpen.MFBalance[] MFBalanceListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string PlayerId {
@@ -8090,7 +8090,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(Order=5)]
-        public BalanceLookupWidget.svcOpen.MFBalance[] MFBalanceList {
+        public Lookup.svcOpen.MFBalance[] MFBalanceList {
             get {
                 return this.MFBalanceListField;
             }
@@ -8107,7 +8107,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ValidatePINResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class ValidatePINResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class ValidatePINResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pinValidatedField;
@@ -8130,7 +8130,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GamingActivityResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GamingActivityResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class GamingActivityResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PlayerIDField;
@@ -8139,7 +8139,7 @@ namespace BalanceLookupWidget.svcOpen {
         private long PointsToNextLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.GamingActivityData[] GamingActivityField;
+        private Lookup.svcOpen.GamingActivityData[] GamingActivityField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string PlayerID {
@@ -8168,7 +8168,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(Order=2)]
-        public BalanceLookupWidget.svcOpen.GamingActivityData[] GamingActivity {
+        public Lookup.svcOpen.GamingActivityData[] GamingActivity {
             get {
                 return this.GamingActivityField;
             }
@@ -8185,13 +8185,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="HostLookupResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class HostLookupResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class HostLookupResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.HostInfo[] hostInfoListField;
+        private Lookup.svcOpen.HostInfo[] hostInfoListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.HostInfo[] hostInfoList {
+        public Lookup.svcOpen.HostInfo[] hostInfoList {
             get {
                 return this.hostInfoListField;
             }
@@ -8208,13 +8208,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPlayerCompsResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetPlayerCompsResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class GetPlayerCompsResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerCompInfo[] playerCompListField;
+        private Lookup.svcOpen.PlayerCompInfo[] playerCompListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerCompInfo[] playerCompList {
+        public Lookup.svcOpen.PlayerCompInfo[] playerCompList {
             get {
                 return this.playerCompListField;
             }
@@ -8231,32 +8231,32 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="NonCompSpendTrackingResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class NonCompSpendTrackingResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class NonCompSpendTrackingResponse : Lookup.svcOpen.ResponseBase {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerCardInResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerCardInResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerCardInResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerClub ClubField;
+        private Lookup.svcOpen.PlayerClub ClubField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerProfile PlayerField;
+        private Lookup.svcOpen.PlayerProfile PlayerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerBalance[] PlayerBalancesField;
+        private Lookup.svcOpen.PlayerBalance[] PlayerBalancesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerMessage[] PlayerMessagesField;
+        private Lookup.svcOpen.PlayerMessage[] PlayerMessagesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PromotionData[] PlayerPromotionsField;
+        private Lookup.svcOpen.PromotionData[] PlayerPromotionsField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerClub Club {
+        public Lookup.svcOpen.PlayerClub Club {
             get {
                 return this.ClubField;
             }
@@ -8269,7 +8269,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerProfile Player {
+        public Lookup.svcOpen.PlayerProfile Player {
             get {
                 return this.PlayerField;
             }
@@ -8282,7 +8282,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerBalance[] PlayerBalances {
+        public Lookup.svcOpen.PlayerBalance[] PlayerBalances {
             get {
                 return this.PlayerBalancesField;
             }
@@ -8295,7 +8295,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerMessage[] PlayerMessages {
+        public Lookup.svcOpen.PlayerMessage[] PlayerMessages {
             get {
                 return this.PlayerMessagesField;
             }
@@ -8308,7 +8308,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PromotionData[] PlayerPromotions {
+        public Lookup.svcOpen.PromotionData[] PlayerPromotions {
             get {
                 return this.PlayerPromotionsField;
             }
@@ -8325,13 +8325,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ListPlayerPromotionsResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class ListPlayerPromotionsResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class ListPlayerPromotionsResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PromotionData[] PlayerPromotionsField;
+        private Lookup.svcOpen.PromotionData[] PlayerPromotionsField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PromotionData[] PlayerPromotions {
+        public Lookup.svcOpen.PromotionData[] PlayerPromotions {
             get {
                 return this.PlayerPromotionsField;
             }
@@ -8348,13 +8348,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RedeemDrawingEntriesResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RedeemDrawingEntriesResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class RedeemDrawingEntriesResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.RedemptionResult RedemptionResultField;
+        private Lookup.svcOpen.RedemptionResult RedemptionResultField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.RedemptionResult RedemptionResult {
+        public Lookup.svcOpen.RedemptionResult RedemptionResult {
             get {
                 return this.RedemptionResultField;
             }
@@ -8371,13 +8371,13 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RedeemAchieverPrizeResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class RedeemAchieverPrizeResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class RedeemAchieverPrizeResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.RedemptionResult RedemptionResultsField;
+        private Lookup.svcOpen.RedemptionResult RedemptionResultsField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.RedemptionResult RedemptionResults {
+        public Lookup.svcOpen.RedemptionResult RedemptionResults {
             get {
                 return this.RedemptionResultsField;
             }
@@ -8394,7 +8394,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="StartPromoGameResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class StartPromoGameResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class StartPromoGameResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long AwardIDField;
@@ -8481,21 +8481,21 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="AwardPromoGamePrizeResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class AwardPromoGamePrizeResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class AwardPromoGamePrizeResponse : Lookup.svcOpen.ResponseBase {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="MessageDeliveredResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class MessageDeliveredResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class MessageDeliveredResponse : Lookup.svcOpen.ResponseBase {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerOfferSettlementResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PlayerOfferSettlementResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    public partial class PlayerOfferSettlementResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
@@ -8534,41 +8534,41 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPlayerInfoResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GetPlayerInfoExtResponse))]
-    public partial class GetPlayerInfoResponse : BalanceLookupWidget.svcOpen.ResponseBase {
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GetPlayerInfoExtResponse))]
+    public partial class GetPlayerInfoResponse : Lookup.svcOpen.ResponseBase {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerAddress[] playerAddressListField;
+        private Lookup.svcOpen.PlayerAddress[] playerAddressListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerCaliberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerClub playerClubField;
+        private Lookup.svcOpen.PlayerClub playerClubField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerEmail[] playerEmailListField;
+        private Lookup.svcOpen.PlayerEmail[] playerEmailListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerIdent[] playerIdentListField;
+        private Lookup.svcOpen.PlayerIdent[] playerIdentListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerPhone[] playerPhoneListField;
+        private Lookup.svcOpen.PlayerPhone[] playerPhoneListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerProfile playerProfileField;
+        private Lookup.svcOpen.PlayerProfile playerProfileField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string playerPropertyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerStop[] playerStopListField;
+        private Lookup.svcOpen.PlayerStop[] playerStopListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerAddress[] playerAddressList {
+        public Lookup.svcOpen.PlayerAddress[] playerAddressList {
             get {
                 return this.playerAddressListField;
             }
@@ -8594,7 +8594,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerClub playerClub {
+        public Lookup.svcOpen.PlayerClub playerClub {
             get {
                 return this.playerClubField;
             }
@@ -8607,7 +8607,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerEmail[] playerEmailList {
+        public Lookup.svcOpen.PlayerEmail[] playerEmailList {
             get {
                 return this.playerEmailListField;
             }
@@ -8633,7 +8633,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerIdent[] playerIdentList {
+        public Lookup.svcOpen.PlayerIdent[] playerIdentList {
             get {
                 return this.playerIdentListField;
             }
@@ -8646,7 +8646,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerPhone[] playerPhoneList {
+        public Lookup.svcOpen.PlayerPhone[] playerPhoneList {
             get {
                 return this.playerPhoneListField;
             }
@@ -8659,7 +8659,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerProfile playerProfile {
+        public Lookup.svcOpen.PlayerProfile playerProfile {
             get {
                 return this.playerProfileField;
             }
@@ -8685,7 +8685,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerStop[] playerStopList {
+        public Lookup.svcOpen.PlayerStop[] playerStopList {
             get {
                 return this.playerStopListField;
             }
@@ -8702,16 +8702,16 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPlayerInfoExtResponse", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GetPlayerInfoExtResponse : BalanceLookupWidget.svcOpen.GetPlayerInfoResponse {
+    public partial class GetPlayerInfoExtResponse : Lookup.svcOpen.GetPlayerInfoResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerPropPlay[] playerPropPlayListField;
+        private Lookup.svcOpen.PlayerPropPlay[] playerPropPlayListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerTierHistory[] playerTierHistoryListField;
+        private Lookup.svcOpen.PlayerTierHistory[] playerTierHistoryListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerPropPlay[] playerPropPlayList {
+        public Lookup.svcOpen.PlayerPropPlay[] playerPropPlayList {
             get {
                 return this.playerPropPlayListField;
             }
@@ -8724,7 +8724,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerTierHistory[] playerTierHistoryList {
+        public Lookup.svcOpen.PlayerTierHistory[] playerTierHistoryList {
             get {
                 return this.playerTierHistoryListField;
             }
@@ -10801,7 +10801,7 @@ namespace BalanceLookupWidget.svcOpen {
         private string VoidReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PlayerCompInfoHistory[] playerCompInfoHistoryListField;
+        private Lookup.svcOpen.PlayerCompInfoHistory[] playerCompInfoHistoryListField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -11178,7 +11178,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PlayerCompInfoHistory[] playerCompInfoHistoryList {
+        public Lookup.svcOpen.PlayerCompInfoHistory[] playerCompInfoHistoryList {
             get {
                 return this.playerCompInfoHistoryListField;
             }
@@ -11345,10 +11345,10 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PromotionData", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.PickXPromotionData))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.GamePromotionData))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.AchieverPromotionData))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(BalanceLookupWidget.svcOpen.SportPixPromotionData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.PickXPromotionData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.GamePromotionData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.AchieverPromotionData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(Lookup.svcOpen.SportPixPromotionData))]
     public partial class PromotionData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -11382,7 +11382,7 @@ namespace BalanceLookupWidget.svcOpen {
         private int PromotionTypeIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.RedemptionResult RedeemResultField;
+        private Lookup.svcOpen.RedemptionResult RedeemResultField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime StartDateField;
@@ -11518,7 +11518,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.RedemptionResult RedeemResult {
+        public Lookup.svcOpen.RedemptionResult RedeemResult {
             get {
                 return this.RedeemResultField;
             }
@@ -11631,7 +11631,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PickXPromotionData", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class PickXPromotionData : BalanceLookupWidget.svcOpen.PromotionData {
+    public partial class PickXPromotionData : Lookup.svcOpen.PromotionData {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long ActivatedEntryCountField;
@@ -11990,7 +11990,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GamePromotionData", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class GamePromotionData : BalanceLookupWidget.svcOpen.PromotionData {
+    public partial class GamePromotionData : Lookup.svcOpen.PromotionData {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int AvailablePlaysField;
@@ -12221,7 +12221,7 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="AchieverPromotionData", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class AchieverPromotionData : BalanceLookupWidget.svcOpen.PromotionData {
+    public partial class AchieverPromotionData : Lookup.svcOpen.PromotionData {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool ClaimAllPrizesField;
@@ -12236,10 +12236,10 @@ namespace BalanceLookupWidget.svcOpen {
         private string PresentationTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.AchieverPrizeData[] PrizesField;
+        private Lookup.svcOpen.AchieverPrizeData[] PrizesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.AchieverRedeemedPrizeData[] RedeemedPrizesField;
+        private Lookup.svcOpen.AchieverRedeemedPrizeData[] RedeemedPrizesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime RedemptionEndDateField;
@@ -12248,7 +12248,7 @@ namespace BalanceLookupWidget.svcOpen {
         private System.DateTime RedemptionStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.AchieverVoucherData VoucherField;
+        private Lookup.svcOpen.AchieverVoucherData VoucherField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public bool ClaimAllPrizes {
@@ -12303,7 +12303,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.AchieverPrizeData[] Prizes {
+        public Lookup.svcOpen.AchieverPrizeData[] Prizes {
             get {
                 return this.PrizesField;
             }
@@ -12316,7 +12316,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.AchieverRedeemedPrizeData[] RedeemedPrizes {
+        public Lookup.svcOpen.AchieverRedeemedPrizeData[] RedeemedPrizes {
             get {
                 return this.RedeemedPrizesField;
             }
@@ -12355,7 +12355,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.AchieverVoucherData Voucher {
+        public Lookup.svcOpen.AchieverVoucherData Voucher {
             get {
                 return this.VoucherField;
             }
@@ -12372,22 +12372,22 @@ namespace BalanceLookupWidget.svcOpen {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SportPixPromotionData", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity")]
     [System.SerializableAttribute()]
-    public partial class SportPixPromotionData : BalanceLookupWidget.svcOpen.PromotionData {
+    public partial class SportPixPromotionData : Lookup.svcOpen.PromotionData {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.SportPixPromoEvent CurrentSportPixEventField;
+        private Lookup.svcOpen.SportPixPromoEvent CurrentSportPixEventField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.SportPixPromoEvent PreviousSportPixEventField;
+        private Lookup.svcOpen.SportPixPromoEvent PreviousSportPixEventField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.PromoParameter[] PromoParametersField;
+        private Lookup.svcOpen.PromoParameter[] PromoParametersField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private BalanceLookupWidget.svcOpen.TierData[] TierListField;
+        private Lookup.svcOpen.TierData[] TierListField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.SportPixPromoEvent CurrentSportPixEvent {
+        public Lookup.svcOpen.SportPixPromoEvent CurrentSportPixEvent {
             get {
                 return this.CurrentSportPixEventField;
             }
@@ -12400,7 +12400,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.SportPixPromoEvent PreviousSportPixEvent {
+        public Lookup.svcOpen.SportPixPromoEvent PreviousSportPixEvent {
             get {
                 return this.PreviousSportPixEventField;
             }
@@ -12413,7 +12413,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.PromoParameter[] PromoParameters {
+        public Lookup.svcOpen.PromoParameter[] PromoParameters {
             get {
                 return this.PromoParametersField;
             }
@@ -12426,7 +12426,7 @@ namespace BalanceLookupWidget.svcOpen {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public BalanceLookupWidget.svcOpen.TierData[] TierList {
+        public Lookup.svcOpen.TierData[] TierList {
             get {
                 return this.TierListField;
             }
@@ -14221,25 +14221,25 @@ namespace BalanceLookupWidget.svcOpen {
         bool ServiceCheck(out string errorMessage);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfo", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfoResponse")]
-        BalanceLookupWidget.svcOpen.GetPlayerInfoResponse GetPlayerInfo(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerInfoRequest request);
+        Lookup.svcOpen.GetPlayerInfoResponse GetPlayerInfo(string sessionID, Lookup.svcOpen.GetPlayerInfoRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfoExt", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfoExtResponse")]
-        BalanceLookupWidget.svcOpen.GetPlayerInfoExtResponse GetPlayerInfoExt(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerInfoExtRequest request);
+        Lookup.svcOpen.GetPlayerInfoExtResponse GetPlayerInfoExt(string sessionID, Lookup.svcOpen.GetPlayerInfoExtRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerBalance", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerBalanceResponse")]
-        BalanceLookupWidget.svcOpen.PlayerBalanceResponse GetPlayerBalance(string sessionID, BalanceLookupWidget.svcOpen.PlayerBalanceRequest request);
+        Lookup.svcOpen.PlayerBalanceResponse GetPlayerBalance(string sessionID, Lookup.svcOpen.PlayerBalanceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerTrips", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerTripsResponse")]
-        BalanceLookupWidget.svcOpen.PlayerTripHistoryList GetPlayerTrips(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerTripsRequest request);
+        Lookup.svcOpen.PlayerTripHistoryList GetPlayerTrips(string sessionID, Lookup.svcOpen.GetPlayerTripsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/QueryPlayerInfo", ReplyAction="http://tempuri.org/IOpenGatewayMessage/QueryPlayerInfoResponse")]
-        BalanceLookupWidget.svcOpen.QueryPlayerInfoResponse QueryPlayerInfo(string sessionID, BalanceLookupWidget.svcOpen.QueryPlayerInfoRequest request);
+        Lookup.svcOpen.QueryPlayerInfoResponse QueryPlayerInfo(string sessionID, Lookup.svcOpen.QueryPlayerInfoRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetUniverseConfig", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetUniverseConfigResponse")]
-        BalanceLookupWidget.svcOpen.GetUniversalConfigResponse GetUniverseConfig(string sessionID, BalanceLookupWidget.svcOpen.GetUniversalConfigRequest request);
+        Lookup.svcOpen.GetUniversalConfigResponse GetUniverseConfig(string sessionID, Lookup.svcOpen.GetUniversalConfigRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PushForeignPlayer", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PushForeignPlayerResponse")]
-        BalanceLookupWidget.svcOpen.PushForeignPlayerResponse PushForeignPlayer(string sessionID, BalanceLookupWidget.svcOpen.PushForeignPlayerRequest request);
+        Lookup.svcOpen.PushForeignPlayerResponse PushForeignPlayer(string sessionID, Lookup.svcOpen.PushForeignPlayerRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageInteractive", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageInteractiveResponse")]
         string PostS2SMessageInteractive(out bool error, out string errorMessage, string sessionID, string S2SBody);
@@ -14248,88 +14248,88 @@ namespace BalanceLookupWidget.svcOpen {
         string PostS2SMessageBatch(out bool error, out string errorMessage, string sessionID, string S2SBody);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerPin", ReplyAction="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerPinResponse")]
-        BalanceLookupWidget.svcOpen.UpdatePlayerPinResponse UpdatePlayerPin(string sessionID, BalanceLookupWidget.svcOpen.UpdatePlayerPinRequest request);
+        Lookup.svcOpen.UpdatePlayerPinResponse UpdatePlayerPin(string sessionID, Lookup.svcOpen.UpdatePlayerPinRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompIssuance", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PlayerCompIssuanceResponse")]
-        BalanceLookupWidget.svcOpen.PlayerCompIssuanceResponse PlayerCompIssuance(string sessionID, BalanceLookupWidget.svcOpen.PlayerCompIssuanceRequest request);
+        Lookup.svcOpen.PlayerCompIssuanceResponse PlayerCompIssuance(string sessionID, Lookup.svcOpen.PlayerCompIssuanceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompSettlement", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PlayerCompSettlementResponse")]
-        BalanceLookupWidget.svcOpen.PlayerCompSettlementResponse PlayerCompSettlement(string sessionID, BalanceLookupWidget.svcOpen.PlayerCompSettlementRequest request);
+        Lookup.svcOpen.PlayerCompSettlementResponse PlayerCompSettlement(string sessionID, Lookup.svcOpen.PlayerCompSettlementRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompVoid", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PlayerCompVoidResponse")]
-        BalanceLookupWidget.svcOpen.PlayerCompVoidResponse PlayerCompVoid(string sessionID, BalanceLookupWidget.svcOpen.PlayerCompVoidRequest request);
+        Lookup.svcOpen.PlayerCompVoidResponse PlayerCompVoid(string sessionID, Lookup.svcOpen.PlayerCompVoidRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/RatingInfoSlots", ReplyAction="http://tempuri.org/IOpenGatewayMessage/RatingInfoSlotsResponse")]
-        BalanceLookupWidget.svcOpen.RatingInfoSlotsResponse RatingInfoSlots(string sessionID, BalanceLookupWidget.svcOpen.RatingInfoSlotsRequest request);
+        Lookup.svcOpen.RatingInfoSlotsResponse RatingInfoSlots(string sessionID, Lookup.svcOpen.RatingInfoSlotsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/RatingInfoTables", ReplyAction="http://tempuri.org/IOpenGatewayMessage/RatingInfoTablesResponse")]
-        BalanceLookupWidget.svcOpen.RatingInfoTablesResponse RatingInfoTables(string sessionID, BalanceLookupWidget.svcOpen.RatingInfoTablesRequest request);
+        Lookup.svcOpen.RatingInfoTablesResponse RatingInfoTables(string sessionID, Lookup.svcOpen.RatingInfoTablesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerInfo", ReplyAction="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerInfoResponse")]
-        BalanceLookupWidget.svcOpen.UpdatePlayerInfoResponse UpdatePlayerInfo(string sessionID, BalanceLookupWidget.svcOpen.UpdatePlayerInfoRequest request);
+        Lookup.svcOpen.UpdatePlayerInfoResponse UpdatePlayerInfo(string sessionID, Lookup.svcOpen.UpdatePlayerInfoRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceTransfer", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceTransferResponse")]
-        BalanceLookupWidget.svcOpen.PlayerBalanceTransferResponse PlayerBalanceTransfer(string sessionID, BalanceLookupWidget.svcOpen.PlayerBalanceTransferRequest request);
+        Lookup.svcOpen.PlayerBalanceTransferResponse PlayerBalanceTransfer(string sessionID, Lookup.svcOpen.PlayerBalanceTransferRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceUpdate", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceUpdateResponse")]
-        BalanceLookupWidget.svcOpen.PlayerBalanceUpdateResponse PlayerBalanceUpdate(string sessionID, BalanceLookupWidget.svcOpen.PlayerBalanceUpdateRequest request);
+        Lookup.svcOpen.PlayerBalanceUpdateResponse PlayerBalanceUpdate(string sessionID, Lookup.svcOpen.PlayerBalanceUpdateRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/BalanceRequestByProperty", ReplyAction="http://tempuri.org/IOpenGatewayMessage/BalanceRequestByPropertyResponse")]
-        BalanceLookupWidget.svcOpen.BalanceRequestByPropertyResponse BalanceRequestByProperty(string sessionID, BalanceLookupWidget.svcOpen.BalanceRequestByPropertyRequest request);
+        Lookup.svcOpen.BalanceRequestByPropertyResponse BalanceRequestByProperty(string sessionID, Lookup.svcOpen.BalanceRequestByPropertyRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/KeepAlive", ReplyAction="http://tempuri.org/IOpenGatewayMessage/KeepAliveResponse")]
-        BalanceLookupWidget.svcOpen.KeepAliveResponse KeepAlive(string sessionID, BalanceLookupWidget.svcOpen.KeepAliveRequest request);
+        Lookup.svcOpen.KeepAliveResponse KeepAlive(string sessionID, Lookup.svcOpen.KeepAliveRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetMFBalances", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetMFBalancesResponse")]
-        BalanceLookupWidget.svcOpen.GetMFBalancesResponse GetMFBalances(string sessionID, BalanceLookupWidget.svcOpen.GetMFBalancesRequest request);
+        Lookup.svcOpen.GetMFBalancesResponse GetMFBalances(string sessionID, Lookup.svcOpen.GetMFBalancesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/ValidatePin", ReplyAction="http://tempuri.org/IOpenGatewayMessage/ValidatePinResponse")]
-        BalanceLookupWidget.svcOpen.ValidatePINResponse ValidatePin(string sessionID, BalanceLookupWidget.svcOpen.ValidatePINRequest request);
+        Lookup.svcOpen.ValidatePINResponse ValidatePin(string sessionID, Lookup.svcOpen.ValidatePINRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GamingActivity", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GamingActivityResponse")]
-        BalanceLookupWidget.svcOpen.GamingActivityResponse GamingActivity(string sessionID, BalanceLookupWidget.svcOpen.GamingActivityRequest request);
+        Lookup.svcOpen.GamingActivityResponse GamingActivity(string sessionID, Lookup.svcOpen.GamingActivityRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerHostList", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerHostListResponse")]
-        BalanceLookupWidget.svcOpen.HostLookupResponse GetPlayerHostList(string sessionID, BalanceLookupWidget.svcOpen.HostLookupRequest request);
+        Lookup.svcOpen.HostLookupResponse GetPlayerHostList(string sessionID, Lookup.svcOpen.HostLookupRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerCompsList", ReplyAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerCompsListResponse")]
-        BalanceLookupWidget.svcOpen.GetPlayerCompsResponse GetPlayerCompsList(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerCompsRequest request);
+        Lookup.svcOpen.GetPlayerCompsResponse GetPlayerCompsList(string sessionID, Lookup.svcOpen.GetPlayerCompsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/RatingInfoNGL", ReplyAction="http://tempuri.org/IOpenGatewayMessage/RatingInfoNGLResponse")]
-        BalanceLookupWidget.svcOpen.NonCompSpendTrackingResponse RatingInfoNGL(string sessionID, BalanceLookupWidget.svcOpen.NonCompSpendTrackingRequest request);
+        Lookup.svcOpen.NonCompSpendTrackingResponse RatingInfoNGL(string sessionID, Lookup.svcOpen.NonCompSpendTrackingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/PlayerCardIn", ReplyAction="http://tempuri.org/IOpenGatewayMessage/PlayerCardInResponse")]
-        BalanceLookupWidget.svcOpen.PlayerCardInResponse PlayerCardIn(string sessionID, BalanceLookupWidget.svcOpen.PlayerCardInRequest request);
+        Lookup.svcOpen.PlayerCardInResponse PlayerCardIn(string sessionID, Lookup.svcOpen.PlayerCardInRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/ListPlayerPromotions", ReplyAction="http://tempuri.org/IOpenGatewayMessage/ListPlayerPromotionsResponse")]
-        BalanceLookupWidget.svcOpen.ListPlayerPromotionsResponse ListPlayerPromotions(string sessionID, BalanceLookupWidget.svcOpen.ListPlayerPromotionsRequest request);
+        Lookup.svcOpen.ListPlayerPromotionsResponse ListPlayerPromotions(string sessionID, Lookup.svcOpen.ListPlayerPromotionsRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/RedeemDrawingEntries", ReplyAction="http://tempuri.org/IOpenGatewayMessage/RedeemDrawingEntriesResponse")]
-        BalanceLookupWidget.svcOpen.RedeemDrawingEntriesResponse RedeemDrawingEntries(string sessionID, BalanceLookupWidget.svcOpen.RedeemDrawingEntriesRequest request);
+        Lookup.svcOpen.RedeemDrawingEntriesResponse RedeemDrawingEntries(string sessionID, Lookup.svcOpen.RedeemDrawingEntriesRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/RedeemAchieverPrize", ReplyAction="http://tempuri.org/IOpenGatewayMessage/RedeemAchieverPrizeResponse")]
-        BalanceLookupWidget.svcOpen.RedeemAchieverPrizeResponse RedeemAchieverPrize(string sessionID, BalanceLookupWidget.svcOpen.RedeemAchieverPrizeRequest request);
+        Lookup.svcOpen.RedeemAchieverPrizeResponse RedeemAchieverPrize(string sessionID, Lookup.svcOpen.RedeemAchieverPrizeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/StartPromoGame", ReplyAction="http://tempuri.org/IOpenGatewayMessage/StartPromoGameResponse")]
-        BalanceLookupWidget.svcOpen.StartPromoGameResponse StartPromoGame(string sessionID, BalanceLookupWidget.svcOpen.StartPromoGameRequest request);
+        Lookup.svcOpen.StartPromoGameResponse StartPromoGame(string sessionID, Lookup.svcOpen.StartPromoGameRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/AwardPromoGamePrize", ReplyAction="http://tempuri.org/IOpenGatewayMessage/AwardPromoGamePrizeResponse")]
-        BalanceLookupWidget.svcOpen.AwardPromoGamePrizeResponse AwardPromoGamePrize(string sessionID, BalanceLookupWidget.svcOpen.AwardPromoGamePrizeRequest request);
+        Lookup.svcOpen.AwardPromoGamePrizeResponse AwardPromoGamePrize(string sessionID, Lookup.svcOpen.AwardPromoGamePrizeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/MessageDelivered", ReplyAction="http://tempuri.org/IOpenGatewayMessage/MessageDeliveredResponse")]
-        BalanceLookupWidget.svcOpen.MessageDeliveredResponse MessageDelivered(string sessionID, BalanceLookupWidget.svcOpen.MessageDeliveredRequest request);
+        Lookup.svcOpen.MessageDeliveredResponse MessageDelivered(string sessionID, Lookup.svcOpen.MessageDeliveredRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOpenGatewayMessage/RedeemOffer", ReplyAction="http://tempuri.org/IOpenGatewayMessage/RedeemOfferResponse")]
-        BalanceLookupWidget.svcOpen.PlayerOfferSettlementResponse RedeemOffer(string sessionID, BalanceLookupWidget.svcOpen.PlayerOfferSettlementRequest request);
+        Lookup.svcOpen.PlayerOfferSettlementResponse RedeemOffer(string sessionID, Lookup.svcOpen.PlayerOfferSettlementRequest request);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IOpenGatewayMessageChannel : BalanceLookupWidget.svcOpen.IOpenGatewayMessage, System.ServiceModel.IClientChannel {
+    public interface IOpenGatewayMessageChannel : Lookup.svcOpen.IOpenGatewayMessage, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class OpenGatewayMessageClient : System.ServiceModel.ClientBase<BalanceLookupWidget.svcOpen.IOpenGatewayMessage>, BalanceLookupWidget.svcOpen.IOpenGatewayMessage {
+    public partial class OpenGatewayMessageClient : System.ServiceModel.ClientBase<Lookup.svcOpen.IOpenGatewayMessage>, Lookup.svcOpen.IOpenGatewayMessage {
         
         public OpenGatewayMessageClient() {
         }
@@ -14362,31 +14362,31 @@ namespace BalanceLookupWidget.svcOpen {
             return base.Channel.ServiceCheck(out errorMessage);
         }
         
-        public BalanceLookupWidget.svcOpen.GetPlayerInfoResponse GetPlayerInfo(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerInfoRequest request) {
+        public Lookup.svcOpen.GetPlayerInfoResponse GetPlayerInfo(string sessionID, Lookup.svcOpen.GetPlayerInfoRequest request) {
             return base.Channel.GetPlayerInfo(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.GetPlayerInfoExtResponse GetPlayerInfoExt(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerInfoExtRequest request) {
+        public Lookup.svcOpen.GetPlayerInfoExtResponse GetPlayerInfoExt(string sessionID, Lookup.svcOpen.GetPlayerInfoExtRequest request) {
             return base.Channel.GetPlayerInfoExt(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerBalanceResponse GetPlayerBalance(string sessionID, BalanceLookupWidget.svcOpen.PlayerBalanceRequest request) {
+        public Lookup.svcOpen.PlayerBalanceResponse GetPlayerBalance(string sessionID, Lookup.svcOpen.PlayerBalanceRequest request) {
             return base.Channel.GetPlayerBalance(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerTripHistoryList GetPlayerTrips(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerTripsRequest request) {
+        public Lookup.svcOpen.PlayerTripHistoryList GetPlayerTrips(string sessionID, Lookup.svcOpen.GetPlayerTripsRequest request) {
             return base.Channel.GetPlayerTrips(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.QueryPlayerInfoResponse QueryPlayerInfo(string sessionID, BalanceLookupWidget.svcOpen.QueryPlayerInfoRequest request) {
+        public Lookup.svcOpen.QueryPlayerInfoResponse QueryPlayerInfo(string sessionID, Lookup.svcOpen.QueryPlayerInfoRequest request) {
             return base.Channel.QueryPlayerInfo(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.GetUniversalConfigResponse GetUniverseConfig(string sessionID, BalanceLookupWidget.svcOpen.GetUniversalConfigRequest request) {
+        public Lookup.svcOpen.GetUniversalConfigResponse GetUniverseConfig(string sessionID, Lookup.svcOpen.GetUniversalConfigRequest request) {
             return base.Channel.GetUniverseConfig(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PushForeignPlayerResponse PushForeignPlayer(string sessionID, BalanceLookupWidget.svcOpen.PushForeignPlayerRequest request) {
+        public Lookup.svcOpen.PushForeignPlayerResponse PushForeignPlayer(string sessionID, Lookup.svcOpen.PushForeignPlayerRequest request) {
             return base.Channel.PushForeignPlayer(sessionID, request);
         }
         
@@ -14398,103 +14398,103 @@ namespace BalanceLookupWidget.svcOpen {
             return base.Channel.PostS2SMessageBatch(out error, out errorMessage, sessionID, S2SBody);
         }
         
-        public BalanceLookupWidget.svcOpen.UpdatePlayerPinResponse UpdatePlayerPin(string sessionID, BalanceLookupWidget.svcOpen.UpdatePlayerPinRequest request) {
+        public Lookup.svcOpen.UpdatePlayerPinResponse UpdatePlayerPin(string sessionID, Lookup.svcOpen.UpdatePlayerPinRequest request) {
             return base.Channel.UpdatePlayerPin(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerCompIssuanceResponse PlayerCompIssuance(string sessionID, BalanceLookupWidget.svcOpen.PlayerCompIssuanceRequest request) {
+        public Lookup.svcOpen.PlayerCompIssuanceResponse PlayerCompIssuance(string sessionID, Lookup.svcOpen.PlayerCompIssuanceRequest request) {
             return base.Channel.PlayerCompIssuance(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerCompSettlementResponse PlayerCompSettlement(string sessionID, BalanceLookupWidget.svcOpen.PlayerCompSettlementRequest request) {
+        public Lookup.svcOpen.PlayerCompSettlementResponse PlayerCompSettlement(string sessionID, Lookup.svcOpen.PlayerCompSettlementRequest request) {
             return base.Channel.PlayerCompSettlement(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerCompVoidResponse PlayerCompVoid(string sessionID, BalanceLookupWidget.svcOpen.PlayerCompVoidRequest request) {
+        public Lookup.svcOpen.PlayerCompVoidResponse PlayerCompVoid(string sessionID, Lookup.svcOpen.PlayerCompVoidRequest request) {
             return base.Channel.PlayerCompVoid(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.RatingInfoSlotsResponse RatingInfoSlots(string sessionID, BalanceLookupWidget.svcOpen.RatingInfoSlotsRequest request) {
+        public Lookup.svcOpen.RatingInfoSlotsResponse RatingInfoSlots(string sessionID, Lookup.svcOpen.RatingInfoSlotsRequest request) {
             return base.Channel.RatingInfoSlots(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.RatingInfoTablesResponse RatingInfoTables(string sessionID, BalanceLookupWidget.svcOpen.RatingInfoTablesRequest request) {
+        public Lookup.svcOpen.RatingInfoTablesResponse RatingInfoTables(string sessionID, Lookup.svcOpen.RatingInfoTablesRequest request) {
             return base.Channel.RatingInfoTables(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.UpdatePlayerInfoResponse UpdatePlayerInfo(string sessionID, BalanceLookupWidget.svcOpen.UpdatePlayerInfoRequest request) {
+        public Lookup.svcOpen.UpdatePlayerInfoResponse UpdatePlayerInfo(string sessionID, Lookup.svcOpen.UpdatePlayerInfoRequest request) {
             return base.Channel.UpdatePlayerInfo(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerBalanceTransferResponse PlayerBalanceTransfer(string sessionID, BalanceLookupWidget.svcOpen.PlayerBalanceTransferRequest request) {
+        public Lookup.svcOpen.PlayerBalanceTransferResponse PlayerBalanceTransfer(string sessionID, Lookup.svcOpen.PlayerBalanceTransferRequest request) {
             return base.Channel.PlayerBalanceTransfer(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerBalanceUpdateResponse PlayerBalanceUpdate(string sessionID, BalanceLookupWidget.svcOpen.PlayerBalanceUpdateRequest request) {
+        public Lookup.svcOpen.PlayerBalanceUpdateResponse PlayerBalanceUpdate(string sessionID, Lookup.svcOpen.PlayerBalanceUpdateRequest request) {
             return base.Channel.PlayerBalanceUpdate(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.BalanceRequestByPropertyResponse BalanceRequestByProperty(string sessionID, BalanceLookupWidget.svcOpen.BalanceRequestByPropertyRequest request) {
+        public Lookup.svcOpen.BalanceRequestByPropertyResponse BalanceRequestByProperty(string sessionID, Lookup.svcOpen.BalanceRequestByPropertyRequest request) {
             return base.Channel.BalanceRequestByProperty(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.KeepAliveResponse KeepAlive(string sessionID, BalanceLookupWidget.svcOpen.KeepAliveRequest request) {
+        public Lookup.svcOpen.KeepAliveResponse KeepAlive(string sessionID, Lookup.svcOpen.KeepAliveRequest request) {
             return base.Channel.KeepAlive(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.GetMFBalancesResponse GetMFBalances(string sessionID, BalanceLookupWidget.svcOpen.GetMFBalancesRequest request) {
+        public Lookup.svcOpen.GetMFBalancesResponse GetMFBalances(string sessionID, Lookup.svcOpen.GetMFBalancesRequest request) {
             return base.Channel.GetMFBalances(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.ValidatePINResponse ValidatePin(string sessionID, BalanceLookupWidget.svcOpen.ValidatePINRequest request) {
+        public Lookup.svcOpen.ValidatePINResponse ValidatePin(string sessionID, Lookup.svcOpen.ValidatePINRequest request) {
             return base.Channel.ValidatePin(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.GamingActivityResponse GamingActivity(string sessionID, BalanceLookupWidget.svcOpen.GamingActivityRequest request) {
+        public Lookup.svcOpen.GamingActivityResponse GamingActivity(string sessionID, Lookup.svcOpen.GamingActivityRequest request) {
             return base.Channel.GamingActivity(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.HostLookupResponse GetPlayerHostList(string sessionID, BalanceLookupWidget.svcOpen.HostLookupRequest request) {
+        public Lookup.svcOpen.HostLookupResponse GetPlayerHostList(string sessionID, Lookup.svcOpen.HostLookupRequest request) {
             return base.Channel.GetPlayerHostList(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.GetPlayerCompsResponse GetPlayerCompsList(string sessionID, BalanceLookupWidget.svcOpen.GetPlayerCompsRequest request) {
+        public Lookup.svcOpen.GetPlayerCompsResponse GetPlayerCompsList(string sessionID, Lookup.svcOpen.GetPlayerCompsRequest request) {
             return base.Channel.GetPlayerCompsList(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.NonCompSpendTrackingResponse RatingInfoNGL(string sessionID, BalanceLookupWidget.svcOpen.NonCompSpendTrackingRequest request) {
+        public Lookup.svcOpen.NonCompSpendTrackingResponse RatingInfoNGL(string sessionID, Lookup.svcOpen.NonCompSpendTrackingRequest request) {
             return base.Channel.RatingInfoNGL(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerCardInResponse PlayerCardIn(string sessionID, BalanceLookupWidget.svcOpen.PlayerCardInRequest request) {
+        public Lookup.svcOpen.PlayerCardInResponse PlayerCardIn(string sessionID, Lookup.svcOpen.PlayerCardInRequest request) {
             return base.Channel.PlayerCardIn(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.ListPlayerPromotionsResponse ListPlayerPromotions(string sessionID, BalanceLookupWidget.svcOpen.ListPlayerPromotionsRequest request) {
+        public Lookup.svcOpen.ListPlayerPromotionsResponse ListPlayerPromotions(string sessionID, Lookup.svcOpen.ListPlayerPromotionsRequest request) {
             return base.Channel.ListPlayerPromotions(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.RedeemDrawingEntriesResponse RedeemDrawingEntries(string sessionID, BalanceLookupWidget.svcOpen.RedeemDrawingEntriesRequest request) {
+        public Lookup.svcOpen.RedeemDrawingEntriesResponse RedeemDrawingEntries(string sessionID, Lookup.svcOpen.RedeemDrawingEntriesRequest request) {
             return base.Channel.RedeemDrawingEntries(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.RedeemAchieverPrizeResponse RedeemAchieverPrize(string sessionID, BalanceLookupWidget.svcOpen.RedeemAchieverPrizeRequest request) {
+        public Lookup.svcOpen.RedeemAchieverPrizeResponse RedeemAchieverPrize(string sessionID, Lookup.svcOpen.RedeemAchieverPrizeRequest request) {
             return base.Channel.RedeemAchieverPrize(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.StartPromoGameResponse StartPromoGame(string sessionID, BalanceLookupWidget.svcOpen.StartPromoGameRequest request) {
+        public Lookup.svcOpen.StartPromoGameResponse StartPromoGame(string sessionID, Lookup.svcOpen.StartPromoGameRequest request) {
             return base.Channel.StartPromoGame(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.AwardPromoGamePrizeResponse AwardPromoGamePrize(string sessionID, BalanceLookupWidget.svcOpen.AwardPromoGamePrizeRequest request) {
+        public Lookup.svcOpen.AwardPromoGamePrizeResponse AwardPromoGamePrize(string sessionID, Lookup.svcOpen.AwardPromoGamePrizeRequest request) {
             return base.Channel.AwardPromoGamePrize(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.MessageDeliveredResponse MessageDelivered(string sessionID, BalanceLookupWidget.svcOpen.MessageDeliveredRequest request) {
+        public Lookup.svcOpen.MessageDeliveredResponse MessageDelivered(string sessionID, Lookup.svcOpen.MessageDeliveredRequest request) {
             return base.Channel.MessageDelivered(sessionID, request);
         }
         
-        public BalanceLookupWidget.svcOpen.PlayerOfferSettlementResponse RedeemOffer(string sessionID, BalanceLookupWidget.svcOpen.PlayerOfferSettlementRequest request) {
+        public Lookup.svcOpen.PlayerOfferSettlementResponse RedeemOffer(string sessionID, Lookup.svcOpen.PlayerOfferSettlementRequest request) {
             return base.Channel.RedeemOffer(sessionID, request);
         }
     }

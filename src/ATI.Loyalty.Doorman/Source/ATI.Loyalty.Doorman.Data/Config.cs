@@ -5,12 +5,12 @@ using System.Text;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Utilities;
-using HA.HALo.Lounge.Common.Constants;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Common.Enums;
-using HA.HALo.Lounge.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Constants;
+using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
+using ATI.Loyalty.Doorman.Common.Interfaces;
 
-namespace HA.HALo.Lounge.Data
+namespace ATI.Loyalty.Doorman.Data
 {
     public class Config : IConfig
     {
@@ -20,9 +20,9 @@ namespace HA.HALo.Lounge.Data
         #endregion
 
         #region Variables
-        static HALoLoungeDBDB db = new HALoLoungeDBDB();
+        static LoyaltyDoormanDBDB db = new LoyaltyDoormanDBDB();
         private ILogger _logger = null;
-        private static long? _loungeConfigId = null;
+        private static long? _doormanConfigId = null;
         #endregion
 
         #region Constructor
@@ -61,20 +61,20 @@ namespace HA.HALo.Lounge.Data
         public long S2SMoney { get; private set; }
 
         /// <summary>
-        /// Gets the lounge employee identifier.
+        /// Gets the Doorman employee identifier.
         /// </summary>
         /// <value>
-        /// The lounge employee identifier.
+        /// The Doorman employee identifier.
         /// </value>
-        public String LoungeEmployeeID { get; private set; }
+        public String DoormanEmployeeID { get; private set; }
 
         /// <summary>
-        /// Gets the lounge default purpose identifier.
+        /// Gets the Doorman default purpose identifier.
         /// </summary>
         /// <value>
-        /// The lounge default purpose identifier.
+        /// The Doorman default purpose identifier.
         /// </value>
-        public String LoungeDefaultPurposeID { get; private set; }
+        public String DoormanDefaultPurposeID { get; private set; }
 
         /// <summary>
         /// Gets a value indicating whether [nine digit player identifier].
@@ -95,7 +95,7 @@ namespace HA.HALo.Lounge.Data
             get
             {
                 HostMode mode = HostMode.MOHEGUNSUN; //default Value
-                var hostmode = GetConfigDetailValue(LoungeConstants.HostMode);
+                var hostmode = GetConfigDetailValue(DoormanConstants.HostMode);
                 switch (hostmode)
                 {
                     case OASIS_LOYALTY:
@@ -113,21 +113,21 @@ namespace HA.HALo.Lounge.Data
 
         #region Public Methods
         /// <summary>
-        /// Gets the lounge detail.
+        /// Gets the Doorman detail.
         /// </summary>
-        /// <param name="loungeID">The lounge identifier.</param>
+        /// <param name="doormanID">The Doorman identifier.</param>
         /// <returns></returns>
-        public List<LoungeLocation> GetLoungeDetail(long loungeID)
+        public List<DoormanLocation> GetDoormanDetail(long doormanID)
         {
-            List<LoungeLocation> location = new List<LoungeLocation>();
+            List<DoormanLocation> location = new List<DoormanLocation>();
             try
             {
-                _logger.LogMessage(LogLevel.Info, "Get Lounge Detail Called", 0, loungeID);
-                location = db.usp_UC_X_Lounge_Get(loungeID);
+                _logger.LogMessage(LogLevel.Info, "Get Doorman Detail Called", 0, doormanID);
+                location = db.usp_UC_X_Doorman_Get(doormanID);
             }
             catch (Exception ex)
             {
-                _logger.LogMessage(LogLevel.Error, ex.Message, 0, loungeID);
+                _logger.LogMessage(LogLevel.Error, ex.ToString(), 0, doormanID);
             }
             return location;
         }
@@ -164,7 +164,7 @@ namespace HA.HALo.Lounge.Data
         /// <returns></returns>
         public String AuthUserName()
         {
-            var encUserName = GetConfigPropDetailValue(LoungeConstants.AuthUserName);
+            var encUserName = GetConfigPropDetailValue(DoormanConstants.AuthUserName);
             if (!String.IsNullOrEmpty(encUserName))
                 return Cryptography.DecryptString(encUserName);
 
@@ -177,7 +177,7 @@ namespace HA.HALo.Lounge.Data
         /// <returns></returns>
         public String AuthPassword()
         {
-            var encPassword = GetConfigPropDetailValue(LoungeConstants.AuthPassword);
+            var encPassword = GetConfigPropDetailValue(DoormanConstants.AuthPassword);
             if (!String.IsNullOrEmpty(encPassword))
                 return Cryptography.DecryptString(encPassword);
 
@@ -207,7 +207,7 @@ namespace HA.HALo.Lounge.Data
         /// <returns></returns>
         public string GetConfigDetailValue(string configDetailCode)
         {
-            UC_X_ConfigDetail configDetail = db.USP_UC_X_ConfigDetail_GetByConfigDetailCode("LOUNGE_CONFIG", configDetailCode);
+            UC_X_ConfigDetail configDetail = db.USP_UC_X_ConfigDetail_GetByConfigDetailCode("DOORMAN_CONFIG", configDetailCode);
             if (configDetail != null)
             {
                 return configDetail.ConfigValue3;
@@ -227,7 +227,7 @@ namespace HA.HALo.Lounge.Data
             UC_X_Property objProperty = GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
             if (objProperty != null)
             {
-                List<UC_X_ConfigPropDetail> configPropDetails = db.USP_UC_X_ConfigPropDetail_GetAllByConfigCode(this.GetLoungeConfigID(), objProperty.PropertyID);
+                List<UC_X_ConfigPropDetail> configPropDetails = db.USP_UC_X_ConfigPropDetail_GetAllByConfigCode(this.GetDoormanConfigID(), objProperty.PropertyID);
                 if (configPropDetails != null && configPropDetails.Count > 0)
                 {
                     var objConfigProp = (from p in configPropDetails where p.ConfigValue1.ToUpper() == configPropDetailCode.ToUpper() select p).FirstOrDefault();
@@ -261,28 +261,28 @@ namespace HA.HALo.Lounge.Data
         /// <returns></returns>
         public bool UserSecurityEnabled()
         {
-            var enabled = GetConfigPropDetailValue(LoungeConstants.UserSecurityEnabled);
+            var enabled = GetConfigPropDetailValue(DoormanConstants.UserSecurityEnabled);
             if (enabled.Trim().ToUpper() == "Y")
                 return true;
 
             return false;
         }
         /// <summary>
-        /// Gets the lounge configuration identifier.
+        /// Gets the Doorman configuration identifier.
         /// </summary>
         /// <returns></returns>
-        public long GetLoungeConfigID()
+        public long GetDoormanConfigID()
         {
-            if (!_loungeConfigId.HasValue)
+            if (!_doormanConfigId.HasValue)
             {
-                var objConfig = db.USP_UC_X_Config_Get(null, "LOUNGE_CONFIG");
+                var objConfig = db.USP_UC_X_Config_Get(null, "DOORMAN_CONFIG");
                 if (objConfig != null)
                 {
-                    _loungeConfigId = objConfig.ConfigID;
+                    _doormanConfigId = objConfig.ConfigID;
                 }
             }
 
-            return _loungeConfigId == null ? 0 : _loungeConfigId.Value;
+            return _doormanConfigId == null ? 0 : _doormanConfigId.Value;
         }
 
         /// <summary>
@@ -302,31 +302,31 @@ namespace HA.HALo.Lounge.Data
                 {
                     ADDomains = db.USP_UC_U_ADDomains_GetAll(),
                     ApplicationVersion = "",
-                    Locations = db.usp_UC_X_Lounge_Get(null, objProperty.PropertyID),
-                    ReasonCodes = db.usp_UC_X_ReasonCode_Get_Lounge(),
+                    Locations = db.usp_UC_X_Doorman_Get(null, objProperty.PropertyID),
+                    ReasonCodes = db.usp_UC_X_ReasonCode_Get_Doorman(),
                     TierDisplayText = "Tier",
                     PropCodes = db.usp_uc_x_property_getAll(),
                     Success = true
                 };
 
-                appData.TierDisplayText = data.SafeString(GetConfigValue(LoungeConstants.TierDisplayName));
-                S2SMoney = data.SafeLong(GetConfigValue(LoungeConstants.S2SMoney151), 100000);
-                string IsNineDigit = data.SafeString(GetConfigValue(LoungeConstants.NineDigitPlayerID));
+                appData.TierDisplayText = data.SafeString(GetConfigValue(DoormanConstants.TierDisplayName));
+                S2SMoney = data.SafeLong(GetConfigValue(DoormanConstants.S2SMoney151), 100000);
+                string IsNineDigit = data.SafeString(GetConfigValue(DoormanConstants.NineDigitPlayerID));
                 if (IsNineDigit == "Y")
                     NineDigitPlayerId = true;
                 else
                     NineDigitPlayerId = false;
-                SingleProperty = data.SafeBool(GetConfigPropDetailValue(LoungeConstants.SinglePropertyMode), false);
+                SingleProperty = data.SafeBool(GetConfigPropDetailValue(DoormanConstants.SinglePropertyMode), false);
                 SinglePropertyCorpProp = data.SafeString(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
-                LoungeEmployeeID = data.SafeString(GetConfigPropDetailValue(LoungeConstants.LoungeEmployeeID));
-                LoungeDefaultPurposeID = data.SafeString(GetConfigPropDetailValue(LoungeConstants.LoungeDefaultPurposeID));
+                DoormanEmployeeID = data.SafeString(GetConfigPropDetailValue(DoormanConstants.DoormanEmployeeID));
+                DoormanDefaultPurposeID = data.SafeString(GetConfigPropDetailValue(DoormanConstants.DoormanDefaultPurposeID));
 
                 StringBuilder logdata = new StringBuilder();
                 logdata.Append("Configuration: ");
                 logdata.Append(String.Format("singleProperty {0}; ", SingleProperty));
                 logdata.Append(String.Format("singlePropertyCorpProp {0}; ", SinglePropertyCorpProp));
-                logdata.Append(String.Format("LoungeEmployeeID {0}; ", LoungeEmployeeID));
-                logdata.Append(String.Format("LoungeDefaultPurposeID {0}; ", LoungeDefaultPurposeID));
+                logdata.Append(String.Format("DoormanEmployeeID {0}; ", DoormanEmployeeID));
+                logdata.Append(String.Format("DoormanDefaultPurposeID {0}; ", DoormanDefaultPurposeID));
                 logdata.Append(String.Format("S2SMoney {0}; ", S2SMoney));
                 logdata.Append(String.Format("TierDisplayText {0}; ", appData.TierDisplayText));
 

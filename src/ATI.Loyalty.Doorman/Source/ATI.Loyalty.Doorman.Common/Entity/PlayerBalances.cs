@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.Mohegan.Common.Entity
+namespace ATI.Mohegan.Common.Entity
 {
     public class PlayerInfo : BaseResponse
     {

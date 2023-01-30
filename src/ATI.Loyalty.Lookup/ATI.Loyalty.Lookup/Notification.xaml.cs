@@ -1,8 +1,8 @@
 using System;
 using System.Windows;
-using BalanceLookupWidget.Logging;
+using Lookup.Logging;
 
-namespace BalanceLookupWidget
+namespace Lookup
 {
     /// <summary>
     /// Interaction logic for Notification.xaml

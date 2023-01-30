@@ -1,6 +1,6 @@
-namespace BalanceLookupWidgetForms
+namespace LookupForms
 {
-    partial class BalanceLookupWidget
+    partial class Lookup
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@ namespace BalanceLookupWidgetForms
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BalanceLookupWidget));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Lookup));
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
@@ -302,7 +302,7 @@ namespace BalanceLookupWidgetForms
             this.label1.TabIndex = 20;
             this.label1.Text = "Enter Card Number for Balance";
             // 
-            // BalanceLookupWidget
+            // Lookup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

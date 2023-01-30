@@ -5,7 +5,7 @@ using System.Xml;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Serializer;
 
-namespace HA.Test.HALo.Lounge.Data
+namespace ATI.Test.Loyalty.Doorman.Data
 {
     
     

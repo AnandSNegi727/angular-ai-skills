@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.Lounge.Data;
-using HA.HALo.Lounge.Business.ActivityService;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Doorman.Business.ActivityService;
 
 namespace SecurityTestConsole
 {
@@ -16,17 +16,17 @@ namespace SecurityTestConsole
 
             //Cryptography crypto = new Cryptography();
 
-            //HALoLoungeData.GetApplicationData();
+            //LoyaltyDoormanData.GetApplicationData();
 
-            //if (HALoLoungeData.UserSecurityEnabled())
+            //if (LoyaltyDoormanData.UserSecurityEnabled())
             //{
 
             //}
 
-            //string user = HALoLoungeData.AuthUserName();
-           // string password = HALoLoungeData.AuthPassword();
-            string user = "houseadvWS";// HALoLoungeData.AuthUserName();
-            string password = "hose13*adv";// HALoLoungeData.AuthPassword();
+            //string user = LoyaltyDoormanData.AuthUserName();
+           // string password = LoyaltyDoormanData.AuthPassword();
+            string user = "houseadvWS";// LoyaltyDoormanData.AuthUserName();
+            string password = "hose13*adv";// LoyaltyDoormanData.AuthPassword();
 
             Console.WriteLine("Hit enter to start");
             Console.ReadLine();
