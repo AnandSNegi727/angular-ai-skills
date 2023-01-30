@@ -14,6 +14,7 @@ namespace ATI.Loyalty.Doorman.Client
     public partial class App : Application
     {
         public static bool IsConnectionStringFetched { get; set; }
+        public static bool IsClientSecretDecrypted { get; set; }
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             string colorTheme = DoormanConfiguration.ColorTheme;

@@ -40,6 +40,7 @@ namespace BulkCardPrint
         public static bool IsSpyderOn { get; set; }
 
         public static bool IsConnectionStringFetched { get; set; }
+        public static bool IsClientSecretDecrypted { get; set; }
         public static long CardBatchRunId { get; set; }
         public static bool IsMaxCardEnabled { get; set; }
         public static void LoadData()
