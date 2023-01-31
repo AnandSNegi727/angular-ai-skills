@@ -308,23 +308,23 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         {
                             ObjGroupPermissionInfo.FNISSUEDISCOMPNEG = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANOVERRIDE")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGEOVERRIDE")
                         {
                             ObjGroupPermissionInfo.EDITDOORMANOVERRIDE = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANSCHEDULE")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGESCHEDULE")
                         {
                             ObjGroupPermissionInfo.EDITDOORMANSCHEDULE = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANS")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGES")
                         {
                             ObjGroupPermissionInfo.EDITDOORMANS = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANTIER")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGETIER")
                         {
                             ObjGroupPermissionInfo.EDITDOORMANTIER = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITDOORMANLIST")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGELIST")
                         {
                             ObjGroupPermissionInfo.EDITDOORMANLIST = true;
                         }
