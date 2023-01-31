@@ -578,14 +578,6 @@ namespace ATI.Loyalty.WebApp
                 }
         }
 
-        protected void DdldbTripsDateRange_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            ShowHidePeriodValueControl();
-            SetDateRangeInputFieldAttributes(ddldbTripsDateRange.SelectedItem.Text);
-            txtTripPeriodValue.Text = String.Empty;
-            lblMessage.Text = String.Empty;
-        }
-
         private void BuildDataPoints()
         {
             try

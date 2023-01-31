@@ -138,15 +138,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             LoadLTDGrid();
         }
 
-        protected void DdldbTripsDateRange_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            ShowHidePeriodValueControl();
-            SetDateRangeValuePlaceHolderText(ddldbTripsDateRange.SelectedItem.Text);
-            txtTripPeriodValue.Text = String.Empty;
-            lblMessage.Text = String.Empty;
-            updTripSummary.Update();
-        }
-
         protected void LnkTrpNmbr_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(Request.Url.Query))
