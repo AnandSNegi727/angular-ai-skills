@@ -167,6 +167,7 @@
         }
         else if (selectedText == "Last Month")
         {
+            $("#txtTripPeriodValue").attr("maxlength", "2");
             $("#txtTripPeriodValue").attr("placeholder", "Range 1-60");
         }
         else if (selectedText == "Last Trip")
