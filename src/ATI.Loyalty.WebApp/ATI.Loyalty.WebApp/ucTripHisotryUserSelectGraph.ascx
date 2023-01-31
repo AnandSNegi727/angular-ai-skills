@@ -139,6 +139,46 @@
         document.getElementById("pageSpinner").style.display = "block";
     }
 
+    function DdldbTripsDateRange_OnChange() {
+        $('#dvTripPeriod').hide();
+     
+        var selectedText = $("#ddldbTripsDateRange option:selected").text();
+
+        if (selectedText != null || selectedText != '')
+        {   
+            switch (selectedText)
+            {
+                case 'Last Days':
+                case 'Last Month':
+                case 'Last Trip':
+                    $('#dvTripPeriod').show();    
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        $("#txtTripPeriodValue").attr("maxlength", "3");
+
+        if (selectedText == "Last Days")
+        {
+            $("#txtTripPeriodValue").attr("maxlength", "4");
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-1825");
+        }
+        else if (selectedText == "Last Month")
+        {
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-60");
+        }
+        else if (selectedText == "Last Trip")
+        {
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-999");
+        }
+        
+        $('#txtTripPeriodValue').val('');
+        $('#lblMessage').val('');
+    }
+
+
 </script>
 <asp:UpdatePanel ID="updTrips" runat="server">
     <ContentTemplate>
@@ -155,7 +195,7 @@
                         <div id="divdbTripDropDown" class="row mb-4 mt-2">
                             <div class="col-2 col-md-2">
                                 <%= Localize("DATE_RANGE") %>
-                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
+                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" onchange="DdldbTripsDateRange_OnChange();">
                                 </asp:DropDownList>
                             </div>
 
@@ -294,7 +334,7 @@
                                                 <div class="text-center">-</div>
                                             </td>
                                             <%-- generating rows and colums based on data points --%>
-                                            
+
                                             <%
                                                 if (_configuredDataPoints != null
                                                     && _configuredDataPoints.Count > 0)
@@ -307,7 +347,6 @@
                                             </td>
 
                                             <%} }%>
-                                            
                                         </tr>
                                         <%} %>
 
