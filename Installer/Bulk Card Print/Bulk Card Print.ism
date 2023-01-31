@@ -1067,7 +1067,7 @@
 		<col def="S0">Target</col>
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
-		<row><td>EncryptClientSecret</td><td>1</td><td>EncryptClientSecret.clr</td><td>ATI.Loyalty.Common.Authentication.Business.TrippleDesEncryptor.EncryptString(...)</td><td>0</td><td>EncryptClientSecret</td></row>
+		<row><td>EncryptClientSecret</td><td>1</td><td>EncryptClientSecret.clr</td><td/><td>0</td><td>EncryptClientSecret</td></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
 		<row><td>ISSearchReplaceCosting</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceCosting</td><td/><td/></row>
@@ -2003,7 +2003,7 @@ Set objFSO = nothing</td><td/><td/></row>
 		<col key="yes" def="s72">Name</col>
 		<col def="S0">Value</col>
 		<row><td>EncryptClientSecret</td><td>Assembly</td><td>[#ati.loyalty.common.authentic]</td></row>
-		<row><td>EncryptClientSecret</td><td>Class</td><td>ATI.Loyalty.Common.Authentication.Business.TrippleDesEncryptor</td></row>
+		<row><td>EncryptClientSecret</td><td>Class</td><td>ATI.Loyalty.Common.Authentication.Business.TrippleDesEncryptorClass</td></row>
 		<row><td>EncryptClientSecret</td><td>Method</td><td>EncryptString</td></row>
 		<row><td>EncryptClientSecret</td><td>Param1</td><td>[EDIT_CLIENT_SECRET]</td></row>
 		<row><td>EncryptClientSecret</td><td>Return</td><td>ENCRYPTED_CLIENT_SECRET</td></row>
@@ -6353,7 +6353,7 @@ Set objFSO = nothing</td><td/><td/></row>
 		<row><td>NEW_STRING26</td><td>1033</td><td>Spyderway Service Port</td><td>0</td><td/><td>472194187</td></row>
 		<row><td>NEW_STRING27</td><td>1033</td><td>Loyalty DB Server|</td><td>0</td><td/><td>1017504682</td></row>
 		<row><td>NEW_STRING28</td><td>1033</td><td>Loyalty DB Name|</td><td>0</td><td/><td>1017449418</td></row>
-		<row><td>NEW_STRING29</td><td>1033</td><td>Loyalty DB User|</td><td>0</td><td/><td>1017453514</td></row>
+		<row><td>NEW_STRING29</td><td>1033</td><td>Client Secret|</td><td>0</td><td/><td>-122952599</td></row>
 		<row><td>NEW_STRING3</td><td>1033</td><td>Please enter a valid User ID which will run the service|</td><td>0</td><td/><td>2091029616</td></row>
 		<row><td>NEW_STRING30</td><td>1033</td><td>Loyalty DB Password|</td><td>0</td><td/><td>1017461706</td></row>
 		<row><td>NEW_STRING31</td><td>1033</td><td>Spyderway Service Scheme|</td><td>0</td><td/><td>472219213</td></row>
