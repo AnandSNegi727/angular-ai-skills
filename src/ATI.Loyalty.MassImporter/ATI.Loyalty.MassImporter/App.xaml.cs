@@ -92,6 +92,7 @@ namespace ATI.Loyalty.BulkUpdateUtility
 
         public static int UserIdForApi { get; set; }
         public static bool IsConnectionStringFetched { get; set; }
+        public static bool IsClientSecretDecrypted { get; set; }
 
         public static UC_X_Property UniverseProperty { get; set; }
         public static bool IsPrivateAwardUpload { get; set; }

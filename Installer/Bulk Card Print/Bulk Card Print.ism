@@ -420,7 +420,7 @@
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>122</td><td>70</td><td>230</td><td>15</td><td>7</td><td>EDIT_BACKEND_URL</td><td/><td>Edit2</td><td>##NEW_STRING27##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit2</td><td>Edit</td><td>122</td><td>90</td><td>230</td><td>15</td><td>7</td><td>EDIT_IDSERVER_URL</td><td/><td>Edit3</td><td>##NEW_STRING28##</td><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>122</td><td>110</td><td>230</td><td>15</td><td>7</td><td>EDIT_CLIENT_SECRET</td><td/><td>CheckBox1</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit3</td><td>Edit</td><td>122</td><td>110</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_CLIENT_SECRET</td><td/><td>CheckBox1</td><td>##NEW_STRING29##</td><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>GroupBox1</td><td>GroupBox</td><td>15</td><td>170</td><td>343</td><td>123</td><td>3</td><td/><td>##NEW_STRING40##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>317</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>OCP_ETX</td><td>Edit</td><td>124</td><td>260</td><td>220</td><td>15</td><td>7</td><td>OCP_ETX</td><td/><td>Next</td><td>##NEW_STRING43##</td><td/><td/><td/><td/></row>
@@ -1067,6 +1067,7 @@
 		<col def="S0">Target</col>
 		<col def="I4">ExtendedType</col>
 		<col def="S255">ISComments</col>
+		<row><td>EncryptClientSecret</td><td>1</td><td>EncryptClientSecret.clr</td><td/><td>0</td><td>EncryptClientSecret</td></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
 		<row><td>ISSearchReplaceCosting</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceCosting</td><td/><td/></row>
@@ -1081,6 +1082,37 @@
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
+		<row><td>UpdateConfigAtFinal</td><td>38</td><td/><td>'Script Purpose : Modify config file for password
+
+Err.Clear
+On error resume next
+
+Dim strFileName
+Dim strText
+Dim strUpdatedText
+
+Session.Property("ApplicationName") = "ATI.Loyalty.BulkCardPrint"
+
+strFileName = Session.Property("INSTALLDIR") &amp; Session.Property("ApplicationName") &amp; ".exe.config"
+
+
+Dim objFSO
+Set objFSO = CreateObject("Scripting.FileSystemObject")
+
+Dim objFile
+Set objFile = objFSO.OpenTextFile(strFileName, 1)
+strText = objFile.ReadAll
+objFile.Close
+
+strUpdatedText=Replace(strText,"**CLIENTSECRET**", Session.Property("ENCRYPTED_CLIENT_SECRET"))
+
+
+Set objFile = objFSO.OpenTextFile(strFileName, 2)
+objFile.Write strUpdatedText
+objFile.Close
+
+Set objFile = nothing
+Set objFSO = nothing</td><td/><td/></row>
 		<row><td>setAllUsersProfile2K</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%ALLUSERSPROFILE]</td><td/><td/></row>
 		<row><td>setUserProfileNT</td><td>51</td><td>USERPROFILE</td><td>[%USERPROFILE]</td><td/><td/></row>
 	</table>
@@ -1903,6 +1935,7 @@
 		<col def="S72">ISComponentSubFolder_</col>
 		<row><td>ati.loyalty.bulkcardprint.ex2</td><td>Executables</td><td>ATILOY~1.EXE|ATI.Loyalty.BulkCardPrint.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.BulkCardPrint.exe</td><td>1</td><td/></row>
 		<row><td>ati.loyalty.bulkcardprint.ex3</td><td>Executables</td><td>ATILOY~1.CON|ATI.Loyalty.BulkCardPrint.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.BulkCardPrint.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.common.authentic</td><td>Dlls</td><td>ATILOY~1.DLL|ATI.Loyalty.Common.Authentication.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.Common.Authentication.dll</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -1969,6 +2002,12 @@
 		<col key="yes" def="s72">Action_</col>
 		<col key="yes" def="s72">Name</col>
 		<col def="S0">Value</col>
+		<row><td>EncryptClientSecret</td><td>Assembly</td><td>[#ati.loyalty.common.authentic]</td></row>
+		<row><td>EncryptClientSecret</td><td>Class</td><td>ATI.Loyalty.Common.Authentication.Business.TrippleDesEncryptorClass</td></row>
+		<row><td>EncryptClientSecret</td><td>Method</td><td>EncryptString</td></row>
+		<row><td>EncryptClientSecret</td><td>Param1</td><td>[EDIT_CLIENT_SECRET]</td></row>
+		<row><td>EncryptClientSecret</td><td>Return</td><td>ENCRYPTED_CLIENT_SECRET</td></row>
+		<row><td>EncryptClientSecret</td><td>Type</td><td>16</td></row>
 	</table>
 
 	<table name="ISComCatalogAttribute">
@@ -2144,7 +2183,7 @@
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll</td><td/><td>0</td></row>
+		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll</td><td>ATI.Loyalty.Common.Authentication.dll</td><td>0</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2664,7 +2703,6 @@
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<row><td>EDIT_BACKEND_URL</td><td>ConfigChanges</td><td>**BACKENDAPIURL**</td><td>[EDIT_BACKEND_URL]</td><td>3</td><td>1</td></row>
-		<row><td>EDIT_CLIENT_SECRET</td><td>ConfigChanges</td><td>**CLIENTSECRET**</td><td>[EDIT_CLIENT_SECRET]</td><td>3</td><td>3</td></row>
 		<row><td>EDIT_IDSERVER_URL</td><td>ConfigChanges</td><td>**IDENTITYSERVERURL**</td><td>[EDIT_IDSERVER_URL]</td><td>3</td><td>2</td></row>
 		<row><td>OCP_ETX</td><td>ConfigChanges</td><td>**ETX_CODE**</td><td>[OCP_ETX]</td><td>1</td><td>8</td></row>
 		<row><td>OCP_IP</td><td>ConfigChanges</td><td>**PRINTER_IP_ADDRESS**</td><td>[OCP_HOST]</td><td>1</td><td>5</td></row>
@@ -6315,7 +6353,7 @@
 		<row><td>NEW_STRING26</td><td>1033</td><td>Spyderway Service Port</td><td>0</td><td/><td>472194187</td></row>
 		<row><td>NEW_STRING27</td><td>1033</td><td>Loyalty DB Server|</td><td>0</td><td/><td>1017504682</td></row>
 		<row><td>NEW_STRING28</td><td>1033</td><td>Loyalty DB Name|</td><td>0</td><td/><td>1017449418</td></row>
-		<row><td>NEW_STRING29</td><td>1033</td><td>Loyalty DB User|</td><td>0</td><td/><td>1017453514</td></row>
+		<row><td>NEW_STRING29</td><td>1033</td><td>Client Secret|</td><td>0</td><td/><td>-122952599</td></row>
 		<row><td>NEW_STRING3</td><td>1033</td><td>Please enter a valid User ID which will run the service|</td><td>0</td><td/><td>2091029616</td></row>
 		<row><td>NEW_STRING30</td><td>1033</td><td>Loyalty DB Password|</td><td>0</td><td/><td>1017461706</td></row>
 		<row><td>NEW_STRING31</td><td>1033</td><td>Spyderway Service Scheme|</td><td>0</td><td/><td>472219213</td></row>
@@ -7453,6 +7491,7 @@
 		<row><td>CreateShortcuts</td><td/><td>4500</td><td>CreateShortcuts</td><td/></row>
 		<row><td>DeleteServices</td><td>VersionNT</td><td>2000</td><td>DeleteServices</td><td/></row>
 		<row><td>DuplicateFiles</td><td/><td>4210</td><td>DuplicateFiles</td><td/></row>
+		<row><td>EncryptClientSecret</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
@@ -7520,6 +7559,7 @@
 		<row><td>UnregisterMIMEInfo</td><td/><td>3000</td><td>UnregisterMIMEInfo</td><td/></row>
 		<row><td>UnregisterProgIdInfo</td><td/><td>2900</td><td>UnregisterProgIdInfo</td><td/></row>
 		<row><td>UnregisterTypeLibraries</td><td/><td>2300</td><td>UnregisterTypeLibraries</td><td/></row>
+		<row><td>UpdateConfigAtFinal</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
 		<row><td>ValidateProductID</td><td/><td>700</td><td>ValidateProductID</td><td/></row>
 		<row><td>WriteEnvironmentStrings</td><td/><td>5200</td><td>WriteEnvironmentStrings</td><td/></row>
 		<row><td>WriteIniValues</td><td/><td>5100</td><td>WriteIniValues</td><td/></row>
