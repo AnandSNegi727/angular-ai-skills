@@ -18,10 +18,10 @@ namespace ATI.Loyalty.WebApp.Handlers
             IProgressBar _progressBar = new ProgressBar();
             var processStatus = _progressBar.GetProcessPercentage(Guid.Parse(guid));
             
-            var progressBarStatus = new HALoProgressBarStatus(DateTime.Now, 0, 100);
+            var progressBarStatus = new LoyaltyProgressBarStatus(DateTime.Now, 0, 100);
             if (processStatus != null)
             {
-                progressBarStatus = new HALoProgressBarStatus(context.Request["ProcessDateTime"],
+                progressBarStatus = new LoyaltyProgressBarStatus(context.Request["ProcessDateTime"],
                     context.Request["DatetimeFormat"], processStatus.ProcessedCount, processStatus.TotalCount);
                 progressBarStatus.MsgText =
                     (Math.Round(Convert.ToDouble(processStatus.ProcessedCount) / processStatus.TotalCount * 100, 2,

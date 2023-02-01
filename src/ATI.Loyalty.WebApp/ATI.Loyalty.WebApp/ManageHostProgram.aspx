@@ -765,7 +765,7 @@
 
 									<div class="row">
 										<div class="col-12 col-md-12 text-center">
-											<PBControl:HALoProgressBar runat="server" ID="WCFProgressBar" Height="20" Visible="true"
+											<PBControl:LoyaltyProgressBar runat="server" ID="WCFProgressBar" Height="20" Visible="true"
 												Width="350" Interval="100" HideProgressBar="false" DefaultEmptyText="" RequestUrl="Handlers/ProgressBarHandler.ashx" />
 										</div>
 									</div>

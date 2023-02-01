@@ -4,29 +4,29 @@ namespace ATI.Loyalty.WebApp.PBServerControl
     using System.Globalization;
     using System.Xml;
 
-    public class HALoProgressBarStatus
+    public class LoyaltyProgressBarStatus
     {
-        public HALoProgressBarStatus()
+        public LoyaltyProgressBarStatus()
         {
         }
 
-        public HALoProgressBarStatus(DateTime startTime, int processedCount, int totalCount)
+        public LoyaltyProgressBarStatus(DateTime startTime, int processedCount, int totalCount)
         {
             this.setProperties(startTime, processedCount, totalCount, this.ProcessedPercentage + "%", "");
         }
 
-        public HALoProgressBarStatus(DateTime startTime, int processedCount, int totalCount, string text)
+        public LoyaltyProgressBarStatus(DateTime startTime, int processedCount, int totalCount, string text)
         {
             this.setProperties(startTime, processedCount, totalCount, text, "");
         }
 
-        public HALoProgressBarStatus(string startTimeStr, string datetimeFormat, int processedCount, int totalCount)
+        public LoyaltyProgressBarStatus(string startTimeStr, string datetimeFormat, int processedCount, int totalCount)
         {
             DateTime startTime = StringToDateTime(startTimeStr, datetimeFormat);
             this.setProperties(startTime, processedCount, totalCount, this.ProcessedPercentage + "%", "");
         }
 
-        public HALoProgressBarStatus(string startTimeStr, string datetimeFormat, int processedCount, int totalCount, string text)
+        public LoyaltyProgressBarStatus(string startTimeStr, string datetimeFormat, int processedCount, int totalCount, string text)
         {
             DateTime startTime = StringToDateTime(startTimeStr, datetimeFormat);
             this.setProperties(startTime, processedCount, totalCount, text, "");

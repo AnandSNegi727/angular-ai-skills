@@ -4,13 +4,13 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 
-namespace ATI.Loyalty.WebApp.PBServerControl.HALoPBControlBase
+namespace ATI.Loyalty.WebApp.PBServerControl.LoyaltyPBControlBase
 {
-    public abstract class HALoPBControlBaseClass : ScriptControl
+    public abstract class LoyaltyPBControlBaseClass : ScriptControl
   {
     protected IList<string> cssReferenceList;
 
-    public HALoPBControlBaseClass()
+    public LoyaltyPBControlBaseClass()
     {
       this.cssReferenceList = (IList<string>) new List<string>();
     }
