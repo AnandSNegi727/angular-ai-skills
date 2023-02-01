@@ -903,7 +903,7 @@ namespace ATI.Loyalty.WebApp
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::HALoPBServerControl.HALoProgressBar WCFProgressBar;
+		protected global::ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar WCFProgressBar;
 
 		/// <summary>
 		/// errorMsg control.

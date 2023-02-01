@@ -2251,7 +2251,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        void WCFProgressBar_OnCompleted(HALoPBServerControl.HALoProgressBar haLoProgressBar, Guid progressBarGuid)
+        void WCFProgressBar_OnCompleted(ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar haLoProgressBar, Guid progressBarGuid)
         {
             if (_UploadID > 0)
             {

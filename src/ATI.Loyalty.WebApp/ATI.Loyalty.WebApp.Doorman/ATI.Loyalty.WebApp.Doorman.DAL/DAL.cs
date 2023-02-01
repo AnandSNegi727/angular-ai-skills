@@ -1156,12 +1156,12 @@ namespace ATI.Loyalty.Doorman.DAL
             else
                 return ListInvitedPlayers(doormanID, Blacklist, maxRows, startRows / maxRows + 1);
         }
-        public int GetInvitedPlayersCount(long doormanID, Boolean Blacklist)
+        public int GetInvitedPlayersCount(long doormanID, Boolean blacklist)
         {
             if (doormanID == 0)
                 return 0;
             else
-                return (int)ListInvitedPlayersCount(doormanID, Blacklist);
+                return (int)ListInvitedPlayersCount(doormanID, blacklist);
         }
 
         #endregion 

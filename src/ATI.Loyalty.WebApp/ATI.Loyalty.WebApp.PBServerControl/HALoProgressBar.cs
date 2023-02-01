@@ -1,4 +1,4 @@
-using HALoPBServerControl.HALoPBControlBase;
+using ATI.Loyalty.WebApp.PBServerControl.HALoPBControlBase;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,7 +7,7 @@ using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 
-namespace HALoPBServerControl
+namespace ATI.Loyalty.WebApp.PBServerControl
 {
     public class HALoProgressBar : HALoPBControlBaseClass
     {
@@ -178,7 +178,7 @@ namespace HALoPBServerControl
         {
             get
             {
-                return this.Page.ClientScript.GetWebResourceUrl(this.GetType(), "HALoPBServerControl.Images.HALoProgressBar.progress-bg.gif");
+                return this.Page.ClientScript.GetWebResourceUrl(this.GetType(), "ATI.Loyalty.WebApp.PBServerControl.Images.HALoProgressBar.progress-bg.gif");
             }
             set
             {
@@ -251,7 +251,7 @@ namespace HALoPBServerControl
 
         protected override void AddCssReferences(IList<string> cssReferenceList)
         {
-            cssReferenceList.Add("HALoPBServerControl.Css.HALoProgressBar.HALoProgressBar.css");
+            cssReferenceList.Add("ATI.Loyalty.WebApp.PBServerControl.Css.HALoProgressBar.HALoProgressBar.css");
         }
 
         private string getStrValFromHidden(string valueType)

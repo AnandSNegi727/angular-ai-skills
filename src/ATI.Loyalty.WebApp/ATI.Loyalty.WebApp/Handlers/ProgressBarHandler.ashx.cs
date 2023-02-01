@@ -1,9 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using BUSINESS.Utitlity.ProgressBar;
-using HALoPBServerControl;
+using ATI.Loyalty.WebApp.PBServerControl;
+using System;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp.Handlers
 {

@@ -1,4 +1,4 @@
-namespace HALoPBServerControl
+namespace ATI.Loyalty.WebApp.PBServerControl
 {
     using System;
     using System.Globalization;

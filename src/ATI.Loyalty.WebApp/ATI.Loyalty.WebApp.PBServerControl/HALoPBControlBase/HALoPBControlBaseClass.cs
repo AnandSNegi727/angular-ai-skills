@@ -4,9 +4,9 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 
-namespace HALoPBServerControl.HALoPBControlBase
+namespace ATI.Loyalty.WebApp.PBServerControl.HALoPBControlBase
 {
-  public abstract class HALoPBControlBaseClass : ScriptControl
+    public abstract class HALoPBControlBaseClass : ScriptControl
   {
     protected IList<string> cssReferenceList;
 

@@ -2,10 +2,10 @@
 /* <reference path="~/Js_Intellisense/jquery-1.9.1-vsdoc.js" /> */
 
 
-Type.registerNamespace("HALoPBServerControl");
+Type.registerNamespace("ATI.Loyalty.WebApp.PBServerControl");
 
-HALoPBServerControl.HALoProgressBar = function(element) {
-    HALoPBServerControl.HALoProgressBar.initializeBase(this, [element]);
+ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar = function(element) {
+    ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar.initializeBase(this, [element]);
     this._ProgressBarGuid = null;
     this._ClassName = null;
     this._DefaultEmptyText = "";
@@ -35,9 +35,9 @@ HALoPBServerControl.HALoProgressBar = function(element) {
     this._JsCompleteEvent = null;
 };
 
-HALoPBServerControl.HALoProgressBar.prototype = {
+ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar.prototype = {
     initialize: function () {
-        HALoPBServerControl.HALoProgressBar.callBaseMethod(this, 'initialize');
+        ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar.callBaseMethod(this, 'initialize');
         // Add custom initialization here
         var target = this.get_element();
         this.initProgressBar(target);
@@ -46,7 +46,7 @@ HALoPBServerControl.HALoProgressBar.prototype = {
         var target = this.get_element();
         $clearHandlers(target);
         //Add custom dispose actions here
-        HALoPBServerControl.HALoProgressBar.callBaseMethod(this, 'dispose');
+        ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar.callBaseMethod(this, 'dispose');
     },
     /*Methods*/
     initProgressBar: function (target) {
@@ -441,6 +441,6 @@ HALoPBServerControl.HALoProgressBar.prototype = {
         }
     }
 }
-HALoPBServerControl.HALoProgressBar.registerClass('HALoPBServerControl.HALoProgressBar', Sys.UI.Control);
+ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar.registerClass('ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar', Sys.UI.Control);
 
 if (typeof (Sys) !== 'undefined') Sys.Application.notifyScriptLoaded();

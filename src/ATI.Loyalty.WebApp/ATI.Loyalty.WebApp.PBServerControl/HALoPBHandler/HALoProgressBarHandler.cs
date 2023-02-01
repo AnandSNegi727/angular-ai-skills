@@ -1,10 +1,9 @@
-using HALoPBServerControl;
 using System;
 using System.Web;
 
-namespace HALoPBServerControl.HALoPBHandler
+namespace ATI.Loyalty.WebApp.PBServerControl.HALoPBHandler
 {
-  public class HALoProgressBarHandler : IHttpHandler
+    public class HALoProgressBarHandler : IHttpHandler
   {
     public bool IsReusable
     {
