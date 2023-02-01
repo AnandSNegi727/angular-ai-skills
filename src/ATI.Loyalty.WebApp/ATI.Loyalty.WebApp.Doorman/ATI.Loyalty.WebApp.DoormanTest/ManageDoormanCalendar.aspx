@@ -632,9 +632,9 @@
         SelectCountMethod="GetInvitedPlayersCount" 
         StartRowIndexParameterName="startRows">
         <SelectParameters>
-            <asp:SessionParameter DefaultValue="0" Name="DoormanID" SessionField="DoormanID" 
+            <asp:SessionParameter DefaultValue="0" Name="doormanID" SessionField="DoormanID" 
                 Type="Int64" />
-            <asp:SessionParameter DefaultValue="false" Name="Blacklist" 
+            <asp:SessionParameter DefaultValue="false" Name="blacklist" 
                 SessionField="BlackList" Type="Boolean" />
         </SelectParameters>
     </asp:ObjectDataSource>
