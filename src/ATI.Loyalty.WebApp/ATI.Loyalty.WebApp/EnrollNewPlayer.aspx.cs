@@ -1265,6 +1265,23 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
+        /// Handles the Click event of the btnOKSypder control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
+        protected void btnOKSypder_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                wdwNotificationEnroll.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("btnOk_Click", ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        /// <summary>
         /// Handles the Click event of the btnNUmberOfCard control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
