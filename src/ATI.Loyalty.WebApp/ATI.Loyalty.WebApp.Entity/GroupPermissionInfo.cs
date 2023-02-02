@@ -609,35 +609,35 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if editdoormanschedule; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITDOORMANSCHEDULE { get; set; }
+        public bool EDITLOUNGESCHEDULE { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanoverride.
         /// </summary>
         /// <value>
         ///   <c>true</c> if editdoormanoverride; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITDOORMANOVERRIDE { get; set; }
+        public bool EDITLOUNGEOVERRIDE { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormans.
         /// </summary>
         /// <value>
         ///   <c>true</c> if editdoormans; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITDOORMANS { get; set; }
+        public bool EDITLOUNGES { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormantier.
         /// </summary>
         /// <value>
         ///   <c>true</c> if editdoormantier; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITDOORMANTIER { get; set; }
+        public bool EDITLOUNGETIER { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editdoormanlist.
         /// </summary>
         /// <value>
         ///   <c>true</c> if editdoormanlist; otherwise, <c>false</c>.
         /// </value>
-        public bool EDITDOORMANLIST { get; set; }
+        public bool EDITLOUNGELIST { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is adjchoicecredit.

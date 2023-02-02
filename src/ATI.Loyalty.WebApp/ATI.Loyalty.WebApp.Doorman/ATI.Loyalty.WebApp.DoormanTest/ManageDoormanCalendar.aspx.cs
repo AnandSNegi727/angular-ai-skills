@@ -890,12 +890,12 @@ namespace ATI.Loyalty.WebApp
 
         private void setPermissions()
         {
-            btnManageDoorman.Visible = objGroupPermission.EDITDOORMANS;
-            btnManageDoormanTier.Visible = objGroupPermission.EDITDOORMANTIER;
-            btnManageDoormanList.Visible = objGroupPermission.EDITDOORMANLIST;
+            btnManageDoorman.Visible = objGroupPermission.EDITLOUNGES;
+            btnManageDoormanTier.Visible = objGroupPermission.EDITLOUNGETIER;
+            btnManageDoormanList.Visible = objGroupPermission.EDITLOUNGELIST;
             if (!pnlOverride.Visible)
             {
-                if (!objGroupPermission.EDITDOORMANSCHEDULE)
+                if (!objGroupPermission.EDITLOUNGESCHEDULE)
                 {
                     pnlNormal.Enabled = false;
                     btnSave.Enabled = false;
@@ -908,7 +908,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                if (!objGroupPermission.EDITDOORMANOVERRIDE)
+                if (!objGroupPermission.EDITLOUNGEOVERRIDE)
                 {
                     btnSave.Enabled = false;
                     pnlOverride.Enabled = false;

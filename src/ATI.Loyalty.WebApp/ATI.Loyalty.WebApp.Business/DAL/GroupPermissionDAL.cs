@@ -310,23 +310,23 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGEOVERRIDE")
                         {
-                            ObjGroupPermissionInfo.EDITDOORMANOVERRIDE = true;
+                            ObjGroupPermissionInfo.EDITLOUNGEOVERRIDE = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGESCHEDULE")
                         {
-                            ObjGroupPermissionInfo.EDITDOORMANSCHEDULE = true;
+                            ObjGroupPermissionInfo.EDITLOUNGESCHEDULE = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGES")
                         {
-                            ObjGroupPermissionInfo.EDITDOORMANS = true;
+                            ObjGroupPermissionInfo.EDITLOUNGES = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGETIER")
                         {
-                            ObjGroupPermissionInfo.EDITDOORMANTIER = true;
+                            ObjGroupPermissionInfo.EDITLOUNGETIER = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITLOUNGELIST")
                         {
-                            ObjGroupPermissionInfo.EDITDOORMANLIST = true;
+                            ObjGroupPermissionInfo.EDITLOUNGELIST = true;
                         }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADJCHOICECREDIT")
                         {

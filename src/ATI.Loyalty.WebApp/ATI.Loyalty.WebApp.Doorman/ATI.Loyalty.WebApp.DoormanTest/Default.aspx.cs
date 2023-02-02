@@ -25,9 +25,9 @@ namespace DoormanTest
             {
                 Session["ADGroupList"] = "UC_Admin";
                 objGroupPermission = new GroupPermissionInfo();
-                objGroupPermission.EDITDOORMANOVERRIDE = false;
-                objGroupPermission.EDITDOORMANSCHEDULE = true;
-                objGroupPermission.EDITDOORMANS = true;
+                objGroupPermission.EDITLOUNGEOVERRIDE = false;
+                objGroupPermission.EDITLOUNGESCHEDULE = true;
+                objGroupPermission.EDITLOUNGES = true;
 
 
                 string doormancnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
@@ -452,10 +452,10 @@ namespace DoormanTest
 
         private void setPermissions()
         {
-            btnManageDoorman.Visible = objGroupPermission.EDITDOORMANS;
+            btnManageDoorman.Visible = objGroupPermission.EDITLOUNGES;
             if (!pnlOverride.Visible)
             {
-                if (!objGroupPermission.EDITDOORMANSCHEDULE)
+                if (!objGroupPermission.EDITLOUNGESCHEDULE)
                 {
                     pnlNormal.Enabled = false;
                     btnSave.Enabled = false;
@@ -468,7 +468,7 @@ namespace DoormanTest
             }
             else
             {
-                if (!objGroupPermission.EDITDOORMANOVERRIDE)
+                if (!objGroupPermission.EDITLOUNGEOVERRIDE)
                 {
                     btnSave.Enabled = false;
                     pnlOverride.Enabled = false;
