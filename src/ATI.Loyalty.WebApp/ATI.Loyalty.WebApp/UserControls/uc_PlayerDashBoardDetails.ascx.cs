@@ -2978,10 +2978,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (DsTierProgressInfo.Tables.Count > 0
                     && DsTierProgressInfo.Tables[0].Rows.Count > 0)
                 {
-
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
                     imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
-
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
                     lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));

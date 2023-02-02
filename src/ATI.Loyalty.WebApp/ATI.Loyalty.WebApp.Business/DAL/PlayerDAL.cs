@@ -9,7 +9,6 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS;
 using BUSINESS.Interfaces;
-using BUSINESS.SpyderService;
 using Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
@@ -284,150 +283,7 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 return String.Empty;
             }
-        }
-
-        /// <summary>
-        /// Gets the external balance.
-        /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <param name="workstation">The workstation.</param>
-        /// <returns></returns>
-        public static PointBalanceInfo GetExternalBalance(long PlayerID, string user, long propertyId, string workstation)
-        {
-            string UniversalPlayerID = GetUniversalPlayerID(PlayerID);
-            string configValue2URL = ConfigDetailsDAL.GetConfigDetailsByConfigValue("EXTERNAL_SERVICE_URL");
-
-            bool PointBalanceByPropertyEnabled = false;
-            var data = ConfigDetailsDAL.GetConfigInfoByCode("EXTERNAL_BALANCE_ACTIVE");
-            if (data != null && data.Tables[0].Rows.Count > 0)
-                if (data.Tables[0].Rows[0]["ConfigValue2"].ToString().Trim() == "1")
-                    PointBalanceByPropertyEnabled = true;
-
-            string propCode = string.Empty;
-            PropertyDetailDAL propDetailDal = new PropertyDetailDAL();
-            DataSet ds = propDetailDal.GetPropertyByPropID(propertyId);
-            if (ds != null && ds.Tables[0].Rows.Count > 0)
-                propCode = ds.Tables[0].Rows[0]["CorpProp"].ToString();
-
-            PointBalanceInfo pointBalanceInfo = new PointBalanceInfo();
-            try
-            {
-                int intCustomerID;
-                if (int.TryParse(UniversalPlayerID, out intCustomerID))
-                {
-                    SpyderHaloServiceClient client = new SpyderHaloServiceClient("BasicHttpBinding_SpyderHaloService",
-                        configValue2URL);
-
-                    HaloSpyderException resp = new HaloSpyderException();
-                    SpyderResultCode ResultCode = new SpyderResultCode();
-
-                    if (PointBalanceByPropertyEnabled)
-                    {
-                        PointBalanceResponse response = new PointBalanceResponse();
-                        response.ResultCode = new SpyderResultCode();
-                        response.ResultData = new PointBalanceReturn();
-                        response.ResultData.PointBalance = new PointsBalanceData();
-                        response.ErrorDetails = new HaloSpyderException();
-
-                        PointsBalanceReturn BalanceReturn = new PointsBalanceReturn();
-
-                        PointsBalanceRequest request = new PointsBalanceRequest();
-                        request.Parameters = new PointsBalanceNotification();
-                        request.Parameters.CustomerID = intCustomerID;
-                        request.Parameters.Audit = new AuditData();
-                        request.Parameters.Audit.ActivityTimestamp = DateTime.Now;
-                        request.Parameters.Audit.ProgramName = "HALoWebApp";
-                        request.Parameters.Audit.SystemUserID = user;
-                        request.Parameters.Audit.PropertyID = propCode;
-                        request.Parameters.Audit.Workstation = workstation;
-                        request.Parameters.Audit.UserID = user;
-
-                        // request Log
-                        var requestSerialized = Serialize(request);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "REQUEST", requestSerialized);
-
-                        resp = client.GetCustomerCurrentPointsByProperty(request.Parameters, out ResultCode, out BalanceReturn);
-
-                        response.ResultCode = ResultCode;
-                        response.ResultData.CustomerID = intCustomerID;
-
-                        if (SpyderResultCode.SUCCESS == ResultCode)
-                        {
-                            response.ResultData.PointBalance.CardScore = BalanceReturn.PointsBalance.CardScore;
-                            response.ResultData.PointBalance.SlotPoints = BalanceReturn.PointsBalance.SlotPoints;
-                            response.ResultData.PointBalance.TableGamesPoints = BalanceReturn.PointsBalance.TableGamesPoints;
-
-                            pointBalanceInfo.TierPoints = BalanceReturn.PointsBalance.CardScore;
-                            pointBalanceInfo.CashbackPoints = BalanceReturn.PointsBalance.SlotPoints;
-                            pointBalanceInfo.CompPoints = BalanceReturn.PointsBalance.TableGamesPoints;
-                        }
-                        else
-                        {
-                            response.ErrorDetails.InnerException = resp.InnerException.InnerException;
-                            response.ErrorDetails.Message = resp.Message;
-                        }
-
-                        // response Log
-                        var responseSerialized = Serialize(response);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "RESPONSE", responseSerialized);
-                    }
-                    else
-                    {
-                        PointBalanceRequest request = new PointBalanceRequest();
-                        request.Parameters = new PointBalanceNotification();
-                        request.Parameters.CustomerID = intCustomerID;
-
-                        PointBalanceResponse response = new PointBalanceResponse();
-                        response.ResultCode = new SpyderResultCode();
-                        response.ResultData = new PointBalanceReturn();
-                        response.ResultData.PointBalance = new PointsBalanceData();
-                        response.ErrorDetails = new HaloSpyderException();
-                        PointBalanceReturn BalanceReturn = new PointBalanceReturn();
-                        // request Log
-                        var requestSerialized = Serialize(request);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "REQUEST", requestSerialized);
-
-                        resp = client.GetCustomerCurrentPoints(request.Parameters, out ResultCode, out BalanceReturn);
-
-                        response.ResultCode = ResultCode;
-                        response.ResultData.CustomerID = intCustomerID;
-
-                        if (SpyderResultCode.SUCCESS == ResultCode)
-                        {
-                            response.ResultData.PointBalance.CardScore = BalanceReturn.PointBalance.CardScore;
-                            response.ResultData.PointBalance.SlotPoints = BalanceReturn.PointBalance.SlotPoints;
-                            response.ResultData.PointBalance.TableGamesPoints = BalanceReturn.PointBalance.TableGamesPoints;
-
-                            pointBalanceInfo.TierPoints = BalanceReturn.PointBalance.CardScore;
-                            pointBalanceInfo.CashbackPoints = BalanceReturn.PointBalance.SlotPoints;
-                            pointBalanceInfo.CompPoints = BalanceReturn.PointBalance.TableGamesPoints;
-                        }
-                        else
-                        {
-                            response.ErrorDetails.InnerException = resp.InnerException.InnerException;
-                            response.ErrorDetails.Message = resp.Message;
-                        }
-
-                        // response Log
-                        var responseSerialized = Serialize(response);
-                        logger.InsertLog(LogType.Trace, "GETEXTERNALBALANCE()", "RESPONSE", responseSerialized);
-                    }
-                }
-                else
-                {
-                    ErrorLoggerDAL.ErrorLog("GETEXTERNALBALANCE()", "PlayerDAL", String.Format("{0} : Invalid UniversalplayerID", UniversalPlayerID));
-                }
-
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetExternalBalance", "PlayerDAL", ex.Message);
-            }
-
-            return pointBalanceInfo;
-        }
+        }        
 
         /// <summary>
         /// Gets the player information.
@@ -816,17 +672,6 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);
-
-                if (StaticGlobalInfo.objConfigInfo.EXTERNAL_BALANCE_ACTIVE)
-                {
-                    if (HttpContext.Current.Session != null && !Convert.ToBoolean(HttpContext.Current.Session["IsPlayerMerged"].ToString()))
-                    {
-                        PointBalanceInfo pointBalanceInfo = new PointBalanceInfo();
-                        pointBalanceInfo = GetExternalBalance(PlayerID, user, propertyId, workstation);
-                        ds.Tables[0].Rows[0]["TierPointBalance"] = pointBalanceInfo.TierPoints;
-                    }
-                }
-
             }
             catch (Exception ex)
             {
