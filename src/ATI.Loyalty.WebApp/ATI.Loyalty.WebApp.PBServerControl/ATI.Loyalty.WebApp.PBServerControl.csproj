@@ -47,17 +47,17 @@
     <Reference Include="System" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="HALoProgressBar.cs" />
-    <Compile Include="HALoProgressBarStatus.cs" />
-    <Compile Include="HALoPBControlBase\HALoPBControlBaseClass.cs" />
-    <Compile Include="HALoPBHandler\HALoProgressBarHandler.cs" />
+    <Compile Include="LoyaltyProgressBar.cs" />
+    <Compile Include="LoyaltyProgressBarStatus.cs" />
+    <Compile Include="LoyaltyPBControlBase\LoyaltyPBControlBaseClass.cs" />
+    <Compile Include="LoyaltyPBHandler\LoyaltyProgressBarHandler.cs" />
     <Compile Include="AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="HALoProgressBar\HALoProgressBar.js" />
-    <EmbeddedResource Include="Css\HALoProgressBar\HALoProgressBar.css" />
-    <EmbeddedResource Include="Images\HALoProgressBar\pbar-ani.gif" />
-    <EmbeddedResource Include="Images\HALoProgressBar\progress-bg.gif" />
+    <EmbeddedResource Include="LoyaltyProgressBar\LoyaltyProgressBar.js" />
+    <EmbeddedResource Include="Css\LoyaltyProgressBar\LoyaltyProgressBar.css" />
+    <EmbeddedResource Include="Images\LoyaltyProgressBar\pbar-ani.gif" />
+    <EmbeddedResource Include="Images\LoyaltyProgressBar\progress-bg.gif" />
     <EmbeddedResource Include="Js\common\date.js" />
   </ItemGroup>
   <ItemGroup>

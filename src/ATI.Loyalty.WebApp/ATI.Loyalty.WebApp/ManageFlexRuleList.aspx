@@ -151,17 +151,17 @@
                                     </div>
                                     <asp:ObjectDataSource ID="odsRule" runat="server" SelectMethod="ListRules" TypeName="ATI.Loyalty.Rewards.DAL.RulesDAL">
                                         <SelectParameters>
-                                            <asp:SessionParameter DefaultValue="" Name="RuleStatus" SessionField="RuleStatus"
+                                            <asp:SessionParameter DefaultValue="" Name="ruleStatus" SessionField="RuleStatus"
                                                 Type="Int64" />
-                                            <asp:SessionParameter DefaultValue="" Name="AssignedProperties" SessionField="AssignedProperties"
+                                            <asp:SessionParameter DefaultValue="" Name="assignedProperties" SessionField="AssignedProperties"
                                                 Type="String" />
-                                            <asp:SessionParameter DefaultValue="" Name="ViewPropRuleOnly" SessionField="ViewPropRuleOnly"
+                                            <asp:SessionParameter DefaultValue="" Name="viewPropRuleOnly" SessionField="ViewPropRuleOnly"
                                                 Type="Boolean" />
-                                            <asp:SessionParameter DefaultValue="" Name="InactivatePropRuleOnly" SessionField="InactivatePropRuleOnly"
+                                            <asp:SessionParameter DefaultValue="" Name="inactivatePropRuleOnly" SessionField="InactivatePropRuleOnly"
                                                 Type="Boolean" />
-                                            <asp:SessionParameter DefaultValue="" Name="InactivateAllRule" SessionField="InactivateAllRule"
+                                            <asp:SessionParameter DefaultValue="" Name="inactivateallrule" SessionField="InactivateAllRule"
                                                 Type="Boolean" />
-                                            <asp:SessionParameter DefaultValue="" Name="ViewAllRules" SessionField="ViewAllRules"
+                                            <asp:SessionParameter DefaultValue="" Name="viewAllRules" SessionField="ViewAllRules"
                                                 Type="Boolean" />
                                         </SelectParameters>
                                     </asp:ObjectDataSource>

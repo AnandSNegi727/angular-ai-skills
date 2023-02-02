@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageFlexRule.aspx.cs" Inherits="DoormanTest.ManageRewardsRule" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <script src="JS/jquery.min.js" type="text/javascript"></script>
     <script type="text/javascript">
         function ShowCalendar(x) {

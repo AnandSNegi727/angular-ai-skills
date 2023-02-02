@@ -48,7 +48,7 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo _objGroupPermission;
         readonly PrizeRedemptionDAL _dal = new PrizeRedemptionDAL();
         readonly AwardPrizeReturnDAL _awardPrizeDal = new AwardPrizeReturnDAL();
-        readonly DoormanDAL _loungeDal = new DoormanDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
+        readonly DoormanDAL _doormanDal = new DoormanDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
         protected DataRow dsRedeem;
         UC_X_OverrideType overrideType = new UC_X_OverrideType();
         IExclusionManager _exclusionManager;
@@ -965,7 +965,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (IsPlayerAbleToRedeem())
                 {
-                    var locationList = _loungeDal.GetLocationList(_objGetSessionInfo.ADGroupName).Where(x => x.DefaultFlag).ToList();
+                    var locationList = _doormanDal.GetLocationList(_objGetSessionInfo.ADGroupName).Where(x => x.DefaultFlag).ToList();
                     var prizeRedemption = new PrizeRedemption
                     {
                         EventDefinitionID = EventDefinitionId,

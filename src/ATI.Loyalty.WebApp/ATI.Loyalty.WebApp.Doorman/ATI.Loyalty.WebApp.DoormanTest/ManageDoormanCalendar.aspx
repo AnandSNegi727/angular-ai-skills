@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageLoungeCalendar.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageDoormanCalendar" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageDoormanCalendar.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageDoormanCalendar" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -6,7 +6,7 @@
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.LayoutControls" tagprefix="ig" %>
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.DisplayControls" tagprefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <script language="javascript" type="text/javascript">
 
         jQuery.fn.filterByText = function (textbox) {
@@ -64,11 +64,11 @@
         function filterOverride(term) {
             filterListbox(term, '<%=lstOverrideEvent.ClientID %>', '<%=lstOverrideEvent1.ClientID %>');
         }
-        function filterLounge(term) {
-            filterListbox(term, '<%=lstLounge.ClientID %>', '<%=lstLounge1.ClientID %>');
+        function filterDoorman(term) {
+            filterListbox(term, '<%=lstDoorman.ClientID %>', '<%=lstDoorman1.ClientID %>');
         }
-        function filterLoungeList(term) {
-            filterListbox(term, '<%=lstLoungeList.ClientID %>', '<%=lstLoungeList1.ClientID %>');
+        function filterDoormanList(term) {
+            filterListbox(term, '<%=lstDoormanList.ClientID %>', '<%=lstDoormanList1.ClientID %>');
         }
 
         function AskConfirmation2() {
@@ -110,11 +110,11 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:HiddenField ID="hidCurrentMonth" runat="server" />
-    <asp:HiddenField ID="hidLoungeScheduleID" runat="server" />
-    <asp:HiddenField ID="hidLoungeOverrideScheduleID" runat="server" />
-    <asp:HiddenField ID="hidLoungeTierRuleID" runat="server" />
-    <asp:HiddenField ID="hidLoungeOverrideTierRuleID" runat="server" />
-    <asp:HiddenField ID="hidLoungeID" runat="server" />
+    <asp:HiddenField ID="hidDoormanScheduleID" runat="server" />
+    <asp:HiddenField ID="hidDoormanOverrideScheduleID" runat="server" />
+    <asp:HiddenField ID="hidDoormanTierRuleID" runat="server" />
+    <asp:HiddenField ID="hidDoormanOverrideTierRuleID" runat="server" />
+    <asp:HiddenField ID="hidDoormanID" runat="server" />
     <asp:HiddenField ID="hidAccessType" runat="server" />
     <asp:HiddenField ID="hidActiveTab" runat="server" />
     <asp:HiddenField ID="hidOverrideTab" runat="server" />
@@ -123,20 +123,20 @@
 
      <asp:Button style="float:left; margin-top:10px; margin-right:10px; " 
             ID="btnNormal" runat="server" onclick="btnNormal_Click" 
-             CssClass="btn large" Text="Manage Lounge Access Cost" />
+             CssClass="btn large" Text="Manage Doorman Access Cost" />
      <asp:Button style="float:left; margin-top:10px; margin-right:10px; " 
             ID="btnOverride" runat="server" onclick="btnOverride_Click" 
              CssClass="btn large" Text="Manage Override Cost" />
      <asp:Button style="float:left; margin-top:10px; margin-right:10px; " 
-            ID="btnManageLounge" runat="server" onclick="btnManageLounge_Click" 
-             CssClass="btn large" Text="Manage Lounges" />
+            ID="btnManageDoorman" runat="server" onclick="btnManageDoorman_Click" 
+             CssClass="btn large" Text="Manage Doormans" />
      <asp:Button style="float:left; margin-top:10px; margin-right:10px; " 
-            ID="btnManageLoungeTier" runat="server"
+            ID="btnManageDoormanTier" runat="server"
              CssClass="btn large" Text="Manage Tiers" 
-            onclick="btnManageLoungeTier_Click" />
+            onclick="btnManageDoormanTier_Click" />
      <asp:Button style="float:left; margin-top:10px; margin-right:10px; " 
-            ID="btnManageLoungeList" runat="server"
-             CssClass="btn large" Text="Manage Lounge List" onclick="btnManageLoungeList_Click" 
+            ID="btnManageDoormanList" runat="server"
+             CssClass="btn large" Text="Manage Doorman List" onclick="btnManageDoormanList_Click" 
              />
     <div class="NewLine" style="height:10px;"></div>
     <div class="SubHeader RevColor H26"><asp:Label ID="lblSubHeader" CssClass="GoLeft" runat="server" Text="Calendar Control - Override Cost"></asp:Label></div>
@@ -147,9 +147,9 @@
         <asp:DropDownList ID="ddlLocation" CssClass="FieldDDL" style="height:26px;" runat="server" 
             AutoPostBack="True" onselectedindexchanged="ddlLocation_SelectedIndexChanged"></asp:DropDownList>
         <div class="NewLine" style="height:10px;"></div>
-        <asp:Label ID="Label2" Text="Select Lounge" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
-        <asp:DropDownList ID="ddlLounge" CssClass="FieldDDL" style="height:26px;" runat="server" 
-            AutoPostBack="True" onselectedindexchanged="ddlLounge_SelectedIndexChanged"></asp:DropDownList>
+        <asp:Label ID="Label2" Text="Select Doorman" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
+        <asp:DropDownList ID="ddlDoorman" CssClass="FieldDDL" style="height:26px;" runat="server" 
+            AutoPostBack="True" onselectedindexchanged="ddlDoorman_SelectedIndexChanged"></asp:DropDownList>
         <div class="NewLine" style="height:10px;"></div>
         <asp:Panel ID="pnlBasic" runat="server">
             <asp:Label ID="Label1" Text="Access Logic" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
@@ -330,29 +330,29 @@
              CssClass="btn small" Text="Save" />
     </asp:Panel>
     </asp:Panel>
-    <asp:Panel ID="pnlManageLounge" CssClass="panelManageLounge" runat="server">
+    <asp:Panel ID="pnlManageDoorman" CssClass="panelManageDoorman" runat="server">
         <asp:Label ID="lblLocation2" Text="Select Location" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
         <asp:DropDownList ID="ddlLocation2" CssClass="FieldDDL" style="height:26px;" runat="server" 
             AutoPostBack="True" onselectedindexchanged="ddlLocation2_SelectedIndexChanged"></asp:DropDownList>
             <div class="NewLine"></div>
             <div style="float:left; width:180px; padding-top:5px;">
-                <div class="SubHeader RevColor H26"><span class="GoLeft">Lounge List</span></div>
-                <asp:TextBox ID="txtFilterLounge" runat="server" style="width:175px" onkeyup="filterLounge(this)"></asp:TextBox>
-                <asp:ListBox ID="lstLounge" runat="server" CssClass="lstOverride" style="height:260px;" 
+                <div class="SubHeader RevColor H26"><span class="GoLeft">Doorman List</span></div>
+                <asp:TextBox ID="txtFilterDoorman" runat="server" style="width:175px" onkeyup="filterDoorman(this)"></asp:TextBox>
+                <asp:ListBox ID="lstDoorman" runat="server" CssClass="lstOverride" style="height:260px;" 
                     AutoPostBack="True" 
-                    onselectedindexchanged="lstLounge_SelectedIndexChanged"></asp:ListBox>
-                <asp:ListBox ID="lstLounge1" runat="server" CssClass="HideButton"></asp:ListBox>
+                    onselectedindexchanged="lstDoorman_SelectedIndexChanged"></asp:ListBox>
+                <asp:ListBox ID="lstDoorman1" runat="server" CssClass="HideButton"></asp:ListBox>
             </div>
             <div style="float:left; width:480px;  padding-top:5px;">
                 <div class="SubHeader RevColor H26">
-                    <asp:ImageButton ID="btnAddLounge" runat="server" style="float:right; "
+                    <asp:ImageButton ID="btnAddDoorman" runat="server" style="float:right; "
                      ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px" 
-                        onclick="btnAddLounge_Click" /><span class="GoLeft">Lounge Detail</span></div>
+                        onclick="btnAddDoorman_Click" /><span class="GoLeft">Doorman Detail</span></div>
 
                 <div style="padding:10px; border:1px solid #999; height:269px;">
                 <div style="float:left;">
-                <div class="FieldCaption NewLine">Lounge Name</div>
-                <div class="NewLine"><asp:TextBox CssClass="FieldText" ID="txtLoungeName" runat="server"></asp:TextBox></div>
+                <div class="FieldCaption NewLine">Doorman Name</div>
+                <div class="NewLine"><asp:TextBox CssClass="FieldText" ID="txtDoormanName" runat="server"></asp:TextBox></div>
                 </div>
                 <div style="float:left;margin-left:20px;">
                 <div class="FieldCaption NewLine">Outlet</div>
@@ -364,23 +364,23 @@
                 <div class="FieldCaption NewLine">Revenue Center</div>
                 <div class="NewLine"><asp:TextBox CssClass="FieldText" ID="txtRevenueCenter" 
                         runat="server" MaxLength="3"></asp:TextBox></div>
-                <div class="FieldCaption NewLine" style="width:160px;">Lounge Description</div>
-                <div class="NewLine"><asp:TextBox CssClass="FieldText NewLine" ID="txtLoungeDescription" runat="server" TextMode="MultiLine" Rows="3" Width="360"></asp:TextBox></div>
+                <div class="FieldCaption NewLine" style="width:160px;">Doorman Description</div>
+                <div class="NewLine"><asp:TextBox CssClass="FieldText NewLine" ID="txtDoormanDescription" runat="server" TextMode="MultiLine" Rows="3" Width="360"></asp:TextBox></div>
                 <div class="NewLine"></div>
                 <asp:Label ID="lblMessage2" runat="server"></asp:Label>
                 <div class="NewLine" style="height:10px;"></div>
                
 
                 </div>
-                 <asp:Button style="float:right;  margin-top:10px; margin-right:0; " ID="btnCancelLounge" runat="server" onclick="btnCancelLounge_Click" CssClass="btn small" Text="Cancel" />
-                <asp:Button style="float:right;  margin-top:10px; " ID="btnSaveLounge" runat="server" onclick="btnSaveLounge_Click" CssClass="btn small" Text="Save" />
-                <asp:Button ID="btnDeleteLounge" runat="server" style="float:right;  margin-top:10px; margin-right:0px; "
-                      CssClass="btn small" Text="Delete" onclick="btnDeleteLounge_Click" OnClientClick="return confirm('Are you sure you want to delete this lounge?');"
+                 <asp:Button style="float:right;  margin-top:10px; margin-right:0; " ID="btnCancelDoorman" runat="server" onclick="btnCancelDoorman_Click" CssClass="btn small" Text="Cancel" />
+                <asp:Button style="float:right;  margin-top:10px; " ID="btnSaveDoorman" runat="server" onclick="btnSaveDoorman_Click" CssClass="btn small" Text="Save" />
+                <asp:Button ID="btnDeleteDoorman" runat="server" style="float:right;  margin-top:10px; margin-right:0px; "
+                      CssClass="btn small" Text="Delete" onclick="btnDeleteDoorman_Click" OnClientClick="return confirm('Are you sure you want to delete this doorman?');"
                          />
              </div>
 
     </asp:Panel>
-    <asp:Panel ID="pnlManageTier" CssClass="panelManageLounge NewLine" runat="server">
+    <asp:Panel ID="pnlManageTier" CssClass="panelManageDoorman NewLine" runat="server">
             <div style="float:left; width:180px; padding-top:20px;">
                 <div class="SubHeader RevColor H26"><span class="GoLeft">Tier</span></div>
                 <asp:ListBox ID="lstTier" runat="server" CssClass="lstOverride" style="height:260px;" 
@@ -392,7 +392,7 @@
     			<span class="GoLeft">Tier Detail</span>
             </div>
             <asp:Panel ID="pnlTierDetail" runat="server" style="padding:10px; border:1px solid black; height:238px;" >
-                <asp:CheckBox ID="chkFreeEntry" runat="server" Text="Allow Tier Free Lounge Entry" CssClass="FieldCaption W250" />
+                <asp:CheckBox ID="chkFreeEntry" runat="server" Text="Allow Tier Free Doorman Entry" CssClass="FieldCaption W250" />
                 <div class="NewLine H10"></div>
                 <div class="FieldCaption NewLine">Guests per Visit</div>
                 <div class="FieldCaption" style="width:200px; margin-left:100px;">Companion Guests per Visit</div>
@@ -410,21 +410,21 @@
             </asp:Panel>
             </div>
     </asp:Panel>
-    <asp:Panel ID="pnlManageList" CssClass="panelManageLounge" runat="server">
+    <asp:Panel ID="pnlManageList" CssClass="panelManageDoorman" runat="server">
         <asp:Label ID="lblLocationList" Text="Select Location" CssClass="FieldCaption NewLine" runat="server"></asp:Label>
         <asp:DropDownList ID="ddlLocationList" CssClass="FieldDDL" style="height:26px;" runat="server" 
             AutoPostBack="True" onselectedindexchanged="ddlLocationList_SelectedIndexChanged"></asp:DropDownList>
             <div class="NewLine"></div>
             <div style="float:left; width:180px; padding-top:20px;">
-                <div class="SubHeader RevColor H26"><span class="GoLeft">Lounge List</span></div>
-                <asp:TextBox ID="txtFilterLoungeList" runat="server" style="width:175px" onkeyup="filterLoungeList(this)"></asp:TextBox>
-                <asp:ListBox ID="lstLoungeList" runat="server" CssClass="lstOverride" style="height:260px;" 
+                <div class="SubHeader RevColor H26"><span class="GoLeft">Doorman List</span></div>
+                <asp:TextBox ID="txtFilterDoormanList" runat="server" style="width:175px" onkeyup="filterDoormanList(this)"></asp:TextBox>
+                <asp:ListBox ID="lstDoormanList" runat="server" CssClass="lstOverride" style="height:260px;" 
                     AutoPostBack="True" 
-                    onselectedindexchanged="lstLoungeList_SelectedIndexChanged"></asp:ListBox>
-                <asp:ListBox ID="lstLoungeList1" runat="server" CssClass="HideButton"></asp:ListBox>
+                    onselectedindexchanged="lstDoormanList_SelectedIndexChanged"></asp:ListBox>
+                <asp:ListBox ID="lstDoormanList1" runat="server" CssClass="HideButton"></asp:ListBox>
             </div>
             <div style="float:left; width:480px;  padding-top:20px;">
-                <div class="SubHeader RevColor H26"><span class="GoLeft">Lounge Access</span></div>
+                <div class="SubHeader RevColor H26"><span class="GoLeft">Doorman Access</span></div>
                 <div style="padding:10px;">
                 <asp:CheckBox ID="chkListBasedAccess" runat="server" 
                         Text="Restrict Access Based on List Membership" Font-Bold="true" 
@@ -627,14 +627,14 @@
         </Header>
     </ig:WebDialogWindow>
     <asp:ObjectDataSource ID="odsList" runat="server" 
-        SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Lounge.DAL.LoungeListDAL" 
+        SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Doorman.DAL.DoormanListDAL" 
         EnablePaging="True" MaximumRowsParameterName="maxRows" 
         SelectCountMethod="GetInvitedPlayersCount" 
         StartRowIndexParameterName="startRows">
         <SelectParameters>
-            <asp:SessionParameter DefaultValue="0" Name="LoungeID" SessionField="LoungeID" 
+            <asp:SessionParameter DefaultValue="0" Name="doormanID" SessionField="DoormanID" 
                 Type="Int64" />
-            <asp:SessionParameter DefaultValue="false" Name="Blacklist" 
+            <asp:SessionParameter DefaultValue="false" Name="blacklist" 
                 SessionField="BlackList" Type="Boolean" />
         </SelectParameters>
     </asp:ObjectDataSource>

@@ -398,7 +398,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 dal.InsUpdPrize(one);
                 SearchPrize();
-                //BindManageLounge(Convert.ToInt64(ddlLocation2.SelectedValue));
+                //BindManageDoorman(Convert.ToInt64(ddlLocation2.SelectedValue));
                 ResetPrize();
                 lblMessage.Text = "Prize Saved!";
             }

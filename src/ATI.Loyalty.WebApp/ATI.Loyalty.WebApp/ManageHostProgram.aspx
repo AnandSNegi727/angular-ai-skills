@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false" ValidateRequest="false" CodeBehind="ManageHostProgram.aspx.cs"
 	Inherits="ATI.Loyalty.WebApp.ManageHostProgram" %>
 
-<%@ Register Assembly="ATI.Loyalty.WebApp.PBServerControl" Namespace="HALoPBServerControl" TagPrefix="PBControl" %>
+<%@ Register Assembly="ATI.Loyalty.WebApp.PBServerControl" Namespace="ATI.Loyalty.WebApp.PBServerControl" TagPrefix="PBControl" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
 	Namespace="System.Web.UI" TagPrefix="asp" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -765,7 +765,7 @@
 
 									<div class="row">
 										<div class="col-12 col-md-12 text-center">
-											<PBControl:HALoProgressBar runat="server" ID="WCFProgressBar" Height="20" Visible="true"
+											<PBControl:LoyaltyProgressBar runat="server" ID="WCFProgressBar" Height="20" Visible="true"
 												Width="350" Interval="100" HideProgressBar="false" DefaultEmptyText="" RequestUrl="Handlers/ProgressBarHandler.ashx" />
 										</div>
 									</div>

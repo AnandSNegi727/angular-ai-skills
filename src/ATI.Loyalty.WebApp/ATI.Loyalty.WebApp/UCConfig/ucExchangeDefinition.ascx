@@ -1,6 +1,6 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucExchangeDefinition.ascx.cs" Inherits="ATI.Loyalty.WebApp.ucExchangeDefinition" %>
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.LayoutControls" tagprefix="ig" %>
-<link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+<link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
 
     <asp:UpdatePanel ID="UpdatePanel1" UpdateMode="Conditional" runat="server">
     <ContentTemplate>

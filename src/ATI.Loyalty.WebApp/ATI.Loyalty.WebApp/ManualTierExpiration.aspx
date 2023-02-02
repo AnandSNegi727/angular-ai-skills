@@ -6,9 +6,9 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <%@ Register Src="ucOverride.ascx" TagName="ucOverride" TagPrefix="uc1" %>
-<%@ Register TagPrefix="PBControl" Namespace="HALoPBServerControl" Assembly="HALoPBServerControl" %>
+<%@ Register TagPrefix="PBControl" Namespace="ATI.Loyalty.WebApp.PBServerControl" Assembly="ATI.Loyalty.WebApp.PBServerControl" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script type="text/javascript">

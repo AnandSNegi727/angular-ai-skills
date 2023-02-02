@@ -8,7 +8,7 @@ namespace ATI.Loyalty.Doorman.Data
     public class ScheduleObject
     {
         public long ScheduleID { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public string Name { set; get; }
         public string Description { set; get; }
         public decimal OffPeakPrice { set; get; }
@@ -31,7 +31,7 @@ namespace ATI.Loyalty.Doorman.Data
     public class ScheduleHistObject
     {
         public long ScheduleHistID { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public string Name { set; get; }
         public string Description { set; get; }
         public decimal OffPeakPrice { set; get; }
@@ -52,7 +52,7 @@ namespace ATI.Loyalty.Doorman.Data
     public class OverrideScheduleObject
     {
         public long OverrideScheduleID { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public string Name { set; get; }
         public string Description { set; get; }
         public decimal Price { set; get; }
@@ -67,7 +67,7 @@ namespace ATI.Loyalty.Doorman.Data
     public class OverrideScheduleHistObject
     {
         public long OverrideScheduleHistID { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public string Name { set; get; }
         public string Description { set; get; }
         public decimal Price { set; get; }

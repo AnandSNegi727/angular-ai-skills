@@ -11,7 +11,7 @@
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <!--stylesheets-->
     <link rel="stylesheet" href="CSS/webapp-playerDashboard.css" type="text/css" />
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <script src="Scripts/webapp-playerDashboard.js" type="text/javascript"></script>
     <script type="text/javascript">
         //Hide Progress Bar

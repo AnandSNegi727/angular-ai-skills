@@ -20,7 +20,7 @@
 
 .panelLeft { float:left; width:400px; padding:10px; }
 .panelRight { float:left; width:322px; }
-.panelManageLounge { float:left; width:700px; padding:10px; }
+.panelManageDoorman { float:left; width:700px; padding:10px; }
 .btnstyle { color:#ffffff; font-weight:bold; border-style:none; font-size:12px; }
 .MonthCaption { width:260px; text-align:center; display:inline-block; font-size:12px; font-weight:bold;vertical-align: top; margin-top: 3px; }
 .lstOverride { width:180px; height:200px; }

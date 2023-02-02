@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageLoungeCalendar.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageDoormanCalendar" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageDoormanCalendar.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageDoormanCalendar" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -63,11 +63,11 @@
         function filterOverride(term) {
             filterListbox(term, '<%=lstOverrideEvent.ClientID %>', '<%=lstOverrideEvent1.ClientID %>');
         }
-        function filterLounge(term) {
-            filterListbox(term, '<%=lstLounge.ClientID %>', '<%=lstLounge1.ClientID %>');
+        function filterDoorman(term) {
+            filterListbox(term, '<%=lstDoorman.ClientID %>', '<%=lstDoorman1.ClientID %>');
         }
-        function filterLoungeList(term) {
-            filterListbox(term, '<%=lstLoungeList.ClientID %>', '<%=lstLoungeList1.ClientID %>');
+        function filterDoormanList(term) {
+            filterListbox(term, '<%=lstDoormanList.ClientID %>', '<%=lstDoormanList1.ClientID %>');
         }
 
         function AskConfirmation2() {
@@ -195,7 +195,7 @@
         padding: 0Px;
     }
 
-    .pnlManageLounge {
+    .pnlManageDoorman {
         border-color: #e6e6e6;
         border-width: 1px;
         border-style: Solid;
@@ -362,11 +362,11 @@
                                     </div>
                                     <div class="row form-group">
                                         <div class="col-3 col-md-3 text-left">
-                                            <asp:Label ID="lblSelectLounge" Text="<%$ Resources: LblSelectDoormanTxt %>" runat="server"></asp:Label>
+                                            <asp:Label ID="lblSelectDoorman" Text="<%$ Resources: LblSelectDoormanTxt %>" runat="server"></asp:Label>
                                         </div>
                                         <div class="col-6 col-md-6">
-                                            <asp:DropDownList ID="ddlLounge" CssClass="form-control form-control-sm searchable" runat="server"
-                                                AutoPostBack="True" OnSelectedIndexChanged="ddlLounge_SelectedIndexChanged">
+                                            <asp:DropDownList ID="ddlDoorman" CssClass="form-control form-control-sm searchable" runat="server"
+                                                AutoPostBack="True" OnSelectedIndexChanged="ddlDoorman_SelectedIndexChanged">
                                             </asp:DropDownList>
                                         </div>
                                     </div>
@@ -758,20 +758,20 @@
                         </asp:Panel>
                     </asp:Panel>
 
-                    <asp:Panel ID="pnlManageLounge" CssClass="pnlManageLounge" runat="server">
+                    <asp:Panel ID="pnlManageDoorman" CssClass="pnlManageDoorman" runat="server">
                         <div class="row card-body form-group" style="margin-top: -20Px;">
                             <div class="col-3 col-md-3">
                                 <div class="row">
                                     <div><span class="headerBold"><%=Localize("PnlManageDoormanHeading") %></span></div>
                                 </div>
                                 <div class="row">
-                                    <asp:TextBox ID="txtFilterLounge" CssClass="form-control form-control-sm" runat="server" onkeyup="filterLounge(this)"></asp:TextBox>
+                                    <asp:TextBox ID="txtFilterDoorman" CssClass="form-control form-control-sm" runat="server" onkeyup="filterDoorman(this)"></asp:TextBox>
                                 </div>
                                 <div class="row">
-                                    <asp:ListBox ID="lstLounge" runat="server" Style="height: 278Px;"
+                                    <asp:ListBox ID="lstDoorman" runat="server" Style="height: 278Px;"
                                         AutoPostBack="True" CssClass="form-control form-control-sm"
-                                        OnSelectedIndexChanged="lstLounge_SelectedIndexChanged"></asp:ListBox>
-                                    <asp:ListBox ID="lstLounge1" runat="server" CssClass="HideButton" Style="height: 278Px;"></asp:ListBox>
+                                        OnSelectedIndexChanged="lstDoorman_SelectedIndexChanged"></asp:ListBox>
+                                    <asp:ListBox ID="lstDoorman1" runat="server" CssClass="HideButton" Style="height: 278Px;"></asp:ListBox>
                                 </div>
                             </div>
                             <div class="col-1 md-1"></div>
@@ -780,7 +780,7 @@
                                     <div class="col-1 col-md-1"></div>
                                     <div class="col col-md"><span class="headerBold"><%=Localize("DoormanDetail") %></span></div>
                                     <div class="col col-md text-right" style="margin-top: 14Px;">
-                                        <asp:LinkButton ID="btnAddLounge" OnClick="btnAddLounge_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Lounge">
+                                        <asp:LinkButton ID="btnAddDoorman" OnClick="btnAddDoorman_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Doorman">
                                                            <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
                                     </div>
@@ -792,7 +792,7 @@
                                         <div><%=Localize("DoormanNameTxt") %></div>
                                     </div>
                                     <div class="col col-md">
-                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtLoungeName" runat="server"></asp:TextBox>
+                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtDoormanName" runat="server"></asp:TextBox>
                                     </div>
                                 </div>
                                 <div class="row form-group">
@@ -826,7 +826,7 @@
                                         <div><%=Localize("DoormanDesc") %></div>
                                     </div>
                                     <div class="col col-md">
-                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtLoungeDescription" runat="server" TextMode="MultiLine" Rows="4"></asp:TextBox>
+                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtDoormanDescription" runat="server" TextMode="MultiLine" Rows="4"></asp:TextBox>
                                     </div>
                                 </div>
                             </div>
@@ -839,11 +839,11 @@
                         </div>
                         <div class="row form-group text-right">
                             <div class="col col-md">
-                                <asp:Button ID="btnDeleteLounge" runat="server"
-                                    CssClass="btn btn-sm btn-secondary" Text="Delete" OnClick="btnDeleteLounge_Click"
-                                    OnClientClick="return confirm('Are you sure you want to delete this lounge?');" />
-                                <asp:Button ID="btnCancelLounge" runat="server" OnClick="btnCancelLounge_Click" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:CancelTxt %>" />
-                                <asp:Button ID="btnSaveLounge" runat="server" OnClick="btnSaveLounge_Click" CssClass="btn btn-info btn-sm" Text="<%$Resources:SaveTxt %>" Visible="true" />
+                                <asp:Button ID="btnDeleteDoorman" runat="server"
+                                    CssClass="btn btn-sm btn-secondary" Text="Delete" OnClick="btnDeleteDoorman_Click"
+                                    OnClientClick="return confirm('Are you sure you want to delete this doorman?');" />
+                                <asp:Button ID="btnCancelDoorman" runat="server" OnClick="btnCancelDoorman_Click" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:CancelTxt %>" />
+                                <asp:Button ID="btnSaveDoorman" runat="server" OnClick="btnSaveDoorman_Click" CssClass="btn btn-info btn-sm" Text="<%$Resources:SaveTxt %>" Visible="true" />
                             </div>
                         </div>
 
@@ -913,12 +913,12 @@
                                     <div><span class="headerBold"><%=Localize("DoormanListTxt") %></span></div>
                                 </div>
                                 <div class="row">
-                                    <asp:TextBox ID="txtFilterLoungeList" CssClass="form-control form-control-sm" runat="server" onkeyup="filterLoungeList(this)"></asp:TextBox>
+                                    <asp:TextBox ID="txtFilterDoormanList" CssClass="form-control form-control-sm" runat="server" onkeyup="filterDoormanList(this)"></asp:TextBox>
                                 </div>
                                 <div class="row">
-                                    <asp:ListBox ID="lstLoungeList" runat="server" CssClass="form-control form-control-sm" Style="height: 260px;"
-                                        AutoPostBack="True" OnSelectedIndexChanged="lstLoungeList_SelectedIndexChanged"></asp:ListBox>
-                                    <asp:ListBox ID="lstLoungeList1" CssClass="HideButton form-control form-control-sm" runat="server"></asp:ListBox>
+                                    <asp:ListBox ID="lstDoormanList" runat="server" CssClass="form-control form-control-sm" Style="height: 260px;"
+                                        AutoPostBack="True" OnSelectedIndexChanged="lstDoormanList_SelectedIndexChanged"></asp:ListBox>
+                                    <asp:ListBox ID="lstDoormanList1" CssClass="HideButton form-control form-control-sm" runat="server"></asp:ListBox>
                                 </div>
                             </div>
                             <div class="col-1 col-md-1 "></div>
@@ -1008,11 +1008,11 @@
                     </asp:Panel>
 
                     <asp:HiddenField ID="hidCurrentMonth" runat="server" />
-                    <asp:HiddenField ID="hidLoungeScheduleID" runat="server" />
-                    <asp:HiddenField ID="hidLoungeOverrideScheduleID" runat="server" />
-                    <asp:HiddenField ID="hidLoungeTierRuleID" runat="server" />
-                    <asp:HiddenField ID="hidLoungeOverrideTierRuleID" runat="server" />
-                    <asp:HiddenField ID="hidLoungeID" runat="server" />
+                    <asp:HiddenField ID="hidDoormanScheduleID" runat="server" />
+                    <asp:HiddenField ID="hidDoormanOverrideScheduleID" runat="server" />
+                    <asp:HiddenField ID="hidDoormanTierRuleID" runat="server" />
+                    <asp:HiddenField ID="hidDoormanOverrideTierRuleID" runat="server" />
+                    <asp:HiddenField ID="hidDoormanID" runat="server" />
                     <asp:HiddenField ID="hidAccessType" runat="server" />
                     <asp:HiddenField ID="hidActiveTab" runat="server" />
                     <asp:HiddenField ID="hidOverrideTab" runat="server" />
@@ -1295,14 +1295,14 @@
         </div>
  
         <asp:ObjectDataSource ID="odsList" runat="server"
-            SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Doorman.DAL.LoungeListDAL"
+            SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Doorman.DAL.DoormanListDAL"
             EnablePaging="True" MaximumRowsParameterName="maxRows"
             SelectCountMethod="GetInvitedPlayersCount"
             StartRowIndexParameterName="startRows">
             <SelectParameters>
-                <asp:SessionParameter DefaultValue="0" Name="LoungeID" SessionField="LoungeID"
+                <asp:SessionParameter DefaultValue="0" Name="doormanID" SessionField="DoormanID"
                     Type="Int64" />
-                <asp:SessionParameter DefaultValue="false" Name="Blacklist"
+                <asp:SessionParameter DefaultValue="false" Name="blacklist"
                     SessionField="BlackList" Type="Boolean" />
             </SelectParameters>
         </asp:ObjectDataSource>

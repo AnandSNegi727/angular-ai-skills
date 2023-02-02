@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucDiscretionartyCompMatrixTier.ascx.cs" Inherits="ATI.Loyalty.WebApp.ucDiscretionartyCompMatrixTier" %>
-<link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+<link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
 
 <asp:UpdatePanel runat="server" UpdateMode="Conditional">
     <ContentTemplate>

@@ -21,7 +21,7 @@ namespace ATI.Loyalty.Doorman.DAL
             _conn = conn.Create();
         }
 
-        #region Location & Lounge
+        #region Location & Doorman
         public List<LocationObject> GetLocationList(string ADGroupNames)
         {
             List<LocationObject> list = new List<LocationObject>();
@@ -55,7 +55,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return list;
         }
-        public List<DoormanObject> GetLoungeList(long? Id, long? PropertyID)
+        public List<DoormanObject> GetDoormanList(long? Id, long? PropertyID)
         {
             List<DoormanObject> list = new List<DoormanObject>();
 
@@ -133,7 +133,7 @@ namespace ATI.Loyalty.Doorman.DAL
             return list;
 
         }
-        public bool InsUpdDelLounge(DoormanObject one)
+        public bool InsUpdDelDoorman(DoormanObject one)
         {
 
             int rows = -1;
@@ -181,7 +181,7 @@ namespace ATI.Loyalty.Doorman.DAL
         #endregion
 
         #region Schedule & Override Schedule
-        public List<ScheduleObject> GetLoungeSchedule(long? ScheduleID, long? LoungeId)
+        public List<ScheduleObject> GetDoormanSchedule(long? ScheduleID, long? doormanId)
         {
             List<ScheduleObject> list = new List<ScheduleObject>();
             if (!_conn.IsConnected && !_conn.Connect())
@@ -191,7 +191,7 @@ namespace ATI.Loyalty.Doorman.DAL
             {
                 IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeSchedule_Get");
                 cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, ScheduleID));
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, doormanId));
 
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -199,7 +199,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     {
                         var data = new ScheduleObject();
                         data.ScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                         data.Name = reader.GetString(reader.GetOrdinal("Name"));
                         data.Description = reader.GetString(reader.GetOrdinal("Description"));
@@ -225,7 +225,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return list;
         }
-        public List<OverrideScheduleObject> GetLoungeOverrideSchedule(long? OverrideScheduleID, long? LoungeId)
+        public List<OverrideScheduleObject> GetDoormanOverrideSchedule(long? OverrideScheduleID, long? doormanId)
         {
             List<OverrideScheduleObject> list = new List<OverrideScheduleObject>();
 
@@ -236,7 +236,7 @@ namespace ATI.Loyalty.Doorman.DAL
             {
                 IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideSchedule_Get");
                 cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, OverrideScheduleID));
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, doormanId));
 
                 using(var reader = cmd.ExecuteReader())
                 {
@@ -244,7 +244,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     {
                         var data = new OverrideScheduleObject();
                         data.OverrideScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                         data.Name = reader.GetString(reader.GetOrdinal("Name"));
                         data.Description = reader.GetString(reader.GetOrdinal("Description"));
@@ -262,7 +262,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return list;
         }
-        public ScheduleObject InsUpdLoungeSchedule(ScheduleObject one)
+        public ScheduleObject InsUpdDoormanSchedule(ScheduleObject one)
         {
             long Id = 0;
             string spName = string.Empty;
@@ -300,7 +300,7 @@ namespace ATI.Loyalty.Doorman.DAL
                         {
                             cmd.Parameters.AddWithValue("@ID", one.ScheduleID);                          
                         }
-                        cmd.Parameters.AddWithValue("@LoungeID",one.LoungeID);
+                        cmd.Parameters.AddWithValue("@LoungeID", one.DoormanID);
                         cmd.Parameters.AddWithValue("@Name", one.Name);
                         cmd.Parameters.AddWithValue("@Description", one.Description);
                         cmd.Parameters.AddWithValue("@OffPeakPrice", one.OffPeakPrice);
@@ -347,7 +347,7 @@ namespace ATI.Loyalty.Doorman.DAL
                             if (reader.Read())
                             {
                                 data.ScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
-                                data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                                data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                                 data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                                 data.Name = reader.GetString(reader.GetOrdinal("Name"));
                                 data.Description = reader.GetString(reader.GetOrdinal("Description"));
@@ -372,7 +372,7 @@ namespace ATI.Loyalty.Doorman.DAL
             }
             return data;
         }
-        public OverrideScheduleObject InsUpdLoungeOverrideSchedule(OverrideScheduleObject one)
+        public OverrideScheduleObject InsUpdDoormanOverrideSchedule(OverrideScheduleObject one)
         {
 
             var data = new OverrideScheduleObject();
@@ -392,7 +392,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideSchedule_Update");
                     cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.OverrideScheduleID));
                 }
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.DoormanID));
                 cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
                 cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
                 cmd.Parameters.Add(_conn.NewParameter("Price", DbType.Decimal, one.Price));
@@ -406,7 +406,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     while (reader.Read())
                     {
                         data.OverrideScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                         data.Name = reader.GetString(reader.GetOrdinal("Name"));
                         data.Description = reader.GetString(reader.GetOrdinal("Description"));
@@ -423,7 +423,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return data;
         }
-        public bool DelLoungeOverrideSchedule(OverrideScheduleObject one)
+        public bool DelDoormanOverrideSchedule(OverrideScheduleObject one)
         {
             int rows = -1;
             if (!_conn.IsConnected && !_conn.Connect())
@@ -443,7 +443,7 @@ namespace ATI.Loyalty.Doorman.DAL
         #endregion
 
         #region Rule & Override Rule
-        public long InsUpdLoungeTierRule(UC_X_LoungeTierRule one)
+        public long InsUpdDoormanTierRule(UC_X_DoormanTierRule one)
         {
 
             long rt = 0;
@@ -463,7 +463,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeTierRule_Update");
                     cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.ID));
                 }
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.DoormanID));
                 cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, one.TierID));
                 cmd.Parameters.Add(_conn.NewParameter("EarnedPoints", DbType.Decimal, one.EarnedPoints));
                 cmd.Parameters.Add(_conn.NewParameter("EarnedTripsCount", DbType.Int32, one.EarnedTripsCount));
@@ -485,7 +485,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return rt;
         }
-        public long InsUpdLoungeOverrideTierRule(UC_X_LoungeOverrideTierRule one)
+        public long InsUpdDoormanOverrideTierRule(UC_X_DoormanOverrideTierRule one)
         {
 
             long rt = 0;
@@ -505,7 +505,7 @@ namespace ATI.Loyalty.Doorman.DAL
                     cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideTierRule_Update");
                     cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.ID));
                 }
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.DoormanID));
                 cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, one.TierID));
                 cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
                 cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
@@ -533,9 +533,9 @@ namespace ATI.Loyalty.Doorman.DAL
             return rt;
         }
 
-        public List<UC_X_LoungeTierRule> GetLoungeTierRule(long? TierID, long? LoungeId)
+        public List<UC_X_DoormanTierRule> GetDoormanTierRule(long? TierID, long? doormanId)
         {
-            List<UC_X_LoungeTierRule> list = new List<UC_X_LoungeTierRule>();
+            List<UC_X_DoormanTierRule> list = new List<UC_X_DoormanTierRule>();
 
             if (!_conn.IsConnected && !_conn.Connect())
                 return null;
@@ -544,16 +544,16 @@ namespace ATI.Loyalty.Doorman.DAL
             {
                 IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeTierRule_GetAll");
                 cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, TierID));
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, doormanId));
                 cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, true));
 
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        var data = new UC_X_LoungeTierRule();
+                        var data = new UC_X_DoormanTierRule();
                         data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                         data.TierID = SafeDataUtil.SafeLong(reader["TierID"]);
                         data.EarnedPoints = SafeDataUtil.SafeDecimal(reader["EarnedPoints"]);
@@ -572,9 +572,9 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return list;
         }
-        public List<UC_X_LoungeOverrideTierRule> GetLoungeOverrideTierRule(long? TierID, long? LoungeId, long? ID=null)
+        public List<UC_X_DoormanOverrideTierRule> GetDoormanOverrideTierRule(long? TierID, long? doormanId, long? ID=null)
         {
-            List<UC_X_LoungeOverrideTierRule> list = new List<UC_X_LoungeOverrideTierRule>();
+            List<UC_X_DoormanOverrideTierRule> list = new List<UC_X_DoormanOverrideTierRule>();
 
             if (!_conn.IsConnected && !_conn.Connect())
                 return null;
@@ -585,7 +585,7 @@ namespace ATI.Loyalty.Doorman.DAL
                 if (ID == null)
                 {
                     if (TierID!=null) cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, TierID));
-                    if (LoungeId!=null) cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+                    if (doormanId!=null) cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, doormanId));
                 }
                 else
                 {
@@ -597,9 +597,9 @@ namespace ATI.Loyalty.Doorman.DAL
                 {
                     while (reader.Read())
                     {
-                        var data = new UC_X_LoungeOverrideTierRule();
+                        var data = new UC_X_DoormanOverrideTierRule();
                         data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                         data.Name = SafeDataUtil.SafeString(reader["Name"]);
                         data.Description = SafeDataUtil.SafeString(reader["Description"]);
@@ -623,7 +623,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return list;
         }
-        public bool DelLoungeOverrideTierRule(UC_X_LoungeOverrideTierRule one)
+        public bool DelDoormanOverrideTierRule(UC_X_DoormanOverrideTierRule one)
         {
             int rows = -1;
             if (!_conn.IsConnected && !_conn.Connect())
@@ -643,7 +643,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
         #endregion
 
-        public bool AddLounge(long playerId, DoormanObject obj)
+        public bool AddDoorman(long playerId, DoormanObject obj)
         {
             int rows = -1;
 
@@ -670,11 +670,11 @@ namespace ATI.Loyalty.Doorman.DAL
             return rows > 0;
         }
 
-        #region Lounge Tier
+        #region Doorman Tier
 
-        public List<LoungeTier> GetLoungeTier(long? ID, long? TierId, long? PropertyID, long? LoungeID)
+        public List<DoormanTier> GetDoormanTier(long? ID, long? TierId, long? PropertyID, long? doormanID)
         {
-            List<LoungeTier> list = new List<LoungeTier>();
+            List<DoormanTier> list = new List<DoormanTier>();
             if (!_conn.IsConnected && !_conn.Connect())
                 return null;
 
@@ -684,16 +684,16 @@ namespace ATI.Loyalty.Doorman.DAL
                 cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, ID));
                 cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, TierId));
                 cmd.Parameters.Add(_conn.NewParameter("PropertyID", DbType.Int64, PropertyID));
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, doormanID));
 
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        var data = new LoungeTier();
+                        var data = new DoormanTier();
                         data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
                         data.PropertyID = reader.GetInt64(reader.GetOrdinal("PropertyID"));
-                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.DoormanID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
                         data.TierID = reader.GetInt64(reader.GetOrdinal("TierID"));
                         data.FreeEntry = reader.GetBoolean(reader.GetOrdinal("FreeEntry"));
                         data.EntriesPerDay = reader.GetInt32(reader.GetOrdinal("EntriesPerDay"));
@@ -710,7 +710,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return list;
         }
-        public bool UpdLoungeTier(LoungeTier one)
+        public bool UpdDoormanTier(DoormanTier one)
         {
 
             if (!_conn.IsConnected && !_conn.Connect())
@@ -722,7 +722,7 @@ namespace ATI.Loyalty.Doorman.DAL
                 bool rt = false;
                 cmd = _conn.CreateProcedure("LNG.usp_UC_PL_LoungeTier_Update");
                 cmd.Parameters.Add(_conn.NewParameter("PropertyID", DbType.Int64, one.PropertyID));
-                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.DoormanID));
                 cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, one.TierID));
                 cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
                 cmd.Parameters.Add(_conn.NewParameter("FreeEntry", DbType.Boolean, one.FreeEntry));
@@ -747,11 +747,11 @@ namespace ATI.Loyalty.Doorman.DAL
     }
 
 
-    public class LoungeListDAL
+    public class DoormanListDAL
     {
         Database db;
 
-        public LoungeListDAL()
+        public DoormanListDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -782,13 +782,13 @@ namespace ATI.Loyalty.Doorman.DAL
         }
         #region Patron Lists
 
-        public void BeginLoungeInvitedPatronsRun(DoormanPatronsRun run)
+        public void BeginDoormanInvitedPatronsRun(DoormanPatronsRun run)
         {
             try
             {
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsRun_Insert);
 
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, run.LoungeID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, run.DoormanID);
                 db.AddInParameter(cmd, "@ListFile", DbType.String, run.ListFile);
                 db.AddInParameter(cmd, "@User", DbType.String, run.User);
 
@@ -809,7 +809,7 @@ namespace ATI.Loyalty.Doorman.DAL
             }
         }
 
-        public void AddLoungeInvitedPatron(long InvitedPatronRunID, long LoungeID, LoungePatrons invitedPatron)
+        public void AddDoormanInvitedPatron(long InvitedPatronRunID, long doormanID, DoormanPatrons invitedPatron)
         {
             try
             {
@@ -826,7 +826,7 @@ namespace ATI.Loyalty.Doorman.DAL
 
                 var cmd = db.GetStoredProcCommand(sproc);
 
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
                 db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, invitedPatron.UniversalPlayerID);
                 db.AddInParameter(cmd, "@RunID", DbType.Int64, InvitedPatronRunID);
                 db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, invitedPatron.BlackListed);
@@ -848,7 +848,7 @@ namespace ATI.Loyalty.Doorman.DAL
             }
         }
 
-        public bool CompleteLoungeInvitedPatronsRun(long InvitedPatronRunID)
+        public bool CompleteDoormanInvitedPatronsRun(long InvitedPatronRunID)
         {
             int result = -1;
 
@@ -881,7 +881,7 @@ namespace ATI.Loyalty.Doorman.DAL
             return false;
         }
 
-        public bool ClearLoungeInvitedPatrons(long LoungeID)
+        public bool ClearDoormanInvitedPatrons(long doormanID)
         {
             int result = -1;
 
@@ -889,7 +889,7 @@ namespace ATI.Loyalty.Doorman.DAL
             {
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ClearList);
 
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
@@ -916,24 +916,24 @@ namespace ATI.Loyalty.Doorman.DAL
 
 
 
-        public List<LoungePatrons> GetAchieverInvitedPatronsUnsaved(long? RunID, long? LoungeID)
+        public List<DoormanPatrons> GetAchieverInvitedPatronsUnsaved(long? RunID, long? doormanID)
         {
-            List<LoungePatrons> result = null;
+            List<DoormanPatrons> result = null;
 
             try
             {
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsUnsaved_Get);
 
                 db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
 
-                result = new List<LoungePatrons>();
+                result = new List<DoormanPatrons>();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
                     while (reader.Read())
                     {
-                        var data = new LoungePatrons();
+                        var data = new DoormanPatrons();
 
                         //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
                         data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
@@ -950,24 +950,24 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
-        public List<LoungePatrons> GetAchieverInvitedPatrons(long? RunID, long? LoungeID)
+        public List<DoormanPatrons> GetAchieverInvitedPatrons(long? RunID, long? doormanID)
         {
-            List<LoungePatrons> result = null;
+            List<DoormanPatrons> result = null;
 
             try
             {
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_Get);
 
                 db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
 
-                result = new List<LoungePatrons>();
+                result = new List<DoormanPatrons>();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
                     while (reader.Read())
                     {
-                        var data = new LoungePatrons();
+                        var data = new DoormanPatrons();
 
                         //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
                         data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
@@ -984,7 +984,7 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
-        public List<DoormanPatronsRun> GetAchieverInvitedPatronsRun(long LoungeID)
+        public List<DoormanPatronsRun> GetAchieverInvitedPatronsRun(long doormanID)
         {
             List<DoormanPatronsRun> result = null;
 
@@ -992,7 +992,7 @@ namespace ATI.Loyalty.Doorman.DAL
             {
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsRun_Get);
 
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
 
                 result = new List<DoormanPatronsRun>();
 
@@ -1045,26 +1045,26 @@ namespace ATI.Loyalty.Doorman.DAL
         //    return result;
         //}
 
-        public List<PlayerLoungePatrons> ListPlayerInvitedEvents(string universalPlayerId, long loungeId, long pageSize, long pageIndex)
+        public List<PlayerDoormanPatrons> ListPlayerInvitedEvents(string universalPlayerId, long doormanId, long pageSize, long pageIndex)
         {
-            List<PlayerLoungePatrons> result = null;
+            List<PlayerDoormanPatrons> result = null;
 
             try
             {
                 var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronForPlayer);
 
                 db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, universalPlayerId);
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, loungeId);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanId);
                 db.AddInParameter(cmd, "@PageSize", DbType.Int64, pageSize);
                 db.AddInParameter(cmd, "@PageIndex", DbType.Int64, pageIndex);
 
-                result = new List<PlayerLoungePatrons>();
+                result = new List<PlayerDoormanPatrons>();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
                     while (reader.Read())
                     {
-                        var data = new PlayerLoungePatrons();
+                        var data = new PlayerDoormanPatrons();
 
                         data.UniversalPlayerID = SafeDataUtil.SafeString(reader["UniversalPlayerID"]);
                         data.RunID = SafeDataUtil.SafeLong(reader["RunID"]);
@@ -1082,15 +1082,15 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
-        public long ListInvitedPlayersCount(long LoungeId, bool blackListed)
+        public long ListInvitedPlayersCount(long doormanId, bool blackListed)
         {
             long result = 0;
 
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForLoungeCount);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForDoormanCount);
 
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeId);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanId);
                 db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, blackListed);
 
                 result = 0;
@@ -1111,26 +1111,26 @@ namespace ATI.Loyalty.Doorman.DAL
             return result;
         }
 
-        public List<PlayerLoungePatrons> ListInvitedPlayers(long LoungeId, bool blackListed, long pageSize, long pageIndex)
+        public List<PlayerDoormanPatrons> ListInvitedPlayers(long doormanId, bool blackListed, long pageSize, long pageIndex)
         {
-            List<PlayerLoungePatrons> result = null;
+            List<PlayerDoormanPatrons> result = null;
 
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForLounge);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForDoorman);
 
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeId);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanId);
                 db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, blackListed);
                 db.AddInParameter(cmd, "@PageSize", DbType.Int64, pageSize);
                 db.AddInParameter(cmd, "@PageIndex", DbType.Int64, pageIndex);
 
-                result = new List<PlayerLoungePatrons>();
+                result = new List<PlayerDoormanPatrons>();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
                     while (reader.Read())
                     {
-                        var data = new PlayerLoungePatrons();
+                        var data = new PlayerDoormanPatrons();
 
                         data.UniversalPlayerID = SafeDataUtil.SafeString(reader["UniversalPlayerID"]);
                         data.RunID = SafeDataUtil.SafeLong(reader["RunID"]);
@@ -1149,35 +1149,35 @@ namespace ATI.Loyalty.Doorman.DAL
         }
 
 
-        public List<PlayerLoungePatrons> GetInvitedPlayers(int startRows, int maxRows, long LoungeID, Boolean Blacklist)
+        public List<PlayerDoormanPatrons> GetInvitedPlayers(int startRows, int maxRows, long doormanID, Boolean Blacklist)
         {
-            if (LoungeID == 0)
-                return new List<PlayerLoungePatrons>();
+            if (doormanID == 0)
+                return new List<PlayerDoormanPatrons>();
             else
-                return ListInvitedPlayers(LoungeID, Blacklist, maxRows, startRows / maxRows + 1);
+                return ListInvitedPlayers(doormanID, Blacklist, maxRows, startRows / maxRows + 1);
         }
-        public int GetInvitedPlayersCount(long LoungeID, Boolean Blacklist)
+        public int GetInvitedPlayersCount(long doormanID, Boolean blacklist)
         {
-            if (LoungeID == 0)
+            if (doormanID == 0)
                 return 0;
             else
-                return (int)ListInvitedPlayersCount(LoungeID, Blacklist);
+                return (int)ListInvitedPlayersCount(doormanID, blacklist);
         }
 
         #endregion 
 
-        #region Lounge Access
-        public LoungeAccess GetLoungeAccess(long LoungeID)
+        #region Doorman Access
+        public DoormanAccess GetDoormanAccess(long doormanID)
         {
-            LoungeAccess result = null;
+            DoormanAccess result = null;
 
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_LoungeAccess_Get);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_DoormanAccess_Get);
 
-                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, doormanID);
 
-                result = new LoungeAccess();
+                result = new DoormanAccess();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
@@ -1196,11 +1196,11 @@ namespace ATI.Loyalty.Doorman.DAL
 
             return result;
         }
-        public void UpdateLoungeAccess(LoungeAccess one)
+        public void UpdateDoormanAccess(DoormanAccess one)
         {
             try
             {
-                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_LoungeAccess_Update);
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_DoormanAccess_Update);
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, one.ID);
                 db.AddInParameter(cmd, "@UpdatedBy", DbType.String, one.UpdatedBy);

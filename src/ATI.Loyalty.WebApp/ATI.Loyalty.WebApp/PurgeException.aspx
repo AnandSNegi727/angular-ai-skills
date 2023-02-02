@@ -5,7 +5,7 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
     <link href="CSS/scroll.css" rel="stylesheet" type="text/css" />
     <script src="JS/jquery.min.js" type="text/javascript"></script>
     <script type="text/javascript" src="JS/scroll.js"></script>

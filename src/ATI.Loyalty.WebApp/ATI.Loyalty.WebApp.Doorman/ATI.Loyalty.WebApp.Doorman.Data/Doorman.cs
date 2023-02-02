@@ -46,30 +46,30 @@ namespace ATI.Loyalty.Doorman.Data
     public class DoormanPatronsRun
     {
         public long ID { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public string ListFile { set; get; }
         public DateTime RunDate { set; get; }
         public string User { set; get; }
     }
 
-    public class LoungePatrons
+    public class DoormanPatrons
     {
         public long ID { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public string UniversalPlayerID { set; get; }
         public long RunID { set; get; }
         public DateTime InvitedDate { set; get; }
         public bool BlackListed { set; get; }
     }
 
-    public class PlayerLoungePatrons
+    public class PlayerDoormanPatrons
     {
         public string UniversalPlayerID { get; set; }
         public long RunID { get; set; }
         public bool BlackListed { get; set; }
     }
 
-    public class LoungeAccess
+    public class DoormanAccess
     {
         public long ID { set; get; }
         public bool ListBasedAccess { set; get; }
@@ -83,10 +83,10 @@ namespace ATI.Loyalty.Doorman.Data
         public bool Active { set; get; }
     }
 
-    public class UC_X_LoungeTierRule
+    public class UC_X_DoormanTierRule
     {
         public long ID { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public long TierID { set; get; }
         public decimal EarnedPoints { set; get; }
         public int EarnedTripsCount { set; get; }
@@ -96,12 +96,12 @@ namespace ATI.Loyalty.Doorman.Data
         public string UpdatedBy { set; get; }
         public bool Active { set; get; }
     }
-    public class UC_X_LoungeOverrideTierRule
+    public class UC_X_DoormanOverrideTierRule
     {
         public long ID { set; get; }
         public string Name { set; get; }
         public string Description { set; get; }
-        public long LoungeID { set; get; }
+        public long DoormanID { set; get; }
         public long TierID { set; get; }
         public DateTime StartTime { set; get; }
         public DateTime EndTime { set; get; }

@@ -1,4 +1,4 @@
-using HALoPBServerControl.HALoPBControlBase;
+using ATI.Loyalty.WebApp.PBServerControl.LoyaltyPBControlBase;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,16 +7,16 @@ using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 
-namespace HALoPBServerControl
+namespace ATI.Loyalty.WebApp.PBServerControl
 {
-    public class HALoProgressBar : HALoPBControlBaseClass
+    public class LoyaltyProgressBar : LoyaltyPBControlBaseClass
     {
         private string DefaultUrl = "~/ProgressBar.UploadHandler.ashx";
         private string imgUrl = "";
         private string className = "w-progress-wrap";
         private bool hideProgressBar = true;
         private string dtFormat = "yyyyMMddHHmmss";
-        private HALoProgressBar.HALoProgressBarControlState controlState;
+        private LoyaltyProgressBar.LoyaltyProgressBarControlState controlState;
         private double _progressBarWidth;
         private DateTime processStartTime;
         private DateTime processEndTime;
@@ -108,7 +108,7 @@ namespace HALoPBServerControl
             {
                 string strValFromHidden = this.getStrValFromHidden("ProcessStartTime");
                 if (!string.IsNullOrWhiteSpace(strValFromHidden))
-                    this.processStartTime = HALoProgressBarStatus.StringToDateTime(strValFromHidden, this.DatetimeFormat);
+                    this.processStartTime = LoyaltyProgressBarStatus.StringToDateTime(strValFromHidden, this.DatetimeFormat);
                 return this.processStartTime;
             }
             set
@@ -123,7 +123,7 @@ namespace HALoPBServerControl
             {
                 string strValFromHidden = this.getStrValFromHidden("ProcessEndTime");
                 if (!string.IsNullOrWhiteSpace(strValFromHidden))
-                    this.processEndTime = HALoProgressBarStatus.StringToDateTime(strValFromHidden, this.DatetimeFormat);
+                    this.processEndTime = LoyaltyProgressBarStatus.StringToDateTime(strValFromHidden, this.DatetimeFormat);
                 return this.processEndTime;
             }
             set
@@ -178,7 +178,7 @@ namespace HALoPBServerControl
         {
             get
             {
-                return this.Page.ClientScript.GetWebResourceUrl(this.GetType(), "HALoPBServerControl.Images.HALoProgressBar.progress-bg.gif");
+                return this.Page.ClientScript.GetWebResourceUrl(this.GetType(), "ATI.Loyalty.WebApp.PBServerControl.Images.LoyaltyProgressBar.progress-bg.gif");
             }
             set
             {
@@ -216,7 +216,7 @@ namespace HALoPBServerControl
             }
         }
 
-        public event HALoProgressBar.Completed OnCompleted;
+        public event LoyaltyProgressBar.Completed OnCompleted;
 
         protected override void AddScriptDescriptors(ScriptControlDescriptor descriptor)
         {
@@ -245,13 +245,13 @@ namespace HALoPBServerControl
 
         protected override void AddScriptReferences(IList<ScriptReference> scriptReferenceList)
         {
-            ScriptReference scriptReference = new ScriptReference("ATI.Loyalty.WebApp.PBServerControl.HALoProgressBar.HALoProgressBar.js", this.GetType().Assembly.FullName);
+            ScriptReference scriptReference = new ScriptReference("ATI.Loyalty.WebApp.PBServerControl.LoyaltyProgressBar.LoyaltyProgressBar.js", this.GetType().Assembly.FullName);
             scriptReferenceList.Add(scriptReference);
         }
 
         protected override void AddCssReferences(IList<string> cssReferenceList)
         {
-            cssReferenceList.Add("HALoPBServerControl.Css.HALoProgressBar.HALoProgressBar.css");
+            cssReferenceList.Add("ATI.Loyalty.WebApp.PBServerControl.Css.LoyaltyProgressBar.LoyaltyProgressBar.css");
         }
 
         private string getStrValFromHidden(string valueType)
@@ -341,7 +341,7 @@ namespace HALoPBServerControl
 
         protected override object SaveControlState()
         {
-            this.controlState = new HALoProgressBar.HALoProgressBarControlState();
+            this.controlState = new LoyaltyProgressBar.LoyaltyProgressBarControlState();
             if (!string.IsNullOrEmpty(this.ProgressBarGuid))
                 this.controlState.ProgressBarGUID = Guid.Parse(this.ProgressBarGuid);
             return (object)this.controlState;
@@ -351,7 +351,7 @@ namespace HALoPBServerControl
         {
             if (savedState == null)
                 return;
-            this.controlState = (HALoProgressBar.HALoProgressBarControlState)savedState;
+            this.controlState = (LoyaltyProgressBar.LoyaltyProgressBarControlState)savedState;
             this.ProgressBarGuid = this.controlState.ProgressBarGUID.ToString();
         }
 
@@ -364,10 +364,10 @@ namespace HALoPBServerControl
             ScriptManager.RegisterStartupScript((Control)this, this.GetType(), "ProgressBarStart", ((object)stringBuilder).ToString(), true);
         }
 
-        public delegate void Completed(HALoProgressBar HALoProgressBar, Guid progressBarGuid);
+        public delegate void Completed(LoyaltyProgressBar LoyaltyProgressBar, Guid progressBarGuid);
 
         [Serializable]
-        private class HALoProgressBarControlState
+        private class LoyaltyProgressBarControlState
         {
             public Guid ProgressBarGUID;
         }

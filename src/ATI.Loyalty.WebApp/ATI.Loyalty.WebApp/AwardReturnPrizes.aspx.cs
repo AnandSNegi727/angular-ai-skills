@@ -57,7 +57,7 @@ namespace ATI.Loyalty.WebApp
 		GroupPermissionInfo _objGroupPermission;
 		readonly AwardPrizeReturnDAL _dal = new AwardPrizeReturnDAL();
 		readonly PrizeRedemptionDAL _dalPrizeRedemption = new PrizeRedemptionDAL();
-		readonly DoormanDAL _loungeDal = new DoormanDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
+		readonly DoormanDAL _doormanDal = new DoormanDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
 		string prizelst = string.Empty;
 		UC_X_OverrideType overrideType = new UC_X_OverrideType();
 		PlayerManager objPlayerManager = new PlayerManager();

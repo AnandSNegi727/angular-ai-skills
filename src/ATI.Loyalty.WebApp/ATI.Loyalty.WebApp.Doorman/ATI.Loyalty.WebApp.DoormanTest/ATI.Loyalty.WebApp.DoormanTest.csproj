@@ -2711,10 +2711,10 @@
     <Content Include="Images\buttonManageBaseEarnings_ON.png" />
     <Content Include="Images\buttonManageCarryover.png" />
     <Content Include="Images\buttonManageCarryover_ON.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost.png" />
-    <Content Include="Images\buttonManageLoungeAccessCost_ON.png" />
-    <Content Include="Images\buttonManageLounges.png" />
-    <Content Include="Images\buttonManageLounges_ON.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost.png" />
+    <Content Include="Images\buttonManageDoormanAccessCost_ON.png" />
+    <Content Include="Images\buttonManageDoormans.png" />
+    <Content Include="Images\buttonManageDoormans_ON.png" />
     <Content Include="Images\buttonManageOverrideCost.png" />
     <Content Include="Images\buttonManageOverrideCost_ON.png" />
     <Content Include="Images\buttonNext.png" />
@@ -2724,7 +2724,7 @@
     <Content Include="Images\buttonYES.png" />
     <Content Include="Images\calendar_icon.png" />
     <Content Include="Images\DeleteEvent.png" />
-    <Content Include="CSS\lounge.css" />
+    <Content Include="CSS\doorman.css" />
     <Content Include="Images\Exchange\buttonComp.png" />
     <Content Include="Images\Exchange\buttonComp_ON.png" />
     <Content Include="Images\Exchange\buttonDefinition.png" />
@@ -2794,7 +2794,7 @@
     <Content Include="ManageFlexRule.aspx" />
     <Content Include="ManageFlexRuleList.aspx" />
     <Content Include="ManageFlexRuleList1.aspx" />
-    <Content Include="ManageLoungeCalendar.aspx" />
+    <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ManagePrize.aspx" />
     <Content Include="ProgressTest.aspx" />
     <Content Include="RadioButton.aspx" />
@@ -2957,12 +2957,12 @@
     <Compile Include="FakeLogin.aspx.designer.cs">
       <DependentUpon>FakeLogin.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageLoungeCalendar.aspx.designer.cs">
-      <DependentUpon>ManageLoungeCalendar.aspx</DependentUpon>
+    <Compile Include="ManageDoormanCalendar.aspx.designer.cs">
+      <DependentUpon>ManageDoormanCalendar.aspx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\ucExchangeDefinition.ascx.cs">
       <DependentUpon>ucExchangeDefinition.ascx</DependentUpon>
