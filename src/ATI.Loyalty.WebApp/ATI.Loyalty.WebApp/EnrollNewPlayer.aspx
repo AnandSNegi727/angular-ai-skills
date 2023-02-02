@@ -594,6 +594,31 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 <asp:Button runat="server" CssClass="displayNone" ID="btnDelete" OnClick="btnDelete_Click" />
             </div>
 
+            <div class="ig-dialog openpopup" id="PopUpSpyderDiv" runat="server" style="overflow: auto;">
+                <ig:WebDialogWindow ID="wdwNotificationSpyder" runat="server" Modal="True" Width="600px" Moveable="false"
+                    WindowState="Hidden" InitialLocation="Centered" CssClass="customHeight" Style="position: fixed !important;">
+                    <ContentPane>
+                        <Template>
+                            <asp:Panel ID="Panel3" runat="server">
+                                <div class="clear" style="text-align: center; margin-top: 80px;">
+                                    <asp:Label runat="server" ID="Label3" CssClass="clear" Width="450" ForeColor="Red" Style="font-family: Arial"></asp:Label>
+                                </div>
+                                <div style="height: 185px; padding-left: 78px; padding-top: 50px;">
+                                    <div class="clear" style="height: 110px; width: 430px; border: 1px solid black; overflow: auto; background-color: #fff; text-align: justify">
+                                        <asp:Label ID="lblSpyderMessage" runat="server" Style="padding: 10px; display: block; font-family: Arial;"></asp:Label>
+                                    </div>
+                                </div>
+                                <asp:Button runat="server" ID="btnOKSypder" CssClass="GoRight btn large-btn" Style="margin-right: 10px;"
+                                    Text="OK" OnClientClick="return HideDialogSpyder();" OnClick="btnOKSypder_Click" />
+                            </asp:Panel>
+                        </Template>
+                    </ContentPane>
+                    <Header CaptionText="Notification">
+                    </Header>
+                    <AutoPostBackFlags WindowStateChange="On" />
+                </ig:WebDialogWindow>
+            </div>
+
             <div class="ig-dialog openpopup" id="divScanData" runat="server" style="overflow: auto;">
                 <ig:WebDialogWindow ID="dialogScanData" runat="server" ClientIDMode="Static" Modal="True" Width="600px" Moveable="false"
                     WindowState="Hidden" InitialLocation="Centered" CssClass="customHeight scanPopup">
@@ -866,6 +891,12 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     return false;
                 }
 
+                function HideDialogSpyder() {
+                    var dialogWindow = $find('<%=wdwNotificationSpyder.ClientID%>');
+                    dialogWindow.hide();
+                    return false;
+                }
+
                 // dialog box 
                 $(function () {
                     jQuery.fn.center = function () {
@@ -882,7 +913,12 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     $('#<%= wdwNotification.ClientID%>').center();
                     $(window).resize(function () {
                         $('#<%= wdwNotification.ClientID%>').center();
-                    });                    
+                    });
+
+                    $('#<%= wdwNotificationSpyder.ClientID%>').center();
+                    $(window).resize(function () {
+                        $('#<%= wdwNotificationSpyder.ClientID%>').center();
+                    });
                 });
 
                 function DeleteControl(controlName, controlId, id) {
