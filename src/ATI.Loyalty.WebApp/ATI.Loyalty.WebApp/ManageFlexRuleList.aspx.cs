@@ -14,7 +14,7 @@ using Infragistics.Web.UI.LayoutControls;
 namespace ATI.Loyalty.WebApp
 {
     /// <summary>
-    /// Manage Flex Rule List Class
+    /// Manage Rewards Rule List Class
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
     public partial class ManageRewardsRuleList : System.Web.UI.Page
@@ -123,7 +123,7 @@ namespace ATI.Loyalty.WebApp
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
             Infragistics.Web.UI.GridControls.GridRecord gridRecord = (GridRecord)item.Row;
             Rule one = (Rule)gridRecord.DataItem;
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}", one.RuleID));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID={0}", one.RuleID));
 
         }
 
@@ -152,7 +152,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnAddRewardsRule_Click(object sender, EventArgs e)
         {
             Session["RuleReadOnly"] = false;
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID=0"));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID=0"));
         }
 
         /// <summary>
@@ -225,7 +225,7 @@ namespace ATI.Loyalty.WebApp
             Infragistics.Web.UI.GridControls.GridRecord gridRecord = (GridRecord)item.Row;
             Rule one = (Rule)gridRecord.DataItem;
             Session["RuleReadOnly"] = (hidStatus.Value == Convert.ToInt64(RuleStatus.Active).ToString());
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}", one.RuleID));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID={0}", one.RuleID));
         }
 
         /// <summary>
@@ -245,11 +245,11 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Handles the Click event of the btnFlexRuleDelete control.
+        /// Handles the Click event of the btnRewardsRuleDelete control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnFlexRuleDelete_Click(object sender, EventArgs e)
+        protected void btnRewardsRuleDelete_Click(object sender, EventArgs e)
         {
             Button btnEdit = sender as Button;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
@@ -270,7 +270,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (hdnIsCopy.Value == "1")
             {
-                Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}&Mode=Copy", hdnRewardsId.Value));
+                Response.Redirect(string.Format("ManageRewardsRule.aspx?ID={0}&Mode=Copy", hdnRewardsId.Value));
             }
             else
             {
@@ -303,10 +303,10 @@ namespace ATI.Loyalty.WebApp
         {
             if (e.Row.Items != null)
             {
-                ImageButton btnFlexRuleCopy = e.Row.Items[6].FindControl("btnFlexRuleCopy") as ImageButton;
-                if (btnFlexRuleCopy != null && objGroupPermission != null)
+                ImageButton btnRewardsRuleCopy = e.Row.Items[6].FindControl("btnRewardsRuleCopy") as ImageButton;
+                if (btnRewardsRuleCopy != null && objGroupPermission != null)
                 {
-                    btnFlexRuleCopy.Visible = objGroupPermission.BUILDPROPRULES || objGroupPermission.BUILDRULES;
+                    btnRewardsRuleCopy.Visible = objGroupPermission.BUILDPROPRULES || objGroupPermission.BUILDRULES;
                 }
             }
 

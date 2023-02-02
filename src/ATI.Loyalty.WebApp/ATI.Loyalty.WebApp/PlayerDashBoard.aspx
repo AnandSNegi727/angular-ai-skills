@@ -181,7 +181,7 @@
                                                 Discounts
                                             </div>
                                             <div id="dvHALoPayPlus" class="btn GoLeft M2" onclick="LoadTabPage(22,'ctl00_ContentPlaceHolder1_dvHALoPayPlus');" runat="server">
-                                                HALo Pay+
+                                                Loyalty Pay+
                                             </div>                                            
                                             <div id="divKioskPromotions" class="btn GoLeft M2" onclick="openKioskManager();" runat="server">
                                                 Kiosk Promotions                                            

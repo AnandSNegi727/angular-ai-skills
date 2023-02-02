@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AdministrationEarningRulesProperties.aspx.cs"
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AdministrationEarningRulesProperties.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.AdministrationEarningRulesProperties"  %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -10,7 +10,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
     <!--meta tags-->
     <meta name="keywords" content="" />
     <meta name="description" content="" />

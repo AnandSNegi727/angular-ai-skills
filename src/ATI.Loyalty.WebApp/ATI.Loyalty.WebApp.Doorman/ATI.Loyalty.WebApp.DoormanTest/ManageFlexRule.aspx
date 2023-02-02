@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageFlexRule.aspx.cs" Inherits="DoormanTest.ManageRewardsRule" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageRewardsRule.aspx.cs" Inherits="DoormanTest.ManageRewardsRule" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link href="CSS/doorman.css" rel="stylesheet" type="text/css" />
@@ -531,14 +531,14 @@
     </div>
         <asp:ImageButton style="float:left; padding-top:0px; padding-right:0px; " 
             ID="btnPre" runat="server" 
-            ImageUrl="~/Images/Flex/buttonFlexPreAction.png" 
+            ImageUrl="~/Images/Rewards/buttonRewardsPreAction.png" 
         onclick="btnPre_Click" />
      <asp:ImageButton style="float:left; padding-top:0px; padding-right:0px; " 
             ID="btnRule" runat="server" 
-            ImageUrl="~/Images/Flex/ButtonFlexRule.png" onclick="btnRule_Click" />
+            ImageUrl="~/Images/Rewards/ButtonRewardsRule.png" onclick="btnRule_Click" />
      <asp:ImageButton style="float:left; padding-top:0px; padding-right:0px; " 
             ID="btnPost" runat="server" 
-            ImageUrl="~/Images/Flex/ButtonFlexPostAction.png" 
+            ImageUrl="~/Images/Rewards/ButtonRewardsPostAction.png" 
         onclick="btnPost_Click" />
 </div>
 
@@ -591,39 +591,39 @@
 <asp:Panel ID="pnlCommand" runat="server" CssClass=" GoRight HRuleCommand" style="width:120px;">
      <asp:ImageButton style=" float:left" 
             ID="btnSave" runat="server" 
-            ImageUrl="~/Images/Flex/buttonFlexInsert.png" onclick="btnSave_Click" />
+            ImageUrl="~/Images/Rewards/buttonRewardsInsert.png" onclick="btnSave_Click" />
      <asp:ImageButton style=" float:left" 
             ID="btnValidate" runat="server" 
-            ImageUrl="~/Images/Flex/buttonFlexValidate.png" 
+            ImageUrl="~/Images/Rewards/buttonRewardsValidate.png" 
             onclick="btnValidate_Click" />
      <asp:ImageButton style=" float:left" 
             ID="btnCancel" runat="server" 
-            ImageUrl="~/Images/Flex/buttonFlexCancel.png" onclick="btnCancel_Click"  />
+            ImageUrl="~/Images/Rewards/buttonRewardsCancel.png" onclick="btnCancel_Click"  />
 
 </asp:Panel>
 
 <asp:Panel ID="pnlOperator" runat="server" CssClass="GoRight HRuleCommand" style="width:205px;">
-    <input type="image" src="Images/Flex/buttonFlexGT.png" onclick="appendText('>'); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexGE.png" onclick="appendText('>='); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexLT.png" onclick="appendText('<'); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexLE.png" onclick="appendText('<='); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlex=.png" onclick="appendText('='); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlex(.png" onclick="appendText('('); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlex).png" onclick="appendText(')'); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexAnd.png" onclick="appendText('AND'); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexOr.png" onclick="appendText('OR'); return false;" class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexOr.png" onclick="appendText('NOT'); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsGT.png" onclick="appendText('>'); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsGE.png" onclick="appendText('>='); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsLT.png" onclick="appendText('<'); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsLE.png" onclick="appendText('<='); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewards=.png" onclick="appendText('='); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewards(.png" onclick="appendText('('); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewards).png" onclick="appendText(')'); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsAnd.png" onclick="appendText('AND'); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsOr.png" onclick="appendText('OR'); return false;" class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsOr.png" onclick="appendText('NOT'); return false;" class="GoLeft" />
     <asp:ImageButton ID="btnRefresh" runat='server' 
-        ImageUrl="~/Images/Flex/buttonFlexRefresh.png" AlternateText="Refresh"  class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexPlus.png" onclick="appendText('+'); return false;"  class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlexMinus.png" onclick="appendText('-'); return false;"  class="GoLeft" />
-    <input type="image" src="Images/Flex/buttonFlex_divide.png" onclick="appendText('/'); return false;" class="GoLeft"  />
-    <input type="image" src="Images/Flex/buttonFlex_aster.png" onclick="appendText('*'); return false;" class="GoLeft"  />
-    <input type="image" src="Images/Flex/buttonFlexUp.png" onclick="appendText('UP'); return false;" class="GoLeft"  />
-    <input type="image" src="Images/Flex/buttonFlexDown.png" onclick="appendText('DOWN'); return false;" class="GoLeft"  />
-    <input type="image" src="Images/Flex/buttonFlexReturn.png" onclick="appendText('CR'); return false;" class="GoLeft"  />
-    <input type="image" src="Images/Flex/buttonFlexLeft.png" width="41" onclick="appendText('BS'); return false;" class="GoLeft"  />
-    <input type="image" src="Images/Flex/buttonFlexDelete.png" onclick="appendText('DEL'); return false;" class="GoLeft"  />
+        ImageUrl="~/Images/Rewards/buttonRewardsRefresh.png" AlternateText="Refresh"  class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsPlus.png" onclick="appendText('+'); return false;"  class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewardsMinus.png" onclick="appendText('-'); return false;"  class="GoLeft" />
+    <input type="image" src="Images/Rewards/buttonRewards_divide.png" onclick="appendText('/'); return false;" class="GoLeft"  />
+    <input type="image" src="Images/Rewards/buttonRewards_aster.png" onclick="appendText('*'); return false;" class="GoLeft"  />
+    <input type="image" src="Images/Rewards/buttonRewardsUp.png" onclick="appendText('UP'); return false;" class="GoLeft"  />
+    <input type="image" src="Images/Rewards/buttonRewardsDown.png" onclick="appendText('DOWN'); return false;" class="GoLeft"  />
+    <input type="image" src="Images/Rewards/buttonRewardsReturn.png" onclick="appendText('CR'); return false;" class="GoLeft"  />
+    <input type="image" src="Images/Rewards/buttonRewardsLeft.png" width="41" onclick="appendText('BS'); return false;" class="GoLeft"  />
+    <input type="image" src="Images/Rewards/buttonRewardsDelete.png" onclick="appendText('DEL'); return false;" class="GoLeft"  />
 </asp:Panel>
 <div class="NewLine"></div>
 <asp:HiddenField ID="hidRuleID" runat="server" />

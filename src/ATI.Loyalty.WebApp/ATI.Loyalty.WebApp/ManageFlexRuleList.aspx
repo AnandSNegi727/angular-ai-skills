@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManageFlexRuleList.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageRewardsRuleList" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManageRewardsRuleList.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageRewardsRuleList" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>

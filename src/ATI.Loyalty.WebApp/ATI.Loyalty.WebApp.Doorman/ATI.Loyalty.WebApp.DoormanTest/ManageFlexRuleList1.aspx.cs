@@ -11,7 +11,7 @@ using Infragistics.Web.UI.GridControls;
 
 namespace DoormanTest
 {
-    public partial class ManageFlexRuleList1 : System.Web.UI.Page
+    public partial class ManageRewardsRuleList1 : System.Web.UI.Page
     {
         GroupPermissionInfo objGroupPermission;
         SessionInfo objSessionInfo;
@@ -79,17 +79,17 @@ namespace DoormanTest
 
         }
 
-        protected void btnbtnFlexRuleEdit_Click(object sender, ImageClickEventArgs e)
+        protected void btnbtnRewardsRuleEdit_Click(object sender, ImageClickEventArgs e)
         {
             ImageButton btnEdit = sender as ImageButton;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
             Infragistics.Web.UI.GridControls.GridRecord gridRecord = (GridRecord)item.Row;
             Rule one = (Rule)gridRecord.DataItem;
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}", one.RuleID));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID={0}", one.RuleID));
 
         }
 
-        protected void btnbtnFlexRuleDelete_Click(object sender, ImageClickEventArgs e)
+        protected void btnbtnRewardsRuleDelete_Click(object sender, ImageClickEventArgs e)
         {
             ImageButton btnEdit = sender as ImageButton;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
@@ -100,9 +100,9 @@ namespace DoormanTest
             BindGrid((RuleStatus)Convert.ToInt64(hidStatus.Value));
         }
 
-        protected void btnAddFlexRule_Click(object sender, ImageClickEventArgs e)
+        protected void btnAddRewardsRule_Click(object sender, ImageClickEventArgs e)
         {
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID=0"));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID=0"));
         }
 
         protected void btnPendingApproval_Click(object sender, ImageClickEventArgs e)
@@ -142,16 +142,16 @@ namespace DoormanTest
 
         }
 
-        protected void btnFlexRuleEdit_Click(object sender, EventArgs e)
+        protected void btnRewardsRuleEdit_Click(object sender, EventArgs e)
         {
             Button btnEdit = sender as Button;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
             Infragistics.Web.UI.GridControls.GridRecord gridRecord = (GridRecord)item.Row;
             Rule one = (Rule)gridRecord.DataItem;
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}", one.RuleID));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID={0}", one.RuleID));
         }
 
-        protected void btnFlexRuleDelete_Click(object sender, EventArgs e)
+        protected void btnRewardsRuleDelete_Click(object sender, EventArgs e)
         {
             Button btnEdit = sender as Button;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;

@@ -10,7 +10,7 @@
 namespace DoormanTest {
     
     
-    public partial class ManageFlexRuleList1 {
+    public partial class ManageRewardsRuleList1 {
         
         /// <summary>
         /// btnActive control.
@@ -49,13 +49,13 @@ namespace DoormanTest {
         protected global::System.Web.UI.WebControls.ImageButton btnInactive;
         
         /// <summary>
-        /// btnAddFlexRule control.
+        /// btnAddRewardsRule control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnAddFlexRule;
+        protected global::System.Web.UI.WebControls.ImageButton btnAddRewardsRule;
         
         /// <summary>
         /// hidSourceID control.

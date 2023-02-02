@@ -32,7 +32,7 @@ namespace ATI.Loyalty.WebApp.Utils
         {
             HSSFWorkbook hssfworkbook = new HSSFWorkbook();
             ISheet sheet = hssfworkbook.CreateSheet("Sheet1");
-            string imageURL = "~/Images/Halo 2.png";
+            string imageURL = "~/Images/Loyalty 2.png";
             string path = HttpContext.Current.Server.MapPath(imageURL);
 
             byte[] bytes = System.IO.File.ReadAllBytes(path);
@@ -82,7 +82,7 @@ namespace ATI.Loyalty.WebApp.Utils
         /// <summary>
         /// The image
         /// </summary>
-        private const string IMAGE = "~/Images/Halo 2.png";
+        private const string IMAGE = "~/Images/Loyalty 2.png";
         #endregion
 
 

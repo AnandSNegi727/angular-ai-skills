@@ -99,7 +99,7 @@ namespace ATI.Loyalty.WebApp
                 BindLevel(null, lstLevel1);
                 if (Request.QueryString["ID"] == "")
                 {
-                    Response.Redirect("ManagerFlexRuleList.aspx");
+                    Response.Redirect("ManagerRewardsRuleList.aspx");
                     return;
                 }
                 else
@@ -579,7 +579,7 @@ namespace ATI.Loyalty.WebApp
                     if (rulesDAL.InsertRule(txtRuleName.Text, txtRuleDescription.Text, hidPre.Value, hidRule.Value, hidPost.Value, viewableFlag, editableFlag, activeFlag,
                             Convert.ToDateTime(txtRuleFrom.Text), Convert.ToDateTime(txtRuleTo.Text), chkCombinable.Checked, objSessionInfo.LoginName, chkBaseRule.Checked, null))
                     {
-                        Response.Redirect("ManageFlexRuleList.aspx");
+                        Response.Redirect("ManageRewardsRuleList.aspx");
                     }
                 }
                 if (EditMode == "Copy")
@@ -588,14 +588,14 @@ namespace ATI.Loyalty.WebApp
                             Convert.ToDateTime(txtRuleFrom.Text), Convert.ToDateTime(txtRuleTo.Text), chkCombinable.Checked, objSessionInfo.LoginName, chkBaseRule.Checked,
                             Convert.ToInt64(hidParentRuleID.Value)))
                     {
-                        Response.Redirect("ManageFlexRuleList.aspx?Mode=Copy");
+                        Response.Redirect("ManageRewardsRuleList.aspx?Mode=Copy");
                     }
                 }
                 else if (rulesDAL.UpdateRule(Convert.ToInt64(hidRuleID.Value), txtRuleName.Text, txtRuleDescription.Text, hidPre.Value, hidRule.Value, hidPost.Value,
                             viewableFlag, editableFlag, activeFlag, Convert.ToDateTime(txtRuleFrom.Text), Convert.ToDateTime(txtRuleTo.Text), chkCombinable.Checked,
                             objSessionInfo.LoginName, chkBaseRule.Checked))
                 {
-                    Response.Redirect("ManageFlexRuleList.aspx");
+                    Response.Redirect("ManageRewardsRuleList.aspx");
                 }
             }
         }
@@ -621,11 +621,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            Response.Redirect("ManageFlexRuleList.aspx");
+            Response.Redirect("ManageRewardsRuleList.aspx");
         }
 
         /// <summary>
-        /// Handles the Click event of the btnFlexRuleEdit control.
+        /// Handles the Click event of the btnRewardsRuleEdit control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
@@ -644,7 +644,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnYes_OnClick(object sender, EventArgs e)
         {
             Session["RuleReadOnly"] = false;
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}&Mode=Copy", hidRuleID.Value));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID={0}&Mode=Copy", hidRuleID.Value));
         }
 
         /// <summary>

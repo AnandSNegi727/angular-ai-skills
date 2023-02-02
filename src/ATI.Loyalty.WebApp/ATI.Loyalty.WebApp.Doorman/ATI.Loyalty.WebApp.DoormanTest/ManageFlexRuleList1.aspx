@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Puma.Master" AutoEventWireup="true" CodeBehind="ManageFlexRuleList1.aspx.cs" Inherits="DoormanTest.ManageFlexRuleList1" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Puma.Master" AutoEventWireup="true" CodeBehind="ManageRewardsRuleList1.aspx.cs" Inherits="DoormanTest.ManageRewardsRuleList1" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -23,9 +23,9 @@
             ImageUrl="~/Images/buttonInactive.png" onclick="btnInactive_Click" />
     <div class="NewLine"></div>
 <div class="SubHeader RevColor H26">
-    <span class="GoLeft">Manage Flex Rule</span>
-     <asp:ImageButton ID="btnAddFlexRule" runat="server" style="float:right; "
-                     ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px" onclick="btnAddFlexRule_Click" 
+    <span class="GoLeft">Manage Rewards Rule</span>
+     <asp:ImageButton ID="btnAddRewardsRule" runat="server" style="float:right; "
+                     ImageUrl="~/Images/AddEvent.png" Height="20px" Width="20px" onclick="btnAddRewardsRule_Click" 
         />
 </div>
     <asp:HiddenField ID="hidSourceID" runat="server" />
@@ -59,10 +59,10 @@
                         </ig:BoundCheckBoxField>
                         <ig:TemplateDataField Key="TemplateField_0" Width="60">
                             <ItemTemplate>
-                                <asp:Button ID="btnFlexRuleEdit" runat="server" Text="" Visible="<%# NotActive() %>"
-                                    onclick="btnFlexRuleEdit_Click" CssClass="btnGridEdit" />
-                                <asp:Button ID="btnFlexRuleDelete" runat="server" Text="" Visible="<%# NotInactive() %>" 
-                                    onclick="btnFlexRuleDelete_Click" CssClass="btnGridDelete" />
+                                <asp:Button ID="btnRewardsRuleEdit" runat="server" Text="" Visible="<%# NotActive() %>"
+                                    onclick="btnRewardsRuleEdit_Click" CssClass="btnGridEdit" />
+                                <asp:Button ID="btnRewardsRuleDelete" runat="server" Text="" Visible="<%# NotInactive() %>" 
+                                    onclick="btnRewardsRuleDelete_Click" CssClass="btnGridDelete" />
                             </ItemTemplate>
                             <Header Text="Command" />
                         </ig:TemplateDataField>

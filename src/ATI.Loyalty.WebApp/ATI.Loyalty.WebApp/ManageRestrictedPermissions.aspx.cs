@@ -309,13 +309,13 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 var index = 1;
-                var flexMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageFlexRuleList" && i.HasAccess == "Y").ToList();
-                if (flexMenulst.Count() > 1)
+                var rewardsMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageRewardsRuleList" && i.HasAccess == "Y").ToList();
+                if (rewardsMenulst.Count() > 1)
                 {
-                    foreach (var flex in flexMenulst)
+                    foreach (var rewards in rewardsMenulst)
                     {
-                        if (flexMenulst.Count() > index)
-                            lstMenuDetailsInfo.Remove(flex);
+                        if (rewardsMenulst.Count() > index)
+                            lstMenuDetailsInfo.Remove(rewards);
                         index = index + 1;
                     }
                 }

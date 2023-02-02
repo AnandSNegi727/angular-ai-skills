@@ -3202,7 +3202,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public bool ALLOWPLAYERACCOUNTTYPEUPDATE { get; set; }
 
-        //HALo Pay Plus
+        //Loyalty Pay Plus
         /// <summary>
         /// Gets or sets a value indicating whether [pp viewpayplustab].
         /// </summary>
@@ -3727,7 +3727,7 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool VOIDPRIVATEAWARDBATCHUPLOAD { get; set; }
 
         /// <summary>
-        /// Allow user to view trip summary in webapp.
+        /// Allow user to view trip summary in WebApp.
         /// </summary>
         public bool VIEWTRIPSUMMARY { get; set; }
         /// <summary>

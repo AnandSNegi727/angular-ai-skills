@@ -2592,7 +2592,7 @@ namespace ATI.Loyalty.WebApp.Business
                 }
                 catch (Exception ex)
                 {
-                    ErrorLoggerDAL.ErrorLog("GetPlayerTier", "HAPrint", ex.Message);
+                    ErrorLoggerDAL.ErrorLog("GetPlayerTier", "LoyaltyPrint", ex.ToString());
                 }
                 ds = GetTier(tierId);
 
@@ -2627,7 +2627,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetLowestTier", "HAPrint", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetLowestTier", "LoyaltyPrint", ex.ToString());
             }
             return ds;
         }

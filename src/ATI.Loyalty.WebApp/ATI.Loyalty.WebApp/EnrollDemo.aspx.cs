@@ -85,7 +85,7 @@ namespace ATI.Loyalty.WebApp
             DMServiceSoapClient client = new DMServiceSoapClient();
             DoSearchAndGetDocumentDataCriteria req = new DoSearchAndGetDocumentDataCriteria()
             {
-                UserID = "halo",
+                UserID = "Loyalty",
                 Password = AUTHENTICATION_KEY,
                 PSWEncryptionTag = -1,
                 SegmentNo = -1,
@@ -108,7 +108,7 @@ namespace ATI.Loyalty.WebApp
             DMServiceSoapClient client = new DMServiceSoapClient();
             DoSearchCriteria req = new DoSearchCriteria()
             {
-                UserID = "halo",
+                UserID = "Loyalty",
                 Password = AUTHENTICATION_KEY,
                 PSWEncryptionTag = -1,
                 SegmentNo = -1,
@@ -124,7 +124,7 @@ namespace ATI.Loyalty.WebApp
                 var last = res.DocumentList.Last();
                 GetConvertedDocumentDataCriteria req1 = new GetConvertedDocumentDataCriteria()
                 {
-                    UserID = "halo",
+                    UserID = "Loyalty",
                     Password = AUTHENTICATION_KEY,
                     PSWEncryptionTag = -1,
                     DocumentInfo = last,

@@ -36,7 +36,7 @@ namespace DoormanTest
                 BindLevel(null,lstLevel1);
                 if (Request.QueryString["ID"] == "")
                 {
-                    Response.Redirect("ManagerFlexRuleList.aspx");
+                    Response.Redirect("ManagerRewardsRuleList.aspx");
                     return;
                 }
                 else
@@ -137,22 +137,22 @@ namespace DoormanTest
         
         private void DisplayRule()
         {
-            btnPre.ImageUrl = "~/Images/Flex/buttonFlexPreAction.png";
-            btnRule.ImageUrl = "~/Images/Flex/ButtonFlexRule.png";
-            btnPost.ImageUrl = "~/Images/Flex/ButtonFlexPostAction.png";
+            btnPre.ImageUrl = "~/Images/Rewards/buttonRewardsPreAction.png";
+            btnRule.ImageUrl = "~/Images/Rewards/ButtonRewardsRule.png";
+            btnPost.ImageUrl = "~/Images/Rewards/ButtonRewardsPostAction.png";
             switch (hidCurrent.Value)
             {
                 case "Pre":
                     txtRule.Text = hidPre.Value;
-                    btnPre.ImageUrl = "~/Images/Flex/buttonFlexPreAction_ON.png";
+                    btnPre.ImageUrl = "~/Images/Rewards/buttonRewardsPreAction_ON.png";
                     break;
                 case "Rule":
                     txtRule.Text = hidRule.Value;
-                    btnRule.ImageUrl = "~/Images/Flex/ButtonFlexRule_ON.png";
+                    btnRule.ImageUrl = "~/Images/Rewards/ButtonRewardsRule_ON.png";
                     break;
                 case "Post":
                     txtRule.Text = hidPost.Value;
-                    btnPost.ImageUrl = "~/Images/Flex/ButtonFlexPostAction_ON.png";
+                    btnPost.ImageUrl = "~/Images/Rewards/ButtonRewardsPostAction_ON.png";
                     break;
             }
         }
@@ -330,14 +330,14 @@ namespace DoormanTest
                     if (rulesDAL.InsertRule(txtRuleName.Text, txtRuleDescription.Text, hidPre.Value, hidRule.Value, hidPost.Value, viewableFlag, editableFlag, activeFlag, 
                             Convert.ToDateTime(txtRuleFrom.Text), Convert.ToDateTime(txtRuleTo.Text), chkCombinable.Checked, objSessionInfo.LoginName, chkBaseRule.Checked))
                     {
-                        Response.Redirect("ManageFlexRuleList.aspx");
+                        Response.Redirect("ManageRewardsRuleList.aspx");
                     }
                 }
                 else if (rulesDAL.UpdateRule(Convert.ToInt64(hidRuleID.Value), txtRuleName.Text, txtRuleDescription.Text, hidPre.Value, hidRule.Value, hidPost.Value, 
                             viewableFlag, editableFlag, activeFlag, Convert.ToDateTime(txtRuleFrom.Text), Convert.ToDateTime(txtRuleTo.Text), chkCombinable.Checked, 
                             objSessionInfo.LoginName, chkBaseRule.Checked))
                 {
-                    Response.Redirect("ManageFlexRuleList.aspx");
+                    Response.Redirect("ManageRewardsRuleList.aspx");
                 }
             }
 
@@ -355,7 +355,7 @@ namespace DoormanTest
 
         protected void btnCancel_Click(object sender, ImageClickEventArgs e)
         {
-            Response.Redirect("ManageFlexRuleList.aspx");
+            Response.Redirect("ManageRewardsRuleList.aspx");
         }
     }
 }

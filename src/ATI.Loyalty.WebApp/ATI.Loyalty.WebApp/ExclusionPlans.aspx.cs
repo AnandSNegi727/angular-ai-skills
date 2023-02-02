@@ -1038,7 +1038,7 @@ namespace ATI.Loyalty.WebApp
             encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
             String connectionstring = ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ToString();
             List<PlayerExclusionData> objexclusion = new List<PlayerExclusionData>();
-            var objExclusion = string.Empty;//new Ha.Util.ExclusionControl.ExclusionHelper(connectionstring);
+            var objExclusion = string.Empty;//new ATI.Util.ExclusionControl.ExclusionHelper(connectionstring);
             result = string.Empty;//objExclusion.Encrypt(IDs);
             return result;
         }

@@ -55,7 +55,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (Request.QueryString["ID"] == "")
                 {
-                    Response.Redirect("ManagerFlexRuleList.aspx");
+                    Response.Redirect("ManagerRewardsRuleList.aspx");
                     return;
                 }
                 else

@@ -39,7 +39,7 @@ namespace ATI.Loyalty.WebApp
     public partial class DashBoardOffer : BasePage
     {
         /// <summary>
-        /// The laws engine total playermod
+        /// The PatronLogix engine total playermod
         /// </summary>
         private const string PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD = "LAWS_ENGINE_TOTAL_PLAYERMOD";
         /// <summary>

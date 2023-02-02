@@ -100,7 +100,7 @@ namespace DoormanTest
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
             Infragistics.Web.UI.GridControls.GridRecord gridRecord = (GridRecord)item.Row;
             Rule one = (Rule)gridRecord.DataItem;
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}", one.RuleID));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID={0}", one.RuleID));
 
         }
 
@@ -116,7 +116,7 @@ namespace DoormanTest
 
         protected void btnAddRewardsRule_Click(object sender, ImageClickEventArgs e)
         {
-            Response.Redirect(string.Format("ManageFlexRule.aspx?ID=0"));
+            Response.Redirect(string.Format("ManageRewardsRule.aspx?ID=0"));
         }
 
         #region Switching Tab

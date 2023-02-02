@@ -139,9 +139,9 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private const string PLAYER_CARD_PRINTING = "PlayerCardPrinting";
         /// <summary>
-        /// The flex active configuration
+        /// The Rewards active configuration
         /// </summary>
-        private const string FLEX_ACTIVE_CONFIG = "FLEXACTIVE";
+        private const string REWARDS_ACTIVE_CONFIG = "FLEXACTIVE";
         /// <summary>
         /// The property name
         /// </summary>
@@ -498,7 +498,7 @@ namespace ATI.Loyalty.WebApp
                     btnIssueCompInactive.Visible = false;
                     btnMerge1.Visible = false;
 
-                    ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(FLEX_ACTIVE_CONFIG);
+                    ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(REWARDS_ACTIVE_CONFIG);
                     if (ObjConfigInfo.FLEXACTIVE != YES || !objGroupPermission.VIEWPATRONACHIEVER)
                     {
                         ListItem one = ddlPlayerInfo.Items.FindByText(ACHIEVERS);
@@ -842,7 +842,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             lblGift.Text = ZERO;
                         }
-                        lblGiftCaption.Text = Global.DisplayName.DisplayNameGiftPoints + COLON; // "HALo Gift:";
+                        lblGiftCaption.Text = Global.DisplayName.DisplayNameGiftPoints + COLON; // "Loyalty Gift:";
                         pnlGift.Visible = true;
                     }
                     #endregion
@@ -1696,7 +1696,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('PayPlus');", true);
             }
             else
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "HALo Pay +", "parent.PumaMessage('User Don't Have Permission to View HALo Pay +','ALERT');", true);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Loyalty Pay +", "parent.PumaMessage('User Don't Have Permission to View Loyalty Pay +','ALERT');", true);
         }
 
         /// <summary>

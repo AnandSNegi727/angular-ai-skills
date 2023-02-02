@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardTierPointRatings_Popup.aspx.cs"
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardTierPointRatings_Popup.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.DashBoardTierPointRatings_Popup" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
@@ -11,7 +11,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
     <!--meta tags-->
     <meta name="keywords" content="" />
     <meta name="description" content="" />

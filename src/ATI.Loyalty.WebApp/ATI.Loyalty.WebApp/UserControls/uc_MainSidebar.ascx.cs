@@ -938,7 +938,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             var index = 1;
             var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup").ToList();
-            var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageFlexRuleList" && i.HasAccess == "Y").ToList();
+            var rewardRuleList = lstMenuDetailsInfo.Where(i => i.MenuName == "ManageRewardsRuleList" && i.HasAccess == "Y").ToList();
             if (archivalMenulst.Count() > 1)
             {
                 foreach (var archival in archivalMenulst)

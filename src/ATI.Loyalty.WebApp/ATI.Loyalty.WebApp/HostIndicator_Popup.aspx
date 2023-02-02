@@ -1,10 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="HostIndicator_Popup.aspx.cs"
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="HostIndicator_Popup.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.HostIndicator_Popup" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
     <link href="Themes/google-font.css" rel="stylesheet" />
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
     <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
