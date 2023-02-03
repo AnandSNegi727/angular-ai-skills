@@ -795,7 +795,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-value);
+                    startDate = currentPropertyDateTime.AddMonths(-value).AddDays(AppConstants.NumericOne - startDate.Day);
+                    tripEndDate = startDate.AddMonths(Convert.ToInt32(value)).AddDays(-AppConstants.NumericOne);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-value);

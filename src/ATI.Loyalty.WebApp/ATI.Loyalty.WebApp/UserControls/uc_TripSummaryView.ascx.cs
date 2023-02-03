@@ -382,7 +382,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
                     {
                         dateRange = dateRangeArry[0] + CommonShared.GlobalConstants.SPACE + dateRangeArry[2];
-                        dateRange = !dateRange.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase) 
+                        dateRange = !dateRange.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase)
                                         && dateRange.Substring(dateRange.Length - 1).Equals(EliminateString)
                             ? dateRange.Remove(dateRange.Length - 1)
                             : dateRange;
@@ -788,7 +788,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     GetPlayerTripSummary(tripStartDate, tripEndDate, isCustomSearch);
                     if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
-                    {            
+                    {
                         playerTripsDT = AddingFixedRows(playerTripsDT);
                         int currentTripCount = 0;
                         List<PlayerTripDetail> periodicalTripDetail = new List<PlayerTripDetail>();
@@ -799,7 +799,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             (DateTime fromDate, DateTime toDate) = GetDateRange(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1, tripStartDate, tripEndDate);
 
                             string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
-                            
+
                             List<PlayerTripDetail> distinctCurrentTrips = null;
                             List<PlayerTripDetail> distinctTrips = PlayerTripSummary?
                                 .DistinctBy(x => x.TripNumber)
@@ -855,12 +855,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                                     break;
                                 default:
                                     periodicalTripDetail = new List<PlayerTripDetail>();
-                                        periodicalTripDetail = PlayerTripSummary
-                                            .Where(x => (x.TripStartDTO.ToUniversalTime().Date >= fromDate.Date && x.TripStartDTO.ToUniversalTime().Date <= toDate.Date)
-                                            || (x.TripEndDTO.ToUniversalTime().Date >= fromDate.Date && x.TripEndDTO.ToUniversalTime().Date <= toDate.Date))
-                                            .OrderByDescending(x => x.TripNumber)
-                                            .ToList();
-                                        distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).ToList();
+                                    periodicalTripDetail = PlayerTripSummary
+                                        .Where(x => (x.TripStartDTO.ToUniversalTime().Date >= fromDate.Date && x.TripStartDTO.ToUniversalTime().Date <= toDate.Date)
+                                        || (x.TripEndDTO.ToUniversalTime().Date >= fromDate.Date && x.TripEndDTO.ToUniversalTime().Date <= toDate.Date))
+                                        .OrderByDescending(x => x.TripNumber)
+                                        .ToList();
+                                    distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).ToList();
                                     break;
                             }
 
@@ -1015,7 +1015,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue)); 
+                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue)).AddDays(AppConstants.NumericOne - startDate.Day);
+                    tripEndDate = startDate.AddMonths(Convert.ToInt32(dynamicValue)).AddDays(-AppConstants.NumericOne);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-Convert.ToInt32(dynamicValue));
