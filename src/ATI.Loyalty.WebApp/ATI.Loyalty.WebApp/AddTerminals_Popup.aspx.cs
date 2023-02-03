@@ -222,11 +222,11 @@ namespace ATI.Loyalty.WebApp
             {
                 if (ds != null && ds.Tables[0].Rows.Count > 0)
                 {
-                    txtLoyaltyID.Text = ds.Tables[0].Rows[0]["LoyaltyID"].ToString();
+                    txtLoyaltyID.Text = ds.Tables[0].Rows[0]["HALoID"].ToString();
                     txtPOSTerminalID.Text = ds.Tables[0].Rows[0]["POSTerminalID"].ToString();
                     ddlPropertyName.SelectedValue = ds.Tables[0].Rows[0]["PropertyID"].ToString();
                     chkIsActive.Checked = Convert.ToBoolean(ds.Tables[0].Rows[0]["Active"].ToString());
-                    hdnLoyalty.Value = ds.Tables[0].Rows[0]["LoyaltyID"].ToString();
+                    hdnLoyalty.Value = ds.Tables[0].Rows[0]["HALoID"].ToString();
                     hdnPOSTerminalId.Value = ds.Tables[0].Rows[0]["POSTerminalID"].ToString();
                 }
             }
