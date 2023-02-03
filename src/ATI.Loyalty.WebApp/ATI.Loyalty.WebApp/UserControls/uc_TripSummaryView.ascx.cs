@@ -894,7 +894,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                         }
                     }
-                    if (playerTripsDT.Rows.Count <= Fixed_Rows_Count)
+                    if(playerTripsDT.Rows.Count <= Fixed_Rows_Count)
                     {
                         // If there is only fixed rows
                         // we will show the error message
