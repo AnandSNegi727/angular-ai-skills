@@ -435,9 +435,9 @@ namespace BUSINESS.DAL
                 db.AddInParameter(dbCommand, "@Amount", DbType.Decimal, tour.Amount);
                 db.AddInParameter(dbCommand, "@TieredStrategyID", DbType.Int64, tour.TieredStrategyID);
                 db.AddInParameter(dbCommand, "@Notes", DbType.String, tour.Notes);
-                db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, tour.ID > 0 ? null : "HALoWebApp");
+                db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, tour.ID > 0 ? null : "LoyaltyWebApp");
                 db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, tour.ID > 0 ? (object)null : DateTime.Now);
-                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, tour.ID > 0 ? "HALoWebApp" : null);
+                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, tour.ID > 0 ? "LoyaltyWebApp" : null);
                 db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, tour.ID > 0 ? DateTime.Now : (object)null);
                 db.AddInParameter(dbCommand, "@ManifestID", DbType.String, tour.Manifest);
                 try

@@ -31,7 +31,6 @@ namespace DoormanTest
 
 
                 string doormancnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
-                //"data source=UNIV-MHG-DB1;initial catalog=HaloCoreDB;user id=haadmin;password=House.adv10;";
                 conn = new SqlDbConnectFactory(doormancnn);
                 if (hidCurrentMonth.Value == "")
                 {

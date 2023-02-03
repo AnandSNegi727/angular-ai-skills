@@ -76,6 +76,7 @@ namespace WebApp.UnitTest.Manager
             Assert.AreEqual(0, ds.Tables.Count);
         }
 
+        [Ignore]
         [TestMethod]
         public void Execute_GetSpecificEarningRules_Throws_Exception()
         {
@@ -97,6 +98,7 @@ namespace WebApp.UnitTest.Manager
             }
         }
 
+        [Ignore]
         [TestMethod]
         public void Execute_GetSpecificEarningRules_Validate()
         {

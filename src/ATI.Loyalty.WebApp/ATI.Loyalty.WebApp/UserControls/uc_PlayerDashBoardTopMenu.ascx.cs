@@ -395,10 +395,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     Redirect("PlayerDashBoard.aspx");
                     break;
 
-                case "2":
-                    //ifrContent.Attributes.Add("src", "DashBoardComps.aspx");
-                    break;
-
                 case "3":
                     Redirect("DashBoardTrips.aspx");
                     break;
@@ -466,10 +462,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case "21":
                     Redirect("DashboardViewDiscountDetails.aspx");
                     break;
-
-                case "22":
-                    //ifrContent.Attributes.Add("src", "DashboardHaloPayPlus.aspx");
-                    break;
+                
 
                 case "23":
                     //ifrContent.Attributes.Add("src", "DashboardPointTransaction.aspx");

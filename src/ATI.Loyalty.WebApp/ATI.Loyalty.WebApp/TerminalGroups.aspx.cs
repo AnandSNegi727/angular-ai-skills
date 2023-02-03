@@ -479,7 +479,7 @@ namespace ATI.Loyalty.WebApp
             List<Terminal> list2 = new List<Terminal>();
             foreach (Terminal one in _locationList)
             {
-                list2.Add(new Terminal() { TerminalID = one.TerminalID, HALoID = one.HALoID, PropertyID = one.PropertyID }); //
+                list2.Add(new Terminal() { TerminalID = one.TerminalID, LoyaltyID = one.LoyaltyID, PropertyID = one.PropertyID }); //
             }
             list2.AddRange(_addedLocationList);
             foreach (Terminal one in _removedLocationList)
@@ -505,7 +505,7 @@ namespace ATI.Loyalty.WebApp
             List<Terminal> list2 = new List<Terminal>();
             foreach (Terminal one in _locationList)
             {
-                list2.Add(new Terminal() { TerminalID = one.TerminalID, HALoID = one.HALoID, PropertyID = one.PropertyID }); //
+                list2.Add(new Terminal() { TerminalID = one.TerminalID, LoyaltyID = one.LoyaltyID, PropertyID = one.PropertyID }); //
             }
             list2.AddRange(_addedLocationList);
             foreach (Terminal one in _removedLocationList)
@@ -522,7 +522,7 @@ namespace ATI.Loyalty.WebApp
 
             if (!String.IsNullOrEmpty(txtNotIncludedSearch.Text))
             {
-                list1.RemoveAll(x => !x.HALoID.Contains(txtNotIncludedSearch.Text));
+                list1.RemoveAll(x => !x.LoyaltyID.Contains(txtNotIncludedSearch.Text));
 
             }
 
@@ -536,7 +536,7 @@ namespace ATI.Loyalty.WebApp
             List<Terminal> list2 = new List<Terminal>();
             foreach (Terminal one in _locationList)
             {
-                list2.Add(new Terminal() { TerminalID = one.TerminalID, HALoID = one.HALoID, PropertyID = one.PropertyID }); //
+                list2.Add(new Terminal() { TerminalID = one.TerminalID, LoyaltyID = one.LoyaltyID, PropertyID = one.PropertyID }); //
             }
             list2.AddRange(_addedLocationList);
             foreach (Terminal one in _removedLocationList)
@@ -553,7 +553,7 @@ namespace ATI.Loyalty.WebApp
 
             if (!String.IsNullOrEmpty(txtIncludeRoleSearch.Text))
             {
-                list2.RemoveAll(x => !x.HALoID.Contains(txtIncludeRoleSearch.Text));
+                list2.RemoveAll(x => !x.LoyaltyID.Contains(txtIncludeRoleSearch.Text));
             }
 
             lstLocation2.DataSource = list2;

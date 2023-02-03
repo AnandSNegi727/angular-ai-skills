@@ -836,7 +836,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             ChoiceCreditDAL dal = new ChoiceCreditDAL();
                             decimal cc = dal.GetPlayerGiftPoints(str_UniversalPlayerID, Convert.ToInt64(Session[DEFAULT_PROP]));
-                            lblGift.Text = NumberFormatterUtil.FormatString(cc, 6, connString); // HALoGift BucketTypeID is 6
+                            lblGift.Text = NumberFormatterUtil.FormatString(cc, 6, connString); // LoyaltyGift BucketTypeID is 6
                         }
                         else
                         {

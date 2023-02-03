@@ -50,7 +50,7 @@ namespace BUSINESS.DAL
                         var data = new Terminal
                         {
                             TerminalID = DataParser.GetSafeLong(reader, "TerminalID", 0),
-                            HALoID = DataParser.GetSafeString(reader, "HALoID", string.Empty),
+                            LoyaltyID = DataParser.GetSafeString(reader, "HALoID", string.Empty),
                             POSTerminalID = DataParser.GetSafeString(reader, "POSTerminalID", string.Empty),
                             PropertyID = DataParser.GetSafeLong(reader, "PropertyID", 0),
                             Active = DataParser.GetSafeBool(reader, "Active", false),
@@ -96,7 +96,7 @@ namespace BUSINESS.DAL
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Terminal_Insert");
 
-            db.AddInParameter(dbCommand, "@HALoID", DbType.String, terminal.HALoID);
+            db.AddInParameter(dbCommand, "@LoyaltyID", DbType.String, terminal.LoyaltyID);
             db.AddInParameter(dbCommand, "@POSTerminalID", DbType.String, terminal.POSTerminalID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, terminal.PropertyID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, terminal.Active);
@@ -124,7 +124,7 @@ namespace BUSINESS.DAL
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Terminal_Update");
             db.AddInParameter(dbCommand, "@TerminalID", DbType.String, terminal.TerminalID);
-            db.AddInParameter(dbCommand, "@HALoID", DbType.String, terminal.HALoID);
+            db.AddInParameter(dbCommand, "@LoyaltyID", DbType.String, terminal.LoyaltyID);
             db.AddInParameter(dbCommand, "@POSTerminalID", DbType.String, terminal.POSTerminalID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, terminal.PropertyID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, terminal.Active);
@@ -167,7 +167,7 @@ namespace BUSINESS.DAL
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Terminal_Delete");
 
-            db.AddInParameter(dbCommand, "@HALoID", DbType.String, terminal.HALoID);
+            db.AddInParameter(dbCommand, "@LoyaltyID", DbType.String, terminal.LoyaltyID);
             db.AddInParameter(dbCommand, "@POSTerminalID", DbType.String, terminal.POSTerminalID);
             try
             {
@@ -287,7 +287,7 @@ namespace BUSINESS.DAL
                         terminal = new Terminal();
                         terminal.TerminalGroupID = DataParser.GetSafeLong(reader, "TerminalGroupID", 0);
                         terminal.TerminalID = reader.GetInt64(reader.GetOrdinal("TerminalID"));
-                        terminal.HALoID = reader.GetString(reader.GetOrdinal("HALoID"));
+                        terminal.LoyaltyID = reader.GetString(reader.GetOrdinal("LoyaltyID"));
                         lstTerminal.Add(terminal);
                     }
                     reader.Close();

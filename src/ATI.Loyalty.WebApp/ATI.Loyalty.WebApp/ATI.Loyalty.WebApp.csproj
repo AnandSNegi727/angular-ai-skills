@@ -913,7 +913,6 @@
     <Content Include="RemoveConfiguredExclusion.aspx" />
     <Content Include="Reports.aspx" />
     <Content Include="ReportsConfiguration.aspx" />
-    <Content Include="ReportViewerShoppingList.aspx" />
     <Content Include="CSS\app.css" />
     <Content Include="CSS\bootstrap-datepicker.css" />
     <Content Include="CSS\font-awesome.min.css" />
@@ -2899,7 +2898,6 @@
     <Content Include="JS\jquery.limitkeypress.min.js" />
     <Content Include="ManageCountDown.aspx" />
     <Content Include="CSS\demoButtons.css" />
-    <Content Include="EnrollDemo.aspx" />
     <Content Include="HotelReservationHistory.aspx" />
     <Content Include="Images\blank.png" />
     <Content Include="Images\Buttons\buttonBack.png" />
@@ -4820,13 +4818,6 @@
     <Compile Include="ReportsConfiguration.aspx.designer.cs">
       <DependentUpon>ReportsConfiguration.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ReportViewerShoppingList.aspx.cs">
-      <DependentUpon>ReportViewerShoppingList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ReportViewerShoppingList.aspx.designer.cs">
-      <DependentUpon>ReportViewerShoppingList.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ManageAuthorizedNetworks.aspx.cs">
       <DependentUpon>ManageAuthorizedNetworks.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5112,13 +5103,6 @@
     </Compile>
     <Compile Include="ManageCountDown.aspx.designer.cs">
       <DependentUpon>ManageCountDown.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="EnrollDemo.aspx.cs">
-      <DependentUpon>EnrollDemo.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EnrollDemo.aspx.designer.cs">
-      <DependentUpon>EnrollDemo.aspx</DependentUpon>
     </Compile>
     <Compile Include="HotelReservationHistory.aspx.cs">
       <DependentUpon>HotelReservationHistory.aspx</DependentUpon>
