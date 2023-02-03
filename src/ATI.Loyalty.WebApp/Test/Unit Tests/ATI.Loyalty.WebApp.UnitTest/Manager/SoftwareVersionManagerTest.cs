@@ -41,7 +41,7 @@ namespace WebApp.UnitTest.Manager
             softwareVersionManager = new SoftwareVersionManager();
         }
         #endregion
-        [Ignore]
+        
         [TestMethod]
         public void Test_GetSoftwareVersions_DataIsProcessed()
         {
