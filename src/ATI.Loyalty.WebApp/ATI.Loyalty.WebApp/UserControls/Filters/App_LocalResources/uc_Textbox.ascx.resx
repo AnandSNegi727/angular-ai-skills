@@ -187,7 +187,7 @@
     <value>Enter Valid Numbers.</value>
   </data>
   <data name="RegExAlphaNumeric" xml:space="preserve">
-    <value>^(?:[^,]{1,12},)*[^,]{1,12}$</value>
+    <value>^(?:[^,]{1,50},)*[^,]{1,50}$</value>
   </data>
   <data name="RegExNumbers" xml:space="preserve">
     <value>^(?:[0-9,]{1,16},)*[0-9]{1,16}$</value>
