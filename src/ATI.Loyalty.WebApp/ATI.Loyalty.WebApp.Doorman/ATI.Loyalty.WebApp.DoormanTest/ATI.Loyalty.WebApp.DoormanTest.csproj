@@ -2793,7 +2793,6 @@
     <Content Include="ManageAchieverList.aspx" />
     <Content Include="ManageRewardsRule.aspx" />
     <Content Include="ManageRewardsRuleList.aspx" />
-    <Content Include="ManageRewardsRuleList1.aspx" />
     <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ManagePrize.aspx" />
     <Content Include="ProgressTest.aspx" />
@@ -3064,13 +3063,6 @@
     </Compile>
     <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
       <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageRewardsRuleList1.aspx.cs">
-      <DependentUpon>ManageRewardsRuleList1.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageRewardsRuleList1.aspx.designer.cs">
-      <DependentUpon>ManageRewardsRuleList1.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManagePrize.aspx.cs">
       <DependentUpon>ManagePrize.aspx</DependentUpon>
