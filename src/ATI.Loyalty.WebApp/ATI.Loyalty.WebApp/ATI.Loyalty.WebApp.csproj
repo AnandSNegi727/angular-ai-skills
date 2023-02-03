@@ -956,7 +956,6 @@
       <SubType>Designer</SubType>
     </Content>
     <None Include="packages.config" />
-    <None Include="Properties\PublishProfiles\DebugLocalDevMachine.pubxml" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
     <Content Include="SampleDownloads\Limits\Sample_CompLimits.xlsx" />
