@@ -24,6 +24,7 @@ using System.Windows.Threading;
 using CardTrack = GiftPointsRedemptionClient.Common.CardTrack;
 using CardReaderHelper = ATI.Loyalty.Common.Business.Utilities.CardReaderHelper;
 using GlobalConstants = ATI.Loyalty.Common.Shared.GlobalConstants;
+using System.Threading;
 namespace GiftPointsRedemptionClient.Controls
 {
     /// <summary>
@@ -64,7 +65,10 @@ namespace GiftPointsRedemptionClient.Controls
         /// </summary>
         private int _errFlashTimerCounter;
 
-        private bool CardButtonSwipeEnabled = false;
+        /// <summary>
+        /// 
+        /// </summary>
+        private CancellationTokenSource _cardSwipeEnabled;
 
         #endregion
 
@@ -126,11 +130,9 @@ namespace GiftPointsRedemptionClient.Controls
             _errFlashTimer.Tick += errFlashTimer_Tick;
             _errFlashTimer.Interval = new TimeSpan(0, 0, 0, 0, 500);
 
-            #region M500 Scanner Card Reader
+            #region Scanner Card Reader            
 
-            CardButtonSwipeEnabled = btnEnterManually.Content.ToString().Equals(ENTER_MANUAL_TEXT, StringComparison.InvariantCultureIgnoreCase);
-
-            ReadDataFromM500Scanner();
+            HandleCardSwipeForScanner();
 
             #endregion
         }
@@ -177,7 +179,7 @@ namespace GiftPointsRedemptionClient.Controls
         {
             DisableErrFlashTimer();
             string invalidCardmsg= GlobalConstants.Invalid_CardSwipe_Error_Msg.ToUpper();
-            CardButtonSwipeEnabled = false;
+            _cardSwipeEnabled.Cancel();
             if (CardSwipeConfig.TrackNumber == 1)
             {
                 if (e.CardTrack == ATI.Loyalty.Common.CardReader.CardTrack.TrackOne)
@@ -320,7 +322,7 @@ namespace GiftPointsRedemptionClient.Controls
                                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
                                 App.objBucketBalances = BindBucketViewBalances(objPlayerInfo.PlayerId);
                                 App.objBucketViews = BindEBBuckets();
-                                CardButtonSwipeEnabled = false;
+                                _cardSwipeEnabled.Cancel();
                                 ControlUtility.Redirect(ControlConstants.UcScanItem);
                             }
                             else
@@ -417,7 +419,7 @@ namespace GiftPointsRedemptionClient.Controls
                 }
                 App.ObjAwardPurchasesDetail.ErrorMessage = MessageConstants.MsgEnterPlayerId;
                 btnEnterManually.Content = "Swipe Card";
-                CardButtonSwipeEnabled = false;
+                _cardSwipeEnabled.Cancel();
             }
             else
             {
@@ -432,8 +434,7 @@ namespace GiftPointsRedemptionClient.Controls
                 txtHiddnPlayerId.Focus();
                 App.ObjAwardPurchasesDetail.ErrorMessage = string.Empty;
                 btnEnterManually.Content = ENTER_MANUAL_TEXT;
-                CardButtonSwipeEnabled = true;
-                ReadDataFromM500Scanner();
+                HandleCardSwipeForScanner();
             }
         }
 
@@ -505,9 +506,11 @@ namespace GiftPointsRedemptionClient.Controls
             return aPIHelper.ValidateBucketViewsWithActiveBucketsOnly();
         }
 
-        private void ReadDataFromM500Scanner()
+        private void HandleCardSwipeForScanner()
         {
-            Task.Factory.StartNew(() => StartReadingFromCardService());
+            _cardSwipeEnabled = new CancellationTokenSource();
+            CancellationToken cancelToken = _cardSwipeEnabled.Token;
+            Task.Factory.StartNew(() => StartReadingFromCardService(), cancelToken);
         }
 
         private void StartReadingFromCardService()
@@ -517,8 +520,7 @@ namespace GiftPointsRedemptionClient.Controls
             {
                 //Removing existing value from config of card reader service
                 _cardServiceClient.RemoveCardSwipe();
-
-                while (CardButtonSwipeEnabled)
+                while (!_cardSwipeEnabled.IsCancellationRequested)
                 {
                     try
                     {
@@ -549,7 +551,7 @@ namespace GiftPointsRedemptionClient.Controls
             }
             finally
             {
-                CardButtonSwipeEnabled = false;
+                _cardSwipeEnabled.Cancel();
                 ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("Reading data from card reader service end.");
             }
 

@@ -28,10 +28,10 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool PerGuestLimitExhausted { get; set; }
         public bool NegativeLimitExhausted { get; set; }
 
-
         public BucketInfo BucketInfo { get; set; }
 
         public bool IsDeleteRequest { get; set; }
+        public bool IsChargelessComp { get; set; }
 
     }
 }

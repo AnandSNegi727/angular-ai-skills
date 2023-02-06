@@ -939,20 +939,24 @@ namespace ATI.Loyalty.WebApp
 
         private void UpdateUserPermissioninBulk(AccessControlManager objAccessControlManager, string activePermissions)
         {
-            string[] arrFunctionIds = activePermissions.Split(',');
-
             DataTable dtPermissions = new DataTable();
             dtPermissions.Columns.Add("ADGroupId", typeof(long));
             dtPermissions.Columns.Add("FunctionId", typeof(long));
             dtPermissions.Columns.Add("GlobalFlag", typeof(bool));
 
-            if (arrFunctionIds.Length > 0)
+            long userGroupId = Convert.ToInt64(ddlUsergrp.SelectedValue.ToString());
+
+            if (!string.IsNullOrEmpty(activePermissions))
             {
-                long userGroupId = Convert.ToInt64(ddlUsergrp.SelectedValue.ToString());
+                string[] arrFunctionIds = activePermissions.Split(',');
                 foreach (var id in arrFunctionIds)
                 {
                     dtPermissions.Rows.Add(userGroupId, id, true);
                 }
+            }
+            else
+            {
+                dtPermissions.Rows.Add(userGroupId, 0, false);
             }
             objAccessControlManager.createFunctionGroup(dtPermissions, UserName);
         }

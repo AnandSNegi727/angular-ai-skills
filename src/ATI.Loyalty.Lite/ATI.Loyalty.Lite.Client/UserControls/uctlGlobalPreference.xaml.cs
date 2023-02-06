@@ -113,74 +113,83 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             else if (Convert.ToBoolean(chkEmail.IsChecked))
             {
-                var objPlayerEmail = new PlayerEmail
+                var emailsList = clientManager.GetAllEmail(ClientManager.AccountDetails.UniversalId);
+
+                var objPlayerEmail = emailsList.FirstOrDefault(x => x.ID == ClientManager.EnrollmentemailId);
+                if(objPlayerEmail != null)
                 {
-                    ID = ClientManager.EnrollmentemailId,
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    Preferred = true,
-                    UpdatedBy = ClientManager.LogedInUser,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
+                    objPlayerEmail.Primary = true;
+                    objPlayerEmail.GlobalPrefrence = true;
+                    objPlayerEmail.Preferred = true;
+                    objPlayerEmail.UpdatedBy = ClientManager.LogedInUser;
+                    objPlayerEmail.UpdatedDate = DateTime.Now;
+                    objPlayerEmail.Active = true;
                     //OptIn = true,
-                    PlayerId = playerId,
-                    PropertyID = ClientManager.PropertyID,
-                    Source = ClientManager.Source,
-                    UserID = ClientManager.LogedInUser,
-                    TransactionDate = DateTime.Now,
-                    AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null
-            };
-                result = Convert.ToBoolean(clientManager.UpdateEmail(objPlayerEmail));
+                    objPlayerEmail.PlayerId = playerId;
+                    objPlayerEmail.PropertyID = ClientManager.PropertyID;
+                    objPlayerEmail.Source = ClientManager.Source;
+                    objPlayerEmail.UserID = ClientManager.LogedInUser;
+                    objPlayerEmail.TransactionDate = DateTime.Now;
+                    objPlayerEmail.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
+
+                    result = Convert.ToBoolean(clientManager.UpdateEmail(objPlayerEmail));
+                }
             }
             else if (Convert.ToBoolean(chkTelephone.IsChecked))
             {
-                var objPlayerPhone = new PlayerPhone
+                var telephonesList = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
+                var objPlayerPhone = telephonesList.FirstOrDefault(x => x.ID == ClientManager.EnrollmenttelephoneId);
+                if (objPlayerPhone != null)
                 {
-                    ID = ClientManager.EnrollmenttelephoneId,
-                    Primary = true,
-                    GlobalPrefrence = true,
-                    Preferred = true,
-                    UpdatedBy = ClientManager.LogedInUser,
-                    UpdatedDate = DateTime.Now,
-                    Active = true,
-                   // OptIn = true,
-                    PlayerId = playerId,
-                    PropertyId = ClientManager.PropertyID,
-                    Source = ClientManager.Source,
-                    UserID = ClientManager.LogedInUser,
-                    TransactionDate = DateTime.Now,
-                    AuthorizerId = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null
-            };
-                result = Convert.ToBoolean(clientManager.UpdatePhone(objPlayerPhone));
+                    objPlayerPhone.Primary = true;
+                    objPlayerPhone.GlobalPrefrence = true;
+                    objPlayerPhone.Preferred = true;
+                    objPlayerPhone.UpdatedBy = ClientManager.LogedInUser;
+                    objPlayerPhone.UpdatedDate = DateTime.Now;
+                    objPlayerPhone.Active = true;
+                    // OptIn = true,
+                    objPlayerPhone.PlayerId = playerId;
+                    objPlayerPhone.PropertyId = ClientManager.PropertyID;
+                    objPlayerPhone.Source = ClientManager.Source;
+                    objPlayerPhone.UserID = ClientManager.LogedInUser;
+                    objPlayerPhone.TransactionDate = DateTime.Now;
+                    objPlayerPhone.AuthorizerId = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
+                    
+                    result = Convert.ToBoolean(clientManager.UpdatePhone(objPlayerPhone));
+                }
+                
             }
             else if (Convert.ToBoolean(chkSocial.IsChecked))
             {
-                var objContactSocial = new ContactSocial
+                var socialsList = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+                var objContactSocial = socialsList.FirstOrDefault(x=> x.PlayerSocialID == ClientManager.EnrollmentsocialId);
+                if (objContactSocial != null)
                 {
-                    PlayerSocialID = ClientManager.EnrollmentsocialId,
-                    Preferred = true,
-                    GlobalPreferences = true,
-                    UpdatedBy = ClientManager.LogedInUser,
-                    UpdatedDate = DateTime.Now,
-                    Status = true,
-                   // OptIn = true,
-                    PlayerID = playerId
-                };
-                result = Convert.ToBoolean(clientManager.UpdateSocial(objContactSocial));
+                    objContactSocial.Preferred = true;
+                    objContactSocial.GlobalPreferences = true;
+                    objContactSocial.UpdatedBy = ClientManager.LogedInUser;
+                    objContactSocial.UpdatedDate = DateTime.Now;
+                    objContactSocial.Status = true;
+                    // OptIn = true,
+                    objContactSocial.PlayerID = playerId;
+
+                    result = Convert.ToBoolean(clientManager.UpdateSocial(objContactSocial));
+                }
             }
             else if (Convert.ToBoolean(chkSMS.IsChecked))
             {
-                var objContactSms = new ContactSMS
+                var smsList = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId);
+                var objContactSms = smsList.FirstOrDefault(x => x.PlayerSMSID == ClientManager.EnrollmentsmsId);
+                if (objContactSms != null)
                 {
-                    PlayerSMSID = ClientManager.EnrollmentsmsId,
-                    Preferred = true,
-                    GlobalPreferences = true,
-                    UpdatedBy = ClientManager.LogedInUser,
-                    UpdatedDate = DateTime.Now,
-                    Status = true,
+                    objContactSms.Preferred = true;
+                    objContactSms.GlobalPreferences = true;
+                    objContactSms.UpdatedBy = ClientManager.LogedInUser;
+                    objContactSms.UpdatedDate = DateTime.Now;
+                    objContactSms.Status = true;
                     //OptIn = true,
-                    PlayerID = playerId
-                };
+                    objContactSms.PlayerID = playerId;
+                }
                 result = Convert.ToBoolean(clientManager.UpdateSms(objContactSms));
             }
             return result;

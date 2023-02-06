@@ -40,5 +40,6 @@ namespace ATI.Loyalty.WebApp.Entity
         /// property defines wheather an award is private or not
         /// </summary>
         public bool IsPrivate { get; set; }
+        public bool IsKiosk { get; set; }
     }
 }

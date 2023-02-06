@@ -65,7 +65,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             if(DataSource != null && DataSource.GetType() == typeof(DataTable))
             {
                 DataTable dtGrid = (DataTable)DataSource;
-                if (!dtGrid.Columns.Contains("Active"))
+                if (!dtGrid.Columns.Contains("Active") && CheckBoxVisible)
                 {
                     dtGrid.Columns.AddRange(new DataColumn[] {
                                         new DataColumn("Active", typeof(bool))

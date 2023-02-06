@@ -147,6 +147,9 @@
   <data name="GRD_COMP" xml:space="preserve">
     <value>Comp</value>
   </data>
+  <data name="GRD_COMP_VALUE" xml:space="preserve">
+    <value>Comp Value</value>
+  </data>
   <data name="GRD_ISSUED_AMOUNT" xml:space="preserve">
     <value>Issued Amount</value>
   </data>
@@ -281,6 +284,9 @@
   </data>
   <data name="NoneSelectedStatus" xml:space="preserve">
     <value>----Select Status----</value>
+  </data>
+  <data name="NotApplicableText" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="NO_TRANS_AVAILABLE" xml:space="preserve">
     <value>No Transactions Available</value>

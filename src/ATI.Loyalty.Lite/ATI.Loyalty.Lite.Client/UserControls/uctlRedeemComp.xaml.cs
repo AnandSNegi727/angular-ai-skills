@@ -2,11 +2,14 @@ using System;
 using System.ComponentModel;
 using System.Data;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 
@@ -86,7 +89,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (result.Item1)
                 {
                     RedeemPanel.Visibility = Visibility.Hidden;
-                    OverrideConfirmTextLabel.Text = string.Format("Comp {0} has been redeemed for {1} for Player Id {2}", compItem, RedeemValueTextBox.Text, ClientManager.objPlayerSearch.UniversalPlayerId);
+                    OverrideConfirmTextLabel.Text = string.Format("Comp {0} has been redeemed for {1} for Player Id {2}", compItem, string.IsNullOrWhiteSpace(RedeemActualValueTextBox.Text)?RedeemValueTextBox.Text:RedeemActualValueTextBox.Text, ClientManager.objPlayerSearch.UniversalPlayerId);
                     OverrideConfirmPanel.Visibility = Visibility.Visible;
                 }
                 else
@@ -156,6 +159,37 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             OfferValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompAmount;  //"$" + Decimal.Round(compValue, 2).ToString();
             RedeemValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompAmount;  // "$" + Decimal.Round(compValue, 2).ToString();
 
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName == ClientManager.CurrentSelectedCompTransaction.Bucket).FirstOrDefault();
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric
+                && ClientManager.CurrentSelectedCompTransaction.FormattedCompValue != "N/A")
+            {
+                RedeemActualValueTextBox.Visibility = Visibility.Visible;
+                OfferValueActualTextBox.Visibility = Visibility.Visible;
+                RedeemActualValueTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompValue;
+                OfferValueActualTextBox.Text = ClientManager.CurrentSelectedCompTransaction.FormattedCompValue;
+
+                OfferValueActualTextBox.Width = 90;
+                OfferValueActualTextBox.Margin = new Thickness(-10, 0, 0, 0);
+                OfferValueTextBox.Width = 120;
+                OfferValueTextBox.Margin = new Thickness(200, 0, 0, 0);
+
+                RedeemActualValueTextBox.Width = 90;
+                RedeemActualValueTextBox.Margin = new Thickness(-10, 10, 0, 0);
+                RedeemValueTextBox.Width = 120;
+                RedeemValueTextBox.Margin = new Thickness(200, 10, 0, 0);
+
+            }
+            else
+            {
+                RedeemActualValueTextBox.Visibility = Visibility.Collapsed;
+                OfferValueActualTextBox.Visibility = Visibility.Collapsed;
+                OfferValueTextBox.Width = 100;
+                OfferValueTextBox.Margin = new Thickness(20, 0, 0, 0);
+                RedeemValueTextBox.Width = 100;
+                RedeemValueTextBox.Margin = new Thickness(20, 10, 0, 0);
+            }
+
+
             ClientManager.logEvent(LogLevel.INFO, "uctlRedeemComp.xaml loaded.");
         }
 
@@ -170,7 +204,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void RedeemValueTextBox_PreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
         {
-            string curSymbol = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol??"";
+            string curSymbol = ClientManager.CurrentSelectedCompTransaction.CurrencySymbol ?? "";
             string pattern = $"{@"^(["}{curSymbol}{@"]?[\d]*[.]?[\d]{0,"}{App.DecimalScalingLength}{@"})$"}";
             var matches = Regex.Matches((sender as TextBox).Text.Insert((sender as TextBox).SelectionStart, e.Text), pattern);
             e.Handled = !(matches != null && matches.Count == 1 && matches[0].Length > 0);
@@ -185,8 +219,54 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 RedeemValueTextBox.Text = curSymbol + RedeemValueTextBox.Text;
             }
+
+            var compTransaction = ClientManager.CurrentSelectedCompTransaction;
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric
+                 && ClientManager.CurrentSelectedCompTransaction.FormattedCompValue != "N/A")
+            {
+                bool _isNumericBucket = true;
+                decimal _numericBucketCoversionRate = 0;
+                string _numericBucketCurrencySymbol = String.Empty;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+                if (!string.IsNullOrEmpty(RedeemValueTextBox.Text))
+                {
+                    decimal amt = Convert.ToDecimal(RedeemValueTextBox.Text);
+                    string res = GetFormattedAmount(amt * _numericBucketCoversionRate, compTransaction.DataPrecision, compTransaction.CurrencySymbol);
+
+                    if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase) && _isNumericBucket)
+                    {
+                        RedeemActualValueTextBox.Text = $"{_numericBucketCurrencySymbol}{res}";
+                    }
+                }
+            }
         }
 
+        private string GetFormattedAmount(decimal amount, short precision, string currencySymbol)
+        {
+            string formattedAmount = string.Empty;
+            string decimalFormat = $"F{precision}";
+            decimal step = (decimal)Math.Pow(10, Convert.ToDouble(precision));
+            amount = (Math.Truncate(step * amount)) / step;
+            if (amount >= 0)
+            {
+                formattedAmount = string.Format("{0}{1}", currencySymbol?.ToString() ?? string.Empty, amount.ToString(decimalFormat));
+            }
+            else
+            {
+                amount = -amount;
+                formattedAmount = string.Format("({0}{1})", currencySymbol?.ToString() ?? string.Empty, amount.ToString(decimalFormat));
+            }
+            return formattedAmount;
+        }
         private bool IsValidRedeemAmount(ref string errorMessage)
         {
             bool isError = false;
@@ -272,5 +352,39 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
         }
 
+        private void RedeemActualValueTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (ClientManager.CurrentSelectedCompTransaction == null) return;
+            var compTransaction = ClientManager.CurrentSelectedCompTransaction;
+
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName.Equals(compTransaction.Bucket, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault();
+
+            bool _isNumericBucket = false;
+            decimal _numericBucketCoversionRate = 0;
+            string _numericBucketCurrencySymbol = String.Empty;
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                _isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    _numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    _numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
+            RedeemActualValueTextBox.Text = RedeemActualValueTextBox.Text.Replace(_numericBucketCurrencySymbol, string.Empty);
+
+            if (_isNumericBucket)
+            {
+                decimal amt = Convert.ToDecimal(RedeemActualValueTextBox.Text);
+                amt = amt / _numericBucketCoversionRate;
+
+                RedeemValueTextBox.Text = GetFormattedAmount(amt, compTransaction.DataPrecision, compTransaction.CurrencySymbol);
+                RedeemActualValueTextBox.Text = $"{_numericBucketCurrencySymbol}{RedeemActualValueTextBox.Text}";
+            }
+        }
     }
 }

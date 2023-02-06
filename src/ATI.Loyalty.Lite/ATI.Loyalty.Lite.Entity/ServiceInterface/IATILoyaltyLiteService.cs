@@ -3146,5 +3146,11 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         long GetContactStatusId(ContactStatusTypeEnum contactStatus);
+
+        [OperationContract]
+        DataSet AssignSameOffertoMultiplePatron(PatronOffer offer);
+        [OperationContract]
+        DataSet RemoveOfferFromMultiPlePlayers(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
+
     }
 }

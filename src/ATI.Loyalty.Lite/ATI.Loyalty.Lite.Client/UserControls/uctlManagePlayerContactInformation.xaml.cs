@@ -1107,10 +1107,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var result = lstGlobalListEntities.FirstOrDefault(x => x.Name.Equals(opt.Name));
                 if (result != null)
                 {
-                    if (!SaveContactInformationGrid())
-                    {
-                        return;
-                    }
                     if (result.Name == "rdbtnPhysicalAddress")
                     {
                         var id = Convert.ToInt64(result.ID);
@@ -1146,6 +1142,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInformationAddress(objPlayerAddress);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1179,6 +1176,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInformationEmail(objPlayerEmail);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1212,6 +1210,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdatePlayerPhone(objPlayerPhone);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1239,6 +1238,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInfoSocial(objContactSocial);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
@@ -1265,10 +1265,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             else
                             {
                                 clientmanager.UpdateContactInfoSMS(objContactSms);
+                                lblMessage.Content = "Contact preference updated successfully";
                             }
                         }
                     }
-                    lblMessage.Content = "Contact preference updated successfully";
                 }
             }
 
