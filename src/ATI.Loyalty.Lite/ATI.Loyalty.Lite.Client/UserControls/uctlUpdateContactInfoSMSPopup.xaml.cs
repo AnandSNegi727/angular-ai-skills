@@ -141,7 +141,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
-                    && !lstContactSMS.Any(x => x.Preferred))
+                    && IsPreferredRequired(_sms.PlayerSMSID))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                                     && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstContactSMS.Any(x => x.Preferred)))
@@ -295,7 +295,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true;
             List<ContactSMS> lstContactSMS = clientManager.getPlayerSMS(ClientManager.AccountDetails.PlayerId).Where(x => x.Preferred).ToList();
-            if (lstContactSMS != null && lstContactSMS.Count > 0 && (playerSmsId > 0 || lstContactSMS[0].PlayerSMSID != playerSmsId))
+            if (lstContactSMS != null && lstContactSMS.Count > 0 && lstContactSMS[0].PlayerSMSID != playerSmsId)
             {
                 result = false;
             }

@@ -395,7 +395,7 @@ namespace ATI.Loyalty.WebApp
 
                 if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
 										&& !chkpreferred.Checked
-										&& !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false)))
+										&& IsPreferredRequired(Convert.ToInt64(hdnPlayerEmailID.Value)))
 					|| (Convert.ToInt64(hdnPlayerEmailID.Value) <= 0
                                         && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
                                         && !lstEmail.Any(x => x.Preferred.GetValueOrDefault(false))))
@@ -568,5 +568,25 @@ namespace ATI.Loyalty.WebApp
                 }
             }
         }
-    }
+
+		/// <summary>
+		/// Check whether preferred required
+		/// </summary>
+		/// <param name="playerEmailId"></param>
+		/// <returns></returns>
+		private bool IsPreferredRequired(long playerEmailId)
+		{
+			bool result = true;
+			var lstPlayerEmail = (List<PlayerEmail>)Session[CIEmailList];
+			if (lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+			{
+				lstPlayerEmail = lstPlayerEmail.Where(x => x.Preferred == true).ToList();
+				if (lstPlayerEmail != null && lstPlayerEmail.Count > 0)
+				{
+					result = lstPlayerEmail[0].ID == playerEmailId;
+				}
+			}
+			return result;
+		}
+	}
 }

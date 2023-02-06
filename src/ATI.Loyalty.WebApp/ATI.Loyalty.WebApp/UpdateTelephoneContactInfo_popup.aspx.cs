@@ -217,7 +217,7 @@ namespace ATI.Loyalty.WebApp
 
             if ((drpTelephoneStatus.SelectedValue.IsIn(AppConstants.TWO) 
                                     && !chkPrefered.Checked
-                                    && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false)))
+                                    && IsPreferredRequired(Convert.ToInt64(hdnPlayerPhoneID.Value)))
                   || (Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0
                                     && !drpTelephoneStatus.SelectedValue.IsIn(AppConstants.TWO)
                                     && !telephonesList.Any(x => x.Preferred.GetValueOrDefault(false))))
@@ -581,6 +581,25 @@ namespace ATI.Loyalty.WebApp
                     chkPrefered.Checked = false;
                 }
             }
+        }
+
+        /// <summary>
+        /// Check whether preferred required
+        /// </summary>
+        /// <param name="playerPhoneId"></param>
+        /// <returns></returns>
+        private bool IsPreferredRequired(long playerPhoneId)
+        {
+            bool result = true;
+            var lstPlayerPhone = (List<PlayerPhone>)Session[CI_PHONE_LIST];
+            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0)
+            {
+                if (lstPlayerPhone.Any(x => x.ID == playerPhoneId && x.Preferred == true))
+                    result = true;
+                else
+                    result = false;
+            }
+            return result;
         }
     }
 }

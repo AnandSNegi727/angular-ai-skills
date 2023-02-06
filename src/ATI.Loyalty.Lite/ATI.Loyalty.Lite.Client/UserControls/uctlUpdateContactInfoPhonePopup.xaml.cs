@@ -140,7 +140,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
-                                    && !lstPlayerPhone.Any(x => x.Preferred))
+                                    && IsPreferredRequired(_phone.ID))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                                     && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstPlayerPhone.Any(x => x.Preferred)))
@@ -353,7 +353,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true; 
             List<PlayerPhone> lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(x => x.Preferred).ToList();
-            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0 && (playerPhoneId > 0 || lstPlayerPhone[0].ID != playerPhoneId))
+            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0 && lstPlayerPhone[0].ID != playerPhoneId)
             {
                 result = false;
             }

@@ -140,7 +140,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2") 
                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
-                    && !lstPlayerSocial.Any(x => x.Preferred))
+                    && IsPreferredRequired(_social.PlayerSocialID))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                                     && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstPlayerSocial.Any(x => x.Preferred)))
@@ -292,7 +292,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true;
             List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId).Where(x=>x.Preferred).ToList();
-            if (lstContactSocial != null && lstContactSocial.Count > 0 && (playerSocialId > 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
+            if (lstContactSocial != null && lstContactSocial.Count > 0 && lstContactSocial[0].PlayerSocialID != playerSocialId)
             {
                 result = false;
             }
