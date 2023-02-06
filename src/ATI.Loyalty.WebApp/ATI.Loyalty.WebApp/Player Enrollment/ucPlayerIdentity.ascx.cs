@@ -528,6 +528,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     objPlayerInfo.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
                     Convert.ToInt64(EnrollmentDAL.UpdatePlayer(objPlayerInfo));
                     objEnrollmentSpyder.UniversalPlayerID = unvisal;
+                    objEnrollmentSpyder.EnrolledPropertyId = objPlayerInfo.EnrollmentPropertyId;
                     objEnrollmentSpyder.PlayerId = playerId;
                 }
                 else

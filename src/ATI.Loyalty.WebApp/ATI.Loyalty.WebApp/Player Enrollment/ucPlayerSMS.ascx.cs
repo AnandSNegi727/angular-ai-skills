@@ -13,6 +13,7 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -162,7 +163,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 contact.Number = txtSMS.Text;
                 contact.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
                 contact.Status = true;
-                contact.Primary = true;         
+                contact.Primary = true;
+                contact.BadSMS = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.OrdinalIgnoreCase);
                 if (chkOptIn.Visible && rbtPreferred.Visible)
                 {
                     contact.Preferred = rbtPreferred.Checked;

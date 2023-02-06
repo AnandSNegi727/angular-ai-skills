@@ -47,6 +47,10 @@ namespace QuickMerge.Controls.UnMerge
         private const string UNMERGE_PLAYERBUCKETS = "UnMergePlayerBuckets";
         private const string UNMERGE_SUCCESS = "Unmerge Success";
         private const string UNMERGE_FAILED = "Unmerge Failed";
+        private const string UNMERGE_REPROCESSRUNNINGBALANCES = "ReprocessPlayerRunningBalances";
+        private const string UNMERGE_REPROCESSAWARDOFFERS = "ReprocessPlayerRunningBalancesAwardOffers";
+
+
         #endregion
 
         public uctlUniverseUnMerge()
@@ -169,12 +173,16 @@ namespace QuickMerge.Controls.UnMerge
             Dispatcher.Invoke(DispatcherPriority.Normal, (Action)(
                 () =>
                 {
-                    MergeTransactionDetail transactionDetail = null;
-                    transactionDetail = lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(UNMERGE_PLAYERBUCKETS, StringComparison.InvariantCultureIgnoreCase));
+                    List<MergeTransactionDetail> transactionDetail = new List<MergeTransactionDetail>();
 
+                    transactionDetail.Add(lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(UNMERGE_PLAYERBUCKETS, StringComparison.InvariantCultureIgnoreCase)));
+                    transactionDetail.Add(lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(UNMERGE_REPROCESSAWARDOFFERS, StringComparison.InvariantCultureIgnoreCase)));
+                    transactionDetail.Add(lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(UNMERGE_REPROCESSRUNNINGBALANCES, StringComparison.InvariantCultureIgnoreCase)));
                     if (transactionDetail != null)
                     {
-                        if (transactionDetail.Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase))
+                        if (transactionDetail.Where(x=> x.ReferenceEntity.Equals(UNMERGE_PLAYERBUCKETS, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault().Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase)
+                        && transactionDetail.Where(x => x.ReferenceEntity.Equals(UNMERGE_REPROCESSAWARDOFFERS, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault().Status.Equals(UNMERGE_SUCCESS, StringComparison.InvariantCultureIgnoreCase)
+                        && transactionDetail.Where(x => x.ReferenceEntity.Equals(UNMERGE_REPROCESSRUNNINGBALANCES, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault().Status.Equals(UNMERGE_SUCCESS, StringComparison.InvariantCultureIgnoreCase))
                         {
                             LoggingManager.WriteInfo($"MergeInquirySessionId: {_mergeInquirySessionId} Victim: {_victimPlayerId} Survivor: {2} - " +
                                 $"UnMergePlayerBuckets: SUCCESS", "UnMerge Player Buckets - Universal UnMerge");

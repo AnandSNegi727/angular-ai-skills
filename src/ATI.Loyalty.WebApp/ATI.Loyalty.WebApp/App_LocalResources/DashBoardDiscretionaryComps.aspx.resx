@@ -141,6 +141,9 @@
   <data name="BUCKET" xml:space="preserve">
     <value>Bucket</value>
   </data>
+  <data name="BUCKET_AMOUNT_HEADER" xml:space="preserve">
+    <value>Bucket Amount</value>
+  </data>
   <data name="BUCKET_COLON" xml:space="preserve">
     <value>Bucket:</value>
   </data>
@@ -173,6 +176,9 @@
   </data>
   <data name="COMP_VALUE" xml:space="preserve">
     <value>Comp Value:</value>
+  </data>
+  <data name="COMP_VALUE_HEADER" xml:space="preserve">
+    <value>Comp Value</value>
   </data>
   <data name="COST_TO_PLAYER" xml:space="preserve">
     <value>Cost To Player:</value>
@@ -320,6 +326,9 @@
   </data>
   <data name="NON_COMP" xml:space="preserve">
     <value>Non Comp</value>
+  </data>
+  <data name="NotApplicableText" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="NO_TRANS_AVAILABLE" xml:space="preserve">
     <value>No Transactions Available</value>

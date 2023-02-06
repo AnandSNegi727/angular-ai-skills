@@ -27,5 +27,10 @@ namespace ATI.Loyalty.Lite.Entity
         public string CostToPlayer { get; set; }
         public string Reason { get; set; }
         public string Comments { get; set; }
+        public string ActualIssuedAmount { get; set; }
+        public string ActualRedeemedAmount { get; set; }
+        public string ActualCostToPlayer { get; set; }
+        public string ActualCompRemaining { get; set; }
+        public bool IsNumericBucket { get; set; }
     }
 }

@@ -38,6 +38,8 @@ namespace QuickMerge.Controls.SingleMerge
         private const string MERGE_ACHIEVERS = "MergeAchievers";
         private const string MERGE_STATUS = "MergeStatus";
         private const string REBUILD_TRIPS = "RebuildTrips";
+        private const string MERGE_REPROCESSRUNNINGBALANCES = "ReprocessPlayerRunningBalances";
+        private const string MERGE_REPROCESSAWARDOFFERS = "ReprocessPlayerRunningBalancesAwardOffers";
 
         #region Private Variables
         private int countSuccessProgress = ZERO;
@@ -390,12 +392,17 @@ namespace QuickMerge.Controls.SingleMerge
             Dispatcher.Invoke(DispatcherPriority.Normal, (Action)(
                 () =>
                 {
-                    MergeTransactionDetail transactionDetail = null;
-                    transactionDetail = lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_PLAYER_BUCKETS, StringComparison.InvariantCultureIgnoreCase));
+                    List<MergeTransactionDetail> transactionDetail = new List<MergeTransactionDetail>();
+                    transactionDetail.Add(lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_PLAYER_BUCKETS, StringComparison.InvariantCultureIgnoreCase)));
+                    transactionDetail.Add(lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_REPROCESSAWARDOFFERS, StringComparison.InvariantCultureIgnoreCase)));
+                    transactionDetail.Add(lstMergeTransactionDetail.FirstOrDefault(x => x.ReferenceEntity.Equals(MERGE_REPROCESSRUNNINGBALANCES, StringComparison.InvariantCultureIgnoreCase)));
+
 
                     if (transactionDetail != null)
                     {
-                        if (transactionDetail.Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase))
+                        if (transactionDetail.Where(x => x.ReferenceEntity.Equals(MERGE_PLAYER_BUCKETS, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault().Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase)
+                        && transactionDetail.Where(x => x.ReferenceEntity.Equals(MERGE_REPROCESSAWARDOFFERS, StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault().Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase)
+                        && transactionDetail.Where(x => x.ReferenceEntity.Equals(MERGE_REPROCESSRUNNINGBALANCES , StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault().Status.Equals(SUCCESS, StringComparison.InvariantCultureIgnoreCase))
                         {
                             LoggingManager.WriteInfo($"MergeInquirySessionId: {_mergeInquirySessionId} Victim: {_victimPlayerId} Survivor: {_survivorPlayerId} - " +
                                 $"MergePlayerBuckets: SUCCESS", $"MergePlayerBuckets - Universal Merge");
