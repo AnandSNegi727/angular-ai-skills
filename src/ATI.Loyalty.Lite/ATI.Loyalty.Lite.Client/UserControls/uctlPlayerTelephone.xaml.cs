@@ -333,7 +333,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         playerPhone.PhoneAreaCode = null;
                         playerPhone.Active = true;
                         playerPhone.GlobalPrefrence = false;
-                        playerPhone.BadPhone = false;
+                        playerPhone.BadPhone = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+                        playerPhone.ExcludePhone = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                         playerPhone.PropertyId = ClientManager.PropertyID;
                         playerPhone.Source = ClientManager.Source;
                         playerPhone.UserID = ClientManager.LogedInUser;

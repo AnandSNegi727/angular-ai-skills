@@ -178,6 +178,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     contact.Number = txtAccount.Text;
                     contact.Status = true;
                     contact.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
+                    contact.BadSMS = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                     if (stkOptPreferred.IsVisible)
                     {
                         contact.Preferred = Convert.ToBoolean(Preferred.IsChecked);

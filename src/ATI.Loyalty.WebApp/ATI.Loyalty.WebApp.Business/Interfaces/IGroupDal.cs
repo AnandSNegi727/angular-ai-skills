@@ -1,3 +1,4 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
@@ -51,5 +52,13 @@ namespace BUSINESS.Interfaces
         /// <param name="universalPlayerId">The universal player identifier.</param>
         /// <returns></returns>
         long GetPlayerId(string universalPlayerId);
+
+        /// <summary>
+        /// Usps the player valid sel.
+        /// </summary>
+        /// <param name="PlayerId">The player identifier.</param>
+        /// <param name="UniversalPlayerId">The universal player identifier.</param>
+        /// <returns></returns>
+        PlayerValid usp_playerValid_sel(long? PlayerId, string UniversalPlayerId);
     }
 }

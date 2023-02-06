@@ -17,6 +17,7 @@ using Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -347,12 +348,13 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 playerPhone.PhoneAreaCode = null;
                 playerPhone.Active = true;
                 playerPhone.GlobalPrefrence = false;
-                playerPhone.BadPhone = false;
+                playerPhone.BadPhone = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                 playerPhone.CreatedBy = _objSessionInfo.LoginName;
                 playerPhone.CreatedDate = DateTime.Now;
                 playerPhone.UpdatedBy = _objSessionInfo.LoginName;
                 playerPhone.UpdatedDate = DateTime.Now;
                 playerPhone.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;
+                playerPhone.ExcludePhone = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                 if (chkOptIn.Visible && rbtPreferred.Visible)
                 {
                     playerPhone.Preferred = Convert.ToBoolean(rbtPreferred.Checked);

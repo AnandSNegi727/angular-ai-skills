@@ -730,7 +730,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                 <asp:Panel ID="Panel4" runat="server" class="clear" Style="float: right;">
                                     <input id="btnConfirm" type="button" value=" Yes " onclick="ConfirmationPopupYes()"
                                         class="btn large-btn btn-info" />
-                                    <input id="Button1" type="button" value=" No " onclick="ConfirmationPopupNo()"
+                                    <input id="btnCancelConfirmationPopup" type="button" value=" No " onclick="ConfirmationPopupNo()"
                                         class="btn large-btn btn-info" />
                                 </asp:Panel>
                             </asp:Panel>

@@ -787,14 +787,15 @@ namespace ATI.Loyalty.WebApp
                         bool isDcomp = buckets?.FirstOrDefault(x => x.BucketViewInfos.Any(y => y.BucketViewId == compIssueInfo.BucketViewId))?.IsPointInTime == true;
                         Int64.TryParse(ddlCompItem.SelectedValue, out long compItemId);
                         var selectedCompItem = _compItems?.FirstOrDefault(com => com.ID.Equals(compItemId));
+                        string currencySymbol = GetCurrencySymbol(bucketInfo);
                         if (selectedCompItem.CustomerValue.Equals(default(decimal)))
                         {
-                            compIssueInfo.CompValue = selectedCompItem.InternalValue * compIssueInfo.CompCount;
+                            formattedValue = formattedValue = GetFormatedBalance(bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol??String.Empty, selectedCompItem.InternalValue * compIssueInfo.CompCount, bucketInfo.DataPrecision);
                         }
-                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, _currencySymbol, compIssueInfo.CompValue.ToString());
+                        string amt = formattedValue.Replace(currencySymbol, string.Empty);
+                        PrintComp(transactionId, objSessionInfo.LoginName, strAutheriser, compMessage, formId, isDcomp, compIssueInfo.CompCount, outletId, currencySymbol, amt);
                         Session[GlobalConstants.ISSUE_COMP_DCOMP] = true;
                     }
-
                     ResetControls();
                 }
                 else
@@ -826,9 +827,15 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private string GetCurrencySymbol(BucketInfo bucketInfo)
+        {
+            return bucketInfo?.CurrencySymbol ?? bucketInfo?.ConversionCurrencySymbol;
+        }
+
         private bool IsValidCompItem()
         {
             bool isValidComp = true;
+            bool isChargeLessComp = false;
             try
             {
                 if (!IsValidBucketAndCompItem())
@@ -857,6 +864,7 @@ namespace ATI.Loyalty.WebApp
 
                 decimal availableBucketBalance = 0, remainingBalance = 0;
                 decimal.TryParse(hdnTotalCompValue.Value, out decimal totalCompValue);
+                int.TryParse(ddlBucket.SelectedValue, out int bucketViewId);
 
                 // for the chargeless comp item
                 if (!txtTotalCompValue.Enabled)
@@ -864,9 +872,15 @@ namespace ATI.Loyalty.WebApp
                     decimal.TryParse(hdnCompInternalValue.Value, out decimal internalValue);
                     int.TryParse(TxtCompCount.Text, out int compCount);
                     totalCompValue += (internalValue * compCount);
-                }
+                    BucketInfo bucketInfo = PrimaryBucketDetail(bucketViewId);
 
-                int.TryParse(ddlBucket.SelectedValue, out int bucketViewId);
+                    // update totalCompValue with conversion rate
+                    if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
+                    {
+                        totalCompValue = totalCompValue / (bucketInfo.ConversionRate ?? 1);
+                    }
+                    isChargeLessComp = true;
+                }
 
                 if (rdoCompEarning.Checked)
                 {
@@ -987,7 +1001,7 @@ namespace ATI.Loyalty.WebApp
                     lblStatus.ForeColor = Color.Red;
                     isValidComp = false;
                 }
-                else if (isNegativeBucketBalanceAllowed && remainingBalance < (bucketNegativeAmount * -1))
+                else if (isNegativeBucketBalanceAllowed && remainingBalance < (bucketNegativeAmount * -1) && !isChargeLessComp)
                 {
                     lblStatus.Text = Localize("MSG_BUCKET_LIMIT_NEGATIVE");
                     lblStatus.ForeColor = Color.Red;
@@ -995,7 +1009,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if (rdoCompEarning.Checked
                     && (!isNegativeBucketBalanceAllowed || !groupPermission.FNISSUEEARNEDCOMPNEG)
-                    && (remainingBalance < 0))
+                    && (remainingBalance < 0) && !isChargeLessComp)
                 {
                     lblStatus.Text = !groupPermission.FNISSUEEARNEDCOMPNEG ? ISSUE_COMP_NEGATIVE_MESSAGE : ALLOW_NEGATIVE_NOT_CHECKED;
                     lblStatus.ForeColor = Color.Red;
@@ -1008,13 +1022,13 @@ namespace ATI.Loyalty.WebApp
                     isValidComp = false;
                 }
                 else if (rdoDiscretionaryComp.Checked && !groupPermission.FNISSUEDISCOMPNEG
-                    && (remainingBalance < 0))
+                    && (remainingBalance < 0) && !isChargeLessComp)
                 {
                     lblStatus.Text = Localize("IssueDcompNegativeMessage"); ;
                     lblStatus.ForeColor = Color.Red;
                     isValidComp = false;
                 }
-                else if (rdoDiscretionaryComp.Checked && !isNegativeBucketBalanceAllowed && remainingBalance < 0)
+                else if (rdoDiscretionaryComp.Checked && !isNegativeBucketBalanceAllowed && remainingBalance < 0 && !isChargeLessComp)
                 {
                     lblStatus.Text = Localize("MSG_BUCKET_LIMIT_NEGATIVE");
                     lblStatus.ForeColor = Color.Red;
@@ -1063,7 +1077,7 @@ namespace ATI.Loyalty.WebApp
             string message = SECONDARY_AUTHORIZATION_MESSAGE;
             if (totalCompValue > 0 && (!isChargeless && (availableBucketBalance - totalCompValue) < 0))
             {
-                string actualRemainingBalance = !string.IsNullOrWhiteSpace(lblActualBalanceRemaining.Text) ? lblActualBalanceRemaining.Text : lblBalanceRemaining.Text;
+                string actualRemainingBalance = !string.IsNullOrWhiteSpace(lblActualBalanceRemaining.Text) ? lblActualBalanceRemaining.Text : txtBalanceRemaining.Text;
                 message += string.Format(Localize($"MSG_NEGATIVEACCOUNT"), actualRemainingBalance);
             }
             PlayerFunction playerFunction = new PlayerFunction()
@@ -1077,7 +1091,8 @@ namespace ATI.Loyalty.WebApp
                 FunctionValue6 = totalCompValue.ToString(),
                 FunctionValue7 = availableBucketBalance.ToString(),
                 PlayerFunctionType = Entity.OverRideType.IssueComp,
-                PlayerID = PlayerId.ToString()
+                PlayerID = PlayerId.ToString(),
+                IsChargelessComp = isChargeless
             };
 
             if (totalCompValue > transactionLimit)
@@ -1092,7 +1107,7 @@ namespace ATI.Loyalty.WebApp
             {
                 playerFunction.PerGuestLimitExhausted = true;
             }
-            if ((availableBucketBalance - totalCompValue) < (negativeLimit * -1))
+            if (!isChargeless && (availableBucketBalance - totalCompValue) < (negativeLimit * -1))
             {
                 playerFunction.NegativeLimitExhausted = true;
             }
@@ -1569,10 +1584,12 @@ namespace ATI.Loyalty.WebApp
                     {
                         lblActualTotalCompValue.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compAmount, bucketInfo.DataPrecision);
                         compAmount = compAmount / (bucketInfo.ConversionRate ?? 1);
+                        lblActualTotalCompValue.Visible = true;
                     }
                     else
                     {
                         lblActualTotalCompValue.Text = string.Empty;
+                        lblActualTotalCompValue.Visible = false;
                     }
                 }
 
@@ -1585,19 +1602,21 @@ namespace ATI.Loyalty.WebApp
 
                 decimal compRemainAmount = (!isCompCountValid && (compRemainingAmount <= 0)) ? 0 : compRemainingAmount;
 
-                lblBalanceRemaining.Text = GetFormattedCurrency(compRemainAmount, bucketViewId);
-                lblBalanceRemaining.ForeColor = lblActualBalanceRemaining.ForeColor = (compRemainAmount < 0) ? Color.Red : Color.Black;
+                txtBalanceRemaining.Text = GetFormattedCurrency(compRemainAmount, bucketViewId);
+                txtBalanceRemaining.ForeColor = lblActualBalanceRemaining.ForeColor = (compRemainAmount < 0) ? Color.Red : Color.Black;
 
-                lblBalanceAvailability.Text = GetFormattedCurrency(bucketViewBalance, bucketViewId);
-                lblBalanceAvailability.ForeColor = lblActualBalanceAvailability.ForeColor = (bucketViewBalance < 0) ? Color.Red : Color.Black;
+                txtBalanceAvailability.Text = GetFormattedCurrency(bucketViewBalance, bucketViewId);
+                txtBalanceAvailability.ForeColor = lblActualBalanceAvailability.ForeColor = (bucketViewBalance < 0) ? Color.Red : Color.Black;
                 if (bucketInfo != null && !string.IsNullOrWhiteSpace(bucketInfo.ConversionCurrencySymbol))
                 {
                     lblActualBalanceRemaining.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, compRemainAmount * (bucketInfo.ConversionRate ?? 1), bucketInfo.DataPrecision);
                     lblActualBalanceAvailability.Text = GetFormatedBalance(bucketInfo.ConversionCurrencySymbol, bucketViewBalance * (bucketInfo.ConversionRate ?? 1), bucketInfo.DataPrecision);
+                    lblActualBalanceRemaining.Visible = lblActualBalanceAvailability.Visible = true;
                 }
                 else
                 {
                     lblActualBalanceRemaining.Text = lblActualBalanceAvailability.Text = string.Empty;
+                    lblActualBalanceRemaining.Visible = lblActualBalanceAvailability.Visible = false;
                 }
 
                 hdnCompAvailability.Value = bucketViewBalance.ToString();
@@ -1696,6 +1715,10 @@ namespace ATI.Loyalty.WebApp
         /// <param name="StrMsg">The string MSG.</param>
         public void PrintComp(long transactionId, string strUserName, string strAutheriser, string StrMsg, long formId, bool isDcomp, int compCount, long outletId, string currSymbol, string compValue)
         {
+            Encoding enc = Encoding.GetEncoding("UTF-8");
+            byte[] utf8Byte = enc.GetBytes(currSymbol);
+            currSymbol = enc.GetString(utf8Byte);
+
             string universalPlayerID = Session[Str_UniversalPlayerID].ToString();
             string prntTemplate = universalPlayerID + "$" + transactionId + "$" + strUserName + "$" + strAutheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId + "$" + currSymbol + "$" + compValue;
             string script = $"parent.printCompSlip(' {prntTemplate} ');";
@@ -2158,9 +2181,9 @@ namespace ATI.Loyalty.WebApp
                 TxtCompCount.Text = Zero;
                 txtTotalCompValue.Text = Zero;
                 hdnCompInternalValue.Value = Zero;
-                lblBalanceAvailability.Text = Zero;
-                lblBalanceRemaining.Text = Zero;
-                lblBalanceRemaining.ForeColor = Color.Black;
+                txtBalanceAvailability.Text = Zero;
+                txtBalanceRemaining.Text = Zero;
+                txtBalanceRemaining.ForeColor = Color.Black;
                 hdnTotalCompValue.Value = Zero;
                 btnIssueComp.Enabled = false;
             }
@@ -2169,14 +2192,15 @@ namespace ATI.Loyalty.WebApp
                 TxtCompCount.Text = Zero;
                 txtTotalCompValue.Text = Zero;
                 hdnTotalCompValue.Value = Zero;
-                lblBalanceAvailability.Text = Zero;
-                lblBalanceRemaining.Text = Zero;
-                lblBalanceAvailability.ForeColor = Color.Black;
-                lblBalanceRemaining.ForeColor = Color.Black;
+                txtBalanceAvailability.Text = Zero;
+                txtBalanceRemaining.Text = Zero;
+                txtBalanceAvailability.ForeColor = Color.Black;
+                txtBalanceRemaining.ForeColor = Color.Black;
                 btnIssueComp.Enabled = false;
             }
-            lblActualBalanceRemaining.Text = lblActualBalanceAvailability.Text = string.Empty;
-            lblActualBalanceRemaining.ForeColor = lblActualBalanceAvailability.ForeColor = Color.Black;
+            lblActualBalanceRemaining.Visible = lblActualBalanceAvailability.Visible = lblActualTotalCompValue.Visible = false;
+            lblActualBalanceRemaining.Text = lblActualBalanceAvailability.Text = lblActualTotalCompValue.Text = string.Empty;
+            lblActualBalanceRemaining.ForeColor = lblActualBalanceAvailability.ForeColor = lblActualTotalCompValue.ForeColor = Color.Black;
         }
 
         /// <summary>

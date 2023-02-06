@@ -677,7 +677,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divUpdateStatus');", true);
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Validate');", true);
+                    if(ucOverride1.ShowUI)
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Authorization');", true);
                 }
                 else
                 {
@@ -1590,14 +1591,12 @@ namespace ATI.Loyalty.WebApp
 
         protected void grdPatronGrid_OnInitializeRow(object sender, RowEventArgs e)
         {
-            if (Convert.ToString(e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value) == "Picked Up")
+            var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
+            if (status == "Picked Up")
             {
-                { //Not working with webgriddata may be need to change this  
-                  //    ((Infragistics.Web.UI.GridControls.BoundCheckBoxField)e.Row.Items[7].Column).CheckBox.Visible =false;
-
-                }
-
+                e.Row.Items[7].CssClass = "chk-disabled";
             }
+        
         }
         #endregion
 
