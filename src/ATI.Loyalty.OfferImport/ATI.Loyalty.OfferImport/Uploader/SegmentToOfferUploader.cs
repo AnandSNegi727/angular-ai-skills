@@ -4,6 +4,7 @@ using ATI.Loyalty.OfferImport.DAL;
 using ATI.Loyalty.OfferImport.Entities;
 using ATI.Loyalty.OfferImport.Logging;
 using ATI.Loyalty.OfferImport.Resources;
+using Prism.Regions;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -17,9 +18,11 @@ namespace ATI.Loyalty.OfferImport.Uploader
     /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class SegmentToOfferUploader : BaseUploader
     {
-		#region Variables
-		private const string SEGMENT_NAME = "Segment Name";
+        #region Variables
+        private const string SEGMENT_NAME = "Segment Name";
         private const string ASSOCIATED_OFFER = "Associated Offers";
+        private const string IsPrivate = "Is Private";
+
         #endregion
 
         /// <summary>
@@ -144,8 +147,19 @@ namespace ATI.Loyalty.OfferImport.Uploader
                 if (!(dt.Columns.Contains(ASSOCIATED_OFFER)))
                     BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesSegmentToOffer, rowIndex.ToString(), $"[{ASSOCIATED_OFFER}] {Resource.ColumnIsRequired}");
 
-               List<string> objOfferList = new List<string>();
-               foreach (DataRow line in dt.Rows)
+                DataTable dtOffers = null;
+                dtOffers = App.SheetDataSet.Tables["Offers"];
+
+                List<string> objOfferList = new List<string>();
+                Dictionary<string, bool> dicOfferType = new Dictionary<string, bool>();
+                if (dtOffers != null)
+                {
+                    foreach (DataRow row in dtOffers.Rows)
+                    {
+                        dicOfferType.Add(row[0].ToString(), SafeDataUtil.SafeBool((string)row[IsPrivate]));
+                    }
+                }
+                foreach (DataRow line in dt.Rows)  //this foreach is also taking more than 8 mins
                 {
                     string ofrID = Convert.ToString(line[ASSOCIATED_OFFER]);
                     string[] obj = ofrID.Split(';');
@@ -163,44 +177,53 @@ namespace ATI.Loyalty.OfferImport.Uploader
                         if (!string.IsNullOrEmpty(Convert.ToString(line[ASSOCIATED_OFFER])))
                         {
                             var associatedIDs = Convert.ToString(line[ASSOCIATED_OFFER]);
-                            if (!BulkUploadUtlity.ValidateAssociatedIDs(associatedIDs, SheetName.Offer))
+                            if (!BulkUploadUtlity.ValidateAssociatedIDs(associatedIDs, dicOfferType))
                             {
                                 BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesSegmentToOffer, rowIndex.ToString(), String.Format("Invalid Associated Offer IDs " + associatedIDs + "."));
                             }
 
                         }
-                    }                    
+                    }
                     LoggingManager.WriteInfo("End - validating Segment To Offer data.");
                 }
+                LoggingManager.WriteInfo("starting  - grouping offers in each segment.");
 
-				// Raise error for private and not private should clubbed.
-				var offerIDsByGroupBySegment = dt.AsEnumerable()
-							   .GroupBy(x => x.Field<string>(SEGMENT_NAME))
-							   .Select(y => new
-							   {
-								   AssociatedOffers = String.Join(";", y.Select(z =>  Convert.ToString(z.Field<double>(ASSOCIATED_OFFER)))),
-								   SegmentName = y.Key
-							   }).ToList();
+                // Raise error for private and not private should clubbed.
+                var offerIDsByGroupBySegment = dt.AsEnumerable()
+                               .GroupBy(x => x.Field<string>(SEGMENT_NAME))
+                               .Select(y => new
+                               {
+                                   AssociatedOffers = String.Join(";", y.Select(z => Convert.ToString(z.Field<double>(ASSOCIATED_OFFER)))),
+                                   SegmentName = y.Key
+                               }).ToList();
+                LoggingManager.WriteInfo("Ending  -  grouping offers in each segment.");
 
-				if (offerIDsByGroupBySegment != null)
-				{
-					foreach (var items in offerIDsByGroupBySegment)
-					{
-						if (!BulkUploadUtlity.ChkPrivateNonPrivateOffer(items.AssociatedOffers))						
-							BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesSegmentToOffer, $"{items.SegmentName}: {Resource.CLUBBEDERRORMSG}");						
-					}
-                }
 
-				DataTable dtOffers = App.SheetDataSet.Tables["Offers"];
-                objOfferList.Remove("");
-                foreach (DataRow item in dtOffers.Rows)
+                LoggingManager.WriteInfo($"starting - validation of private and non private offers in each segment .");
+
+                if (offerIDsByGroupBySegment != null)
                 {
-                    string strOfferID = Convert.ToString(item["Offer #"]);
-                    if (strOfferID != "" && !objOfferList.Contains(strOfferID))
+                    foreach (var items in offerIDsByGroupBySegment)  //was taking 15+ mins now within a microsecond
                     {
-                        BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Offer Id " + strOfferID + " does not belong to any segment"));
+
+                        if (!BulkUploadUtlity.ChkPrivateNonPrivateOffer(items.AssociatedOffers, dicOfferType))
+                            BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesSegmentToOffer, $"{items.SegmentName}: {Resource.CLUBBEDERRORMSG}");
                     }
-                }            
+                }
+                LoggingManager.WriteInfo($"ending - validation of private and non private offers in each segment .");
+
+                objOfferList.Remove("");
+                if (dtOffers != null)
+                {
+                    foreach (DataRow item in dtOffers.Rows)
+                    {
+                        string strOfferID = Convert.ToString(item["Offer #"]);
+                        if (strOfferID != "" && !objOfferList.Contains(strOfferID))
+                        {
+                            BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Offer Id " + strOfferID + " does not belong to any segment"));
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {

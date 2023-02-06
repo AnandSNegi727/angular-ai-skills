@@ -3,6 +3,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -168,7 +169,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _phone.PhoneTypeID = Convert.ToInt64(PhoneTypeComboBox.SelectedValue);
             _phone.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
             _phone.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
-            _phone.BadPhone = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _phone.BadPhone = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+            _phone.ExcludePhone = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
             _phone.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _phone.GlobalPrefrence = Convert.ToBoolean(chkGlobalPreference.IsChecked);
             _phone.Active = true;

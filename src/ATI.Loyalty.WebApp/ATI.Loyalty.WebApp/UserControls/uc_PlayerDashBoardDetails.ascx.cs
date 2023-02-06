@@ -504,6 +504,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 Session[PLAYER_INFO] = lstPlayerInfo;
             }
             LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerInfo end");
+
+            // Trip History Graph currently not showing 
             if (objGroupPermission.DATADISPLAYVIEW || objGroupPermission.DATADISPLAYCUSTOMVIEW)
             {
                 dvUserSelectedData.Visible = true;
@@ -513,16 +515,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 dvUserSelectedData.Visible = false;
-                dvTripHistoryGraph.Visible = true;
-                dvTripHistoryGraphHeader.Visible = true;
+                dvTripHistoryGraph.Visible = false;
+                dvTripHistoryGraphHeader.Visible = false;
             }
 
             dvTripSummaryView.Visible = objGroupPermission.VIEWTRIPSUMMARY;
 
             lnkPlayerTripHistory.Visible = false;
+            dvUserSelectedData.Visible = false;
             if (objGroupPermission.VIEWTRIPSTAB)
             {
                 lnkPlayerTripHistory.Visible = true;
+                dvUserSelectedData.Visible = true;
             }
 
             if (Session["username"] != null

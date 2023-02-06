@@ -329,6 +329,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     playerEmail.UserID = ClientManager.LogedInUser;
                     playerEmail.AuthorizerID = null;
                     playerEmail.TransactionDate = DateTime.Now;
+                    playerEmail.BadEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+                    playerEmail.ExcludeEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                     if (stkOptPreferred.IsVisible)
                     {
                         playerEmail.Preferred = Convert.ToBoolean(Preferred.IsChecked);

@@ -12,12 +12,13 @@ using ATI.Loyalty.OfferImport.Controls;
 using System.Windows.Media;
 using System.IO;
 using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.OfferImport.Common
 {
     public class BulkUploadUtlity
     {
-        const string SegmentName="Segment Name";
+        const string SegmentName = "Segment Name";
         private const string IsPrivate = "Is Private";
         private const string Y = "Y";
 
@@ -204,9 +205,9 @@ namespace ATI.Loyalty.OfferImport.Common
 
             if (result != null)
             {
-                
+
                 ErrorLoggerDal.ErrorLog("ExcelAsDataSet", "ATI.Loyalty.OfferImport.BulkUploadUtlity", "Number of Table in Excel" + result.Tables.Count);
-                
+
                 if (App.UpdateType == "Offer Upload")
                 {
                     if (result.Tables.Count > 0 && result.Tables["Offer Excluded Time Period"] == null)
@@ -229,7 +230,7 @@ namespace ATI.Loyalty.OfferImport.Common
                         DataTable OfferBlackout = new DataTable("Players");
                         OfferBlackout.Columns.Add("Segment", typeof(string));
                         OfferBlackout.Columns.Add("Player ID", typeof(string));
-                        if(bool.TryParse(ConfigurationManager.AppSettings["OldExcelFormat"], out oldExcelFormat) && !oldExcelFormat)
+                        if (bool.TryParse(ConfigurationManager.AppSettings["OldExcelFormat"], out oldExcelFormat) && !oldExcelFormat)
                             OfferBlackout.Columns.Add(SegmentName, typeof(string));
                         result.Tables.Add(OfferBlackout);
                     }
@@ -297,7 +298,7 @@ namespace ATI.Loyalty.OfferImport.Common
         public static bool IsAlphaNumeric(string str)
         {
             bool result = false;
-            result = System.Text.RegularExpressions.Regex.IsMatch(str, "^[a-zA-Z0-9]+$"); 
+            result = System.Text.RegularExpressions.Regex.IsMatch(str, "^[a-zA-Z0-9]+$");
             return result;
         }
 
@@ -321,26 +322,16 @@ namespace ATI.Loyalty.OfferImport.Common
             return true;
         }
 
-        public static bool ValidateAssociatedIDs(string associatedIds, string sheetToCheck)
+        public static bool ValidateAssociatedIDs(string associatedIds, Dictionary<string, bool> dicToLookup)
         {
             string[] Ids = associatedIds.Split(';');
-            DataTable dt = null;
-            switch (sheetToCheck)
-            {
-                case SheetName.Campaign:
-                    dt = App.SheetDataSet.Tables["Campaigns"];
-                    break;
-                case SheetName.Offer:
-                    dt = App.SheetDataSet.Tables["Offers"];
-                    break;
-            }
 
             foreach (var id in Ids)
             {
                 if (!IsNumeric(id))
                     return false;
 
-                if (dt != null && !dt.Select().ToList().Exists(row => Convert.ToInt64(row[0]) == Convert.ToInt64(id)))
+                if (dicToLookup != null && !dicToLookup.ContainsKey(id))
                     return false;
 
             }
@@ -361,7 +352,7 @@ namespace ATI.Loyalty.OfferImport.Common
                     break;
             }
             var duplicates = dt.AsEnumerable()
-                             .GroupBy(r => new { name = r[IsId?0:1].ToString().Trim() })
+                             .GroupBy(r => new { name = r[IsId ? 0 : 1].ToString().Trim() })
                              .Where(gr => gr.Count() > 1)
                              .Select(g => g.Key);
             foreach (var d in duplicates)
@@ -379,7 +370,7 @@ namespace ATI.Loyalty.OfferImport.Common
         /// <param name="associatedIds"></param>
         /// <returns></returns>
 
-        public static bool ChkPrivateNonPrivateOffer(string associatedIds)
+        public static bool ChkPrivateNonPrivateOffer(string associatedIds, Dictionary<string, bool> dicOfferType)
         {
             // If private offer exists
             // So Segment to offer excel should have either normal and private offers Other wise it will raise error.
@@ -387,17 +378,13 @@ namespace ATI.Loyalty.OfferImport.Common
             int normalCount = 0;
             int privateCount = 0;
             string[] Ids = associatedIds.Split(';');
-            DataTable dtSegmentOffer = App.SheetDataSet.Tables["Offers"];
-            DataTable dt = null;
-            dt = App.SheetDataSet.Tables["Offers"];
 
             foreach (var id in Ids)
-            {                
+            {
                 if (!IsNumeric(id))
-                    return false;
-
-                if (dt.Select().ToList().Exists(row => row.Field<string>(IsPrivate)!= null && row.Field<string>(IsPrivate).Equals(Y,StringComparison.InvariantCultureIgnoreCase)
-                && Convert.ToInt64(row[0]) == Convert.ToInt64(id)))
+                    if (!IsNumeric(id))
+                        return false;
+                if (dicOfferType.ContainsKey(id) && dicOfferType[id])
                     privateCount++;
                 else
                     normalCount++;

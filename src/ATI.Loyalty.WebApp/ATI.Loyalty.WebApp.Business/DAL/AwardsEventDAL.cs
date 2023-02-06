@@ -519,7 +519,7 @@ namespace BUSINESS.DAL
                             RedeemedLocation = DataParser.GetSafeString(reader, "RedeemedLocation", string.Empty),
                             PrizeSplit = DataParser.GetSafeBool(reader, "PrizeSplit", false),
                             //SingleVoucher = DataParser.GetSafeBool(reader, "SingleVoucher", false),
-                            CashAmount = DataParser.GetSafeDecimal(reader, "CashAmount", 0).ToString("#,##0.00"),
+                            CashAmount = DataParser.GetSafeDecimal(reader, "CashAmount", 0).ToString("#,##0"),
                             PointRedeemed = DataParser.GetSafeDecimal(reader, "PointRedeemed", 0).ToString("#,##0"),
                             EnteredBy = DataParser.GetSafeString(reader, "EnteredBy",string.Empty),
                             DocumentNumber = DataParser.GetSafeLong(reader, "DocumentNumber", 0),

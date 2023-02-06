@@ -58,7 +58,7 @@
         }
 
         function formatedRedeemAmount(object) {
-            var curSymbol = $.trim($("#hdnCurrency").val());
+            var curSymbol = $.trim($("#ctl00_ContentPlaceHolder1_hdnCurrency").val());
             if (curSymbol != ""
                 && object.value.indexOf(curSymbol) < 0) {
                 object.value = curSymbol + object.value;
@@ -186,7 +186,7 @@
                             </div>
                             <div class="row">
                                 <div class="col GoLeft">
-                                    <uc1:uc_CustomGridview ID="DCompGridView" runat="server" OnSelectedIndexChanged="DCompGridView_OnSelectedIndexChanged" OnPageIndexChanged="DCompGridView_OnPageIndexChanged" OnRowDataBound="DCompGridView_OnRowDataBound" OnPositiveClicking="DCompGridView_RedeemClicking" OnNegetiveClicking="DCompGridView_VoidClicking" PositiveActionVisible="true" NegativeActionVisible="true" ActionVisible="false" />
+                                    <uc1:uc_CustomGridview ID="DCompGridView" runat="server" OnSelectedIndexChanged="DCompGridView_OnSelectedIndexChanged" OnPageIndexChanged="DCompGridView_OnPageIndexChanged" OnRowDataBound="DCompGridView_OnRowDataBound" OnPositiveClicking="DCompGridView_RedeemClicking" OnNegetiveClicking="DCompGridView_VoidClicking" PositiveActionVisible="true" NegativeActionVisible="true" ActionVisible="false" CheckBoxVisible="false"/>
                                     <asp:HiddenField ID="hdnTransID" runat="server" />
                                     <asp:HiddenField ID="hdnCompAmount" runat="server" />
                                     <asp:HiddenField ID="hdnDataPrecision" runat="server" />
@@ -196,6 +196,10 @@
                                     <asp:HiddenField ID="hdnOutlet" runat="server" />
                                     <asp:HiddenField ID="hdnProperty" runat="server" />
                                     <asp:HiddenField ID="hdnSelectedBucket" runat="server" Value="" />
+
+                                    <input type="hidden" id="hdnRedeemDataPrecision" runat="server" />
+                                    <input type="hidden" id="hdnRedeemNumericCurrency" runat="server" />                                                                
+                                    <input type="hidden" id="hdnRedeemCoversionRate" runat="server" />
                                 </div>
                             </div>
                             <div class="row">
@@ -256,7 +260,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblIssuedAmount" runat="server" Text="<%$Resources:ISSUED_AMOUNT %>"></asp:Label>
-                                                <asp:TextBox ID="txtIssuedAmount" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualIssuedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtIssuedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div> 
                                             </div>
                                         </div>
                                         <div class="col-md-4 col-sm-4 text-left">
@@ -277,7 +286,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblRedeemedAmount" runat="server" Text="<%$Resources:REDEEMED_AMOUNT %>"></asp:Label>
-                                                <asp:TextBox ID="txtRedeemedAmount" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualRedeemedAmount" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div> 
+                                                    <asp:TextBox ID="txtRedeemedAmount" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="col-md-4 col-sm-4 text-left">
@@ -298,7 +312,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblCompRemaining" runat="server" Text="<%$Resources:COMP_REMAINING %>"></asp:Label>
-                                                <asp:TextBox ID="txtCompRemaining" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualCompRemaining" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtCompRemaining" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div> 
                                             </div>
                                         </div>
                                         <div class="col-md-4 col-sm-4 text-left">
@@ -325,7 +344,12 @@
                                         <div class="col-md-4 col-sm-4 text-left">
                                             <div class="form-group">
                                                 <asp:Label ID="lblCostToPlayer" runat="server" Text="<%$Resources:COST_TO_PLAYER %>"></asp:Label>
-                                                <asp:TextBox ID="txtCostToPlayer" ReadOnly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <asp:Label ID="lblActualCostToPlayer" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                    </div>
+                                                    <asp:TextBox ID="txtCostToPlayer" ReadOnly="true" CssClass="form-control form-control-sm text-align-right left-radius" runat="server"></asp:TextBox>
+                                                </div> 
                                             </div>
                                         </div>
                                     </div>
@@ -404,7 +428,12 @@
                                                         <%=Localize("LBL_COST_TO_PLAYER") %>
                                                     </td>
                                                     <td>
-                                                        <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm" Enabled="false"></asp:TextBox>
+                                                        <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualIssueCompValue" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div>
+                                                            <asp:TextBox ID="txtrCompValue" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" Enabled="false" ></asp:TextBox>
+                                                        </div> 
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -412,7 +441,13 @@
                                                         <%=Localize("LBL_AMOUNT_TO_REDEEM") %>
                                                     </td>
                                                     <td style="padding-top: 20px;">
-                                                        <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);"></asp:TextBox>
+                                                        <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <asp:Label ID="lblActualAmountToRedeem" CssClass="input-group-text form-control-sm" runat="server"></asp:Label>
+                                                            </div>
+                                                            <asp:TextBox ID="txtAmounttoRedeem" runat="server" CssClass="form-control form-control-sm text-align-right left-radius" MaxLength="10" onfocusout="return formatedRedeemAmount(this);" 
+                                                            onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" onkeyup="return ValidateDeciamlScale(this);"  onchange="return ActualAmountToRedeem(this);"></asp:TextBox>  <%--AutoPostBack="true" OnTextChanged="txtAmounttoRedeem_TextChanged"--%>
+                                                        </div> 
                                                     </td>
                                                 </tr>
                                             </table>
@@ -452,7 +487,7 @@
                             <ContentTemplate>
                                 <div class="modal-body">
                                     <div class="row">
-                                        <asp:Panel ID="pnlVoidInfo" runat="server" Width="75%" Style="margin-left: 50px;">
+                                        <asp:Panel ID="pnlVoidInfo" runat="server" Width="90%" Style="margin-left: 50px;">
                                             <table>
                                                 <tr>
                                                     <td></td>
@@ -689,6 +724,32 @@
                 SetMultiselectDropdown();                
             })
         });
+
+        function ActualAmountToRedeem(e) {
+            if ($("#ctl00_ContentPlaceHolder1_lblActualIssueCompValue").length > 0 && $("#ctl00_ContentPlaceHolder1_lblActualIssueCompValue").text().length > 0 && e.value.length > 0 && e.value != ".") {
+                var numericCurrencySymbol = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemNumericCurrency").val());
+                var numericDataPrecision = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemDataPrecision").val());
+                var numericCoversionRate = $.trim($("#ctl00_ContentPlaceHolder1_hdnRedeemCoversionRate").val());
+                var amount = parseFloat(e.value) * parseFloat(numericCoversionRate);
+                var param = "{'currency': '" + numericCurrencySymbol + "','amount': '" + amount + "','precision': '" + numericDataPrecision + "'}";
+                try {
+                    $.ajax({
+                        type: "POST",
+                        url: 'DashBoardDiscretionaryComps.aspx/GetFormattedAmount',
+                        data: param,
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.d != null) {
+                                $('#ctl00_ContentPlaceHolder1_lblActualAmountToRedeem').text(data.d);
+                            }
+                        }
+                    });
+                }
+                catch (e) {
+                }
+            }
+        }
     </script>
    
 
