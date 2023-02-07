@@ -146,29 +146,5 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         #endregion
-
-        #region getMessageTypeInformation
-        /// <summary>
-        /// Gets the message type information.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet GetMessageTypeInfo()
-        {
-            DataSet dsAllMessageTypeInfo = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_MessageType_Get_Details");
-            try
-            {
-                dsAllMessageTypeInfo = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetMessageTypeInfo", "SystemMessageDAL", ex.Message);
-
-            }
-            return dsAllMessageTypeInfo;
-        }
-        #endregion
     }
 }
