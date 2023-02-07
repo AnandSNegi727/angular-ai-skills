@@ -47,20 +47,6 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return _systemMessageDAL.GetSystemMessageDetails();
         }
-
-        #endregion
-
-        #region GetMessageTypeinformation
-
-        /// <summary>
-        /// Gets the message type information.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet GetMessageTypeInfo()
-        {
-            return _systemMessageDAL.GetMessageTypeInfo();
-        }
-
         #endregion
 
         #region Update System Message

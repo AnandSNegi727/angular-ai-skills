@@ -41,10 +41,6 @@ namespace BUSINESS.Interfaces
         /// <param name="_user">The user.</param>
         /// <param name="_active">if set to <c>true</c> [active].</param>
         void InsertSystemMessageDetails(long _SystemMessageID, long _MessageConfigID, string _SystemMessage, int _MessageDuration, long _MessageTypeID, string _MessageDescription, string _user, bool _active);
-        /// <summary>
-        /// Gets the message type information.
-        /// </summary>
-        /// <returns></returns>
-        DataSet GetMessageTypeInfo();
+       
     }
 }

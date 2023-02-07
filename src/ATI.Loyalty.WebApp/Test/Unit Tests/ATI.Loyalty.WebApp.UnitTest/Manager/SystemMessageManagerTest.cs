@@ -102,48 +102,6 @@ namespace WebApp.UnitTest.Manager
         }
 
         /// <summary>
-        /// Executes the get message type information success.
-        /// </summary>
-        [TestMethod]
-        public void Execute_GetMessageTypeInfo_Success()
-        {
-            //Arrange
-            _dbop.Setup(fake => fake.GetMessageTypeInfo()).Returns(new DataSet { });
-
-            //Act
-            DataSet dsResult = _systemMessageManager.GetMessageTypeInfo();
-
-            //Assert
-            Assert.IsNotNull(dsResult);
-            Assert.AreEqual(0, dsResult.Tables.Count);
-
-        }
-
-        /// <summary>
-        /// Executes the get message type information error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_GetMessageTypeInfo_Error()
-        {
-            //Arrange
-            DataSet dsResult = null;
-            _dbop.Setup(fake => fake.GetMessageTypeInfo()).Throws(new Exception { });
-
-            try
-            {
-                //Act
-                dsResult = _systemMessageManager.GetMessageTypeInfo();
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual(null, dsResult);
-                Assert.AreEqual(MOQ, ex.Source);
-                Assert.AreEqual(SYSTEM_EXCEPTION, ex.GetType().ToString());
-            }
-        }
-
-        /// <summary>
         /// Executes the update system message success.
         /// </summary>
         [TestMethod]
