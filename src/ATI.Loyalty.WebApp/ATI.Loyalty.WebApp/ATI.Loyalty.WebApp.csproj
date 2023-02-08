@@ -5666,13 +5666,6 @@
     <Compile Include="SessionOut.aspx.designer.cs">
       <DependentUpon>SessionOut.aspx</DependentUpon>
     </Compile>
-    <Compile Include="SoftMessageTable.aspx.cs">
-      <DependentUpon>SoftMessageTable.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="SoftMessageTable.aspx.designer.cs">
-      <DependentUpon>SoftMessageTable.aspx</DependentUpon>
-    </Compile>
     <Compile Include="TierExpirationRule.aspx.cs">
       <DependentUpon>TierExpirationRule.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -7637,7 +7630,6 @@
     <Content Include="ReportViewer.aspx" />
     <Content Include="SearchPlayer.aspx" />
     <Content Include="SelectPrinter_Popup.aspx" />
-    <Content Include="SoftMessageTable.aspx" />
     <Content Include="TierExpirationRule.aspx" />
     <Content Include="TierExpirationRuleRules.aspx" />
     <Content Include="TierExpirationTestAndSave.aspx" />
