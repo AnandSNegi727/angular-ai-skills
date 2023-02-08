@@ -3235,7 +3235,6 @@
     <Content Include="UtFlagPopUp.aspx" />
     <Content Include="EVTViewBlock.aspx" />
     <Content Include="ViewAvailableDiscountDetail.aspx" />
-    <Content Include="ViewChoiceCreditSpendHistory_Popup.aspx" />
     <Content Include="ViewComment_Popup.aspx" />
     <Content Include="ViewConfigurableExclusion_Popup.aspx" />
     <Content Include="ViewDiscountHistoryDetail.aspx" />
@@ -5474,13 +5473,6 @@
     <Compile Include="PlayerTab.aspx.designer.cs">
       <DependentUpon>PlayerTab.aspx</DependentUpon>
     </Compile>
-    <Compile Include="PrintCompIssued.aspx.cs">
-      <DependentUpon>PrintCompIssued.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PrintCompIssued.aspx.designer.cs">
-      <DependentUpon>PrintCompIssued.aspx</DependentUpon>
-    </Compile>
     <Compile Include="PushPlayerEnrollment_Popup.aspx.cs">
       <DependentUpon>PushPlayerEnrollment_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5516,40 +5508,12 @@
     <Compile Include="DisplaySoftwareVersions.aspx.designer.cs">
       <DependentUpon>DisplaySoftwareVersions.aspx</DependentUpon>
     </Compile>
-    <Compile Include="EarningRulesRules.aspx.cs">
-      <DependentUpon>EarningRulesRules.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EarningRulesRules.aspx.designer.cs">
-      <DependentUpon>EarningRulesRules.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="EarningRuleTestAndValidate.aspx.cs">
-      <DependentUpon>EarningRuleTestAndValidate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EarningRuleTestAndValidate.aspx.designer.cs">
-      <DependentUpon>EarningRuleTestAndValidate.aspx</DependentUpon>
-    </Compile>
     <Compile Include="EditGroupPermissions.aspx.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EditGroupPermissions.aspx.designer.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ExpirationRulesAssociate.aspx.cs">
-      <DependentUpon>ExpirationRulesAssociate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRulesAssociate.aspx.designer.cs">
-      <DependentUpon>ExpirationRulesAssociate.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ExpirationRulesRule.aspx.cs">
-      <DependentUpon>ExpirationRulesRule.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRulesRule.aspx.designer.cs">
-      <DependentUpon>ExpirationRulesRule.aspx</DependentUpon>
     </Compile>
     <Compile Include="ExpirationRuleTestValidate.aspx.cs">
       <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
@@ -5581,20 +5545,6 @@
     </Compile>
     <Compile Include="MergeAccounts.aspx.designer.cs">
       <DependentUpon>MergeAccounts.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeAccountsIDVerification.aspx.cs">
-      <DependentUpon>MergeAccountsIDVerification.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeAccountsIDVerification.aspx.designer.cs">
-      <DependentUpon>MergeAccountsIDVerification.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeInquiry.aspx.cs">
-      <DependentUpon>MergeInquiry.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeInquiry.aspx.designer.cs">
-      <DependentUpon>MergeInquiry.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PropertyPlay_Popup.aspx.cs">
@@ -5871,13 +5821,6 @@
     <Compile Include="ViewBucketBalances_Popup.aspx.designer.cs">
       <DependentUpon>ViewBucketBalances_Popup.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ViewChoiceCreditSpendHistory_Popup.aspx.cs">
-      <DependentUpon>ViewChoiceCreditSpendHistory_Popup.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ViewChoiceCreditSpendHistory_Popup.aspx.designer.cs">
-      <DependentUpon>ViewChoiceCreditSpendHistory_Popup.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ViewComment_Popup.aspx.cs">
       <DependentUpon>ViewComment_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5991,11 +5934,7 @@
     <Content Include="DashBoardTierHistory.aspx" />
     <Content Include="DashBoardTrips.aspx" />
     <Content Include="DisplaySoftwareVersions.aspx" />
-    <Content Include="EarningRulesRules.aspx" />
-    <Content Include="EarningRuleTestAndValidate.aspx" />
     <Content Include="EditGroupPermissions.aspx" />
-    <Content Include="ExpirationRulesAssociate.aspx" />
-    <Content Include="ExpirationRulesRule.aspx" />
     <Content Include="ExpirationRuleTestValidate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Home.aspx" />
@@ -7619,8 +7558,6 @@
     <Content Include="JS\utility.js" />
     <Content Include="Login.aspx" />
     <Content Include="MergeAccounts.aspx" />
-    <Content Include="MergeAccountsIDVerification.aspx" />
-    <Content Include="MergeInquiry.aspx" />
     <Content Include="Popup.htm" />
     <Content Include="PropertyPlay_Popup.aspx" />
     <Content Include="Puma - Administration - Software Versions.html" />
@@ -7675,7 +7612,6 @@
     <Content Include="JS\IDScan\SDKLicenseKey.js" />
     <Content Include="PlayerAdvDashBoard.aspx" />
     <Content Include="PlayerTab.aspx" />
-    <Content Include="PrintCompIssued.aspx" />
     <Content Include="SelectPrintCardNumber_Popup.aspx" />
   </ItemGroup>
   <ItemGroup>
