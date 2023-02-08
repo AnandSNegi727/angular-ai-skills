@@ -3497,13 +3497,6 @@
     <Compile Include="AdjustPlayerTier_Popup.aspx.designer.cs">
       <DependentUpon>AdjustPlayerTier_Popup.aspx</DependentUpon>
     </Compile>
-    <Compile Include="AdministrationEarningRulesProperties.aspx.cs">
-      <DependentUpon>AdministrationEarningRulesProperties.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AdministrationEarningRulesProperties.aspx.designer.cs">
-      <DependentUpon>AdministrationEarningRulesProperties.aspx</DependentUpon>
-    </Compile>
     <Compile Include="AdministrationReportDynamic.aspx.cs">
       <DependentUpon>AdministrationReportDynamic.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4260,13 +4253,6 @@
     </Compile>
     <Compile Include="ChangePassword.aspx.designer.cs">
       <DependentUpon>ChangePassword.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ChangePasswordExt.aspx.cs">
-      <DependentUpon>ChangePasswordExt.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ChangePasswordExt.aspx.designer.cs">
-      <DependentUpon>ChangePasswordExt.aspx</DependentUpon>
     </Compile>
     <Compile Include="CompingGroupPermission.aspx.cs">
       <DependentUpon>CompingGroupPermission.aspx</DependentUpon>
@@ -5539,13 +5525,6 @@
     <Compile Include="Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
     </Compile>
-    <Compile Include="MergeAccounts.aspx.cs">
-      <DependentUpon>MergeAccounts.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeAccounts.aspx.designer.cs">
-      <DependentUpon>MergeAccounts.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PropertyPlay_Popup.aspx.cs">
       <DependentUpon>PropertyPlay_Popup.aspx</DependentUpon>
@@ -5908,14 +5887,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AdjustPlayerTier_Popup.aspx" />
-    <Content Include="AdministrationEarningRulesProperties.aspx" />
     <Content Include="AdministrationReport.aspx" />
     <Content Include="AjaxUtility.aspx" />
     <Content Include="Alerts.aspx" />
     <Content Include="CaptureIDImage_Popup.aspx" />
     <Content Include="Certificate.aspx" />
     <Content Include="ChangePassword.aspx" />
-    <Content Include="ChangePasswordExt.aspx" />
     <Content Include="ConfigScreenOLD.aspx" />
     <Content Include="ConfigurationTiersSlice.aspx" />
     <Content Include="ConfigurationTiersSliceOff.aspx" />
@@ -7557,7 +7534,6 @@
     <Content Include="JS\script.js" />
     <Content Include="JS\utility.js" />
     <Content Include="Login.aspx" />
-    <Content Include="MergeAccounts.aspx" />
     <Content Include="Popup.htm" />
     <Content Include="PropertyPlay_Popup.aspx" />
     <Content Include="Puma - Administration - Software Versions.html" />
