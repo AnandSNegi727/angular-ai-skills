@@ -392,10 +392,11 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 var lstPhysicalAddress = (List<PlayerAddress>)Session[CIAddressList];
+                long playerAddrId = Convert.ToInt64(Request.QueryString[IDName]);
 
-                if (!IsEditMode()
-                    && !chkpreferred.Checked
-                    && !lstPhysicalAddress.Any(x => x.Preferred.GetValueOrDefault(false)))
+                if (!chkpreferred.Checked
+                    && (!chkBadMail.Checked || playerAddrId == 0)
+                    && IsPreferredRequired(playerAddrId))
                 {
                     lblErrorMsg.Text = GlobalConstants.PlayerPreferredRequired;
                     return false;
@@ -472,7 +473,6 @@ namespace ATI.Loyalty.WebApp
 
                 #region Duplicate Temp Player
                 long playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
-                long playerAddrId = Convert.ToInt64(Request.QueryString[IDName]);
                 bool Tempresult = ValidateTempPlayer(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(Request.QueryString[IDName]), chkTemporaryAddress.Checked);
                 if (!Tempresult)
                 {
@@ -632,6 +632,28 @@ namespace ATI.Loyalty.WebApp
             }
             return result;
         }
+
+        /// <summary>
+        /// Check whether preferred required
+        /// </summary>
+        /// <param name="playerAddressId"></param>
+        /// <returns></returns>
+        private bool IsPreferredRequired(long playerAddressId)
+        {
+            bool result = true;
+            var lstPlayerAddress = (List<PlayerAddress>)Session[CIAddressList];
+            if (lstPlayerAddress != null && lstPlayerAddress.Count > 0)
+            {
+                lstPlayerAddress = lstPlayerAddress.Where(x => x.Preferred == true).ToList();
+                if (lstPlayerAddress != null && lstPlayerAddress.Count > 0)
+                {
+                    result = lstPlayerAddress[0].ID == playerAddressId;
+                }
+            }
+            return result;
+        }
+
+
         /// <summary>
         /// Handles the OnClick event of the btnConfirm control.
         /// </summary>
