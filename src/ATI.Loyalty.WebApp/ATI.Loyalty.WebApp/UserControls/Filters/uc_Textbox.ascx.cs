@@ -6,6 +6,7 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
@@ -55,7 +56,7 @@ namespace ATI.Loyalty.WebApp.UserControls.Filters
                     {
                         txtNumeric.Text = objUserControlJson.Where(a => a.Type.Equals(FilterInfo.ParameterName) && a.Value != null).Distinct().FirstOrDefault().Value;
                     }
-                    else if (attValue == Prize)
+                    else if (attValue.IsIn(Prize, PrizeName, File))
                     {
                         txtPrize.Text = objUserControlJson.Where(a => a.Type.Equals(FilterInfo.ParameterName) && a.Value != null).Distinct().FirstOrDefault().Value;
                     }
