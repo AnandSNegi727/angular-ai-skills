@@ -313,34 +313,6 @@
           }
     });
 
-    // for Email Validation---------------------------------------------------------------------
-    $('#<%=txtEmailAddress.ClientID %>').change(function () {
-        var EmailText = $('#<%=txtEmailAddress.ClientID%>').val();
-        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
-        if ($.trim(EmailText).length == 0) {
-            return false;
-        }
-        if (validateEmail(EmailText)) {
-            if (selectedStatus == 2) {
-                $('#<%=ddlStatus.ClientID%>').val("2");
-                $('#<%=ChkOptin.ClientID%>').prop('checked', true);
-            }
-            else if (selectedStatus == 5) {
-                $('#<%=ddlStatus.ClientID%>').val("5");
-                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
-            }
-            else if(selectedStatus == 4) {
-                $('#<%=ddlStatus.ClientID%>').val("0");
-                $('#<%=ChkOptin.ClientID%>').prop('checked', false);
-            }
-            return true;
-        }
-        else {
-            $('#<%=ChkOptin.ClientID%>').prop('checked', false);
-            return false;
-        }
-    });
-
     function validateEmail(sEmail) {
       //  var filter = /^([\!#\$%&'\*\+/\=?\^`\{\|\}~a-zA-Z0-9_-]+[\.]?)*[\!#\$%&'\*\+/\=?\^`\{\|\}~a-zA-Z0-9_-]+@{1}((([0-9A-Za-z_-]+)([\.]{1}[0-9A-Za-z_-]+)*\.{1}([A-Za-z]){1,6})|(([0-9]{1,3}[\.]{1}){3}([0-9]{1,3}){1}))$/;
       // var filtermore = /"([\\!@ #\$%&:<>[\];,\.()\"'\*\+\/\=?\^`\{\|\}~a-zA-Z0-9_-]+[\.]?)*[\\!@ #\$%&:<>[\];,\.()\"'\*\+\/\=?\^`\{\|\}~a-zA-Z0-9_-]"@{1}((([0-9A-Za-z_-]+)([\.]{1}[0-9A-Za-z_-]+)*\.{1}([A-Za-z]){1,6})|(([0-9]{1,3}[\.]{1}){3}([0-9]{1,3}){1}))/;
