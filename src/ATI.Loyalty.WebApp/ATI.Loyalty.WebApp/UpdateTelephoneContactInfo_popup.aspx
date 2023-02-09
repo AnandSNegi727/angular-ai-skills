@@ -331,5 +331,38 @@
         }
     });
 
+    // for Phone Validation---------------------------------------------------------------------
+    $('#<%=txtTelephoneNumber.ClientID %>').change(function () {
+        var TelephoneText = $('#<%=txtTelephoneNumber.ClientID%>').val();
+        var selectedStatus = $('#<%=drpTelephoneStatus.ClientID %>').val();
+        if ($.trim(TelephoneText).length == 0) {
+            return false;
+        }
+        if (validatePhone(TelephoneText)) {
+            if (selectedStatus == 2) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("2");
+            }
+            else if (selectedStatus == 5) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("5");
+            }
+            else if(selectedStatus == 4) {
+                $('#<%=drpTelephoneStatus.ClientID%>').val("0");
+            }
+            return true;
+        }
+        else {
+            return false;
+        }
+    });
+
+    function validatePhone(sPhone) {
+        var filter = /[^0-9\.]/;
+        if (filter.test(sPhone)) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
 
 </script>
