@@ -2693,6 +2693,12 @@ namespace ATI.Loyalty.WebApp
                             message += ",more than 1 email cannot be prefered.";
 
                         var validEmailsStatusList = emails.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validEmailsStatusList != null && validEmailsStatusList.Where(x => string.IsNullOrEmpty(x.EmailAddress.Text)).Any())
+                        {
+                            message += ",blank value of Email Address is not allowed in case of selected status Yes.";
+                        }
+
                         if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
                                     && !validEmailsStatusList.Any(x => x.Prefered.Checked))
@@ -2733,6 +2739,11 @@ namespace ATI.Loyalty.WebApp
                             message += ",more than 1 sms cannot be prefered.";
 
                         var validSMSStatusList = sms.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSMSStatusList != null && validSMSStatusList.Where(x => string.IsNullOrEmpty(x.SMSNumber.Text)).Any())
+                        {
+                            message += ",blank value of SMS number is not allowed in case of selected status Yes.";
+                        }          
 
                         if (validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
@@ -2775,6 +2786,11 @@ namespace ATI.Loyalty.WebApp
 
                         var validSocialStatusList = socials.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
 
+                        if (validSocialStatusList != null && validSocialStatusList.Where(x => string.IsNullOrEmpty(x.SocialAccount.Text)).Any())
+                        {
+                            message += ",blank value of Social Account number is not allowed in case of selected status Yes.";
+                        }
+
                         if (validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
                                     && !validSocialStatusList.Any(x => x.Prefered.Checked))
@@ -2815,6 +2831,11 @@ namespace ATI.Loyalty.WebApp
                             message += ",more than 1 telephone cannot be prefered.";
 
                         var validTelephoneStatusList = telephones.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validTelephoneStatusList != null && validTelephoneStatusList.Where(x => string.IsNullOrEmpty(x.PhoneNumber.Text)).Any())
+                        {
+                            message += ",blank value of Phone number is not allowed in case of selected status Yes.";
+                        }
 
                         if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])

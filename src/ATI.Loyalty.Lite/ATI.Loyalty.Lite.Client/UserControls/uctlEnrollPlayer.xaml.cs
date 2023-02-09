@@ -1551,7 +1551,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         message += ",More than 1 email cannot be preferred.";
 
                     var validEmailsStatusList = emails.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
-
+                    if (validEmailsStatusList != null && validEmailsStatusList.Where(x => string.IsNullOrEmpty(x.txtEmailAddress.Text)).Any())
+                    {
+                        message += ",blank value of Email Address is not allowed in case of selected status Yes.";
+                    }
                     if ((validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
@@ -1593,7 +1596,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         message += ",More than 1 sms cannot be preferred.";
 
                     var validSMSStatusList = sms.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
-
+                    if (validSMSStatusList != null && validSMSStatusList.Where(x => string.IsNullOrEmpty(x.txtAccount.Text)).Any())
+                    {
+                        message += ",blank value of SMS number is not allowed in case of selected status Yes.";
+                    }
                     if ((validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
@@ -1636,6 +1642,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     var validSocialStatusList = socials.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
 
+
+                    if (validSocialStatusList != null && validSocialStatusList.Where(x => string.IsNullOrEmpty(x.txtAccount.Text)).Any())
+                    {
+                        message += ",blank value of Social Account number is not allowed in case of selected status Yes.";
+                    }
                     if ((validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
@@ -1676,6 +1687,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         message += ",More than 1 telephone cannot be preferred.";
 
                     var validTelephoneStatusList = telephones.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
+                    if (validTelephoneStatusList != null && validTelephoneStatusList.Where(x => string.IsNullOrEmpty(x.txtTelephoneNumber.Text)).Any())
+                    {
+                        message += ",blank value of Phone number is not allowed in case of selected status Yes.";
+                    }
 
                     if ((validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
