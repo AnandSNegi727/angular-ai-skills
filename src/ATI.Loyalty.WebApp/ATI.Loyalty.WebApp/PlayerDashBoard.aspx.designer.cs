@@ -231,15 +231,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvDiscounts;
 
         /// <summary>
-        /// dvHALoPayPlus control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvHALoPayPlus;
-
-        /// <summary>
         /// divKioskPromotions control.
         /// </summary>
         /// <remarks>

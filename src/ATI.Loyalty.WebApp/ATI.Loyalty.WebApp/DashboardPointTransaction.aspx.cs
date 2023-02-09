@@ -35,7 +35,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The Loyaltycore cnnstring
         /// </summary>
-        private const string HALOCORE_CNNSTRING = "LoyaltyConnString";
+        private const string LoyaltyCORE_CNNSTRING = "LoyaltyConnString";
         /// <summary>
         /// The user session data
         /// </summary>
@@ -363,7 +363,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                String connString = ConfigurationManager.ConnectionStrings[HALOCORE_CNNSTRING].ConnectionString;
+                String connString = ConfigurationManager.ConnectionStrings[LoyaltyCORE_CNNSTRING].ConnectionString;
                 const long bucketTypeId = 2;
                 _dashboardPointTransactionManager = new DashboardPointTransactionManager();
                 dsPointDetails.Clear();

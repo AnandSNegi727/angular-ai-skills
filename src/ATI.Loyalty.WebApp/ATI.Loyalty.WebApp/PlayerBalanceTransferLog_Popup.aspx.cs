@@ -142,7 +142,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-                        PlayerCMSBalance cmsBalance = new PlayerCMSBalance(connString1, "HALo WebApp", objGetSessionInfo.LoginName);
+                        PlayerCMSBalance cmsBalance = new PlayerCMSBalance(connString1, "Loyalty WebApp", objGetSessionInfo.LoginName);
                         if (Session["str_UniversalPlayerID"] != null)
                         {
                             var response = cmsBalance.ConsolidatePlayerBalances(Session["str_UniversalPlayerID"].ToString(), Convert.ToInt64(ddlProperty.SelectedValue));
@@ -174,7 +174,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     objGetSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-                    PlayerCMSBalance cmsBalance = new PlayerCMSBalance(connString1, "HALo WebApp", objGetSessionInfo.LoginName);
+                    PlayerCMSBalance cmsBalance = new PlayerCMSBalance(connString1, "Loyalty WebApp", objGetSessionInfo.LoginName);
                     if (Session["str_UniversalPlayerID"] != null)
                     {
                         var response = cmsBalance.GetCustomerBalancesList(Session["str_UniversalPlayerID"].ToString());

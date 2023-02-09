@@ -363,7 +363,7 @@
     <Compile Include="DiscountDetail.cs" />
     <Compile Include="DiscountPromotion.cs" />
     <Compile Include="EarningTimeframe.cs" />
-    <Compile Include="EnrollmentSpyder.cs" />
+    <Compile Include="EnrollmentDto.cs" />
     <Compile Include="Enums\TransactionType.cs" />
     <Compile Include="Event.cs" />
     <Compile Include="CorporateRewardInfo.cs" />

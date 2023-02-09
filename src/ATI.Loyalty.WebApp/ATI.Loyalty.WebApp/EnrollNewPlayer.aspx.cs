@@ -99,10 +99,7 @@ namespace ATI.Loyalty.WebApp
         /// The notpossdupaccnt
         /// </summary>
         private const string NOTPOSSDUPACCNT = "NOTIFICATION - POSSIBLE DUPLICATE ACCOUNT";
-        /// <summary>
-        /// The spyderservice
-        /// </summary>
-        private const string SPYDERSERVICE = "SpyderService";
+        
         /// <summary>
         /// The configva l1
         /// </summary>
@@ -111,10 +108,6 @@ namespace ATI.Loyalty.WebApp
         /// The y
         /// </summary>
         private const string Y = "Y";
-        /// <summary>
-        /// The spyderserviceerror
-        /// </summary>
-        private const string SPYDERSERVICEERROR = "The Spyder service has returned an error. Please  contact IT.";
         /// <summary>
         /// The somethingwentwrong
         /// </summary>
@@ -1280,7 +1273,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                wdwNotificationSpyder.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                wdwNotificationEnroll.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
             }
             catch (Exception ex)
             {
@@ -2997,7 +2990,7 @@ namespace ATI.Loyalty.WebApp
 
             bool result = false;
             bool IsUpdate = false;
-            var objEnrollmentSpyder = new EnrollmentSpyder();
+            var objEnrollmentDto = new EnrollmentDto();
             try
             {
 
@@ -3150,43 +3143,24 @@ namespace ATI.Loyalty.WebApp
                     {
                         string universalPlayerId = string.Empty;
 
-                        objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
-                        PlayerId = objEnrollmentSpyder.PlayerId;
+                        objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
+                        PlayerId = objEnrollmentDto.PlayerId;
 
                         if (string.IsNullOrEmpty(UniversalPlayerId))
-                            UniversalPlayerId = universalPlayerId;
-
-                        bool isSpyderServiceEnabled = false;
-                        DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(SPYDERSERVICE);
-                        if (dsConfig != null && dsConfig.Tables[0].Rows.Count > 0)
-                        {
-                            isSpyderServiceEnabled = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString() == Y ? true : false;
-                            isSpyderServiceEnabled = isSpyderServiceEnabled ? EnrollmentDAL.CheckIfPropertyHasSypderMode(Convert.ToInt64(Session["DefaultProp"])) : isSpyderServiceEnabled;
-                        }
-
+                            UniversalPlayerId = universalPlayerId;                        
 
                         if (PlayerId == 0 && string.IsNullOrEmpty(UniversalPlayerId))
                         {
                             ResetPopupPanel();
-                            if (isSpyderServiceEnabled)
-                            {
-                                errorMessages = objEnrollmentSpyder.ErrorDescription ?? SPYDERSERVICEERROR;
-                                Label3.Text = SPYDERSERVICEERROR + " The error message is: ";
-                            }
-                            else
-                            {
-                                errorMessages = objEnrollmentSpyder.ErrorDescription ?? SOMETHINGWENTWRONG;
-                                Label3.Text = ENROLLMENTERROR_NORMAL;
-                            }
-
+                            errorMessages = objEnrollmentDto.ErrorDescription ?? SOMETHINGWENTWRONG;
+                            Label3.Text = ENROLLMENTERROR_NORMAL;
                             pnlCancelNotify.Visible = lblMissingMessage.Visible = dlMessingField.Visible = btnOk.Visible = true;
                             dlMessingField.DataSource = errorMessages.Split(',').ToList();
                             dlMessingField.DataBind();
-                            lblSpyderMessage.Text = errorMessages;
-
-                            wdwNotificationSpyder.Header.CaptionText = NOTIFICATION;
-                            wdwNotificationSpyder.InitialLocation = DialogWindowPosition.Centered;
-                            wdwNotificationSpyder.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                            lblEnrollMessage.Text = errorMessages;
+                            wdwNotificationEnroll.Header.CaptionText = NOTIFICATION;
+                            wdwNotificationEnroll.InitialLocation = DialogWindowPosition.Centered;
+                            wdwNotificationEnroll.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
 
                             return false;
                         }
@@ -3197,7 +3171,6 @@ namespace ATI.Loyalty.WebApp
                             int propertyId = Session[GlobalConstants.EnrollmentPropertyString] != null ? Convert.ToInt32(Session[GlobalConstants.EnrollmentPropertyString]) : 0;
                             _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
                         }
-                        //If Spyder returning Universal PlayerID < 9 DIGITS - #9095 - BOYD - WebApp - Enroll New Player: Tier Image is not visible on dashboard
                         if (UniversalPlayerId.Trim().Length < 9)
                         {
                             int count = 9 - UniversalPlayerId.Trim().Length;
@@ -3337,7 +3310,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            SyncPlayerAfterEnrollment(objEnrollmentSpyder);
+                            SyncPlayerAfterEnrollment(objEnrollmentDto);
                         }
                     }
 
@@ -3414,18 +3387,10 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// Sync player details after new enrollemnt
         /// </summary>
-        /// <param name="objEnrollmentSpyder"></param>
-        private static void SyncPlayerAfterEnrollment(EnrollmentSpyder objEnrollmentSpyder)
+        /// <param name="objEnrollmentDto"></param>
+        private static void SyncPlayerAfterEnrollment(EnrollmentDto objEnrollmentDto)
         {
-            // Sync player details after new enrollment
-            if (objEnrollmentSpyder.IsSpyderServiceEnabled && objEnrollmentSpyder.BorrowedPropertyId != objEnrollmentSpyder.EnrolledPropertyId) // Spyder service is enabled and borrowed property is not same as hybrid property
-            {
-                EnrollmentDAL.SyncPlayerAfterUpdate(objEnrollmentSpyder.PlayerId, objEnrollmentSpyder.UniversalPlayerID, objEnrollmentSpyder.EnrolledPropertyId); //push enrollment for hybrid property
-            }
-            else if (!objEnrollmentSpyder.IsSpyderServiceEnabled)
-            {
-                EnrollmentDAL.SyncPlayerAfterUpdate(objEnrollmentSpyder.PlayerId, objEnrollmentSpyder.UniversalPlayerID, objEnrollmentSpyder.EnrolledPropertyId); //push enrollment for ATI Property
-            }
+            EnrollmentDAL.SyncPlayerAfterUpdate(objEnrollmentDto.PlayerId, objEnrollmentDto.UniversalPlayerID, objEnrollmentDto.EnrolledPropertyId);
         }
 
         /// <summary>
@@ -4025,8 +3990,8 @@ namespace ATI.Loyalty.WebApp
                     var global = pnlGlobalPreference.Controls.OfType<ucGlobalPreference>().FirstOrDefault();
                     var ds = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session[DEFAULTPROP]));
 
-                    EnrollmentSpyder objEnrollmentSpyder = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
-                    PlayerId = objEnrollmentSpyder.PlayerId;
+                    EnrollmentDto objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
+                    PlayerId = objEnrollmentDto.PlayerId;
 
                     if (!string.IsNullOrEmpty(universalPlayerId))
                         UniversalPlayerId = string.Empty;
@@ -4034,32 +3999,17 @@ namespace ATI.Loyalty.WebApp
                     if (string.IsNullOrEmpty(UniversalPlayerId))
                         UniversalPlayerId = universalPlayerId;
 
-                    bool isSpyderServiceEnabled = false;
-                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(SPYDERSERVICE);
-                    if (dsConfig != null && dsConfig.Tables[0].Rows.Count > 0)
-                        isSpyderServiceEnabled = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString() == Y ? true : false;
-
                     if (PlayerId == 0 && string.IsNullOrEmpty(UniversalPlayerId))
                     {
                         string errorMessages = string.Empty;
                         ResetPopupPanel();
-                        if (isSpyderServiceEnabled)
-                        {
-                            errorMessages = objEnrollmentSpyder.ErrorDescription ?? SPYDERSERVICEERROR;
-                            Label3.Text = SPYDERSERVICEERROR + " The error message is: ";
-                        }
-                        else
-                        {
-                            errorMessages = objEnrollmentSpyder.ErrorDescription ?? SOMETHINGWENTWRONG;
-                            Label3.Text = ENROLLMENTERROR_NORMAL;
-                        }
-
+                        errorMessages = objEnrollmentDto.ErrorDescription ?? SOMETHINGWENTWRONG;
+                        Label3.Text = ENROLLMENTERROR_NORMAL;
                         btnEnrollOnly.Focus();
-
-                        lblSpyderMessage.Text = errorMessages;
-                        wdwNotificationSpyder.Header.CaptionText = NOTIFICATION;
-                        wdwNotificationSpyder.InitialLocation = DialogWindowPosition.Centered;
-                        wdwNotificationSpyder.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                        lblEnrollMessage.Text = errorMessages;
+                        wdwNotificationEnroll.Header.CaptionText = NOTIFICATION;
+                        wdwNotificationEnroll.InitialLocation = DialogWindowPosition.Centered;
+                        wdwNotificationEnroll.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
                     }
                     else
                     {
@@ -4175,20 +4125,8 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            SyncPlayerAfterEnrollment(objEnrollmentSpyder);
+                            SyncPlayerAfterEnrollment(objEnrollmentDto);
                         }
-
-                        //If Spyder returning Universal PlayerID < 9 DIGITS - #9095 - BOYD - WebApp - Enroll New Player: Tier Image is not visible on dashboard
-                        //if (UniversalPlayerId.Trim().Length < 9)
-                        //{
-                        //    int count = 9 - UniversalPlayerId.Trim().Length;
-                        //    int i = 0;
-                        //    while (i < count)
-                        //    {
-                        //        UniversalPlayerId = ZERO + UniversalPlayerId;
-                        //        i++;
-                        //    }
-                        //}
 
                         Session[STRUNIVID] = UniversalPlayerId;
                         Session[PLAYERID] = PlayerId.ToString();

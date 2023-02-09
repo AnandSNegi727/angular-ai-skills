@@ -147,7 +147,7 @@ namespace ATI.Loyalty.Rewards.DAL
             req.ActivityLookup.ProfileID[0].Value = account;
             req.ActivityLookup.Activities = new ArrayOfActivityListActivityActivity[1];
             req.ActivityLookup.Activities[0] = new ArrayOfActivityListActivityActivity();
-            req.ActivityLookup.Activities[0].ActivityType = "Halo";
+            req.ActivityLookup.Activities[0].ActivityType = "Loyalty";
 
             ActivityLookupResponse resp = null;
 

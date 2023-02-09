@@ -154,7 +154,6 @@
             <div class="header">
                 <div class="details" style="color: Black; font-weight: bold;">
                     OASIS LOYALTY
-                <%--<asp:Label runat="server" ID="lblVersion" Font-Bold="true" Text="HALo Web"></asp:Label>--%>
                 </div>
                 <div class="clear">
                 </div>

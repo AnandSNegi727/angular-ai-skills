@@ -13,7 +13,7 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
     <!--meta tags-->
     <meta name="keywords" content="" />
     <meta name="description" content="" />

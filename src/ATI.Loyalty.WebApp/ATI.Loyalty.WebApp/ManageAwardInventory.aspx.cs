@@ -21,7 +21,6 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             string LoyaltyConnString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
-            //"data source=UNIV-MHG-DB1;initial catalog=HaloCoreDB;user id=haadmin;password=House.adv10;";
             conn = new SqlDbConnectFactory(LoyaltyConnString);
             if (Session["GROUPPERMISSIONS"] != null)
             {

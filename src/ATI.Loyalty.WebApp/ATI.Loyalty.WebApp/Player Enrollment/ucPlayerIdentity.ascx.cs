@@ -481,11 +481,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
         }
 
-        public EnrollmentSpyder Save(long playerId, out string universalPlayerId, string unvisal, long enrollmentTypeId, out bool IsUpdate)
+        public EnrollmentDto Save(long playerId, out string universalPlayerId, string unvisal, long enrollmentTypeId, out bool IsUpdate)
         {
             universalPlayerId = string.Empty;
             IsUpdate = false;
-            EnrollmentSpyder objEnrollmentSpyder = new EnrollmentSpyder();
+            EnrollmentDto objEnrollmentDto = new EnrollmentDto();
             try
             {
                 DateTime dt = new DateTime();
@@ -497,7 +497,6 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     MIDDLENAME = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(txtMiddleName.Text.Trim()),
                     LASTNAME = NormalizeLength(CultureInfo.CurrentCulture.TextInfo.ToTitleCase(txtLastName.Text.Trim()), objConfigInfo.PlayerLastNameMaxLength),
                     Suffix = Convert.ToString(ddlSuffix.SelectedValue),
-
                     Gender = Convert.ToString(ddlGender.SelectedValue),
                     EnrollmentTypeId = enrollmentTypeId,
                     Occupation = txtOccupation.Text
@@ -527,15 +526,15 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     objPlayerInfo.UpdatedDate = DateTime.Now;
                     objPlayerInfo.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
                     Convert.ToInt64(EnrollmentDAL.UpdatePlayer(objPlayerInfo));
-                    objEnrollmentSpyder.UniversalPlayerID = unvisal;
-                    objEnrollmentSpyder.PlayerId = playerId;
+                    objEnrollmentDto.UniversalPlayerID = unvisal;
+                    objEnrollmentDto.PlayerId = playerId;
                 }
                 else
                 {
                     IsUpdate = false;
                     objPlayerInfo.CreatedBy = _objSessionInfo.LoginName;
                     objPlayerInfo.CreatedDate = DateTime.Now;
-                    objEnrollmentSpyder = EnrollmentDAL.InsertPlayer(objPlayerInfo);
+                    objEnrollmentDto = EnrollmentDAL.InsertPlayer(objPlayerInfo);
                     universalPlayerId = objPlayerInfo.UniversalPlayerId;
                 }
             }
@@ -543,7 +542,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 ErrorLoggerDAL.ErrorLog("Save", "ucPlayerIdentity", ex.Message);
             }
-            return objEnrollmentSpyder;
+            return objEnrollmentDto;
         }
         public PlayerInfo GetPlayerIdentiy()
         {

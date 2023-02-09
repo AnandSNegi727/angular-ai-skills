@@ -1,9 +1,9 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="IdExpiredPopup.aspx.cs" Inherits="ATI.Loyalty.WebApp.IdExpiredPopup" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="IdExpiredPopup.aspx.cs" Inherits="ATI.Loyalty.WebApp.IdExpiredPopup" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
     <!--stylesheets-->
     <link rel="stylesheet" href="CSS/reset.css" type="text/css" />
     <link rel="stylesheet" href="CSS/PUMAStyles.css" type="text/css" />

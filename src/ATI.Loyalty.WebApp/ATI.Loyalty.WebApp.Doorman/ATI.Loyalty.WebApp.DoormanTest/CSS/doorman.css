@@ -1,4 +1,4 @@
-﻿.override { background:#A22331; width:50px; height:50px; }
+.override { background:#A22331; width:50px; height:50px; }
 .peak { background:#E6E6E6; width:50px; height:50px; }
 .offpeak { background:#FFFFFF;  }
 .btncolor { background:#333333; color:White; }
@@ -98,7 +98,7 @@ span.WEXFieldMiddle { font-weight:bold; }
 .WAV { width:500px; height:200px; overflow:auto; }
 .WEV { width:500px; height:300px }
 
-/* Manage Flex Rule */
+/* Manage Rewards Rule */
 .HRuleLst { height:160px; }
 .WRuleLst { width:120px; } 
 .HRuleCommand { height:100px; }

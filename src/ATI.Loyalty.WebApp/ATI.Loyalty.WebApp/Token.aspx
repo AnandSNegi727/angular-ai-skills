@@ -1,9 +1,9 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Token.aspx.cs" Inherits="ATI.Loyalty.WebApp.Token" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Token.aspx.cs" Inherits="ATI.Loyalty.WebApp.Token" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
-    <title>HALO WEB</title>
+    <title>Loyalty WEB</title>
     <!--stylesheets-->
     <link rel="stylesheet" href="CSS/reset.css" type="text/css" />
     <link rel="stylesheet" href="CSS/layout.css" type="text/css" />

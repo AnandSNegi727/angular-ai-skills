@@ -667,11 +667,6 @@
     <Compile Include="ReportFilterHelper\ReportCommandJsonModel.cs" />
     <Compile Include="ReportFilterHelper\NonQuerySQLCommandExecuter.cs" />
     <Compile Include="ReportFilterHelper\DataSetSQLCommandExecuter.cs" />
-    <Compile Include="Service References\SpyderService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="SyncPlayer\ATIAddressScrubber.cs" />
     <Compile Include="SyncPlayer\BallyAddressScrubber.cs" />
     <Compile Include="SyncPlayer\SyncPlayerData.cs" />
@@ -757,125 +752,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="packages.config" />
-    <None Include="Service References\SpyderService\12.wsdl" />
-    <None Include="Service References\SpyderService\12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Arrays1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Data.Halo.Email1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Data.Halo.Identification1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Data.Halo.Phone1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.AddressUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.CustomerEnroll.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.EmailUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.IdentificationUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.PhoneUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.PinUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.PointAdjustment.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.PointBalance.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.PointsBalance.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.PointVoid.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.StatusUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.StopCodeUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\Boyd.Spyder.Service.Halo.TierChangeUpdate1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.AddressUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.CustomerEnrollReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.EmailUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.HaloSpyderException.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.IdentificationUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.PhoneUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.PinUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.PointAdjustmentReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.PointBalanceReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.PointsBalanceReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.SpyderResultCode.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.StatusUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.StopCodeUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BUSINESS.SpyderService.TierChangeUpdateReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\service.wsdl" />
-    <None Include="Service References\SpyderService\service.xsd">
-      <SubType>Designer</SubType>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\SpyderService\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SpyderService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SpyderService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SpyderService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Endpoints\" />

@@ -618,6 +618,8 @@
     <Content Include="Images\ProgressBar_Green.gif" />
     <Content Include="Images\Pulse_loading.gif" />
     <Content Include="Images\redbadge.png" />
+    <Content Include="Images\Rewards\buttonRewards%28.png" />
+    <Content Include="Images\Rewards\buttonRewards%29.png" />
     <Content Include="Images\up.png" />
     <Content Include="BcoBookingType.aspx" />
     <Content Include="BCOProgram.aspx" />
@@ -913,7 +915,6 @@
     <Content Include="RemoveConfiguredExclusion.aspx" />
     <Content Include="Reports.aspx" />
     <Content Include="ReportsConfiguration.aspx" />
-    <Content Include="ReportViewerShoppingList.aspx" />
     <Content Include="CSS\app.css" />
     <Content Include="CSS\bootstrap-datepicker.css" />
     <Content Include="CSS\font-awesome.min.css" />
@@ -955,7 +956,6 @@
       <SubType>Designer</SubType>
     </Content>
     <None Include="packages.config" />
-    <None Include="Properties\PublishProfiles\DebugLocalDevMachine.pubxml" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
     <Content Include="SampleDownloads\Limits\Sample_CompLimits.xlsx" />
@@ -2899,7 +2899,6 @@
     <Content Include="JS\jquery.limitkeypress.min.js" />
     <Content Include="ManageCountDown.aspx" />
     <Content Include="CSS\demoButtons.css" />
-    <Content Include="EnrollDemo.aspx" />
     <Content Include="HotelReservationHistory.aspx" />
     <Content Include="Images\blank.png" />
     <Content Include="Images\Buttons\buttonBack.png" />
@@ -3062,58 +3061,56 @@
     <Content Include="Images\Achiever\buttonPlayersFind.png" />
     <Content Include="Images\Achiever\indicatorCheckBox.png" />
     <Content Include="Images\iconDelete.png" />
-    <Content Include="Images\Flex\buttonFlex%28.png" />
-    <Content Include="Images\Flex\buttonFlex%29.png" />
-    <Content Include="Images\Flex\buttonFlexPlus.png" />
-    <Content Include="Images\Flex\buttonFlexMinus.png" />
-    <Content Include="Images\Flex\buttonFlex=.png" />
-    <Content Include="Images\Flex\buttonFlexAnd.png" />
-    <Content Include="Images\Flex\buttonFlexCancel.png" />
-    <Content Include="Images\Flex\buttonFlexDelete.png" />
-    <Content Include="Images\Flex\buttonFlexDown.png" />
-    <Content Include="Images\Flex\buttonFlexGE.png" />
-    <Content Include="Images\Flex\buttonFlexGT.png" />
-    <Content Include="Images\Flex\buttonFlexInsert.png" />
-    <Content Include="Images\Flex\buttonFlexLE.png" />
-    <Content Include="Images\Flex\buttonFlexLeft.png" />
-    <Content Include="Images\Flex\buttonFlexLT.png" />
-    <Content Include="Images\Flex\buttonFlexM.png" />
-    <Content Include="Images\Flex\buttonFlexM_Active.png" />
-    <Content Include="Images\Flex\buttonFlexM_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexNot.png" />
-    <Content Include="Images\Flex\buttonFlexOr.png" />
-    <Content Include="Images\Flex\ButtonFlexPostAction.png" />
-    <Content Include="Images\Flex\buttonFlexPostAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexRefresh.png" />
-    <Content Include="Images\Flex\buttonFlexReturn.png" />
-    <Content Include="Images\Flex\ButtonFlexRule.png" />
-    <Content Include="Images\Flex\buttonFlexRule_ON.png" />
-    <Content Include="Images\Flex\buttonFlexS.png" />
-    <Content Include="Images\Flex\buttonFlexSu.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Active.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexS_Active.png" />
-    <Content Include="Images\Flex\buttonFlexS_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT.png" />
-    <Content Include="Images\Flex\ButtonFlexTh.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Active.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT_Active.png" />
-    <Content Include="Images\Flex\buttonFlexT_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexUp.png" />
-    <Content Include="Images\Flex\buttonFlexValidate.png" />
-    <Content Include="Images\Flex\buttonFlexW.png" />
-    <Content Include="Images\Flex\buttonFlexW_Active.png" />
-    <Content Include="Images\Flex\buttonFlexW_Selected.png" />
-    <Content Include="Images\Flex\buttonFlex_aster.png" />
-    <Content Include="Images\Flex\buttonFlex_divide.png" />
+    <Content Include="Images\Rewards\buttonRewardsPlus.png" />
+    <Content Include="Images\Rewards\buttonRewardsMinus.png" />
+    <Content Include="Images\Rewards\buttonRewards=.png" />
+    <Content Include="Images\Rewards\buttonRewardsAnd.png" />
+    <Content Include="Images\Rewards\buttonRewardsCancel.png" />
+    <Content Include="Images\Rewards\buttonRewardsDelete.png" />
+    <Content Include="Images\Rewards\buttonRewardsDown.png" />
+    <Content Include="Images\Rewards\buttonRewardsGE.png" />
+    <Content Include="Images\Rewards\buttonRewardsGT.png" />
+    <Content Include="Images\Rewards\buttonRewardsInsert.png" />
+    <Content Include="Images\Rewards\buttonRewardsLE.png" />
+    <Content Include="Images\Rewards\buttonRewardsLeft.png" />
+    <Content Include="Images\Rewards\buttonRewardsLT.png" />
+    <Content Include="Images\Rewards\buttonRewardsM.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsNot.png" />
+    <Content Include="Images\Rewards\buttonRewardsOr.png" />
+    <Content Include="Images\Rewards\ButtonRewardsPostAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPostAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsRefresh.png" />
+    <Content Include="Images\Rewards\buttonRewardsReturn.png" />
+    <Content Include="Images\Rewards\ButtonRewardsRule.png" />
+    <Content Include="Images\Rewards\buttonRewardsRule_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsS.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT.png" />
+    <Content Include="Images\Rewards\ButtonRewardsTh.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsUp.png" />
+    <Content Include="Images\Rewards\buttonRewardsValidate.png" />
+    <Content Include="Images\Rewards\buttonRewardsW.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewards_aster.png" />
+    <Content Include="Images\Rewards\buttonRewards_divide.png" />
     <Content Include="LinkPlayer_Popup.aspx" />
     <Content Include="ManageAchiever.aspx" />
     <Content Include="ManageAchieverList.aspx" />
-    <Content Include="ManageFlexRule.aspx" />
-    <Content Include="ManageFlexRuleList.aspx" />
+    <Content Include="ManageRewardsRule.aspx" />
+    <Content Include="ManageRewardsRuleList.aspx" />
     <Content Include="RuleIcons\AddRecord.gif" />
     <Content Include="RuleIcons\add_new_aft_itm_bt.gif" />
     <Content Include="RuleIcons\And_bt.gif" />
@@ -3238,7 +3235,6 @@
     <Content Include="UtFlagPopUp.aspx" />
     <Content Include="EVTViewBlock.aspx" />
     <Content Include="ViewAvailableDiscountDetail.aspx" />
-    <Content Include="ViewChoiceCreditSpendHistory_Popup.aspx" />
     <Content Include="ViewComment_Popup.aspx" />
     <Content Include="ViewConfigurableExclusion_Popup.aspx" />
     <Content Include="ViewDiscountHistoryDetail.aspx" />
@@ -3500,13 +3496,6 @@
     </Compile>
     <Compile Include="AdjustPlayerTier_Popup.aspx.designer.cs">
       <DependentUpon>AdjustPlayerTier_Popup.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AdministrationEarningRulesProperties.aspx.cs">
-      <DependentUpon>AdministrationEarningRulesProperties.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AdministrationEarningRulesProperties.aspx.designer.cs">
-      <DependentUpon>AdministrationEarningRulesProperties.aspx</DependentUpon>
     </Compile>
     <Compile Include="AdministrationReportDynamic.aspx.cs">
       <DependentUpon>AdministrationReportDynamic.aspx</DependentUpon>
@@ -4265,13 +4254,6 @@
     <Compile Include="ChangePassword.aspx.designer.cs">
       <DependentUpon>ChangePassword.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ChangePasswordExt.aspx.cs">
-      <DependentUpon>ChangePasswordExt.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ChangePasswordExt.aspx.designer.cs">
-      <DependentUpon>ChangePasswordExt.aspx</DependentUpon>
-    </Compile>
     <Compile Include="CompingGroupPermission.aspx.cs">
       <DependentUpon>CompingGroupPermission.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4820,13 +4802,6 @@
     <Compile Include="ReportsConfiguration.aspx.designer.cs">
       <DependentUpon>ReportsConfiguration.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ReportViewerShoppingList.aspx.cs">
-      <DependentUpon>ReportViewerShoppingList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ReportViewerShoppingList.aspx.designer.cs">
-      <DependentUpon>ReportViewerShoppingList.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ManageAuthorizedNetworks.aspx.cs">
       <DependentUpon>ManageAuthorizedNetworks.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5113,13 +5088,6 @@
     <Compile Include="ManageCountDown.aspx.designer.cs">
       <DependentUpon>ManageCountDown.aspx</DependentUpon>
     </Compile>
-    <Compile Include="EnrollDemo.aspx.cs">
-      <DependentUpon>EnrollDemo.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EnrollDemo.aspx.designer.cs">
-      <DependentUpon>EnrollDemo.aspx</DependentUpon>
-    </Compile>
     <Compile Include="HotelReservationHistory.aspx.cs">
       <DependentUpon>HotelReservationHistory.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5323,19 +5291,19 @@
     <Compile Include="ManageAchieverList.aspx.designer.cs">
       <DependentUpon>ManageAchieverList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.designer.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.designer.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
     </Compile>
     <Compile Include="SystemHealthMonitor.aspx.cs">
       <DependentUpon>SystemHealthMonitor.aspx</DependentUpon>
@@ -5491,13 +5459,6 @@
     <Compile Include="PlayerTab.aspx.designer.cs">
       <DependentUpon>PlayerTab.aspx</DependentUpon>
     </Compile>
-    <Compile Include="PrintCompIssued.aspx.cs">
-      <DependentUpon>PrintCompIssued.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PrintCompIssued.aspx.designer.cs">
-      <DependentUpon>PrintCompIssued.aspx</DependentUpon>
-    </Compile>
     <Compile Include="PushPlayerEnrollment_Popup.aspx.cs">
       <DependentUpon>PushPlayerEnrollment_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5533,40 +5494,12 @@
     <Compile Include="DisplaySoftwareVersions.aspx.designer.cs">
       <DependentUpon>DisplaySoftwareVersions.aspx</DependentUpon>
     </Compile>
-    <Compile Include="EarningRulesRules.aspx.cs">
-      <DependentUpon>EarningRulesRules.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EarningRulesRules.aspx.designer.cs">
-      <DependentUpon>EarningRulesRules.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="EarningRuleTestAndValidate.aspx.cs">
-      <DependentUpon>EarningRuleTestAndValidate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="EarningRuleTestAndValidate.aspx.designer.cs">
-      <DependentUpon>EarningRuleTestAndValidate.aspx</DependentUpon>
-    </Compile>
     <Compile Include="EditGroupPermissions.aspx.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="EditGroupPermissions.aspx.designer.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ExpirationRulesAssociate.aspx.cs">
-      <DependentUpon>ExpirationRulesAssociate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRulesAssociate.aspx.designer.cs">
-      <DependentUpon>ExpirationRulesAssociate.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ExpirationRulesRule.aspx.cs">
-      <DependentUpon>ExpirationRulesRule.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRulesRule.aspx.designer.cs">
-      <DependentUpon>ExpirationRulesRule.aspx</DependentUpon>
     </Compile>
     <Compile Include="ExpirationRuleTestValidate.aspx.cs">
       <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
@@ -5591,27 +5524,6 @@
     </Compile>
     <Compile Include="Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeAccounts.aspx.cs">
-      <DependentUpon>MergeAccounts.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeAccounts.aspx.designer.cs">
-      <DependentUpon>MergeAccounts.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeAccountsIDVerification.aspx.cs">
-      <DependentUpon>MergeAccountsIDVerification.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeAccountsIDVerification.aspx.designer.cs">
-      <DependentUpon>MergeAccountsIDVerification.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MergeInquiry.aspx.cs">
-      <DependentUpon>MergeInquiry.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MergeInquiry.aspx.designer.cs">
-      <DependentUpon>MergeInquiry.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PropertyPlay_Popup.aspx.cs">
@@ -5888,13 +5800,6 @@
     <Compile Include="ViewBucketBalances_Popup.aspx.designer.cs">
       <DependentUpon>ViewBucketBalances_Popup.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ViewChoiceCreditSpendHistory_Popup.aspx.cs">
-      <DependentUpon>ViewChoiceCreditSpendHistory_Popup.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ViewChoiceCreditSpendHistory_Popup.aspx.designer.cs">
-      <DependentUpon>ViewChoiceCreditSpendHistory_Popup.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ViewComment_Popup.aspx.cs">
       <DependentUpon>ViewComment_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5982,14 +5887,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AdjustPlayerTier_Popup.aspx" />
-    <Content Include="AdministrationEarningRulesProperties.aspx" />
     <Content Include="AdministrationReport.aspx" />
     <Content Include="AjaxUtility.aspx" />
     <Content Include="Alerts.aspx" />
     <Content Include="CaptureIDImage_Popup.aspx" />
     <Content Include="Certificate.aspx" />
     <Content Include="ChangePassword.aspx" />
-    <Content Include="ChangePasswordExt.aspx" />
     <Content Include="ConfigScreenOLD.aspx" />
     <Content Include="ConfigurationTiersSlice.aspx" />
     <Content Include="ConfigurationTiersSliceOff.aspx" />
@@ -6008,11 +5911,7 @@
     <Content Include="DashBoardTierHistory.aspx" />
     <Content Include="DashBoardTrips.aspx" />
     <Content Include="DisplaySoftwareVersions.aspx" />
-    <Content Include="EarningRulesRules.aspx" />
-    <Content Include="EarningRuleTestAndValidate.aspx" />
     <Content Include="EditGroupPermissions.aspx" />
-    <Content Include="ExpirationRulesAssociate.aspx" />
-    <Content Include="ExpirationRulesRule.aspx" />
     <Content Include="ExpirationRuleTestValidate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Home.aspx" />
@@ -7635,9 +7534,6 @@
     <Content Include="JS\script.js" />
     <Content Include="JS\utility.js" />
     <Content Include="Login.aspx" />
-    <Content Include="MergeAccounts.aspx" />
-    <Content Include="MergeAccountsIDVerification.aspx" />
-    <Content Include="MergeInquiry.aspx" />
     <Content Include="Popup.htm" />
     <Content Include="PropertyPlay_Popup.aspx" />
     <Content Include="Puma - Administration - Software Versions.html" />
@@ -7692,7 +7588,6 @@
     <Content Include="JS\IDScan\SDKLicenseKey.js" />
     <Content Include="PlayerAdvDashBoard.aspx" />
     <Content Include="PlayerTab.aspx" />
-    <Content Include="PrintCompIssued.aspx" />
     <Content Include="SelectPrintCardNumber_Popup.aspx" />
   </ItemGroup>
   <ItemGroup>

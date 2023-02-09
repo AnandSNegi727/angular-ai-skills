@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="SearchMasterEvent.aspx.cs"
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="SearchMasterEvent.aspx.cs"
     Inherits="ATI.Loyalty.WebApp.EventManagement.SearchMasterEvent" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -10,7 +10,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
     <!--stylesheets-->
     <link rel="stylesheet" href="CSS/reset.css" type="text/css" />
     <link rel="stylesheet" href="CSS/layout.css" type="text/css" />

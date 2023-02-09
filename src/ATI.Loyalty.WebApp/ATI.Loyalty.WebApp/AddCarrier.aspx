@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddCarrier.aspx.cs" Inherits="ATI.Loyalty.WebApp.AddCarrier" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddCarrier.aspx.cs" Inherits="ATI.Loyalty.WebApp.AddCarrier" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -16,7 +16,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
-    <title>HALo Web</title>
+    <title>Loyalty Web</title>
 
     <link href="Themes/google-font.css" rel="stylesheet" />
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />

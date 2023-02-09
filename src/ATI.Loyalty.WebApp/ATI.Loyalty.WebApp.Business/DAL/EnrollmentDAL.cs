@@ -446,19 +446,10 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="playerInfo">The player information.</param>
         /// <returns></returns>
-        public static EnrollmentSpyder InsertPlayer(PlayerInfo playerInfo)
+        public static EnrollmentDto InsertPlayer(PlayerInfo playerInfo)
         {
             string connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            EnrollmentSpyder objEnrollmentSpyder = new EnrollmentSpyder();
-            bool isSpyderServiceEnabled = false;
-            string spyderServiceUrl = string.Empty;
-            DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode("SpyderService");
-            if (dsConfig != null && dsConfig.Tables[0].Rows.Count > 0)
-            {
-                isSpyderServiceEnabled = dsConfig.Tables[0].Rows[0]["ConfigValue1"].ToString() == "Y" ? true : false;
-                spyderServiceUrl = dsConfig.Tables[0].Rows[0]["ConfigValue2"].ToString();
-            }
-
+            EnrollmentDto objEnrollmentDto = new EnrollmentDto();            
             //Get Account Digit Conversion config detail
 
             bool isAccountDigitConversionEnabled = false;
@@ -466,13 +457,8 @@ namespace ATI.Loyalty.WebApp.Business
             if (dsAccountConfig != null && dsAccountConfig.Tables[0].Rows.Count > 0)
                 isAccountDigitConversionEnabled = dsAccountConfig.Tables[0].Rows[0]["ConfigValue1"].ToString() == "Y" ? true : false;
 
-            if (isAccountDigitConversionEnabled)
-            {
-                isSpyderServiceEnabled = isSpyderServiceEnabled ? CheckIfPropertyHasSypderMode(playerInfo.EnrollmentPropertyId) : isSpyderServiceEnabled;
-            }
-            IPlayerEnrollment playerEnroll = new EnrollFactory().CreateInstance(isSpyderServiceEnabled, spyderServiceUrl, connectionString);
+            IPlayerEnrollment playerEnroll = new EnrollFactory().CreateInstance(false, string.Empty, connectionString);
             EnrollRequest request = new EnrollRequest();
-            //Assembla Ticket #7684 - BOYD: WebApp / Batch Card Print : Enrollmentment- Spyder accept only 10 character for UserID and SystemUserID - So take take right 10 character if length is greater than 10.
             if (isAccountDigitConversionEnabled)
             {
                 request.CreatedBy = playerInfo.CreatedBy;
@@ -481,6 +467,7 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 request.CreatedBy = playerInfo.CreatedBy.Length > 10 ? playerInfo.CreatedBy.Substring(playerInfo.CreatedBy.Length - 10) : playerInfo.CreatedBy;
             }
+
             request.PropertyId = playerInfo.EnrollmentPropertyId;
             request.DOB = playerInfo.DATEOFBIRTH;
             request.EnrollmentTypeId = playerInfo.EnrollmentTypeId.ToString();
@@ -497,15 +484,8 @@ namespace ATI.Loyalty.WebApp.Business
             request.TitleId = playerInfo.TitleId;
             request.Occupation = playerInfo.Occupation;
             request.IsAccountDigitConversionEnabled = isAccountDigitConversionEnabled;
-
-            if (isSpyderServiceEnabled)//If SpyderService is enabled, Fetch Borrowed property ID for enrolling
-            {
-                request.PropertyId = FetchEnrollmentPropertyID(playerInfo.EnrollmentPropertyId);
-            }
-            objEnrollmentSpyder.IsSpyderServiceEnabled = isSpyderServiceEnabled;
-            objEnrollmentSpyder.EnrolledPropertyId = playerInfo.EnrollmentPropertyId;
-            objEnrollmentSpyder.BorrowedPropertyId = request.PropertyId;
-
+            objEnrollmentDto.EnrolledPropertyId = playerInfo.EnrollmentPropertyId;
+            objEnrollmentDto.BorrowedPropertyId = request.PropertyId;
             try
             {
                 EnrollResponse response = playerEnroll.EnrollPlayer(request);
@@ -513,15 +493,14 @@ namespace ATI.Loyalty.WebApp.Business
                 {
                     playerInfo.PlayerId = response.PlayerId;
                     playerInfo.UniversalPlayerId = response.UniversalPlayerID;
-
-                    objEnrollmentSpyder.PlayerId = response.PlayerId;
-                    objEnrollmentSpyder.UniversalPlayerID = response.UniversalPlayerID;
-                    objEnrollmentSpyder.ErrorDescription = response.ErrorDescription;
-
+                    objEnrollmentDto.PlayerId = response.PlayerId;
+                    objEnrollmentDto.UniversalPlayerID = response.UniversalPlayerID;
+                    objEnrollmentDto.ErrorDescription = response.ErrorDescription;
                     if (playerInfo.UniversalPlayerId != null && playerInfo.UniversalPlayerId.Length < 9)
                     {
                         playerInfo.UniversalPlayerId = playerInfo.UniversalPlayerId.PadLeft(9, '0');
                     }
+
                     string encryptionKey = string.Empty;
                     DataSet dsEncConfig = ConfigDetailsDAL.GetConfigInfoByCode("PIN_ENCRYPTION_KEY");
                     if (dsEncConfig != null && dsEncConfig.Tables[0].Rows.Count > 0)
@@ -531,12 +510,6 @@ namespace ATI.Loyalty.WebApp.Business
 
                     string hexValue = EncryptionUtil.Encrypt(playerInfo.UniversalPlayerId, encryptionKey);
                     UpdatePlayerHex(playerInfo.PlayerId, hexValue);
-
-                    //Update 
-                    if (isSpyderServiceEnabled && request.PropertyId != playerInfo.EnrollmentPropertyId) // Spyder service is enabled and borrowed property is not same as hybrid property
-                    {
-                        UpdatePlayerEnrollmentPropertyId(playerInfo.PlayerId, playerInfo.EnrollmentPropertyId); //Update EnrollmentPropertyID to Hybrid PropertyID 
-                    }
                     //processing player tier bonus
                     var playerBLL = new PlayerBLL();
                     var processTierBonusRequest = new CommonSharedEntity.ProcessTierBonusRequest();
@@ -550,16 +523,16 @@ namespace ATI.Loyalty.WebApp.Business
                 }
                 else
                 {
-                    objEnrollmentSpyder.PlayerId = response.PlayerId;
-                    objEnrollmentSpyder.UniversalPlayerID = response.UniversalPlayerID;
-                    objEnrollmentSpyder.ErrorDescription = response.ErrorDescription;
+                    objEnrollmentDto.PlayerId = response.PlayerId;
+                    objEnrollmentDto.UniversalPlayerID = response.UniversalPlayerID;
+                    objEnrollmentDto.ErrorDescription = response.ErrorDescription;
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("InsertPlayer", "EnrollmentDAL", ex.Message);
             }
-            return objEnrollmentSpyder;
+            return objEnrollmentDto;
         }
 
      
@@ -606,32 +579,6 @@ namespace ATI.Loyalty.WebApp.Business
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("UpdatePlayerHex", "EnrollmentDAL", ex.Message);
-            }
-        }
-
-        /// <summary>
-        /// Updates the player enrollment property identifier.
-        /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <param name="EnrollmentPropertyId">The enrollment property identifier.</param>
-        public static void UpdatePlayerEnrollmentPropertyId(long playerId, long EnrollmentPropertyId)
-        {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_EnrollmentPropertyID_Update");
-            if (playerId != 0)
-            {
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, "@EnrollmentPropertyID", DbType.Int64, EnrollmentPropertyId);
-                db.AddOutParameter(dbCommand, "@ModifiedPlayerId", DbType.Int64, 0);
-            }
-            try
-            {
-                db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerEnrollmentPropertyId", "EnrollmentDAL", ex.Message);
             }
         }
 
@@ -1984,37 +1931,7 @@ namespace ATI.Loyalty.WebApp.Business
             return dsSysnc;
 
         }
-
-        public static bool CheckIfPropertyHasSypderMode(long propertyId)
-        {
-            bool isSpyderMode = true;
-            DataSet dsEnrollmentConfigDetail = GetPropertyEnrollmentConfigDetail(propertyId);
-            if (dsEnrollmentConfigDetail != null && dsEnrollmentConfigDetail.Tables[0].Rows.Count > 0)
-            {
-                isSpyderMode = Convert.ToBoolean(dsEnrollmentConfigDetail.Tables[0].Rows[0]["EnrollmentMode"]) ? true : false;
-            }
-
-            return isSpyderMode;
-        }
-
-        public static DataSet GetPropertyEnrollmentConfigDetail(long propertyId)
-        {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentConfig_GetByPropertyID");
-                db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetPropertyEnrollmentConfigDetail", "EnrollmentDAL", ex.Message);
-            }
-
-            return ds;
-        }
+                
 
         public static long GetContactStatusId(ContactStatusTypeEnum contactStatus)
         {

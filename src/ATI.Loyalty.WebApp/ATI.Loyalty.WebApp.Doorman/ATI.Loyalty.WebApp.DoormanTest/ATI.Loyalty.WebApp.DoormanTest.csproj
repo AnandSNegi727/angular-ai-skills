@@ -2735,65 +2735,64 @@
     <Content Include="Images\Exchange\buttonMatchPlay_ON.png" />
     <Content Include="Images\Exchange\buttonSlotPlay.png" />
     <Content Include="Images\Exchange\buttonSlotPlay_ON.png" />
-    <Content Include="Images\Flex\buttonFlex%28.png" />
-    <Content Include="Images\Flex\buttonFlex%29.png" />
-    <Content Include="Images\Flex\buttonFlexPlus.png" />
-    <Content Include="Images\Flex\buttonFlexMinus.png" />
-    <Content Include="Images\Flex\buttonFlex=.png" />
-    <Content Include="Images\Flex\buttonFlexAnd.png" />
-    <Content Include="Images\Flex\buttonFlexCancel.png" />
-    <Content Include="Images\Flex\buttonFlexDelete.png" />
-    <Content Include="Images\Flex\buttonFlexDown.png" />
-    <Content Include="Images\Flex\buttonFlexF.png" />
-    <Content Include="Images\Flex\buttonFlexF_Active.png" />
-    <Content Include="Images\Flex\buttonFlexF_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexInsert.png" />
-    <Content Include="Images\Flex\buttonFlexLE.png" />
-    <Content Include="Images\Flex\buttonFlexLeft.png" />
-    <Content Include="Images\Flex\buttonFlexLT.png" />
-    <Content Include="Images\Flex\buttonFlexM.png" />
-    <Content Include="Images\Flex\buttonFlexM_Active.png" />
-    <Content Include="Images\Flex\buttonFlexM_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexNot.png" />
-    <Content Include="Images\Flex\buttonFlexOr.png" />
-    <Content Include="Images\Flex\ButtonFlexPostAction.png" />
-    <Content Include="Images\Flex\buttonFlexPostAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction.png" />
-    <Content Include="Images\Flex\buttonFlexPreAction_ON.png" />
-    <Content Include="Images\Flex\buttonFlexRefresh.png" />
-    <Content Include="Images\Flex\buttonFlexReturn.png" />
-    <Content Include="Images\Flex\ButtonFlexRule.png" />
-    <Content Include="Images\Flex\buttonFlexRule_ON.png" />
-    <Content Include="Images\Flex\buttonFlexS.png" />
-    <Content Include="Images\Flex\buttonFlexSu.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Active.png" />
-    <Content Include="Images\Flex\buttonFlexSu_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexS_Active.png" />
-    <Content Include="Images\Flex\buttonFlexS_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT.png" />
-    <Content Include="Images\Flex\ButtonFlexTh.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Active.png" />
-    <Content Include="Images\Flex\buttonFlexTh_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexT_Active.png" />
-    <Content Include="Images\Flex\buttonFlexT_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexUp.png" />
-    <Content Include="Images\Flex\buttonFlexValidate.png" />
-    <Content Include="Images\Flex\buttonFlexW.png" />
-    <Content Include="Images\Flex\buttonFlexW_Active.png" />
-    <Content Include="Images\Flex\buttonFlexW_Selected.png" />
-    <Content Include="Images\Flex\buttonFlexGT.png" />
-    <Content Include="Images\Flex\buttonFlexGE.png" />
-    <Content Include="Images\Flex\buttonFlex_aster.png" />
-    <Content Include="Images\Flex\buttonFlex_divide.png" />
+    <Content Include="Images\Rewards\buttonRewards%28.png" />
+    <Content Include="Images\Rewards\buttonRewards%29.png" />
+    <Content Include="Images\Rewards\buttonRewardsPlus.png" />
+    <Content Include="Images\Rewards\buttonRewardsMinus.png" />
+    <Content Include="Images\Rewards\buttonRewards=.png" />
+    <Content Include="Images\Rewards\buttonRewardsAnd.png" />
+    <Content Include="Images\Rewards\buttonRewardsCancel.png" />
+    <Content Include="Images\Rewards\buttonRewardsDelete.png" />
+    <Content Include="Images\Rewards\buttonRewardsDown.png" />
+    <Content Include="Images\Rewards\buttonRewardsF.png" />
+    <Content Include="Images\Rewards\buttonRewardsF_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsF_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsInsert.png" />
+    <Content Include="Images\Rewards\buttonRewardsLE.png" />
+    <Content Include="Images\Rewards\buttonRewardsLeft.png" />
+    <Content Include="Images\Rewards\buttonRewardsLT.png" />
+    <Content Include="Images\Rewards\buttonRewardsM.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsM_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsNot.png" />
+    <Content Include="Images\Rewards\buttonRewardsOr.png" />
+    <Content Include="Images\Rewards\ButtonRewardsPostAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPostAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction.png" />
+    <Content Include="Images\Rewards\buttonRewardsPreAction_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsRefresh.png" />
+    <Content Include="Images\Rewards\buttonRewardsReturn.png" />
+    <Content Include="Images\Rewards\ButtonRewardsRule.png" />
+    <Content Include="Images\Rewards\buttonRewardsRule_ON.png" />
+    <Content Include="Images\Rewards\buttonRewardsS.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsSu_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsS_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT.png" />
+    <Content Include="Images\Rewards\ButtonRewardsTh.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsTh_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsT_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsUp.png" />
+    <Content Include="Images\Rewards\buttonRewardsValidate.png" />
+    <Content Include="Images\Rewards\buttonRewardsW.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Active.png" />
+    <Content Include="Images\Rewards\buttonRewardsW_Selected.png" />
+    <Content Include="Images\Rewards\buttonRewardsGT.png" />
+    <Content Include="Images\Rewards\buttonRewardsGE.png" />
+    <Content Include="Images\Rewards\buttonRewards_aster.png" />
+    <Content Include="Images\Rewards\buttonRewards_divide.png" />
     <Content Include="Images\NextMonth.png" />
     <Content Include="Images\NoImage.png" />
     <Content Include="Images\PreviousMonth.png" />
     <Content Include="JS\jquery.min.js" />
     <Content Include="ManageAchiever.aspx" />
     <Content Include="ManageAchieverList.aspx" />
-    <Content Include="ManageFlexRule.aspx" />
-    <Content Include="ManageFlexRuleList.aspx" />
-    <Content Include="ManageFlexRuleList1.aspx" />
+    <Content Include="ManageRewardsRule.aspx" />
+    <Content Include="ManageRewardsRuleList.aspx" />
     <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ManagePrize.aspx" />
     <Content Include="ProgressTest.aspx" />
@@ -3051,26 +3050,19 @@
     <Compile Include="ManageAchieverList.aspx.designer.cs">
       <DependentUpon>ManageAchieverList.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRule.aspx.designer.cs">
-      <DependentUpon>ManageFlexRule.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRule.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageFlexRuleList.aspx.designer.cs">
-      <DependentUpon>ManageFlexRuleList.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageFlexRuleList1.aspx.cs">
-      <DependentUpon>ManageFlexRuleList1.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageFlexRuleList1.aspx.designer.cs">
-      <DependentUpon>ManageFlexRuleList1.aspx</DependentUpon>
+    <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
+      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManagePrize.aspx.cs">
       <DependentUpon>ManagePrize.aspx</DependentUpon>
@@ -3132,7 +3124,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Flex\" />
     <Folder Include="UCConfig\Images\" />
   </ItemGroup>
   <ItemGroup>

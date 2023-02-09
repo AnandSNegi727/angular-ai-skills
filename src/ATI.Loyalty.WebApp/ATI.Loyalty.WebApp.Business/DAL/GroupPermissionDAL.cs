@@ -1161,7 +1161,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader["FunctionName"].ToString().ToUpper().Trim() == "ADDVOIDPLAYERRATING") { ObjGroupPermissionInfo.VPR_ADDVOIDPLAYERRATING = true; }
 
 
-                        //HALo Pay Plus
+                        //Loyalty Pay Plus
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "PP_VIEWPAYPLUSTAB") { ObjGroupPermissionInfo.PP_VIEWPAYPLUSTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "PP_VIEWLOGS") { ObjGroupPermissionInfo.PP_VIEWLOGS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "PP_VIEWPAYPLUSFLAG") { ObjGroupPermissionInfo.PP_VIEWPAYPLUSFLAG = true; }
