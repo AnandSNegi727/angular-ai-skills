@@ -264,19 +264,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         case 2:
                             {
                                 StatusComboBox.SelectedValue = 2;
-                                chkOptin.IsChecked = true;
                             }
                             break;
                         case 4:
                             {
                                 StatusComboBox.SelectedValue = 0;
-                                chkOptin.IsChecked = false;
                             }
                             break;
                         case 5:
                             {
                                 StatusComboBox.SelectedValue = 5;
-                                chkOptin.IsChecked = false;
                             }
                             break;
                     }
