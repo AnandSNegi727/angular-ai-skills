@@ -631,7 +631,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             errorMessages += ValidateType();
             errorMessages += ValidatePrefered();
             errorMessages += ValidateTempAddress();
-            errorMessages += ValidateOptIn();
             errorMessages += ValidateGlobalPreference();
 
             if (string.IsNullOrEmpty(errorMessages))
@@ -1705,65 +1704,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return message;
         }
-        /// <summary>
-        /// Validates the opt in.
-        /// </summary>
-        /// <returns></returns>
-        private string ValidateOptIn()
-        {
-            string message = string.Empty;
-
-            var savedAddress = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
-            var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
-
-            if (savedAddress.Count != address.Count)
-            {
-                if (stkpnlAddress.IsVisible)
-                {
-                    EnrollmentTypeCriteria enrollmentTypeCriteria = clientManager.GetEnrollmentRequiredField(Convert.ToInt64(EnrollmentTypeComboBox.SelectedValue));
-                    if (App.OtherCriteria != null && !App.OtherCriteria.DefaultOptIn)
-                        return message;
-
-                    bool isAddressRequired = enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(a => a.FieldName == "Address").IsRequired;
-                    if (isAddressRequired)
-                    {
-                        if (address.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-                            message += ",OptIn must be checked for address";
-                    }
-                    else
-                    {
-                        if (address.Where(x => (Convert.ToInt64(x.TypeComboBox.SelectedValue) > 0 || !string.IsNullOrEmpty(x.txtAddressLine1.Text)) && Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-                            message += ",OptIn must be checked for address";
-                    }
-                }
-            }
-            //if (stkpnlEmailAddress.IsVisible)
-            //{
-            //    var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
-            //    if (emails.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for email";
-            //}
-            //if (stkpnlSMS.IsVisible)
-            //{
-            //    var sms = stkpnlSMS.Children.OfType<uctlPlayerSMS>().ToList();
-            //    if (sms.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for sms";
-            //}
-            //if (stkpnlSocialNetwork.IsVisible)
-            //{
-            //    var socials = stkpnlSocialNetwork.Children.OfType<uctlPlayerSocial>().ToList();
-            //    if (socials.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for social";
-            //}
-            //if (stkpnlTelephone.IsVisible)
-            //{
-            //    var telephones = stkpnlTelephone.Children.OfType<uctlPlayerTelephone>().ToList();
-            //    if (telephones.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for telephone";
-            //}
-            return message;
-        }
-
         private string ValidateTempAddress()
         {
             string message = string.Empty;
