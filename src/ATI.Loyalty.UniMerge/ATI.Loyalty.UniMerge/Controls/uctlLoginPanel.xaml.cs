@@ -33,14 +33,6 @@ namespace QuickMerge.Controls
         /// </summary>
         private const string FAILED = "Failed";
         /// <summary>
-        /// The bulkcardprint
-        /// </summary>
-        private const string UNIMERGE = "UniMerge";
-        /// <summary>
-        /// The successfull
-        /// </summary>
-        private const string SUCCESSFULL = "Successfull";
-        /// <summary>
         /// The filter
         /// </summary>
         private const string FILTER = "DefaultFlag = 1";
@@ -94,7 +86,15 @@ namespace QuickMerge.Controls
         /// The unmergeoperation
         /// </summary>
         private const string UNMERGEOPERATION = "UNMERGEOPERATION";
-        
+
+        /// <summary>
+        /// The unimerge
+        /// </summary>
+        private const string UNIMERGE = "UniMerge";
+        /// <summary>
+        /// The successful
+        /// </summary>
+        private const string SUCCESSFUL = "Successful";
         /// <summary>
         /// The walletmerge
         /// </summary>
@@ -197,7 +197,7 @@ namespace QuickMerge.Controls
             var domain = TxtDomainName.Text;
             bool loginSuccess = false;
             HostName = Dns.GetHostName();
-            IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
+            App.IpAddress = IpAddress = Dns.GetHostEntry(HostName).AddressList[0].ToString();
 
             if (!String.IsNullOrWhiteSpace(userId) && !String.IsNullOrWhiteSpace(password) && !String.IsNullOrWhiteSpace(domain))
             {
@@ -246,7 +246,7 @@ namespace QuickMerge.Controls
                         Window parentWindow = Application.Current.MainWindow;
                         var ucHeader = (Controls.uctlHeader)parentWindow.FindName(HEADER);
                         if (ucHeader != null) ucHeader.WillShowMenu();
-                        _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, SUCCESSFULL, App.UserDefaultPropId, IpAddress);
+                        _serviceClient.OverrideLogLoginResult(userId, UNIMERGE, SUCCESSFUL, App.UserDefaultPropId, IpAddress);
                         _serviceClient.AddUpdateUserLogin(TxtDomainName.Text, UsernameTextBox.Text);
 
                         MergeUtlity.Redirect(this, Constants.UcHome);

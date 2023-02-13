@@ -1,4 +1,6 @@
+using ATI.Loyalty.OfferImport.DAL;
 using ATI.Loyalty.OfferImport.Entities;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -13,6 +15,14 @@ namespace ATI.Loyalty.OfferImport
     /// <seealso cref="System.Windows.Application" />
     public partial class App : Application
     {
+        /// <summary>
+        /// The bulkcardprint
+        /// </summary>
+        private const string OFFERIMPORT = "Offer Import";
+        /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFULL = "Successful";
         /// <summary>
         /// Gets or sets the run identifier.
         /// </summary>
@@ -55,6 +65,11 @@ namespace ATI.Loyalty.OfferImport
         /// The m reset event
         /// </summary>
         private static ManualResetEvent _mResetEvent;
+
+        /// <summary>
+        /// The ip address
+        /// </summary>
+        public static string IpAddress { get; set; }
 
         /// <summary>
         /// Gets or sets the m reset event.
@@ -245,5 +260,18 @@ namespace ATI.Loyalty.OfferImport
         public static bool IsDAPOVERRIDEGranted { get; set; }
         public static bool IsPrivateOfferGranted { get; set; }
         public static bool IsAssignBulkPrivateOfferGranted { get; set; }
+
+        private void Application_Exit(object sender, ExitEventArgs e)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(App.CurrentUserId))
+                    AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(App.CurrentUserId, OFFERIMPORT, SUCCESSFULL, App.UserDefaultPropId, IpAddress, true);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDal.ErrorLog("Application_Exit", "Application_Event", ex.ToString());
+            }
+        }
     }
 }

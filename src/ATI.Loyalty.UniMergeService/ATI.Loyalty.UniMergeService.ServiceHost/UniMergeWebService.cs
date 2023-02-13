@@ -1221,14 +1221,15 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public void OverrideLogLoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        /// <param name="isLogoff">if set to <c>true</c> [is logoff].</param>
+        public void OverrideLogLoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
         {
             _logger.Info("UniMergeWebService - OverrideLogLoginResult - Start");
             _logger.Log(string.Format("OverrideLogLoginResult Request UserID = {0}, ApplicationName = {1}, Result = {2}, PropertyID = {3}, IPAddress = {4}", userId, applicationName, result, propertyId, ipAddress));
 
             try
             {
-                _uniMergeServiceDAL.OverrideLogLoginResult(userId, applicationName, result, propertyId, ipAddress);
+                _uniMergeServiceDAL.OverrideLogLoginResult(userId, applicationName, result, propertyId, ipAddress, isLogoff);
             }
             catch (Exception ex)
             {

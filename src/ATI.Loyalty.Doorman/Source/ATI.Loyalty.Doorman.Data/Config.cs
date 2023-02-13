@@ -306,7 +306,8 @@ namespace HA.HALo.Lounge.Data
                     ReasonCodes = db.usp_UC_X_ReasonCode_Get_Lounge(),
                     TierDisplayText = "Tier",
                     PropCodes = db.usp_uc_x_property_getAll(),
-                    Success = true
+                    Success = true,
+                    PropertyId = objProperty.PropertyID,
                 };
 
                 appData.TierDisplayText = data.SafeString(GetConfigValue(LoungeConstants.TierDisplayName));

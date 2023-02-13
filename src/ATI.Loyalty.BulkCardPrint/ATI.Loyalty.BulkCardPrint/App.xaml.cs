@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Threading;
@@ -22,6 +23,13 @@ namespace BatchEnrollCardPrint
         public static string AdGroupList { get; set; }
         public static string AssociatedPropertyIDs { get; set; }
         public static long UserDefaultPropId { get; set; }
+        /// <summary>
+        /// Gets or sets the ip address.
+        /// </summary>
+        /// <value>
+        /// The ip address.
+        /// </value>
+        public static string IpAddress { get; set; }
 
         public static int SessionUserId { get; set; }
 
@@ -41,6 +49,15 @@ namespace BatchEnrollCardPrint
 
         public static long CardBatchRunId { get; set; }
         public static bool IsMaxCardEnabled { get; set; }
+
+        /// <summary>
+        /// The bulkcardprint
+        /// </summary>
+        private const string BULKCARDPRINT = "Bulk Card Print";
+        /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFUL = "Successful";
         public static void LoadData()
         {
             try
@@ -80,6 +97,27 @@ namespace BatchEnrollCardPrint
             {
                 MessageBox.Show("Database not accessible.");
                 App.Current.Shutdown();
+            }
+        }
+
+        /// <summary>
+        /// Handles the Exit event of the Application control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="ExitEventArgs"/> instance containing the event data.</param>
+        private void Application_Exit(object sender, ExitEventArgs e)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(App.CurrentUserId))
+                {
+                    AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult(App.CurrentUserId, BULKCARDPRINT, SUCCESSFUL, UserDefaultPropId, IpAddress, true);
+                    App.CurrentUserId = null;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("Application_Exit", "Application_Event", ex.ToString());
             }
         }
     }

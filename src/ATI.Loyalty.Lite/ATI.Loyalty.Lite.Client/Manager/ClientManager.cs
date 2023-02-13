@@ -1072,6 +1072,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
         public static int LoggedInUserId { get; set; } = 0;
 
+        public static string IpAddress { get; set; } = string.Empty;
+
         /// <summary>
         /// It holds state of Offer type checkboxes available on page uctlPlayerAssignedOffers.xaml
         /// </summary>
@@ -9094,11 +9096,11 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogout = false)
         {
             try
             {
-                ATILoyaltyLiteService.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress);
+                ATILoyaltyLiteService.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress, isLogout);
                 logEvent(LogLevel.INFO, USP_UC_L_OVERRIDELOG_LOGINRESULT_SUCCESSFUL);
             }
             catch (Exception ex)
