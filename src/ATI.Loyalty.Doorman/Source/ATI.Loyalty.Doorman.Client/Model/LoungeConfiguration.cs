@@ -2,6 +2,7 @@ using System;
 using System.Net;
 using ATI.Loyalty.Doorman.Client.Properties;
 using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Client.LoungeClient;
 
 namespace HA.HALo.Lounge.Client.Model
 {
@@ -49,7 +50,7 @@ namespace HA.HALo.Lounge.Client.Model
             instance.IsSuccess = false;
             try
             {
-                LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient();
+                LoungeServiceClient client = new LoungeServiceClient();
                 instance.ConfigData = client.GetApplicationData();
                 instance.IsSuccess = instance.ConfigData.Success;
 
@@ -60,6 +61,21 @@ namespace HA.HALo.Lounge.Client.Model
                 instance.IsSuccess = false;
                 String str = ex.Message;
             }
+        }
+
+        /// <summary>
+        /// Logs the user login.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="applicationName">Name of the application.</param>
+        /// <param name="result">The result.</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="ipAddress">The ip address.</param>
+        /// <param name="isLogoff">if set to <c>true</c> [is logoff].</param>
+        public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
+        {
+            LoungeServiceClient client = new LoungeServiceClient();
+            client.LogUserLogin(userId, applicationName, result, propertyId, ipAddress, isLogoff);
         }
     }
 }
