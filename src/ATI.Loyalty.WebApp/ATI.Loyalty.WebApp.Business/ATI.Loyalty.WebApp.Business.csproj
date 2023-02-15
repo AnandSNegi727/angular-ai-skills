@@ -97,9 +97,6 @@
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-9-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
-    <Reference Include="ATI.Loyalty.External.DataMagine, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.External.DataMagine.1.0.0-1-Daily\lib\net462\ATI.Loyalty.External.DataMagine.dll</HintPath>
-    </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-62-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
@@ -406,7 +403,6 @@
     <Compile Include="DAL\CommentTypeDAL.cs" />
     <Compile Include="DAL\CountDownDAL.cs" />
     <Compile Include="DAL\DashBoardBucketAwardDAL.cs" />
-    <Compile Include="DAL\DataMagineDAL.cs" />
     <Compile Include="DAL\EnrollDAL.cs" />
     <Compile Include="DAL\EnrollmentConfigurationDAL.cs" />
     <Compile Include="DAL\EnrollmentDAL.cs" />
