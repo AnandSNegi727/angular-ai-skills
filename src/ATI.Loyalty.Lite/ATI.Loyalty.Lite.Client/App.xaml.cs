@@ -118,6 +118,10 @@ namespace ATI.Loyalty.Lite.Client
         /// 
         /// </summary>
         public delegate void getReasonEventBlock();
+        /// <summary>
+        /// 
+        /// </summary>
+        public delegate void getReasonEventBlockStatus();
 
         /// <summary>
         /// 
@@ -159,6 +163,14 @@ namespace ATI.Loyalty.Lite.Client
         /// The comp value.
         /// </value>
         public static decimal CompValue { get; set; } = 0;
+        /// <summary>
+        /// Gets or sets the Is Chargeless Comp value.
+        /// </summary>
+        /// <value>
+        /// The Is Chargeless Comp.
+        /// </value>
+        public static bool IsChargelessComp { get; set; } = false;
+        
         /// <summary>
         /// Gets or sets the comp item identifier.
         /// </summary>
@@ -531,6 +543,10 @@ namespace ATI.Loyalty.Lite.Client
         /// </value>
         public static List<ReasonCodeInfo> ReasonCodeEventBlockList { get; set; } = new List<ReasonCodeInfo>();
         /// <summary>
+        /// 
+        /// </summary>
+        public static List<ReasonCodeInfo> ReasonCodeEventBlockStatusList { get; set; } = new List<ReasonCodeInfo>();
+        /// <summary>
         /// Gets or sets the reason code adjust theo earning list.
         /// </summary>
         /// <value>
@@ -825,6 +841,9 @@ namespace ATI.Loyalty.Lite.Client
 
                 getReasonEventBlock objgetEventBlock = new getReasonEventBlock(LoadReasonCodeEventBlockList);
                 IAsyncResult AsyncgetEventBlockResult = objgetEventBlock.BeginInvoke(new AsyncCallback(LoadComplete), null);
+
+                getReasonEventBlockStatus objgetEventBlockStatus = new getReasonEventBlockStatus(LoadReasonCodeEventBlockStatusList);
+                IAsyncResult AsyncgetEventBlockStatusResult = objgetEventBlockStatus.BeginInvoke(new AsyncCallback(LoadComplete), null);
 
                 getReasonSecondaryAuthorization objgetReasonSecondaryAuthorization = new getReasonSecondaryAuthorization(loadReasonCodeSecondaryUserAuthorization);
                 IAsyncResult AsyncgetReasonSecondaryAuthorization = objgetReasonSecondaryAuthorization.BeginInvoke(new AsyncCallback(LoadComplete), null);
@@ -1166,6 +1185,21 @@ namespace ATI.Loyalty.Lite.Client
             try
             {
                 ReasonCodeEventBlockList = clientManager.getOverrideReasonCodes((int)ClientManager.OverRideType.EventBlock);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  App LoadReasonCodeEventBlockList :: " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Loads the reason code event block list.
+        /// </summary>
+        private void LoadReasonCodeEventBlockStatusList()
+        {
+            try
+            {
+                ReasonCodeEventBlockStatusList = clientManager.getOverrideReasonCodes((int)ClientManager.OverRideType.EBMUpdateStatus);
             }
             catch (Exception ex)
             {

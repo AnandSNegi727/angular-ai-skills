@@ -301,6 +301,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     contact.OptIn = (bool)chkOptin.IsChecked ? true : false;
                     contact.Status = true;
                     contact.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
+                    contact.BadSocial = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                     if (hdnSocialPrimaryID > 0)
                     {
                         contact.PlayerSocialID = hdnSocialPrimaryID;

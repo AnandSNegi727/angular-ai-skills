@@ -3,6 +3,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -78,7 +79,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _email.AuthorizerID = null;
             _email.TransactionDate = DateTime.Now;
             _email.Active = true;
-            _email.BadEmail = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _email.BadEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+            _email.ExcludeEmail = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
 
             if (validate())
             {

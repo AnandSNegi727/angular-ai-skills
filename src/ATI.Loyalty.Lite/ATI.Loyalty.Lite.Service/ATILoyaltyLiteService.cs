@@ -2798,11 +2798,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);
-                if (allActiveOffers != null && allActiveOffers.Count > 0)
-                {
-                    allActiveOffers = allActiveOffers.Where(x => x.OfferType != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();
-                }
+                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);                
             }
             catch (Exception ex)
             {
@@ -7406,14 +7402,15 @@ namespace ATI.Loyalty.Lite.Service
         /// Gets the scan data by key.
         /// </summary>
         /// <param name="ScanDataKey">The scan data key.</param>
+        /// <param name="propertyId">The scan data key.</param>
         /// <returns>DataSet.</returns>
         [OperationBehavior]
-        public DataSet GetScanDataByKey(string ScanDataKey)
+        public DataSet GetScanDataByKey(string ScanDataKey, long propertyId)
         {
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey);
+                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey,propertyId);
             }
             catch (Exception ex)
             {
@@ -10871,6 +10868,48 @@ namespace ATI.Loyalty.Lite.Service
         {
             return _cardReaderHelper.GetUniversalIdFromMagneticCardSwipeNumber(Convert.ToString(cardSwipe));
 
+        }
+
+        public DataSet AssignSameOffertoMultiplePatron(PatronOffer offer)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                ds = _dataAccessLayer.PlayerOfferBulkUploadInsert(offer);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+
+            return ds;
+        }
+
+        public DataSet RemoveOfferFromMultiPlePlayers(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                ds = _dataAccessLayer.PlayerOfferBulkUpdate(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);   
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+
+            return ds;
         }
         #endregion
     }

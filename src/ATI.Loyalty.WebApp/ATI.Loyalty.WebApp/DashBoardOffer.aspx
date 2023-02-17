@@ -401,7 +401,7 @@
                                         <div class="input-group date datepicker" id="startDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="true" placeholder="<%$Resources:VALIDFROM %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
                                                         <span class="input-group-addon cal" >
-                                                            <i class="fa fa-calendar p-2"></i>
+                                                            <em class="fa fa-calendar p-2"></em>
                                                         </span>
                                                     </div>
                                     </div>
@@ -409,7 +409,7 @@
                                         <div class="input-group date datepicker" id="endDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:VALIDTO %>" ></asp:TextBox>
                                                         <span class="input-group-addon cal">
-                                                            <i class="fa fa-calendar p-2"></i>
+                                                            <em class="fa fa-calendar p-2"></em>
                                                         </span>
                                                     </div>
                                     </div>
@@ -780,7 +780,7 @@
                                        <div class="input-group date datepicker" id="validFrom">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="validFromDate" AutoPostBack="true" placeholder="<%$Resources:VALIDFROM %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
                                                         <span class="input-group-addon cal" >
-                                                            <i class="fa fa-calendar p-2"></i>
+                                                            <em class="fa fa-calendar p-2"></em>
                                                         </span>
                                                     </div>
                                     </div>
@@ -795,7 +795,7 @@
                                         <div class="input-group date datepicker" id="validTo">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="validToDate" AutoPostBack="false" placeholder="<%$Resources:VALIDTO %>" ></asp:TextBox>
                                                         <span class="input-group-addon cal">
-                                                            <i class="fa fa-calendar p-2"></i>
+                                                            <em class="fa fa-calendar p-2"></em>
                                                         </span>
                                                     </div>
                                     </div>

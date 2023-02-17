@@ -74,7 +74,7 @@ namespace ATI.Loyalty.WebApp
         private string AccountStatus = string.Empty;
         private string CreatedBy = string.Empty;
         private string PrizeName = string.Empty;
-        private string User = string.Empty;
+        private string UserName = string.Empty;
         private string ADGroupListIDs = string.Empty;
         private string BucketIDsExceptPromo = string.Empty;
         private string BucketIDs = string.Empty;
@@ -295,7 +295,7 @@ namespace ATI.Loyalty.WebApp
             }
             if (Request.QueryString["User"] != null)
             {
-                User = Request.QueryString["User"].ToString();
+                UserName = Request.QueryString["User"].ToString();
             }
             if (Request.QueryString["PrizeName"] != null)
             {
@@ -776,9 +776,9 @@ namespace ATI.Loyalty.WebApp
                     parameters[i] = new ReportParameter("CreatedBy", CreatedBy, true);
                     i += 1;
                 }
-                if (!string.IsNullOrEmpty(User) && rptParameterInfo["User"] != null)
+                if (!string.IsNullOrEmpty(UserName) && rptParameterInfo["User"] != null)
                 {
-                    parameters[i] = new ReportParameter("User", User, true);
+                    parameters[i] = new ReportParameter("User", UserName, true);
                     i += 1;
                 }
                 if (!string.IsNullOrEmpty(Status) && rptParameterInfo["Status"] != null)

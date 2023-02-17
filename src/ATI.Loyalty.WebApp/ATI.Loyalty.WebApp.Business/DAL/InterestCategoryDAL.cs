@@ -79,30 +79,6 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        public DataSet GetAllInterestCategory()
-        {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            try
-            {
-                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_InterestCategory_GetAll");
-                _db.AddInParameter(dbCommand, "@CreatedDate", DbType.DateTime, null);
-                _db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, null);
-                _db.AddInParameter(dbCommand, "@Active", DbType.Boolean, null);
-                _db.AddInParameter(dbCommand, "@ID", DbType.Int64, null);
-                _db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, null);
-                _db.AddInParameter(dbCommand, "@CreatedBy", DbType.AnsiString, null);
-                _db.AddInParameter(dbCommand, "@UpdatedBy", DbType.AnsiString, null);
-                ds = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InterestCategoryDAL", "GetAllInterestCategory", ex.Message);
-            }
-            return ds;
-        }
-
         public DataSet GetAllInterestCategory(long? ID = null)
         {
             var ds = new DataSet();

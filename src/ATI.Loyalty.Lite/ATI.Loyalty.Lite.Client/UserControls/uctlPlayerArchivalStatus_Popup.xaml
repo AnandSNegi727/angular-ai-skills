@@ -67,6 +67,6 @@
             <Button Margin="10" Name="DoNotArchiveButton" Click="btnNotArchivePlayer_Click" Style="{StaticResource DoNotArchiveButtonStyle}" Grid.Column="1" Grid.Row="1"  HorizontalAlignment="Left"></Button>
             <Button Margin="10" Name="RemoveDoNotArchiveButton" Click="btnNotArchivePlayer_Click" Style="{StaticResource RemoveDoNotArchiveButtonStyle}" Grid.Column="1" Grid.Row="1" Visibility="Hidden" HorizontalAlignment="Left"></Button>
         </Grid>
-        <Label Content="" Foreground="Red" FontSize="11" Name="lblMessage" HorizontalContentAlignment="Center" Grid.Row="6" VerticalAlignment="Center" Grid.ColumnSpan="3" Visibility="Collapsed"/>
+        <TextBlock TextWrapping="Wrap" Text="" Foreground="Red" FontSize="11" Name="lblMessage" HorizontalAlignment="Center" TextAlignment="Center" Grid.Row="6" VerticalAlignment="Center" Grid.ColumnSpan="3" Visibility="Collapsed"/>
     </Grid>
 </UserControl>

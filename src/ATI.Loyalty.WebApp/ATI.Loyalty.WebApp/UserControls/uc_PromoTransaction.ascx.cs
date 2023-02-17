@@ -1,13 +1,7 @@
-using BUSINESS;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -18,10 +12,6 @@ namespace ATI.Loyalty.WebApp.UserControls
     public partial class uc_PromoTransaction : System.Web.UI.UserControl
     {
         #region Variable Declaration
-        /// <summary>
-        /// The manager
-        /// </summary>
-        ExpirationRulesBucketManager _manager;
         /// <summary>
         /// The error message
         /// </summary>

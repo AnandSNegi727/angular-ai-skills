@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:utilities="clr-namespace:ATI.Loyalty.Lite.Client.Utilities" 
              xmlns:igEditors="http://infragistics.com/Editors"
              mc:Ignorable="d" 
               Height="166" d:DesignHeight="500"  d:DesignWidth="500" Width="500" Loaded="UctlPlayerTelephone_OnLoaded" Unloaded="UctlPlayerTelephone_OnUnloaded">
@@ -43,7 +44,7 @@
 
 
                         <ComboBox Name="TypeComboBox" Grid.Row="1" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" Background="White" VerticalAlignment="Center" ></ComboBox>
-                        <TextBox Name="txtTelephoneNumber" Grid.Row="2" Grid.Column="1" MaxLength="15" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" LostFocus="txtTelephoneNumber_LostFocus"></TextBox>
+                        <utilities:MaskedTextBox x:Name="txtTelephoneNumber" Mask="Phone10Digit" Grid.Row="2" Grid.Column="1" MaxLength="15" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" LostFocus="txtTelephoneNumber_LostFocus"></utilities:MaskedTextBox>
                         <ComboBox Name="StatusComboBox" Grid.Row="3" Grid.Column="1" Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="White" DropDownClosed="StatusComboBox_DropDownClosed"></ComboBox>
                         <Label x:Name="lblhidnvalue" Visibility="Hidden"></Label>
                         <Label x:Name="labelDelete" Grid.Row="0" Grid.Column="3" FontSize="10px" FontWeight="Bold" Height="22" Width="80" Content="Delete" Visibility="Collapsed" HorizontalAlignment="Left" MouseLeftButtonDown="labelDelete_MouseLeftButtonDown" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="Black" Foreground="White"  HorizontalContentAlignment="Center"  />

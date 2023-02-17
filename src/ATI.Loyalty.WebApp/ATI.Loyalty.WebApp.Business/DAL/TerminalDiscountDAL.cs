@@ -1,15 +1,12 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using Entity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using System.Data.SqlTypes;
-using Entity;
-using ATI.Loyalty.Rewards.DAL;
-using ATI.Loyalty.WebApp.Business;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Rewards.DAL;
 
 namespace BUSINESS.DAL
 {

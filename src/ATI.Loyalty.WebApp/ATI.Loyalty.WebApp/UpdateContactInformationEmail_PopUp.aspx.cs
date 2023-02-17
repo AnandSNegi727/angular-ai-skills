@@ -16,6 +16,7 @@ using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -268,8 +269,9 @@ namespace ATI.Loyalty.WebApp
 			playerEmail.Primary = chkpreferred.Checked;
 			playerEmail.Preferred = chkpreferred.Checked;
 			playerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
-			playerEmail.BadEmail = Convert.ToInt64(ddlStatus.SelectedValue) == 5;
-			return playerEmail;
+			playerEmail.BadEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+            playerEmail.ExcludeEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+            return playerEmail;
 		}
 
 

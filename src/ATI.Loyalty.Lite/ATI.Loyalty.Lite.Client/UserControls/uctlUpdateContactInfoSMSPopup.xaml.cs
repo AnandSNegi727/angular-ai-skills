@@ -11,6 +11,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -172,7 +173,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             _sms.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
             _sms.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
             _sms.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
-            _sms.BadSMS = StatusComboBox.Text.Equals("Bad", StringComparison.InvariantCultureIgnoreCase);
+            _sms.BadSMS = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
             if (validate())
             {
                 if (Action == "Add")

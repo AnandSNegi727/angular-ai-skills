@@ -26,7 +26,7 @@
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label ID="lblTelephoneNumber" CssClass="col-form-label" runat="server" Text="Telephone Number"></asp:Label>
-                    <asp:TextBox ID="txtTelephoneNumber"  runat="server" MaxLength="13" CssClass="form-control form-control-sm"></asp:TextBox>
+                    <asp:TextBox ID="txtTelephoneNumber"  runat="server" MaxLength="14" CssClass="form-control form-control-sm"></asp:TextBox>
                     <asp:Label ID="reqTelephoneNumber" Text="Required" runat="server" Visible="false" CssClass="error"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
@@ -40,7 +40,14 @@
 </div>
 
 <script type="text/javascript" data-tag='EnrollmentScript'>
-
+    $(document).ready(function () {
+        var phones = [{ "mask": "(###) ###-####" }];
+    $('#<%=txtTelephoneNumber.ClientID%>').inputmask({
+                mask: phones,
+                greedy: false,
+                definitions: { '#': { validator: "[0-9]", cardinality: 1 } }
+            });        
+    });
     var isChecked = true;
     $('#<%= rbtPreferred.ClientID %>').click(function () {
         $('#section').find('.divTelephone').find('input:radio').prop('checked', false);

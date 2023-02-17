@@ -15,8 +15,6 @@ namespace BUSINESS.Manager
     {
         private readonly IEnrollmentConfigurationDAL _enrollmentConfigurationDAL = null;
 
-        DataSet dsEnrollmentConfiguration = new DataSet();
-
         #region Constructor
         /// <summary>
         /// Initializes a new instance of the <see cref="ExpenseRevenueManager"/> class.
@@ -40,15 +38,13 @@ namespace BUSINESS.Manager
 
         public DataSet GetAllActiveProperties()
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetAllActiveProperties();
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetAllActiveProperties();
+		}
 
         public DataSet GetAccountTypeMaster(long? AccountTypeMasterID)
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetAccountTypeMaster(AccountTypeMasterID);
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetAccountTypeMaster(AccountTypeMasterID);
+		}
 
         public List<EnrollmentTypeField> GetEnrollmentTypeField(long? EnrollmentTypeFieldID)
         {
@@ -58,9 +54,8 @@ namespace BUSINESS.Manager
 
         public DataSet GetEnrollmentType(long? EnrollmentTypeID, string EnrollmentName, bool? IsActive, long? PropertyID)
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetEnrollmentType(EnrollmentTypeID, EnrollmentName, IsActive, PropertyID);
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetEnrollmentType(EnrollmentTypeID, EnrollmentName, IsActive, PropertyID);
+		}
 
         public EnrollmentTypeCriteria GetEnrollmentTypeCriteria(long? AccountTypeID)
         {
@@ -126,15 +121,13 @@ namespace BUSINESS.Manager
 
         public DataSet GetAddressType()
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetAddressType();
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetAddressType();
+		}
 
         public DataSet GetCountryCode()
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetCountryCode();
-            return dsEnrollmentConfiguration;
-        }
+            return EnrollmentConfigurationDAL.GetCountryCode();
+		}
 
         public long InsertOtherCriteria(OtherCriteria otherCriteria)
         {
@@ -155,9 +148,8 @@ namespace BUSINESS.Manager
         #region Identification Criteria
         public DataSet GetIdentificationType(string filterValue)
         {
-            dsEnrollmentConfiguration = EnrollmentConfigurationDAL.GetIdentificationType(filterValue);
-            return dsEnrollmentConfiguration;
-        }
+	        return EnrollmentConfigurationDAL.GetIdentificationType(filterValue);
+		}
 
         public List<IdentificationTypeField> GetIdentificationFields(long IdentificationMasterID)
         {

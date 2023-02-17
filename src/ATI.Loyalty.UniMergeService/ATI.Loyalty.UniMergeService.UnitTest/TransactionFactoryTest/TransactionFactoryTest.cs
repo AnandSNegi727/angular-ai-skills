@@ -6,6 +6,7 @@ using Moq;
 using OasisLoyalty.UniMergeService.Business.TransactionFactory;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
 {
@@ -20,6 +21,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
         private Mock<ILogger> _logger = null;
         private Mock<IUniMergeServiceDAL> _unimergeServiceDAL = null;
         private Mock<IPennUnivDBDB> _pennUnivDB = null;
+        private Mock<IPlayerMergeS2SMessage151> _playerMergeS2SMessage151 = null;
 
         #endregion
 
@@ -71,6 +73,8 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
             Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
             _pennUnivDB = new Mock<IPennUnivDBDB>();
             Unity.CheckRegistered<IPennUnivDBDB>(_pennUnivDB.Object);
+            _playerMergeS2SMessage151 = new Mock<IPlayerMergeS2SMessage151>();
+            Unity.CheckRegistered<IPlayerMergeS2SMessage151>(_playerMergeS2SMessage151.Object);
 
         }
         #endregion
@@ -136,7 +140,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
         {
             //Arrange
             _mergeTransactionDetail.Action = TXT_U;
-
+            _playerMergeS2SMessage151.Setup(x=> x.SendMergeToServiceBus(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>())).Returns(true);
             //Act
             var transaction = _transactionFactory.Generate(_mergeTransactionDetail);
 

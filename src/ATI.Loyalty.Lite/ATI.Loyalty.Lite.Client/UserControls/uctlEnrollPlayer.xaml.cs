@@ -37,6 +37,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private int ONERECORD = 1;
         private const string CAPTUREIMAGEPREVIEW = "Capture Image";
         private const string IMAGEPREVIEW = "Image Preview";
+        private bool isTemporaryPlayer = false;
 
         ClientManager clientManager = new ClientManager();
         List<string> lstGetLengthFAL = new List<string>();
@@ -192,6 +193,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     txtFirstName.Focus();
                     ClientManager.TempAccount = false;
+                    isTemporaryPlayer = true;
                 }
 
 
@@ -736,7 +738,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     int resultInsert = clientManager.ImageToDatabase(PlayerId, playerIDImage, CardIDImageBytes);
                 }
 
-                if (IsUpdate)
+                if (IsUpdate && !isTemporaryPlayer)
                 {
                     SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
                 }
@@ -791,7 +793,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 clientManager.SyncPlayerAfterEnrollment(objEnrollmentSpyder.PlayerId, objEnrollmentSpyder.UniversalPlayerID, objEnrollmentSpyder.EnrolledPropertyId, ClientManager.LogedInUser, ClientManager.PropertyID); //push enrollment for ATI Property
             }
         }
-        
+
         private void SyncPlayerAfterUpdate(long playerID, string universalPlayerID)
         {
             try
@@ -1026,7 +1028,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (stkpnlGlobalPreference.IsVisible)
                         global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
 
-                    if (IsUpdate)
+                    if (IsUpdate && !isTemporaryPlayer)
                     {
                         SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
                     }
@@ -1101,6 +1103,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     playerId = Convert.ToInt64(clientManager.UpdatePlayer(objPlayerInfo));
                     objEnrollmentSpyder.PlayerId = playerId;
                     objEnrollmentSpyder.UniversalPlayerID = ClientManager.AccountDetails.UniversalId;
+                    objEnrollmentSpyder.EnrolledPropertyId = objPlayerInfo.EnrollmentPropertyId;
                 }
                 else
                 {
@@ -1507,7 +1510,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     if (address.Where(x => Convert.ToBoolean(x.Preferred.IsChecked)).Count() > 1)
                         message = ",More than 1 address cannot be preferred.";
-                    
+
                     if ((ClientManager.EnrollmentMode != EditMode
                                 && !address.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode == EditMode
@@ -1522,7 +1525,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 var emails = stkpnlEmailAddress.Children
                                         .OfType<uctlPlayerEmail>()
-                                        .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1","0")
+                                        .Where(x => !Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("-1", "0")
                                                     || !Convert.ToString(x.TypeComboBox.SelectedValue).IsIn("-1", "0")
                                                     || !string.IsNullOrEmpty(x.txtEmailAddress.Text))
                                         .ToList();
@@ -1531,11 +1534,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 long defaultValue = DefaultEnrollmentValueId(EnrollmentDefaultEnums.EmailType);
                 if (defaultValue != 0)
                 {
-                    var existingDefaultEmails = emails.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue) == defaultValue.ToString());
+                    var existingDefaultEmails = emails.Where(x => Convert.ToString(x.TypeComboBox.SelectedValue) == defaultValue.ToString());
                     if (existingDefaultEmails?.Any() == true)
                     {
                         var existingDefaultEmail = existingDefaultEmails.FirstOrDefault();
-                        if (existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.txtEmailAddress.Text) && Convert.ToString(existingDefaultEmail.StatusComboBox.SelectedValue).IsIn("-1"))
+                        if (existingDefaultEmail != null && string.IsNullOrEmpty(existingDefaultEmail.txtEmailAddress.Text) && Convert.ToString(existingDefaultEmail.StatusComboBox.SelectedValue).IsIn("0","-1"))
                         {
                             emails = emails.Except(existingDefaultEmails).ToList();
                         }
@@ -1577,7 +1580,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (existingDefaultSMSes?.Any() == true)
                     {
                         var existingDefaultSMS = existingDefaultSMSes.FirstOrDefault();
-                        if (existingDefaultSMS != null && string.IsNullOrEmpty(existingDefaultSMS.txtAccount.Text) && Convert.ToString(existingDefaultSMS.TypeComboBox.SelectedValue).IsIn("-1"))
+                        if (existingDefaultSMS != null && string.IsNullOrEmpty(existingDefaultSMS.txtAccount.Text) && Convert.ToString(existingDefaultSMS.StatusComboBox.SelectedValue).IsIn("0","-1"))
                         {
                             sms = sms.Except(existingDefaultSMSes).ToList();
                         }
@@ -1619,7 +1622,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (existingDefaultSocials?.Any() == true)
                     {
                         var existingDefaultSocial = existingDefaultSocials.FirstOrDefault();
-                        if (existingDefaultSocial != null && string.IsNullOrEmpty(existingDefaultSocial.txtAccount.Text) && Convert.ToString(existingDefaultSocial.TypeComboBox.SelectedValue).IsIn("-1"))
+                        if (existingDefaultSocial != null && string.IsNullOrEmpty(existingDefaultSocial.txtAccount.Text) && Convert.ToString(existingDefaultSocial.StatusComboBox.SelectedValue).IsIn("-1","0"))
                         {
                             socials = socials.Except(existingDefaultSocials).ToList();
                         }
@@ -1661,7 +1664,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (existingDefaultPhones?.Any() == true)
                     {
                         var existingDefaultPhone = existingDefaultPhones.FirstOrDefault();
-                        if (existingDefaultPhone != null && string.IsNullOrEmpty(existingDefaultPhone.txtTelephoneNumber.Text) && Convert.ToString(existingDefaultPhone.TypeComboBox.SelectedValue).IsIn("-1"))
+                        if (existingDefaultPhone != null && string.IsNullOrEmpty(existingDefaultPhone.txtTelephoneNumber.Text) && Convert.ToString(existingDefaultPhone.StatusComboBox.SelectedValue).IsIn("0","-1"))
                         {
                             telephones = telephones.Except(existingDefaultPhones).ToList();
                         }
@@ -2791,10 +2794,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void WaitForScan()
         {
             //string filePath = "c:\\temp\\idcaptured.txt";
-            DataSet ds = clientManager.GetScanDataByKey(ScandataKey);
+            DataSet ds = clientManager.GetScanDataByKey(ScandataKey, ClientManager.PropertyID);
 
             //if (File.Exists(filePath))
-            if (ds != null && ds.Tables[0].Rows.Count > 0)
+            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
             {
                 ScanPopup.Visibility = Visibility.Hidden;
                 ClientManager.IsScanningEnabled = false;
@@ -2835,8 +2838,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         address.txtCity.Text = Convert.ToString(row["City"]);
                         identification.txtIDNumber.Text = Convert.ToString(row["IDNumber"]);
                         txtOccupation.Text = ds.Tables[0].Columns["Occupation"] != null && row["Occupation"] != null ? Convert.ToString(row["Occupation"]) : null;
+
+                        if (identification.CountryComboBox.ItemsSource != null && row["Country"] != null)
+                        {
+                            identification.CountryComboBox.SelectedItem = ((List<CountryCode>)identification.CountryComboBox.ItemsSource).Where(X => X.CountryCodeID == Convert.ToInt64(row["Country"])).FirstOrDefault();
+                        }
+
                         if (identification.ComboState.ItemsSource != null && row["State"] != null)
                             identification.ComboState.SelectedItem = ((List<StateCodeList>)identification.ComboState.ItemsSource).Where(X => X.StateCodeId == Convert.ToInt64(row["State"])).FirstOrDefault();
+
+                        if (address.CountryComboBox.ItemsSource != null && row["Country"] != null)
+                            address.CountryComboBox.SelectedItem = ((List<CountryCode>)address.CountryComboBox.ItemsSource).Where(X => X.CountryCodeID == Convert.ToInt64(row["Country"])).FirstOrDefault();
 
                         if (address.ComboState.ItemsSource != null && row["State"] != null)
                             address.ComboState.SelectedItem = ((List<StateCodeList>)address.ComboState.ItemsSource).Where(X => X.StateCodeId == Convert.ToInt64(row["State"])).FirstOrDefault();
@@ -3227,7 +3239,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
             ImagePopup.PlayerEnrollmentImage.Source = bmp;
-            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);            
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);
 
             //ID Image scan process
             Application.Current.Dispatcher.BeginInvoke(

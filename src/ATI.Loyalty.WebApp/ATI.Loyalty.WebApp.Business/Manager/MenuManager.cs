@@ -90,7 +90,7 @@ namespace ATI.Loyalty.WebApp.Business
             List<MenuDetailsInfo> lstMenuDetailsInfo = new List<MenuDetailsInfo>();
 
             lstMenuDetailsInfo = getAccessMenu(_AdGroupList, false);
-            var _LMenuNames = from _MId in lstMenuDetailsInfo where _MId.ParentAccessMenuId == 0 & _MId.HasAccess == "Y" select _MId;
+            var _LMenuNames = from _MId in lstMenuDetailsInfo where _MId.ParentAccessMenuId == 0 && _MId.HasAccess == "Y" select _MId;
             foreach (var _RootMenus in _LMenuNames)
             {
                 DrawGroupsToMenuBar(lstMenuDetailsInfo,  _RootMenus.AccessMenuId, _RootMenus.MenuName, _RootMenus.DisplayName);

@@ -1,4 +1,5 @@
 using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -198,12 +199,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 return;
             }
-
+            PlayerCompTransaction DComp = (PlayerCompTransaction)this.DiscretionaryCompsxamGrid.ActiveItem;
+            ClientManager.CurrentSelectedCompTransaction = ClientManager.playerEBTransaction = DComp;
             RedeemComp.Visibility = Visibility.Visible;
         }
 
         private void btnViewCompDetail_Click(object sender, RoutedEventArgs e)
         {
+            PlayerCompTransaction DComp = (PlayerCompTransaction)this.DiscretionaryCompsxamGrid.ActiveItem;
+            ClientManager.CurrentSelectedCompTransaction = ClientManager.playerEBTransaction = DComp;
+            ClientManager.IsCompViewDetails = false;
+            ClientManager.Dcomps.Type = DCOMP;
             ViewCompDetails.Visibility = Visibility.Visible;
         }
 
@@ -241,6 +247,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             string decimalFormat = $"F{ClientManager.playerEBTransaction.DataPrecision}";
             PlayerCompTransactionDetail transaction = ClientManager.PlayerTransactionDetail(transactionId).FirstOrDefault();
 
+
+            var data = ClientManager.playerEBTransaction;
+
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.ToList().Where(x => x.DisplayName == data.Bucket).FirstOrDefault();
+            bool numeric = false;
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                numeric = true;
+            }
+
             if (transaction != null)
             {
                 compValue = Math.Abs(Convert.ToDecimal(transaction.RedeemedAmount ?? transaction.IssuedAmount));
@@ -250,7 +266,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     try
                     {
                         ConfirmBox.DialogTitleLabel.Text = VOID_DCOMP_TITLE;
-                        ClientManager.ConfirmVoidUpdateMessage = $"Do you want to Void {transaction.CompItem} for {currencySymbol}{compValue.ToString(decimalFormat)} at the {transaction.Outlet} on the {transaction.Property} on {DateTime.Now.ToShortDateString()}?";
+                        string amt = string.Empty;
+                        if (numeric)
+                        {
+                            amt = data.FormattedCompValue;
+                        }
+                        else
+                        {
+                            amt = data.FormattedCompAmount;
+                        }
+                        ClientManager.ConfirmVoidUpdateMessage = $"Do you want to Void {transaction.CompItem} for {amt.Replace(")", "").Replace("(", "")} at the {transaction.Outlet} on the {transaction.Property} on {DateTime.Now.ToShortDateString()}?";
                         ConfirmBox.Visibility = Visibility.Visible;
                     }
                     catch (Exception ex)
@@ -540,7 +565,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             foreach (var playerComp in lstPLayerComp)
             {
-                playerComp.CompAmount = Convert.ToDecimal(GetFormattedAmount(null, playerComp.CompAmount, playerComp.DataPrecision));
+                bool isNegativeAmount = playerComp.CompAmount < 0;
                 if (TimeZoneInfo.Local != null)
                 {
                     playerComp.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(playerComp.TransactionDTO.UtcDateTime), TimeZoneInfo.Local);
@@ -552,6 +577,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (playerComp.Status.ToUpper() == TransactionType.Issue.ToString().ToUpper()
                    || playerComp.Status.ToUpper() == TransactionType.Void.ToString().ToUpper())
                 {
+                    isNegativeAmount = false;
                     playerComp.CompAmount = Math.Abs(playerComp.CompAmount);
                     playerComp.FormattedCompAmount = FormatUtility.GetFormattedAmount(playerComp.CompAmount, playerComp.DataPrecision, playerComp.CurrencySymbol);
                 }
@@ -563,6 +589,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 {
                     playerComp.CurrencySymbol = string.Empty;
                 }
+                GetFormattedCompValue(playerComp, isNegativeAmount, skip);
+                playerComp.CompAmount = Convert.ToDecimal(GetFormattedAmount(null, playerComp.CompAmount, playerComp.DataPrecision));
             }
 
             if (lstPLayerComp.Count == 0)
@@ -580,6 +608,58 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 NoDiscretionaryComps.Content = "";
             }
         }
+
+
+        private void GetFormattedCompValue(PlayerCompTransaction compTransaction, bool isNegativeAmount, int skip = 0)
+        {
+            bool isNumericBucket = false;
+            decimal numericBucketCoversionRate = 1;
+            string numericBucketCurrencySymbol = String.Empty;
+            string formattedCompValue = string.Empty;
+            var bucketViewInfo = ClientManager.BucketViewInfoCollection.Where(x => x.DisplayName == compTransaction.Bucket).FirstOrDefault();
+            if (bucketViewInfo != null && bucketViewInfo.BucketInfo != null && bucketViewInfo.BucketTypeId == (int)BucketTypeEnum.Numeric)
+            {
+                isNumericBucket = true;
+                var primaryBucketId = (from bucket in bucketViewInfo.BucketInfo
+                                       where bucket.IsPrimaryBucket
+                                       select bucket.Id)?.FirstOrDefault();
+                var bucketInfo = ClientManager.BucketInfoCollection.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                if (bucketInfo != null)
+                {
+                    numericBucketCoversionRate = bucketInfo.ConversionRate ?? 1;
+                    numericBucketCurrencySymbol = bucketInfo.ConversionCurrencySymbol;
+                }
+            }
+
+            if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase) && isNumericBucket)
+            {
+                bool isNegative = compTransaction.CompAmount < 0;
+                if (compTransaction.CompAmount < 0 && skip != 0)
+                    compTransaction.CompAmount = compTransaction.CompAmount * -1;
+                bool isValidInterface = compTransaction.InterfaceName.IsIn(InterfacesEnum.OasisLoyaltyWeb.GetDescription(),
+                                                          InterfacesEnum.LoyaltyLite.GetDescription(),
+                                                          InterfacesEnum.MassImport.GetDescription());
+                if (isValidInterface)
+                {
+                    string compValue = FormatUtility.GetFormattedAmount(numericBucketCurrencySymbol, Math.Abs(compTransaction.CompAmount * numericBucketCoversionRate), compTransaction.DataPrecision);
+                    compTransaction.FormattedCompValue = isNegativeAmount ? $"{"(" + compValue + ")"}" : compValue;
+                }
+                else
+                {
+                    compTransaction.FormattedCompValue = "N/A";
+                }
+            }
+            else if (compTransaction.TransactionInitiator.Equals(TransactionInitiatorsEnum.CompItem.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
+            {
+                compTransaction.FormattedCompValue = compTransaction.FormattedCompAmount;
+            }
+            else
+            {
+                compTransaction.FormattedCompValue = "N/A";
+            }
+        }
+
+
 
         private string GetFormattedAmount(string symbol, decimal amount, int precision)
         {
@@ -677,7 +757,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             var DCompBuckets = ClientManager.DCompBucketViews;
 
-            var selectedBucketView = DCompBuckets.Where( x => x.Id == bucketId).FirstOrDefault();
+            var selectedBucketView = DCompBuckets.Where(x => x.Id == bucketId).FirstOrDefault();
             var isFunctionAuthEnabled = false;
             try
             {

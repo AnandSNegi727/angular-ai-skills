@@ -1,18 +1,21 @@
 ﻿using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.TripConfiguration;
+using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Config.TripConfiguration.LTDTripHistory;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
+using ATI.Loyalty.Models.Enums;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity.Trips;
 using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
@@ -20,16 +23,10 @@ using System.Data;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using CommonShared = ATI.Loyalty.Common.Shared;
 using CommonDataHelper = ATI.Loyalty.Common.Data.Helper;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
-using ATI.Loyalty.Models.BO.Config.TripConfiguration.LTDTripHistory;
-using ATI.Loyalty.WebApp.Entity.Trips;
-using ATI.Loyalty.Models.Enums;
+using CommonShared = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -141,15 +138,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             LoadLTDGrid();
         }
 
-        protected void DdldbTripsDateRange_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            ShowHidePeriodValueControl();
-            SetDateRangeValuePlaceHolderText(ddldbTripsDateRange.SelectedItem.Text);
-            txtTripPeriodValue.Text = String.Empty;
-            lblMessage.Text = String.Empty;
-            updTripSummary.Update();
-        }
-
         protected void LnkTrpNmbr_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(Request.Url.Query))
@@ -190,6 +178,22 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 var searchCriteria = GetLtdSearchOption();
                 PlayerLTDTripHistory ltdTripHistory = ApiHelper.RestApiAccess.GetLTDTripHistory(searchCriteria);
+
+                if (ltdTripHistory != null
+                    && !ltdTripHistory.TripDetails.IsNullOrEmpty())
+                {
+                    if (dateRangeFilterText.Equals(AppConstants.MTD)
+                        || dateRangeFilterText.Equals(AppConstants.YTD)
+                        || dateRangeFilterText.Equals(AppConstants.LastMonthPeriodAttribute)
+                        || dateRangeFilterText.Equals(AppConstants.LastDaysPeriodAttribute))
+                    {
+                        searchCriteria.ToDate = searchCriteria.ToDate.Value.AddDays(-1);
+                        ltdTripHistory.TripDetails = ltdTripHistory.TripDetails
+                            .Where(x => (x.StartDate.ToUniversalTime().Date >= searchCriteria.FromDate.Value.Date && x.StartDate.ToUniversalTime().Date <= searchCriteria.ToDate.Value.Date)
+                                     || (x.EndDate.ToUniversalTime().Date >= searchCriteria.FromDate.Value.Date && x.EndDate.ToUniversalTime().Date <= searchCriteria.ToDate.Value.Date)).ToList();
+                    }
+                }
+
                 if (ltdTripHistory != null
                     && !ltdTripHistory.TripDetails.IsNullOrEmpty())
                 {
@@ -349,7 +353,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             DaysPlayed = GetNumberOfDays(tripGroup.ToList()),
                             TheoWin = FormatUtility.GetFormattedAmount(tripGroup.Sum(t => t.TheoWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
                             ActualWin = FormatUtility.GetFormattedAmount(tripGroup.Sum(t => t.ActualWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
-                            
+
                             IsOfferRedmdNegtve = offerRedeemed < 0,
                             OffersRedeemed = FormatUtility.GetFormattedAmount(offerRedeemed, defaultPrecision, trip.NonPromoOfferCurrency, IstrimExpected: true),
 
@@ -405,14 +409,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         private decimal GetOffersRedeemedValue(long tripNumber, List<BucketViewDetail> bucketViewDetails)
         {
             decimal offersRedeemed = 0;
-            if(!bucketViewDetails.IsNullOrEmpty())
+            if (!bucketViewDetails.IsNullOrEmpty())
             {
                 var tripDetails = bucketViewDetails.Where(x => x.TripNumber == tripNumber);
                 if (!tripDetails.IsNullOrEmpty())
                 {
                     offersRedeemed = tripDetails.Sum(x => x.OffersRedeemed);
                 }
-            }            
+            }
             return offersRedeemed;
         }
 
@@ -729,7 +733,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void ShowHidePeriodValueControl()
         {
             dvTripPeriod.Attributes.CssStyle.Add("display", "none");
-            if(ddldbTripsDateRange.SelectedItem != null)
+            if (ddldbTripsDateRange.SelectedItem != null)
             {
                 var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
                 if (slectedValue != null)
@@ -746,7 +750,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             break;
                     }
                 }
-            }            
+            }
         }
 
         private TripDataSearchOption GetLtdSearchOption()
@@ -763,9 +767,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 Properties = GetSelectedProperties(),
                 RatingTypes = GetSelectedRatingTypes(),
-                TripStatusID = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture) ? (int)TripStatus.Open : (int)TripStatus.Closed,
                 LastTripCount = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCulture) ? Convert.ToInt16(txtTripPeriodValue.Text) : (short)0
             };
+
+            if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP, StringComparison.InvariantCulture))
+            {
+                searchOption.TripStatusID = (int)TripStatus.Open;
+            }
+            else
+            {
+                searchOption.TripStatusID = null;
+            }
 
             return searchOption;
         }
@@ -783,8 +795,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-value).AddDays(AppConstants.NumericOne - startDate.Day);
-                    tripEndDate = startDate.AddMonths(Convert.ToInt32(value)).AddDays(-AppConstants.NumericOne);
+                    startDate = currentPropertyDateTime.AddMonths(-value);
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
                     startDate = currentPropertyDateTime.AddDays(-value);

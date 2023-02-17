@@ -13,6 +13,7 @@ using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -350,8 +351,8 @@ namespace ATI.Loyalty.WebApp
 			UpdateSocialDetails.CreatedBy = _objSessionInfo.LoginName;
 			UpdateSocialDetails.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
 			UpdateSocialDetails.OptIn = chkOptIn.Checked;
-			UpdateSocialDetails.BadSocial = Convert.ToInt32(ddlStatus.SelectedValue) == 5;
-			UpdateSocialDetails.ContactStatusTypeID = Convert.ToInt32(ddlStatus.SelectedValue) > 0 ? Convert.ToInt32(ddlStatus.SelectedValue) : (long?)null;
+			UpdateSocialDetails.BadSocial = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+            UpdateSocialDetails.ContactStatusTypeID = Convert.ToInt32(ddlStatus.SelectedValue) > 0 ? Convert.ToInt32(ddlStatus.SelectedValue) : (long?)null;
 			return UpdateSocialDetails;
 		}
 

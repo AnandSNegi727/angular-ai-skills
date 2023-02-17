@@ -38,6 +38,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string OVERRIDELOG_LOGINRESULT = "AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult";
         private const string APPLICATIONNAME_PARAM = "@applicationName";
         private const string RESULT_PARAM = "@result";
+        private const string ISLOGOFF_PARAM = "@IsLogoff";
         private const string IPADDRESS_PARAM = "@ipAddress";
         private const string OVERRIDELOG_INSERT_PROC = "dbo.USP_UC_L_OverrideLog_LoginResult";
         private const string MERGE_ENQUIRY_SESSION_ID = "@MergeEnquirySessionID";
@@ -158,6 +159,8 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string MERGE_STATUS = "MergeStatus";
         private const string REBUILD_TRIPS = "RebuildTrips";
         private const string MERGE_PLAYER_HOSTS = "MergePlayerHosts";
+        private const string REPROCESSPLAYERRUNNINGBALANCES = "ReprocessPlayerRunningBalances";
+        private const string REPROCESSPLAYERRUNNINGBALANCESAWARDOFFERS = "ReprocessPlayerRunningBalancesAwardOffers";
         private const string GET_PLAYER_HOST_COUNT = "GetplayerHostCount";
         private const string MERGE_PLAYER_PROMO_BALANCES = "MergePlayerPromoBalances";
         private const string GET_PLAYER_MERGE_INFO = "GetMergePlayerInfo";
@@ -257,6 +260,8 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string MERGE_EVENT_BLOCK = "MergeEventBlock";
         private const string MERGE_TRANSPORTATION_MANAGEMENT = "MergeTransportationManagement";
         private const string FILTER = "DefaultFlag = 1";
+        private const string PARAM_REPROCESSFORUNIVERSALPLAYERID = "@ReprocessForUniversalPlayerID";
+
         #endregion
 
         #region SP constants names
@@ -345,6 +350,8 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string WALLETFLAGVALUE = "@WalletFlagValue";
         private const string PLAYERWALLETACCOUNTEXISTS = "PlayerWalletAccountExists";
         private const string GETLINKEDPLAYERACCOUNTS = "GetLinkedPlayerAccounts";
+        private const string USP_RUNNINGBALANCESPLAYERPROPERTYREPROCESS_INS = "EB.usp_RunningBalancesPlayerPropertyReprocess_ins";
+        private const string USP_RUNNINGBALANCESAWARDOFFERREPROCESS_INS = "EB.usp_RunningBalancesAwardOfferReprocess_ins";
         #endregion
         public int CommandTimeout { get { return Properties.Settings.Default.USP_UC_PL_PLAYERMERGE_PLAY; } }
         #region IUniMergeServiceDAL Methods     
@@ -1667,6 +1674,85 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
         }
 
+        /// <summary>
+        /// Reprocesses the player running balances.
+        /// </summary>
+        /// <param name="mergeActionID">The merge action identifier.</param>
+        /// <param name="survivorUniversalPlayerId">The survivor universal player identifier.</param>
+        /// <param name="victimUniversalPlayerId">The victim universal player identifier.</param>
+        /// <param name="universalPropertyId">The universal property identifier.</param>
+        /// <param name="mergeDetailID">The merge detail identifier.</param>
+        /// <returns></returns>
+        public bool ReprocessPlayerRunningBalances(long mergeActionID, string survivorUniversalPlayerId, string victimUniversalPlayerId, long mergeDetailID)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(LOYALTY_DB);
+            Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
+            DataSet dsTransactions = new DataSet();
+            bool result = false;
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand(USP_RUNNINGBALANCESPLAYERPROPERTYREPROCESS_INS))
+                    {
+                        dbCommand.CommandTimeout = Properties.Settings.Default.USP_UC_PL_PLAYERMERGE_PLAY;
+                        db.AddInParameter(dbCommand, PARAM_REPROCESSFORUNIVERSALPLAYERID, DbType.String, $"{survivorUniversalPlayerId},{victimUniversalPlayerId}");
+                        dsTransactions = db.ExecuteDataSet(dbCommand);
+                    }
+                    scope.Complete();
+                    result = true;
+                }
+                InsertUpdateMergeDetail(mergeDetailID, mergeActionID, DateTimeOffset.Now, REPROCESSPLAYERRUNNINGBALANCES, "Success");
+            }
+            catch (Exception ex)
+            {
+                InsertUpdateMergeDetail(mergeDetailID, mergeActionID, DateTimeOffset.Now, REPROCESSPLAYERRUNNINGBALANCES, "Failed");
+                InsertMergeFailed(mergeActionID, DateTimeOffset.Now, UNHANDLEDEXCEPTION_ERRORMESSAGE);
+                ErrorLog(REPROCESSPLAYERRUNNINGBALANCES, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
+            return result;
+        }
+
+
+        /// <summary>
+        /// Reprocesses the player running balances award offers.
+        /// </summary>
+        /// <param name="mergeActionID">The merge action identifier.</param>
+        /// <param name="survivorUniversalPlayerId">The survivor universal player identifier.</param>
+        /// <param name="victimUniversalPlayerId">The victim universal player identifier.</param>
+        /// <param name="mergeDetailID">The merge detail identifier.</param>
+        /// <returns></returns>
+        public bool ReprocessPlayerRunningBalancesAwardOffers(long mergeActionID, string survivorUniversalPlayerId, string victimUniversalPlayerId, long mergeDetailID)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(LOYALTY_DB);
+            Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
+            DataSet dsTransactions = new DataSet();
+            bool result = false;
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand(USP_RUNNINGBALANCESAWARDOFFERREPROCESS_INS))
+                    {
+                        dbCommand.CommandTimeout = Properties.Settings.Default.USP_UC_PL_PLAYERMERGE_PLAY;
+                        db.AddInParameter(dbCommand, PARAM_REPROCESSFORUNIVERSALPLAYERID, DbType.String, $"{survivorUniversalPlayerId},{victimUniversalPlayerId}");
+                        dsTransactions = db.ExecuteDataSet(dbCommand);
+                    }
+                    scope.Complete();
+                    result = true;
+                }
+                InsertUpdateMergeDetail(mergeDetailID, mergeActionID, DateTimeOffset.Now, REPROCESSPLAYERRUNNINGBALANCESAWARDOFFERS, "Success");
+            }
+            catch (Exception ex)
+            {
+                InsertUpdateMergeDetail(mergeDetailID, mergeActionID, DateTimeOffset.Now, REPROCESSPLAYERRUNNINGBALANCESAWARDOFFERS, "Failed");
+                InsertMergeFailed(mergeActionID, DateTimeOffset.Now, UNHANDLEDEXCEPTION_ERRORMESSAGE);
+                ErrorLog(REPROCESSPLAYERRUNNINGBALANCESAWARDOFFERS, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
+            return result;
+        }
         /// <summary>
         /// Inserts the merge failed.
         /// </summary>
@@ -3906,6 +3992,36 @@ namespace OasisLoyalty.UniMergeService.DAL
                 ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.Message);
             }
             return playerFlagAttributes;
+        }
+
+        /// <summary>
+        /// Overrides the log login result.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="applicationName">Name of the application.</param>
+        /// <param name="result">The result.</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="ipAddress">The ip address.</param>
+        /// <param name="isLogoff">The is Log Off.</param>
+        public void OverrideLogLoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(LOYALTY_DB);
+            DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
+            try
+            {
+                db.AddInParameter(dbCommand, USERID, DbType.String, userId);
+                db.AddInParameter(dbCommand, APPLICATIONNAME_PARAM, DbType.String, applicationName);
+                db.AddInParameter(dbCommand, RESULT_PARAM, DbType.String, result);
+                db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
+                db.AddInParameter(dbCommand, IPADDRESS_PARAM, DbType.String, ipAddress);
+                db.AddInParameter(dbCommand, ISLOGOFF_PARAM, DbType.Boolean, isLogoff);
+                db.ExecuteNonQuery(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(OVERRIDE_LOGIN_RESULT, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
         }
 
         #endregion

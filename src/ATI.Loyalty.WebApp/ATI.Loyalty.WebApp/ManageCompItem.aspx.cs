@@ -15,6 +15,9 @@ using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 using ATI.Loyalty.WebApp.Common;
+using Ati.Buckets.Models.BO.BucketStore;
+using static System.Reflection.MethodBase;
+using System.Web.Services;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -28,6 +31,34 @@ namespace ATI.Loyalty.WebApp
 
         #endregion Variable Declaration
 
+        #region Properties
+        protected List<BucketViewInfo> _bucketViewCollection
+        {
+            get
+            {
+                return (Session["BucketsViews"] != null)
+                    ? (List<BucketViewInfo>)Session["BucketsViews"]
+                    : null;
+            }
+            set
+            {
+                Session["BucketsViews"] = value;
+            }
+        }
+
+        protected List<BucketInfo> _bucketInfoCollection
+        {
+            get
+            {
+                return (Session["BucketInfo"] != null)
+                    ? (List<BucketInfo>)Session["BucketInfo"]
+                    : null;
+            }
+            set
+            {
+                Session["BucketInfo"] = value;
+            }
+        }
         private int SessionUserId
         {
             get
@@ -47,7 +78,7 @@ namespace ATI.Loyalty.WebApp
                 ViewState["Comp_Action"] = value;
             }
         }
-
+        #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
             try
@@ -55,6 +86,7 @@ namespace ATI.Loyalty.WebApp
                 SetPagePermissions();
                 if (!IsPostBack)
                 {
+                    InitialSetup();
                     hidActiveFilter.Value = ActiveFilter.Active.ToString();
                     SearchCompItems();
                     BindDDL();
@@ -581,6 +613,7 @@ namespace ATI.Loyalty.WebApp
                 selectedBucketViewsId += $"{item.BucketViewID},";
             });
             hdnSelectedBucket.Value = selectedBucketViewsId;
+            lblCompValueCurrency.Text = lblInternalCompValCurrency.Text = BucketCurrency(selectedBucketViewsId);
         }
 
         protected void btnCancel_Yes_Click(object sender, EventArgs e)
@@ -681,5 +714,65 @@ namespace ATI.Loyalty.WebApp
             return isChanged;
         }
 
+        private void InitialSetup()
+        {
+            try
+            {
+                // Get all active bucketviews
+                if (_bucketViewCollection == null)
+                {
+                    _bucketViewCollection = BucketApiHandler.ApiAccess.GetAllBucketViews()?.Where(bv =>
+                        bv.IsActive && (!bv.PrimaryBucketViewId.HasValue || bv.PrimaryBucketViewId == 0)).ToList();
+                }
+
+                // Get all buckets
+                if (_bucketInfoCollection == null)
+                {
+                    _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private static string BucketCurrency(string bucketViewIds)
+        {
+            string currency = string.Empty;
+            try
+            {
+                var lstBucketViews = (List<BucketViewInfo>)HttpContext.Current.Session["BucketsViews"];
+                var lstBuckets = (List<BucketInfo>)HttpContext.Current.Session["BucketInfo"];
+                if (!string.IsNullOrEmpty(bucketViewIds) && lstBucketViews != null && lstBuckets != null)
+                {
+                    int bucketViewId = Convert.ToInt32(bucketViewIds.Split(',').ToList().FirstOrDefault() ?? "0");
+                    if (bucketViewId > 0)
+                    {
+                        var primaryBucketId = (from bucketView in lstBucketViews
+                                               where bucketView.Id.Equals(bucketViewId)
+                                               from bucket in bucketView.BucketInfo
+                                               where bucket.IsPrimaryBucket
+                                               select bucket.Id)?.FirstOrDefault();
+                        var bucketInfo = lstBuckets.FirstOrDefault(bucket => bucket.ID.Equals(primaryBucketId));
+                        if (bucketInfo != null)
+                        {
+                            currency = bucketInfo.CurrencySymbol ?? bucketInfo.ConversionCurrencySymbol ?? string.Empty;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, "ManageCompItem.aspx.cs", ex.ToString());
+            }
+            return currency;
+        }        
+
+        [WebMethod]
+        public static string GetBucketCurrency(string key)
+        {
+            return BucketCurrency(key);
+        }
     }
 }

@@ -16,6 +16,8 @@ using ATI.Loyalty.Models.BO.Config.TripConfiguration.TripRatings;
 using ATI.Loyalty.WebApp.CommonBase;
 using System.Data.SqlTypes;
 using ATI.Loyalty.WebApp.Utils;
+using System.Web;
+using System.Globalization;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -31,6 +33,13 @@ namespace ATI.Loyalty.WebApp
         private const string STARTDATETIME = "Start Date Time";
         private const string TRANDATETIME = "Transaction Date Time";
         private const string PROPERTY_NAME = "Property Name";
+        private const string EXCESSIVE_COIN_IN_RATING = "Excessive Coin in Rating";
+        private const string STATUS = "Status";
+        private const string PROCESSED = "Processed";
+        private const string UN_PROCESSED = "Unprocessed";
+        private const string IGNORED = "Ignored";
+        private const string NA = "NA";
+        private const string OLD_RATINGID = "OldRatingID";
 
         #region " Data Point Constant "
 
@@ -96,9 +105,8 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                HiddenField hdnDateFormat = (HiddenField)(Page.Master as PUMA).FindControl("hdnDateFormat");
-                if (hdnDateFormat == null) return string.Empty;
-                return hdnDateFormat.Value.Replace('D', 'd');
+                CultureInfo cultureInfo = new CultureInfo(HttpContext.Current.Request.UserLanguages[0]);
+                return cultureInfo.DateTimeFormat.ShortDatePattern;
             }
         }
 
@@ -445,9 +453,29 @@ namespace ATI.Loyalty.WebApp
                             List<KeyValuePair> listOfRating = new List<KeyValuePair>();
                             foreach (var ratingData in dictionary)
                             {
-                                if (!string.IsNullOrEmpty(Convert.ToString(ratingData.Value)))
+                                if (ratingData.Key == STATUS)
                                 {
+                                    var statusValue = ratingData.Value;
+                                    if (Convert.ToString(statusValue) != NA)
+                                    {
+                                        switch (Convert.ToString(ratingData.Value))
+                                        {
+                                            case PROCESSED:
+                                            case IGNORED:
+                                                listOfRating.Add(new KeyValuePair() { Key = ratingData.Key, Value = $"{EXCESSIVE_COIN_IN_RATING} - {ratingData.Value}" });
+                                                break;
 
+                                            default:
+                                                listOfRating.Add(new KeyValuePair() { Key = ratingData.Key, Value = $"{EXCESSIVE_COIN_IN_RATING} - {UN_PROCESSED}" });
+                                                break;
+                                        }
+                                    }
+                                }
+
+                                if (!string.IsNullOrEmpty(Convert.ToString(ratingData.Value))
+                                    && ratingData.Key != STATUS
+                                    && ratingData.Key != OLD_RATINGID)
+                                {
                                     KeyValuePair keyValuePair = new KeyValuePair
                                     {
                                         Key = ratingData.Key.Equals(GAMEDATE, StringComparison.InvariantCultureIgnoreCase) ? LabelNameGamingDte : ratingData.Key
@@ -588,7 +616,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                ratingSearchOption.ToDate = Convert.ToDateTime(txtToDate.Text).AddDays(1);                
+                ratingSearchOption.ToDate = Convert.ToDateTime(txtToDate.Text).AddDays(1);
             }
             ratingSearchOption.IsMaxTripNumber = isMaxNumber;
             ratingSearchOption.Properties = GetAllSelectedPropertyIds();

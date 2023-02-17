@@ -1928,7 +1928,20 @@ namespace BUSINESS.SyncPlayer
                 if ((transactionObject.OutboundTransactionTypeID == TransactionType.PlayerUpdate.ToInteger() || transactionObject.OutboundTransactionTypeID == TransactionType.ForceUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
                 {
                     cacheKeys.Add(universalPlayerId + "-" + ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
-                    AtiBackendApiHelper.AccessApi(sessionUserId).InvalidateCache(cacheKeys, PlayerInfo);
+                    try
+                    {
+                        AtiBackendApiHelper.AccessApi(sessionUserId).InvalidateCache(cacheKeys, PlayerInfo);
+                    }
+                    catch(Exception ex)
+                    {
+                        ErrorLogInfo objErr = new ErrorLogInfo();
+                        objErr.Active = true;
+                        objErr.LogDate = DateTime.Now;
+                        objErr.LogMessage = ex.Message;
+                        objErr.LogType = "PostPublisherMessage";
+                        objErr.SourceType = "Oasis.LoyaltyLiteClient";
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
+                    }
 
                     //Modify TransactionXML
                     string masterPropertyCode = string.Empty;

@@ -347,6 +347,10 @@
                         break;
                     case "ST":
                         document.getElementById('<%= ddlState.ClientID%>').value = keypair[1];
+                        document.getElementById('<%=hdnStateIdentification.ClientID%>').value = keypair[1];
+                        break;
+                    case "CT":
+                        document.getElementById('<%= ddlCountry.ClientID%>').value = keypair[1];
                         break;
                 }
             }

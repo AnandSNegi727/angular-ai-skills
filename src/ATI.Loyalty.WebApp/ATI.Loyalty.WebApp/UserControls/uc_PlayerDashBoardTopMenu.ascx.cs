@@ -1660,7 +1660,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             decimal compAvailable = Convert.ToDecimal(func.FunctionValue7);
                             if (func.FunctionValue1 == COMP_SECONDARY_AUTH || func.FunctionValue1 == COMP_AUTH)
                                 isComp = true;
-                            IssueComp(isComp, authorizer, compValue, compAvailable);
+                            IssueComp(isComp, authorizer, compValue, compAvailable, func.IsChargelessComp);
                         }
                         else
                         {
@@ -1888,7 +1888,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// <param name="authorizer">The authorizer.</param>
         /// <param name="compValue">The comp value.</param>
         /// <param name="compAvailable">The comp available.</param>
-        private void IssueComp(bool isComp, string authorizer, decimal compValue, decimal compAvailable)
+        private void IssueComp(bool isComp, string authorizer, decimal compValue, decimal compAvailable, bool isChargeless)
         {
             try
             {
@@ -1919,7 +1919,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     lblError.Text = GUEST_LIMIT_OVERRIDE;
                 }
-                else if (compAvailable - compValue >= (negativeLimit * -1) && negativeLimit == 0 && func.NegativeLimitExhausted)
+                else if (compAvailable - compValue >= (negativeLimit * -1) && negativeLimit == 0 && func.NegativeLimitExhausted && !isChargeless)
                 {
                     lblError.Text = NEGATIVE_LIMIT_OVERRIDE;
                 }
@@ -1935,7 +1935,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     lblError.Text = GUEST_LIMIT_REACHED;
                 }
-                else if (compAvailable - compValue < (negativeLimit * -1))
+                else if ((compAvailable - compValue < (negativeLimit * -1)) && !isChargeless)
                 {
                     lblError.Text = NEGATIVE_LIMIT_REACHED;
                 }

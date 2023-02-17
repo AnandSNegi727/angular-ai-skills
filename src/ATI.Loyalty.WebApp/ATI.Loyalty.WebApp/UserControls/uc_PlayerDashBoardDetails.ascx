@@ -455,7 +455,7 @@
                                                     <div class="col col-md"></div>
                                                     <div class="col col-md text-right">
                                                         <div class="form-check">
-                                                            <asp:CheckBox ID="chkIncludeZeroBalance" runat="server" Text="Include Buckets with Zero balance" Checked="true" AutoPostBack="true" />
+                                                            <asp:CheckBox ID="chkIncludeZeroBalance" runat="server" Text="Include Buckets with Zero balance" OnCheckedChanged="chkIncludeZeroBalance_CheckedChanged" Checked="true" AutoPostBack="true" />
                                                         </div>
                                                     </div>
                                                     <div class="col col-md">
