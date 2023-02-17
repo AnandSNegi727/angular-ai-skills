@@ -38,6 +38,7 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string OVERRIDELOG_LOGINRESULT = "AuthenticationDAL.USP_UC_L_OverrideLog_LoginResult";
         private const string APPLICATIONNAME_PARAM = "@applicationName";
         private const string RESULT_PARAM = "@result";
+        private const string ISLOGOFF_PARAM = "@IsLogoff";
         private const string IPADDRESS_PARAM = "@ipAddress";
         private const string OVERRIDELOG_INSERT_PROC = "dbo.USP_UC_L_OverrideLog_LoginResult";
         private const string MERGE_ENQUIRY_SESSION_ID = "@MergeEnquirySessionID";
@@ -3991,6 +3992,36 @@ namespace OasisLoyalty.UniMergeService.DAL
                 ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.Message);
             }
             return playerFlagAttributes;
+        }
+
+        /// <summary>
+        /// Overrides the log login result.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="applicationName">Name of the application.</param>
+        /// <param name="result">The result.</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="ipAddress">The ip address.</param>
+        /// <param name="isLogoff">The is Log Off.</param>
+        public void OverrideLogLoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(LOYALTY_DB);
+            DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
+            try
+            {
+                db.AddInParameter(dbCommand, USERID, DbType.String, userId);
+                db.AddInParameter(dbCommand, APPLICATIONNAME_PARAM, DbType.String, applicationName);
+                db.AddInParameter(dbCommand, RESULT_PARAM, DbType.String, result);
+                db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
+                db.AddInParameter(dbCommand, IPADDRESS_PARAM, DbType.String, ipAddress);
+                db.AddInParameter(dbCommand, ISLOGOFF_PARAM, DbType.Boolean, isLogoff);
+                db.ExecuteNonQuery(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(OVERRIDE_LOGIN_RESULT, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
         }
 
         #endregion

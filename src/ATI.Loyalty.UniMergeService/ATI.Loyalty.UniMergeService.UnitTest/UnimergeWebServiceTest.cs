@@ -1283,7 +1283,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
             unimergeWebService.OverrideLogLoginResult(string.Empty, string.Empty, string.Empty, 0, string.Empty);
 
             //Assert
-            _uniMergeServiceDAL.Verify(x => x.OverrideLogLoginResult(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>()), Times.AtLeastOnce);
+            _uniMergeServiceDAL.Verify(x => x.OverrideLogLoginResult(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<bool>()), Times.AtLeastOnce);
         }
 
         /// <summary>
@@ -1673,7 +1673,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Execute_When_OverrideLogLoginResult_Error()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.OverrideLogLoginResult(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception());
+            _uniMergeServiceDAL.Setup(x => x.OverrideLogLoginResult(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<bool>())).Throws(new Exception());
 
             //Act
             unimergeWebService.OverrideLogLoginResult(string.Empty, string.Empty, string.Empty, 1, string.Empty);

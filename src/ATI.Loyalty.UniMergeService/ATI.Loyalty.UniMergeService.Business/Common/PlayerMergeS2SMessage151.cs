@@ -108,8 +108,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
                     DeliveryMode = 1,
                     MessageType = "PLAYERMERGE",
                     MessageId = messageId.ToString(),
-                    RetryCount = 0,
-                    ReplyTo = _factory.ResponseRoutingKey
+                    RetryCount = 0
                 };
 
                 _logger.Info($"Message to be published to service bus: {payload}");
