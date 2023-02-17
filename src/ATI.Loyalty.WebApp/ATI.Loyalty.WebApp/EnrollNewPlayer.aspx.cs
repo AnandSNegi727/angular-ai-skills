@@ -3017,7 +3017,7 @@ namespace ATI.Loyalty.WebApp
             SessionInfo _objSessionInfo = new SessionInfo();
 
             bool result = false;
-            bool IsUpdate = false;
+            bool isUpdate = false;
             var objEnrollmentDto = new EnrollmentDto();
             try
             {
@@ -3171,7 +3171,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         string universalPlayerId = string.Empty;
 
-                        objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out IsUpdate);
+                        objEnrollmentDto = playerIdentity.Save(PlayerId, out universalPlayerId, UniversalPlayerId, Convert.ToInt64(ddlEnrolType.SelectedValue), out isUpdate);
                         PlayerId = objEnrollmentDto.PlayerId;
 
                         if (string.IsNullOrEmpty(UniversalPlayerId))
