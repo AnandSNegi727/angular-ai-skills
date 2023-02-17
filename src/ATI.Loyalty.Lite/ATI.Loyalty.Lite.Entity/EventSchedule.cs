@@ -160,6 +160,7 @@ namespace ATI.Loyalty.Lite.Entity
         public long PropertyId { get; set; }
 
         public int BucketViewID { get; set; }
+        public long? OfferId { get; set; }
     }
 
     public class BlockAllocationStatus

@@ -7315,6 +7315,7 @@ namespace ATI.Loyalty.Lite.Business
 
                 db.AddInParameter(dbCommand, "@Skip", DbType.Int32, skip);
                 db.AddInParameter(dbCommand, "@Top", DbType.Int32, top);
+                db.AddInParameter(dbCommand, "@ExcludeIsBonusAndKiosk", DbType.Boolean, true);
 
                 using (var dataSet = db.ExecuteDataSet(dbCommand))
                 {
@@ -7444,7 +7445,8 @@ namespace ATI.Loyalty.Lite.Business
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("OFR.USP_UC_PL_Offer_GetByPlayerOfferID");
-                db.AddInParameter(dbCommand, PLAYEROFFERID, DbType.Int64, playerOfferId);
+                if(playerOfferId > 0)
+                    db.AddInParameter(dbCommand, PLAYEROFFERID, DbType.Int64, playerOfferId);
                 db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, OfferMasterId);
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
                 var dataSet = db.ExecuteDataSet(dbCommand);
@@ -15214,7 +15216,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetScanDataByKey(string ScanDataKey)
+        public static DataSet GetScanDataByKey(string ScanDataKey, long propertyId)
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -15223,6 +15225,7 @@ namespace ATI.Loyalty.Lite.Business
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ScanData_Get");
                 db.AddInParameter(dbCommand, "@ScanDataKey", DbType.String, ScanDataKey);
+                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
@@ -17358,6 +17361,7 @@ namespace ATI.Loyalty.Lite.Business
                             EventScheduleBlockID = DataParser.GetSafeLong(reader, "EventScheduleBlockID", 0),
                             BlockCode = DataParser.GetSafeString(reader, "BlockCode", string.Empty),
                             BucketViewID = (int)DataParser.GetSafeInt16(reader, "BucketViewID", 0),
+                            OfferId = (long)DataParser.GetSafeLong(reader, "OfferId", 0)
                         };
 
                         objList.Add(data);
@@ -19507,5 +19511,112 @@ namespace ATI.Loyalty.Lite.Business
             return result;
         }
 
+        /// <summary>
+        /// insert an offer aginst multiple plaers
+        /// </summary>
+        /// <param name="patronOffer"></param>
+        /// <returns></returns>
+        public DataSet PlayerOfferBulkUploadInsert(PatronOffer patronOffer)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database database = factory.Create(GlobalConstants.PennDB);
+            SqlDatabase db = new SqlDatabase(database.ConnectionString);
+
+            DbCommand dbCommand = null;
+            DataSet ds = new DataSet();
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    dbCommand = db.GetStoredProcCommand("OFR.USP_PlayerOfferBulkUpload_Ins");
+                    db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, patronOffer.OfferMasterId);
+                    db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, patronOffer.PlayerIds);
+                    db.AddInParameter(dbCommand, "@PlayerMod", DbType.Int32, patronOffer.PlayerMode);
+                    db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, patronOffer.OutletId);
+                    db.AddInParameter(dbCommand, "@GamingDate", DbType.Date, patronOffer.GamingDate);
+                    db.AddInParameter(dbCommand, "@TransactionDate", DbType.DateTime, patronOffer.TransactionDate);
+                    db.AddInParameter(dbCommand, "@Quantity", DbType.Int64, patronOffer.Quantity);
+                    db.AddInParameter(dbCommand, "@GrossAmount", DbType.Decimal, patronOffer.Amount);
+                    db.AddInParameter(dbCommand, "@Memo", DbType.AnsiString, patronOffer.Memo);
+                    db.AddInParameter(dbCommand, "@Status", DbType.Int64, patronOffer.Status);
+                    db.AddInParameter(dbCommand, "@UserID", DbType.AnsiString, patronOffer.UserId);
+                    db.AddInParameter(dbCommand, "@Source", DbType.String, StaticGlobalInfo.StaticGlobalValues._source);
+                    db.AddInParameter(dbCommand, "@AssignmentSource", DbType.String, patronOffer.AssignmentSource);
+                    db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, patronOffer.SourcePropertyId);
+                    db.AddInParameter(dbCommand, "@AuthorizerID", DbType.String, patronOffer.AuthorizerId);
+                    db.AddInParameter(dbCommand, "@NewValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@OriginalValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@IPAddress", DbType.String, patronOffer.IPAddress);
+                    db.AddInParameter(dbCommand, "@Comments", DbType.String, patronOffer.Comments);
+                    db.AddInParameter(dbCommand, "@OverrideTypeId", DbType.Int64, Convert.ToInt64(patronOffer.OverrideTypeId));
+                    if (patronOffer.ReasonId != null && patronOffer.ReasonId != 0) db.AddInParameter(dbCommand, "@ReasonID", DbType.Int64, patronOffer.ReasonId);
+                    db.AddInParameter(dbCommand, "@PasswordUsed", DbType.Boolean, patronOffer.PasswordUsed);
+                    db.AddInParameter(dbCommand, "@SupervisorLogin", DbType.String, "");
+
+                    ds = db.ExecuteDataSet(dbCommand);
+                    scope.Complete();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return ds;
+        }
+
+        public DataSet PlayerOfferBulkUpdate(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database database = factory.Create(GlobalConstants.PennDB);
+            SqlDatabase db = new SqlDatabase(database.ConnectionString);
+
+            DbCommand dbCommand = null;
+            DataSet ds = new DataSet();
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    dbCommand = db.GetStoredProcCommand("OFR.USP_PlayerOfferBulk_upd");
+
+                    db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, playerIds);
+                    db.AddInParameter(dbCommand, "@OfferMasterID", DbType.Int64, offerMasterId);
+                    db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
+                    db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalInfo.StaticGlobalValues._source); 
+                    db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
+                    db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
+                    db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+                    db.AddInParameter(dbCommand, "@assignmentSource", DbType.String, assignmentSource);
+
+                    db.AddInParameter(dbCommand, "@NewValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@OriginalValue", DbType.String, "");
+                    db.AddInParameter(dbCommand, "@IPAddress", DbType.String, ipAddress);
+                    db.AddInParameter(dbCommand, "@Comments", DbType.String, comment);
+                    db.AddInParameter(dbCommand, "@OverrideTypeId", DbType.Int64, Convert.ToInt64(overrideTypeId));
+                    if (reasonId != null && reasonId != 0) db.AddInParameter(dbCommand, "@ReasonID", DbType.Int64, reasonId);
+                    db.AddInParameter(dbCommand, "@PasswordUsed", DbType.Boolean, true);
+                    db.AddInParameter(dbCommand, "@SupervisorLogin", DbType.String, "");
+
+                    ds = db.ExecuteDataSet(dbCommand);
+                    scope.Complete();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return ds;
+        }
     }
 }

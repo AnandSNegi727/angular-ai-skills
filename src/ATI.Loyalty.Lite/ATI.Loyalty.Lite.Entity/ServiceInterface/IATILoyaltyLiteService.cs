@@ -2264,9 +2264,10 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// Gets the scan data by key.
         /// </summary>
         /// <param name="ScanDataKey">The scan data key.</param>
+        /// <param name="propertyId">The scan data key.</param>
         /// <returns></returns>
         [OperationContract]
-        DataSet GetScanDataByKey(string ScanDataKey);
+        DataSet GetScanDataByKey(string ScanDataKey,long propertyId);
 
         /// <summary>
         /// Determines whether [is time frame overlap] [the specified player identifier].
@@ -3145,5 +3146,11 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         long GetContactStatusId(ContactStatusTypeEnum contactStatus);
+
+        [OperationContract]
+        DataSet AssignSameOffertoMultiplePatron(PatronOffer offer);
+        [OperationContract]
+        DataSet RemoveOfferFromMultiPlePlayers(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
+
     }
 }

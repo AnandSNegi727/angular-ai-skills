@@ -730,7 +730,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                 <asp:Panel ID="Panel4" runat="server" class="clear" Style="float: right;">
                                     <input id="btnConfirm" type="button" value=" Yes " onclick="ConfirmationPopupYes()"
                                         class="btn large-btn btn-info" />
-                                    <input id="Button1" type="button" value=" No " onclick="ConfirmationPopupNo()"
+                                    <input id="btnCancelConfirmationPopup" type="button" value=" No " onclick="ConfirmationPopupNo()"
                                         class="btn large-btn btn-info" />
                                 </asp:Panel>
                             </asp:Panel>
@@ -781,7 +781,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     <div class="modal-content">
                         <div class="modal-header  bg-info">
                             <h4 class="modal-title"></h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="PrintCardCancel();">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -822,11 +822,20 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     </div>
                 </div>
             </div>
-
+            
+    <!-- jQuery -->
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/inputmask/jquery.inputmask.min.js"></script>
             <script type="text/ecmascript">
                 function ShowPrintCardPopup(title) {
                     $("#divPrintCard .modal-title").html(title);
                     $("#divPrintCard").modal({ backdrop: 'static', keyboard: false });
+                }
+
+                function PrintCardCancel() {
+                    window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value);
                 }
 
                 //Hide Progress Bar

@@ -15,6 +15,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -291,6 +292,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 playerEmail.ContactStatusTypeID = Convert.ToInt64(ddlStatus.SelectedValue);
                 playerEmail.Primary = true;
                 playerEmail.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;
+                playerEmail.ExcludeEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.OrdinalIgnoreCase);
+                playerEmail.BadEmail = ddlStatus.SelectedItem.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.OrdinalIgnoreCase);
                 if (chkOptIn.Visible && rbtPerferred.Visible)
                 {
                     playerEmail.Preferred = rbtPerferred.Checked;

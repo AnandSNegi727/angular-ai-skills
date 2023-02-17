@@ -29,8 +29,6 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
         PropertyDAPPlanDAL objPropDapdal = new PropertyDAPPlanDAL();
         DataSet dsProp86 = new DataSet();
-        IExclusionManager _exclusionManager;
-        bool isDap = false, isDeceased = false, isMergeVictim = false, isArchived = false;
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)

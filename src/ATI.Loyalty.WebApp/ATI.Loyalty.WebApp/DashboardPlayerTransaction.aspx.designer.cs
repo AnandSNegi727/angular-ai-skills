@@ -510,6 +510,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblIssuedAmount;
 
         /// <summary>
+        /// lblActualIssuedAmount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualIssuedAmount;
+
+        /// <summary>
         /// txtIssuedAmount control.
         /// </summary>
         /// <remarks>
@@ -564,6 +573,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblRedeemedAmount;
 
         /// <summary>
+        /// lblActualRedeemedAmount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualRedeemedAmount;
+
+        /// <summary>
         /// txtRedeemedAmount control.
         /// </summary>
         /// <remarks>
@@ -616,6 +634,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCompRemaining;
+
+        /// <summary>
+        /// lblActualCompRemaining control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualCompRemaining;
 
         /// <summary>
         /// txtCompRemaining control.
@@ -688,6 +715,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCostToPlayer;
+
+        /// <summary>
+        /// lblActualCostToPlayer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualCostToPlayer;
 
         /// <summary>
         /// txtCostToPlayer control.
@@ -888,6 +924,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblRedeemCompItem;
 
         /// <summary>
+        /// lblActualIssueCompValue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualIssueCompValue;
+
+        /// <summary>
         /// txtrCompValue control.
         /// </summary>
         /// <remarks>
@@ -897,31 +942,58 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtrCompValue;
 
         /// <summary>
-        /// hdnCurSymbol control.
+        /// hdnRedeemCurSymbol control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnCurSymbol;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCurSymbol;
 
         /// <summary>
-        /// hdnDataPrecision control.
+        /// hdnRedeemDataPrecision control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnDataPrecision;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemDataPrecision;
 
         /// <summary>
-        /// hdnCompValue control.
+        /// hdnRedeemCompValue control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnCompValue;
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCompValue;
+
+        /// <summary>
+        /// hdnRedeemNumericCurrency control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemNumericCurrency;
+
+        /// <summary>
+        /// hdnRedeemCoversionRate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputHidden hdnRedeemCoversionRate;
+
+        /// <summary>
+        /// lblActualAmountToRedeem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualAmountToRedeem;
 
         /// <summary>
         /// txtAmounttoRedeem control.

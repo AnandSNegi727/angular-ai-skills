@@ -77,7 +77,6 @@ namespace ATI.Loyalty.WebApp
         private const string STEP_2 = "Step2";
         private const string EXPIRED_ID = "ExpiredId";
         private const string PLAYER_IDENTIFICATION_ID = "PlayerIdentificationID";
-        private const string TEMP_PLAYER = "TempPlayer";
         private const string TEMP_ADDRESS_FLAG = "TempAddressFlag";
         private const string DISPLAY = "display";
         private const string BLOCK = "block";
@@ -812,7 +811,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (!Page.IsPostBack)
                 {
-                    Session[TEMP_PLAYER] = null;
+                    Session[App_Constants.AppConstants.TemporaryPlayer] = null;
                     try
                     {
                         LoggingManager.WriteInfo("PlayerDashBoard.aspx GetTempPlayerDetails start");
@@ -825,10 +824,10 @@ namespace ATI.Loyalty.WebApp
                             {
                                 if (_checkTempPlayer.Tables[0].Rows.Count > 0)
                                 {
-                                    bool id = Convert.ToBoolean(_checkTempPlayer.Tables[0].Rows[0][TEMP_PLAYER]);
+                                    bool id = Convert.ToBoolean(_checkTempPlayer.Tables[0].Rows[0][App_Constants.AppConstants.TemporaryPlayer]);
                                     if (id)
                                     {
-                                        Session[TEMP_PLAYER] = id;
+                                        Session[App_Constants.AppConstants.TemporaryPlayer] = id;
                                     }
                                 }
                             }

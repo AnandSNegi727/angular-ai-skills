@@ -184,51 +184,7 @@ namespace WebApp.UnitTest.Manager
         #endregion
 
         #region Test Cases
-
-
-        /// <summary>
-        /// Executes the adjust bucket balance success.
-        /// </summary>
-        [TestMethod]
-        public void Execute_AdjustBucketBalance_Success()
-        {
-            //TimeZoneHelper is not testable for now, will fix it later.
-            //Arrange
-            //_balanceDal.Setup(fake => fake.AdjustBucketBalance(It.IsAny<BucketAdjustment>())).Returns(ONE);
-
-            ////Act
-            //long bucketBalanceId = _playerManager.AdjustBucketBalance(ONE, ONE, ONE, string.Empty, string.Empty, true, DateTime.Now);
-
-            ////Assert
-            //Assert.AreEqual(ONE, bucketBalanceId);
-        }
-
-        /// <summary>
-        /// Executes the adjust bucket balance error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_AdjustBucketBalance_Error()
-        {
-            //TimeZoneHelper is not testable for now, will fix it later.
-            //Arrange
-            //long bucketBalanceId = ZERO;
-            //_balanceDal.Setup(fake => fake.AdjustBucketBalance(It.IsAny<BucketAdjustment>())).Throws(new Exception { });
-
-            //try
-            //{
-            //    //Act
-            //    bucketBalanceId = _playerManager.AdjustBucketBalance(ONE, ONE, ONE, string.Empty, string.Empty, true, DateTime.Now);
-            //}
-            //catch (Exception ex)
-            //{
-            //    //Assert
-            //    Assert.AreEqual(ZERO, bucketBalanceId);
-            //    Assert.AreEqual(MOQ, ex.Source);
-            //    Assert.AreEqual(SYSTEM_EXCEPTION, ex.GetType().ToString());
-            //}
-        }
-
-
+        
         /// <summary>
         /// Executes the is temporary player success.
         /// </summary>

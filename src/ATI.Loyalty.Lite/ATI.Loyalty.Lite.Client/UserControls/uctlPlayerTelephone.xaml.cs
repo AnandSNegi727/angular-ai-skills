@@ -178,7 +178,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             sb.Append(string.Format("{0}", ",Telephone Number too short"));
                         }
-                        else if (txtTelephoneNumber.Text.Length > 13)
+                        else if (txtTelephoneNumber.Text.Length > 14)
                         {
                             sb.Append(string.Format("{0}", ",Telephone Number too long"));
                         }
@@ -333,7 +333,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         playerPhone.PhoneAreaCode = null;
                         playerPhone.Active = true;
                         playerPhone.GlobalPrefrence = false;
-                        playerPhone.BadPhone = false;
+                        playerPhone.BadPhone = StatusComboBox.Text.Equals(ContactStatusTypeEnum.Bad.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
+                        playerPhone.ExcludePhone = StatusComboBox.Text.Equals(ContactStatusTypeEnum.RefusedNoneProvided.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase);
                         playerPhone.PropertyId = ClientManager.PropertyID;
                         playerPhone.Source = ClientManager.Source;
                         playerPhone.UserID = ClientManager.LogedInUser;

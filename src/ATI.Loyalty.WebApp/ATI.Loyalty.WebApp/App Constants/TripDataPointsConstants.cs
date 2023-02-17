@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
 namespace ATI.Loyalty.WebApp.App_Constants
 {
     public static class TripDataPointsConstants
@@ -19,7 +14,6 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string COIN_IN = "CoinIn";
         public const string BUY_IN = "BuyIn";
         public const string AVERAGE_BET = "AverageBet";
-        public const string NUMBER_OF_RATED_DAYS = "NumberofRatedDays";
         public const string COMPS_EARNED = "CompsEarned";
         public const string POINTS_EARNED = "PointsEarned";
         public const string EARNED_TIER_POINTS = "EarnedTierPoints";

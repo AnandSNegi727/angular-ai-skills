@@ -34,6 +34,10 @@
         .gridUnhide{
             visibility:inherit !important;
         }
+           .chk-disabled {
+            pointer-events: none;
+
+        }
     </style>
     <script type="text/javascript">
         function PopulateEventStartDate() {
@@ -150,11 +154,15 @@
             var columnKey = checkbox1.parentElement.getAttribute("key");
             var rows = grid.get_rows();
             for (i = 0; i < rows.get_length(); i++) {
+
                 var cell = rows.get_row(i).get_cellByColumnKey(columnKey);
-                cell._setCheckState(checkBoxState);
-                cell.set_value(checkBoxState);
+                if (cell._element.className.indexOf('chk-disabled') == -1) {
+                    cell._setCheckState(checkBoxState);
+                    cell.set_value(checkBoxState);
+                }
             }
         }
+
 
         function isNumber() {
             // Decimal support.

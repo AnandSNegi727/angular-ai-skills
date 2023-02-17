@@ -47,5 +47,6 @@ namespace ATI.Loyalty.WebApp.Entity
         public string CurrencySymbol { get; set; }
         public short DataPrecision { get; set; }
         public string Bucket { get; set; }
+        public string InterfaceName { get; set; }
     }
 }

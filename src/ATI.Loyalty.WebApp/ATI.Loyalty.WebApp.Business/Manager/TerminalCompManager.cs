@@ -1,12 +1,8 @@
+using ATI.Loyalty.Rewards.DAL;
 using BUSINESS.DAL;
 using Entity;
-using ATI.Loyalty.Rewards.DAL;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ATI.Loyalty.Rewards.DAL;
 
 namespace BUSINESS.Manager
 {

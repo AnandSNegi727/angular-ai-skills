@@ -1,16 +1,13 @@
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Doorman.Data;
-using ATI.Loyalty.Doorman.Common;
-using System.Text;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Rewards.DAL;
-using ATI.Loyalty.Rewards.Data.Achiever;
-using ATI.Loyalty.Doorman.Common;
 
 namespace DoormanTest
 {

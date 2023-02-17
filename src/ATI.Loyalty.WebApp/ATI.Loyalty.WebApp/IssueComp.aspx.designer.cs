@@ -231,6 +231,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox TxtCompCount;
 
         /// <summary>
+        /// lblActualTotalCompValue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualTotalCompValue;
+
+        /// <summary>
         /// txtTotalCompValue control.
         /// </summary>
         /// <remarks>
@@ -249,22 +258,40 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnTotalCompValue;
 
         /// <summary>
-        /// lblBalanceAvailability control.
+        /// lblActualBalanceAvailability control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblBalanceAvailability;
+        protected global::System.Web.UI.WebControls.Label lblActualBalanceAvailability;
 
         /// <summary>
-        /// lblBalanceRemaining control.
+        /// txtBalanceAvailability control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblBalanceRemaining;
+        protected global::System.Web.UI.WebControls.TextBox txtBalanceAvailability;
+
+        /// <summary>
+        /// lblActualBalanceRemaining control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblActualBalanceRemaining;
+
+        /// <summary>
+        /// txtBalanceRemaining control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtBalanceRemaining;
 
         /// <summary>
         /// txtIssuedDate control.

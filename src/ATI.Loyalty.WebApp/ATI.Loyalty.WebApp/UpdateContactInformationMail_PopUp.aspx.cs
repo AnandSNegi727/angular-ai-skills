@@ -64,7 +64,7 @@ namespace ATI.Loyalty.WebApp
         private const string Country = "Country";
         private const string ZipCode = "ZipCode";
         private const string CIAddressList = "CIAddressList";
-        private const string ID = "id";
+        private const string IDName = "id";
         #endregion
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace ATI.Loyalty.WebApp
             {
                 OtherCriterias = manager.GetOtherCriteria();
                 Session[LstPlayerAddress] = null;
-                string playerAddrId = Request.QueryString[ID];
+                string playerAddrId = Request.QueryString[IDName];
                 hdnPlayerMailID.Value = playerAddrId;
                 wdgValidPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                 wdgDiscardPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
@@ -472,8 +472,8 @@ namespace ATI.Loyalty.WebApp
 
                 #region Duplicate Temp Player
                 long playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID]);
-                long playerAddrId = Convert.ToInt64(Request.QueryString[ID]);
-                bool Tempresult = ValidateTempPlayer(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(Request.QueryString[ID]), chkTemporaryAddress.Checked);
+                long playerAddrId = Convert.ToInt64(Request.QueryString[IDName]);
+                bool Tempresult = ValidateTempPlayer(Convert.ToInt64(Session[GlobalConstants.PLAYERID]), Convert.ToInt64(Request.QueryString[IDName]), chkTemporaryAddress.Checked);
                 if (!Tempresult)
                 {
                     lblErrorMsg.Text = Localize("SeasonalAddressDuplicateMsg");
@@ -483,12 +483,12 @@ namespace ATI.Loyalty.WebApp
                 #region Prefered
                 if (!IsPrefeeredAllowed())
                 {
-                    if ((IsPrefeeredAllowedWithActive(Convert.ToInt64(Request.QueryString[ID]))) && ((ddlStatus.SelectedValue == "0") || !(chkpreferred.Checked)))
+                    if ((IsPrefeeredAllowedWithActive(Convert.ToInt64(Request.QueryString[IDName]))) && ((ddlStatus.SelectedValue == "0") || !(chkpreferred.Checked)))
                     {
                         lblErrorMsg.Text = Localize("PreferredLocationSelectedMsg");
                         return false;
                     }
-                    else if ((Convert.ToInt64(Request.QueryString[ID]) != 0))
+                    else if ((Convert.ToInt64(Request.QueryString[IDName]) != 0))
                     {
                         List<PlayerAddress> lstPlayerAddressCI = (List<PlayerAddress>)Session[CIAddressList];
                         List<PlayerAddress> lstPlayerAddressCIAll = (List<PlayerAddress>)Session[CIAddressList];
@@ -497,7 +497,7 @@ namespace ATI.Loyalty.WebApp
                             lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.Active == true).ToList();
                             if (lstPlayerAddressCI.Count == 2)
                             {
-                                long playerAddressID = Convert.ToInt64(Request.QueryString[ID]);
+                                long playerAddressID = Convert.ToInt64(Request.QueryString[IDName]);
                                 lstPlayerAddressCI = lstPlayerAddressCI.Where(x => x.ID == playerAddressID && x.IsTempAddress == true).ToList();
                                 if (lstPlayerAddressCI.Count == 1)
                                 {
@@ -517,7 +517,7 @@ namespace ATI.Loyalty.WebApp
                         return false;
                     }
                 }
-                else if (Convert.ToInt64(Request.QueryString[ID]) == 0)
+                else if (Convert.ToInt64(Request.QueryString[IDName]) == 0)
                 {
                     if ((ddlStatus.SelectedValue == "0") && (chkpreferred.Checked))
                     {
@@ -555,7 +555,7 @@ namespace ATI.Loyalty.WebApp
             string message = string.Empty;
             try
             {
-                long playerAddrId = Convert.ToInt64(Request.QueryString[ID]);
+                long playerAddrId = Convert.ToInt64(Request.QueryString[IDName]);
                 var Currentaddress = (List<PlayerAddress>)Session[CIAddressList];
                 int CurrentaddressCount = Currentaddress.Count;
                 List<PlayerAddress> liTempAddress = new List<PlayerAddress>();
