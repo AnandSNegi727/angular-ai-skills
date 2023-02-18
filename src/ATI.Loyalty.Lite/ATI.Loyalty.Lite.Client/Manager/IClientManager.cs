@@ -127,7 +127,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
         List<DcompBalance> GetDcompBalances(long playerId, string propertyIds, string bucketViewIds);
         List<BucketViewAdGroup> GetAllBucketViewAdGroups();
         List<string> GetPlayerFlagNames(long playerId);
-        DataTable GetAllNonUniversePropertiesGamingDate();
+        DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false);
         List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId);
         string GenerateNewOCR(long playerId);
         UC_PL_Player GetUniversalIdFromMagneticCardSwipeNumber(string cardSwipe);

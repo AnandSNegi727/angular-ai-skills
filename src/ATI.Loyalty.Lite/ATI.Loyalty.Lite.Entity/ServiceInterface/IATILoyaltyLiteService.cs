@@ -3051,8 +3051,13 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
         DateTime GetPropertyGamingDate(long propertyId, DateTimeOffset dto);
 
+        /// <summary>
+        /// GetAll NonUniverseProperties with GamingDate
+        /// </summary>
+        /// <param name="excludeChildAndNonCasino"></param>
+        /// <returns></returns>
         [OperationContract]
-        DataTable GetAllNonUniversePropertiesGamingDate();
+        DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false);
 
         [OperationContract]
         DateTime ConvertedPropertyDateTimeByPropertyId(DateTime dateTime, long propertyId);
