@@ -10753,10 +10753,15 @@ namespace ATI.Loyalty.Lite.Service
             return _dataAccessLayer.ImageToDatabase(playerID, playerImage, IDimage);
         }
 
+        /// <summary>
+        /// GetAll NonUniverseProperties with GamingDate
+        /// </summary>
+        /// <param name="excludeChildAndNonCasino"></param>
+        /// <returns></returns>
         [OperationBehavior]
-        public DataTable GetAllNonUniversePropertiesGamingDate()
+        public DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false)
         {
-            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino);
         }
 
         /// <summary>

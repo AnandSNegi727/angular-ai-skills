@@ -40,7 +40,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using Authentication = ATI.Loyalty.Common.Authentication;
 using BO = Ati.Buckets.Models.BO;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
@@ -10855,7 +10854,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.GetPropertyGamingDate(propertyId, dateTimeOffset);
         }
 
-        public static List<Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
+        public static List<ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
         {
             return ATILoyaltyLiteService.GetActiveDirectoryGroups();
         }
@@ -11303,9 +11302,14 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.ImageToDatabase(playerID, playerImage, IDimage);
         }
 
-        public DataTable GetAllNonUniversePropertiesGamingDate()
+        /// <summary>
+        /// GetAll NonUniverseProperties with GamingDate
+        /// </summary>
+        /// <param name="excludeChildAndNonCasino"></param>
+        /// <returns></returns>
+        public DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false)
         {
-            return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
+            return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino);
         }
         public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
         {
