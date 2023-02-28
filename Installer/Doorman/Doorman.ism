@@ -910,7 +910,7 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_SERVER = "" OR EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_LOUNGE_SERVICE_URL = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_DB_SERVER = "" OR EDIT_DB_NAME = "" OR EDIT_DB_USER = "" OR EDIT_DB_PASSWORD = "" OR EDIT_HOST_NAME = "" OR EDIT_PORT = ""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -936,7 +936,7 @@
 		<row><td>DestinationFolder</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>SpawnDialog</td><td>InstallChangeFolder</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -2723,7 +2723,6 @@ end if
 		<row><td>Port</td><td>DoormanService_URL</td><td>**PORT**</td><td>[EDIT_PORT]</td><td>1</td><td>4</td></row>
 		<row><td>Protocol</td><td>DoormanService_URL</td><td>**PROTOCOL**</td><td>[EDIT_PROTOCOL]</td><td>1</td><td>3</td></row>
 		<row><td>SECURITYMODE</td><td>DoormanService_URL</td><td>**SECURITY_MODE**</td><td>[SECURITYMODE]</td><td>1</td><td>2</td></row>
-		<row><td>URL</td><td>DoormanService_URL</td><td>**DOORMAN_SERVICE_URL**</td><td>[EDIT_LOUNGE_SERVICE_URL]</td><td>3</td><td>1</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -4814,7 +4813,6 @@ end if
 		<row><td>ID_STRING1828</td><td>1033</td><td>client</td><td>0</td><td/><td>1403364497</td></row>
 		<row><td>ID_STRING1829</td><td>1033</td><td>address</td><td>0</td><td/><td>1403364497</td></row>
 		<row><td>ID_STRING183</td><td>1033</td><td>name</td><td>0</td><td/><td>1118129802</td></row>
-		<row><td>ID_STRING1830</td><td>1033</td><td>[EDIT_LOUNGE_SERVICE_URL]</td><td>0</td><td/><td>1537573420</td></row>
 		<row><td>ID_STRING1831</td><td>1033</td><td>binding</td><td>0</td><td/><td>1403366545</td></row>
 		<row><td>ID_STRING1832</td><td>1033</td><td>wsHttpBinding</td><td>0</td><td/><td>1403366545</td></row>
 		<row><td>ID_STRING1833</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>1403366545</td></row>
@@ -5487,7 +5485,6 @@ end if
 		<row><td>ID_STRING2433</td><td>1033</td><td>None</td><td>0</td><td/><td>1378255730</td></row>
 		<row><td>ID_STRING2434</td><td>1033</td><td>client</td><td>0</td><td/><td>1378257778</td></row>
 		<row><td>ID_STRING2435</td><td>1033</td><td>address</td><td>0</td><td/><td>1378257778</td></row>
-		<row><td>ID_STRING2436</td><td>1033</td><td>[EDIT_LOUNGE_SERVICE_URL]</td><td>0</td><td/><td>1378261938</td></row>
 		<row><td>ID_STRING2437</td><td>1033</td><td>binding</td><td>0</td><td/><td>1378259826</td></row>
 		<row><td>ID_STRING2438</td><td>1033</td><td>wsHttpBinding</td><td>0</td><td/><td>1378259826</td></row>
 		<row><td>ID_STRING2439</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>1378261874</td></row>
@@ -8039,7 +8036,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_SERVER</td><td/><td/></row>
 		<row><td>EDIT_DB_USER</td><td/><td/></row>
 		<row><td>EDIT_HOST_NAME</td><td/><td/></row>
-		<row><td>EDIT_LOUNGE_SERVICE_URL</td><td/><td/></row>
 		<row><td>EDIT_MODE</td><td>Floating</td><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
 		<row><td>EDIT_PORT</td><td>9917</td><td/></row>
