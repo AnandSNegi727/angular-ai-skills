@@ -19,7 +19,7 @@
         $(document).ready(function () {
             $('.window #close').click(function () {
                 $('#mask').hide();
-                $('.window').hide();
+                $('.window').hide();F
 
             });                   
             $('.window #button').click(function () {
@@ -76,7 +76,7 @@
         </div>
         <div id="dvPlayerArchival" style="height: 300px; vertical-align: top;">
             <div class="login-bg">
-                <div class="modal-body">
+                <div class="modal-body scroll-y-auto" style="height: 250px;">
                     <div class="row">
                         <div class="col-4 col-md-4">
                             <asp:Label ID="lblPlayerActivity" runat="server" Text="<%$ Resources: LastPlayerActivity %>"></asp:Label>
