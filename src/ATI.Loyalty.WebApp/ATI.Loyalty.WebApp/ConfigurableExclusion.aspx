@@ -286,6 +286,7 @@
                                         <div class="row pt-1">
                                             <div class="col">
                                                 <asp:HiddenField ID="hdnExclusionIdentity" runat="server"></asp:HiddenField>
+                                                <asp:HiddenField ID="hdnConfigurableExclusion" runat="server"></asp:HiddenField>
                                             </div>
                                         </div>
 

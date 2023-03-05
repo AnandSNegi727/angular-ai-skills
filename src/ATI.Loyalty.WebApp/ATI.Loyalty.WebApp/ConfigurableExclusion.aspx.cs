@@ -554,6 +554,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
             exclusionPlan.IsFlag = chkFlag.Checked;
             exclusionPlan.TimePeriodId =  Convert.ToInt64(ddlTimeFrame.SelectedValue);
             exclusionPlan.TimeValue = string.IsNullOrEmpty(txtTimeFrameValue.Text) ? 0 : Convert.ToInt64(txtTimeFrameValue.Text);
+            exclusionPlan.IsConfigurableExclusion = hdnConfigurableExclusion.Value == GlobalConstants.Yes || string.IsNullOrEmpty(hdnExclusionIdentity.Value);
             if (Session["DefaultProp"] != null)
             {
                 exclusionPlan.CreatedPropertyID = Convert.ToInt64(Session["DefaultProp"]);
@@ -731,7 +732,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
                     chkFlag.Checked = plan.IsFlag.HasValue ? plan.IsFlag.Value : false;
                     txtTimeFrameValue.Text = Convert.ToString(plan.TimeValue);
                     ddlTimeFrame.SelectedValue = Convert.ToString(plan.TimePeriodId);
-
+                    hdnConfigurableExclusion.Value = plan.IsConfigurableExclusion ? GlobalConstants.Yes : GlobalConstants.No;
                     if (plan.Property != null)
                     {
                         List<string> propertyIds = plan.Property.Split(',').ToList();
