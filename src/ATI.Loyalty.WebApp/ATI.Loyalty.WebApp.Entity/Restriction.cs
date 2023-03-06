@@ -39,5 +39,13 @@ namespace Entity
         ///   <c>true</c> if active; otherwise, <c>false</c>.
         /// </value>
         public bool Active { get; set; }
+        /// <summary>
+        /// Priority of Plan
+        /// </summary>
+        public int? Priority { get; set; }
+        /// <summary>
+        /// Status Code to be sent to CMS
+        /// </summary>
+        public string ExternalName { get; set; }
     }
 }
