@@ -74,15 +74,15 @@ namespace ATI.Loyalty.BulkUpdateUtility
             {
                 try
                 {
-                    bool isClientSecretDecrypted = configurationServiceHelper.DecryptClientSecret(clientSecret);
-                    if (!isClientSecretDecrypted)
+                    string decryptedClientSecret = configurationServiceHelper.DecryptClientSecret(clientSecret);
+                    if (string.IsNullOrEmpty(decryptedClientSecret))
                     {
                         App.IsClientSecretDecrypted = false;
                         return false;
                     }
                     App.IsClientSecretDecrypted = true;
 
-                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Mass Importer");
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, decryptedClientSecret, backendApiUrl, clientId, "Mass Importer");
                     var settings = ConfigurationManager.ConnectionStrings;
                     var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
                     collection.SetValue(settings, false);

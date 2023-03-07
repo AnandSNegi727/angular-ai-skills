@@ -51,14 +51,14 @@ namespace BulkCardPrint
             {
                 try
                 {
-                    bool isClientSecretDecrypted = configurationServiceHelper.DecryptClientSecret(clientSecret);
-                    if(!isClientSecretDecrypted)
+                    string decryptedClientSecret = configurationServiceHelper.DecryptClientSecret(clientSecret);
+                    if(string.IsNullOrWhiteSpace(decryptedClientSecret))
                     {
                         App.IsClientSecretDecrypted = false;
                         return false;
                     }
                     App.IsClientSecretDecrypted = true;
-                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, clientSecret, backendApiUrl, clientId, "Bulk Card Print");
+                    string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, decryptedClientSecret, backendApiUrl, clientId, "Bulk Card Print");
                     var settings = ConfigurationManager.ConnectionStrings;
                     var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
                     collection.SetValue(settings, false);
