@@ -334,7 +334,7 @@ namespace ATI.Loyalty.WebApp
                         string message = string.Format("Record {0} successfully", (hidID.Value == "0" ? "inserted" : "updated"));
                         #region Invalidate Cache for Player Groups
                         DataSet ds = _objManager.GetPlayerListByGroup(Convert.ToInt64(hidID.Value));
-                        if (ds != null && ds.Tables.Count>0 && ds.Tables[0].Rows.Count > 0)
+                        if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                         {
                             foreach (DataRow dr in ds.Tables[0].Rows)
                             {
