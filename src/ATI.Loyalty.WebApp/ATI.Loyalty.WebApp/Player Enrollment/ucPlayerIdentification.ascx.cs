@@ -633,7 +633,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 long id = 0;
                 string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtID.Text) ? txtID.Text.ToUpper() : txtID.Text, encryptionKey);
+                string idNumberDecryptValue = !string.IsNullOrEmpty(txtID.Text) ? txtID.Text.ToUpper().Trim() : txtID.Text;
+                string hexvalue = EncryptionUtil.Encrypt(idNumberDecryptValue, encryptionKey);
                 DateTime dt = new DateTime();
                 PlayerIdentification playerIdentification = new PlayerIdentification();
                 playerIdentification.PlayerId = playerId;
