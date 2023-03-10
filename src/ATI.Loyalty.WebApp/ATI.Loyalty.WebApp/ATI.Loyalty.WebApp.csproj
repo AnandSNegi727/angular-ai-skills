@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -586,6 +586,7 @@
     <Content Include="DashboardProfitability.aspx" />
     <Content Include="ExcessiveCoinInRating.aspx" />
     <Content Include="FoFlagPopUp.aspx" />
+    <Content Include="GroupManagement.aspx" />
     <Content Include="Images\bucket\ExclusiveBucket.jpg" />
     <Content Include="Images\bucket\FreeplayBucket.jpg" />
     <Content Include="Images\bucket\frozen.png" />
@@ -4075,6 +4076,13 @@
     </Compile>
     <Compile Include="FoFlagPopUp.aspx.designer.cs">
       <DependentUpon>FoFlagPopUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupManagement.aspx.cs">
+      <DependentUpon>GroupManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupManagement.aspx.designer.cs">
+      <DependentUpon>GroupManagement.aspx</DependentUpon>
     </Compile>
     <Compile Include="LinkEncoreAccount_Popup.aspx.cs">
       <DependentUpon>LinkEncoreAccount_Popup.aspx</DependentUpon>
