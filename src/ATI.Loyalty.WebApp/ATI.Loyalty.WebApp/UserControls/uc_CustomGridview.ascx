@@ -18,7 +18,7 @@
             </div>
         </EmptyDataTemplate>
         <Columns>
-            <asp:TemplateField HeaderText="No." Visible="false">
+            <asp:TemplateField HeaderText="No." Visible="false" ItemStyle-CssClass="skipDownload">
                 <ItemTemplate>
                     <asp:Label runat="server" ID="lblIndex"><%# Container.DataItemIndex + 1 %></asp:Label>
                 </ItemTemplate>
@@ -30,12 +30,27 @@
                             <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='Delete' OnClick="btnDelete_Click" />
                             <asp:LinkButton ID="btnPositive" CssClass="btn btn-info" runat="server" Text='Redeem' OnClick="btnPositive_Click" />
                             <asp:LinkButton ID="btnNegetive" CssClass="btn btn-danger" runat="server" Text='Void' OnClick="btnNegetive_Click" />
-                            <asp:CheckBox ID="chkActive" runat="server" onchange="OnCheckChanged(this)"/>
+                            <asp:CheckBox ID="chkActive" runat="server" onchange="OnCheckChanged(this)" />
                             <asp:LinkButton ID="lnkActive" runat="server" OnClick="chkActive_CheckedChanged" />
                         </div>
                     </div>
                     <asp:HiddenField ID="hdnRowIndex" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
                 </ItemTemplate>
+            </asp:TemplateField>
+            <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
+                <HeaderTemplate>
+                    <asp:UpdatePanel ID="upDownload" runat="server" OnUnload="upDownload_Unload" ChildrenAsTriggers="true">
+                        <ContentTemplate>
+                            <asp:LinkButton ID="lnkDownload" runat="server" OnClick="lnkDownload_Click">
+                                <i class="fa fa-solid fa-download"></i>
+                            </asp:LinkButton>
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:PostBackTrigger ControlID="lnkDownload" />
+                        </Triggers>
+                    </asp:UpdatePanel>
+
+                </HeaderTemplate>
             </asp:TemplateField>
         </Columns>
         <HeaderStyle Font-Bold="True" ForeColor="Black" />

@@ -1,6 +1,11 @@
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Data;
 using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -50,8 +55,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         public string ActionPositiveText { get; set; } = "Redeem";
         public string ActionNegetiveText { get; set; } = "Void";
         public string EmptyDataText { get; set; } = "No Data Available";
-
-
+        public bool DownloadVisible { get; set; } = true;
+        public string DownloadFileName { get; set; } = "OasisLoyaltyData.xls";
         public int PageSize { get; set; } = 6;
         #endregion
 
@@ -62,17 +67,17 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public override void DataBind()
         {
-            if(DataSource != null && DataSource.GetType() == typeof(DataTable))
+            if (DataSource != null && DataSource.GetType() == typeof(DataTable))
             {
                 DataTable dtGrid = (DataTable)DataSource;
-                if (!dtGrid.Columns.Contains("Active"))
+                if (!dtGrid.Columns.Contains("Active") && CheckBoxVisible)
                 {
                     dtGrid.Columns.AddRange(new DataColumn[] {
                                         new DataColumn("Active", typeof(bool))
                                      });
                 }
             }
-            
+
             uc_GridView.DataSource = DataSource;
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.DataBind();
@@ -135,10 +140,13 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             if (e.Row.RowType == DataControlRowType.DataRow || e.Row.RowType == DataControlRowType.Header || e.Row.RowType == DataControlRowType.Footer)
             {
-                TableCell cell = e.Row.Cells[1];
+                TableCell actionCell = e.Row.Cells[1];
+                TableCell downloadCell = e.Row.Cells[2];
+                e.Row.Cells.RemoveAt(2);
                 e.Row.Cells.RemoveAt(1);
                 int cellCount = e.Row.Cells.Count;
-                e.Row.Cells.Add(cell);
+                e.Row.Cells.Add(actionCell);
+                e.Row.Cells.Add(downloadCell);
                 if (e.Row.RowType == DataControlRowType.DataRow)
                 {
                     CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
@@ -157,6 +165,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     lblNegetiveAction.Visible = NegativeActionVisible;
                     lblNegetiveAction.Text = ActionNegetiveText;
                 }
+                else if (e.Row.RowType == DataControlRowType.Header)
+                {
+                    LinkButton lnDownload = (LinkButton)e.Row.FindControl("lnkDownload");
+                    lnDownload.Visible = DownloadVisible;
+                }
             }
 
             RowDataBound?.Invoke(sender, e);
@@ -172,6 +185,20 @@ namespace ATI.Loyalty.WebApp.UserControls
             uc_GridView.DataBind();
         }
 
+        protected void upDownload_Unload(object sender, EventArgs e)
+        {
+            try
+            {
+                MethodInfo methodInfo = typeof(ScriptManager).GetMethods(BindingFlags.NonPublic | BindingFlags.Instance)
+                .Where(i => i.Name.Equals("System.Web.UI.IScriptManagerInternal.RegisterUpdatePanel")).First();
+                methodInfo.Invoke(ScriptManager.GetCurrent(Page), new object[] { sender as UpdatePanel });
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
         public void ResetPageIndex()
         {
             uc_GridView.PageIndex = 0;
@@ -180,6 +207,75 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void chkActive_CheckedChanged(object sender, EventArgs e)
         {
             CheckedChanged?.Invoke(sender, e);
+        }
+
+        protected void lnkDownload_Click(object sender, EventArgs e)
+        {
+            Response.ContentType = "application/vnd.ms-excel";
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", DownloadFileName));
+            Response.Clear();
+
+            MemoryStream result = null;
+            try
+            {
+                ExcelHandler exclhndlr = new ExcelHandler();
+                result = exclhndlr.ExportDataToExcel(FetchGridData());
+                Response.BinaryWrite(result.GetBuffer());
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            finally
+            {
+                if (result != null)
+                {
+                    result.Dispose();
+                }
+            }
+        }
+
+        private DataSet FetchGridData()
+        {
+            DataTable dtGridData = new DataTable();
+            DataSet dsGridData = new DataSet();
+            try
+            {
+                //Add the columns to the datatable            
+                uc_GridView.AllowPaging = false;
+                DataBind();
+                if (uc_GridView.HeaderRow != null)
+                {
+                    for (int header = 1; header < uc_GridView.HeaderRow.Cells.Count - 2; header++)
+                    {
+                        if (uc_GridView.HeaderRow.Cells[header].Visible)
+                            dtGridData.Columns.Add(uc_GridView.HeaderRow.Cells[header].Text);
+                    }
+                }
+
+                //Add each of the data rows to the table
+                foreach (GridViewRow row in uc_GridView.Rows)
+                {
+                    DataRow dr;
+                    int rowNumber = 0;
+                    dr = dtGridData.NewRow();
+                    for (int value = 1; value < row.Cells.Count - 2; value++)
+                    {
+                        if (uc_GridView.HeaderRow.Cells[value].Visible)
+                        {
+                            dr[rowNumber] = row.Cells[value].Text.Replace("&nbsp;", " ");
+                            rowNumber++;
+                        }
+                    }
+                    dtGridData.Rows.Add(dr);
+                }
+                dsGridData.Tables.Add(dtGridData);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+            return dsGridData;
         }
     }
 }
