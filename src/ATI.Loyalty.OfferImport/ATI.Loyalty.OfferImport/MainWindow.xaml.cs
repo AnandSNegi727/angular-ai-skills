@@ -1,12 +1,13 @@
+using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.Entities;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Globalization;
 using System.Reflection;
 using System.Threading;
 using System.Windows;
-using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.OfferImport.Entities;
 
 namespace ATI.Loyalty.OfferImport
 {
@@ -88,7 +89,7 @@ namespace ATI.Loyalty.OfferImport
                     settings.Add(new ConnectionStringSettings
                     {
                         ConnectionString = connectionString,
-                        Name = GlobalConstants.LOYALTY_DB,
+                        Name = Constants.LoyaltyCoreDB,
                         ProviderName = GlobalConstants.PROVIDER_NAME
                     });
                     settings.Add(new ConnectionStringSettings
