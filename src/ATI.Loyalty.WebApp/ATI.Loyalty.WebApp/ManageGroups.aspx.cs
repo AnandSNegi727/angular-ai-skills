@@ -319,7 +319,7 @@ namespace ATI.Loyalty.WebApp
 
 
                     //TODO
-
+ 
                     var _out = hidID.Value == "0"
                         ? _objManager.InsertGroup(objEntity)
                         : _objManager.UpdateGroup(objEntity);
@@ -721,7 +721,7 @@ namespace ATI.Loyalty.WebApp
             List<string> cacheKeys = new List<string>();
             foreach(var key in objDictionary.Keys)
             {
-                cacheKeys.Add(key + PlayerGroups);
+                cacheKeys.Add(key.Trim() + PlayerGroups);
             }
 
             if(cacheKeys != null && cacheKeys.Count > 0)
