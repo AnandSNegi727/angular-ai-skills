@@ -14,7 +14,7 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class ManageContactPersons : BasePage
     {
-        enum RowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3, ContactPhone = 4, ContactType = 5}
+        enum RowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3,ContactExtension=4, ContactPhone = 5, ContactType = 6}
         protected void Page_Load(object sender, EventArgs e)
         {
             BindExistingContactPersons(uc_CustomGridview1);
@@ -39,6 +39,7 @@ namespace ATI.Loyalty.WebApp
             {
                 e.Row.Cells[(int)RowIndex.ContactName].Text = "Name";
                 e.Row.Cells[(int)RowIndex.ContactEmail].Text = "Email";
+                e.Row.Cells[(int)RowIndex.ContactExtension].Text = "Ext";
                 e.Row.Cells[(int)RowIndex.ContactPhone].Text = "Phone Number";
                 e.Row.Cells[(int)RowIndex.ContactType].Text = "Contact Type";
             }
@@ -71,11 +72,11 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<Contacts> existingPointOfContacts = new List<Contacts>();
-                existingPointOfContacts.Add(new Contacts { ContactID = 1, ContactName = "Gaurav Baid", ContactEmail = "baid.gaurav@aristocrat.com", ContactPhone = "(134)567-1234", ContactType = "Work" });
-                existingPointOfContacts.Add(new Contacts { ContactID = 2, ContactName = "Mayank Gaur", ContactEmail = "gaur.mayank@aristocrat.com", ContactPhone = "(144)897-8970", ContactType = "Work" });
-                existingPointOfContacts.Add(new Contacts { ContactID = 3, ContactName = "Shivangi Aggarwal", ContactEmail = "aggarwal.shivangi@aristocrat.com", ContactPhone = "(143)567-6786", ContactType = "Work" });
+                existingPointOfContacts.Add(new Contacts { ContactID = 1, ContactName = "Gaurav Baid", ContactEmail = "baid.gaurav@aristocrat.com",ContactExtension="1089", ContactPhone = "(134)567-1234", ContactType = "Work" });
+                existingPointOfContacts.Add(new Contacts { ContactID = 2, ContactName = "Mayank Gaur", ContactEmail = "gaur.mayank@aristocrat.com",ContactExtension="1567", ContactPhone = "(144)897-8970", ContactType = "Work" });
+                existingPointOfContacts.Add(new Contacts { ContactID = 3, ContactName = "Shivangi Aggarwal", ContactEmail = "aggarwal.shivangi@aristocrat.com",ContactExtension="1456", ContactPhone = "(143)567-6786", ContactType = "Work" });
                 uc_CustomGridview.DataSource = null;
-                uc_CustomGridview.DataSource = existingPointOfContacts.Select(x => new { x.ContactID, x.ContactName, x.ContactEmail, x.ContactPhone, x.ContactType }).ToList();
+                uc_CustomGridview.DataSource = existingPointOfContacts.Select(x => new { x.ContactID, x.ContactName, x.ContactEmail,x.ContactExtension, x.ContactPhone, x.ContactType }).ToList();
                 uc_CustomGridview.DataKeyNames = new string[] { "ContactID" };
                 uc_CustomGridview.DataBind();
             }
@@ -110,6 +111,7 @@ namespace ATI.Loyalty.WebApp
             {
                 e.Row.Cells[(int)RowIndex.ContactName].Text = "Name";
                 e.Row.Cells[(int)RowIndex.ContactEmail].Text = "Email";
+                e.Row.Cells[(int)RowIndex.ContactExtension].Text = "Ext";
                 e.Row.Cells[(int)RowIndex.ContactPhone].Text = "Phone Number";
                 e.Row.Cells[(int)RowIndex.ContactType].Text = "Contact Type";
             }

@@ -142,7 +142,7 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <asp:TextBox ID="txtPhone" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
-                                            <div class="col-md-3 col-sm-3 text-right">
+                                            <div class="col-md-1 col-sm-1 ml-5">
                                                 <asp:Label ID="lblExt" runat="server" Text="Ext"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
@@ -167,12 +167,12 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:Button ID="btnAddUpdate" CssClass="btn btn-sm btn-info" Text="Add/Update" runat="server"></asp:Button>
+                                           </div>
+                                            <div class="col-md-3 col-sm-3 text-left">
+                                                        <asp:Button ID="btnAddUpdate" CssClass="btn btn-sm btn-info" Width="150px" Text="Add/Update" runat="server"></asp:Button>                                          
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                            </div>
-                                            <div class="col-md-3 col-sm-3 text-left">
-                                            </div>
+                                          </div>
                                         </div>
                                     </asp:Panel>
                                     <asp:Panel ID="pnlAllContactsAvailable" runat="server" CssClass="pnlEUniversalLimits mt-2">
