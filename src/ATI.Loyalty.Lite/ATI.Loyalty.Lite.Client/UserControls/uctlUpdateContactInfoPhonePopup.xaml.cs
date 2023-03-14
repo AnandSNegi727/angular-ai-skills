@@ -136,6 +136,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") && !string.IsNullOrEmpty(txtPhoneNumber.Text))
+            {
+                var msg = $"{StatusComboBox.Text} status cannot have Telephone number.";
+                MessageBox.Show(msg);
+                retVal = false;
+            }
+
             var lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
 
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")

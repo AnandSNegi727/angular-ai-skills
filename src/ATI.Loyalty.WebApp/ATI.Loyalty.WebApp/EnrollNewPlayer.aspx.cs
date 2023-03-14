@@ -4406,7 +4406,6 @@ namespace ATI.Loyalty.WebApp
 
                     #region  ""       Telephone       ""
 
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     pnlTelephoneCard.Visible = pnlTelephone.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Telephone").IsNotVisible;
                     Label lblTelephone = (Label)ucGlobalPreference.FindControl("lblTelephone");
@@ -4439,13 +4438,12 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = TelephoneList[lastKey];
                                     userCont.BindData(telephone.PropertyId);
                                     userCont.BindTelephone(telephone);
-                                    pnlTelephone.Controls.AddAt(index, userCont);
+                                    pnlTelephone.Controls.AddAt(0, userCont);
                                     tempIds = TelephoneIds;
                                     tempIds.Add(lastKey, telephone.ID);
                                     phoneTypeIds.Add(lastKey, telephone.PropertyId);
                                     TelephoneIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
                                 }
                                 PhoneTypeIDList = phoneTypeIds;
@@ -4464,12 +4462,10 @@ namespace ATI.Loyalty.WebApp
                     #endregion
 
                     #region ""      Email       ""
-                    index = 1;
                     pnlEmailCard.Visible = pnlEmail.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Email address").IsNotVisible;
                     Label lblEmail = (Label)ucGlobalPreference.FindControl("lblEmail");
                     RadioButton rbEmail = (RadioButton)ucGlobalPreference.FindControl("rbEmail");
 
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlEmail.Visible)
                     {
@@ -4499,13 +4495,12 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = EmailList[lastKey];
                                     userCont.BindData(email.PropertyId);
                                     userCont.BindEmail(email);
-                                    pnlEmail.Controls.AddAt(index, userCont);
+                                    pnlEmail.Controls.AddAt(0, userCont);
                                     tempIds = EmailIds;
                                     tempIds.Add(lastKey, email.ID);
                                     emailTypeIds.Add(lastKey, email.PropertyId);
                                     EmailIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
                                 }
                                 EmailTypeIDList = emailTypeIds;
@@ -4534,7 +4529,6 @@ namespace ATI.Loyalty.WebApp
                     {
                         socials = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
                     }
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlSocial.Visible)
                     {
@@ -4558,12 +4552,11 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = SocialList[lastKey];
                                     userCont.BindData(false);
                                     userCont.BindSocialPlayer(social);
-                                    pnlSocial.Controls.AddAt(index, userCont);
+                                    pnlSocial.Controls.AddAt(0, userCont);
                                     tempIds = SocialIds;
                                     tempIds.Add(lastKey, social.PlayerSocialID);
                                     SocialIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
 
                                 }
@@ -4583,7 +4576,6 @@ namespace ATI.Loyalty.WebApp
                     #endregion
 
                     #region ""      SMS     ""
-                    index = 1;
                     pnlSMSCard.Visible = pnlSMS.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "SMS").IsNotVisible;
                     Label lblSMS = (Label)ucGlobalPreference.FindControl("lblSMS");
                     RadioButton rbSMS = (RadioButton)ucGlobalPreference.FindControl("rbSMS");
@@ -4592,7 +4584,6 @@ namespace ATI.Loyalty.WebApp
                     {
                         messages = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
                     }
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlSMS.Visible)
                     {
@@ -4616,12 +4607,11 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = SmsList[lastKey];
                                     userCont.BindData(false);
                                     userCont.BindSMSPlayer(sms);
-                                    pnlSMS.Controls.AddAt(index, userCont);
+                                    pnlSMS.Controls.AddAt(0, userCont);
                                     tempIds = SmsIds;
                                     tempIds.Add(lastKey, sms.PlayerSMSID);
                                     SmsIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
                                 }
                             }
@@ -4802,8 +4792,8 @@ namespace ATI.Loyalty.WebApp
                             tempList = EmailList;
                             tempList.Remove(controlId);
                             EmailList = tempList;
+                            DeleteRefreshContactInfoControls();
                         }
-                        DeleteRefreshContactInfoControls();
                         if (EmailList.Count == 0)
                             btnAdd_Click(btnEmail, null);
                         break;
