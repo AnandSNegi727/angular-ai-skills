@@ -5886,7 +5886,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                         {
                             TransactionDate = playerEarning.GamingDate,
                             OverflowEarning = GetFormattedAmount(playerEarning.Amount, playerEarning.DataPrecision, playerEarning.CurrencySymbol),
-                            Transactions = ATILoyaltyLiteService.GetPlayerEarningTransactions(PlayerId, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyID),
+                            Transactions = ATILoyaltyLiteService.GetPlayerEarningTransactions(PlayerId, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyId),
                             DataPrecision = playerEarning.DataPrecision,
                             CurrencySymbol = playerEarning.CurrencySymbol
                         });
@@ -5909,7 +5909,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                                     if (transaction.TransactionType.HasValue() && transaction.TransactionType.Equals(ATI.Loyalty.Lite.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
                                     {
                                         transaction.RuleName = transaction.InterfaceName;
-                                        transaction.Action = NOT_APPLICABLE;
+                                        transaction.Action = transaction.Action.IsIn("Void") ? transaction.Action : NOT_APPLICABLE;
                                         transaction.TransactionInitiator = transaction.TransactionType;
                                     }
                                     if (transaction.InterfaceName.HasValue() && transaction.InterfaceName.Equals(InterfacesEnum.MassImport.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
