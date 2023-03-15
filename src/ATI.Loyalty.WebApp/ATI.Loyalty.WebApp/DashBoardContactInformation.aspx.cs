@@ -1131,7 +1131,7 @@ namespace ATI.Loyalty.WebApp
                     objPlayerEmail.userId = _objSessionInfo.LoginName;
                     objPlayerEmail.authorizerID = null;
 
-                    if (objPlayerEmail.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false)))
+                    if (objPlayerEmail.ContactStatusTypeID.GetValueOrDefault(0).IsIn(AppConstants.FOUR, AppConstants.FIVE) && (objPlayerEmail.Preferred.GetValueOrDefault(false) || objPlayerEmail.OptIn || objPlayerEmail.GlobalPrefrence.GetValueOrDefault(false)))
                     {
                         SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerEmail.ContactStatusDesc} status", false);
                         return;
@@ -1158,7 +1158,7 @@ namespace ATI.Loyalty.WebApp
                     objPlayerPhone.userId = _objSessionInfo.LoginName;
                     objPlayerPhone.authorizerID = null;
 
-                    if (objPlayerPhone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false)))
+                    if (objPlayerPhone.ContactStatusTypeID.GetValueOrDefault(0).IsIn(AppConstants.FOUR, AppConstants.FIVE) && (objPlayerPhone.Preferred.GetValueOrDefault(false) || objPlayerPhone.OptIn || objPlayerPhone.GlobalPrefrence.GetValueOrDefault(false)))
                     {
                         SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objPlayerPhone.ContactStatusDesc} status", false);
                         return;
@@ -1182,7 +1182,7 @@ namespace ATI.Loyalty.WebApp
                     objContactSocial.Status = true;
                     objContactSocial.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
 
-                    if (objContactSocial.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn || objContactSocial.GlobalPreferences.GetValueOrDefault(false)))
+                    if (objContactSocial.ContactStatusTypeID.GetValueOrDefault(0).IsIn(AppConstants.FOUR, AppConstants.FIVE) && (objContactSocial.Preferred.GetValueOrDefault(false) || objContactSocial.OptIn || objContactSocial.GlobalPreferences.GetValueOrDefault(false)))
                     {
                         SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSocial.ContactStatusDesc} status", false);
                         return;
@@ -1207,7 +1207,7 @@ namespace ATI.Loyalty.WebApp
                     objContactSms.Status = true;
                     objContactSms.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
 
-                    if (objContactSms.ContactStatusTypeID.GetValueOrDefault(0).IsIn(4, 5) && (objContactSms.Preferred.GetValueOrDefault(false) || objContactSms.OptIn || objContactSms.GlobalPreferences.GetValueOrDefault(false)))
+                    if (objContactSms.ContactStatusTypeID.GetValueOrDefault(0).IsIn(AppConstants.FOUR, AppConstants.FIVE) && (objContactSms.Preferred.GetValueOrDefault(false) || objContactSms.OptIn || objContactSms.GlobalPreferences.GetValueOrDefault(false)))
                     {
                         SetMessage($"Cannot be selected as preferred/opt-in/global preference for {objContactSms.ContactStatusDesc} status", false);
                         return;
