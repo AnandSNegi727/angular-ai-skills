@@ -96,7 +96,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void Page_Load(object sender, EventArgs e)
-        {           
+        {
             if (!IsPostBack)
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
@@ -569,8 +569,8 @@ namespace ATI.Loyalty.WebApp
                 if (tran.TransactionType.HasValue() && tran.TransactionType.Equals(TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
                 {
                     tran.RuleName = tran.InterfaceName;
-                    tran.Action = Localize("NotApplicableText");
-                    tran.TransactionInitiator = tran.TransactionType; 
+                    tran.Action = tran.Action.IsIn("Void") ? tran.Action : Localize("NotApplicableText");
+                    tran.TransactionInitiator = tran.TransactionType;
                 }
                 if (tran.InterfaceName.HasValue() && tran.InterfaceName.Equals(InterfacesEnum.MassImport.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
                 {
@@ -700,7 +700,7 @@ namespace ATI.Loyalty.WebApp
             {
                 FillDetailsView(dsRatings);
             }
-        }        
+        }
 
         private void BindAdjustmentDetails()
         {
@@ -937,7 +937,7 @@ namespace ATI.Loyalty.WebApp
             dvRatingView.DataSource = dsRatings;
             dvRatingView.DataBind();
         }
-        
+
         #endregion PrivateMethods
     }
 }
