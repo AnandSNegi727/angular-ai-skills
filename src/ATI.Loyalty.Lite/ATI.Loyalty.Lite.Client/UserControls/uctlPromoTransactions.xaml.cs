@@ -37,6 +37,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string CLOSE_BUTTON_CLICK_ERROR_MESSAGE = "Error in  uctlPromoTransactions CloseButton_Click.";
         private const string NOT_APPLICABLE = "NA";
         private const string CELL_STYLE = "LinkStyle";
+        private const string ASSET_NUMBER = "Asset Number";
         #endregion
 
         #region Constructor
@@ -216,7 +217,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         if (promo.MachineID != null)
                         {
-                            promo.Property = $"{promo.Property} Machine-{promo.MachineID}";
+                            promo.Property = $"{promo.Property} {ASSET_NUMBER}-{promo.MachineID}";
                         }
 
                         promo.UserName = promo.TransactionTypeName.IsIn(BucketTransactionType.Reward.ToString()) ? promo.InterfaceName ?? string.Empty : promo.UserName;
