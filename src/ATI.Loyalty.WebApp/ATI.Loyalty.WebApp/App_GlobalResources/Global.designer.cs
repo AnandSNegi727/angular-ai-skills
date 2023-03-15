@@ -196,6 +196,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to For Oasis Versions below 15.1 Asset Number will display SlotMastID.
+        /// </summary>
+        internal static string AssetNumberMessage {
+            get {
+                return ResourceManager.GetString("AssetNumberMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to *.
         /// </summary>
         internal static string Asterisk {

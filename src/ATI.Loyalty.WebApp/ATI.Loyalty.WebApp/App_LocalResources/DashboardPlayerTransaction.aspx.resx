@@ -295,7 +295,7 @@
     <value>Outlet</value>
   </data>
   <data name="OUTLET_EGM" xml:space="preserve">
-    <value>Outlet/&lt;br/&gt;EGM (SlotmastID)</value>
+    <value>Outlet/&lt;br/&gt;Asset Number</value>
   </data>
   <data name="OUTLET_EGM_COLON" xml:space="preserve">
     <value>Outlet/EGM:</value>

@@ -266,9 +266,19 @@
                                                         {
                                                     %>
                                                     <div class="row">
+
+                                                        <% if (ratingItems.Key == ASSET_NUMBER)
+                                                            {%>
+                                                        <div class="col-6 col-md-6" title="<%= Globalize("AssetNumberMessage") %>">
+                                                            <span class="text-bold"><%: ratingItems.Key %></span>
+                                                        </div>
+                                                        <%}
+                                                            else
+                                                            { %>
                                                         <div class="col-6 col-md-6">
                                                             <span class="text-bold"><%: ratingItems.Key %></span>
                                                         </div>
+                                                        <%} %>
                                                         <% 
                                                             string _checkVal = ratingItems.Value;
                                                             if (_checkVal.StartsWith("(") && _checkVal.EndsWith(")"))
