@@ -1,84 +1,217 @@
-﻿using ATI.Loyalty.Models.BO.PointOfContact;
+﻿using Api.ResponseModel;
+using ATI.Loyalty.Models.BO.PointOfContact;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.WebApp.Utitlity;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using CommonSharedRef = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageContactPersons : BasePage
     {
-        enum RowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3,ContactExtension=4, ContactPhone = 5, ContactType = 6}
-        protected void Page_Load(object sender, EventArgs e)
+        #region Private Constants
+
+        private const string USER_SESSION_DATA = "UserSessionData";
+
+        #endregion
+
+        #region Private Variables
+        public List<ContactTypes> ContactTypes
         {
-            BindExistingContactPersons(uc_CustomGridview1);
+            get
+            {
+                return (ViewState["Contact_Types"] != null) ? (List<ContactTypes>)ViewState["Contact_Types"] : null;
+            }
+            set
+            {
+                ViewState["Contact_Types"] = value;
+            }
         }
 
+        public List<int> ContactIdsToAdd
+        {
+            get
+            {
+                return (ViewState["ContactIdsToAdd"] != null) ? (List<int>)ViewState["ContactIdsToAdd"] : null;
+            }
+            set
+            {
+                ViewState["ContactIdsToAdd"] = value;
+            }
+        }
+        private List<Contacts> GroupContacts
+        {
+            get => (ViewState["GroupContacts"] != null) ? (List<Contacts>)ViewState["GroupContacts"] : new List<Contacts>();
+            set => ViewState["GroupContacts"] = value;
+        }
+
+        private List<Contacts> MasterContacts
+        {
+            get => (ViewState["MasterContacts"] != null) ? (List<Contacts>)ViewState["MasterContacts"] : new List<Contacts>();
+            set => ViewState["MasterContacts"] = value;
+        }
+
+        private int ContactIdToUpdate
+        {
+            get => (ViewState["ContactIdToUpdate"] != null) ? (int)ViewState["ContactIdToUpdate"] : 0;
+            set => ViewState["ContactIdToUpdate"] = value;
+        }
+        #endregion
+        enum RowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3, ContactPhone = 4, ContactExtension = 5, ContactType = 6,Active=7, ContactTypeID=8, Top=9,Skip=10}
+        enum GroupContactsRowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3, ContactPhone = 4, ContactExtension = 5, ContactType = 6, ContactTypeID = 7,Top=8,Skip=9}
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                GetContactTypes();
+                BindExistingContactPersons();
+            }
+        }
+
+        private void GetContactTypes()
+        {
+            try
+            {
+                List<ContactTypes> contactTypes = ApiHelper.RestApiAccess.GetContactType();
+                if (contactTypes != null && contactTypes.Count > 0)
+                {
+                    ContactTypes = contactTypes;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
+        }
         protected void uc_CustomGridview1_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             if (e.Row.RowType == DataControlRowType.Header)
             {
-                e.Row.Cells[1].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactTypeID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.Top].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.Skip].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
-                e.Row.Cells[1].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactTypeID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.Top].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.Skip].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Cells[1].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactTypeID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.Top].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.Skip].Visible = false;
             }
             // Set Header text 
             if (e.Row.RowType == DataControlRowType.Header)
             {
-                e.Row.Cells[(int)RowIndex.ContactName].Text = "Name";
-                e.Row.Cells[(int)RowIndex.ContactEmail].Text = "Email";
-                e.Row.Cells[(int)RowIndex.ContactExtension].Text = "Ext";
-                e.Row.Cells[(int)RowIndex.ContactPhone].Text = "Phone Number";
-                e.Row.Cells[(int)RowIndex.ContactType].Text = "Contact Type";
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text = "Name";
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text = "Email";
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactExtension].Text = "Ext";
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactPhone].Text = "Phone Number";
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactType].Text = "Contact Type";
             }
-        }
-
-        protected void uc_CustomGridview1_PageIndexChanged(object sender, EventArgs e)
-        {
-
         }
 
         protected void uc_CustomGridview1_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            var gridView = (GridView)sender;
+            var row = gridView.SelectedRow;
+            var rowIndex = gridView.SelectedIndex;
+            hdnRowIndex.Value = rowIndex.ToString();
+            BindGroupContactsGrid(ToDataTable(GroupContacts));
         }
 
         protected void uc_CustomGridview1_Deleting(object sender, EventArgs e)
         {
-
+            DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+            HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
+            short.TryParse(hdnRowIndex.Value, out short rowIndex);
+            if (GroupContacts?.Any() == true)
+            {
+                GroupContacts.RemoveAt(rowIndex - 1);
+                //Put the data
+                long result = ApiHelper.RestApiAccess.AddContactsToGroup(GroupContacts.Select(x => x.ContactID).ToList(), 1);//to do put here the groupId
+                if (result > 0)
+                {
+                    BindGroupContactsGrid(ToDataTable(GroupContacts));
+                }
+            }
         }
         protected void btnAddContactPerson_Click(object sender, EventArgs e)
         {
             string header = "Add/Update Contact Person";
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "AddContactPerson", "ShowModal('" + header + "');", true);
-            BindExistingContactPersons(SearchContactGrid);
-            upAddContactPersonPopUp.Update();
+            try
+            {
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "AddContactPerson", "ShowModal('" + header + "');", true);
+                BindContactTypeDropdown();
+                ResetControls(true, true);
+                BindMasterContactPersons();
+                upAddContactPersonPopUp.Update();
+
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
         }
 
-        private void BindExistingContactPersons(uc_CustomGridview uc_CustomGridview,int groupId=0)
+
+        private void ResetControls(bool emptyMasterContacts=false,bool emptyContactIds= false)
+        {
+            txtContactName.Text = String.Empty;
+            txtEmail.Text = String.Empty;
+            txtPhone.Text = String.Empty;
+            txExt.Text = String.Empty;
+            ddlContactType.SelectedIndex = 0;
+            lblErrorMessage.Text = String.Empty;
+            txtSearchContact.Text = String.Empty;
+            txtSearchEmail.Text = String.Empty;
+            txtSearchPhone.Text = String.Empty;
+            ContactIdsToAdd = emptyContactIds ?  null : ContactIdsToAdd;
+            MasterContacts = emptyMasterContacts ? null : MasterContacts;
+        }
+        private void BindContactTypeDropdown()
+        {
+            ddlContactType.DataSource = ContactTypes;
+            ddlContactType.DataTextField = "ContactTypeName";
+            ddlContactType.DataValueField = "ContactTypeID";
+            ddlContactType.DataBind();
+        }
+
+        private void BindExistingContactPersons(short groupId = 1)
         {
             try
             {
-                List<Contacts> existingPointOfContacts = new List<Contacts>();
-                existingPointOfContacts.Add(new Contacts { ContactID = 1, ContactName = "Gaurav Baid", ContactEmail = "baid.gaurav@aristocrat.com",ContactExtension="1089", ContactPhone = "(134)567-1234", ContactType = "Work" });
-                existingPointOfContacts.Add(new Contacts { ContactID = 2, ContactName = "Mayank Gaur", ContactEmail = "gaur.mayank@aristocrat.com",ContactExtension="1567", ContactPhone = "(144)897-8970", ContactType = "Work" });
-                existingPointOfContacts.Add(new Contacts { ContactID = 3, ContactName = "Shivangi Aggarwal", ContactEmail = "aggarwal.shivangi@aristocrat.com",ContactExtension="1456", ContactPhone = "(143)567-6786", ContactType = "Work" });
-                uc_CustomGridview.DataSource = null;
-                uc_CustomGridview.DataSource = existingPointOfContacts.Select(x => new { x.ContactID, x.ContactName, x.ContactEmail,x.ContactExtension, x.ContactPhone, x.ContactType }).ToList();
-                uc_CustomGridview.DataKeyNames = new string[] { "ContactID" };
-                uc_CustomGridview.DataBind();
+                List<Contacts> lstPointOfContacts = new List<Contacts>();
+                lstPointOfContacts = ApiHelper.RestApiAccess.GetContactsByGroupMasterId(groupId);
+                foreach (Contacts contact in lstPointOfContacts)
+                {
+                    contact.ContactType = ContactTypes?.Where(x => x.ContactTypeID == contact.ContactTypeID)?.FirstOrDefault().ContactTypeName;
+                }
+                GroupContacts = lstPointOfContacts;
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
             catch (Exception ex)
             {
@@ -87,24 +220,128 @@ namespace ATI.Loyalty.WebApp
 
         }
 
-        protected void SearchContactGrid_CheckedChanged(object sender, EventArgs e)
+        private void BindMasterContactPersons()
         {
+            List<Contacts> lstPointOfContacts = new List<Contacts>();
+            try
+            {
+                lstPointOfContacts = ApiHelper.RestApiAccess.GetMasterContactTypes(null, null, null, 50, 0);
+                foreach (Contacts contact in lstPointOfContacts)
+                {
+                    contact.ContactType = ContactTypes?.FirstOrDefault(x => x.ContactTypeID == contact.ContactTypeID)?.ContactTypeName;
+                }
+                lstPointOfContacts.RemoveAll(item => GroupContacts.Any(item2 => item.ContactID == item2.ContactID));
+                MasterContacts = lstPointOfContacts;
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
 
+        }
+
+        private void BindGroupContactsGrid(DataTable dt)
+        {
+            GroupContactsGrid.DataSource = null;
+            GroupContactsGrid.DataSource = dt;
+            GroupContactsGrid.DataKeyNames = new string[] { "ContactID" };
+            GroupContactsGrid.DataBind();
+        }
+
+        private void BindSearchContactsGrid(DataTable dt)
+        {
+            SearchContactGrid.DataSource = null;
+            SearchContactGrid.DataSource = dt;
+            SearchContactGrid.DataKeyNames = new string[] { "ContactID" };
+            SearchContactGrid.DataBind();
+        }
+
+        private DataTable ToDataTable<T>(List<T> items)
+        {
+            DataTable dataTable = new DataTable(typeof(T).Name);
+            PropertyInfo[] Props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            foreach (PropertyInfo prop in Props)
+            {
+                dataTable.Columns.Add(prop.Name);
+            }
+            foreach (T item in items)
+            {
+                var values = new object[Props.Length];
+                for (int i = 0; i < Props.Length; i++)
+                {
+
+                    values[i] = Props[i].GetValue(item, null);
+                }
+                dataTable.Rows.Add(values);
+            }
+
+            return dataTable;
+        }
+
+        protected void chkActive_CheckedChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
+                short.TryParse(hdnRowIndex.Value, out short rowIndex);
+                if (ContactIdsToAdd == null)
+                {
+                    ContactIdsToAdd = new List<int>();
+                }
+                if(rowIndex > 0)
+                {
+                    int? idToRemoveOrAdd = MasterContacts[rowIndex-1]?.ContactID;
+                    if(idToRemoveOrAdd != null && idToRemoveOrAdd.HasValue)
+                    {
+                        if (ContactIdsToAdd.Contains(idToRemoveOrAdd.Value))
+                        {
+                            ContactIdsToAdd.Remove(idToRemoveOrAdd.Value);
+                        }
+                        else
+                        {
+                            ContactIdsToAdd.Add(idToRemoveOrAdd.Value);
+                        }
+                    }
+                    
+                }
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
 
         protected void SearchContactGrid_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             if (e.Row.RowType == DataControlRowType.Header)
             {
-                e.Row.Cells[1].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactID].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactTypeID].Visible = false;
+                e.Row.Cells[(int)RowIndex.Top].Visible = false;
+                e.Row.Cells[(int)RowIndex.Skip].Visible = false;
+                e.Row.Cells[(int)RowIndex.Active].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
-                e.Row.Cells[1].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactID].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactTypeID].Visible = false;
+                e.Row.Cells[(int)RowIndex.Top].Visible = false;
+                e.Row.Cells[(int)RowIndex.Skip].Visible = false;
+                e.Row.Cells[(int)RowIndex.Active].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Cells[1].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactID].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactTypeID].Visible = false;
+                e.Row.Cells[(int)RowIndex.Top].Visible = false;
+                e.Row.Cells[(int)RowIndex.Skip].Visible = false;
+                e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
+                chkActive.Checked = ContactIdsToAdd != null && ContactIdsToAdd.Contains(Convert.ToInt16(e.Row.Cells[(int)RowIndex.ContactID].Text));
+
             }
             // Set Header text 
             if (e.Row.RowType == DataControlRowType.Header)
@@ -115,6 +352,207 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.ContactPhone].Text = "Phone Number";
                 e.Row.Cells[(int)RowIndex.ContactType].Text = "Contact Type";
             }
+        }
+
+        protected void SearchContactGrid_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var gridView = (GridView)sender;
+            var   row = gridView.SelectedRow;
+            if(row.RowType == DataControlRowType.DataRow)
+            {
+                hdnRowIndex.Value = row.RowIndex.ToString();
+            }     
+            txtContactName.Text = row.Cells[(int)RowIndex.ContactName].Text;
+            txtEmail.Text = row.Cells[(int)RowIndex.ContactEmail].Text;
+            txtPhone.Text = row.Cells[(int)RowIndex.ContactPhone].Text;
+            txExt.Text = row.Cells[(int)RowIndex.ContactExtension].Text == "&nbsp;" ?String.Empty : row.Cells[(int)RowIndex.ContactExtension].Text;
+            ddlContactType.SelectedValue =MasterContacts != null && MasterContacts.Any() ? MasterContacts.Where(x => x.ContactID.ToString() == row.Cells[(int)RowIndex.ContactID].Text)?.FirstOrDefault().ContactTypeID.ToString() : "1";
+            ContactIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.ContactID].Text);
+            BindSearchContactsGrid(ToDataTable(MasterContacts));
+        }
+
+        protected void btnSelect_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (ContactIdsToAdd.Any())
+                {
+                    if (GroupContacts.Count + ContactIdsToAdd.Count > 4)
+                    {
+                        //error
+                        BindSearchContactsGrid(ToDataTable(MasterContacts));
+                    }
+                    else
+                    {
+                        List<int> contactsToBeAdded = new List<int>();
+                        foreach (Contacts contact in GroupContacts)
+                        {
+                            contactsToBeAdded.Add(contact.ContactID);
+                        }
+                        contactsToBeAdded.AddRange(ContactIdsToAdd);
+                        long result = ApiHelper.RestApiAccess.AddContactsToGroup(contactsToBeAdded, 1);
+                        if (result > 0)
+                        {
+                            GroupContacts.Clear();
+                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "AddContactPerson", "HideModal('" + String.Empty + "');", true);
+                            BindExistingContactPersons();
+                        }
+                        else
+                        {
+                            //Error
+                            BindSearchContactsGrid(ToDataTable(MasterContacts));
+                        }
+                    }
+                }
+            }
+    
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private bool ValidateControls()
+        {
+            Regex rx = new Regex(AppConstants.MatchPhonePattern);
+            bool result = true;
+            if (txtPhone.Text.Length > 0 && txtPhone.Text.Length < 7)
+            {
+                lblErrorMessage.Text = ("Telephone Number too short");
+                return false;
+            }
+            if (txtPhone.Text.Length > 14)
+            {
+                lblErrorMessage.Text= "Telephone Number too long";
+                return false;
+            }
+            if (txtPhone.Text.Length > 0 && !rx.IsMatch(txtPhone.Text))
+            {
+                lblErrorMessage.Text = "Telephone Number is not in valid format e.g. (xxx)xxx-xxxx";
+                return false;
+            }
+            if (!string.IsNullOrEmpty(txtEmail.Text) && FormValidator.IsValidSpecificEmail(txtEmail.Text, lblErrorMessage, "Email Address"))
+            {
+                lblErrorMessage.Text = "Invalid Email Address";
+                return false;
+            }
+            return result;
+        }
+
+        protected void btnAddUpdate_Click(object sender, EventArgs e)
+        {
+             int result = -1;
+            Contacts contact = new Contacts();
+            contact.ContactEmail = txtEmail.Text;
+            contact.ContactExtension = txExt.Text;
+            contact.ContactPhone = txtPhone.Text;
+            contact.ContactName = txtContactName.Text;
+            contact.ContactTypeID = Convert.ToInt16(ddlContactType.SelectedValue);
+            contact.ContactType = ddlContactType.SelectedItem.Text;
+            try
+            {
+                bool isValidated = ValidateControls();
+                if (isValidated)
+                {
+                    if (ContactIdToUpdate > 0)
+                    {
+                        contact.ContactID = ContactIdToUpdate;
+                        result = (int)ApiHelper.RestApiAccess.UpdatePointOfContact(contact, (short)contact.ContactID);
+                    }
+                    else
+                    {
+                        result = (int)ApiHelper.RestApiAccess.CreatePointOfContact(contact);
+                        contact.ContactID = result;
+                    }
+                    if (ContactIdsToAdd != null && ContactIdsToAdd.Contains(contact.ContactID))
+                    {
+                        ContactIdsToAdd.Remove(contact.ContactID);
+                    }
+                    if (ContactIdsToAdd == null)
+                    {
+                        ContactIdsToAdd = new List<int>();
+                    }
+                    ContactIdsToAdd.Add(contact.ContactID);
+                    if (ContactIdToUpdate > 0)
+                    {
+                        MasterContacts.Remove(MasterContacts.Where(x => x.ContactID == ContactIdToUpdate).FirstOrDefault());
+                    }
+                    MasterContacts.Insert(0, contact);
+                    ResetControls();
+                    BindSearchContactsGrid(ToDataTable(MasterContacts));
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorModel errorModel = null;
+                bool IsSucess = TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
+                if (IsSucess && errorModel != null)
+                {
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblErrorMessage.Text = errorModel.Detail;
+                }
+                else
+                {
+                    lblErrorMessage.Text = "Error, see log for more details.";
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    CommonSharedRef.LoggingManager.WriteError(ex.Message);
+                }
+            }
+        }
+
+        private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
+        {
+            bool ParseSucess = false;
+            errorModel = null;
+            try
+            {
+                if (!string.IsNullOrEmpty(ExceptionMessage))
+                {
+                    string[] errors = ExceptionMessage.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
+                    if (errors != null && errors.Length == 3)
+                    {
+                        var apiResponseModelInstance = Newtonsoft.Json.JsonConvert.DeserializeObject<ApiResponseModel<string>>(errors[2]);
+                        if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
+                        {
+                            ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
+                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069))
+                            {
+                                errorModel = errorModelInstance;
+                                ParseSucess = true;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                CommonSharedRef.LoggingManager.WriteError(ex);
+            }
+            return ParseSucess;
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                List<Contacts> contacts = ApiHelper.RestApiAccess.GetMasterContactTypes(txtSearchContact.Text, txtSearchEmail.Text, txtSearchPhone.Text, 50, 0);
+                foreach (Contacts contact in contacts)
+                {
+                    contact.ContactType = ContactTypes?.Where(x => x.ContactTypeID == contact.ContactTypeID)?.FirstOrDefault().ContactTypeName;
+                }
+                MasterContacts = contacts;
+                BindSearchContactsGrid(ToDataTable(contacts));
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            
+        }
+
+        protected void SearchContactGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            BindSearchContactsGrid(ToDataTable(MasterContacts));
         }
     }
 }
