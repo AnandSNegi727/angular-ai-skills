@@ -77,6 +77,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (!IsPostBack)
             {
+                lblErrorMainMessage.Text = String.Empty;
                 short masterGroupId = 0;
                 if (Request.QueryString["grpId"] != null
                        && Int16.TryParse(Request.QueryString["grpId"], out Int16 groupId))
@@ -222,7 +223,9 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
+                lblErrorMainMessage.Text = "Error in loading the group contacts. Please check error file for more details.";
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                BindGroupContactsGrid(ToDataTable(new List<Contacts>()));
             }
 
         }
@@ -244,6 +247,9 @@ namespace ATI.Loyalty.WebApp
             catch(Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                lblErrorMessage.Text = "Error in loading master contacts.Kindly check log files for more details.";
+                BindSearchContactsGrid(ToDataTable(new List<Contacts>()));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
 
         }
@@ -420,11 +426,19 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
                 }
+                else
+                {
+                    BindGroupContactsGrid(ToDataTable(GroupContacts));
+                    BindSearchContactsGrid(ToDataTable(MasterContacts));
+                }
             }
     
             catch (Exception ex)
             {
+                lblErrorMessage.Text = "Error in adding the contacts to group. Plase check error logs for more details.";
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
         }
 
@@ -494,10 +508,10 @@ namespace ATI.Loyalty.WebApp
                         MasterContacts.Remove(MasterContacts.Where(x => x.ContactID == ContactIdToUpdate).FirstOrDefault());
                     }
                     MasterContacts.Insert(0, contact);
-                    ResetControls();
-                    BindSearchContactsGrid(ToDataTable(MasterContacts));
-                    BindGroupContactsGrid(ToDataTable(GroupContacts));
+                    ResetControls();                   
                 }
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
             catch (Exception ex)
             {

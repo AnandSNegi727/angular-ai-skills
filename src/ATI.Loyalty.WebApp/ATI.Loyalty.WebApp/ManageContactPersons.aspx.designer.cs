@@ -69,6 +69,15 @@ namespace ATI.Loyalty.WebApp
         protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview GroupContactsGrid;
 
         /// <summary>
+        /// lblErrorMainMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblErrorMainMessage;
+
+        /// <summary>
         /// updateProgress control.
         /// </summary>
         /// <remarks>

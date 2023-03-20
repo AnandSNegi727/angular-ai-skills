@@ -44,7 +44,7 @@
                         <asp:Panel ID="pnlManageContactPerson" runat="server">
                             <div class="card-body" id="expandCard">
                                 <div class="row form-group">
-                                    <div class="col-12 col-md-12s">
+                                    <div class="col-12 col-md-12">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row">
@@ -78,6 +78,11 @@
                                             </div>
 
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-col-12 col-12-md">
+                                        <asp:Label ID="lblErrorMainMessage" runat="server" ForeColor="Red"></asp:Label>
                                     </div>
                                 </div>
                             </div>
