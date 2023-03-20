@@ -77,8 +77,14 @@ namespace ATI.Loyalty.WebApp
         {
             if (!IsPostBack)
             {
+                short masterGroupId = 0;
+                if (Request.QueryString["grpId"] != null
+                       && Int16.TryParse(Request.QueryString["grpId"], out Int16 groupId))
+                {
+                    masterGroupId = groupId;
+                }
                 GetContactTypes();
-                BindExistingContactPersons();
+                BindExistingContactPersons(masterGroupId);
             }
         }
 
@@ -168,6 +174,7 @@ namespace ATI.Loyalty.WebApp
                 ResetControls(true, true);
                 BindMasterContactPersons();
                 upAddContactPersonPopUp.Update();
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
 
             }
             catch(Exception ex)
@@ -200,12 +207,12 @@ namespace ATI.Loyalty.WebApp
             ddlContactType.DataBind();
         }
 
-        private void BindExistingContactPersons(short groupId = 1)
+        private void BindExistingContactPersons(short masterGroupId)
         {
             try
             {
                 List<Contacts> lstPointOfContacts = new List<Contacts>();
-                lstPointOfContacts = ApiHelper.RestApiAccess.GetContactsByGroupMasterId(groupId);
+                lstPointOfContacts = ApiHelper.RestApiAccess.GetContactsByGroupMasterId(masterGroupId);
                 foreach (Contacts contact in lstPointOfContacts)
                 {
                     contact.ContactType = ContactTypes?.Where(x => x.ContactTypeID == contact.ContactTypeID)?.FirstOrDefault().ContactTypeName;
@@ -307,6 +314,7 @@ namespace ATI.Loyalty.WebApp
                     
                 }
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
             catch (Exception ex)
             {
@@ -369,6 +377,7 @@ namespace ATI.Loyalty.WebApp
             ddlContactType.SelectedValue =MasterContacts != null && MasterContacts.Any() ? MasterContacts.Where(x => x.ContactID.ToString() == row.Cells[(int)RowIndex.ContactID].Text)?.FirstOrDefault().ContactTypeID.ToString() : "1";
             ContactIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.ContactID].Text);
             BindSearchContactsGrid(ToDataTable(MasterContacts));
+            BindGroupContactsGrid(ToDataTable(GroupContacts));
         }
 
         protected void btnSelect_Click(object sender, EventArgs e)
@@ -379,8 +388,9 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (GroupContacts.Count + ContactIdsToAdd.Count > 4)
                     {
-                        //error
+                        lblErrorMessage.Text = "Maximum of only 4 contact persons can be added to a group.";
                         BindSearchContactsGrid(ToDataTable(MasterContacts));
+                        BindGroupContactsGrid(ToDataTable(GroupContacts));
                     }
                     else
                     {
@@ -394,8 +404,14 @@ namespace ATI.Loyalty.WebApp
                         if (result > 0)
                         {
                             GroupContacts.Clear();
+                            short masterGroupId = 0;
+                            if (Request.QueryString["grpId"] != null
+                       && Int16.TryParse(Request.QueryString["grpId"], out Int16 groupId))
+                            {
+                                masterGroupId = groupId;
+                            }
                             ScriptManager.RegisterStartupScript(this.Page, GetType(), "AddContactPerson", "HideModal('" + String.Empty + "');", true);
-                            BindExistingContactPersons();
+                            BindExistingContactPersons(masterGroupId);
                         }
                         else
                         {
@@ -480,6 +496,7 @@ namespace ATI.Loyalty.WebApp
                     MasterContacts.Insert(0, contact);
                     ResetControls();
                     BindSearchContactsGrid(ToDataTable(MasterContacts));
+                    BindGroupContactsGrid(ToDataTable(GroupContacts));
                 }
             }
             catch (Exception ex)
@@ -542,6 +559,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 MasterContacts = contacts;
                 BindSearchContactsGrid(ToDataTable(contacts));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
             catch(Exception ex)
             {
