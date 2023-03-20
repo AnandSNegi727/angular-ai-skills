@@ -67,30 +67,6 @@ namespace BUSINESS.DAL
         }
 
         /// <summary>
-        /// Inserts the specified AgreementSchedule.
-        /// </summary>
-        /// <returns>
-        /// long
-        /// </returns>
-        public long InsertAgreementSchedule(AgreementSchedule agreementSchedule)
-        {
-            long agreementScheduleID = default(long);
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertAgreementSchedule]");
-                PopulateCommandParams(agreementSchedule, db, dbCommand);
-                agreementScheduleID = db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InsertAgreementSchedule", "AgreementScheduleDAL", ex.Message);
-            }
-            return agreementScheduleID;
-        }
-
-        /// <summary>
         /// Updates the specified AgreementSchedule.
         /// </summary>
         /// <returns>
