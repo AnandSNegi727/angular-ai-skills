@@ -215,7 +215,7 @@ namespace ATI.Loyalty.WebApp
             ddlContactType.DataBind();
         }
 
-        private void BindExistingContactPersons(short masterGroupId)
+        public void BindExistingContactPersons(short masterGroupId)
         {
             try
             {

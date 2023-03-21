@@ -58,7 +58,7 @@
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="col-11 col-md-11">
-                                                        <asp:Label ID="lblContactPerson" Text="Individual/Organization" runat="server"></asp:Label>
+                                                        <asp:Label ID="lblContactPerson" Text="Individual/Organization" Font-Bold="true" runat="server"></asp:Label>
                                                     </div>
                                                     <div class="col-1 col-md-1" style="margin-top: 5px; position: relative; text-align: right;">
                                                         <asp:LinkButton ID="btnAddContactPerson" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Point of Contact" OnClick="btnAddContactPerson_Click">
@@ -120,7 +120,7 @@
                                         <div class="row">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <div class="form-group">
-                                                    <asp:Label ID="lblOrganisation" runat="server" Text="Individual/Organization"></asp:Label>
+                                                    <asp:Label ID="lblOrganisation" runat="server" Text="Individual/Organization" Font-Bold="true"></asp:Label>
                                                 </div>
                                             </div>
                                         </div>
