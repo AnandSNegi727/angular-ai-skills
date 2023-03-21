@@ -69,6 +69,12 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState["ContactIdToUpdate"] != null) ? (int)ViewState["ContactIdToUpdate"] : 0;
             set => ViewState["ContactIdToUpdate"] = value;
         }
+
+        private int PageIndex
+        {
+            get => (ViewState["SearchContactPageIndex"] != null) ? (int)ViewState["SearchContactPageIndex"] : 0;
+            set => ViewState["SearchContactPageIndex"] = value;
+        }
         #endregion
         enum RowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3, ContactPhone = 4, ContactExtension = 5, ContactType = 6,Active=7, ContactTypeID=8, Top=9,Skip=10}
         enum GroupContactsRowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3, ContactPhone = 4, ContactExtension = 5, ContactType = 6, ContactTypeID = 7,Top=8,Skip=9}
@@ -173,6 +179,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "AddContactPerson", "ShowModal('" + header + "');", true);
                 BindContactTypeDropdown();
                 ResetControls(true, true);
+                SearchContactGrid.ResetPageIndex();
                 BindMasterContactPersons();
                 upAddContactPersonPopUp.Update();
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
@@ -230,18 +237,25 @@ namespace ATI.Loyalty.WebApp
 
         }
 
-        private void BindMasterContactPersons()
+        private void BindMasterContactPersons(int skip = 0)
         {
             List<Contacts> lstPointOfContacts = new List<Contacts>();
             try
             {
-                lstPointOfContacts = ApiHelper.RestApiAccess.GetMasterContactTypes(null, null, null, 50, 0);
+                lstPointOfContacts = ApiHelper.RestApiAccess.GetMasterContactTypes(null, null, null, 50, skip);
                 foreach (Contacts contact in lstPointOfContacts)
                 {
                     contact.ContactType = ContactTypes?.FirstOrDefault(x => x.ContactTypeID == contact.ContactTypeID)?.ContactTypeName;
                 }
                 lstPointOfContacts.RemoveAll(item => GroupContacts.Any(item2 => item.ContactID == item2.ContactID));
-                MasterContacts = lstPointOfContacts;
+                if(MasterContacts?.Any() == true)
+                {
+                    MasterContacts.AddRange(lstPointOfContacts);
+                }
+                else
+                {
+                    MasterContacts = lstPointOfContacts;
+                }
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
             }
             catch(Exception ex)
@@ -583,8 +597,39 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void SearchContactGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
-        {
+        {     
+            PageIndex = e.NewPageIndex;
             BindSearchContactsGrid(ToDataTable(MasterContacts));
+            BindGroupContactsGrid(ToDataTable(GroupContacts));
+
+        }
+        protected void SearchContactGrid_PageIndexChanged(object sender, EventArgs e)
+        {
+            int skip = 0;
+            int pageCount = 0;
+            int mod = MasterContacts.Count % 5;
+            if (mod == 0)
+            {         
+                pageCount = Convert.ToInt32(MasterContacts.Count/5);
+            }
+            else
+            {
+                pageCount = Convert.ToInt32(MasterContacts.Count/5) + 1;
+            }
+            if (PageIndex + 1 == pageCount)
+            {
+                skip = SearchContactGrid.PageSize * pageCount * ((PageIndex + 1) / pageCount);
+            }
+            if (skip == 0)
+            {
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
+            }
+            else
+            {
+                BindMasterContactPersons(skip);
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
+            }
         }
     }
 }

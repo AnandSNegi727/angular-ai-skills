@@ -221,7 +221,7 @@
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
                                                 <div id="dvSearchGrid" class="p-1">
-                                                    <uc2:uc_CustomGridview ID="SearchContactGrid" PageSize="6" OnCheckBoxClick="SearchContactGrid_CheckBoxClick" OnSelectedIndexChanged="SearchContactGrid_SelectedIndexChanged" OnRowDataBound="SearchContactGrid_RowDataBound" runat="server" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" CheckBoxVisible="true" OnPageIndexChanging="SearchContactGrid_PageIndexChanging" OnCheckedChanged="chkActive_CheckedChanged" />
+                                                    <uc2:uc_CustomGridview ID="SearchContactGrid" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" PageSize="5" OnCheckBoxClick="SearchContactGrid_CheckBoxClick" OnSelectedIndexChanged="SearchContactGrid_SelectedIndexChanged" OnRowDataBound="SearchContactGrid_RowDataBound" runat="server" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" CheckBoxVisible="true" OnPageIndexChanged="SearchContactGrid_PageIndexChanged" OnPageIndexChanging="SearchContactGrid_PageIndexChanging" OnCheckedChanged="chkActive_CheckedChanged" />
                                                 </div>
                                             </div>
                                         </div>
