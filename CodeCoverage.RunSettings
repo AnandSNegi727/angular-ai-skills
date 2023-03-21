@@ -6,22 +6,27 @@
 				<Configuration>
 					<CodeCoverage>
 						<ModulePaths>
-							<Exclude>								
+							<Exclude>
 								<ModulePath>.*coverlet\.collector\.dll$</ModulePath>
 								<ModulePath>.*coverlet\.core\.dll$</ModulePath>
 								<ModulePath>.*Dapper\.dll$</ModulePath>
 								<ModulePath>.*FluentValidation\.dll$</ModulePath>
 								<ModulePath>.*Moq\.dll$</ModulePath>
+								<ModulePath>.*twilio\.api\.dll$</ModulePath>
+								<ModulePath>.*ati\.buckets\.gateway\.client\.dll$</ModulePath>
+								<ModulePath>.*rabbitmq.client\.dll$</ModulePath>
+								<ModulePath>.*serilog\.dll$</ModulePath>
 								<ModulePath>.*rabbitsdk\.dll$</ModulePath>
 								<ModulePath>.*\.Tests\.dll$</ModulePath>
 								<ModulePath>.*stackexchange\.redis\.dll$</ModulePath>
 								<ModulePath>.*pipelines\.sockets\.unofficial\.dll$</ModulePath>
 								<ModulePath>.*\.Tests\.dll$</ModulePath>
+								<ModulePath>.*\.Test\.dll$</ModulePath>
 								<ModulePath>.*\.UnitTest\.dll$</ModulePath>
-								<ModulePath>.*ATI\.Loyalty\.WebApp\.Rewards\.DAL\.dll$</ModulePath>																
-								<ModulePath>.*ATI\.Loyalty\.WebApp\.Rewards\.Data\.dll$</ModulePath>																
-								<ModulePath>.*serilog\.plumbing\.dll$</ModulePath>																
-								<ModulePath>.*ATI\.Loyalty\.WebApp\.dll$</ModulePath>																
+								<ModulePath>.*ATI\.Loyalty\.WebApp\.Rewards\.DAL\.dll$</ModulePath>
+								<ModulePath>.*ATI\.Loyalty\.WebApp\.Rewards\.Data\.dll$</ModulePath>
+								<ModulePath>.*serilog\.plumbing\.dll$</ModulePath>
+								<ModulePath>.*ATI\.Loyalty\.WebApp\.dll$</ModulePath>
 							</Exclude>
 						</ModulePaths>
 						<Attributes>
