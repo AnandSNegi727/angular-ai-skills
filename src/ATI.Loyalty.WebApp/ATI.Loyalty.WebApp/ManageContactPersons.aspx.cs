@@ -404,7 +404,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (ContactIdsToAdd.Any())
+                if (ContactIdsToAdd?.Any() == true)
                 {
                     if (GroupContacts.Count + ContactIdsToAdd.Count > 4)
                     {
@@ -480,6 +480,17 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = "Invalid Email Address";
                 return false;
             }
+
+            if (string.IsNullOrEmpty(txtPhone.Text) && !string.IsNullOrEmpty(txExt.Text))
+            {
+                lblErrorMessage.Text = "Please provide phone number if you wish to give its extension.";
+                return false;
+            }
+            if (string.IsNullOrEmpty(txtEmail.Text) && string.IsNullOrEmpty(txtPhone.Text) && string.IsNullOrEmpty(txtContactName.Text))
+            {
+                lblErrorMessage.Text = "Please provide atleast one of Email/Phone/Contact Name.";
+                return false;
+            }
             return result;
         }
 
@@ -542,6 +553,8 @@ namespace ATI.Loyalty.WebApp
                     lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                     CommonSharedRef.LoggingManager.WriteError(ex.Message);
                 }
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
         }
 
