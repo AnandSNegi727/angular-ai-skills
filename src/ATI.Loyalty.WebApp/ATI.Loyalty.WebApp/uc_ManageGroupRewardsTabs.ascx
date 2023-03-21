@@ -40,7 +40,7 @@
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
-                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModal();" />
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnDialogCancel_Click" OnClientClick="return HideWarningModal();" />
                                     <asp:Button ID="btnDialogOK" runat="server" Text="Ok" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
                                 </div>
                             </div>
