@@ -7,6 +7,11 @@
     <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
     <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
     <script type="text/javascript">
+        function OnCheckChanged(checkBox) {
+            var id = checkBox.children[0].id;
+            $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
+            ShowProgress();
+        }
         function ShowModal(title) {
             $("#AddContactPersonPopUp .modal-title").html(title);
             $("#AddContactPersonPopUp").modal({ backdrop: 'static', keyboard: false });
@@ -14,6 +19,10 @@
 
         function HideModal() {
             $('#AddContactPersonPopUp').modal('hide');
+        }
+        function ShowProgress() {
+            var spinner = document.getElementById("page-spinner");
+            spinner.style.display = "block";
         }
     </script>
 </asp:Content>
@@ -35,7 +44,7 @@
                         <asp:Panel ID="pnlManageContactPerson" runat="server">
                             <div class="card-body" id="expandCard">
                                 <div class="row form-group">
-                                    <div class="col-12 col-md-12s">
+                                    <div class="col-12 col-md-12">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row">
@@ -53,21 +62,27 @@
                                                     </div>
                                                     <div class="col-1 col-md-1" style="margin-top: 5px; position: relative; text-align: right;">
                                                         <asp:LinkButton ID="btnAddContactPerson" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Point of Contact" OnClick="btnAddContactPerson_Click">
-                                    <i class="fa fa-plus"></i>
+                                                            <i class="fa fa-plus"></i>
                                                         </asp:LinkButton>
                                                     </div>
                                                 </div>
                                                 <div class="row p-2">
 
                                                     <div id="dvGrid" class="table-responsive p-0 gridview">
-                                                        <uc2:uc_CustomGridview ID="uc_CustomGridview1" runat="server" OnRowDataBound="uc_CustomGridview1_RowDataBound" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" OnDeleting="uc_CustomGridview1_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                        <uc2:uc_CustomGridview ID="GroupContactsGrid" runat="server" OnRowDataBound="uc_CustomGridview1_RowDataBound" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" OnDeleting="uc_CustomGridview1_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
                                                     </div>
 
                                                 </div>
                                             </div>
                                             <div class="card-footer text-right">
                                             </div>
+
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-col-12 col-12-md">
+                                        <asp:Label ID="lblErrorMainMessage" runat="server" ForeColor="Red"></asp:Label>
                                     </div>
                                 </div>
                             </div>
@@ -81,6 +96,7 @@
                         </asp:UpdateProgress>
                     </ContentTemplate>
                 </asp:UpdatePanel>
+
             </div>
         </div>
     </div>
@@ -114,7 +130,7 @@
                                                 <asp:Label ID="lblContactName" runat="server" Text="Contact Name"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:TextBox ID="txtContactName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <asp:TextBox ID="txtContactName" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
@@ -127,7 +143,7 @@
                                                 <asp:Label ID="lblEmail" runat="server" Text="Email"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:TextBox ID="txtEmail" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <asp:TextBox ID="txtEmail" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
@@ -140,13 +156,13 @@
                                                 <asp:Label ID="lblPhone" runat="server" Text="Phone Number"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:TextBox ID="txtPhone" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                <asp:TextBox ID="txtPhone" MaxLength="14" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
                                             <div class="col-md-1 col-sm-1 ml-5">
                                                 <asp:Label ID="lblExt" runat="server" Text="Ext"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:TextBox ID="txExt" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txExt" Width="200px" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
 
@@ -155,7 +171,7 @@
                                                 <asp:Label ID="lblContactType" runat="server" Text="Contact Type"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:DropDownList ID="ddlContactType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                <asp:DropDownList ID="ddlContactType" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
@@ -167,12 +183,12 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                           </div>
-                                            <div class="col-md-3 col-sm-3 text-left">
-                                                        <asp:Button ID="btnAddUpdate" CssClass="btn btn-sm btn-info" Width="150px" Text="Add/Update" runat="server"></asp:Button>                                          
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                          </div>
+                                                <asp:Button ID="btnAddUpdate" OnClick="btnAddUpdate_Click" CssClass="btn btn-sm btn-info" Width="150px" Text="Add/Update" runat="server"></asp:Button>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 text-left">
+                                            </div>
                                         </div>
                                     </asp:Panel>
                                     <asp:Panel ID="pnlAllContactsAvailable" runat="server" CssClass="pnlEUniversalLimits mt-2">
@@ -198,13 +214,15 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <div class="form-group">
                                                     <asp:Label ID="Label2" runat="server" Text=""></asp:Label>
-                                                    <asp:Button ID="btnSearch" Style="margin-top: 20px;" Width="150px" Text="Search" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
+                                                    <asp:Button ID="btnSearch" OnClick="btnSearch_Click" Style="margin-top: 20px;" Width="150px" Text="Search" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div id="dvSearchGrid" class="table-responsive p-1 gridview">
-                                                <uc2:uc_CustomGridview ID="SearchContactGrid" OnRowDataBound="SearchContactGrid_RowDataBound" runat="server" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" CheckBoxVisible="true"/>
+                                            <div class="col-md-12 col-sm-col-12 text-left">
+                                                <div id="dvSearchGrid" class="p-1">
+                                                    <uc2:uc_CustomGridview ID="SearchContactGrid" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5" PageSize="5" OnCheckBoxClick="SearchContactGrid_CheckBoxClick" OnSelectedIndexChanged="SearchContactGrid_SelectedIndexChanged" OnRowDataBound="SearchContactGrid_RowDataBound" runat="server" ActionVisible="false" PositiveActionVisible="false" NegativeActionVisible="false" CheckBoxVisible="true" OnPageIndexChanged="SearchContactGrid_PageIndexChanged" OnPageIndexChanging="SearchContactGrid_PageIndexChanging" OnCheckedChanged="chkActive_CheckedChanged" />
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -217,11 +235,17 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <div class="form-group">
                                                     <asp:Label ID="Label5" runat="server" Text=""></asp:Label>
-                                                    <asp:Button ID="btnSelect" Style="margin-top: 20px;" Width="150px" Text="Select" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
+                                                    <asp:Button ID="btnSelect" OnClick="btnSelect_Click" Style="margin-top: 20px;" Width="150px" Text="Select" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-sm-12">
+                                                <asp:Label ID="lblErrorMessage" ForeColor="Red" runat="server" ></asp:Label>
+                                            </div>
+                                        </div>
                                     </asp:Panel>
+                                </div>
                             </ContentTemplate>
                         </asp:UpdatePanel>
                     </div>
@@ -229,4 +253,5 @@
             </div>
         </div>
     </div>
+    <asp:HiddenField ID="hdnRowIndex" runat="server" />
 </asp:Content>

@@ -145,6 +145,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             btnContactPerson.CssClass = "nav-link";
             btnOptions.CssClass = "nav-link";
             btnPatrons.CssClass = "nav-link";
+            string grpId = "1";
+            //todo: Person working on group page will be seting this value probably retrieve from hidden field
             switch (selectedLinkButtonId)
             {
                 case BtnGroup:
@@ -154,23 +156,28 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnContactPerson:
                     btnContactPerson.AddCssClass("active");
-                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}", false);
+
+                    //todo: Person working on group page will be seting this value probably from bhidden field
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&grpId={grpId}", false);
                     break;
 
                 case BtnOptions:
                     btnOptions.AddCssClass("active");
-                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}", false);
+
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&grpId={grpId}", false);
                     break;
 
                 case BtnPatrons:
                     btnPatrons.AddCssClass("active");
-                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}", false);
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&grpId={grpId}", false);
                     break;
             }
         }
 
         protected void btnDialogOK_Click(object sender, EventArgs e)
         {
+            string grpId = "1";
+            //todo: Person working on group page will be seting this value probably retrieve from hidden field
             switch (Group_Action)
             {
                 case BtnGroup:
@@ -178,15 +185,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnContactPerson:
-                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}");
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&grpId={grpId}");
                     break;
 
                 case BtnOptions:
-                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}");
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&grpId={grpId}");
                     break;
 
                 case BtnPatrons:
-                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}");
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&grpId={grpId}");
                     break;
 
             }
