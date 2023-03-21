@@ -298,34 +298,8 @@ namespace Lookup.UserConrols
             }
             else
             {
-                int playerid;
-                if (int.TryParse(txtPlayerID.Text, out playerid))
-                {
-                    try
-                    {
-                        List<ExternalIDName> list = ATIDAL.usp_ExternalIDNameByPlayerID_sel(playerid);
-                        if (list.Count() > 0)
-                        {
-                            uPlayerID = list[0].ExternalID;
-                        }
-                        else
-                        {
-                            MessageBox.Show(Settings.Default.MsgPlayerNotFount);
-                            return;
-                        }
-                    }
-                    catch
-                    {
-                        MessageBox.Show(Settings.Default.MsgDatabaseError);
-                        return;
-                    }
-
-                }
-                else
-                {
-                    MessageBox.Show(Settings.Default.MsgInvalidPlayerID);
-                    return;
-                }
+                MessageBox.Show(Settings.Default.MsgInvalidPlayerID);
+                return;
             }
 
             LoggingManager.NewCorrelationId();

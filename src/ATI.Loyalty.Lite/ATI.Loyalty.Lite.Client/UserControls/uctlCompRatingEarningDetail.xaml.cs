@@ -198,7 +198,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             txtPropertyNameSlot.Text = firstRecord.PropertyName;
             txtRatingTypeSlot.Text = firstRecord.RatingType;
             txtGameDateSlot.Text = Convert.ToString(firstRecord.GameDate);
-            txtMachineID.Text = firstRecord.MachineID;
+            txtMachineID.Text = firstRecord.AssetNumber;
             txtGameIDSlot.Text = firstRecord.GameID;
             txtDenomId.Text = Convert.ToString(firstRecord.DenomId);
             txtTimePlayedSlot.Text = Convert.ToString(firstRecord.TimePlayed);

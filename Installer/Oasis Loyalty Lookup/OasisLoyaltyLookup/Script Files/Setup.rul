@@ -8,7 +8,7 @@ export prototype CheckRequiredIntegrationGatewayDetails(HWND);
 ///////////////////////////////////////////////////////////////////////////////
 
 function CheckRequiredDatabaseDetails(hMSI)
-    STRING OL_DBServer, OL_DBName, OL_DBUser, OL_DBPassword, ATI_DBServer, ATI_DBName, ATI_DBUser, ATI_DBPassword;
+    STRING OL_DBServer, OL_DBName, OL_DBUser, OL_DBPassword;
     NUMBER bufferSize;
 begin
      bufferSize = 256;
@@ -16,12 +16,7 @@ begin
      MsiGetProperty(hMSI,"EDIT_DB_SERVER", OL_DBServer, bufferSize);
      MsiGetProperty(hMSI,"EDIT_DB_NAME", OL_DBName, bufferSize);
      MsiGetProperty(hMSI,"EDIT_DB_USER", OL_DBUser, bufferSize);
-     MsiGetProperty(hMSI,"EDIT_DB_PASSWORD", OL_DBPassword, bufferSize);
-     
-     MsiGetProperty(hMSI,"EDIT_ATIDB_SERVER", ATI_DBServer, bufferSize);
-     MsiGetProperty(hMSI,"EDIT_ATIDB_NAME", ATI_DBName, bufferSize);
-     MsiGetProperty(hMSI,"EDIT_ATIDB_USER", ATI_DBUser, bufferSize);
-     MsiGetProperty(hMSI,"EDIT_ATIDB_PASSWORD", ATI_DBPassword, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_DB_PASSWORD", OL_DBPassword, bufferSize);    
      
      
      // Debug logs
@@ -32,11 +27,7 @@ begin
      if (OL_DBServer = ""
          || OL_DBName = ""
          || OL_DBUser = ""
-         || OL_DBPassword = ""
-         || ATI_DBServer = ""
-         || ATI_DBName = ""
-         || ATI_DBUser = ""
-         || ATI_DBPassword = "") then
+         || OL_DBPassword = "") then
        MsiSetProperty(hMSI, "RAISE_DETAILERROR_POPUP", "1");
        MsiSetProperty(hMSI, "HALT_INVOKER_DIALOG", "DB");
      else
