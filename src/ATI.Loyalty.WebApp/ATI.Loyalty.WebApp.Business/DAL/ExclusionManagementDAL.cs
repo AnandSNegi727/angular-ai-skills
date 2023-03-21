@@ -196,7 +196,9 @@ namespace BUSINESS.DAL
                                 Id = row["ID"] == DBNull.Value ? 0 : Convert.ToInt64(row["ID"]),
                                 Name = row["Name"] == DBNull.Value ? string.Empty : Convert.ToString(row["Name"]),
                                 Description = row["Description"] == DBNull.Value ? string.Empty : Convert.ToString(row["Description"]),
-                                Active = row["Active"] == DBNull.Value ? false : Convert.ToBoolean(row["Active"])
+                                Active = row["Active"] == DBNull.Value ? false : Convert.ToBoolean(row["Active"]),
+                                Priority = row["Priority"] == DBNull.Value ? default(int?) : Convert.ToInt16(row["Priority"]),
+                                ExternalName = row["ExternalName"] == DBNull.Value ? null : Convert.ToString(row["ExternalName"])
                             });
                         }
                     }
@@ -332,6 +334,8 @@ namespace BUSINESS.DAL
             string output = string.Empty;
             string properties = exclusionPlan.propertyDetail != null && exclusionPlan.propertyDetail.Count > 0 ? string.Join(",", from property in exclusionPlan.propertyDetail orderby property.PropertyCode ascending select property.PropertyCode.ToString()) : string.Empty;
             string restrictionIds = exclusionPlan.Restrictions != null && exclusionPlan.Restrictions.Count > 0 ? string.Join(",", from restriction in exclusionPlan.Restrictions orderby restriction.Id ascending select restriction.Id.ToString()) : string.Empty;
+            var priorityRestriction = exclusionPlan.Restrictions.Where(x => x.Priority != null).OrderBy(x => x.Priority).FirstOrDefault();
+
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(XCCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_StatusCode_Mrg");
@@ -351,6 +355,12 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "IsFlag", DbType.Boolean, exclusionPlan.IsFlag);
             db.AddInParameter(dbCommand, "TimePeriodId", DbType.Int64, exclusionPlan.TimePeriodId);
             db.AddInParameter(dbCommand, "TimeValue", DbType.Int64, exclusionPlan.TimeValue);
+            if (priorityRestriction != null && (exclusionPlan.IsConfigurableExclusion || exclusionPlan.ExclusionPlanId == 0))
+            {
+                db.AddInParameter(dbCommand, "Priority", DbType.Int16, priorityRestriction.Priority);
+                db.AddInParameter(dbCommand, "StatusCodeExternalName", DbType.String, priorityRestriction.ExternalName);
+            }
+            
             db.AddOutParameter(dbCommand, OUTPUT_PARAM, DbType.Int16, 1);
             try
             {

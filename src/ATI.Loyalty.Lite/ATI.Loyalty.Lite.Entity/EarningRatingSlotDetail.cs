@@ -50,7 +50,7 @@ namespace ATI.Loyalty.Lite.Entity
         /// <value>
         /// The machine identifier.
         /// </value>
-        public string MachineID { get; set; }
+        public string AssetNumber { get; set; }
 
         /// <summary>
         /// Gets or sets the game identifier.

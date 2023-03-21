@@ -9029,7 +9029,7 @@ namespace ATI.Loyalty.Lite.Business
                         data.PropertyName = DataParser.GetSafeString(reader, "PropertyName", string.Empty);
                         data.RatingType = DataParser.GetSafeString(reader, "RatingType", string.Empty);
                         data.GameDate = DataParser.GetSafeDateTime(reader, "GameDate", DateTime.MinValue);
-                        data.MachineID = DataParser.GetSafeString(reader, "MachineID", string.Empty);
+                        data.AssetNumber = DataParser.GetSafeString(reader, "AssetNumber", string.Empty);
                         data.GameID = DataParser.GetSafeString(reader, "GameID", string.Empty);
                         data.DenomId = DataParser.GetSafeDecimal(reader, "DenomId", 0);
                         data.TimePlayed = DataParser.GetSafeInt(reader, "TimePlayed", 0);

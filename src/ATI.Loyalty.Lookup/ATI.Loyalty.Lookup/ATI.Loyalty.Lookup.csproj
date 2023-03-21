@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -309,12 +309,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="BalanceLookupWidgetInstaller.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="BalanceLookupWidgetInstaller.Designer.cs">
-      <DependentUpon>BalanceLookupWidgetInstaller.cs</DependentUpon>
-    </Compile>
     <Compile Include="BalancePopup.xaml.cs">
       <DependentUpon>BalancePopup.xaml</DependentUpon>
     </Compile>
@@ -356,8 +350,6 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="DAL\ATIDAL.cs" />
-    <Compile Include="Entity\ATIDB.cs" />
     <Page Include="MainWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
