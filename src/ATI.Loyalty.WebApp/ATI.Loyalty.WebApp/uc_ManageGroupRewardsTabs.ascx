@@ -6,7 +6,7 @@
             <asp:LinkButton ID="btnGroup" runat="server" CssClass="nav-link" Text="Group" ToolTip="Group" OnClick="btnGroup_Click" />
         </li>
         <li class="nav-item">
-            <asp:LinkButton ID="btnContactPerson" runat="server"  CssClass="nav-link" Text="Contact Person" ToolTip="Contact Person" OnClick="btnGroup_Click" />
+            <asp:LinkButton ID="btnContactPerson" runat="server"  CssClass="nav-link" Text="Point Of Contact" ToolTip="Point Of Contact" OnClick="btnGroup_Click" />
         </li>
         <li class="nav-item">
             <asp:LinkButton ID="btnOptions" runat="server"  CssClass="nav-link" Text="Options" ToolTip="Options" OnClick="btnGroup_Click" />
