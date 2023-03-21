@@ -162,7 +162,7 @@
                                                 <asp:Label ID="lblExt" runat="server" Text="Ext"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:TextBox ID="txExt" Width="200px" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txExt" Width="200px" MaxLength="6" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
 
@@ -185,9 +185,9 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:Button ID="btnAddUpdate" OnClick="btnAddUpdate_Click" CssClass="btn btn-sm btn-info" Width="150px" Text="Add/Update" runat="server"></asp:Button>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
+                                                     <asp:Button ID="btnAddUpdate" OnClick="btnAddUpdate_Click" CssClass="btn btn-sm btn-info" Width="150px" Text="Add/Update" runat="server"></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
