@@ -117,19 +117,4 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AllGroupTypesSelected" xml:space="preserve">
-    <value>All Group Types</value>
-  </data>
-  <data name="AllStatusesSelected" xml:space="preserve">
-    <value>All Statuses</value>
-  </data>
-  <data name="GRPMGMT_DATE_FORMAT_JS" xml:space="preserve">
-    <value>MM/dd/yyyy</value>
-  </data>
-  <data name="NoneSelectedGroupTypes" xml:space="preserve">
-    <value>----Select Group Type----</value>
-  </data>
-  <data name="NoneSelectedStatuses" xml:space="preserve">
-    <value>----Select Status----</value>
-  </data>
 </root>

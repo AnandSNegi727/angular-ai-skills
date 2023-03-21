@@ -960,6 +960,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3226,6 +3227,7 @@
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
+    <Content Include="UserControls\uc_GroupSearchView.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
     <Content Include="UserControls\uc_PlayerChart.ascx" />
@@ -5730,6 +5732,13 @@
     </Compile>
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.designer.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_GroupSearchView.ascx.cs">
+      <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_GroupSearchView.ascx.designer.cs">
+      <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_MainHeaderControl.ascx.cs">
       <DependentUpon>uc_MainHeaderControl.ascx</DependentUpon>
@@ -8374,7 +8383,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\ManageBucketAwardBlackouts.aspx.resx" />
-    <Content Include="App_LocalResources\DashboardOffer.aspx.resx"/>
+    <Content Include="App_LocalResources\DashboardOffer.aspx.resx" />
     <Content Include="App_LocalResources\AwardPrizeDetail.aspx.resx" />
     <Content Include="App_LocalResources\AwardsUploadEngine.aspx.resx" />
     <Content Include="App_LocalResources\AwardEventDetail.aspx.resx" />
@@ -8487,7 +8496,9 @@
     <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx" />
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucIdentification.ascx.resx" />
     <Content Include="App_LocalResources\ManageDoormanCalendar.aspx.resx" />
-    <Content Include="App_LocalResources\GroupManagement.aspx.resx" />
+    <Content Include="App_LocalResources\GroupManagement.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
