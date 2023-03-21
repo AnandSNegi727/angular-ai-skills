@@ -51,22 +51,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnMasterOptions;
 
         /// <summary>
-        /// btnStatistics control.
+        /// btnAddGroup control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnStatistics;
-
-        /// <summary>
-        /// btnProfitability control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnProfitability;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddGroup;
 
         /// <summary>
         /// pnlGroupSearch control.
@@ -96,13 +87,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstGroupTypeSearch;
 
         /// <summary>
-        /// txtPointOfContact control.
+        /// txtContactName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPointOfContact;
+        protected global::System.Web.UI.WebControls.TextBox txtContactName;
 
         /// <summary>
         /// txtStartDate control.
@@ -123,13 +114,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtEndDate;
 
         /// <summary>
-        /// chkActive control.
+        /// lstStatuses control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkActive;
+        protected global::System.Web.UI.WebControls.ListBox lstStatuses;
 
         /// <summary>
         /// btnSearchResult control.
@@ -141,39 +132,12 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnSearchResult;
 
         /// <summary>
-        /// btnAddGroup control.
+        /// grid_GroupList control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnAddGroup;
-
-        /// <summary>
-        /// btnDeleteGroup control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnDeleteGroup;
-
-        /// <summary>
-        /// wdgList control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Infragistics.Web.UI.GridControls.WebDataGrid wdgList;
-
-        /// <summary>
-        /// updateProgress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdateProgress updateProgress;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview grid_GroupList;
     }
 }

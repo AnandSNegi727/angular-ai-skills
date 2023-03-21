@@ -8374,7 +8374,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\ManageBucketAwardBlackouts.aspx.resx" />
-    <Content Include="App_LocalResources\DashboardOffer.aspx.resx" />
+    <Content Include="App_LocalResources\DashboardOffer.aspx.resx"/>
     <Content Include="App_LocalResources\AwardPrizeDetail.aspx.resx" />
     <Content Include="App_LocalResources\AwardsUploadEngine.aspx.resx" />
     <Content Include="App_LocalResources\AwardEventDetail.aspx.resx" />
@@ -8487,6 +8487,7 @@
     <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx" />
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucIdentification.ascx.resx" />
     <Content Include="App_LocalResources\ManageDoormanCalendar.aspx.resx" />
+    <Content Include="App_LocalResources\GroupManagement.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
