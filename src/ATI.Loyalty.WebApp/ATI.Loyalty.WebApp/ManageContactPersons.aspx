@@ -58,10 +58,10 @@
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="col-11 col-md-11">
-                                                        <asp:Label ID="lblContactPerson" Text="Individual/Organization" Font-Bold="true" runat="server"></asp:Label>
+                                                        <asp:Label ID="lblContactPerson" Text="<%$Resources:INDIVIDUAL %>" Font-Bold="true" runat="server"></asp:Label>
                                                     </div>
                                                     <div class="col-1 col-md-1" style="margin-top: 5px; position: relative; text-align: right;">
-                                                        <asp:LinkButton ID="btnAddContactPerson" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Point of Contact" OnClick="btnAddContactPerson_Click">
+                                                        <asp:LinkButton ID="btnAddContactPerson" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:ADD_POINT_OF_CONTACT %>" OnClick="btnAddContactPerson_Click">
                                                             <i class="fa fa-plus"></i>
                                                         </asp:LinkButton>
                                                     </div>
@@ -120,14 +120,14 @@
                                         <div class="row">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <div class="form-group">
-                                                    <asp:Label ID="lblOrganisation" runat="server" Text="Individual/Organization" Font-Bold="true"></asp:Label>
+                                                    <asp:Label ID="lblOrganisation" runat="server" Text="<%$Resources:INDIVIDUAL %>" Font-Bold="true"></asp:Label>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="row p-1">
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:Label ID="lblContactName" runat="server" Text="Contact Name"></asp:Label>
+                                                <asp:Label ID="lblContactName" runat="server" Text="<%$Resources:NAME %>"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <asp:TextBox ID="txtContactName" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
@@ -140,7 +140,7 @@
 
                                         <div class="row p-1">
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:Label ID="lblEmail" runat="server" Text="Email"></asp:Label>
+                                                <asp:Label ID="lblEmail" runat="server" Text="<%$Resources:EMAIL %>"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <asp:TextBox ID="txtEmail" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
@@ -153,13 +153,13 @@
 
                                         <div class="row p-1">
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:Label ID="lblPhone" runat="server" Text="Phone Number"></asp:Label>
+                                                <asp:Label ID="lblPhone" runat="server" Text="<%$Resources:PHONE_NUMBER %>"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <asp:TextBox ID="txtPhone" MaxLength="14" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                             </div>
                                             <div class="col-md-1 col-sm-1 ml-5">
-                                                <asp:Label ID="lblExt" runat="server" Text="Ext"></asp:Label>
+                                                <asp:Label ID="lblExt" runat="server" Text="<%$Resources:EXT %>"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <asp:TextBox ID="txExt" Width="200px" MaxLength="6" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
@@ -168,7 +168,7 @@
 
                                         <div class="row p-1">
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                <asp:Label ID="lblContactType" runat="server" Text="Contact Type"></asp:Label>
+                                                <asp:Label ID="lblContactType" runat="server" Text="<%$Resources:PHONE_TYPE %>"></asp:Label>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <asp:DropDownList ID="ddlContactType" Width="200px" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -185,9 +185,10 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
+                                                <asp:Button ID="btnCancel" Text="<%$Resources:CANCEL %>" runat="server" OnClick="btnCancel_Click"  CssClass="btn btn-sm btn-info" Width="125px"/>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
-                                                     <asp:Button ID="btnAddUpdate" OnClick="btnAddUpdate_Click" CssClass="btn btn-sm btn-info" Width="150px" Text="Add/Update" runat="server"></asp:Button>
+                                                     <asp:Button ID="btnAddUpdate" OnClick="btnAddUpdate_Click" CssClass="btn btn-sm btn-info" Width="150px" Text="<%$Resources:ADD_UPDATE %>" runat="server"></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -195,26 +196,26 @@
                                         <div class="row">
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <div class="form-group">
-                                                    <asp:Label ID="lblSearchContact" runat="server" Text="Contact Name"></asp:Label>
+                                                    <asp:Label ID="lblSearchContact" runat="server" Text="<%$Resources:NAME %>"></asp:Label>
                                                     <asp:TextBox ID="txtSearchContact" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                 </div>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <div class="form-group">
-                                                    <asp:Label ID="lblSearchEmail" runat="server" Text="Email"></asp:Label>
+                                                    <asp:Label ID="lblSearchEmail" runat="server" Text="<%$Resources:EMAIL %>"></asp:Label>
                                                     <asp:TextBox ID="txtSearchEmail" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                 </div>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <div class="form-group">
-                                                    <asp:Label ID="lblSearchPhone" runat="server" Text="Phone Number"></asp:Label>
+                                                    <asp:Label ID="lblSearchPhone" runat="server" Text="<%$Resources:PHONE_NUMBER %>"></asp:Label>
                                                     <asp:TextBox ID="txtSearchPhone" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                 </div>
                                             </div>
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <div class="form-group">
                                                     <asp:Label ID="Label2" runat="server" Text=""></asp:Label>
-                                                    <asp:Button ID="btnSearch" OnClick="btnSearch_Click" Style="margin-top: 20px;" Width="150px" Text="Search" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
+                                                    <asp:Button ID="btnSearch" OnClick="btnSearch_Click" Style="margin-top: 20px;" Width="150px" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
                                                 </div>
                                             </div>
                                         </div>
@@ -235,7 +236,7 @@
                                             <div class="col-md-3 col-sm-3 text-left">
                                                 <div class="form-group">
                                                     <asp:Label ID="Label5" runat="server" Text=""></asp:Label>
-                                                    <asp:Button ID="btnSelect" OnClick="btnSelect_Click" Style="margin-top: 20px;" Width="150px" Text="Select" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
+                                                    <asp:Button ID="btnSelect" OnClick="btnSelect_Click" Style="margin-top: 20px;" Width="150px" Text="<%$Resources:SELECT %>" CssClass="btn btn-sm btn-info m-3" runat="server"></asp:Button>
                                                 </div>
                                             </div>
                                         </div>
