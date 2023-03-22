@@ -138,11 +138,11 @@ namespace ATI.Loyalty.WebApp
             // Set Header text 
             if (e.Row.RowType == DataControlRowType.Header)
             {
-                e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text = "Name";
-                e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text = "Email";
-                e.Row.Cells[(int)GroupContactsRowIndex.ContactExtension].Text = "Ext";
-                e.Row.Cells[(int)GroupContactsRowIndex.ContactPhone].Text = "Phone Number";
-                e.Row.Cells[(int)GroupContactsRowIndex.ContactType].Text = "Contact Type";
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text = Localize("NAME");
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text = Localize("EMAIL");
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactExtension].Text = Localize("EXT");
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactPhone].Text = Localize("PHONE_NUMBER");
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactType].Text = Localize("PHONE_TYPE");
             }
         }
 
@@ -173,7 +173,7 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnAddContactPerson_Click(object sender, EventArgs e)
         {
-            string header = "Add/Update Contact Person";
+            string header = Localize("ADD_CONTACT_PERSON");
             try
             {
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "AddContactPerson", "ShowModal('" + header + "');", true);
@@ -230,7 +230,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                lblErrorMainMessage.Text = "Error in loading the group contacts. Please check error file for more details.";
+                lblErrorMainMessage.Text = Localize("ERROR_LOADING_GROUP_CONTACTS");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 BindGroupContactsGrid(ToDataTable(new List<Contacts>()));
             }
@@ -261,7 +261,7 @@ namespace ATI.Loyalty.WebApp
             catch(Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-                lblErrorMessage.Text = "Error in loading master contacts.Kindly check log files for more details.";
+                lblErrorMessage.Text = Localize("ERROR_LOADING_MASTER_CONTACTS");
                 BindSearchContactsGrid(ToDataTable(new List<Contacts>()));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
@@ -374,11 +374,11 @@ namespace ATI.Loyalty.WebApp
             // Set Header text 
             if (e.Row.RowType == DataControlRowType.Header)
             {
-                e.Row.Cells[(int)RowIndex.ContactName].Text = "Name";
-                e.Row.Cells[(int)RowIndex.ContactEmail].Text = "Email";
-                e.Row.Cells[(int)RowIndex.ContactExtension].Text = "Ext";
-                e.Row.Cells[(int)RowIndex.ContactPhone].Text = "Phone Number";
-                e.Row.Cells[(int)RowIndex.ContactType].Text = "Contact Type";
+                e.Row.Cells[(int)RowIndex.ContactName].Text = Localize("NAME");
+                e.Row.Cells[(int)RowIndex.ContactEmail].Text = Localize("EMAIL");
+                e.Row.Cells[(int)RowIndex.ContactExtension].Text = Localize("EXT");
+                e.Row.Cells[(int)RowIndex.ContactPhone].Text = Localize("PHONE_NUMBER");
+                e.Row.Cells[(int)RowIndex.ContactType].Text = Localize("PHONE_TYPE");
             }
         }
 
@@ -404,11 +404,11 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (ContactIdsToAdd.Any())
+                if (ContactIdsToAdd?.Any() == true)
                 {
                     if (GroupContacts.Count + ContactIdsToAdd.Count > 4)
                     {
-                        lblErrorMessage.Text = "Maximum of only 4 contact persons can be added to a group.";
+                        lblErrorMessage.Text = Localize("MAX_CONTACTS_ERROR");
                         BindSearchContactsGrid(ToDataTable(MasterContacts));
                         BindGroupContactsGrid(ToDataTable(GroupContacts));
                     }
@@ -449,7 +449,7 @@ namespace ATI.Loyalty.WebApp
     
             catch (Exception ex)
             {
-                lblErrorMessage.Text = "Error in adding the contacts to group. Plase check error logs for more details.";
+                lblErrorMessage.Text = Localize("ERROR_ADDING_CONTACTS_TO_GROUP");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
@@ -462,22 +462,33 @@ namespace ATI.Loyalty.WebApp
             bool result = true;
             if (txtPhone.Text.Length > 0 && txtPhone.Text.Length < 7)
             {
-                lblErrorMessage.Text = ("Telephone Number too short");
+                lblErrorMessage.Text = Localize("TELEPHONE_SHORT_ERROR");
                 return false;
             }
             if (txtPhone.Text.Length > 14)
             {
-                lblErrorMessage.Text= "Telephone Number too long";
+                lblErrorMessage.Text= Localize("TELEPHONE_LONG_ERROR");
                 return false;
             }
             if (txtPhone.Text.Length > 0 && !rx.IsMatch(txtPhone.Text))
             {
-                lblErrorMessage.Text = "Telephone Number is not in valid format e.g. (xxx)xxx-xxxx";
+                lblErrorMessage.Text = Localize("TELEPHONE_NOT_VALID");
                 return false;
             }
             if (!string.IsNullOrEmpty(txtEmail.Text) && FormValidator.IsValidSpecificEmail(txtEmail.Text, lblErrorMessage, "Email Address"))
             {
-                lblErrorMessage.Text = "Invalid Email Address";
+                lblErrorMessage.Text = Localize("EMAIL_NOT_VALID");
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(txtPhone.Text) && !string.IsNullOrEmpty(txExt.Text))
+            {
+                lblErrorMessage.Text = Localize("EXT_WITHOUT_PHONE_ERROR");
+                return false;
+            }
+            if (string.IsNullOrEmpty(txtEmail.Text) && string.IsNullOrEmpty(txtPhone.Text) && string.IsNullOrEmpty(txtContactName.Text))
+            {
+                lblErrorMessage.Text = Localize("ALL_DETAILS_EMPTY_ERROR");
                 return false;
             }
             return result;
@@ -542,6 +553,8 @@ namespace ATI.Loyalty.WebApp
                     lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                     CommonSharedRef.LoggingManager.WriteError(ex.Message);
                 }
+                BindSearchContactsGrid(ToDataTable(MasterContacts));
+                BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
         }
 
@@ -630,6 +643,14 @@ namespace ATI.Loyalty.WebApp
                 BindMasterContactPersons(skip);
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
+        }
+
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+            ResetControls();
+            ContactIdToUpdate = 0;
+            BindSearchContactsGrid(ToDataTable(MasterContacts));
+            BindGroupContactsGrid(ToDataTable(GroupContacts));
         }
     }
 }
