@@ -225,7 +225,7 @@
                                         <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
 
                                             <div class="row align-items-center p-1">
-                                                <div class="col-2">
+                                                <div class="col-md-2">
                                                     <asp:Label runat="server" Text="Group Name" Visible="true" />
                                                     <asp:TextBox ID="txtGroupName" runat="server" CssClass="form-control form-control-sm" placeholder="Group Name" ToolTip="Group Name" TextMode="Search" autocomplete="off"></asp:TextBox>
                                                 </div>
@@ -241,7 +241,7 @@
                                                 <div class="col-2">
                                                     <asp:Label runat="server" Text="Start Date" Visible="true" />
                                                     <div class="input-group date datepicker" id="startDate">
-                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="true" placeholder="Start Date" OnTextChanged="txtStartDate_OnTextChanged" ToolTip="Start Date"></asp:TextBox>
+                                                        <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" placeholder="Start Date" OnTextChanged="txtStartDate_OnTextChanged" ToolTip="Start Date"></asp:TextBox>
                                                         <span class="input-group-addon cal">
                                                             <em class="fa fa-calendar p-2"></em>
                                                         </span>
@@ -266,7 +266,7 @@
                                                     <span class="sr-only">Loading...</span>
                                                 </div>
                                             </div>
-                                            <div class="col-1 col-md-1" style="margin-top: 10PX; position: relative; text-align-last: end;">
+                                            <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align:right;">
                                                 <asp:Button ID="btnSearchResult" Text="Search" runat="server" OnClientClick="ShowProgress();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                             </div>
 
@@ -277,7 +277,7 @@
                                                         OnCheckBoxClick="grid_GroupList_CheckBoxClick"
                                                         OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false" CheckBoxVisible="true"
                                                         OnCheckedChanged="chkActive_CheckedChanged"
-                                                        OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged" />
+                                                        OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged" DownloadVisible="false" NegativeActionVisible="false" PositiveActionVisible="false" PageSize="10" />
                                                 </div>
                                             </div>
                                         </asp:Panel>
