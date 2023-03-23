@@ -9,7 +9,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_GroupSearchView : BaseUserControl
     {
-        enum RowIndex { No = 0, GroupMasterId = 1, GroupName = 2, GroupType = 3, ContactName = 4, StartDate = 5, EndDate = 6, IsSelected = 7,Status = 8 };
+        enum RowIndex { GroupId = 0, GroupName = 1, GroupType = 2, ContactName = 3, StartDate = 4, EndDate = 5, Status = 6, Selection = 7 };
         protected void Page_Load(object sender, EventArgs e)
         {
             this.LoadGroupTypes();
@@ -157,14 +157,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 case DataControlRowType.Header:
                     {
-                        e.Row.Cells[(int)RowIndex.GroupMasterId].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupId].Visible = false;
                         e.Row.Cells[(int)RowIndex.GroupName].Visible = true;
                         e.Row.Cells[(int)RowIndex.GroupType].Visible = true;
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.IsSelected].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Selection].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
@@ -193,32 +193,29 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
                 case DataControlRowType.Footer:
                     {
-                        e.Row.Cells[(int)RowIndex.GroupMasterId].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupId].Visible = false;
                         e.Row.Cells[(int)RowIndex.GroupName].Visible = false;
                         e.Row.Cells[(int)RowIndex.GroupType].Visible = false;
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = false;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.Status].Visible = false;
-                        e.Row.Cells[(int)RowIndex.IsSelected].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Selection].Visible = false;
                     }
                     break;
                 case DataControlRowType.DataRow:
                     {
-                        e.Row.Cells[(int)RowIndex.GroupMasterId].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupId].Visible = false;
                         e.Row.Cells[(int)RowIndex.GroupName].Visible = true;
                         e.Row.Cells[(int)RowIndex.GroupType].Visible = true;
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.IsSelected].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Selection].Visible = true;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
-
-                        e.Row.Cells[(int)RowIndex.IsSelected].Width = Unit.Percentage(10);
-                        e.Row.Cells[(int)RowIndex.IsSelected].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.GroupType].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.GroupType].CssClass = "text-left";
@@ -264,7 +261,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void BindCustomGrid(DataTable data)
         {
             grid_GroupList.DataSource = data;
-            grid_GroupList.DataKeyNames = new string[] { "GroupMasterId" };
+            grid_GroupList.DataKeyNames = new string[] { "GroupId" };
             grid_GroupList.DataBind();
         }
 
@@ -272,10 +269,10 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             List<GroupDefinition> groupDefinitions = new List<GroupDefinition>()
             {
-                new GroupDefinition(){ GroupMasterId=1, ContactName = "Shivangi", EndDate=DateTime.Now.AddDays(20).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-20).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Loyalty", GroupType = "Doorman", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=2, ContactName = "Gaurav", EndDate=DateTime.Now.AddDays(30).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-30).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Onlink", GroupType = "Corporate Reward", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=3, ContactName = "Mayank", EndDate=DateTime.Now.AddDays(40).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-40).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Gamer", GroupType = "Doorman", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=4, ContactName = "Himanshu", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
+                new GroupDefinition(){ GroupId=1, ContactName = "Shivangi", EndDate=DateTime.Now.AddDays(20).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-20).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Loyalty", GroupType = "Doorman", Status = "Active" },
+                new GroupDefinition(){ GroupId=2, ContactName = "Gaurav", EndDate=DateTime.Now.AddDays(30).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-30).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Onlink", GroupType = "Corporate Reward", Status = "Active" },
+                new GroupDefinition(){ GroupId=3, ContactName = "Mayank", EndDate=DateTime.Now.AddDays(40).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-40).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Gamer", GroupType = "Doorman", Status = "Active" },
+                new GroupDefinition(){ GroupId=4, ContactName = "Himanshu", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
             };
 
             return groupDefinitions;
@@ -284,13 +281,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
     public class GroupDefinition
     {
-        public int GroupMasterId { get; set; }
+        public int GroupId { get; set; }
         public string GroupName { get; set; }
         public string GroupType { get; set; }
         public string ContactName { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
-        public bool IsSelected { get; set; }
         public string Status { get; set; }
     }
 }
