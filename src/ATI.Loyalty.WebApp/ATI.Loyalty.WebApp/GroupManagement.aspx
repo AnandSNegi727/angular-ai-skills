@@ -111,35 +111,33 @@
                 <asp:UpdatePanel ID="pnlUpdteGroupMgmtLst" runat="server">
                     <ContentTemplate>
                         <asp:Panel ID="pnlGroupMgmt" runat="server" Width="100%">
-                            <div class="card-body">
-                                <div class="row form-group">
-                                    <div >
-                                        <div class="card">
-                                            <div class="card-header" style="margin-top: 0">
-                                                <div class="row form-group">
-                                                    <div class="col-10 col-md-10">
-                                                        <ul class="nav nav-pills ml-auto p-2">
-                                                            <li class="nav-item">
-                                                                <asp:LinkButton ID="btnGroups" runat="server" OnClick="groupsTab_OnClick" CssClass="nav-link active" Text="Groups" ToolTip="Groups" />
-                                                            </li>
-                                                            <li class="nav-item">
-                                                                <asp:LinkButton ID="btnMasterOptions" runat="server" OnClick="masterOptionTab_OnClick" CssClass="nav-link" Text="Master Options" ToolTip="Master Options" />
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                    <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                        <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Group">
+                            <div class="card">
+                                <div class="card-header" style="margin-top: 0">
+                                    <div class="row form-group">
+                                        <div class="col-10 col-md-10">
+                                            <ul class="nav nav-pills ml-auto p-2">
+                                                <li class="nav-item">
+                                                    <asp:LinkButton ID="btnGroups" runat="server" OnClick="groupsTab_OnClick" CssClass="nav-link active" Text="Groups" ToolTip="Groups" />
+                                                </li>
+                                                <li class="nav-item">
+                                                    <asp:LinkButton ID="btnMasterOptions" runat="server" OnClick="masterOptionTab_OnClick" CssClass="nav-link" Text="Master Options" ToolTip="Master Options" />
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
+                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Group">
                                                         <i class="fa fa-plus"></i>     
-                                                        </asp:LinkButton>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            </asp:LinkButton>
+                                        </div>
+                                    </div>
+                                </div>
 
-                                            <div class="card-body">
-                                                <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
-                                                            <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
-                                                        </asp:Panel>
-                                            </div>
+                                <div class="card-body">
+                                    <div class="row form-group">
+                                        <div class="card-body">
+                                            <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
+                                                <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
+                                            </asp:Panel>
                                         </div>
                                     </div>
                                 </div>
