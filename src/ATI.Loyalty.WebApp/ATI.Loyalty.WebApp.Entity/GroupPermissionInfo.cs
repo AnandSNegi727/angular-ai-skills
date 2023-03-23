@@ -3743,6 +3743,8 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </summary>
         public bool VIEWCURRENTCALENDERYEARACTIVITYREPORT { get; set; }
         
+        public bool GROUPMANAGEMENT { get; set; }
+        
 
 
     }

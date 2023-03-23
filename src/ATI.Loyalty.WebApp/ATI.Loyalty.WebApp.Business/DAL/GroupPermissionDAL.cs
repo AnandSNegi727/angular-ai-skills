@@ -1316,6 +1316,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "REDEEMPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "RESERVEPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWCURRENTCALENDERYEARACTIVITYREPORT") { ObjGroupPermissionInfo.VIEWCURRENTCALENDERYEARACTIVITYREPORT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "GROUPMANAGEMENT") { ObjGroupPermissionInfo.GROUPMANAGEMENT = true; }
                     }
                 }
             }
@@ -1739,6 +1740,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWTRIPSUMMARY = false;
             objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER = false;
             objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = false;
+            
+            objGroupPermissionInfo.GROUPMANAGEMENT = false;
         }
         #endregion
 
