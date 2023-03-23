@@ -120,7 +120,7 @@
                                         <span class="sr-only">Loading...</span>
                                     </div>
                                 </div>
-                                <div class="col-1 col-md-1" style="margin-top: 10PX; position: relative; text-align-last: end;">
+                                <div class="col-6 col-md-6 offset-md-6" style="margin-top: 10PX; position: relative; text-align:right;">
                                     <asp:Button ID="btnSearchResult" Text="Search" runat="server" OnClientClick="ShowProgress();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                 </div>
 
@@ -129,9 +129,14 @@
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
-                                            OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false" CheckBoxVisible="true"
+                                            OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false" CheckBoxVisible="false"
                                             OnCheckedChanged="chkActive_CheckedChanged"
-                                            OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged" />
+                                            OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged" 
+                                            DownloadVisible="false"
+                                            NegativeActionVisible="false" 
+                                            PositiveActionVisible="false" 
+                                            EmptyDataText="No Groups found."
+                                            PageSize="10"  />
                                     </div>
                                 </div>
                             </asp:Panel>
