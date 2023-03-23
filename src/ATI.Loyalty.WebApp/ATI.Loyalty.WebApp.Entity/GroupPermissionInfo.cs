@@ -23,6 +23,8 @@ namespace ATI.Loyalty.WebApp.Entity
             set;
         }
 
+        public bool VIEWGROUPMANAGEMENT { get; set; }
+
         /// <summary>
         /// Gets or sets the EDITTIERCONFIG
         /// </summary>

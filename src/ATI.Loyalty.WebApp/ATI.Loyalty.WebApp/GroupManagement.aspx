@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" Title="Group Management" Async="true" UICulture="auto" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" Culture="auto" CodeBehind="GroupManagement.aspx.cs" Inherits="ATI.Loyalty.WebApp.GroupManagement" %>
-
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="uc1" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="igE" %>
@@ -113,7 +113,7 @@
                         <asp:Panel ID="pnlGroupMgmt" runat="server" Width="100%">
                             <div class="card-body">
                                 <div class="row form-group">
-                                    <div class="col-9 col-md-9">
+                                    <div >
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row form-group">
@@ -127,7 +127,7 @@
                                                             </li>
                                                         </ul>
                                                     </div>
-                                                    <div class="col-1 col-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
+                                                    <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
                                                         <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Group">
                                                         <i class="fa fa-plus"></i>     
                                                         </asp:LinkButton>
@@ -145,7 +145,7 @@
                                 </div>
                             </div>
                         </asp:Panel>
-
+                        <uc:Message runat="server" ID="CommonPopup" OnCancel="CancelGroupManagement" Visible="false" />
                         <%--<asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
                                 <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
