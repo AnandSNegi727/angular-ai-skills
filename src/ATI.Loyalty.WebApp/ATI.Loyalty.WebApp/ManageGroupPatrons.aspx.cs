@@ -27,8 +27,8 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 Response.ContentType = "application/vnd.ms-excel";
-                Response.AppendHeader("Content-Disposition", "attachment; filename=GropuPatrons.xlsx");
-                Response.TransmitFile(Server.MapPath("~/SampleDownloads/Limits/GropuPatrons.xlsx"));
+                Response.AppendHeader("Content-Disposition", "attachment; filename=GroupPatrons.xlsx");
+                Response.TransmitFile(Server.MapPath("~/SampleDownloads/Limits/GroupPatrons.xlsx"));
                 Response.Flush();
                 Response.Close();
                 return;
