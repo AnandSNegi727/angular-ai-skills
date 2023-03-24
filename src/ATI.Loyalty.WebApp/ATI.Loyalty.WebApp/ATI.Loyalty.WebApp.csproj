@@ -969,7 +969,7 @@
     <Content Include="SampleDownloads\Event\PlayerListSample.xlsx" />
     <Content Include="SampleDownloads\Limits\SeedBucket.xlsx" />
     <Content Include="SampleDownloads\Limits\BulkExpiration.xlsx" />
-	<Content Include="SampleDownloads\Limits\GropuPatrons.xlsx" />
+	<Content Include="SampleDownloads\Limits\GroupPatrons.xlsx" />
     <Content Include="ShoppingList_popup.aspx" />
     <Content Include="TempAccount_Popup.aspx" />
     <Content Include="TerminalGroups.aspx" />
