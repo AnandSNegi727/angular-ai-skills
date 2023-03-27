@@ -57,30 +57,6 @@ namespace BUSINESS.DAL
         }
 
         /// <summary>
-        /// Inserts the specified Address.
-        /// </summary>
-        /// <returns>
-        /// long
-        /// </returns>
-        public long InsertAddress(Address address)
-        {
-            long addressID = default(long);
-            try
-            {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertAddress]");
-                PopulateCommandParams(address, db, dbCommand);
-                addressID = db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InsertAddress", "AddressDAL", ex.Message);
-            }
-            return addressID;
-        }
-
-        /// <summary>
         /// Updates the specified Address.
         /// </summary>
         /// <returns>
