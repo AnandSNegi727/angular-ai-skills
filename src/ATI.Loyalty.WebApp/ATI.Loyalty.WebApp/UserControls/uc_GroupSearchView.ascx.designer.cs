@@ -87,13 +87,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.TextBox txtEndDate;
 
         /// <summary>
-        /// lstStatuses control.
+        /// ddlStatuses control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lstStatuses;
+        protected global::System.Web.UI.WebControls.DropDownList ddlStatuses;
 
         /// <summary>
         /// btnSearchResult control.

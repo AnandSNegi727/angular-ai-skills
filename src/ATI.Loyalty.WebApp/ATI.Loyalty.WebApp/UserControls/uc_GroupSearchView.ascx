@@ -112,7 +112,12 @@
                                     </div>
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="Status" Visible="true" />
-                                        <asp:ListBox ID="lstStatuses" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="Group Status" />
+                                        <%--<asp:ListBox ID="lstStatuses" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="Group Status" />--%>
+                                        <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="border-0 form-control form-control-sm" ToolTip="Group Status">
+                                            <asp:ListItem Value="-1" Text="All"></asp:ListItem>
+                                            <asp:ListItem Value="1" Text="Active"></asp:ListItem>
+                                            <asp:ListItem Value="0" Text="Inactive"></asp:ListItem>
+                                        </asp:DropDownList>
                                     </div>
                                 </div>
                                 <div class="col-1 align-self-center">
@@ -120,7 +125,7 @@
                                         <span class="sr-only">Loading...</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-md-6 offset-md-6" style="margin-top: 10PX; position: relative; text-align:right;">
+                                <div class="col-6 col-md-6 offset-md-6" style="margin-top: 10PX; position: relative; text-align: right;">
                                     <asp:Button ID="btnSearchResult" Text="Search" runat="server" OnClientClick="ShowProgress();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                 </div>
 
@@ -131,12 +136,12 @@
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
                                             OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false" CheckBoxVisible="false"
                                             OnCheckedChanged="chkActive_CheckedChanged"
-                                            OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged" 
+                                            OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             DownloadVisible="false"
-                                            NegativeActionVisible="false" 
-                                            PositiveActionVisible="false" 
+                                            NegativeActionVisible="false"
+                                            PositiveActionVisible="false"
                                             EmptyDataText="No Groups found."
-                                            PageSize="10"  />
+                                            PageSize="10" />
                                     </div>
                                 </div>
                             </asp:Panel>
@@ -172,8 +177,8 @@
         RenderMultiSelectDropDown();
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('selectAll', false);
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('updateButtonText');
-        $("#<%=lstStatuses.ClientID%>").multiselect('selectAll', false);
-        $("#<%=lstStatuses.ClientID%>").multiselect('updateButtonText');
+        <%--$("#<%=lstStatuses.ClientID%>").multiselect('selectAll', false);
+        $("#<%=lstStatuses.ClientID%>").multiselect('updateButtonText');--%>
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
             RenderMultiSelectDropDown();
@@ -262,7 +267,7 @@
                 selectAllText: '<%= Globalize("SelectAll") %>'
             });
 
-        $('#<%=lstStatuses.ClientID%>').multiselect({
+        <%--$('#<%=lstStatuses.ClientID%>').multiselect({
             buttonClass: 'form-control form-control-sm text-left',
             buttonWidth: '100%',
             maxHeight: 300,
@@ -285,7 +290,7 @@
                 nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("AllStatusesSelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
-            });
+            });--%>
     }
     function StopParent() {
     }

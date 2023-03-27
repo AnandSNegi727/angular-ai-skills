@@ -88,5 +88,29 @@ namespace ATI.Loyalty.WebApp.UserControls
 
 		#endregion
 
+		#region Pagination Methods
+
+		protected int GetTopRecordCount(int pageSize, int gridPageIndex, int pageCount)
+		{
+			int topRecords;
+			int pageIndex = gridPageIndex + 1;
+			if (pageIndex % pageCount == 0)
+			{
+				topRecords = pageIndex * pageSize + 1;
+			}
+			else if ((pageIndex - pageIndex % pageCount) <= 0)
+			{
+				topRecords = pageCount * pageSize + 1;
+			}
+			else
+			{
+				topRecords = ((pageIndex - pageIndex % pageCount) + pageCount) * pageSize + 1;
+			}
+
+			return topRecords;
+		}
+
+		#endregion
+
 	}
 }

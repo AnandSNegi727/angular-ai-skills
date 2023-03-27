@@ -1,8 +1,13 @@
 ﻿using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.WebApp.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp.UserControls
@@ -12,35 +17,16 @@ namespace ATI.Loyalty.WebApp.UserControls
         enum RowIndex { No = 0, GroupMasterId = 1, GroupName = 2, GroupType = 3, ContactName = 4, StartDate = 5, EndDate = 6, IsSelected = 7, Status = 8 };
         protected void Page_Load(object sender, EventArgs e)
         {
-            this.LoadGroupTypes();
-            this.LoadStatuses();
-            BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
+            this.SetUIGroupTypes();
+            this.SetGroupGrid();
+            //this.LoadStatuses();
+            //BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
         }
 
-        private void LoadGroupTypes()
-        {
-            List<string> groupTypeNames = new List<string>()
-            {
-                "Corporate Reward",
-                "Point Multiplier",
-                "Offer Benifits",
-            };
-            lstGroupTypeSearch.DataSource = groupTypeNames;
-            lstGroupTypeSearch.DataBind();
-        }
 
-        private void LoadStatuses()
-        {
-            List<string> statuses = new List<string>()
-            {
-                "Active",
-                "Inactive"
-            };
+        
 
-            lstStatuses.DataSource = statuses;
-            lstStatuses.DataBind();
-        }
-
+        
         protected void groupsTab_OnClick(object sender, EventArgs e)
         {
 
@@ -102,8 +88,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 var gridView = (GridView)sender;
-                var row = gridView.SelectedRow;
-                var rowIndex = gridView.SelectedIndex;
+                //var row = gridView.SelectedRow;
+                //var rowIndex = gridView.SelectedIndex;
+                gridView.SelectedIndex = -1;
+                int topRecords = this.GetTopRecordCount(gridView.PageSize, gridView.PageIndex, gridView.PageCount);
+                this.SetGroupGrid(topRecords);
 
                 //hdnRowIndex.Value = rowIndex.ToString();
                 //gridView.HeaderRow.Cells[(int)RowIndex.BucketViewDisplayName].Text = Localize("BUCKET_NAME"); ;
@@ -116,15 +105,23 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        private void SetGroupGrid(int topRecords = 10000, int skip = 0)
+        {
+            var groups = this.GetUIGroups(top: topRecords, skip: skip);
+            grid_GroupList.DataSource = DBUtil.ListToDataTable<Group>(groups);
+            grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
+            grid_GroupList.DataBind();
+        }
+
         protected void grid_GroupList_OnPageIndexChanging(object sender, GridViewPageEventArgs e)
         {
-            BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
+            //BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
             //BindTierBonus(Convert.ToInt64(lstTier.SelectedValue));
         }
 
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
         {
-            BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
+            //BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
             //BindTierBonus(Convert.ToInt64(lstTier.SelectedValue));
         }
 
@@ -261,47 +258,142 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private void BindCustomGrid(DataTable data)
+
+
+        private string GetUIGroupName()
         {
-            grid_GroupList.DataSource = data;
-            grid_GroupList.DataKeyNames = new string[] { "GroupMasterId" };
-            grid_GroupList.DataBind();
+            return (txtGroupName.Text?.Trim().Equals(string.Empty) == true ? null : txtGroupName.Text?.Trim());
         }
 
-        private List<GroupDefinition> GetGroups()
+        private void SetUIGroupName(string groupName = null)
         {
-            List<GroupDefinition> groupDefinitions = new List<GroupDefinition>()
+            txtGroupName.Text = groupName;
+        }
+
+        private string GetUIContactName()
+        {
+            return (txtContactName.Text?.Trim().Equals(string.Empty) == true ? null : txtContactName.Text?.Trim());
+        }
+
+        private void SetUIContactName(string contactName = null)
+        {
+            txtContactName.Text = contactName;
+        }
+
+        private void SetUIGroupTypes()
+        {
+            lstGroupTypeSearch.Items.Clear();
+            try
             {
-                new GroupDefinition(){ GroupMasterId=1, ContactName = "Shivangi", EndDate=DateTime.Now.AddDays(20).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-20).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Loyalty", GroupType = "Doorman", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=2, ContactName = "Gaurav", EndDate=DateTime.Now.AddDays(30).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-30).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Onlink", GroupType = "Corporate Reward", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=3, ContactName = "Mayank", EndDate=DateTime.Now.AddDays(40).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-40).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Gamer", GroupType = "Doorman", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=4, ContactName = "Himanshu4", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=5, ContactName = "Himanshu5", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=6, ContactName = "Himanshu6", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=7, ContactName = "Himanshu7", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=8, ContactName = "Himanshu8", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=9, ContactName = "Himanshu9", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=10, ContactName = "Himanshu10", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=11, ContactName = "Himanshu11", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=12, ContactName = "Himanshu12", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=13, ContactName = "Himanshu13", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=14, ContactName = "Himanshu14", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-                new GroupDefinition(){ GroupMasterId=15, ContactName = "Himanshu15", EndDate=DateTime.Now.AddDays(50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), StartDate = DateTime.Now.AddDays(-50).ToString(GlobalConstants.dd_MM_yyyy_DateFormat), GroupName = "Aristocrat Incredible", GroupType = "Point Multiplier", Status = "Active" },
-            };
-
-            return groupDefinitions;
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
+                foreach (var groupTypeItem in groupTypes)
+                {
+                    ListItem lsItem = new ListItem
+                    {
+                        Text = groupTypeItem.GroupTypeName,
+                        Value = groupTypeItem.GroupTypeId.ToString(),
+                        Selected = true
+                    };
+                    lstGroupTypeSearch.Items.Add(lsItem);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occured while fetching Group Types : {ex}");
+            }
         }
-    }
 
-    public class GroupDefinition
-    {
-        public int GroupMasterId { get; set; }
-        public string GroupName { get; set; }
-        public string GroupType { get; set; }
-        public string ContactName { get; set; }
-        public string StartDate { get; set; }
-        public string EndDate { get; set; }
-        public bool IsSelected { get; set; }
-        public string Status { get; set; }
+        private List<short> GetUIGroupTypes()
+        {
+            List<short> groupTypeIds = new List<short>();
+            var groupTypeSelectionCount = lstGroupTypeSearch.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+            if (groupTypeSelectionCount > 0)
+            {
+                foreach (ListItem item in lstGroupTypeSearch.Items)
+                {
+                    if (item.Selected)
+                    {
+                        groupTypeIds.Add(Convert.ToInt16(item.Value));
+                    }
+                }
+            }
+            else
+            {
+                foreach (ListItem item in lstGroupTypeSearch.Items)
+                {
+                    groupTypeIds.Add(Convert.ToInt16(item.Value));
+                }
+            }
+            return groupTypeIds;
+        }
+
+
+        private List<Group> GetUIGroups(int top = 10000, int skip = 0)
+        {
+            List<Group> groups = new List<Group>();
+            GroupFilter groupFilter = new GroupFilter()
+            {
+                Active = this.GetUIStatuses(),
+                ContactName = this.GetUIContactName(),
+                EndDate = this.GetUIDate(txtEndDate),
+                GroupName = this.GetUIGroupName(),
+                IncludeExpiredGroups = this.GetIncludeExpiredGroups(),
+                StartDate = this.GetUIDate(txtStartDate),
+                Skip = skip,
+                Top = top,
+                GroupTypeIDs = this.GetUIGroupTypes()
+            };
+            groups = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
+            return groups;
+        }
+
+        private bool GetIncludeExpiredGroups()
+        {
+            return this.IsPostBack;
+        }
+
+        private bool? GetUIStatuses()
+        {
+            bool? status = null;
+            switch (ddlStatuses.SelectedValue)
+            {
+                case "-1":
+                    {
+                        status = null;
+                    }
+                    break;
+                case "1":
+                    {
+                        status = true;
+                    }
+                    break;
+                case "0":
+                    {
+                        status = false;
+                    }
+                    break;
+            }
+            return status;
+        }
+
+        private void SetActiveUIStatus()
+        {
+            ddlStatuses.SelectedValue = "1";
+        }
+
+        private DateTimeOffset? GetUIDate(TextBox txtDate)
+        {
+            return (string.IsNullOrWhiteSpace(txtDate.Text)
+                || !DateTimeOffset.TryParse(txtDate.Text, out DateTimeOffset resolvedDate)) ?
+                default(Nullable<DateTimeOffset>)
+                : resolvedDate;
+        }
+
+        private void NullifyUIDate(TextBox txtDate)
+        {
+            txtDate.Text = null;
+        }
+
+
     }
 }
