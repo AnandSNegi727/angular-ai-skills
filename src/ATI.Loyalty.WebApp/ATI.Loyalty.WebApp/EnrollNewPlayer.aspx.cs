@@ -2693,6 +2693,12 @@ namespace ATI.Loyalty.WebApp
                             message += ",more than 1 email cannot be prefered.";
 
                         var validEmailsStatusList = emails.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validEmailsStatusList != null && validEmailsStatusList.Where(x => string.IsNullOrEmpty(x.EmailAddress.Text)).Any())
+                        {
+                            message += ",blank value of Email Address is not allowed in case of selected status Yes.";
+                        }
+
                         if (validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
                                     && !validEmailsStatusList.Any(x => x.Prefered.Checked))
@@ -2733,6 +2739,11 @@ namespace ATI.Loyalty.WebApp
                             message += ",more than 1 sms cannot be prefered.";
 
                         var validSMSStatusList = sms.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
+
+                        if (validSMSStatusList != null && validSMSStatusList.Where(x => string.IsNullOrEmpty(x.SMSNumber.Text)).Any())
+                        {
+                            message += ",blank value of SMS number is not allowed in case of selected status Yes.";
+                        }          
 
                         if (validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
@@ -2775,6 +2786,11 @@ namespace ATI.Loyalty.WebApp
 
                         var validSocialStatusList = socials.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
 
+                        if (validSocialStatusList != null && validSocialStatusList.Where(x => string.IsNullOrEmpty(x.SocialAccount.Text)).Any())
+                        {
+                            message += ",blank value of Social Account number is not allowed in case of selected status Yes.";
+                        }
+
                         if (validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
                                     && !validSocialStatusList.Any(x => x.Prefered.Checked))
@@ -2816,6 +2832,11 @@ namespace ATI.Loyalty.WebApp
 
                         var validTelephoneStatusList = telephones.Where(x => x.DropDownStatus.SelectedValue.IsIn("2"));
 
+                        if (validTelephoneStatusList != null && validTelephoneStatusList.Where(x => string.IsNullOrEmpty(x.PhoneNumber.Text)).Any())
+                        {
+                            message += ",blank value of Phone number is not allowed in case of selected status Yes.";
+                        }
+
                         if (validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Prefered.Checked)
                             || (string.IsNullOrEmpty(Request.QueryString[MODE])
                                     && !validTelephoneStatusList.Any(x => x.Prefered.Checked))
@@ -2834,145 +2855,6 @@ namespace ATI.Loyalty.WebApp
             }
             return message;
         }
-
-        /// <summary>
-        /// Validates the opt in.
-        /// </summary>
-        /// <returns>System.String.</returns>
-        private string ValidateOptIn()
-        {
-            string message = string.Empty;
-            try
-            {
-                var oldAddress = EnrollmentDAL.GetAddress(PlayerId, null);
-                var oldTelephones = EnrollmentDAL.GetPhone(PlayerId, null);
-                var oldEmails = EnrollmentDAL.GetEmail(PlayerId, null);
-                var oldSocials = EnrollmentDAL.GetSocial(PlayerId, null);
-                var oldMessages = EnrollmentDAL.GetSms(PlayerId, null);
-
-                int addressCount = oldAddress.Count;
-                int telephonesCount = oldTelephones.Count;
-                int emailsCount = oldEmails.Count;
-                int socialsCount = oldSocials.Count;
-                int messagesCount = oldMessages.Count;
-
-
-                var Currentaddress = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-                var Currenttelephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                var Currentemails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                var Currentsocials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                var Currentsms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-
-                int CurrentaddressCount = Currentaddress.Count;
-                int CurrenttelephonesCount = Currenttelephones.Count;
-                int CurrentemailsCount = Currentemails.Count;
-                int CurrentsocialsCount = Currentsocials.Count;
-                int CurrentmessagesCount = Currentsms.Count;
-
-                if (addressCount != CurrentaddressCount)
-                {
-                    if (pnlAddress.Visible)
-                    {
-                        bool AddressRequired = EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Address").IsRequired;
-                        var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList();
-
-                        //check if DefaultOptIn is False then return. no need to check Opt-in condition below
-                        if (OtherCriterias != null && !OtherCriterias.DefaultOptIn)
-                            return message;
-
-                        if (AddressRequired)
-                        {
-                            if (address.Where(x => x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                                message += ",OptIn must be checked for address";
-                        }
-                        else
-                        {
-                            if (address.Where(x => (Convert.ToInt64(x.DropDownType.SelectedValue) > 0 || !string.IsNullOrEmpty(x.AddressLine1.Text)) && x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                                message += ",OptIn must be checked for address";
-                        }
-                    }
-                }
-                //if (emailsCount != CurrentemailsCount)
-                //{
-                //    if (pnlEmail.Visible)
-                //    {
-                //        bool EmailRequired = EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Email address").IsRequired;
-                //        var emails = pnlEmail.Controls.OfType<ucPlayerEmail>().ToList();
-                //        if (EmailRequired)
-                //        {
-                //            if (emails.Where(x => x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for email";
-                //        }
-                //        else
-                //        {
-                //            if (emails.Where(x => (Convert.ToInt64(x.DropDownType.SelectedValue) > 0 || !string.IsNullOrEmpty(x.EmailAddress.Text)) && x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for email";
-                //        }
-                //    }
-                //}
-                //if (messagesCount != CurrentmessagesCount)
-                //{
-                //    if (pnlSMS.Visible)
-                //    {
-                //        bool SmsRequired = EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "SMS").IsRequired;
-                //        var sms = pnlSMS.Controls.OfType<ucPlayerSMS>().ToList();
-                //        if (SmsRequired)
-                //        {
-                //            if (sms.Where(x => x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for sms";
-                //        }
-                //        else
-                //        {
-                //            if (sms.Where(x => (Convert.ToInt64(x.DropDownType.SelectedValue) > 0 || !string.IsNullOrEmpty(x.SMSNumber.Text)) && x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for sms";
-                //        }
-                //    }
-                //}
-                //if (socialsCount != CurrentsocialsCount)
-                //{
-                //    if (pnlSocial.Visible)
-                //    {
-                //        bool SocialIsRequired = EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Social Network").IsRequired;
-                //        var socials = pnlSocial.Controls.OfType<ucPlayerSocial>().ToList();
-                //        if (SocialIsRequired)
-                //        {
-                //            if (socials.Where(x => x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for social";
-                //        }
-                //        else
-                //        {
-                //            if (socials.Where(x => (Convert.ToInt64(x.DropDownType.SelectedValue) > 0 || !string.IsNullOrEmpty(x.SocialAccount.Text)) && x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for social";
-                //        }
-                //    }
-                //}
-                //if (telephonesCount != CurrenttelephonesCount)
-                //{
-                //    if (pnlTelephone.Visible)
-                //    {
-
-                //        bool TelephoneIsRequired = EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Telephone").IsRequired;
-                //        var telephones = pnlTelephone.Controls.OfType<ucPlayerTelephone>().ToList();
-                //        if (TelephoneIsRequired)
-                //        {
-                //            if (telephones.Where(x => x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for telephone";
-                //        }
-                //        else
-                //        {
-                //            if (telephones.Where(x => (Convert.ToInt64(x.DropDownType.SelectedValue) > 0 || !string.IsNullOrEmpty(x.PhoneNumber.Text)) && x.Prefered.Checked && !x.OptIn.Checked).Count() > 0)
-                //                message += ",OptIn must be checked for telephone";
-                //        }
-                //    }
-                //}
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("ValidateOptIn", ENROLLNEWPLAYER, ex.Message);
-            }
-            return message;
-        }
-
         /// <summary>
         /// Validates the check temporary.
         /// </summary>
@@ -3156,10 +3038,6 @@ namespace ATI.Loyalty.WebApp
 
                 errorMessages += ValidateType();
                 errorMessages += ValidatePrefered();
-
-
-                if (Request.QueryString[MODE] != EDIT)
-                    errorMessages += ValidateOptIn();
                 errorMessages += ValidateAddress();
                 errorMessages += ValidateSSN();
                 errorMessages += ValidateCheckTemp();
@@ -3565,10 +3443,6 @@ namespace ATI.Loyalty.WebApp
 
                 errorMessages += ValidateType();
                 errorMessages += ValidatePrefered();
-
-
-                if (Request.QueryString[MODE] != EDIT)
-                    errorMessages += ValidateOptIn();
                 errorMessages += ValidateAddress();
                 errorMessages += ValidateSSN();
                 errorMessages += ValidateCheckTemp();
@@ -4532,7 +4406,6 @@ namespace ATI.Loyalty.WebApp
 
                     #region  ""       Telephone       ""
 
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     pnlTelephoneCard.Visible = pnlTelephone.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Telephone").IsNotVisible;
                     Label lblTelephone = (Label)ucGlobalPreference.FindControl("lblTelephone");
@@ -4565,13 +4438,12 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = TelephoneList[lastKey];
                                     userCont.BindData(telephone.PropertyId);
                                     userCont.BindTelephone(telephone);
-                                    pnlTelephone.Controls.AddAt(index, userCont);
+                                    pnlTelephone.Controls.AddAt(0, userCont);
                                     tempIds = TelephoneIds;
                                     tempIds.Add(lastKey, telephone.ID);
                                     phoneTypeIds.Add(lastKey, telephone.PropertyId);
                                     TelephoneIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
                                 }
                                 PhoneTypeIDList = phoneTypeIds;
@@ -4590,12 +4462,10 @@ namespace ATI.Loyalty.WebApp
                     #endregion
 
                     #region ""      Email       ""
-                    index = 1;
                     pnlEmailCard.Visible = pnlEmail.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "Email address").IsNotVisible;
                     Label lblEmail = (Label)ucGlobalPreference.FindControl("lblEmail");
                     RadioButton rbEmail = (RadioButton)ucGlobalPreference.FindControl("rbEmail");
 
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlEmail.Visible)
                     {
@@ -4625,13 +4495,12 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = EmailList[lastKey];
                                     userCont.BindData(email.PropertyId);
                                     userCont.BindEmail(email);
-                                    pnlEmail.Controls.AddAt(index, userCont);
+                                    pnlEmail.Controls.AddAt(0, userCont);
                                     tempIds = EmailIds;
                                     tempIds.Add(lastKey, email.ID);
                                     emailTypeIds.Add(lastKey, email.PropertyId);
                                     EmailIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
                                 }
                                 EmailTypeIDList = emailTypeIds;
@@ -4660,7 +4529,6 @@ namespace ATI.Loyalty.WebApp
                     {
                         socials = UpdateContactInformationDAL.getPlayerSocial(PlayerId, null);
                     }
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlSocial.Visible)
                     {
@@ -4684,12 +4552,11 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = SocialList[lastKey];
                                     userCont.BindData(false);
                                     userCont.BindSocialPlayer(social);
-                                    pnlSocial.Controls.AddAt(index, userCont);
+                                    pnlSocial.Controls.AddAt(0, userCont);
                                     tempIds = SocialIds;
                                     tempIds.Add(lastKey, social.PlayerSocialID);
                                     SocialIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
 
                                 }
@@ -4709,7 +4576,6 @@ namespace ATI.Loyalty.WebApp
                     #endregion
 
                     #region ""      SMS     ""
-                    index = 1;
                     pnlSMSCard.Visible = pnlSMS.Visible = !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == "SMS").IsNotVisible;
                     Label lblSMS = (Label)ucGlobalPreference.FindControl("lblSMS");
                     RadioButton rbSMS = (RadioButton)ucGlobalPreference.FindControl("rbSMS");
@@ -4718,7 +4584,6 @@ namespace ATI.Loyalty.WebApp
                     {
                         messages = UpdateContactInformationDAL.getPlayerSMS(PlayerId, null);
                     }
-                    index = 1;
                     lastKey = Guid.NewGuid();
                     if (pnlSMS.Visible)
                     {
@@ -4742,12 +4607,11 @@ namespace ATI.Loyalty.WebApp
                                     userCont.ID = SmsList[lastKey];
                                     userCont.BindData(false);
                                     userCont.BindSMSPlayer(sms);
-                                    pnlSMS.Controls.AddAt(index, userCont);
+                                    pnlSMS.Controls.AddAt(0, userCont);
                                     tempIds = SmsIds;
                                     tempIds.Add(lastKey, sms.PlayerSMSID);
                                     SmsIds = tempIds;
                                     userCont.ShowDelete(lastKey);
-                                    index++;
                                     lastKey = Guid.NewGuid();
                                 }
                             }
@@ -4928,8 +4792,8 @@ namespace ATI.Loyalty.WebApp
                             tempList = EmailList;
                             tempList.Remove(controlId);
                             EmailList = tempList;
+                            DeleteRefreshContactInfoControls();
                         }
-                        DeleteRefreshContactInfoControls();
                         if (EmailList.Count == 0)
                             btnAdd_Click(btnEmail, null);
                         break;

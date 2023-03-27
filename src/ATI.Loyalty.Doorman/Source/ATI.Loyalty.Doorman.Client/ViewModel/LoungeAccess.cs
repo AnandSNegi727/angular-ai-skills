@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Windows.Media;
 using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Common.Enums;
+using ATI.Loyalty.Doorman.Client.LoungeClient;
 
 namespace HA.HALo.Lounge.Client.ViewModel
 {
@@ -398,7 +399,7 @@ namespace HA.HALo.Lounge.Client.ViewModel
             get
             {
                 string guestId = string.Empty;
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     bool result = false;
                     result = client.IsNineDigitOn();
@@ -425,7 +426,7 @@ namespace HA.HALo.Lounge.Client.ViewModel
         {
             get
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     bool result = client.IsNineDigitOn();
                     return !result ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;

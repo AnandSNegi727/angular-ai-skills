@@ -27,7 +27,7 @@ namespace HA.HALo.Lounge.Common.Interfaces
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress);
+        void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false);
     }
 
 }

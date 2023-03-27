@@ -40,18 +40,6 @@
     </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>94DA93F2E4BEB05FCD2457EA040088445603BDFE</ManifestCertificateThumbprint>
-  </PropertyGroup>
-  <PropertyGroup>
-    <ManifestKeyFile>HA.HALo.Lounge.Client_TemporaryKey.pfx</ManifestKeyFile>
-  </PropertyGroup>
-  <PropertyGroup>
-    <GenerateManifests>false</GenerateManifests>
-  </PropertyGroup>
-  <PropertyGroup>
-    <SignManifests>true</SignManifests>
-  </PropertyGroup>
-  <PropertyGroup>
     <ApplicationIcon>logo.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
@@ -498,7 +486,6 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="HA.HALo.Lounge.Client_TemporaryKey.pfx" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
@@ -524,7 +511,6 @@
     <None Include="Service References\LoungeClient\HA.HALo.Lounge.Client.LoungeClient.RedeemResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\LoungeClient\LoungeService.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\background.png">
@@ -566,6 +552,22 @@
     <Content Include="Assets\buttonUp_on.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Service References\LoungeClient\LoungeService.wsdl" />
+    <None Include="Service References\LoungeClient\LoungeService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\LoungeClient\LoungeService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\LoungeClient\LoungeService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\LoungeClient\LoungeService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\LoungeClient\LoungeService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\LoungeClient\LoungeService628.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -582,21 +584,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\LoungeClient\LoungeService633.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService634.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService635.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService636.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService637.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoungeClient\LoungeService639.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\LoungeClient\Reference.svcmap">

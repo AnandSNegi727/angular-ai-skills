@@ -38,6 +38,14 @@ namespace HA.HALo.Lounge.Client
         private const string CARDREADERSERVICE_CONFIGURATION_NAME = "BasicHttpBinding_ICardService";
         private ICardService _cardServiceClient;
         private CancellationTokenSource _cardSwipeEnabled;
+        /// <summary>
+		/// The doorman
+		/// </summary>
+		private const string DOORMAN = "Doorman";
+        /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFULL = "Successful";
         public Landing()
         {
             InitializeComponent();
@@ -192,6 +200,12 @@ namespace HA.HALo.Lounge.Client
 
         private void btnLogout_Click(object sender, RoutedEventArgs e)
         {
+            if (!string.IsNullOrEmpty(App.UserName))
+            {
+                LoungeConfiguration config = LoungeConfiguration.Instance();
+                config.LogUserLogin(App.UserName, DOORMAN, SUCCESSFULL, App.UserDefaultPropertyID, App.IpAddress, true);
+                App.UserName = null;
+            }
             Utility.Utility.NavigateTo(new Login());
         }
 

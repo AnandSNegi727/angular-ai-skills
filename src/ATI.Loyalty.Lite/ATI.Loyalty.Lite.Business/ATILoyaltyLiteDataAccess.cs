@@ -419,6 +419,8 @@ namespace ATI.Loyalty.Lite.Business
         /// The ipaddress parameter
         /// </summary>
         private const string IPADDRESS_PARAM = "@ipAddress";
+
+        private const string ISLOGOUT_PARAM = "@IsLogoff";
         /// <summary>
         /// The overridelog insert proc
         /// </summary>
@@ -5912,7 +5914,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogout = false)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -5924,6 +5926,7 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, RESULT_PARAM, DbType.String, result);
                 db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
                 db.AddInParameter(dbCommand, IPADDRESS_PARAM, DbType.String, ipAddress);
+                db.AddInParameter(dbCommand, ISLOGOUT_PARAM, DbType.Boolean, isLogout);
                 db.ExecuteNonQuery(dbCommand);
             }
             catch (Exception ex)

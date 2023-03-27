@@ -3820,11 +3820,11 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogout = false)
         {
             try
             {
-                ATILoyaltyLiteDataAccess.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress);
+                ATILoyaltyLiteDataAccess.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress, isLogout);
             }
             catch (Exception ex)
             {
@@ -10753,10 +10753,15 @@ namespace ATI.Loyalty.Lite.Service
             return _dataAccessLayer.ImageToDatabase(playerID, playerImage, IDimage);
         }
 
+        /// <summary>
+        /// GetAll NonUniverseProperties with GamingDate
+        /// </summary>
+        /// <param name="excludeChildAndNonCasino"></param>
+        /// <returns></returns>
         [OperationBehavior]
-        public DataTable GetAllNonUniversePropertiesGamingDate()
+        public DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false)
         {
-            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino);
         }
 
         /// <summary>
