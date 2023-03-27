@@ -631,7 +631,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             errorMessages += ValidateType();
             errorMessages += ValidatePrefered();
             errorMessages += ValidateTempAddress();
-            errorMessages += ValidateOptIn();
             errorMessages += ValidateGlobalPreference();
 
             if (string.IsNullOrEmpty(errorMessages))
@@ -1551,7 +1550,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         message += ",More than 1 email cannot be preferred.";
 
                     var validEmailsStatusList = emails.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
-
+                    if (validEmailsStatusList != null && validEmailsStatusList.Where(x => string.IsNullOrEmpty(x.txtEmailAddress.Text)).Any())
+                    {
+                        message += ",blank value of Email Address is not allowed in case of selected status Yes.";
+                    }
                     if ((validEmailsStatusList.Any() && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validEmailsStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
@@ -1593,7 +1595,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         message += ",More than 1 sms cannot be preferred.";
 
                     var validSMSStatusList = sms.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
-
+                    if (validSMSStatusList != null && validSMSStatusList.Where(x => string.IsNullOrEmpty(x.txtAccount.Text)).Any())
+                    {
+                        message += ",blank value of SMS number is not allowed in case of selected status Yes.";
+                    }
                     if ((validSMSStatusList.Any() && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validSMSStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
@@ -1636,6 +1641,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                     var validSocialStatusList = socials.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
 
+
+                    if (validSocialStatusList != null && validSocialStatusList.Where(x => string.IsNullOrEmpty(x.txtAccount.Text)).Any())
+                    {
+                        message += ",blank value of Social Account number is not allowed in case of selected status Yes.";
+                    }
                     if ((validSocialStatusList.Any() && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
                                 && !validSocialStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
@@ -1676,6 +1686,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         message += ",More than 1 telephone cannot be preferred.";
 
                     var validTelephoneStatusList = telephones.Where(x => Convert.ToString(x.StatusComboBox.SelectedValue).IsIn("2"));
+                    if (validTelephoneStatusList != null && validTelephoneStatusList.Where(x => string.IsNullOrEmpty(x.txtTelephoneNumber.Text)).Any())
+                    {
+                        message += ",blank value of Phone number is not allowed in case of selected status Yes.";
+                    }
 
                     if ((validTelephoneStatusList.Any() && !validTelephoneStatusList.Any(x => x.Preferred.IsChecked.GetValueOrDefault(false)))
                         || (ClientManager.EnrollmentMode != EditMode
@@ -1690,65 +1704,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             }
             return message;
         }
-        /// <summary>
-        /// Validates the opt in.
-        /// </summary>
-        /// <returns></returns>
-        private string ValidateOptIn()
-        {
-            string message = string.Empty;
-
-            var savedAddress = clientManager.GetAddress(ClientManager.AccountDetails.PlayerId, null);
-            var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList();
-
-            if (savedAddress.Count != address.Count)
-            {
-                if (stkpnlAddress.IsVisible)
-                {
-                    EnrollmentTypeCriteria enrollmentTypeCriteria = clientManager.GetEnrollmentRequiredField(Convert.ToInt64(EnrollmentTypeComboBox.SelectedValue));
-                    if (App.OtherCriteria != null && !App.OtherCriteria.DefaultOptIn)
-                        return message;
-
-                    bool isAddressRequired = enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(a => a.FieldName == "Address").IsRequired;
-                    if (isAddressRequired)
-                    {
-                        if (address.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-                            message += ",OptIn must be checked for address";
-                    }
-                    else
-                    {
-                        if (address.Where(x => (Convert.ToInt64(x.TypeComboBox.SelectedValue) > 0 || !string.IsNullOrEmpty(x.txtAddressLine1.Text)) && Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-                            message += ",OptIn must be checked for address";
-                    }
-                }
-            }
-            //if (stkpnlEmailAddress.IsVisible)
-            //{
-            //    var emails = stkpnlEmailAddress.Children.OfType<uctlPlayerEmail>().ToList();
-            //    if (emails.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for email";
-            //}
-            //if (stkpnlSMS.IsVisible)
-            //{
-            //    var sms = stkpnlSMS.Children.OfType<uctlPlayerSMS>().ToList();
-            //    if (sms.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for sms";
-            //}
-            //if (stkpnlSocialNetwork.IsVisible)
-            //{
-            //    var socials = stkpnlSocialNetwork.Children.OfType<uctlPlayerSocial>().ToList();
-            //    if (socials.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for social";
-            //}
-            //if (stkpnlTelephone.IsVisible)
-            //{
-            //    var telephones = stkpnlTelephone.Children.OfType<uctlPlayerTelephone>().ToList();
-            //    if (telephones.Where(x => Convert.ToBoolean(x.Preferred.IsChecked) && !Convert.ToBoolean(x.chkOptin.IsChecked)).Count() > 0)
-            //        message += ",OptIn must be checked for telephone";
-            //}
-            return message;
-        }
-
         private string ValidateTempAddress()
         {
             string message = string.Empty;

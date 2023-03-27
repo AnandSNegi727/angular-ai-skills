@@ -136,11 +136,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 retVal = false;
             }
 
+            if (Convert.ToString(StatusComboBox.SelectedValue).IsIn("4") && !string.IsNullOrEmpty(txtPhoneNumber.Text))
+            {
+                var msg = $"{StatusComboBox.Text} status cannot have Telephone number.";
+                MessageBox.Show(msg);
+                retVal = false;
+            }
+
             var lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId);
 
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
-                                    && !lstPlayerPhone.Any(x => x.Preferred))
+                                    && IsPreferredRequired(_phone.ID))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                                     && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstPlayerPhone.Any(x => x.Preferred)))
@@ -321,20 +328,17 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         case 2:
                             {
-                                StatusComboBox.SelectedValue = 2;
-                                chkOptin.IsChecked = true;
+                                StatusComboBox.SelectedValue = 2;                           
                             }
                             break;
                         case 4:
                             {
-                                StatusComboBox.SelectedValue = 0;
-                                chkOptin.IsChecked = false;
+                                StatusComboBox.SelectedValue = 0;                              
                             }
                             break;
                         case 5:
                             {
                                 StatusComboBox.SelectedValue = 5;
-                                chkOptin.IsChecked = false;
                             }
                             break;
                     }
@@ -353,7 +357,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true; 
             List<PlayerPhone> lstPlayerPhone = clientManager.getPlayerPhone(ClientManager.AccountDetails.UniversalId).Where(x => x.Preferred).ToList();
-            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0 && (playerPhoneId > 0 || lstPlayerPhone[0].ID != playerPhoneId))
+            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0 && lstPlayerPhone[0].ID != playerPhoneId)
             {
                 result = false;
             }

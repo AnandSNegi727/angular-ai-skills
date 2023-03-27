@@ -1,8 +1,12 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
 using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
-using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.BusinessLogics;
 using ATI.Loyalty.Lite.Client.Entities;
@@ -10,13 +14,8 @@ using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using static System.String;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using TransactionType = ATI.Loyalty.Lite.Entity.Enums.TransactionType;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
@@ -224,6 +223,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (promo.TransactionTypeName.IsIn(BucketTransactionType.NCEPIn.Description(), BucketTransactionType.NCEPOut.Description()))
                     {
                         promo.Originator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Slots.ToString();
+                    }
+                    if (promo.TransactionTypeName == BucketTransactionType.Void.Description() && promo.InterfaceName.IsIn(InterfacesEnum.Mobility.GetDescription()))
+                    {
+                        promo.UserName = promo.InterfaceName;
                     }
                 }
             }

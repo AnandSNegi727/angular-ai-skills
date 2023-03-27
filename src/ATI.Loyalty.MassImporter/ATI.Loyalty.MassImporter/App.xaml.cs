@@ -1,7 +1,9 @@
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 using ATI.Loyalty.Common.Shared;
 using System;
 using System.Windows;
 using System.Windows.Threading;
+
 
 namespace ATI.Loyalty.BulkUpdateUtility
 {
@@ -96,6 +98,23 @@ namespace ATI.Loyalty.BulkUpdateUtility
         public static bool IsPrivateAwardUpload { get; set; }
         public static bool IsPrivateAwardAssignGranted { get; set; }
         public static bool IsEditCreditAccountGranted { get; set; }
-             
+
+        /// <summary>
+        /// Handles the Exit event of the Application control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="ExitEventArgs"/> instance containing the event data.</param>
+        private void Application_Exit(object sender, ExitEventArgs e)
+        {
+            try
+            {
+                BulkUpdateDAL.usp_UC_L_OverrideLog_LoginResult(CurrentUserID, "Successful", App.UserDefaultPropId, true);
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occured at Application_Exit :: {ex}");
+            }
+        }
+
     }
 }

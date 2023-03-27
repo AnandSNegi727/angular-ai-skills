@@ -4,6 +4,7 @@ using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
 
@@ -21,6 +22,14 @@ namespace QuickMerge.Controls
 
         #region Variable Declaration
         private IUniMergeWebService _serviceClient = null;
+        /// <summary>
+        /// The bulkcardprint
+        /// </summary>
+        private const string UNIMERGE = "UniMerge";
+        /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFUL = "Successful";
         #endregion
         public uctlHeader()
         {
@@ -76,8 +85,18 @@ namespace QuickMerge.Controls
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
-            App.Current.Shutdown();
-            Environment.Exit(0);
+            try
+            {
+                if (!string.IsNullOrEmpty(App.CurrentUserId))
+                    _serviceClient.OverrideLogLoginResult(App.CurrentUserId, UNIMERGE, SUCCESSFUL, App.UserDefaultPropId, App.IpAddress, true);
+                App.CurrentUserId = null;
+                App.Current.Shutdown();
+                Environment.Exit(0);
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occured during CloseButton Click. Error --> {ex.ToString()}");
+            }
         }
 
         private void MinimizeButton_Click(object sender, RoutedEventArgs e)
@@ -87,11 +106,21 @@ namespace QuickMerge.Controls
 
         private void BtnLogOut_OnClick(object sender, RoutedEventArgs e)
         {
-            WillHideMenu();
-            imgtopnotch.Visibility = Visibility.Collapsed;
-            btnLogoutBorder.Visibility= Visibility.Collapsed;
-            //pup.IsOpen = false;
-            MergeUtlity.Redirect(Constants.UcLogin);
+            try
+            {
+                if (!string.IsNullOrEmpty(App.CurrentUserId))
+                    _serviceClient.OverrideLogLoginResult(App.CurrentUserId, UNIMERGE, SUCCESSFUL, App.UserDefaultPropId, App.IpAddress, true);
+                App.CurrentUserId = null;
+                WillHideMenu();
+                imgtopnotch.Visibility = Visibility.Collapsed;
+                btnLogoutBorder.Visibility = Visibility.Collapsed;
+                //pup.IsOpen = false;
+                MergeUtlity.Redirect(Constants.UcLogin);
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occured during Logout Button Click. Error --> {ex.ToString()}");
+            }
         }
 
         private void BtnHistoryToggle_OnClick(object sender, RoutedEventArgs e)

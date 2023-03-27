@@ -40,7 +40,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using Authentication = ATI.Loyalty.Common.Authentication;
 using BO = Ati.Buckets.Models.BO;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
@@ -1071,6 +1070,8 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public static propertyIdDet SecondaryAuthDefaultProperty { get; set; } = null;
 
         public static int LoggedInUserId { get; set; } = 0;
+
+        public static string IpAddress { get; set; } = string.Empty;
 
         /// <summary>
         /// It holds state of Offer type checkboxes available on page uctlPlayerAssignedOffers.xaml
@@ -5885,7 +5886,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                         {
                             TransactionDate = playerEarning.GamingDate,
                             OverflowEarning = GetFormattedAmount(playerEarning.Amount, playerEarning.DataPrecision, playerEarning.CurrencySymbol),
-                            Transactions = ATILoyaltyLiteService.GetPlayerEarningTransactions(PlayerId, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyID),
+                            Transactions = ATILoyaltyLiteService.GetPlayerEarningTransactions(PlayerId, BucketViewId, LoggedInUserId, playerEarning.GamingDate, PropertyId),
                             DataPrecision = playerEarning.DataPrecision,
                             CurrencySymbol = playerEarning.CurrencySymbol
                         });
@@ -5908,7 +5909,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                                     if (transaction.TransactionType.HasValue() && transaction.TransactionType.Equals(ATI.Loyalty.Lite.Entity.Enums.TransactionType.Reward.ToString(), StringComparison.InvariantCultureIgnoreCase))
                                     {
                                         transaction.RuleName = transaction.InterfaceName;
-                                        transaction.Action = NOT_APPLICABLE;
+                                        transaction.Action = transaction.Action.IsIn("Void") ? transaction.Action : NOT_APPLICABLE;
                                         transaction.TransactionInitiator = transaction.TransactionType;
                                     }
                                     if (transaction.InterfaceName.HasValue() && transaction.InterfaceName.Equals(InterfacesEnum.MassImport.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
@@ -9094,11 +9095,11 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogout = false)
         {
             try
             {
-                ATILoyaltyLiteService.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress);
+                ATILoyaltyLiteService.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress, isLogout);
                 logEvent(LogLevel.INFO, USP_UC_L_OVERRIDELOG_LOGINRESULT_SUCCESSFUL);
             }
             catch (Exception ex)
@@ -10853,7 +10854,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.GetPropertyGamingDate(propertyId, dateTimeOffset);
         }
 
-        public static List<Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
+        public static List<ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
         {
             return ATILoyaltyLiteService.GetActiveDirectoryGroups();
         }
@@ -11301,9 +11302,14 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.ImageToDatabase(playerID, playerImage, IDimage);
         }
 
-        public DataTable GetAllNonUniversePropertiesGamingDate()
+        /// <summary>
+        /// GetAll NonUniverseProperties with GamingDate
+        /// </summary>
+        /// <param name="excludeChildAndNonCasino"></param>
+        /// <returns></returns>
+        public DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false)
         {
-            return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
+            return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino);
         }
         public List<UC_PL_Card> GetPlayerCardsByPlayerId(long playerId)
         {

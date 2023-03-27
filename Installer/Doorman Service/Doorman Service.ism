@@ -3123,6 +3123,7 @@ End If</td><td>0</td><td>Validate LogStash Required Fields</td></row>
 		<row><td>Replacement1</td><td>SetupDoormanServiceDBConfig.sql</td><td>**Protocol**</td><td>[EDIT_PROTOCOL]</td><td>0</td></row>
 		<row><td>Replacement2</td><td>SetupDoormanServiceDBConfig.sql</td><td>**DomainSpecificHostName**</td><td>[EDIT_HOST_NAME]</td><td>0</td></row>
 		<row><td>Replacement3</td><td>SetupDoormanServiceDBConfig.sql</td><td>**PORT**</td><td>[SVC_PORT]</td><td>0</td></row>
+		<row><td>Replacement4</td><td>SetupDoormanServiceDBConfig.sql</td><td>**PROPERTYCODE**</td><td>[CORP_PROP]</td><td>11</td></row>
 	</table>
 
 	<table name="ISScheduledTasks">

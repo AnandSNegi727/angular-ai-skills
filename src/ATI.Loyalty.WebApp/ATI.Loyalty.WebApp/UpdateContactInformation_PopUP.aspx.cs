@@ -457,7 +457,7 @@ namespace ATI.Loyalty.WebApp
 
 				if ((ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
 										&& !chkPreferred.Checked
-										&& !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false)))
+										&& IsPreferredRequired(Convert.ToInt64(hdnPlayerSocialID.Value)))
 					|| (Convert.ToInt64(hdnPlayerSocialID.Value) <= 0
                                         && !ddlStatus.SelectedValue.IsIn(AppConstants.TWO)
                                         && !lstContactSocial.Any(x => x.Preferred.GetValueOrDefault(false))))
@@ -550,6 +550,26 @@ namespace ATI.Loyalty.WebApp
 					chkPreferred.Checked = false;
 				}
 			}
+		}
+
+		/// <summary>
+		/// Check whether preferred required
+		/// </summary>
+		/// <param name="playerSocialId"></param>
+		/// <returns></returns>
+		private bool IsPreferredRequired(long playerSocialId)
+		{
+			bool result = true;
+			var lstPlayerSocial = (List<ContactSocial>)Session[CI_SOCIAL_LIST];
+			if (lstPlayerSocial != null && lstPlayerSocial.Count > 0)
+			{
+				lstPlayerSocial = lstPlayerSocial.Where(x => x.Preferred == true).ToList();
+				if (lstPlayerSocial != null && lstPlayerSocial.Count > 0)
+				{
+					result = lstPlayerSocial[0].PlayerSocialID == playerSocialId;
+				}
+			}
+			return result;
 		}
 		#endregion
 	}

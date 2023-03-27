@@ -110,6 +110,9 @@ namespace HA.HALo.Lounge.Client
                                            Settings.Default.Reset();
                                        }
                                        Utility.Utility.NavigateTo(landing);
+                                       App.IpAddress = IpAddress;
+                                       App.UserDefaultPropertyID = LoungeConfiguration.Instance().ConfigData.PropertyId;
+                                       App.UserName = txtUserID.Text.Trim();
                                    }
                                    else
                                    {
