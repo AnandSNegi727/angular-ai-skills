@@ -3453,7 +3453,7 @@ namespace ATI.Loyalty.BulkUpdateUtility.DAL
             return result;
         }
 
-        public static bool usp_UC_L_OverrideLog_LoginResult(string userId, string result, int propertyId)
+        public static bool usp_UC_L_OverrideLog_LoginResult(string userId, string result, long propertyId, bool isLogoff = false)
         {
             bool rt = false;
 
@@ -3465,6 +3465,7 @@ namespace ATI.Loyalty.BulkUpdateUtility.DAL
                 db.AddInParameter(dbCommand, "Result", DbType.String, result);
                 db.AddInParameter(dbCommand, "PropertyID", DbType.Int64, propertyId);
                 db.AddInParameter(dbCommand, "IPAddress", DbType.String, getLocalIPAddress());
+                db.AddInParameter(dbCommand, "@IsLogoff", DbType.Boolean, isLogoff);
                 db.ExecuteNonQuery(dbCommand);
 
                 rt = true;

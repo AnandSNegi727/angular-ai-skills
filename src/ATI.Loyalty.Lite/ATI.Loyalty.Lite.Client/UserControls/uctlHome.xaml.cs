@@ -565,17 +565,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// The host name
         /// </summary>
         string HostName = string.Empty;
-        /// <summary>
-        /// The ip address
-        /// </summary>
-        string IpAddress = string.Empty;
         private PlayerEnrollmentInfo objEnrollmentInfo;
         string MenuName = string.Empty;
         /// <summary>
         /// The format zero n
         /// </summary>
         private const string FORMAT_ZERO_N = "{0:N0}";
-
+        private const string SUCCESSFUL = "Successful";
         LoyaltyConfiguration _kioskManager;
 
         /// <summary>
@@ -1160,7 +1156,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             StateComboBox.DisplayMemberPath = "StateCode";
             StateComboBox.SelectedValuePath = "StateCodeID";
 
-            _clientManager.USP_UC_L_OverrideLog_LoginResult(LogedInUser, LOYALTYLITE, "Successful", ClientManager.PropertyID, IpAddress);
+            _clientManager.USP_UC_L_OverrideLog_LoginResult(LogedInUser, LOYALTYLITE, SUCCESSFUL, ClientManager.PropertyID, IpAddress);
             if (SearchPlayerStackPanel.Visibility == Visibility.Collapsed && ViewPlayerDashboardStackPanel.Visibility == Visibility.Collapsed && PlayerActionsStackPanel.Visibility == Visibility.Collapsed && PlayerHistoryStackPanel.Visibility == Visibility.Collapsed)
             {
                 App.getMessage("GroupIdInv");
@@ -1394,6 +1390,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 EnrollPlayerStackPanel.Visibility = Visibility.Collapsed;
                 ClearControls();
                 PatronMatchPanel.Visibility = Visibility.Collapsed;
+                _clientManager.USP_UC_L_OverrideLog_LoginResult(LogedInUser, LOYALTYLITE, SUCCESSFUL, ClientManager.PropertyID, IpAddress, true);
                 UIHelper.RemoveComponent(ModalPopUpHolderInner);
                 ClientManager.objPlayerSearch = new PlayerSearch();
                 ClientManager.logEvent(LogLevel.INFO, "User logged out.");
@@ -1402,6 +1399,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 filePath = Assembly.GetExecutingAssembly().Location.Replace("ATI.Loyalty.Lite.Client.exe", "userdetails.txt");
                 DockableControl.IsLoggedIn = false;
 
+                LogedInUser = string.Empty;
                 if (split.Count() > 1)
                 {
                     if (split[0].ToString() != "" && split[1].ToString() != "")
@@ -1418,6 +1416,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 try
                 {
+                    _clientManager.USP_UC_L_OverrideLog_LoginResult(LogedInUser, LOYALTYLITE, FAILED, ClientManager.PropertyID, IpAddress, true);
                     using (StreamWriter sw = new StreamWriter(filePath))
                     {
                         sw.Write("");

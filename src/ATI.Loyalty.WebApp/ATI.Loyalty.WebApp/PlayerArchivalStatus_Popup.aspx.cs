@@ -333,7 +333,7 @@ namespace ATI.Loyalty.WebApp
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
                                 return;
                             }
-                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino: true);
                             result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId,dtPropertiesGamingDates);
                             if (result)
                             {
@@ -439,7 +439,7 @@ namespace ATI.Loyalty.WebApp
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
                                 return;
                             }
-                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino: true);
                             result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId, dtPropertiesGamingDates);
                             if (result)
                             {

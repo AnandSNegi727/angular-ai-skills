@@ -162,7 +162,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             if ((Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !chkPreferred.IsChecked.GetValueOrDefault(false)
-                                    && !lstEmail.Any(x => x.Preferred))
+                                    && IsPreferredRequired(_email.ID))
                 || (Action.Equals("Add", StringComparison.InvariantCultureIgnoreCase)
                                     && !Convert.ToString(StatusComboBox.SelectedValue).IsIn("2")
                                     && !lstEmail.Any(x => x.Preferred)))
@@ -290,19 +290,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     case 2:
                         {
                             StatusComboBox.SelectedValue = 2;
-                            chkOptin.IsChecked = true;
                         }
                         break;
                     case 4:
                         {
                             StatusComboBox.SelectedValue = 0;
-                            chkOptin.IsChecked = false;
                         }
                         break;
                     case 5:
                         {
                             StatusComboBox.SelectedValue = 5;
-                            chkOptin.IsChecked = false;
                         }
                         break;
                 }
@@ -320,7 +317,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             bool result = true;
             List<PlayerEmail> lstPlayerEmail = clientmanager.GetAllEmail(ClientManager.AccountDetails.UniversalId).Where(x => x.Preferred).ToList();
-            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0 && (playerEmailId > 0 || lstPlayerEmail[0].ID != playerEmailId))
+            if (lstPlayerEmail != null && lstPlayerEmail.Count > 0 && lstPlayerEmail[0].ID != playerEmailId)
             {
                 result = false;
             }
