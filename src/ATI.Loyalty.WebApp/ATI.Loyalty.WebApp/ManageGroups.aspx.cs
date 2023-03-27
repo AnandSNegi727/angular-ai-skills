@@ -319,7 +319,7 @@ namespace ATI.Loyalty.WebApp
 
 
                     //TODO
-
+ 
                     var _out = hidID.Value == "0"
                         ? _objManager.InsertGroup(objEntity)
                         : _objManager.UpdateGroup(objEntity);
@@ -333,6 +333,15 @@ namespace ATI.Loyalty.WebApp
                         }
                         string message = string.Format("Record {0} successfully", (hidID.Value == "0" ? "inserted" : "updated"));
                         #region Invalidate Cache for Player Groups
+                        DataSet ds = _objManager.GetPlayerListByGroup(Convert.ToInt64(hidID.Value));
+                        if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                        {
+                            foreach (DataRow dr in ds.Tables[0].Rows)
+                            {
+                                InvitedPlayers.Add(dr["UniversalPlayerID"].ToString(), new PlayerGroupUpload());
+                            }
+                        }
+
                         InvalidateCache(InvitedPlayers);
                         #endregion
                         ClearControls();
@@ -712,7 +721,7 @@ namespace ATI.Loyalty.WebApp
             List<string> cacheKeys = new List<string>();
             foreach(var key in objDictionary.Keys)
             {
-                cacheKeys.Add(key + PlayerGroups);
+                cacheKeys.Add(key.Trim() + PlayerGroups);
             }
 
             if(cacheKeys != null && cacheKeys.Count > 0)

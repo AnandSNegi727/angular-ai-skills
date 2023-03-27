@@ -130,5 +130,8 @@ namespace HA.HALo.Lounge.Common.ServiceContract
 
         [OperationContract]
         bool VoidLoungeEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo);
+
+        [OperationContract]
+        void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false);
     }
 }

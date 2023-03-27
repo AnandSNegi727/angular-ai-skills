@@ -88,6 +88,12 @@
   <wsdl:message name="ILoungeService_VoidLoungeEntry_OutputMessage">
     <wsdl:part name="parameters" element="tns:VoidLoungeEntryResponse" />
   </wsdl:message>
+  <wsdl:message name="ILoungeService_LogUserLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogUserLogin" />
+  </wsdl:message>
+  <wsdl:message name="ILoungeService_LogUserLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogUserLoginResponse" />
+  </wsdl:message>
   <wsdl:portType name="ILoungeService">
     <wsdl:operation name="IsRegisteredClient">
       <wsdl:input wsaw:Action="http://tempuri.org/ILoungeService/IsRegisteredClient" message="tns:ILoungeService_IsRegisteredClient_InputMessage" />
@@ -136,6 +142,10 @@
     <wsdl:operation name="VoidLoungeEntry">
       <wsdl:input wsaw:Action="http://tempuri.org/ILoungeService/VoidLoungeEntry" message="tns:ILoungeService_VoidLoungeEntry_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ILoungeService/VoidLoungeEntryResponse" message="tns:ILoungeService_VoidLoungeEntry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogUserLogin">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILoungeService/LogUserLogin" message="tns:ILoungeService_LogUserLogin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILoungeService/LogUserLoginResponse" message="tns:ILoungeService_LogUserLogin_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_ILoungeService" type="tns:ILoungeService">
@@ -242,6 +252,15 @@
     </wsdl:operation>
     <wsdl:operation name="VoidLoungeEntry">
       <soap12:operation soapAction="http://tempuri.org/ILoungeService/VoidLoungeEntry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogUserLogin">
+      <soap12:operation soapAction="http://tempuri.org/ILoungeService/LogUserLogin" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

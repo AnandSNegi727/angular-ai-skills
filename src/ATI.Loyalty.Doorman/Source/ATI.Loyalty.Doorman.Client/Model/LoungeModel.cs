@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using ATI.Loyalty.Common.Shared;
 using HA.HALo.Lounge.Common.Constants;
 using HA.HALo.Lounge.Common.Entity;
+using ATI.Loyalty.Doorman.Client.LoungeClient;
 
 namespace HA.HALo.Lounge.Client.Model
 {
@@ -23,7 +24,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     return client.Login(userName, password, domain, locationID,IpAddress);
                 }
@@ -56,7 +57,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     return client.InsertOverridingLog(strIPAddress, strComments, strSupervisorLogin, strLoginUserName, strNewValue, strOriginalValue, lnPlayerID, lnPropertyID, StrCreatedBy, transactionID, reasonID, passwordUsed, overrideTypeId);
                 }
@@ -78,7 +79,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     return client.GetPlayerInfo(playerUniversalID, loungeID, LoggedInUser);
                 }
@@ -100,7 +101,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     return client.GetGuestInfo(primaryUID, guestUID, loungeID);
                 }
@@ -120,7 +121,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     return client.RedeemLoungeEntry(request, adjustmentRequest);
                 }
@@ -193,7 +194,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     return client.GetOVerrideType(overrideTypeId);
                 }
@@ -214,7 +215,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     client.VoidTrip(tripNumbers.ToArray(), overrideInfo);
                 }
@@ -240,7 +241,7 @@ namespace HA.HALo.Lounge.Client.Model
             bool result = false;
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                     result = client.DenyLoungeTrip(loungeId, playerId, reason, createdBy);
                 }
@@ -263,7 +264,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (LoungeServiceClient client = new LoungeServiceClient())
                 {
                   return client.VoidLoungeEntry(adjustmentRequest, overrideInfo);
                 }

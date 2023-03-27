@@ -58,6 +58,8 @@ namespace BatchEnrollCardPrint.DAL
         /// </summary>
         private const string BATCHCARD_PRINT_PERMISSION = "BATCHCARDPRINTING";
 
+        private const string ISLOGOUT_PARAM = "@IsLogoff";
+
         private IUserLoginDAL _userLoginDAL = null;
 
         public AuthenticationDAL()
@@ -172,7 +174,8 @@ namespace BatchEnrollCardPrint.DAL
         /// <param name="result">The result.</param>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
-        public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        /// <param name="isLogoff">if set to <c>true</c> [is logoff].</param>
+        public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(Constants.HaLoCoreDb);
@@ -184,6 +187,8 @@ namespace BatchEnrollCardPrint.DAL
                 db.AddInParameter(dbCommand, RESULT_PARAM, DbType.String, result);
                 db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
                 db.AddInParameter(dbCommand, IPADDRESS_PARAM, DbType.String, ipAddress);
+                db.AddInParameter(dbCommand, ISLOGOUT_PARAM, DbType.Boolean, isLogoff);
+
                 db.ExecuteNonQuery(dbCommand);
             }
             catch (Exception ex)

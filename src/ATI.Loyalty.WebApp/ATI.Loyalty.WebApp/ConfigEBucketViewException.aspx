@@ -137,7 +137,7 @@
                 object.value = "1.0";
                 return true;
             }
-            object.value = parseFloat(object.value).toFixed(2);
+            object.value = parseFloat(object.value).toFixed(4);
         }
 
         function allowOnlyDecimal(object, e) {
@@ -516,7 +516,7 @@
                                                                                 <asp:Label ID="lblTierName" Style="font-weight: bold;" runat="server" Text='<%# EvalTierName(Eval("TierID")) %>' ToolTip='<%# EvalTierName(Eval("TierID")) %>' />
                                                                             </td>
                                                                             <td>
-                                                                                <asp:TextBox ID="txtMultiplier" CssClass="form-control form-control-sm" MaxLength="6" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" runat="server" Text='<%# Eval("Multiplier") %>' />
+                                                                                <asp:TextBox ID="txtMultiplier" CssClass="form-control form-control-sm" MaxLength="7" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return allowOnlyDecimal(this,event);" onkeypress="return allowOnlyDecimal(this,event);" runat="server" Text='<%# Eval("Multiplier") %>' />
                                                                             </td>
                                                                             <td>
                                                                                 <asp:TextBox ID="txtMinRedemptionTransValue" MaxLength="9" runat="server" CssClass="form-control form-control-sm" onfocusout="return DefaultValue(this,event);" onpaste="return allowOnlyNumber(this,event);" onkeypress="return allowOnlyNumber(this,event);" Text='<%# Eval("MinRedemptionTransactionLimit") %>' />

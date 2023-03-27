@@ -360,6 +360,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             Flags = new ObservableCollection<CheckedListItem<FlagType>>();
 
             List<FlagType> flagTypes = clientmanager.GetPlayerStatusFlagsList(ClientManager.AccountDetails.PlayerId);
+            flagTypes = flagTypes.Where(x => x.FlagTypeName.Equals("Deceased", StringComparison.InvariantCultureIgnoreCase) || x.FlagTypeName.Equals("Do Not Contact", StringComparison.InvariantCultureIgnoreCase)).ToList();
             foreach (FlagType type in flagTypes)
             {
                 IsDeceased = type.FlagTypeName.ToLower() == DECEASED_FLAG && type.Active;
