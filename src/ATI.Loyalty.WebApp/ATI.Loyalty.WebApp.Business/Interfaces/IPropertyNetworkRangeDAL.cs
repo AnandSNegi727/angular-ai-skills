@@ -15,18 +15,6 @@ namespace BUSINESS.Interfaces
         List<PropertyNetworkSubnetConfig> PropertyNetworkSubnetConfig_GET(long propertyID, bool visibility = true);
         
         /// <summary>
-        /// Decrypts the ip address.
-        /// </summary>
-        /// <param name="IP">The ip.</param>
-        /// <returns></returns>
-        string DecryptIPAddress(string IP);
-        /// <summary>
-        /// Decrypts the octets.
-        /// </summary>
-        /// <param name="ipOctet">The ip octet.</param>
-        /// <returns></returns>
-        string DecryptOctets(string ipOctet);
-        /// <summary>
         /// Gets the name of all property by.
         /// </summary>
         /// <param name="name">The name.</param>
