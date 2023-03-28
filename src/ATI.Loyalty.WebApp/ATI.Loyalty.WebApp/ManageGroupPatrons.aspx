@@ -6,28 +6,11 @@
     <script type="text/javascript">
 
 </script>
-
-    <style>
-        .rblNumeric {
-            margin-right: 10px;
-        }
-
-        .rbSpace {
-            margin-left: 3px;
-        }
-
-        .sameButtonSize {
-            width:100px;
-        }
-    </style>
-
+    <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
 
-
-
-
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="row">
+    <div class="row grp-ptrn">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
@@ -78,7 +61,7 @@
                                                 <div class="row">
                                                     <div class="col-9 col-md-9">
                                                         <asp:RadioButtonList runat="server" ID="rblActionType" RepeatDirection="Horizontal">
-                                                            <asp:ListItem Value="1" Selected="True"><span class="rblNumeric">Add/Append to List</span></asp:ListItem>
+                                                            <asp:ListItem Value="1" Selected="True"><span class="grp-ptrn rblNumeric">Add/Append to List</span></asp:ListItem>
                                                             <asp:ListItem Value="2"><spans class="rbSpace">Clear list</spans></asp:ListItem>
                                                         </asp:RadioButtonList>
                                                     </div>
@@ -159,9 +142,7 @@
     <script type="text/javascript">
 
         function BrowseFile() {
-            alert(1);
             $('#<%=uploadPatronFile.ClientID%>').on('change', function () {
-                debugger;
                 var fileName = $(this).val();
                 $(this).next('.custom-file-label').html(fileName);
             });

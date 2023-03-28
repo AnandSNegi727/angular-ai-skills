@@ -29,7 +29,7 @@
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
     <UseGlobalApplicationHostFile />
-	 <Use64BitIISExpress>true</Use64BitIISExpress>
+	<Use64BitIISExpress>true</Use64BitIISExpress>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -76,7 +76,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-48-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-121-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-127-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-52-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -85,7 +85,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-12-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-71-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-86-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-14-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -573,6 +573,7 @@
     <Content Include="CSS\enroll-new-player.css" />
     <Content Include="CSS\manage-campaign-edit.css" />
     <Content Include="CSS\manage-campaign-master-offer-edit.css" />
+    <Content Include="CSS\manage-group.css" />
     <Content Include="CSS\ProgressBar.css" />
     <Content Include="CSS\select2.min.css" />
     <Content Include="CustomButtonConfiguration.aspx" />
@@ -969,7 +970,7 @@
     <Content Include="SampleDownloads\Event\PlayerListSample.xlsx" />
     <Content Include="SampleDownloads\Limits\SeedBucket.xlsx" />
     <Content Include="SampleDownloads\Limits\BulkExpiration.xlsx" />
-	<Content Include="SampleDownloads\Limits\GroupPatrons.xlsx" />
+    <Content Include="SampleDownloads\Limits\GroupPatrons.xlsx" />
     <Content Include="ShoppingList_popup.aspx" />
     <Content Include="TempAccount_Popup.aspx" />
     <Content Include="TerminalGroups.aspx" />
