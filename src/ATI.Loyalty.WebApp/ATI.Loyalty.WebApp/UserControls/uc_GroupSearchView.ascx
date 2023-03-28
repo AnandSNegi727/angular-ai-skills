@@ -74,6 +74,13 @@
         <asp:UpdatePanel ID="pnlUpdteGroupMgmtLst" runat="server">
             <ContentTemplate>
                 <asp:Panel ID="pnlGroupMgmt" runat="server">
+                    <div class="row justify-content-center">
+                        <div class="col-1 align-self-center">
+                            <div class="spinner-border text-info" style="display: none;" id="page-spinner" role="status">
+                                <span class="sr-only"></span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row form-group">
                         <div class="col col-md">
                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
@@ -119,13 +126,14 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-1 align-self-center">
-                                    <div class="spinner-border text-info" style="display: none;" id="spinner-groupMgmt" role="status">
-                                        <span class="sr-only">Loading...</span>
+                                <div class="row">
+                                    <div class="col-12 text-right">
+                                        <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            Search
+                                        </button>
+                                        <asp:Button ID="btnSearchResult" Text="Search" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                     </div>
-                                </div>
-                                <div class="col-6 col-md-6 offset-md-6" style="margin-top: 10PX; position: relative; text-align: right;">
-                                    <asp:Button ID="btnSearchResult" Text="Search" runat="server" OnClientClick="ShowProgress();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                 </div>
 
                                 <div class="row p-1 m-3">
@@ -133,31 +141,22 @@
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
-                                            OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false" CheckBoxVisible="false"
+                                            OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false"
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             DownloadVisible="false"
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
                                             EmptyDataText="No Groups found."
-                                            PageSize="10" />
+                                            PageSize="6" CheckBoxVisible="true" />
                                     </div>
                                 </div>
                             </asp:Panel>
                         </div>
                     </div>
                 </asp:Panel>
-
-                <%--<asp:UpdateProgress ID="updateProgress" runat="server">
-                            <ProgressTemplate>
-                                <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
-                                    <asp:Image ID="imgUpdateProgress" runat="server" ImageUrl="~/images/ajax-loader-black.gif" AlternateText="Loading...Please wait." ToolTip="Loading...Please wait." Style="padding: 10px; position: fixed; left: 60%;" />
-                                </div>
-                            </ProgressTemplate>
-                        </asp:UpdateProgress>--%>
             </ContentTemplate>
-        </asp:UpdatePanel>
-        <%--</div>--%>
+        </asp:UpdatePanel>        
     </div>
 </div>
 
@@ -265,45 +264,17 @@
                 allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
             });
-
-        <%--$('#<%=lstStatuses.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
-            buttonWidth: '100%',
-            maxHeight: 300,
-            numberDisplayed: 1,
-            includeSelectAllOption: true,
-            selectAllNumber: false,
-            nonSelectedText: '<%=Localize("NoneSelectedStatuses") %>',
-            nSelectedText: '<%= Globalize("Selected") %>',
-            allSelectedText: '<%= Localize("AllStatusesSelected") %>',
-            selectAllText: '<%= Globalize("SelectAll") %>'
-        }),
-            $('#<%=lstStatuses.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedStatuses") %>',
-                nSelectedText: '<%= Globalize("Selected") %>',
-                allSelectedText: '<%= Localize("AllStatusesSelected") %>',
-                selectAllText: '<%= Globalize("SelectAll") %>'
-            });--%>
     }
     function StopParent() {
     }
 
+    function ShowLoadButton() {
+        document.getElementById("authorizing").style.display = "block";
+        document.getElementById("<%=btnSearchResult.ClientID%>").style.display = "none";
+    }
 
     function ShowProgress() {
-        var spinnergroupMgmt = document.getElementById("spinner-groupMgmt");
-        if (spinnergroupMgmt != null) {
-            spinnergroupMgmt.style.display = "block";
-        }
-
-        var spinner = document.getElementById("spinner-unassignedgroupMgmt");
-        if (spinner != null) {
-            spinner.style.display = "block";
-        }
+        var spinner = document.getElementById("page-spinner");
+        spinner.style.display = "block";
     }
 </script>
