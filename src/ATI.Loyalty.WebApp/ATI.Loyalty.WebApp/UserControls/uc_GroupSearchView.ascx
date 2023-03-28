@@ -112,8 +112,7 @@
                                     </div>
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="Status" Visible="true" />
-                                        <%--<asp:ListBox ID="lstStatuses" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="Group Status" />--%>
-                                        <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="border-0 form-control form-control-sm" ToolTip="Group Status">
+                                        <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="form-control form-control-sm" ToolTip="Group Status">
                                             <asp:ListItem Value="-1" Text="All"></asp:ListItem>
                                             <asp:ListItem Value="1" Text="Active"></asp:ListItem>
                                             <asp:ListItem Value="0" Text="Inactive"></asp:ListItem>

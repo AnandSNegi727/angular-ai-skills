@@ -17,10 +17,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         enum RowIndex { No = 0, GroupMasterId = 1, GroupName = 2, GroupType = 3, ContactName = 4, StartDate = 5, EndDate = 6, IsSelected = 7, Status = 8 };
         protected void Page_Load(object sender, EventArgs e)
         {
-            this.SetUIGroupTypes();
-            this.SetGroupGrid();
-            //this.LoadStatuses();
-            //BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
+            if (!this.IsPostBack)
+            {
+                this.SetUIGroupTypes();
+                this.SetGroupGrid();
+                //this.LoadStatuses();
+                //BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
+            }
         }
 
 
