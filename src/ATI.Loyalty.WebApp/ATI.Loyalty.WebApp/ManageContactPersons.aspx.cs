@@ -1,7 +1,5 @@
 ﻿using Api.ResponseModel;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
-using ATI.Loyalty.Models.BO.PointOfContact;
-using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
