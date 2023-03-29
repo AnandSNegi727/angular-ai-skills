@@ -1,8 +1,6 @@
 using ATI.Loyalty.Common.Authentication.Factory;
 using ATI.Loyalty.Common.Business.System.Common;
-using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using ATI.Loyalty.Common.Shared.Helpers;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
