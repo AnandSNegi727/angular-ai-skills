@@ -520,4 +520,7 @@
   <data name="OFFER_DATE_FORMAT_CS" xml:space="preserve">
     <value>MM/dd/yyyy</value>
   </data>
+  <data name="AssetNumberMessage" xml:space="preserve">
+    <value>For Oasis Versions below 15.1 Asset Number will display SlotMastID</value>
+  </data>
 </root>

@@ -1,0 +1,222 @@
+﻿using ATI.Loyalty.WebApp;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.UserControls;
+using System;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web;
+using ATI.Loyalty.WebApp.App_Constants;
+
+namespace ATI.Loyalty.WebApp.UserControls
+{
+    public partial class uc_ManageGroupRewardsTabs : BaseUserControl
+    {
+        #region " Variable, Properties and View State "           
+
+        public string Group_Action
+        {
+            get
+            {
+                return (ViewState[GroupAction] != null) ? (string)ViewState[GroupAction] : null;
+            }
+            set
+            {
+                ViewState[GroupAction] = value;
+            }
+        }
+
+        private const string GroupAction = "Group_Action";
+        private const string BtnGroup = "btnGroup";
+        private const string BtnContactPerson = "btnContactPerson";
+        private const string BtnOptions = "btnOptions";
+        private const string BtnPatrons = "btnPatrons";
+
+        #endregion
+
+        #region "GroupTabEnum "
+
+        enum GroupTabEnum
+        {
+            Group = 1,
+            ContactPerson = 2,
+            Options = 3,
+            Patrons = 4
+        }
+
+        #endregion
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            HighlightTab();
+        }
+
+        public void HighlightTab()
+        {
+            int? tabId = Request.QueryString["tab"] != null ? Convert.ToInt16(Request.QueryString["tab"].ToString()) : 0;
+            btnGroup.CssClass = "nav-link";
+            btnContactPerson.CssClass = "nav-link";
+            btnOptions.CssClass = "nav-link";
+            btnPatrons.CssClass = "nav-link";
+            switch (tabId)
+            {
+                case 1:
+                    btnGroup.AddCssClass("active");
+                    break;
+
+                case 2:
+                    btnContactPerson.AddCssClass("active");
+                    break;
+
+                case 3:
+                    btnOptions.AddCssClass("active");
+                    break;
+
+                case 4:
+                    btnPatrons.AddCssClass("active");
+                    break;
+            }
+        }
+
+        protected void btnGroup_Click(object sender, EventArgs e)
+        {
+            var selected = sender as LinkButton;
+            short grpId = 1; //To Change
+            if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
+                if (groupDefinitionPage != null)
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupOptions.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                ManageGroupOptions groupOptions = this.Page as ManageGroupOptions;
+                if (groupOptions != null)
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupPatrons.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                ManageGroupPatrons manageGroupPatrons = this.Page as ManageGroupPatrons;
+                if (manageGroupPatrons != null)
+                {
+                    Group_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageContactPersons.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var manageContacts = this.Page as ManageContactPersons;
+                if (manageContacts != null)
+                {
+                    Group_Action = selected.ID;
+                    manageContacts.BindExistingContactPersons(grpId);
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+            else
+            {
+                DoLinkActivation(selected.ID);
+            }
+        }
+
+        public void DoLinkActivation(string selectedLinkButtonId, bool isSaveRedirect = false)
+        {
+            btnGroup.CssClass = "nav-link";
+            btnContactPerson.CssClass = "nav-link";
+            btnOptions.CssClass = "nav-link";
+            btnPatrons.CssClass = "nav-link";
+            string grpId = "1";
+            //todo: Person working on group page will be seting this value probably retrieve from hidden field
+            switch (selectedLinkButtonId)
+            {
+                case BtnGroup:
+                    btnGroup.AddCssClass("active");
+                    Response.Redirect($"ManageGroupDefinition.aspx?tab={(int)GroupTabEnum.Group}", false);
+                    break;
+
+                case BtnContactPerson:
+                    btnContactPerson.AddCssClass("active");
+
+                    //todo: Person working on group page will be seting this value probably from bhidden field
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&grpId={grpId}", false);
+                    break;
+
+                case BtnOptions:
+                    btnOptions.AddCssClass("active");
+
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&grpId={grpId}", false);
+                    break;
+
+                case BtnPatrons:
+                    btnPatrons.AddCssClass("active");
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&grpId={grpId}", false);
+                    break;
+            }
+        }
+
+        protected void btnDialogOK_Click(object sender, EventArgs e)
+        {
+            string grpId = "1";
+            //todo: Person working on group page will be seting this value probably retrieve from hidden field
+            switch (Group_Action)
+            {
+                case BtnGroup:
+                    Response.Redirect($"ManageGroupDefinition.aspx?tab={(int)GroupTabEnum.Group}");
+                    break;
+
+                case BtnContactPerson:
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&grpId={grpId}");
+                    break;
+
+                case BtnOptions:
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&grpId={grpId}");
+                    break;
+
+                case BtnPatrons:
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&grpId={grpId}");
+                    break;
+
+            }
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
+        }
+
+        private void ShowWarningModal()
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+        }
+
+        protected void btnDialogCancel_Click(object sender, EventArgs e)
+        {
+            short grpId = 1;//todo set GroupId
+            if(btnContactPerson.CssClass == "nav-link active")
+            {
+                var manageContacts = this.Page as ManageContactPersons;
+                if (manageContacts != null)
+                {
+                    manageContacts.BindExistingContactPersons(grpId);
+                }
+            }
+        }
+    }
+}

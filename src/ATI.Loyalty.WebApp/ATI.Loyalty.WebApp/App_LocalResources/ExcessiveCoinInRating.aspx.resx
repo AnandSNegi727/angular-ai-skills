@@ -202,10 +202,10 @@
     <value>Jackpots Won:</value>
   </data>
   <data name="MACHINE_ID" xml:space="preserve">
-    <value>Machine Id</value>
+    <value>Asset Number</value>
   </data>
   <data name="MACHINE_ID_COLON" xml:space="preserve">
-    <value>Machine ID:</value>
+    <value>Asset Number:</value>
   </data>
   <data name="MSG_CHANGE_CONFIRM" xml:space="preserve">
     <value>Are you sure you want to make changes?</value>

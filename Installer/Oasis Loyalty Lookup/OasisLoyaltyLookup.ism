@@ -481,20 +481,12 @@
 		<row><td>DatabaseDetail</td><td>Edit1</td><td>Edit</td><td>127</td><td>53</td><td>221</td><td>15</td><td>7</td><td>EDIT_DB_SERVER</td><td/><td>Edit2</td><td/><td/><td/><td/><td/></row>
 		<row><td>DatabaseDetail</td><td>Edit2</td><td>Edit</td><td>127</td><td>73</td><td>221</td><td>15</td><td>7</td><td>EDIT_DB_NAME</td><td/><td>Edit3</td><td/><td/><td/><td/><td/></row>
 		<row><td>DatabaseDetail</td><td>Edit3</td><td>Edit</td><td>127</td><td>93</td><td>221</td><td>15</td><td>7</td><td>EDIT_DB_USER</td><td/><td>Edit4</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Edit4</td><td>Edit</td><td>127</td><td>113</td><td>221</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>Edit5</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Edit5</td><td>Edit</td><td>127</td><td>133</td><td>221</td><td>15</td><td>7</td><td>EDIT_ATIDB_SERVER</td><td/><td>Edit6</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Edit6</td><td>Edit</td><td>127</td><td>156</td><td>221</td><td>15</td><td>7</td><td>EDIT_ATIDB_NAME</td><td/><td>Edit7</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Edit7</td><td>Edit</td><td>127</td><td>175</td><td>221</td><td>15</td><td>7</td><td>EDIT_ATIDB_USER</td><td/><td>Edit8</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Edit8</td><td>Edit</td><td>127</td><td>196</td><td>221</td><td>15</td><td>2097159</td><td>EDIT_ATIDB_PASSWORD</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
+		<row><td>DatabaseDetail</td><td>Edit4</td><td>Edit</td><td>127</td><td>113</td><td>221</td><td>15</td><td>2097159</td><td>EDIT_DB_PASSWORD</td><td/><td>Back</td><td/><td/><td/><td/><td/></row>
 		<row><td>DatabaseDetail</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Text1</td><td>Text</td><td>19</td><td>136</td><td>75</td><td>15</td><td>65539</td><td/><td>##NEW_STRING8##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
 		<row><td>DatabaseDetail</td><td>Text2</td><td>Text</td><td>19</td><td>76</td><td>75</td><td>15</td><td>65539</td><td>NewProperty5</td><td>##NEW_STRING11##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
 		<row><td>DatabaseDetail</td><td>Text3</td><td>Text</td><td>19</td><td>94</td><td>75</td><td>15</td><td>65539</td><td>NewProperty7</td><td>##NEW_STRING12##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Text4</td><td>Text</td><td>19</td><td>115</td><td>75</td><td>15</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING13##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>DatabaseDetail</td><td>Text4</td><td>Text</td><td>19</td><td>115</td><td>75</td><td>15</td><td>65539</td><td>NewProperty8</td><td>##NEW_STRING13##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
 		<row><td>DatabaseDetail</td><td>Text5</td><td>Text</td><td>19</td><td>58</td><td>75</td><td>15</td><td>65539</td><td>NewProperty18</td><td>##NEW_STRING24##</td><td>Edit1</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Text6</td><td>Text</td><td>19</td><td>158</td><td>75</td><td>15</td><td>65539</td><td>NewProperty19</td><td>##NEW_STRING25##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Text7</td><td>Text</td><td>19</td><td>178</td><td>75</td><td>15</td><td>65539</td><td>NewProperty20</td><td>##NEW_STRING26##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
-		<row><td>DatabaseDetail</td><td>Text8</td><td>Text</td><td>19</td><td>199</td><td>75</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING27##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
 		<row><td>DatabaseFolder</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>DatabaseFolder</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary1</td></row>
 		<row><td>DatabaseFolder</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
@@ -2810,10 +2802,6 @@ end if
 		<row><td>LoyaltyDBUserChange</td><td>LookupConfiguration</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>3</td><td>6</td></row>
 		<row><td>OfferPOSTerminalIdChange</td><td>LookupConfiguration</td><td>**OFFER_POS_TERMINAL_ID**</td><td>[OFFER_POS_TERMINAL_ID]</td><td>3</td><td>2</td></row>
 		<row><td>SECURITYMODE</td><td>LookupConfiguration</td><td>**SECURITY_MODE**</td><td>[SECURITYMODE]</td><td>1</td><td>13</td></row>
-		<row><td>WinOasisDBNameChange</td><td>LookupConfiguration</td><td>**WinOasisDBName**</td><td>[EDIT_ATIDB_NAME]</td><td>3</td><td>9</td></row>
-		<row><td>WinOasisDBPasswordChange</td><td>LookupConfiguration</td><td>**WinOasisDBPassword**</td><td>[EDIT_ATIDB_PASSWORD]</td><td>3</td><td>11</td></row>
-		<row><td>WinOasisDBServerChange</td><td>LookupConfiguration</td><td>**WinOasisDBSERVER**</td><td>[EDIT_ATIDB_SERVER]</td><td>3</td><td>8</td></row>
-		<row><td>WinOasisDBUserChange</td><td>LookupConfiguration</td><td>**WinOasisDBUser**</td><td>[EDIT_ATIDB_USER]</td><td>3</td><td>10</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -4575,7 +4563,6 @@ end if
 		<row><td>ID_STRING1533</td><td>1033</td><td>System.Data.SqlClient</td><td>0</td><td/><td>1940228496</td></row>
 		<row><td>ID_STRING1534</td><td>1033</td><td>add[@connectionString="server=172.28.70.23;Database=halocoredb;User ID=sa;Password=Password1;pooling=true;Max Pool Size=100" and @name="HALoCoreDB" and @providerName="System.Data.SqlClient"]</td><td>0</td><td/><td>1940228496</td></row>
 		<row><td>ID_STRING1535</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>1940228496</td></row>
-		<row><td>ID_STRING1536</td><td>1033</td><td>data source=[EDIT_ATIDB_SERVER];initial catalog=[EDIT_ATIDB_NAME];user id=[EDIT_ATIDB_USER];password=[EDIT_ATIDB_PASSWORD];Min Pool Size = 10;Max Pool Size = 100</td><td>0</td><td/><td>1940231824</td></row>
 		<row><td>ID_STRING1537</td><td>1033</td><td>name</td><td>0</td><td/><td>1940230544</td></row>
 		<row><td>ID_STRING1538</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>1940230544</td></row>
 		<row><td>ID_STRING1539</td><td>1033</td><td>providerName</td><td>0</td><td/><td>1940230544</td></row>
@@ -4906,7 +4893,6 @@ end if
 		<row><td>ID_STRING1831</td><td>1033</td><td>System.Data.SqlClient</td><td>0</td><td/><td>-1952070640</td></row>
 		<row><td>ID_STRING1832</td><td>1033</td><td>add[@connectionString="server=172.28.70.23;Database=halocoredb;User ID=sa;Password=Password1;pooling=true;Max Pool Size=100" and @name="HALoCoreDB" and @providerName="System.Data.SqlClient"]</td><td>0</td><td/><td>-1952070640</td></row>
 		<row><td>ID_STRING1833</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>-1952070640</td></row>
-		<row><td>ID_STRING1834</td><td>1033</td><td>data source=[EDIT_ATIDB_SERVER];initial catalog=[EDIT_ATIDB_NAME];user id=[EDIT_ATIDB_USER];password=[EDIT_ATIDB_PASSWORD];Min Pool Size = 10</td><td>0</td><td/><td>-1952103120</td></row>
 		<row><td>ID_STRING1835</td><td>1033</td><td>name</td><td>0</td><td/><td>-1952068592</td></row>
 		<row><td>ID_STRING1836</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>-1952068592</td></row>
 		<row><td>ID_STRING1837</td><td>1033</td><td>providerName</td><td>0</td><td/><td>-1952068592</td></row>
@@ -5234,7 +5220,6 @@ end if
 		<row><td>ID_STRING2126</td><td>1033</td><td>System.Data.SqlClient</td><td>0</td><td/><td>-1683632719</td></row>
 		<row><td>ID_STRING2127</td><td>1033</td><td>add[@connectionString="server=172.28.70.23;Database=halocoredb;User ID=sa;Password=Password1;pooling=true;Max Pool Size=100" and @name="HALoCoreDB" and @providerName="System.Data.SqlClient"]</td><td>0</td><td/><td>-1683630671</td></row>
 		<row><td>ID_STRING2128</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>-1683630671</td></row>
-		<row><td>ID_STRING2129</td><td>1033</td><td>data source=[EDIT_ATIDB_SERVER];initial catalog=[EDIT_ATIDB_NAME];user id=[EDIT_ATIDB_USER];password=[EDIT_ATIDB_PASSWORD];Min Pool Size = 100</td><td>0</td><td/><td>-1683626319</td></row>
 		<row><td>ID_STRING213</td><td>1033</td><td>formatter</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING2130</td><td>1033</td><td>name</td><td>0</td><td/><td>-1683628623</td></row>
 		<row><td>ID_STRING2131</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>-1683628623</td></row>
@@ -5558,7 +5543,6 @@ end if
 		<row><td>ID_STRING2418</td><td>1033</td><td>add[@connectionString="server=172.28.70.23;Database=halocoredb;User ID=sa;Password=Password1;pooling=true;Max Pool Size=100" and @name="HALoCoreDB" and @providerName="System.Data.SqlClient"]</td><td>0</td><td/><td>-1549453618</td></row>
 		<row><td>ID_STRING2419</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>-1549453618</td></row>
 		<row><td>ID_STRING242</td><td>1033</td><td>All</td><td>0</td><td/><td>1118131850</td></row>
-		<row><td>ID_STRING2420</td><td>1033</td><td>data source=[EDIT_ATIDB_SERVER];initial catalog=[EDIT_ATIDB_NAME];Persist Security Info=True;user id=[EDIT_ATIDB_USER];password=[EDIT_ATIDB_PASSWORD]</td><td>0</td><td/><td>-73034070</td></row>
 		<row><td>ID_STRING2421</td><td>1033</td><td>name</td><td>0</td><td/><td>-1549451570</td></row>
 		<row><td>ID_STRING2422</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>-1549451570</td></row>
 		<row><td>ID_STRING2423</td><td>1033</td><td>providerName</td><td>0</td><td/><td>-1549449522</td></row>
@@ -5885,7 +5869,6 @@ end if
 		<row><td>ID_STRING2712</td><td>1033</td><td>System.Data.SqlClient</td><td>0</td><td/><td>-73032821</td></row>
 		<row><td>ID_STRING2713</td><td>1033</td><td>add[@connectionString="server=10.0.1.70;Database=halocoredb;User ID=haadmin;Password=House.adv10;pooling=true;Max Pool Size=100" and @name="HALoCoreDB" and @providerName="System.Data.SqlClient"]</td><td>0</td><td/><td>-73030773</td></row>
 		<row><td>ID_STRING2714</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>-73030773</td></row>
-		<row><td>ID_STRING2715</td><td>1033</td><td>data source=[EDIT_ATIDB_SERVER];initial catalog=[EDIT_ATIDB_NAME];Persist Security Info=True;user id=[EDIT_ATIDB_USER];password=[EDIT_ATIDB_PASSWORD]</td><td>0</td><td/><td>-73012213</td></row>
 		<row><td>ID_STRING2716</td><td>1033</td><td>name</td><td>0</td><td/><td>-73028725</td></row>
 		<row><td>ID_STRING2717</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>-73026677</td></row>
 		<row><td>ID_STRING2718</td><td>1033</td><td>providerName</td><td>0</td><td/><td>-73026677</td></row>
@@ -6089,7 +6072,6 @@ end if
 		<row><td>ID_STRING2897</td><td>1033</td><td>additivity</td><td>0</td><td/><td>-2052754583</td></row>
 		<row><td>ID_STRING2898</td><td>1033</td><td>false</td><td>0</td><td/><td>-2052754583</td></row>
 		<row><td>ID_STRING2899</td><td>1033</td><td>name</td><td>0</td><td/><td>-2052754583</td></row>
-		<row><td>ID_STRING29</td><td>1033</td><td>server=[EDIT_ATIDB_SERVER];Database=[EDIT_ATIDB_NAME];User ID=[EDIT_ATIDB_USER];Password=[EDIT_ATIDB_PASSWORD];pooling=true;Max Pool Size=1000</td><td>0</td><td/><td>581258414</td></row>
 		<row><td>ID_STRING290</td><td>1033</td><td>Oasis_Loyalty_Flex_Service_Instance_4</td><td>0</td><td/><td>1118141614</td></row>
 		<row><td>ID_STRING2900</td><td>1033</td><td>DebugFileAppender</td><td>0</td><td/><td>-2052752535</td></row>
 		<row><td>ID_STRING2901</td><td>1033</td><td>logger[@additivity="false" and @name="DebugFileAppender"]</td><td>0</td><td/><td>-2052752535</td></row>
@@ -6212,7 +6194,6 @@ end if
 		<row><td>ID_STRING3006</td><td>1033</td><td>System.Data.SqlClient</td><td>0</td><td/><td>-2052723831</td></row>
 		<row><td>ID_STRING3007</td><td>1033</td><td>add[@connectionString="server=localhost;Database=halocoredb;User ID=**userID**;Password=**Password**;pooling=true;Max Pool Size=100" and @name="HALoCoreDB" and @providerName="System.Data.SqlClient"]</td><td>0</td><td/><td>-2111399503</td></row>
 		<row><td>ID_STRING3008</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>-2052723831</td></row>
-		<row><td>ID_STRING3009</td><td>1033</td><td>Data Source=[EDIT_ATIDB_SERVER];Initial Catalog=[EDIT_ATIDB_NAME];Persist Security Info=True;User ID=[EDIT_ATIDB_USER];Password=[EDIT_ATIDB_PASSWORD]</td><td>0</td><td/><td>-2052739735</td></row>
 		<row><td>ID_STRING301</td><td>1033</td><td>configuration</td><td>0</td><td/><td>1118162158</td></row>
 		<row><td>ID_STRING3010</td><td>1033</td><td>name</td><td>0</td><td/><td>-2052783191</td></row>
 		<row><td>ID_STRING3011</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>-2052781143</td></row>
@@ -6536,7 +6517,6 @@ end if
 		<row><td>ID_STRING3299</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>-2111417295</td></row>
 		<row><td>ID_STRING33</td><td>1033</td><td>System.Data.SqlClient</td><td>0</td><td/><td>581280814</td></row>
 		<row><td>ID_STRING330</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>1118164206</td></row>
-		<row><td>ID_STRING3300</td><td>1033</td><td>Data Source=[EDIT_ATIDB_SERVER];Initial Catalog=[EDIT_ATIDB_NAME];Persist Security Info=True;User ID=[EDIT_ATIDB_USER];Password=[EDIT_ATIDB_PASSWORD]</td><td>0</td><td/><td>-2111425327</td></row>
 		<row><td>ID_STRING3301</td><td>1033</td><td>name</td><td>0</td><td/><td>-2111415247</td></row>
 		<row><td>ID_STRING3302</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>-2111415247</td></row>
 		<row><td>ID_STRING3303</td><td>1033</td><td>providerName</td><td>0</td><td/><td>-2111413199</td></row>
@@ -6858,7 +6838,6 @@ end if
 		<row><td>ID_STRING3589</td><td>1033</td><td>add[@connectionString="server=localhost;Database=halocoredb;User ID=**userID**;Password=**Password**;pooling=true;Max Pool Size=100" and @name="HALoCoreDB" and @providerName="System.Data.SqlClient"]</td><td>0</td><td/><td>-1977220438</td></row>
 		<row><td>ID_STRING359</td><td>1033</td><td>AppendToFile</td><td>0</td><td/><td>1118166254</td></row>
 		<row><td>ID_STRING3590</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>-1977218390</td></row>
-		<row><td>ID_STRING3591</td><td>1033</td><td>Data Source=[EDIT_ATIDB_SERVER];Initial Catalog=[EDIT_ATIDB_NAME];Persist Security Info=True;User ID=[EDIT_ATIDB_USER];Password=[EDIT_ATIDB_PASSWORD]</td><td>0</td><td/><td>-1977205974</td></row>
 		<row><td>ID_STRING3592</td><td>1033</td><td>name</td><td>0</td><td/><td>-1977216342</td></row>
 		<row><td>ID_STRING3593</td><td>1033</td><td>WinOasisConnection</td><td>0</td><td/><td>-1977216342</td></row>
 		<row><td>ID_STRING3594</td><td>1033</td><td>providerName</td><td>0</td><td/><td>-1977214294</td></row>
@@ -10049,11 +10028,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>DisplayNameCustom</td><td>##IDS__DisplayName_Custom##</td><td/></row>
 		<row><td>DisplayNameMinimal</td><td>##IDS__DisplayName_Minimal##</td><td/></row>
 		<row><td>DisplayNameTypical</td><td>##IDS__DisplayName_Typical##</td><td/></row>
-		<row><td>Display_IsBitmapDlg</td><td>1</td><td/></row>
-		<row><td>EDIT_ATIDB_NAME</td><td>WINOASIS</td><td/></row>
-		<row><td>EDIT_ATIDB_PASSWORD</td><td/><td/></row>
-		<row><td>EDIT_ATIDB_SERVER</td><td/><td/></row>
-		<row><td>EDIT_ATIDB_USER</td><td/><td/></row>
+		<row><td>Display_IsBitmapDlg</td><td>1</td><td/></row>		
 		<row><td>EDIT_CSIP</td><td>http://**CSIP**:8082/ConfigurationService</td><td/></row>
 		<row><td>EDIT_DB_INSTANCES</td><td>0</td><td/></row>
 		<row><td>EDIT_DB_NAME</td><td>LoyaltyDB</td><td/></row>
@@ -10189,7 +10164,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SECURITYMODE</td><td>None</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;EDIT_ATIDB_SERVER;EDIT_ATIDB_NAME;EDIT_ATIDB_USER;EDIT_ATIDB_PASSWORD;EDIT_OPENGATEWAY_HOST;EDIT_OPENGATEWAY_PORT;OFFER_POS_TERMINAL_ID;INTEGRATION_GATEWAY_SESSION_CLIENT;INTEGRATION_GATEWAY_SESSION_PASSWORD;TRANSPORT</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;EDIT_OPENGATEWAY_HOST;EDIT_OPENGATEWAY_PORT;OFFER_POS_TERMINAL_ID;INTEGRATION_GATEWAY_SESSION_CLIENT;INTEGRATION_GATEWAY_SESSION_PASSWORD;TRANSPORT</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{175B21BC-18A2-4AD9-B99B-011B64D71DA5}</td><td/></row>

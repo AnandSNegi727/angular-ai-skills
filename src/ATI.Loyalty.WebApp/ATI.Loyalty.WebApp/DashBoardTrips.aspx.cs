@@ -40,6 +40,7 @@ namespace ATI.Loyalty.WebApp
         private const string IGNORED = "Ignored";
         private const string NA = "NA";
         private const string OLD_RATINGID = "OldRatingID";
+        protected const string ASSET_NUMBER = "Asset Number";
 
         #region " Data Point Constant "
 

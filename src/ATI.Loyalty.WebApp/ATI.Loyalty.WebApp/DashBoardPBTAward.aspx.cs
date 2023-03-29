@@ -35,6 +35,7 @@ namespace ATI.Loyalty.WebApp
 
         private const string DATE_FORMAT = "dd-MM-yyyy";
         public const string INSIDE_PARENTHESIS_REGEX = @"\(([^)]+)\)";
+        public const string ASSET_NUMBER = "Asset Number";
 
         #endregion Private Variables
 
@@ -193,9 +194,9 @@ namespace ATI.Loyalty.WebApp
                         || transaction.TransactionTypeName == BucketTransactionType.Reward.ToString())
                     {
                         if (transaction.MachineID != null 
-                            && !transaction.Property.Contains($"Machine-{transaction.MachineID}"))
+                            && !transaction.Property.Contains($"{ASSET_NUMBER}-{transaction.MachineID}"))
                         {
-                            transaction.Property = $"{transaction.Property} Machine-{transaction.MachineID}";
+                            transaction.Property = $"{transaction.Property} {ASSET_NUMBER}-{transaction.MachineID}";
                         }
 
                         transaction.UserName = transaction.TransactionTypeName.IsIn(BucketTransactionType.Reward.ToString()) ? transaction.InterfaceName ?? string.Empty : transaction.UserName;
@@ -387,9 +388,9 @@ namespace ATI.Loyalty.WebApp
                             if (playerPromoTransactions != null && playerPromoTransactions.Any(exp => exp.TransactionID == transactionID))
                             {
                                 PlayerPromoTransactions plPromoTransactions = playerPromoTransactions.FirstOrDefault(exp => exp.TransactionID == transactionID);
-                                if (plPromoTransactions != null && plPromoTransactions.MachineID.HasValue && !playerTransaction.Property.Contains("Machine"))
+                                if (plPromoTransactions != null && plPromoTransactions.MachineID.HasValue && !playerTransaction.Property.Contains(ASSET_NUMBER))
                                 {
-                                    playerTransaction.Property = $"{playerTransaction.Property} Machine-{plPromoTransactions.MachineID}";
+                                    playerTransaction.Property = $"{playerTransaction.Property} {ASSET_NUMBER}-{plPromoTransactions.MachineID}";
                                 }
                             }
                         }

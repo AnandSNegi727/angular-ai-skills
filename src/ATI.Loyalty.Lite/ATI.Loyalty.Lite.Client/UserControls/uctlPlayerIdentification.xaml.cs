@@ -760,7 +760,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
                     string encryptionKey = ClientManager.EncryptionKey;
-                    string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text, encryptionKey);
+                    string idNumberDecryptValue = !string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text;
+                    string hexvalue = EncryptionUtil.Encrypt(idNumberDecryptValue, encryptionKey);
 
                     PlayerIdentification playerIdentification = new PlayerIdentification();
 
