@@ -138,92 +138,10 @@ namespace ATI.Loyalty.BulkUpdateUtility.DAL
             DataView dv = dsProperty.Tables[0].DefaultView;
             dv.RowFilter = ROW_FILTER;
             long userDirectoryDefaultPropertyId = Convert.ToInt64(dv.Table.Rows.Count > 0 ? dv[0][0] : dsProperty.Tables[0].Rows[0][0]);
-            //NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(DB_CONNECTION_NAME);
+            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(DB_CONNECTION_NAME);
             string ipAddress = NetworkSubnetHelper.GetVisitorIpAddress();
-            return ValidateDefaultProperty(userDirectoryDefaultPropertyId, out isRestrictedTransaction, ipAddress);
+            return networkSubnetObj.ValidateDefaultProperty(userDirectoryDefaultPropertyId, out isRestrictedTransaction, ipAddress);
         }
-
-        public static long ValidateDefaultProperty(long adGroupPropertyID, out bool isRestrictTransaction, string ipAddress)
-        {
-            long propertyID = 0L;
-            isRestrictTransaction = false;
-            bool isValidIP = ValidateIPAddress(out propertyID, ipAddress);
-            return DecideDefaultProperty(adGroupPropertyID, propertyID, isValidIP, out isRestrictTransaction);
-        }
-
-        public static long DecideDefaultProperty(long adGroupPropertyID, long subnetPropertyID, bool isValidIP, out bool isRestrictTransaction)
-        {
-            IConfigurationBLL _configurationBll = new ConfigurationBLL(GlobalConstants.LOYALTY_DB);
-            isRestrictTransaction = false;
-            if (isValidIP)
-            {
-                if (subnetPropertyID == adGroupPropertyID)
-                {
-                    return adGroupPropertyID;
-                }
-
-                UC_X_Config uC_X_Config = _configurationBll.LoadConfigurationByName("EnforceForeignLogin");
-                bool flag = false;
-                if (uC_X_Config != null && uC_X_Config.ConfigValue1 == "Y")
-                {
-                    flag = _configurationBll.GetConfigPropDetailByConfigAndPropID("EnforceForeignLogin", subnetPropertyID);
-                }
-
-                if (uC_X_Config != null && uC_X_Config.ConfigValue1 == "Y" && flag)
-                {
-                    return subnetPropertyID;
-                }
-
-                UC_X_Config uC_X_Config2 = _configurationBll.LoadConfigurationByName("RestrictTransaction");
-                bool flag2 = false;
-                if (uC_X_Config2 != null && uC_X_Config2.ConfigValue1 == "Y")
-                {
-                    flag2 = _configurationBll.GetConfigPropDetailByConfigAndPropID("RestrictTransaction", subnetPropertyID);
-                }
-
-                if (uC_X_Config2 != null && uC_X_Config2.ConfigValue1 == "Y" && flag2)
-                {
-                    isRestrictTransaction = true;
-                    return adGroupPropertyID;
-                }
-
-                return adGroupPropertyID;
-            }
-
-            UC_X_Config uC_X_Config3 = _configurationBll.LoadConfigurationByName("RestrictTransaction");
-            bool configPropDetailByConfigAndPropID = _configurationBll.GetConfigPropDetailByConfigAndPropID("RestrictTransaction", adGroupPropertyID);
-            if (uC_X_Config3 != null && uC_X_Config3.ConfigValue1 == "Y" && configPropDetailByConfigAndPropID)
-            {
-                isRestrictTransaction = true;
-            }
-
-            return adGroupPropertyID;
-        }
-
-        public static bool ValidateIPAddress(out long propertyID, string ipAddress)
-        {
-            IConfigurationBLL _configurationBll = new ConfigurationBLL(GlobalConstants.LOYALTY_DB);
-            propertyID = 0L;
-            bool result = false;
-            short[] ipAddressOctetsFromIpAddress = NetworkSubnetHelper.GetIpAddressOctetsFromIpAddress(ipAddress);
-            foreach (PropertyNetworkSubnetConfig item in _configurationBll.GetAllPropertyNetworkSubnetConfig())
-            {
-                int num = Convert.ToInt16(item.FromOctet1);
-                int num2 = Convert.ToInt16(item.FromOctet2);
-                int num3 = Convert.ToInt16(item.FromOctet3);
-                int num4 = Convert.ToInt16(item.ToOctet1);
-                int num5 = Convert.ToInt16(item.ToOctet2);
-                int num6 = Convert.ToInt16(item.ToOctet3);
-                if (ipAddressOctetsFromIpAddress[0] >= num && ipAddressOctetsFromIpAddress[0] <= num4 && ipAddressOctetsFromIpAddress[1] >= num2 && ipAddressOctetsFromIpAddress[1] <= num5 && ipAddressOctetsFromIpAddress[2] >= num3 && ipAddressOctetsFromIpAddress[2] <= num6)
-                {
-                    propertyID = Convert.ToInt64(item.PropertyID);
-                    return true;
-                }
-            }
-
-            return result;
-        }
-
 
         /// <summary>
         /// Ads the group user property access.
