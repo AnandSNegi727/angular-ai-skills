@@ -60,13 +60,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnAddContactPerson;
 
         /// <summary>
-        /// uc_CustomGridview1 control.
+        /// GroupContactsGrid control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview uc_CustomGridview1;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview GroupContactsGrid;
+
+        /// <summary>
+        /// lblErrorMainMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblErrorMainMessage;
 
         /// <summary>
         /// updateProgress control.
@@ -195,6 +204,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddlContactType;
 
         /// <summary>
+        /// btnCancel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancel;
+
+        /// <summary>
         /// btnAddUpdate control.
         /// </summary>
         /// <remarks>
@@ -310,5 +328,23 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSelect;
+
+        /// <summary>
+        /// lblErrorMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblErrorMessage;
+
+        /// <summary>
+        /// hdnRowIndex control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnRowIndex;
     }
 }

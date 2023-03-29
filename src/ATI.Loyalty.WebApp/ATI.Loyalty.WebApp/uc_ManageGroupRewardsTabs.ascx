@@ -6,7 +6,7 @@
             <asp:LinkButton ID="btnGroup" runat="server" CssClass="nav-link" Text="Group" ToolTip="Group" OnClick="btnGroup_Click" />
         </li>
         <li class="nav-item">
-            <asp:LinkButton ID="btnContactPerson" runat="server"  CssClass="nav-link" Text="Contact Person" ToolTip="Contact Person" OnClick="btnGroup_Click" />
+            <asp:LinkButton ID="btnContactPerson" runat="server"  CssClass="nav-link" Text="Point Of Contact" ToolTip="Point Of Contact" OnClick="btnGroup_Click" />
         </li>
         <li class="nav-item">
             <asp:LinkButton ID="btnOptions" runat="server"  CssClass="nav-link" Text="Options" ToolTip="Options" OnClick="btnGroup_Click" />
@@ -40,7 +40,7 @@
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
-                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModal();" />
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnDialogCancel_Click" OnClientClick="return HideWarningModal();" />
                                     <asp:Button ID="btnDialogOK" runat="server" Text="Ok" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
                                 </div>
                             </div>

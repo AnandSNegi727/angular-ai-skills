@@ -307,13 +307,13 @@ namespace ATI.Loyalty.WebApp
                 if (ValidateRange())
                 {
                     string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                    string fromOctet1 = EncryptionUtil.Encrypt(txtfromOctet1.Text, encryptionKey);
-                    string fromOctet2 = EncryptionUtil.Encrypt(txtfromOctet2.Text, encryptionKey);
-                    string fromOctet3 = EncryptionUtil.Encrypt(txtfromOctet3.Text, encryptionKey);
+                    string fromOctet1 = txtfromOctet1.Text;
+                    string fromOctet2 = txtfromOctet2.Text;
+                    string fromOctet3 = txtfromOctet3.Text;
 
-                    string toOctet1 = EncryptionUtil.Encrypt(txtToOctet1.Text, encryptionKey);
-                    string toOctet2 = EncryptionUtil.Encrypt(txtToOctet2.Text, encryptionKey);
-                    string toOctet3 = EncryptionUtil.Encrypt(txtToOctet3.Text, encryptionKey);
+                    string toOctet1 = txtToOctet1.Text;
+                    string toOctet2 = txtToOctet2.Text;
+                    string toOctet3 = txtToOctet3.Text;
 
                     long retVal = _objPropertyNetworkRangeManager.InsertReturnPrize(PropertyID, fromOctet1, fromOctet2, fromOctet3, toOctet1, toOctet2, toOctet3, _objSessionInfo.LoginName);
                     if (retVal == 0)

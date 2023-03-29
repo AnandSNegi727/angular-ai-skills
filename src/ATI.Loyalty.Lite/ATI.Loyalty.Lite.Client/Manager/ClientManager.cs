@@ -40,7 +40,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using Authentication = ATI.Loyalty.Common.Authentication;
+using CommonAuthentication = ATI.Loyalty.Common.Authentication;
 using BO = Ati.Buckets.Models.BO;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
@@ -10853,7 +10853,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             return ATILoyaltyLiteService.GetPropertyGamingDate(propertyId, dateTimeOffset);
         }
 
-        public static List<Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
+        public static List<CommonAuthentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
         {
             return ATILoyaltyLiteService.GetActiveDirectoryGroups();
         }
