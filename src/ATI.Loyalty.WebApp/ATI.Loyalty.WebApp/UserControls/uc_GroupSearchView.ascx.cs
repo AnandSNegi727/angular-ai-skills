@@ -2,14 +2,12 @@
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Filter.Group;
 using ATI.Loyalty.Models.BO.Group;
-using ATI.Loyalty.Models.BO.GroupsAndRewards;
-using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
-using System.Reflection;
 using System.Web.UI.WebControls;
 using Groups = ATI.Loyalty.WebApp.Entity;
 namespace ATI.Loyalty.WebApp.UserControls
@@ -25,7 +23,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             ContactName = 4,
             StartDate = 5,
             EndDate = 6,
-            Active = 7,
+            Status = 7,
         };
 
         private List<Groups.GroupManagement> Groups
@@ -38,12 +36,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (!this.IsPostBack)
             {
+                this.SetActiveUIStatus();
                 this.SetUIGroupTypes();
                 btnSearchResult_Click(sender, e);
             }
             else
             {
-                BindCustomGrid(ToDataTable(Groups));
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
             }
         }
 
@@ -72,10 +71,20 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnSearchResult_Click(object sender, EventArgs e)
         {
-            Groups = new List<Groups.GroupManagement>();
-            grid_GroupList.ClearDataSource();
-            grid_GroupList.ResetPageIndex();
-            this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1);
+            lblErrorMessage.Text = string.Empty;
+            var startDate = this.GetUIDate(txtStartDate);
+            var endDate = this.GetUIDate(txtEndDate);
+            if (startDate > endDate)
+            {
+                lblErrorMessage.Text = Localize("EndDateValidation"); ;
+            }
+            else
+            {
+                Groups = new List<Groups.GroupManagement>();
+                grid_GroupList.ClearDataSource();
+                grid_GroupList.ResetPageIndex();
+                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1);
+            }            
         }
 
         protected void grid_GroupList_SelectedIndexChanged(object sender, EventArgs e)
@@ -85,11 +94,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                 var gridView = (GridView)sender;
                 var row = gridView.SelectedRow;
                 var rowIndex = gridView.SelectedIndex;
-                BindCustomGrid(ToDataTable(Groups));
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                LoggingManager.WriteError($"Error occurred while selecting row in Groups' grid : {ex}");
             }
         }
 
@@ -103,7 +112,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 int skip = Groups.Count;
                 if (skip >= topRecords)
                 {
-                    BindCustomGrid(ToDataTable(Groups));
+                    BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
                 }
                 else
                 {                    
@@ -124,56 +133,21 @@ namespace ATI.Loyalty.WebApp.UserControls
             availableGroups.AddRange(Groups);
             availableGroups.AddRange(groups);
             Groups = availableGroups;
-            BindCustomGrid(ToDataTable(Groups));
+            BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
         }
 
-        private DataTable ReorderTable(DataTable table, params String[] columns)
-        {
-            if (columns.Length != table.Columns.Count)
-                ErrorLoggerDAL.ErrorLog("ReorderTable", this.GetType().Name, Localize("COLUMN_COUNT"));
-
-            for (int i = 0; i < columns.Length; i++)
-            {
-                table.Columns[columns[i]].SetOrdinal(i);
-            }
-            return table;
-        }
+        
 
         private void BindCustomGrid(DataTable data)
         {
-            String[] columns = { RowIndex.GroupMasterID.GetDisplayName(), RowIndex.GroupName.GetDisplayName(), RowIndex.GroupTypeName.GetDisplayName(), RowIndex.ContactName.GetDisplayName(), RowIndex.StartDate.GetDisplayName(), RowIndex.EndDate.GetDisplayName(), RowIndex.Active.GetDisplayName() };
-            var formattedData = ReorderTable(data, columns);
-            grid_GroupList.DataSource = formattedData;
+            grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
             grid_GroupList.DataBind();
         }
 
-        private DataTable ToDataTable<T>(List<T> items)
-        {
-            DataTable dataTable = new DataTable(typeof(T).Name);
-            PropertyInfo[] Props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
-            foreach (PropertyInfo prop in Props)
-            {
-                dataTable.Columns.Add(prop.Name);
-            }
-            foreach (T item in items)
-            {
-                var values = new object[Props.Length];
-                for (int i = 0; i < Props.Length; i++)
-                {
-
-                    values[i] = Props[i].GetValue(item, null);
-                }
-                dataTable.Rows.Add(values);
-            }
-
-            return dataTable;
-        }
-
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
         {
-            //BindCustomGrid(DBUtil.ListToDataTable<GroupDefinition>(this.GetGroups()));
-            //BindTierBonus(Convert.ToInt64(lstTier.SelectedValue));
+            
         }
 
 
@@ -202,31 +176,31 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.GroupName].Text = "Group Name";
+                        e.Row.Cells[(int)RowIndex.GroupName].Text = Localize("GroupName");
 
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.GroupTypeName].Text = "Group Type";
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].Text = Localize("GroupType");
 
                         e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.ContactName].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.ContactName].Text = "Contact Name";
+                        e.Row.Cells[(int)RowIndex.ContactName].Text = Localize("ContactName");
 
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.StartDate].Text = "Start Date";
+                        e.Row.Cells[(int)RowIndex.StartDate].Text = Localize("StartDate");
 
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.EndDate].Text = "End Date";
+                        e.Row.Cells[(int)RowIndex.EndDate].Text = Localize("EndDate");
 
-                        e.Row.Cells[(int)RowIndex.Active].Width = Unit.Percentage(10);
-                        e.Row.Cells[(int)RowIndex.Active].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.Active].Text = "Status";
+                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Status].Text = Localize("Status");
                     }
                     break;
                 case DataControlRowType.Footer:
@@ -238,7 +212,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = false;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = false;
                     }
                     break;
                 case DataControlRowType.DataRow:
@@ -250,28 +224,26 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.Active].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
 
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.ContactName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
-                        e.Row.Cells[(int)RowIndex.Active].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
                         e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
-                        e.Row.Cells[(int)RowIndex.StartDate].Text = string.Format("{0:d}", e.Row.Cells[(int)RowIndex.StartDate].Text);
-                        e.Row.Cells[(int)RowIndex.StartDate].Text = string.Format("{0:d}", e.Row.Cells[(int)RowIndex.StartDate].Text);
-                        e.Row.Cells[(int)RowIndex.Active].Text = e.Row.Cells[(int)RowIndex.Active].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? "Active" : "Inactive";
+                        e.Row.Cells[(int)RowIndex.Status].Text = e.Row.Cells[(int)RowIndex.Status].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
                         if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 115)
                         {
                             e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 113)}..";
@@ -370,10 +342,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 Active = this.GetUIStatuses(),
                 ContactName = this.GetUIContactName(),
-                EndDate = this.GetUIDate(txtEndDate),
+                EndDate = txtEndDate.Text,
                 GroupName = this.GetUIGroupName(),
                 IncludeExpiredGroups = this.GetIncludeExpiredGroups(),
-                StartDate = this.GetUIDate(txtStartDate),
+                StartDate = txtStartDate.Text,
                 Skip = skip,
                 Top = top,
                 GroupTypeIDs = this.GetUIGroupTypes()
@@ -382,10 +354,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             groups = groupsData.Select(x => new Groups.GroupManagement
             {
                 GroupMasterID = x.GroupMasterID,
-                Active = x.Active,
+                Status = x.Active.GetValueOrDefault().ToString(),
                 ContactName = x.ContactName,
-                EndDate = x.EndDate.Value.Date,
-                StartDate = x.StartDate.Value.Date,
+                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
+                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
                 GroupName = x.GroupName,
                 GroupTypeName = x.GroupTypeName
             }).ToList();
@@ -426,11 +398,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             ddlStatuses.SelectedValue = "1";
         }
 
-        private DateTimeOffset? GetUIDate(TextBox txtDate)
+        private DateTime? GetUIDate(TextBox txtDate)
         {
             return (string.IsNullOrWhiteSpace(txtDate.Text)
-                || !DateTimeOffset.TryParse(txtDate.Text, out DateTimeOffset resolvedDate)) ?
-                default(Nullable<DateTimeOffset>)
+                || !DateTime.TryParseExact(txtDate.Text, ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime resolvedDate)) ?
+                default(Nullable<DateTime>)
                 : resolvedDate;
         }
 
@@ -438,7 +410,5 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             txtDate.Text = null;
         }
-
-
     }
 }

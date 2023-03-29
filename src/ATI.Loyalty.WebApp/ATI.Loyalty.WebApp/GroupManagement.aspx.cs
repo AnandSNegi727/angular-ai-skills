@@ -23,7 +23,7 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             try
-            {
+            {                
                 if (this.ValidatePageOnInitialization(VIEWGROUPMANAGEMENT_PERMISSION, Localize(GROUP_MANAGEMENT_TITLE_KEY), ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
                     if (Session[GROUPPERMISSIONS] != null)
@@ -33,37 +33,8 @@ namespace ATI.Loyalty.WebApp
                     }
 
                     if (!IsPostBack)
-                    {
-                        //if (Session[PLAYER_ID] != null)
-                        //    Session[PLAYER_ID] = null;
-
-                        //adsgroup = Convert.ToString(Session[AD_GROUP_LIST]);
-                        //sb = Convert.ToString(Session[LOGIN_PROPERTIES]);
-                        //UserSessionManager objUserSessionManager = new UserSessionManager();
-                        //_GlobalPrivillage = objUserSessionManager.ADGroupValidateGlobal(adsgroup);
-                        //TierBonusId = 0;
-                        //TierId = 0;
-                        //dtTierBounses = null;
-                        //BindTier();
-                        //SearchTier();
-                        //BindBucketView();
-                        //if (BucketInfoCollection == null)
-                        //{
-                        //    BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-                        //}
-
-                        //PanelVisibility(true);
-
-                        //if (Session[REDIRECTED_MSG] != null)
-                        //{
-
-                        //    if (Session[REDIRECTED_MSG].ToString().Equals(Localize("LblTierAddedMsg"), StringComparison.CurrentCultureIgnoreCase) || Session[REDIRECTED_MSG].ToString().Equals(Localize("LblTierUpdatedMsg"), StringComparison.CurrentCultureIgnoreCase))
-                        //        SetMessage(false, true, Session[REDIRECTED_MSG].ToString());
-
-                        //    Session[REDIRECTED_MSG] = null;
-                        //}
+                    {                        
                     }
-                    //BindCustomGrid(dtTierBounses);
                 }
                 else
                 {
@@ -85,12 +56,12 @@ namespace ATI.Loyalty.WebApp
 
         protected void groupsTab_OnClick(object sender, EventArgs e)
         {
-
+            uc_GroupSearchView.Visible = true;
         }
 
         protected void masterOptionTab_OnClick(object sender, EventArgs e)
         {
-
+            uc_GroupSearchView.Visible = false;
         }
 
         
@@ -109,16 +80,15 @@ namespace ATI.Loyalty.WebApp
             Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
             CommonPopup.Visible = false;
         }
-    }
 
-    public class GroupDefinition
-    {
-        public int GroupId { get; set; }
-        public string GroupName { get; set; }
-        public string GroupType { get; set; }        
-        public string ContactName { get; set; }
-        public string StartDate { get; set; }
-        public string EndDate { get; set; }
-        public string Status { get; set; }
+        protected void btnCopyGroups_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        protected void btnViewGroups_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

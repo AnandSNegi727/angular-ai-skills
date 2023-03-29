@@ -123,13 +123,34 @@
   <data name="AllStatusesSelected" xml:space="preserve">
     <value>All Statuses</value>
   </data>
-  <data name="GRPMGMT_DATE_FORMAT_JS" xml:space="preserve">
-    <value>MM/dd/yyyy</value>
+  <data name="ContactName" xml:space="preserve">
+    <value>Contact Name</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="EndDateValidation" xml:space="preserve">
+    <value>End date should be Greater then Start Date</value>
+  </data>
+  <data name="GroupName" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="GroupType" xml:space="preserve">
+    <value>Group Type</value>
+  </data>
+  <data name="NoGroupsFound" xml:space="preserve">
+    <value>No Groups found.</value>
   </data>
   <data name="NoneSelectedGroupTypes" xml:space="preserve">
     <value>----Select Group Type----</value>
   </data>
   <data name="NoneSelectedStatuses" xml:space="preserve">
     <value>----Select Status----</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
   </data>
 </root>

@@ -101,7 +101,7 @@
         <div class="col-12 col-md-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Group Management</h3>
+                    <h3 class="card-title"><%= Localize("GROUP_MANAGEMENT_TITLE") %></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -117,15 +117,15 @@
                                         <div class="col-10 col-md-10">
                                             <ul class="nav nav-pills ml-auto p-2">
                                                 <li class="nav-item">
-                                                    <asp:LinkButton ID="btnGroups" runat="server" OnClick="groupsTab_OnClick" CssClass="nav-link active" Text="Groups" ToolTip="Groups" />
+                                                    <asp:LinkButton ID="btnGroups" runat="server" OnClick="groupsTab_OnClick" CssClass="nav-link active" Text="<%# Localize("Groups") %>" ToolTip="<%# Localize("Groups") %>" />
                                                 </li>
                                                 <li class="nav-item">
-                                                    <asp:LinkButton ID="btnMasterOptions" runat="server" OnClick="masterOptionTab_OnClick" CssClass="nav-link" Text="Master Options" ToolTip="Master Options" />
+                                                    <asp:LinkButton ID="btnMasterOptions" runat="server" OnClick="masterOptionTab_OnClick" CssClass="nav-link" Text="<%# Localize("MasterOptions") %>" ToolTip="<%# Localize("MasterOptions") %>" />
                                                 </li>
                                             </ul>
                                         </div>
                                         <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Group">
+                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" Enabled="false" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("AddGroup") %>">
                                                         <i class="fa fa-plus"></i>     
                                             </asp:LinkButton>
                                         </div>
@@ -137,6 +137,10 @@
                                         <div class="card-body">
                                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
                                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
+                                                <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
+                                                    <asp:LinkButton ID="btnCopyGroups" Enabled="false" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("CopyGroups") %>"/>
+                                                    <asp:LinkButton ID="btnViewGroups" Enabled="false" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("ViewGroups") %>"/>                                                    
+                                                </div>
                                             </asp:Panel>
                                         </div>
                                     </div>
