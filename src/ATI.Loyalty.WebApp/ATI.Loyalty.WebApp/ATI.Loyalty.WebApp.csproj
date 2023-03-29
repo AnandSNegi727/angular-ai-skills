@@ -534,13 +534,16 @@
     <Content Include="App_LocalResources\BrowseFile.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardContactInformation.aspx.resx" />
     <Content Include="App_LocalResources\EnrollNewPlayer.aspx.resx" />
-    <Content Include="App_LocalResources\DashBoardTrips.aspx.resx" />
+    <Content Include="App_LocalResources\DashBoardTrips.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\SelectPrintCardNumber_Popup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
@@ -8333,12 +8336,16 @@
     <Content Include="App_LocalResources\EditGroupPermissions.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\DashBoardPBTAward.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\OutletPosMapping.aspx.resx" />
-    <Content Include="App_LocalResources\ConfigBaseReinvestment.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigBaseReinvestment.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageOutlet.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardBucketAwards.aspx.resx">
       <SubType>Designer</SubType>
@@ -8441,7 +8448,9 @@
     <Content Include="App_LocalResources\RemoveConfiguredExclusion.aspx.resx" />
     <Content Include="App_LocalResources\AwardEventPrizeRedemptionHistory.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardDiscretionaryComps.aspx.resx" />
-    <Content Include="App_LocalResources\DashBoardRunningBalance.aspx.resx" />
+    <Content Include="App_LocalResources\DashBoardRunningBalance.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageCompItem.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -8496,6 +8505,9 @@
     <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx" />
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucIdentification.ascx.resx" />
     <Content Include="App_LocalResources\ManageDoormanCalendar.aspx.resx" />
+    <Content Include="App_LocalResources\ManageGroupDefinition.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageContactPersons.aspx.resx" />
     <Content Include="App_LocalResources\GroupManagement.aspx.resx">
       <SubType>Designer</SubType>

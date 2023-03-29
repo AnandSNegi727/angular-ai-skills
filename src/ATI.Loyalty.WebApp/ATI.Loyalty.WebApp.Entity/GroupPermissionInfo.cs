@@ -3744,7 +3744,11 @@ namespace ATI.Loyalty.WebApp.Entity
         /// Allow current year to be present in Annual Activity Report
         /// </summary>
         public bool VIEWCURRENTCALENDERYEARACTIVITYREPORT { get; set; }
-        
+        /// <summary>
+        /// Allow to manage Groups and Rewards
+        /// </summary>
+        public bool GROUPMANAGEMENT { get; set; }
+
 
 
     }

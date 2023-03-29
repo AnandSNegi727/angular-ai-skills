@@ -14,11 +14,11 @@
                 <RowDefinition />
             </Grid.RowDefinitions>
             <Grid>
-                <localControls:uctlHeader x:Name="Header" VerticalAlignment="Top"/>
+                <localControls:uctlHeader x:Name="Header" Width="920" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Row="1" VerticalAlignment="Top" Name="GrdContentPanel">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="18*"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="5*"/>
                 </Grid.ColumnDefinitions>
                 <localControls:uctlLoginPanel x:Name="LoginPanel" Grid.ColumnSpan="2"></localControls:uctlLoginPanel>
