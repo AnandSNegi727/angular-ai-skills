@@ -1,14 +1,7 @@
 ﻿using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {

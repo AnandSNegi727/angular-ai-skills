@@ -125,7 +125,7 @@
                                             </ul>
                                         </div>
                                         <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" Enabled="false" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("AddGroup") %>">
+                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("AddGroup") %>">
                                                         <i class="fa fa-plus"></i>     
                                             </asp:LinkButton>
                                         </div>
@@ -138,8 +138,8 @@
                                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
                                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
                                                 <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                    <asp:LinkButton ID="btnCopyGroups" Enabled="false" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("CopyGroups") %>"/>
-                                                    <asp:LinkButton ID="btnViewGroups" Enabled="false" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("ViewGroups") %>"/>                                                    
+                                                    <asp:LinkButton ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("CopyGroups") %>"/>
+                                                    <asp:LinkButton ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("ViewGroups") %>"/>                                                    
                                                 </div>
                                             </asp:Panel>
                                         </div>
