@@ -32,7 +32,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["Groups"] != null) ? (List<Groups.GroupModel>)ViewState["Groups"] : new List<Groups.GroupModel>();
             set => ViewState["Groups"] = value;
         }
-        private const int PageVisible = 5;        
+        private const int PageVisible = 5;
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!this.IsPostBack)
@@ -47,32 +47,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        protected void groupsTab_OnClick(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void masterOptionTab_OnClick(object sender, EventArgs e)
-        {
-
-        }
-
-
-        protected void btnAddGroup_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
-        protected void txtStartDate_OnTextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-
         protected void btnSearchResult_Click(object sender, EventArgs e)
         {
             lblErrorMessage.Text = string.Empty;
+            grid_GroupList.ClearDataSource();
+            grid_GroupList.ResetPageIndex();
             var startDate = this.GetUIDate(txtStartDate);
             var endDate = this.GetUIDate(txtEndDate);
             if (startDate > endDate)
@@ -82,10 +61,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 Groups = new List<Groups.GroupModel>();
-                grid_GroupList.ClearDataSource();
-                grid_GroupList.ResetPageIndex();
                 this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1);
-            }            
+            }
         }
 
         protected void grid_GroupList_SelectedIndexChanged(object sender, EventArgs e)
@@ -116,7 +93,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
                 }
                 else
-                {                    
+                {
                     this.BindGroups(topRecords, skip);
                 }
 
@@ -137,8 +114,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
         }
 
-        
-
         private void BindCustomGrid(DataTable data)
         {
             grid_GroupList.DataSource = data;
@@ -148,7 +123,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
         {
-            
+
         }
 
 
@@ -156,7 +131,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
-
+                // TO DO
             }
             catch (Exception ex)
             {
@@ -236,14 +211,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
-                        
+
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.ContactName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
-                        
+
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
                         e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
@@ -276,19 +251,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             return (txtGroupName.Text?.Trim().Equals(string.Empty) == true ? null : txtGroupName.Text?.Trim());
         }
 
-        private void SetUIGroupName(string groupName = null)
-        {
-            txtGroupName.Text = groupName;
-        }
-
         private string GetUIContactName()
         {
             return (txtContactName.Text?.Trim().Equals(string.Empty) == true ? null : txtContactName.Text?.Trim());
-        }
-
-        private void SetUIContactName(string contactName = null)
-        {
-            txtContactName.Text = contactName;
         }
 
         private void SetUIGroupTypes()
@@ -408,11 +373,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || !DateTime.TryParseExact(txtDate.Text, ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime resolvedDate)) ?
                 default(Nullable<DateTime>)
                 : resolvedDate;
-        }
-
-        private void NullifyUIDate(TextBox txtDate)
-        {
-            txtDate.Text = null;
         }
     }
 }

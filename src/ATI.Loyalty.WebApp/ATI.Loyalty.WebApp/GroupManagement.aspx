@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Title="Group Management" Async="true" UICulture="auto" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" Culture="auto" CodeBehind="GroupManagement.aspx.cs" Inherits="ATI.Loyalty.WebApp.GroupManagement" %>
+
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="uc1" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -125,15 +126,14 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="card-body">
                                     <div class="row form-group">
                                         <div class="card-body">
                                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
                                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
                                                 <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                    <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>"/>
-                                                    <asp:Button ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:ViewGroups %>" ToolTip="<%$Resources:ViewGroups %>"/>                                                    
+                                                    <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />
+                                                    <asp:Button ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:ViewGroups %>" ToolTip="<%$Resources:ViewGroups %>" />
                                                 </div>
                                             </asp:Panel>
                                         </div>

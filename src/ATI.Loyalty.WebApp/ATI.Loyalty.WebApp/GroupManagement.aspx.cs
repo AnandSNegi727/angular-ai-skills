@@ -16,7 +16,7 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             try
-            {                
+            {
                 if (this.ValidatePageOnInitialization(VIEWGROUPMANAGEMENT_PERMISSION, Localize(GROUP_MANAGEMENT_TITLE_KEY), ref objSessionInfo, ref objGroupPermission, CommonPopup))
                 {
                     if (Session[GROUPPERMISSIONS] != null)
@@ -26,7 +26,7 @@ namespace ATI.Loyalty.WebApp
                     }
 
                     if (!IsPostBack)
-                    {                        
+                    {
                     }
                 }
                 else
@@ -57,7 +57,7 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.Visible = false;
         }
 
-        
+
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
 

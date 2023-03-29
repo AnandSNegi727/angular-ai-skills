@@ -1,6 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_GroupSearchView.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView" %>
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
-
 <link href="../CSS/bootstrap-datepicker.css" rel="stylesheet" />
 <link href="../CSS/bootstrap-multiselect.css" rel="stylesheet" />
 <link href="../CSS/font-awesome.min.css" rel="stylesheet" />
@@ -70,7 +69,6 @@
 
 <div class="row">
     <div class="col-12 col-md-12">
-        <%--<div class="card card-outline card-info">--%>
         <asp:UpdatePanel ID="pnlUpdteGroupMgmtLst" runat="server">
             <ContentTemplate>
                 <asp:Panel ID="pnlGroupMgmt" runat="server">
@@ -84,7 +82,6 @@
                     <div class="row form-group">
                         <div class="col col-md">
                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
-
                                 <div class="row align-items-center p-1">
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:GroupName %>" Visible="true" />
@@ -98,11 +95,10 @@
                                         <asp:Label runat="server" Text="<%$Resources:ContactName %>" Visible="true" />
                                         <asp:TextBox ID="txtContactName" runat="server" CssClass="form-control form-control-sm" placeholder="<%$Resources:ContactName %>" TextMode="Search" autocomplete="off" ToolTip="<%$Resources:ContactName %>"></asp:TextBox>
                                     </div>
-
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:StartDate %>" OnTextChanged="txtStartDate_OnTextChanged" ToolTip="<%$Resources:StartDate %>"></asp:TextBox>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>"/>
                                             <span class="input-group-addon cal">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -111,7 +107,7 @@
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:EndDate %>" ToolTip="<%$Resources:EndDate %>"></asp:TextBox>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>"/>
                                             <span class="input-group-addon cal">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -135,7 +131,6 @@
                                         <asp:Button ID="btnSearchResult" Text="<%$Resources:Search %>" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                     </div>
                                 </div>
-
                                 <div class="row p-1 m-3">
                                     <div class="col GoLeft">
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
@@ -151,10 +146,9 @@
                                             PageSize="10" CheckBoxVisible="true" />
                                     </div>
                                 </div>
-
                                 <div class="row justify-content-center">
                                     <div class="col-3 align-self-center">
-                                       <asp:Label ID="lblErrorMessage" CssClass="error" runat="server"></asp:Label>
+                                        <asp:Label ID="lblErrorMessage" CssClass="error" runat="server"></asp:Label>
                                     </div>
                                 </div>
                             </asp:Panel>
@@ -162,7 +156,7 @@
                     </div>
                 </asp:Panel>
             </ContentTemplate>
-        </asp:UpdatePanel>        
+        </asp:UpdatePanel>
     </div>
 </div>
 
@@ -191,7 +185,6 @@
             RenderDatePicker();
         }
     });
-
 
     function RenderDatePicker() {
         $("#startDate").datepicker({

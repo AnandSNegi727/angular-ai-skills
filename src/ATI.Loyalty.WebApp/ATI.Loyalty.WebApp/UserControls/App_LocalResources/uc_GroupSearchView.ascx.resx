@@ -132,11 +132,14 @@
   <data name="ContactName" xml:space="preserve">
     <value>Contact Name</value>
   </data>
+  <data name="DateFormat_Placeholder" xml:space="preserve">
+    <value>MM/DD/YYYY</value>
+  </data>
   <data name="EndDate" xml:space="preserve">
     <value>End Date</value>
   </data>
   <data name="EndDateValidation" xml:space="preserve">
-    <value>End date should be Greater then Start Date</value>
+    <value>End date should be greater than Start date</value>
   </data>
   <data name="GroupName" xml:space="preserve">
     <value>Group Name</value>
