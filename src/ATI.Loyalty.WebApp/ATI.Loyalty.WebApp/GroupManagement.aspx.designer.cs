@@ -33,33 +33,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Panel pnlGroupMgmt;
 
         /// <summary>
-        /// pnlGroupSearch control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlGroupSearch;
-
-        /// <summary>
-        /// uc_GroupSearchView control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView uc_GroupSearchView;
-
-        /// <summary>
-        /// CommonPopup control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
-
-        /// <summary>
         /// btnGroups control.
         /// </summary>
         /// <remarks>
@@ -67,10 +40,6 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnGroups;
-
-        protected global::System.Web.UI.WebControls.LinkButton btnCopyGroups;
-
-        protected global::System.Web.UI.WebControls.LinkButton btnViewGroups;
 
         /// <summary>
         /// btnMasterOptions control.
@@ -89,5 +58,50 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnAddGroup;
+
+        /// <summary>
+        /// pnlGroupSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlGroupSearch;
+
+        /// <summary>
+        /// uc_GroupSearchView control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView uc_GroupSearchView;
+
+        /// <summary>
+        /// btnCopyGroups control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCopyGroups;
+
+        /// <summary>
+        /// btnViewGroups control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnViewGroups;
+
+        /// <summary>
+        /// CommonPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
     }
 }

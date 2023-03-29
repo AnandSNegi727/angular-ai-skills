@@ -88,12 +88,6 @@
         $(document).ready(function () {
         });
     </script>
-    <script type="text/javascript">        
-        <%--function DisableCopyButton() {
-            document.getElementById('<%= btnCopy.ClientID%>').style.display = 'none';
-        }--%>       
-
-    </script>
 </asp:Content>
 
 <asp:Content ID="GroupManagementBody" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -117,15 +111,15 @@
                                         <div class="col-10 col-md-10">
                                             <ul class="nav nav-pills ml-auto p-2">
                                                 <li class="nav-item">
-                                                    <asp:LinkButton ID="btnGroups" runat="server" OnClick="groupsTab_OnClick" CssClass="nav-link active" Text="<%# Localize("Groups") %>" ToolTip="<%# Localize("Groups") %>" />
+                                                    <asp:LinkButton ID="btnGroups" runat="server" OnClick="groupsTab_OnClick" CssClass="nav-link active" Text="<%$Resources:Groups %>" ToolTip="<%$Resources:Groups %>" />
                                                 </li>
                                                 <li class="nav-item">
-                                                    <asp:LinkButton ID="btnMasterOptions" runat="server" OnClick="masterOptionTab_OnClick" CssClass="nav-link" Text="<%# Localize("MasterOptions") %>" ToolTip="<%# Localize("MasterOptions") %>" />
+                                                    <asp:LinkButton ID="btnMasterOptions" runat="server" OnClick="masterOptionTab_OnClick" CssClass="nav-link" Text="<%$Resources:MasterOptions %>" ToolTip="<%$Resources:MasterOptions %>" />
                                                 </li>
                                             </ul>
                                         </div>
                                         <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("AddGroup") %>">
+                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:AddGroup %>">
                                                         <i class="fa fa-plus"></i>     
                                             </asp:LinkButton>
                                         </div>
@@ -137,9 +131,9 @@
                                         <div class="card-body">
                                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
                                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
-                                                <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                    <asp:LinkButton ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("CopyGroups") %>"/>
-                                                    <asp:LinkButton ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%# Localize("ViewGroups") %>"/>                                                    
+                                                <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
+                                                    <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>"/>
+                                                    <asp:Button ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:ViewGroups %>" ToolTip="<%$Resources:ViewGroups %>"/>                                                    
                                                 </div>
                                             </asp:Panel>
                                         </div>
@@ -148,13 +142,6 @@
                             </div>
                         </asp:Panel>
                         <uc:Message runat="server" ID="CommonPopup" OnCancel="CancelGroupManagement" Visible="false" />
-                        <%--<asp:UpdateProgress ID="updateProgress" runat="server">
-                            <ProgressTemplate>
-                                <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
-                                    <asp:Image ID="imgUpdateProgress" runat="server" ImageUrl="~/images/ajax-loader-black.gif" AlternateText="Loading...Please wait." ToolTip="Loading...Please wait." Style="padding: 10px; position: fixed; left: 60%;" />
-                                </div>
-                            </ProgressTemplate>
-                        </asp:UpdateProgress>--%>
                     </ContentTemplate>
                 </asp:UpdatePanel>
             </div>

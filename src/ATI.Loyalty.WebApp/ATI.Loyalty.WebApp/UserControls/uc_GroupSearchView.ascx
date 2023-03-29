@@ -87,42 +87,42 @@
 
                                 <div class="row align-items-center p-1">
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%# Localize("GroupName") %>" Visible="true" />
-                                        <asp:TextBox ID="txtGroupName" runat="server" CssClass="form-control form-control-sm" placeholder="<%# Localize("GroupName") %>" ToolTip="<%# Localize("GroupName") %>" TextMode="Search" autocomplete="off"></asp:TextBox>
+                                        <asp:Label runat="server" Text="<%$Resources:GroupName %>" Visible="true" />
+                                        <asp:TextBox ID="txtGroupName" runat="server" CssClass="form-control form-control-sm" placeholder="<%$Resources:GroupName %>" ToolTip="<%$Resources:GroupName %>" TextMode="Search" autocomplete="off"></asp:TextBox>
                                     </div>
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
-                                        <asp:Label runat="server" Text="<%# Localize("GroupType") %>" Visible="true" />
-                                        <asp:ListBox ID="lstGroupTypeSearch" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="<%# Localize("GroupType") %>" />
+                                        <asp:Label runat="server" Text="<%$Resources:GroupType %>" Visible="true" />
+                                        <asp:ListBox ID="lstGroupTypeSearch" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="<%$Resources:GroupType %>" />
                                     </div>
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%# Localize("ContactName") %>" Visible="true" />
-                                        <asp:TextBox ID="txtContactName" runat="server" CssClass="form-control form-control-sm" placeholder="<%# Localize("ContactName") %>" TextMode="Search" autocomplete="off" ToolTip="<%# Localize("ContactName") %>"></asp:TextBox>
+                                        <asp:Label runat="server" Text="<%$Resources:ContactName %>" Visible="true" />
+                                        <asp:TextBox ID="txtContactName" runat="server" CssClass="form-control form-control-sm" placeholder="<%$Resources:ContactName %>" TextMode="Search" autocomplete="off" ToolTip="<%$Resources:ContactName %>"></asp:TextBox>
                                     </div>
 
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%# Localize("StartDate") %>" Visible="true" />
+                                        <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%# Localize("StartDate") %>" OnTextChanged="txtStartDate_OnTextChanged" ToolTip="<%# Localize("StartDate") %>"></asp:TextBox>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:StartDate %>" OnTextChanged="txtStartDate_OnTextChanged" ToolTip="<%$Resources:StartDate %>"></asp:TextBox>
                                             <span class="input-group-addon cal">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
                                     </div>
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%# Localize("EndDate") %>" Visible="true" />
+                                        <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%# Localize("EndDate") %>" ToolTip="<%# Localize("EndDate") %>"></asp:TextBox>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:EndDate %>" ToolTip="<%$Resources:EndDate %>"></asp:TextBox>
                                             <span class="input-group-addon cal">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
                                     </div>
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%# Localize("Status") %>" Visible="true" />
-                                        <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="form-control form-control-sm" ToolTip="<%# Localize("Status") %>">
-                                            <asp:ListItem Value="-1" Text="<%# Globalize("All") %>"></asp:ListItem>
-                                            <asp:ListItem Value="1" Text="<%# Globalize("Active") %>"></asp:ListItem>
-                                            <asp:ListItem Value="0" Text="<%# Globalize("Inactive") %>"></asp:ListItem>
+                                        <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" />
+                                        <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="form-control form-control-sm" ToolTip="<%$Resources:Status %>">
+                                            <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
+                                            <asp:ListItem Value="1" Text="<%$Resources:Active %>"></asp:ListItem>
+                                            <asp:ListItem Value="0" Text="<%$Resources:Inactive %>"></asp:ListItem>
                                         </asp:DropDownList>
                                     </div>
                                 </div>
@@ -132,7 +132,7 @@
                                             <span class="spinner-border spinner-border-sm"></span>
                                             Search
                                         </button>
-                                        <asp:Button ID="btnSearchResult" Text="<%# Globalize("Search") %>" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
+                                        <asp:Button ID="btnSearchResult" Text="<%$Resources:Search %>" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                     </div>
                                 </div>
 
@@ -147,7 +147,7 @@
                                             DownloadVisible="false"
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
-                                            EmptyDataText="<%# Localize("NoGroupsFound") %>"
+                                            EmptyDataText="<%$Resources:NoGroupsFound %>"
                                             PageSize="10" CheckBoxVisible="false" />
                                     </div>
                                 </div>
