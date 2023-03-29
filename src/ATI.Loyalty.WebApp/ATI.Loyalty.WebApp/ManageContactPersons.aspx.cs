@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Models.BO.PointOfContact;
+﻿using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.UserControls;

@@ -52,7 +52,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public void HighlightTab()
         {
-            int? tabId = Request.QueryString["tab"] != null ? Convert.ToInt16(Request.QueryString["tab"].ToString()) : 0;
+            int? tabId = Request.QueryString["tab"] != null ? Convert.ToInt16(Request.QueryString["tab"].ToString()) : 1;
             btnGroup.CssClass = "nav-link";
             btnContactPerson.CssClass = "nav-link";
             btnOptions.CssClass = "nav-link";
