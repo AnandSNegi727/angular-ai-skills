@@ -382,7 +382,7 @@
     <Compile Include="ExclusionUserAlertsEntity.cs" />
     <Compile Include="ExclusionPlan.cs" />
     <Compile Include="ExclusionPlanDetail.cs" />
-    <Compile Include="GroupManagement.cs" />
+    <Compile Include="GroupModel.cs" />
     <Compile Include="KeyValuePair.cs" />
     <Compile Include="KioskUrl.cs" />
     <Compile Include="ExtendedBucketView.cs" />

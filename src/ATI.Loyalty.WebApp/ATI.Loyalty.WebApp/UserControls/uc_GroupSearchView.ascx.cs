@@ -24,11 +24,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             StartDate = 5,
             EndDate = 6,
             Status = 7,
+            Delete = 8
         };
 
-        private List<Groups.GroupManagement> Groups
+        private List<Groups.GroupModel> Groups
         {
-            get => (ViewState["Groups"] != null) ? (List<Groups.GroupManagement>)ViewState["Groups"] : new List<Groups.GroupManagement>();
+            get => (ViewState["Groups"] != null) ? (List<Groups.GroupModel>)ViewState["Groups"] : new List<Groups.GroupModel>();
             set => ViewState["Groups"] = value;
         }
         private const int PageVisible = 5;        
@@ -42,7 +43,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else
             {
-                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
             }
         }
 
@@ -80,7 +81,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else
             {
-                Groups = new List<Groups.GroupManagement>();
+                Groups = new List<Groups.GroupModel>();
                 grid_GroupList.ClearDataSource();
                 grid_GroupList.ResetPageIndex();
                 this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1);
@@ -94,7 +95,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 var gridView = (GridView)sender;
                 var row = gridView.SelectedRow;
                 var rowIndex = gridView.SelectedIndex;
-                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
             }
             catch (Exception ex)
             {
@@ -112,7 +113,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 int skip = Groups.Count;
                 if (skip >= topRecords)
                 {
-                    BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
+                    BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
                 }
                 else
                 {                    
@@ -129,11 +130,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void BindGroups(int topRecords, int skip = 0)
         {
             var groups = this.GetUIGroups(top: topRecords, skip: skip);
-            List<Groups.GroupManagement> availableGroups = new List<Groups.GroupManagement>();
+            List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
             availableGroups.AddRange(Groups);
             availableGroups.AddRange(groups);
             Groups = availableGroups;
-            BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupManagement>(Groups));
+            BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
         }
 
         
@@ -177,6 +178,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
@@ -213,6 +215,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.Status].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
                     }
                     break;
                 case DataControlRowType.DataRow:
@@ -225,6 +228,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
@@ -232,14 +236,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
-
+                        
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.ContactName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
-
+                        
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
                         e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
@@ -335,9 +339,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
 
-        private List<Groups.GroupManagement> GetUIGroups(int top = 10000, int skip = 0)
+        private List<Groups.GroupModel> GetUIGroups(int top = 10000, int skip = 0)
         {
-            List<Groups.GroupManagement> groups = new List<Groups.GroupManagement>();
+            List<Groups.GroupModel> groups = new List<Groups.GroupModel>();
             GroupFilter groupFilter = new GroupFilter()
             {
                 Active = this.GetUIStatuses(),
@@ -351,7 +355,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GroupTypeIDs = this.GetUIGroupTypes()
             };
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
-            groups = groupsData.Select(x => new Groups.GroupManagement
+            groups = groupsData.Select(x => new Groups.GroupModel
             {
                 GroupMasterID = x.GroupMasterID,
                 Status = x.Active.GetValueOrDefault().ToString(),

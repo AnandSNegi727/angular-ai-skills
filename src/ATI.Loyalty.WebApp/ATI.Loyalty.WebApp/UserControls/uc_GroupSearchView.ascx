@@ -148,7 +148,7 @@
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
-                                            PageSize="10" CheckBoxVisible="false" />
+                                            PageSize="10" CheckBoxVisible="true" />
                                     </div>
                                 </div>
 

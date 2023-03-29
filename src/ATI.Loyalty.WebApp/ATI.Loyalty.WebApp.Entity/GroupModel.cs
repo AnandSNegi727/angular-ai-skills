@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace ATI.Loyalty.WebApp.Entity
 {
     [Serializable]
-    public class GroupManagement
+    public class GroupModel
     {
         public short GroupMasterID { get; set; }
         public string GroupName { get; set; }
@@ -16,6 +16,5 @@ namespace ATI.Loyalty.WebApp.Entity
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public string Status { get; set; }
-        
     }
 }
