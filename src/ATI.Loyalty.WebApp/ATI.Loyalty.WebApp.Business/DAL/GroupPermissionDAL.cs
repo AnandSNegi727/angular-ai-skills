@@ -906,7 +906,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         {
                             ObjGroupPermissionInfo.VIEWPLAYPLUS = true;
                         }
-                        else if(dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWTRIPSUMMARY")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWTRIPSUMMARY")
                         {
                             ObjGroupPermissionInfo.VIEWTRIPSUMMARY = true;
                         }
@@ -1317,6 +1317,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "RESERVEPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWCURRENTCALENDERYEARACTIVITYREPORT") { ObjGroupPermissionInfo.VIEWCURRENTCALENDERYEARACTIVITYREPORT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "GROUPMANAGEMENT") { ObjGroupPermissionInfo.GROUPMANAGEMENT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().Equals("VIEWGROUPMANAGEMENT", StringComparison.InvariantCultureIgnoreCase)) { ObjGroupPermissionInfo.VIEWGROUPMANAGEMENT = true;}
                     }
                 }
             }
@@ -1338,6 +1339,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.ADDTIERCONFIG = false;
             objGroupPermissionInfo.EDITTIERCONFIG = false;
             objGroupPermissionInfo.VIEWTIERCONFIG = false;
+            objGroupPermissionInfo.VIEWGROUPMANAGEMENT = false;
             objGroupPermissionInfo.DELETETIERCONFIG = false;
             objGroupPermissionInfo.ADDMENU = false;
             objGroupPermissionInfo.DELETEMENU = false;
