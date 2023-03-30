@@ -29,7 +29,7 @@
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
     <UseGlobalApplicationHostFile />
-    <Use64BitIISExpress>true</Use64BitIISExpress>
+	<Use64BitIISExpress>true</Use64BitIISExpress>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -576,6 +576,7 @@
     <Content Include="CSS\enroll-new-player.css" />
     <Content Include="CSS\manage-campaign-edit.css" />
     <Content Include="CSS\manage-campaign-master-offer-edit.css" />
+    <Content Include="CSS\manage-group.css" />
     <Content Include="CSS\ProgressBar.css" />
     <Content Include="CSS\select2.min.css" />
     <Content Include="CustomButtonConfiguration.aspx" />
@@ -974,6 +975,7 @@
     <Content Include="SampleDownloads\Event\PlayerListSample.xlsx" />
     <Content Include="SampleDownloads\Limits\SeedBucket.xlsx" />
     <Content Include="SampleDownloads\Limits\BulkExpiration.xlsx" />
+    <Content Include="SampleDownloads\Limits\GroupPatrons.xlsx" />
     <Content Include="ShoppingList_popup.aspx" />
     <Content Include="TempAccount_Popup.aspx" />
     <Content Include="TerminalGroups.aspx" />

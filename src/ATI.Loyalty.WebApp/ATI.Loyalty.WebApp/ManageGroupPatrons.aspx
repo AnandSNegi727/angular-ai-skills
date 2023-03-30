@@ -1,15 +1,16 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest ="false" AutoEventWireup="true" CodeBehind="ManageGroupPatrons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatrons" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageGroupPatrons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatrons" %>
 
 <%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
-       
-    </script>
+
+</script>
+    <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="row">
+    <div class="row grp-ptrn">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
@@ -24,25 +25,88 @@
                     <ContentTemplate>
                         <asp:Panel ID="pnlManageGroupPatrons" runat="server">
                             <div class="card-body" id="expandCard">
-                                <div class="row form-group">
+                                <div class="row">
                                     <div class="col-12 col-md-12s">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row">
                                                     <div class="col-10 col-md-10">
-                                                         <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
+                                                        <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
                                                     </div>
                                                     <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                        
                                                     </div>
-                                                </div> 
+                                                </div>
                                             </div>
                                             <div class="card-body">
-                                                                                            
+                                                <div class="row">
+                                                    <div class="form-group col-3 col-md-3">
+                                                        <asp:Label ID="lblGroupName" runat="server" Text='Group Name'></asp:Label>
+                                                        <asp:TextBox ID="txtGroupName" CssClass="form-control form-control-sm disabled" runat="server" Enabled="false" />
+                                                    </div>
+                                                    <div class="form-group col-3 col-md-3">
+                                                        <asp:Label ID="lblGroupType" runat="server" Text='Group Type'></asp:Label>
+                                                        <asp:TextBox ID="txtGroupType" CssClass="form-control form-control-sm" runat="server" Enabled="false" />
+                                                    </div>
+                                                    <div class="form-group col-3 col-md-3">
+                                                    </div>
+                                                    <div class="col-3 col-md-3">
+                                                    </div>
+                                                </div>
+
+                                                <div class="row form-group ">
+                                                    <div class="col col-md">
+                                                        <span class="font-weight-bold">Add Players</span>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-9 col-md-9">
+                                                        <asp:RadioButtonList runat="server" ID="rblActionType" RepeatDirection="Horizontal">
+                                                            <asp:ListItem Value="1" Selected="True"><span class="grp-ptrn rblNumeric">Add/Append to List</span></asp:ListItem>
+                                                            <asp:ListItem Value="2"><spans class="rbSpace">Clear list</spans></asp:ListItem>
+                                                        </asp:RadioButtonList>
+                                                    </div>
+                                                    <div class="col col-md">
+                                                    </div>
+                                                </div>
+                                                <div class="row form-group">
+                                                    <div class="form-group col-6 col-md-6 ml-2">
+                                                        <asp:FileUpload runat="server" CssClass="custom-file-input" ID="uploadPatronFile" accept=".xls,.xlsx,.csv" onchange='BrowseFile();' />
+                                                        <label class="custom-file-label" for="uploadPatronFile" data-browse="Browse">Choose file</label>
+                                                    </div>
+                                                    <div class="form-group col-2 col-md-2">
+                                                        <asp:LinkButton runat="server" ID="lbDownloadSampleXls" class="btn h-auto w-auto pull-right pt-1" ToolTip="Download Sample List" OnClick="LbDownloadSampleXls_Click">
+                                                            <i class="fa fa-2x fa-download text-primary"></i>
+                                                        </asp:LinkButton>
+                                                    </div>
+                                                    <div class="form-group col-3 col-md-3">
+                                                    </div>
+                                                </div>
+
+                                                <div class="row form-group">
+                                                    <div class="form-group col-4 col-md-4">
+                                                        <span>Add/Remove player</span>
+                                                        <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" />
+                                                    </div>
+                                                    <div class="col-3 col-md-3 mt-3 pt-1">
+                                                        <asp:Button ID="BtnAddPlayer" runat="server" Text="Add Player" CssClass="btn btn-sm btn-success sameButtonSize" OnClick="BtnAddPlayer_Click" />
+                                                        <asp:Button ID="BtnRemovePlayer" runat="server" Text="Remove Player" CssClass="btn btn-sm btn-primary sameButtonSize" OnClick="BtnRemovePlayer_Click" />
+                                                    </div>
+
+                                                </div>
+                                                <div class="row form-group">
+                                                    <div class="col-2 col-md-2">
+                                                        <span>Total Players</span>
+                                                    </div>
+                                                    <div class="col-2 col-md-2">
+                                                        <asp:TextBox ID="txtTotalPatrons" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                    </div>
+                                                </div>
                                             </div>
+
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary"/>
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info"/>
+                                                <asp:LinkButton ID="LnkDownloadErros" runat="server" CssClass="btn btn-sm btn-danger" OnClick="LnkDownloadErros_Click" Text="Download Error Records"></asp:LinkButton>
+                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>
                                     </div>
@@ -57,9 +121,38 @@
                             </ProgressTemplate>
                         </asp:UpdateProgress>
                     </ContentTemplate>
+                    <Triggers>
+                        <asp:PostBackTrigger ControlID="lbDownloadSampleXls" />
+                    </Triggers>
                 </asp:UpdatePanel>
             </div>
         </div>
-    </div>    
+    </div>
+
+
+    <!-- jQuery -->
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <!-- jQuery UI 1.11.4 -->
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        function BrowseFile() {
+            $('#<%=uploadPatronFile.ClientID%>').on('change', function () {
+                var fileName = $(this).val();
+                $(this).next('.custom-file-label').html(fileName);
+            });
+        }
+
+        $(document).ready(function () {
+            BrowseFile();
+        });
+
+    </script>
+
 
 </asp:Content>
