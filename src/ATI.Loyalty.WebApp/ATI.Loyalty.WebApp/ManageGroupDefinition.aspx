@@ -7,7 +7,7 @@
     <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
     <script type="text/javascript">
 
-        function isNumberKey(evt) {
+        function IsNumberKey(evt) {
             var charCode = (evt.which) ? evt.which : evt.keyCode;
             if (charCode > 31 && (charCode < 48 || charCode > 57))
                 return false;
@@ -195,7 +195,7 @@
                                                             </div>                                                            
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblZip" runat="server" Text='<%$Resources:ZIP%>'></asp:Label>
-                                                                <asp:TextBox ID="txtZip" CssClass="form-control form-control-sm" runat="server" MaxLength="9" onkeypress="return isNumberKey(event)"></asp:TextBox>
+                                                                <asp:TextBox ID="txtZip" CssClass="form-control form-control-sm" runat="server" MaxLength="9" onkeypress="return IsNumberKey(event)"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblWebsite" runat="server" Text='<%$Resources:WEBSITE %>'></asp:Label>
