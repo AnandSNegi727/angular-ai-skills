@@ -3,7 +3,7 @@
 <div class="col col-md">
     <ul class="nav nav-pills">
         <li class="nav-item">
-            <asp:LinkButton ID="btnGroup" runat="server" CssClass="nav-link" Text="Group" ToolTip="Group" OnClick="btnGroup_Click" />
+            <asp:LinkButton ID="btnGroup" runat="server" CssClass="nav-link" Text="Group Setup" ToolTip="Group Setup" OnClick="btnGroup_Click" />
         </li>
         <li class="nav-item">
             <asp:LinkButton ID="btnContactPerson" runat="server"  CssClass="nav-link" Text="Point Of Contact" ToolTip="Point Of Contact" OnClick="btnGroup_Click" />
@@ -21,7 +21,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header bg-warning">
-                    <h4 class="modal-title" >"Manage Groups"</h4>
+                    <h4 class="modal-title" >Manage Groups</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -40,7 +40,7 @@
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
-                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModal();" />
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnDialogCancel_Click" OnClientClick="return HideWarningModal();" />
                                     <asp:Button ID="btnDialogOK" runat="server" Text="Ok" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
                                 </div>
                             </div>

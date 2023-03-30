@@ -331,6 +331,44 @@ namespace ATI.Loyalty.WebApp.Business
             return lstObjPlayerInfo;
         }
 
+        /// <summary>
+        /// Gets the player information.
+        /// </summary>
+        /// <param name="str_UniversalPlayerID">The string universal player identifier.</param>
+        /// <returns></returns>
+        public static string GetPlayerSSN(string str_UniversalPlayerID)
+        {
+            var ssn = string.Empty;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_RPT_PlayerInformation_sel");
+            if (!string.IsNullOrEmpty(str_UniversalPlayerID))
+            {
+                db.AddInParameter(dbCommand, "@UniversalID", DbType.String, str_UniversalPlayerID);
+            }
+
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        ssn = DataParser.GetSafeString(dataReader, "SSN", string.Empty);
+                    }
+                }
+                if (!string.IsNullOrEmpty(ssn))
+                {
+                    ssn = Common.Shared.Utilities.EncryptionUtil.Decrypt(ssn, StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "PlayerDAL", ex.Message);
+            }
+
+            return ssn;
+        }
+
 
 
         /// <summary>

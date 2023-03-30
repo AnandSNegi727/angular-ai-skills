@@ -55,14 +55,25 @@ namespace ATI.Loyalty.WebApp.UserControls
         public string ActionPositiveText { get; set; } = "Redeem";
         public string ActionNegetiveText { get; set; } = "Void";
         public string EmptyDataText { get; set; } = "No Data Available";
-        public bool DownloadVisible { get; set; } = true;
+        public bool DownloadVisible { get; set; } = false;
         public string DownloadFileName { get; set; } = "OasisLoyaltyData.xls";
-        public int PageSize { get; set; } = 6;
+        public int PageSize { get; set; }
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            uc_GridView.PageSize = PageSize;
+        }
+
+        private void ConfigurePageSize()
+        {
+            if (PageSize < 1)
+            {
+                PageSize = uc_GridView.PageSize;
+            }
+            else
+            {
+                uc_GridView.PageSize = PageSize;
+            }
         }
 
         public override void DataBind()
@@ -77,7 +88,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                      });
                 }
             }
-
+            this.ConfigurePageSize();
             uc_GridView.DataSource = DataSource;
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.DataBind();
@@ -243,7 +254,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 //Add the columns to the datatable            
                 uc_GridView.AllowPaging = false;
-                DataBind();
+                if (uc_GridView.DataSource != null)
+                    DataBind();
                 if (uc_GridView.HeaderRow != null)
                 {
                     for (int header = 1; header < uc_GridView.HeaderRow.Cells.Count - 2; header++)

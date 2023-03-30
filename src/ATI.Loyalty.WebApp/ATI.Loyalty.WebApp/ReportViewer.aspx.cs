@@ -121,6 +121,7 @@ namespace ATI.Loyalty.WebApp
         private string CalYear = string.Empty;
         private string PropertyCorp = string.Empty;
         private string Reason = string.Empty;
+        private string SSN = string.Empty;
         /// <summary>
         /// The web application version
         /// </summary>
@@ -155,6 +156,7 @@ namespace ATI.Loyalty.WebApp
         private const string CORPPROPREPORTPARAM = "CorpProp";
         private const string REPORTGENERATIONSUCCESS = "ReportGenerationSuccess";
         private const string REASON = "Reason";
+        private const string ssnMaskedValue = "XXX-XX-{0}";
 
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -594,6 +596,22 @@ namespace ATI.Loyalty.WebApp
             return playerInfo;
         }
 
+        private string GetPlayerSSN(PlayerInfo playerInfo)
+        {
+            var ssn = string.Empty;
+            if (playerInfo == null)
+            {
+                return ssn;
+            }
+            ssn = PlayerDAL.GetPlayerSSN(Convert.ToString(ViewState[REPORTUNIVERSALPLAYERID]))?.Replace("-",string.Empty);
+            if (string.IsNullOrEmpty(ssn))
+            {
+                return ssn;
+            }
+            ssn = string.Format(ssnMaskedValue, ssn.Substring(5));
+            return ssn;
+        }
+
         private string GetEmailTemplate()
         {
             DataSet dataSet= FormDAL.GetFormTemplate();
@@ -644,6 +662,7 @@ namespace ATI.Loyalty.WebApp
                 if(rptName.Equals(ANNUALACTIVITYREPORT, StringComparison.InvariantCultureIgnoreCase))
                 {
                     var playerInfo = GetPlayerDetail();
+                    SSN = GetPlayerSSN(playerInfo);
                     if (playerInfo != null)
                     {                                                                    
                         ViewState[REPORTPLAYERID] = playerInfo.PlayerId;
@@ -1011,6 +1030,11 @@ namespace ATI.Loyalty.WebApp
                     parameters[i] = new ReportParameter(REASON, Reason, true);
                     i += 1;
                 }
+                if (!string.IsNullOrEmpty(SSN) && rptParameterInfo["SSN"] != null)
+                {
+                    parameters[i] = new ReportParameter("SSN", SSN, true);
+                    i += 1;
+                }
                 try
                 {
                     foreach (ReportParameter parameter in parameters)
@@ -1037,7 +1061,7 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog("GetReport", "Report Generation", Ex.ToString());
                 }
             }
-        }  
+        }
     }
 
     /// <summary>

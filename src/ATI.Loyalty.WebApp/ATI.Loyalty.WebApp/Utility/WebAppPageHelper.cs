@@ -1,3 +1,4 @@
+using Api.ResponseModel;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
@@ -5,11 +6,14 @@ using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Bucket;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Reflection;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp.Utils
@@ -392,6 +396,33 @@ namespace ATI.Loyalty.WebApp.Utils
                 tripPeriodAttributes.RemoveAll(x => x.TripPeriodAttributeDisplayName.Equals(d));
             });
             return tripPeriodAttributes;
+        }
+        /// <summary>
+        /// Parses errors out of API call responses
+        /// </summary>
+        /// <param name="ExceptionMessage"></param>
+        /// <param name="errorModel"></param>
+        /// <returns></returns>
+        public static bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
+        {
+            bool parseSucess = false;
+            errorModel = null;
+           
+            if (!string.IsNullOrEmpty(ExceptionMessage))
+            {
+                string[] errors = ExceptionMessage.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
+                if (errors != null && errors.Length == 3)
+                {
+                    var apiResponseModelInstance = JsonConvert.DeserializeObject<ApiResponseModel<string>>(errors[2]);
+                    if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
+                    {
+                        errorModel = apiResponseModelInstance.Errors[0];
+                        parseSucess = true;
+                    }
+                }
+            }
+            
+            return parseSucess;
         }
 
     }

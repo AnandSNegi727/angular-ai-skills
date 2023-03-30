@@ -52,7 +52,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public void HighlightTab()
         {
-            int? tabId = Request.QueryString["tab"] != null ? Convert.ToInt16(Request.QueryString["tab"].ToString()) : 0;
+            int? tabId = Request.QueryString["tab"] != null ? Convert.ToInt16(Request.QueryString["tab"].ToString()) : 1;
             btnGroup.CssClass = "nav-link";
             btnContactPerson.CssClass = "nav-link";
             btnOptions.CssClass = "nav-link";
@@ -80,7 +80,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnGroup_Click(object sender, EventArgs e)
         {
             var selected = sender as LinkButton;
-
+            short grpId = 1; //To Change
             if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
@@ -126,6 +126,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (manageContacts != null)
                 {
                     Group_Action = selected.ID;
+                    manageContacts.BindExistingContactPersons(grpId);
                     ShowWarningModal();
                 }
                 else
@@ -205,5 +206,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
         }
 
+        protected void btnDialogCancel_Click(object sender, EventArgs e)
+        {
+            short grpId = 1;//todo set GroupId
+            if(btnContactPerson.CssClass == "nav-link active")
+            {
+                var manageContacts = this.Page as ManageContactPersons;
+                if (manageContacts != null)
+                {
+                    manageContacts.BindExistingContactPersons(grpId);
+                }
+            }
+        }
     }
 }

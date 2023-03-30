@@ -39,8 +39,8 @@ namespace BUSINESS.DAL
                         {
                             ID = reader.GetInt64(reader.GetOrdinal("ID")),
                             PropertyID = reader.GetInt64(reader.GetOrdinal("PropertyID")),
-                            FromNetworkAddress = DecryptIPAddress(DataParser.GetSafeString(reader, "FromNetworkAddress", string.Empty)),
-                            ToNetworkAddress = DecryptIPAddress(DataParser.GetSafeString(reader, "ToNetworkAddress", string.Empty)),
+                            FromNetworkAddress = DataParser.GetSafeString(reader, "FromNetworkAddress", string.Empty),
+                            ToNetworkAddress = DataParser.GetSafeString(reader, "ToNetworkAddress", string.Empty),
                             CreatedDate = DataParser.GetSafeString(reader, "CreatedDate", string.Empty),
                             FieldVisibility = visibility,
                         };
@@ -55,37 +55,6 @@ namespace BUSINESS.DAL
                 ErrorLoggerDAL.ErrorLog("PropertyNetworkSubnetConfig_GET", "PropertyNetworkRangeDAL", ex.Message);
             }
             return lstIPRange;
-        }
-
-        public string DecryptIPAddress(string IP)
-        {
-            try
-            {
-                string[] Octets = IP.Split('.');
-                string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                string DecryptedAddress = ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(Octets[0], decryptionKey) + "." + ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(Octets[1], decryptionKey) + "." + ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(Octets[2], decryptionKey) + ".XXX";
-                return DecryptedAddress;
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("DecryptIPAddress", "PropertyNetworkRangeDAL", ex.Message);
-                return IP;
-            }
-        }
-        public string DecryptOctets(string ipOctet)
-        {
-            try
-            {
-
-                string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                string DecryptedAddress = ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(ipOctet, decryptionKey);
-                return DecryptedAddress;
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("DecryptIPAddress", "PropertyNetworkRangeDAL", ex.Message);
-                return ipOctet;
-            }
         }
 
         public DataSet GetAllPropertyByName(string name = null, string propList = null)
