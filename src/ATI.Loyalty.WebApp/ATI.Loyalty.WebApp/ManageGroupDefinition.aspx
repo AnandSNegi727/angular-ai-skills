@@ -7,6 +7,13 @@
     <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
     <script type="text/javascript">
 
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
         function ShowPopUp() {
             $("#ViewReinstatingModal .modal-title").html("ERROR!");
             $("#ViewReinstatingModal").modal({ backdrop: 'static', keyboard: false });
@@ -83,6 +90,17 @@
             });
             $el.empty().append(newOptions);
         };
+        function AdjustMultiLineTextBoxMaxLength(text) {            
+            var maxlength = 500; 
+            var object = document.getElementById(text.id)  
+            if (object.value.length > maxlength) {
+                object.focus(); 
+                object.value = text.value.substring(0, maxlength); 
+                object.scrollTop = object.scrollHeight; 
+                return false;
+            }
+            return true;
+        }
 
     </script>
 </asp:Content>
@@ -177,7 +195,7 @@
                                                             </div>                                                            
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblZip" runat="server" Text='<%$Resources:ZIP%>'></asp:Label>
-                                                                <asp:TextBox ID="txtZip" CssClass="form-control form-control-sm" runat="server" MaxLength="8"></asp:TextBox>
+                                                                <asp:TextBox ID="txtZip" CssClass="form-control form-control-sm" runat="server" MaxLength="9" onkeypress="return isNumberKey(event)"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblWebsite" runat="server" Text='<%$Resources:WEBSITE %>'></asp:Label>
@@ -236,7 +254,8 @@
                                                         <div class="row">
                                                             <div class="col-12 col-md-12">
                                                                 <asp:Label ID="lblNote" Text="<%$ Resources:NOTE %>" runat="server"></asp:Label>
-                                                                <asp:TextBox ID="txtNote" Rows="2" TextMode="MultiLine" CssClass="form-control form-control-sm" MaxLength="256" runat="server"></asp:TextBox>
+                                                                <asp:TextBox ID="txtNote" Rows="3" TextMode="MultiLine" CssClass="form-control form-control-sm"  runat="server"
+                                                                    onKeyUp="javascript:AdjustMultiLineTextBoxMaxLength(this);" onChange="javascript:AdjustMultiLineTextBoxMaxLength(this);"></asp:TextBox>
                                                             </div>
                                                         </div>
                                                         <div class="row form-group">
@@ -296,36 +315,7 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <div id="divAlertPopup" class="modal fade">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header bg-warning">
-                    <h4 class="modal-title">Warning</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="form-group col-12 col-md-12 text-center">
-                            <asp:Label ID="lblInactivityDays" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
-                            <asp:Label ID="lblTripNotSelected" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Please select a trip definition to proceed." CssClass="displayNone"></asp:Label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <div class="row pt-2">
-                        <div class="col-12">
-                            <button id="btnClose" value="OK" class="btn btn-sm btn-info" data-dismiss="modal">OK</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    </div>   
 
     <script type="text/javascript">
 

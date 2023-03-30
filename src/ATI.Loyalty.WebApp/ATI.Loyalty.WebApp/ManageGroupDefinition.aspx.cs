@@ -88,7 +88,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                Response.Redirect("Error.aspx");
+                Response.Redirect("Login.aspx");
             }
         }
 
