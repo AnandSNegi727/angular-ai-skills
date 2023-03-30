@@ -2,6 +2,7 @@
 
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="uc1" %>
+<%@ Register Src="~/UserControls/uc_MasterOptions.ascx" TagName="uc_MasterOptions" TagPrefix="uc2" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="igE" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -135,6 +136,9 @@
                                                     <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />
                                                     <asp:Button ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:ViewGroups %>" ToolTip="<%$Resources:ViewGroups %>" />
                                                 </div>
+                                            </asp:Panel>
+                                            <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
+                                                <uc2:uc_MasterOptions runat="server" ID="uc_MasterOption" />
                                             </asp:Panel>
                                         </div>
                                     </div>
