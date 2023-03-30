@@ -7,7 +7,7 @@
     <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
     <script type="text/javascript">
 
-        function isNumberKey(evt) {
+        function IsNumberKey(evt) {
             var charCode = (evt.which) ? evt.which : evt.keyCode;
             if (charCode > 31 && (charCode < 48 || charCode > 57))
                 return false;
@@ -61,6 +61,46 @@
                 }
             }
         }
+        function SearchMechanism(sender) {
+            var selectionEl;
+            var tb;
+            if (sender == 'IncludedProperties') {
+                selectionEl = document.getElementById('<%= lstPropertiesIncluded.ClientID %>');
+                tb = document.getElementById('<%= txtIncludedProperties.ClientID %>');
+            }
+            else if (sender == 'ExcludedProperties') {
+                selectionEl = document.getElementById('<%= lstExcludedProperties.ClientID %>');
+                tb = document.getElementById('<%= txtExcludedProperties.ClientID %>');
+            }
+
+            var str = tb.value;
+            str = str.toLowerCase();
+            // cache the jQuery object of the <select> element
+            var $el = $(selectionEl);
+            if (!$el.data("options")) {
+                // cache all the options inside the <select> element for easy recover
+                $el.data("options", $el.find("option").clone());
+            }
+            var newOptions = $el.data("options").filter(function () {
+                var text = $(this).text();
+                $(this).attr('title', text);
+                text = text.toLowerCase();
+                var matchedData = text.indexOf(str) >= 0 ? text : null;
+                return matchedData;
+            });
+            $el.empty().append(newOptions);
+        };
+        function AdjustMultiLineTextBoxMaxLength(text) {            
+            var maxlength = 500; 
+            var object = document.getElementById(text.id)  
+            if (object.value.length > maxlength) {
+                object.focus(); 
+                object.value = text.value.substring(0, maxlength); 
+                object.scrollTop = object.scrollHeight; 
+                return false;
+            }
+            return true;
+        }
 
     </script>
 </asp:Content>
@@ -83,7 +123,6 @@
                         <asp:Panel ID="pnlManageGroups" runat="server">
                             <div class="card-body" id="expandCard">
                                 <div class="row form-group">
-                                   
                                     <div class="col-12 col-md-12">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
@@ -94,20 +133,149 @@
                                                 </div>
                                             </div>
                                             <div class="card-body">
-                                             
+                                                <asp:Panel ID="pnlGroup" runat="server">
+                                                    <div class="card-body" style="min-height: 450px;">
+                                                        <div class="row">
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblGroupName" runat="server" Text='<%$Resources:GROUPNAME%>'></asp:Label>
+                                                                <span class="error">*</span>
+                                                                <asp:TextBox ID="txtGroupName" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblGroupType" runat="server" Text='<%$Resources:GROUPTYPE %>'></asp:Label>
+                                                                 <span class="error">*</span>
+                                                                <asp:DropDownList ID="ddlGroupType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <span>Start Date</span>
+                                                                <span class="error">*</span>
+                                                                <div class="input-group date datePicker" id="startDate" data-target-input="nearest">
+                                                                    <asp:TextBox ID="txtGroupStartDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
+                                                                    <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
+                                                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <span>End Date</span>
+                                                                <span class="error">*</span>
+                                                                <div class="input-group date datePicker" id="endDate" data-target-input="nearest">
+                                                                    <asp:TextBox ID="txtGroupEndDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" onblur="javascript:SetEndTime(this.value)" />
+                                                                    <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
+                                                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblAddress1" runat="server" Text='<%$Resources:ADDRESS1 %>'></asp:Label>                                                                
+                                                                <asp:TextBox ID="txtAddress1" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblAddress2" runat="server" Text='<%$Resources:ADDRESS2%>'></asp:Label>
+                                                                <asp:TextBox ID="txtAddress2" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            </div>                                                            
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblCountry" runat="server" Text='<%$Resources:COUNTRY %>'></asp:Label>
+                                                                <asp:DropDownList ID="ddlcountry" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable m-2" OnSelectedIndexChanged="ddlCountry_SelectedIndexChanged">
+                                                                </asp:DropDownList>
+                                                            </div>                                                            
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblState" runat="server" Text='<%$Resources:STATE %>'></asp:Label>
+                                                                <asp:DropDownList ID="ddlState" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable m-2" OnSelectedIndexChanged="ddlState_SelectedIndexChanged">
+                                                                </asp:DropDownList>
+                                                            </div>                                                            
+                                                        </div>
+                                                        <div class="row">                                                            
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblCity" runat="server" Text='<%$Resources:CITY %>'></asp:Label>
+                                                                <asp:DropDownList ID="ddlCity" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable m-2" >
+                                                                </asp:DropDownList>
+                                                            </div>                                                            
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblZip" runat="server" Text='<%$Resources:ZIP%>'></asp:Label>
+                                                                <asp:TextBox ID="txtZip" CssClass="form-control form-control-sm" runat="server" MaxLength="9" onkeypress="return IsNumberKey(event)"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblWebsite" runat="server" Text='<%$Resources:WEBSITE %>'></asp:Label>
+                                                                <asp:TextBox ID="txtWebsite" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-2 col-md-2">
+                                                                <asp:Label ID="lblRewardCode" runat="server" Text='<%$Resources:REWARDCODE %>'></asp:Label>
+                                                                <asp:TextBox ID="txtRewardCode" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-1 col-md-1 form-check mt-4  ">
+                                                                <asp:CheckBox ID="chkActive" Checked="true" runat="server" Text="Active" />
+                                                            </div>
+                                                        </div>
+                                                         <div class="row">
+                                                            <div class="col-4 col-md-4">
+                                                                <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:EXCLUDEDPROPERTY%>'></asp:Label>  
+                                                               
+                                                                <asp:TextBox ID="txtExcludedProperties" onsearch="SearchMechanism('ExcludedProperties')" onkeyup="SearchMechanism('ExcludedProperties')" TextMode="Search" CssClass="form-control form-control-sm"
+                                                                    MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
+                                                                <asp:ListBox ID="lstExcludedProperties" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
+                                                            </div>
+                                                            <div class="col-1 col-md-1 pt-4">
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnAddOneProperty" CommandArgument="TripProperty" OnCommand="btnAddOneProperty_Command" runat="server" CssClass="btn btn-sm">
+                                                            <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnAddAllProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnAddAllProperty_Command" CssClass="btn btn-sm">
+                                                            <i class="fa fa-2x fa-angle-double-right text-info"></i>        
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnRemoveAllProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnRemoveAllProperty_Command" CssClass="btn btn-sm">
+                                                            <i class="fa fa-2x fa-angle-double-left text-info"></i>
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnRemoveOneProperty" runat="server" CommandArgument="TripProperty" OnCommand="btnRemoveOneProperty_Command" CssClass="btn btn-sm">
+                                                             <i class="fa fa-2x fa-angle-left text-info"></i>
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-4 col-md-4">                                                               
+                                                                <asp:Label ID="lblIncludedProperty" runat="server" Text='<%$Resources:INCLUDEDPROPERTY%>'></asp:Label>
+                                                                 <span class="error">*</span>
+                                                                <asp:TextBox ID="txtIncludedProperties" onsearch="SearchMechanism('IncludedProperties')" onkeyup="SearchMechanism('IncludedProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
+                                                                    runat="server" placeholder="Search"></asp:TextBox>
+                                                                <asp:ListBox ID="lstPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
+                                                            </div>
+                                                              <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblHost" runat="server" Text='<%$Resources:HOST %>'></asp:Label>
+                                                                <asp:ListBox runat="server" ID="lstBoxHost" CssClass="form-control form-control-sm searchable" multiple="true" SelectionMode="Multiple"></asp:ListBox>
+                                                            </div>
+                                                        </div>
+                                                        <br />
+                                                        <div class="row">
+                                                            <div class="col-12 col-md-12">
+                                                                <asp:Label ID="lblNote" Text="<%$ Resources:NOTE %>" runat="server"></asp:Label>
+                                                                <asp:TextBox ID="txtNote" Rows="3" TextMode="MultiLine" CssClass="form-control form-control-sm"  runat="server"
+                                                                    onKeyUp="javascript:AdjustMultiLineTextBoxMaxLength(this);" onChange="javascript:AdjustMultiLineTextBoxMaxLength(this);"></asp:TextBox>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row form-group">
+                                                            <div class="col-12 col-md-12 mt-3 text-center">
+                                                                <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </asp:Panel>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" />
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info"/>
+                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </asp:Panel>
-
                         <asp:HiddenField ID="hidID" runat="server" />
-
                         <asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
                                 <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
@@ -115,9 +283,7 @@
                                 </div>
                             </ProgressTemplate>
                         </asp:UpdateProgress>
-
                     </ContentTemplate>
-
                 </asp:UpdatePanel>
             </div>
         </div>
@@ -141,7 +307,7 @@
                             </div>
                             <div class="row pt-6">
                                 <div class="col" style="margin-top: 40px; margin-left: 130px;">
-                                    <asp:Button ID="btnCancelMessage" Font-Size="Small" Width="100px" Height="40px" CssClass="btn btn-danger" runat="server" Text="Ok"/>
+                                    <asp:Button ID="btnCancelMessage" Font-Size="Small" Width="100px" Height="40px" CssClass="btn btn-danger" runat="server" Text="Ok" />
                                 </div>
                             </div>
                         </div>
@@ -149,42 +315,13 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <div id="divAlertPopup" class="modal fade">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header bg-warning">
-                    <h4 class="modal-title">Warning</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="form-group col-12 col-md-12 text-center">
-                            <asp:Label ID="lblInactivityDays" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
-                            <asp:Label ID="lblTripNotSelected" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Please select a trip definition to proceed." CssClass="displayNone"></asp:Label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <div class="row pt-2">
-                        <div class="col-12">
-                            <button id="btnClose" value="OK" class="btn btn-sm btn-info" data-dismiss="modal">OK</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    </div>   
 
     <script type="text/javascript">
 
         function ShowWarningModal() {
             setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
         };
-       
+
     </script>
 </asp:Content>

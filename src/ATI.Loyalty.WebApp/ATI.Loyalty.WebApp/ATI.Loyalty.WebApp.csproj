@@ -76,16 +76,16 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-48-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-127-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-132-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-52-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-65-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-12-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-86-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-96-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-14-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -534,13 +534,16 @@
     <Content Include="App_LocalResources\BrowseFile.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardContactInformation.aspx.resx" />
     <Content Include="App_LocalResources\EnrollNewPlayer.aspx.resx" />
-    <Content Include="App_LocalResources\DashBoardTrips.aspx.resx" />
+    <Content Include="App_LocalResources\DashBoardTrips.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\SelectPrintCardNumber_Popup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
@@ -587,6 +590,7 @@
     <Content Include="DashboardProfitability.aspx" />
     <Content Include="ExcessiveCoinInRating.aspx" />
     <Content Include="FoFlagPopUp.aspx" />
+    <Content Include="GroupManagement.aspx" />
     <Content Include="Images\bucket\ExclusiveBucket.jpg" />
     <Content Include="Images\bucket\FreeplayBucket.jpg" />
     <Content Include="Images\bucket\frozen.png" />
@@ -960,6 +964,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx"/>
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3227,6 +3232,7 @@
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
+    <Content Include="UserControls\uc_GroupSearchView.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
     <Content Include="UserControls\uc_PlayerChart.ascx" />
@@ -4083,6 +4089,13 @@
     </Compile>
     <Compile Include="FoFlagPopUp.aspx.designer.cs">
       <DependentUpon>FoFlagPopUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupManagement.aspx.cs">
+      <DependentUpon>GroupManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupManagement.aspx.designer.cs">
+      <DependentUpon>GroupManagement.aspx</DependentUpon>
     </Compile>
     <Compile Include="LinkEncoreAccount_Popup.aspx.cs">
       <DependentUpon>LinkEncoreAccount_Popup.aspx</DependentUpon>
@@ -5724,6 +5737,13 @@
     </Compile>
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.designer.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_GroupSearchView.ascx.cs">
+      <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_GroupSearchView.ascx.designer.cs">
+      <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_MainHeaderControl.ascx.cs">
       <DependentUpon>uc_MainHeaderControl.ascx</DependentUpon>
@@ -8318,12 +8338,16 @@
     <Content Include="App_LocalResources\EditGroupPermissions.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\DashBoardPBTAward.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\OutletPosMapping.aspx.resx" />
-    <Content Include="App_LocalResources\ConfigBaseReinvestment.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigBaseReinvestment.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageOutlet.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardBucketAwards.aspx.resx">
       <SubType>Designer</SubType>
@@ -8426,7 +8450,9 @@
     <Content Include="App_LocalResources\RemoveConfiguredExclusion.aspx.resx" />
     <Content Include="App_LocalResources\AwardEventPrizeRedemptionHistory.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardDiscretionaryComps.aspx.resx" />
-    <Content Include="App_LocalResources\DashBoardRunningBalance.aspx.resx" />
+    <Content Include="App_LocalResources\DashBoardRunningBalance.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageCompItem.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -8481,7 +8507,13 @@
     <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx" />
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucIdentification.ascx.resx" />
     <Content Include="App_LocalResources\ManageDoormanCalendar.aspx.resx" />
+    <Content Include="App_LocalResources\ManageGroupDefinition.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageContactPersons.aspx.resx" />
+    <Content Include="App_LocalResources\GroupManagement.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>

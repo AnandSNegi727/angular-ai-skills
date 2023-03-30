@@ -1,0 +1,378 @@
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Filter.Group;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.WebApp.Common;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.Linq;
+using System.Web.UI.WebControls;
+using Groups = ATI.Loyalty.WebApp.Entity;
+namespace ATI.Loyalty.WebApp.UserControls
+{
+    public partial class uc_GroupSearchView : BaseUserControl
+    {
+        enum RowIndex
+        {
+            No = 0,
+            GroupMasterID = 1,
+            GroupName = 2,
+            GroupTypeName = 3,
+            ContactName = 4,
+            StartDate = 5,
+            EndDate = 6,
+            Status = 7,
+            Delete = 8
+        };
+
+        private List<Groups.GroupModel> Groups
+        {
+            get => (ViewState["Groups"] != null) ? (List<Groups.GroupModel>)ViewState["Groups"] : new List<Groups.GroupModel>();
+            set => ViewState["Groups"] = value;
+        }
+        private const int PageVisible = 5;
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!this.IsPostBack)
+            {
+                this.SetActiveUIStatus();
+                this.SetUIGroupTypes();
+                btnSearchResult_Click(sender, e);
+            }
+            else
+            {
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+            }
+        }
+
+        protected void btnSearchResult_Click(object sender, EventArgs e)
+        {
+            lblErrorMessage.Text = string.Empty;
+            grid_GroupList.ClearDataSource();
+            grid_GroupList.ResetPageIndex();
+            var startDate = this.GetUIDate(txtStartDate);
+            var endDate = this.GetUIDate(txtEndDate);
+            if (startDate > endDate)
+            {
+                lblErrorMessage.Text = Localize("EndDateValidation"); ;
+            }
+            else
+            {
+                Groups = new List<Groups.GroupModel>();
+                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1);
+            }
+        }
+
+        protected void grid_GroupList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var gridView = (GridView)sender;
+                var row = gridView.SelectedRow;
+                var rowIndex = gridView.SelectedIndex;
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occurred while selecting row in Groups' grid : {ex}");
+            }
+        }
+
+        protected void grid_GroupList_OnPageIndexChanging(object sender, EventArgs e)
+        {
+            try
+            {
+                var gridView = (GridView)sender;
+                gridView.SelectedIndex = -1;
+                int topRecords = this.GetTopRecordCount(gridView.PageSize, gridView.PageIndex, gridView.PagerSettings.PageButtonCount);
+                int skip = Groups.Count;
+                if (skip >= topRecords)
+                {
+                    BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                }
+                else
+                {
+                    this.BindGroups(topRecords, skip);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+        private void BindGroups(int topRecords, int skip = 0)
+        {
+            var groups = this.GetUIGroups(top: topRecords, skip: skip);
+            List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
+            availableGroups.AddRange(Groups);
+            availableGroups.AddRange(groups);
+            Groups = availableGroups;
+            BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+        }
+
+        private void BindCustomGrid(DataTable data)
+        {
+            grid_GroupList.DataSource = data;
+            grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
+            grid_GroupList.DataBind();
+        }
+
+        protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
+        {
+
+        }
+
+
+        protected void chkActive_CheckedChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                // TO DO
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+        protected void grid_GroupList_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            switch (e.Row.RowType)
+            {
+                case DataControlRowType.Header:
+                    {
+                        e.Row.Cells[(int)RowIndex.No].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupName].Visible = true;
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].Visible = true;
+                        e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
+                        e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
+                        e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+
+                        e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
+                        e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.GroupName].Text = Localize("GroupName");
+
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].Text = Localize("GroupType");
+
+                        e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(20);
+                        e.Row.Cells[(int)RowIndex.ContactName].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.ContactName].Text = Localize("ContactName");
+
+                        e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.StartDate].Text = Localize("StartDate");
+
+                        e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.EndDate].Text = Localize("EndDate");
+
+                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Status].Text = Localize("Status");
+                    }
+                    break;
+                case DataControlRowType.Footer:
+                    {
+                        e.Row.Cells[(int)RowIndex.No].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupName].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].Visible = false;
+                        e.Row.Cells[(int)RowIndex.ContactName].Visible = false;
+                        e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
+                        e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+                    }
+                    break;
+                case DataControlRowType.DataRow:
+                    {
+                        e.Row.Cells[(int)RowIndex.No].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
+                        e.Row.Cells[(int)RowIndex.GroupName].Visible = true;
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].Visible = true;
+                        e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
+                        e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
+                        e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+
+                        e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(20);
+                        e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
+                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+
+                        e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.ContactName].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
+
+                        e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
+                        e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
+                        e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
+                        e.Row.Cells[(int)RowIndex.Status].Text = e.Row.Cells[(int)RowIndex.Status].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
+                        if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 115)
+                        {
+                            e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 113)}..";
+                        }
+
+                        if (e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Length > 115)
+                        {
+                            e.Row.Cells[(int)RowIndex.GroupTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Substring(0, 113)}..";
+                        }
+
+                        if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 115)
+                        {
+                            e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 113)}..";
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+
+
+
+        private string GetUIGroupName()
+        {
+            return (txtGroupName.Text?.Trim().Equals(string.Empty) == true ? null : txtGroupName.Text?.Trim());
+        }
+
+        private string GetUIContactName()
+        {
+            return (txtContactName.Text?.Trim().Equals(string.Empty) == true ? null : txtContactName.Text?.Trim());
+        }
+
+        private void SetUIGroupTypes()
+        {
+            lstGroupTypeSearch.Items.Clear();
+            try
+            {
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
+                foreach (var groupTypeItem in groupTypes)
+                {
+                    ListItem lsItem = new ListItem
+                    {
+                        Text = groupTypeItem.GroupTypeName,
+                        Value = groupTypeItem.GroupTypeId.ToString(),
+                        Selected = true
+                    };
+                    lstGroupTypeSearch.Items.Add(lsItem);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occured while fetching Group Types : {ex}");
+            }
+        }
+
+        private List<short> GetUIGroupTypes()
+        {
+            List<short> groupTypeIds = new List<short>();
+            var groupTypeSelectionCount = lstGroupTypeSearch.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+            if (groupTypeSelectionCount > 0)
+            {
+                foreach (ListItem item in lstGroupTypeSearch.Items)
+                {
+                    if (item.Selected)
+                    {
+                        groupTypeIds.Add(Convert.ToInt16(item.Value));
+                    }
+                }
+            }
+            else
+            {
+                foreach (ListItem item in lstGroupTypeSearch.Items)
+                {
+                    groupTypeIds.Add(Convert.ToInt16(item.Value));
+                }
+            }
+            return groupTypeIds;
+        }
+
+
+        private List<Groups.GroupModel> GetUIGroups(int top = 10000, int skip = 0)
+        {
+            List<Groups.GroupModel> groups = new List<Groups.GroupModel>();
+            GroupFilter groupFilter = new GroupFilter()
+            {
+                Active = this.GetUIStatuses(),
+                ContactName = this.GetUIContactName(),
+                EndDate = txtEndDate.Text,
+                GroupName = this.GetUIGroupName(),
+                IncludeExpiredGroups = this.GetIncludeExpiredGroups(),
+                StartDate = txtStartDate.Text,
+                Skip = skip,
+                Top = top,
+                GroupTypeIDs = this.GetUIGroupTypes()
+            };
+            var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
+            groups = groupsData.Select(x => new Groups.GroupModel
+            {
+                GroupMasterID = x.GroupMasterID,
+                Status = x.Active.GetValueOrDefault().ToString(),
+                ContactName = x.ContactName,
+                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
+                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
+                GroupName = x.GroupName,
+                GroupTypeName = x.GroupTypeName
+            }).ToList();
+            return groups;
+        }
+
+        private bool GetIncludeExpiredGroups()
+        {
+            return this.IsPostBack;
+        }
+
+        private bool? GetUIStatuses()
+        {
+            bool? status = null;
+            switch (ddlStatuses.SelectedValue)
+            {
+                case "-1":
+                    {
+                        status = null;
+                    }
+                    break;
+                case "1":
+                    {
+                        status = true;
+                    }
+                    break;
+                case "0":
+                    {
+                        status = false;
+                    }
+                    break;
+            }
+            return status;
+        }
+
+        private void SetActiveUIStatus()
+        {
+            ddlStatuses.SelectedValue = "1";
+        }
+
+        private DateTime? GetUIDate(TextBox txtDate)
+        {
+            return (string.IsNullOrWhiteSpace(txtDate.Text)
+                || !DateTime.TryParseExact(txtDate.Text, ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime resolvedDate)) ?
+                default(Nullable<DateTime>)
+                : resolvedDate;
+        }
+    }
+}
