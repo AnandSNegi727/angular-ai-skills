@@ -295,7 +295,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
                             ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90069))
+                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90071 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90072 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90073))
                             {
                                 errorModel = errorModelInstance;
                                 ParseSucess = true;
