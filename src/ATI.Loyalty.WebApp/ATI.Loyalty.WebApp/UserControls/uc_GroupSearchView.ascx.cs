@@ -223,19 +223,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
                         e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
                         e.Row.Cells[(int)RowIndex.Status].Text = e.Row.Cells[(int)RowIndex.Status].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
-                        if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 20)}..";
                         }
 
-                        if (e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.GroupTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.GroupTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Substring(0, 20)}..";
                         }
 
-                        if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20)}..";
                         }
                     }
                     break;
@@ -268,7 +268,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         Text = groupTypeItem.GroupTypeName,
                         Value = groupTypeItem.GroupTypeId.ToString(),
-                        Selected = true
+                        Selected = true                        
                     };
                     lstGroupTypeSearch.Items.Add(lsItem);
                 }
