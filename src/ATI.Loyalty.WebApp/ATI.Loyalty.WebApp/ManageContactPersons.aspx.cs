@@ -124,6 +124,10 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)GroupContactsRowIndex.ContactTypeID].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Top].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Skip].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactName].ToolTip = e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text = e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text.Length > 20 ? e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text.Substring(0,20) + "..." : e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].ToolTip = e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text = e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text.Length > 20 ? e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
@@ -364,6 +368,10 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Top].Visible = false;
                 e.Row.Cells[(int)RowIndex.Skip].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
+                e.Row.Cells[(int)RowIndex.ContactName].Text = e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.ContactName].Text;
+                e.Row.Cells[(int)RowIndex.ContactEmail].ToolTip = e.Row.Cells[(int)RowIndex.ContactEmail].Text;
+                e.Row.Cells[(int)RowIndex.ContactEmail].Text = e.Row.Cells[(int)RowIndex.ContactEmail].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.ContactEmail].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.ContactEmail].Text;
                 CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                 chkActive.Checked = ContactIdsToAdd != null && ContactIdsToAdd.Contains(Convert.ToInt16(e.Row.Cells[(int)RowIndex.ContactID].Text));
 

@@ -8516,7 +8516,9 @@
     <Content Include="App_LocalResources\ManageGroupDefinition.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\ManageContactPersons.aspx.resx" />
+    <Content Include="App_LocalResources\ManageContactPersons.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\GroupManagement.aspx.resx">
       <SubType>Designer</SubType>
     </Content>

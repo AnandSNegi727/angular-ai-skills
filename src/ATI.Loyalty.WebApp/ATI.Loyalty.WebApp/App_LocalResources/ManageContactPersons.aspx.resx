@@ -157,7 +157,7 @@
     <value>Individual/Organization</value>
   </data>
   <data name="MAX_CONTACTS_ERROR" xml:space="preserve">
-    <value>Maximum of only 4 contact persons can be added to a group.</value>
+    <value>Maximum 4 contact persons can be added to a group.</value>
   </data>
   <data name="NAME" xml:space="preserve">
     <value>Name</value>
