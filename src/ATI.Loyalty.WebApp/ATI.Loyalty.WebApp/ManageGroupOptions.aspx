@@ -1,6 +1,11 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
 <%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
+<asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
+    <script type="text/javascript">
+    </script>
+    <link href="CSS/manage-group.css" rel="stylesheet" />
+</asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
     <link href="CSS/font-awesome.min.css" rel="stylesheet" />
@@ -12,31 +17,7 @@
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
-    <style type="text/css">
-        textarea {
-            resize: none !important;
-        }
-
-        .day {
-            background-image: none !important;
-        }
-
-        .dateStyle {
-            margin-left: -1% !important;
-        }
-
-        .bootstrap-iso .text-left {
-            text-align: left !important;
-        }
-
-        .multiselect-selected-text {
-            font-size: .875rem !important;
-        }
-
-        .text-left {
-            text-align: left !important;
-        }
-    </style>
+    
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
