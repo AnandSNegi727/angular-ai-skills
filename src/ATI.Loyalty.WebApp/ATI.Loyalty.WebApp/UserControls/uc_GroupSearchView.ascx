@@ -1,16 +1,16 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_GroupSearchView.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView" %>
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
-<link href="../CSS/bootstrap-datepicker.css" rel="stylesheet" />
-<link href="../CSS/bootstrap-multiselect.css" rel="stylesheet" />
-<link href="../CSS/font-awesome.min.css" rel="stylesheet" />
-<link href="../Themes/google-font.css" rel="stylesheet" />
-<link href="../Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
-<link href="../Themes/dist/css/adminlte.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
-<link href="../Themes/custom.css" rel="stylesheet" />
+<link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
+<link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
+<link href="CSS/font-awesome.min.css" rel="stylesheet" />
+<link href="Themes/google-font.css" rel="stylesheet" />
+<link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+<link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
+<link href="Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
+<link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
+<link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
+<link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+<link href="Themes/custom.css" rel="stylesheet" />
 
 <%--Style sheets--%>
 <style type="text/css">
@@ -162,13 +162,13 @@
 </div>
 
 <!-- jQuery -->
-<script type="text/javascript" src="../Themes/plugins/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
 <!-- jQuery UI 1.11.4 -->
-<script type="text/javascript" src="../Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
-<script src="../JS/bootstrap-datepicker.js" type="text/javascript"></script>
-<script src="../JS/Bootstrap/Popper.js" type="text/javascript"></script>
-<script src="../JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-<script src="../JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+<script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+<script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
+<script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+<script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
 
 
 <script language="javascript" type="text/javascript">
