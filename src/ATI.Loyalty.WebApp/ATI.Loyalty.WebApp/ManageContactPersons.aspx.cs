@@ -1,4 +1,5 @@
 ﻿using Api.ResponseModel;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
@@ -485,7 +486,12 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = Localize("EMAIL_NOT_VALID");
                 return false;
             }
-
+            if (!string.IsNullOrEmpty(txtContactName.Text)
+                && txtContactName.Text.ContainsSpecificSpecialCharacters())
+            {
+                lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
+                return false;
+            }
             if (string.IsNullOrEmpty(txtPhone.Text) && !string.IsNullOrEmpty(txExt.Text))
             {
                 lblErrorMessage.Text = Localize("EXT_WITHOUT_PHONE_ERROR");
