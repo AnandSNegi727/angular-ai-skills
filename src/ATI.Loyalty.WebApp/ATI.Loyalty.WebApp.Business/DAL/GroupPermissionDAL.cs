@@ -1742,6 +1742,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWTRIPSUMMARY = false;
             objGroupPermissionInfo.REDEEMPLAYERPRIVATEOFFER = false;
             objGroupPermissionInfo.RESERVEPLAYERPRIVATEOFFER = false;
+            
+            objGroupPermissionInfo.GROUPMANAGEMENT = false;
         }
         #endregion
 

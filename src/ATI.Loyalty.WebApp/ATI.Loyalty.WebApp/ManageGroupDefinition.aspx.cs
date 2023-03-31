@@ -88,7 +88,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                Response.Redirect("Error.aspx");
+                Response.Redirect("Login.aspx");
             }
         }
 
@@ -372,11 +372,11 @@ namespace ATI.Loyalty.WebApp
             long propID = Convert.ToInt64(Session["DefaultProp"]);
             var currentPropertyDateTime= TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
 
-            if (currentPropertyDateTime > startDate)
+            if (currentPropertyDateTime.Date > startDate.Date)
                 return PASTSTARTDATE;
-            if (currentPropertyDateTime > endDate)
+            if (currentPropertyDateTime.Date > endDate.Date)
                 return PASTENDDATE;
-            if (startDate > endDate)
+            if (startDate.Date > endDate.Date)
                 return DATEVALIDATIONERROR;
 
             return String.Empty;
