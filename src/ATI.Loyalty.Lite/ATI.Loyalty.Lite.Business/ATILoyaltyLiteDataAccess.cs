@@ -42,6 +42,7 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -1252,7 +1253,8 @@ namespace ATI.Loyalty.Lite.Business
 
                                 // Step 2: Get final Default property on the basis of Network Subnet Configuration. Also get if RestrictTransaction need to be used for the finalised default property.
                                 propertyIdDet defaultOfUserGroup = propList.FirstOrDefault<propertyIdDet>(x => x.DefaultFlag);
-                                NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(GlobalConstants.PennDB);
+                                IConfigurationBLL configuration = new ConfigurationBLL();
+                                NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(configuration);
                                 long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(defaultOfUserGroup.PropertyID, out isRestrictTransaction, clientIpAddress);
                                 propList.ForEach(x => x.DefaultFlag = false);
                                 propList.FirstOrDefault(x => x.PropertyID == finalPropertyId).DefaultFlag = true;

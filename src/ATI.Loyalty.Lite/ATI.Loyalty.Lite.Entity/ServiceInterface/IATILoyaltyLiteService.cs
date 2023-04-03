@@ -3052,7 +3052,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         DateTime GetPropertyGamingDate(long propertyId, DateTimeOffset dto);
 
         [OperationContract]
-        DataTable GetAllNonUniversePropertiesGamingDate();
+        DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false);
 
         [OperationContract]
         DateTime ConvertedPropertyDateTimeByPropertyId(DateTime dateTime, long propertyId);

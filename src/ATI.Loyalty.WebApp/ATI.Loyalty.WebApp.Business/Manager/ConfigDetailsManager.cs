@@ -201,13 +201,13 @@ namespace ATI.Loyalty.WebApp.Business
         /// <returns></returns>
         public bool GetConfigPropDetailByConfigAndPropID(string configCode, long propertyID)
         {
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
+            IConfigurationBLL configBll = new ConfigurationBLL();
             return configBll.GetConfigPropDetailByConfigAndPropID(configCode, propertyID);
         }
 
         public List<UC_X_ConfigPropDetail> GetPropertyConfig(string configCode, long? propertyID)
         {
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
+            IConfigurationBLL configBll = new ConfigurationBLL();
             return configBll.GetPropertyConfigByCode(configCode, propertyID);
         }
         #endregion
