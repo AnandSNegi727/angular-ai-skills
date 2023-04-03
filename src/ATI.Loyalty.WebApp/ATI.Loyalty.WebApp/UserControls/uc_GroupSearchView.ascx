@@ -140,7 +140,7 @@
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             DownloadVisible="true"
-                                            DownloadFileName="Groups"
+                                            DownloadFileName="Groups.xls"
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
