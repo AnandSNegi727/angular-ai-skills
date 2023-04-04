@@ -83,8 +83,9 @@
     <!-- jQuery UI 1.11.4 -->
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+    <%--<script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>--%>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+    <%--<script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>--%>
     <script language="javascript" type="text/javascript">
         $(document).ready(function () {
         });
