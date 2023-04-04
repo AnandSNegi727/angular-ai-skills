@@ -137,13 +137,9 @@
                                                     <asp:Button ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:ViewGroups %>" ToolTip="<%$Resources:ViewGroups %>" />
                                                 </div>
                                             </asp:Panel>
-                                            <asp:UpdatePanel ID="updMasterOptions" runat="server" UpdateMode="Always">
-                                                <ContentTemplate>
                                                     <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
                                                 <uc2:uc_MasterOptions runat="server" ID="uc_MasterOption" />
                                             </asp:Panel>
-                                                </ContentTemplate>
-                                            </asp:UpdatePanel>
                                             
                                         </div>
                                     </div>

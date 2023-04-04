@@ -73,12 +73,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (!IsPostBack)
             {
-                radioButton_CheckedChanged(rbBenefits, null);
-                FetchListItemsToBind(Benefits);
-                ddlStatus.SelectedValue = "All";
-                ddlStatus_SelectedIndexChanged(null, null);
-
+                InitialSetup();
             }
+        }
+
+        public void InitialSetup()
+        {
+            radioButton_CheckedChanged(rbBenefits, null);
+            FetchListItemsToBind(Benefits);
         }
 
         private void BindDropDownOptions()
@@ -151,7 +153,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void radioButton_CheckedChanged(object sender, EventArgs e)
         {
-            ResetControls();
+            ddlStatus.SelectedValue = "All";
+            ddlStatus_SelectedIndexChanged(null, null);
             rbBenefits.Checked = false;
             rbOptions.Checked = false;
             rbGroupType.Checked = false;

@@ -81,6 +81,7 @@ namespace ATI.Loyalty.WebApp
                 case "BtnMasterOptions":
                     btnMasterOptions.AddCssClass("active");
                     pnlMasterOptions.Visible = true;
+                    uc_MasterOption.InitialSetup();
                     break;
             }
         }
