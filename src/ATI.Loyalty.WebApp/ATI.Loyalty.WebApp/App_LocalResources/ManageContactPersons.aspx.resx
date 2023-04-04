@@ -132,6 +132,9 @@
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="CONTACT_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Contact Name cannot contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
+  </data>
   <data name="EMAIL" xml:space="preserve">
     <value>Email</value>
   </data>
@@ -157,7 +160,7 @@
     <value>Individual/Organization</value>
   </data>
   <data name="MAX_CONTACTS_ERROR" xml:space="preserve">
-    <value>Maximum of only 4 contact persons can be added to a group.</value>
+    <value>Maximum 4 contact persons can be added to a group.</value>
   </data>
   <data name="NAME" xml:space="preserve">
     <value>Name</value>

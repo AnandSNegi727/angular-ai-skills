@@ -1,4 +1,5 @@
 ﻿using Api.ResponseModel;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
@@ -124,6 +125,10 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)GroupContactsRowIndex.ContactTypeID].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Top].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Skip].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactName].ToolTip = e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text = e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text.Length > 20 ? e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text.Substring(0,20) + "..." : e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].ToolTip = e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text;
+                e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text = e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text.Length > 20 ? e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
@@ -364,6 +369,10 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Top].Visible = false;
                 e.Row.Cells[(int)RowIndex.Skip].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
+                e.Row.Cells[(int)RowIndex.ContactName].Text = e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.ContactName].Text;
+                e.Row.Cells[(int)RowIndex.ContactEmail].ToolTip = e.Row.Cells[(int)RowIndex.ContactEmail].Text;
+                e.Row.Cells[(int)RowIndex.ContactEmail].Text = e.Row.Cells[(int)RowIndex.ContactEmail].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.ContactEmail].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.ContactEmail].Text;
                 CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                 chkActive.Checked = ContactIdsToAdd != null && ContactIdsToAdd.Contains(Convert.ToInt16(e.Row.Cells[(int)RowIndex.ContactID].Text));
 
@@ -477,7 +486,12 @@ namespace ATI.Loyalty.WebApp
                 lblErrorMessage.Text = Localize("EMAIL_NOT_VALID");
                 return false;
             }
-
+            if (!string.IsNullOrEmpty(txtContactName.Text)
+                && txtContactName.Text.ContainsSpecificSpecialCharacters())
+            {
+                lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
+                return false;
+            }
             if (string.IsNullOrEmpty(txtPhone.Text) && !string.IsNullOrEmpty(txExt.Text))
             {
                 lblErrorMessage.Text = Localize("EXT_WITHOUT_PHONE_ERROR");

@@ -261,8 +261,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             lstGroupTypeSearch.Items.Clear();
             try
             {
-                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
-                foreach (var groupTypeItem in groupTypes)
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true});                
+				foreach (var groupTypeItem in groupTypes)
                 {
                     ListItem lsItem = new ListItem
                     {
