@@ -135,7 +135,7 @@
                                         <asp:Button ID="btnSearchResult" Text="<%$Resources:Search %>" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                     </div>
                                 </div>
-                                <div class="row p-1 m-3">
+                                <div class="row p-1">
                                     <div class="col GoLeft">
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
