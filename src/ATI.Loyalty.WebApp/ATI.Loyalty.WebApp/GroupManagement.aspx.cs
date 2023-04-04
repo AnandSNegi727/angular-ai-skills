@@ -49,20 +49,41 @@ namespace ATI.Loyalty.WebApp
 
         protected void groupsTab_OnClick(object sender, EventArgs e)
         {
-            uc_GroupSearchView.Visible = true;
+            LinkActivationsAndPanelManagement("BtnGroups");
         }
 
         protected void masterOptionTab_OnClick(object sender, EventArgs e)
         {
-            uc_GroupSearchView.Visible = false;
+            LinkActivationsAndPanelManagement("BtnMasterOptions");
         }
 
 
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
-
+            Response.Redirect("ManageGroupDefinition.aspx");
         }
 
+        private void LinkActivationsAndPanelManagement(string selectedButton)
+        {
+            btnGroups.CssClass = "nav-link";
+            btnMasterOptions.CssClass = "nav-link";
+            btnAddGroup.Visible = false;
+            pnlGroupSearch.Visible = false;
+            pnlMasterOptions.Visible = false;
+            switch (selectedButton)
+            {
+                case "BtnGroups":
+                    btnGroups.AddCssClass("active");
+                    btnAddGroup.Visible = true;
+                    pnlGroupSearch.Visible = true;
+                    break;
+
+                case "BtnMasterOptions":
+                    btnMasterOptions.AddCssClass("active");
+                    pnlMasterOptions.Visible = true;
+                    break;
+            }
+        }
         /// <summary>
         /// Cancel the Group Management.
         /// </summary>
