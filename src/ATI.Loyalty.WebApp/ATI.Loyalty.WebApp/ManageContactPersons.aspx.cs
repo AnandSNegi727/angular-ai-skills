@@ -233,6 +233,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 lblErrorMainMessage.Text = Localize("ERROR_LOADING_GROUP_CONTACTS");
+                lblErrorMainMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 BindGroupContactsGrid(ToDataTable(new List<Contacts>()));
             }
@@ -264,6 +265,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 lblErrorMessage.Text = Localize("ERROR_LOADING_MASTER_CONTACTS");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 BindSearchContactsGrid(ToDataTable(new List<Contacts>()));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
@@ -396,8 +398,8 @@ namespace ATI.Loyalty.WebApp
             {
                 hdnRowIndex.Value = row.RowIndex.ToString();
             }     
-            txtContactName.Text = row.Cells[(int)RowIndex.ContactName].Text;
-            txtEmail.Text = row.Cells[(int)RowIndex.ContactEmail].Text;
+            txtContactName.Text = row.Cells[(int)RowIndex.ContactName].ToolTip;
+            txtEmail.Text = row.Cells[(int)RowIndex.ContactEmail].ToolTip;
             txtPhone.Text = row.Cells[(int)RowIndex.ContactPhone].Text;
             txExt.Text = row.Cells[(int)RowIndex.ContactExtension].Text == "&nbsp;" ?String.Empty : row.Cells[(int)RowIndex.ContactExtension].Text;
             ddlContactType.SelectedValue =MasterContacts != null && MasterContacts.Any() ? MasterContacts.Where(x => x.ContactID.ToString() == row.Cells[(int)RowIndex.ContactID].Text)?.FirstOrDefault().ContactTypeID.ToString() : "1";
@@ -415,6 +417,7 @@ namespace ATI.Loyalty.WebApp
                     if (GroupContacts.Count + ContactIdsToAdd.Count > 4)
                     {
                         lblErrorMessage.Text = Localize("MAX_CONTACTS_ERROR");
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                         BindSearchContactsGrid(ToDataTable(MasterContacts));
                         BindGroupContactsGrid(ToDataTable(GroupContacts));
                     }
@@ -456,6 +459,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 lblErrorMessage.Text = Localize("ERROR_ADDING_CONTACTS_TO_GROUP");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
@@ -469,37 +473,44 @@ namespace ATI.Loyalty.WebApp
             if (txtPhone.Text.Length > 0 && txtPhone.Text.Length < 7)
             {
                 lblErrorMessage.Text = Localize("TELEPHONE_SHORT_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (txtPhone.Text.Length > 14)
             {
                 lblErrorMessage.Text= Localize("TELEPHONE_LONG_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (txtPhone.Text.Length > 0 && !rx.IsMatch(txtPhone.Text))
             {
                 lblErrorMessage.Text = Localize("TELEPHONE_NOT_VALID");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (!string.IsNullOrEmpty(txtEmail.Text) && FormValidator.IsValidSpecificEmail(txtEmail.Text, lblErrorMessage, "Email Address"))
             {
                 lblErrorMessage.Text = Localize("EMAIL_NOT_VALID");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (!string.IsNullOrEmpty(txtContactName.Text)
                 && txtContactName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (string.IsNullOrEmpty(txtPhone.Text) && !string.IsNullOrEmpty(txExt.Text))
             {
                 lblErrorMessage.Text = Localize("EXT_WITHOUT_PHONE_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (string.IsNullOrEmpty(txtEmail.Text) && string.IsNullOrEmpty(txtPhone.Text) && string.IsNullOrEmpty(txtContactName.Text))
             {
                 lblErrorMessage.Text = Localize("ALL_DETAILS_EMPTY_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             return result;
@@ -544,7 +555,9 @@ namespace ATI.Loyalty.WebApp
                         MasterContacts.Remove(MasterContacts.Where(x => x.ContactID == ContactIdToUpdate).FirstOrDefault());
                     }
                     MasterContacts.Insert(0, contact);
-                    ResetControls();                   
+                    ResetControls();
+                    lblErrorMessage.Text = ContactIdToUpdate > 0 ? Localize("CONTACT_UPDATED_SUCCESSFULLY") : Localize("CONTACT_ADDED_SUCCESSFULLY"); ;
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
