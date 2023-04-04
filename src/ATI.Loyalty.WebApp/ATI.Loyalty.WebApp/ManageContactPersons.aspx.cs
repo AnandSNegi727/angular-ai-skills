@@ -164,7 +164,15 @@ namespace ATI.Loyalty.WebApp
             short.TryParse(hdnRowIndex.Value, out short rowIndex);
             if (GroupContacts?.Any() == true)
             {
+                var deletedGroupContact = GroupContacts[rowIndex - 1];
                 GroupContacts.RemoveAt(rowIndex - 1);
+                if (MasterContacts?.Any() == true)
+                {
+                    if(deletedGroupContact != null)
+                    {
+                        MasterContacts.Add(deletedGroupContact);
+                    }
+                }
                 //Put the data
                 long result = ApiHelper.RestApiAccess.AddContactsToGroup(GroupContacts.Select(x => x.ContactID).ToList(), 1);//to do put here the groupId
                 if (result > 0)
@@ -434,6 +442,16 @@ namespace ATI.Loyalty.WebApp
                         if (result > 0)
                         {
                             GroupContacts.Clear();
+                            if(ContactIdsToAdd?.Any() == true)
+                            {
+                                foreach(int id in ContactIdsToAdd)
+                                {
+                                    if(MasterContacts?.FirstOrDefault(x => x.ContactID == id) != null)
+                                    {
+                                        MasterContacts.Remove(MasterContacts?.FirstOrDefault(x => x.ContactID == id));
+                                    }
+                                }
+                            }
                             short masterGroupId = 0;
                             if (Request.QueryString["grpId"] != null
                        && Int16.TryParse(Request.QueryString["grpId"], out Int16 groupId))
@@ -623,6 +641,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     contact.ContactType = ContactTypes?.Where(x => x.ContactTypeID == contact.ContactTypeID)?.FirstOrDefault().ContactTypeName;
                 }
+                contacts.RemoveAll(item => GroupContacts.Any(item2 => item.ContactID == item2.ContactID));
                 MasterContacts = contacts;
                 BindSearchContactsGrid(ToDataTable(contacts));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
