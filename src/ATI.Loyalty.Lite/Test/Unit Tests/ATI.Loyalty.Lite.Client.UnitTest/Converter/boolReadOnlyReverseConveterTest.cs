@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using ATI.Loyalty.Lite.Client.Converter;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace ATI.Loyalty.Lite.Client.UnitTest.Converter
 {
