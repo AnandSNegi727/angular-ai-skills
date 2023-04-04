@@ -15,3 +15,15 @@
 .grp-ptrn .sameButtonSize {
     width: 100px;
 }
+
+.bootstrap-iso .text-left {
+    text-align: left !important;
+}
+
+.multiselect-selected-text {
+    font-size: .875rem !important;
+}
+
+.text-left {
+    text-align: left !important;
+}

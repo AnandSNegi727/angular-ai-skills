@@ -60,7 +60,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
-
+            Response.Redirect("ManageGroupDefinition.aspx");
         }
 
         private void LinkActivationsAndPanelManagement(string selectedButton)
@@ -81,6 +81,7 @@ namespace ATI.Loyalty.WebApp
                 case "BtnMasterOptions":
                     btnMasterOptions.AddCssClass("active");
                     pnlMasterOptions.Visible = true;
+                    uc_MasterOption.InitialSetup();
                     break;
             }
         }
