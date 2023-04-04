@@ -208,6 +208,7 @@ namespace ATI.Loyalty.WebApp
             txtSearchPhone.Text = String.Empty;
             ContactIdsToAdd = emptyContactIds ?  null : ContactIdsToAdd;
             MasterContacts = emptyMasterContacts ? null : MasterContacts;
+            ContactIdToUpdate = 0;
         }
         private void BindContactTypeDropdown()
         {
@@ -398,9 +399,9 @@ namespace ATI.Loyalty.WebApp
             {
                 hdnRowIndex.Value = row.RowIndex.ToString();
             }     
-            txtContactName.Text = row.Cells[(int)RowIndex.ContactName].ToolTip;
-            txtEmail.Text = row.Cells[(int)RowIndex.ContactEmail].ToolTip;
-            txtPhone.Text = row.Cells[(int)RowIndex.ContactPhone].Text;
+            txtContactName.Text = row.Cells[(int)RowIndex.ContactName].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.ContactName].ToolTip;
+            txtEmail.Text = row.Cells[(int)RowIndex.ContactEmail].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.ContactEmail].ToolTip;
+            txtPhone.Text = row.Cells[(int)RowIndex.ContactPhone].Text == "&nbsp;"? String.Empty : row.Cells[(int)RowIndex.ContactPhone].Text;
             txExt.Text = row.Cells[(int)RowIndex.ContactExtension].Text == "&nbsp;" ?String.Empty : row.Cells[(int)RowIndex.ContactExtension].Text;
             ddlContactType.SelectedValue =MasterContacts != null && MasterContacts.Any() ? MasterContacts.Where(x => x.ContactID.ToString() == row.Cells[(int)RowIndex.ContactID].Text)?.FirstOrDefault().ContactTypeID.ToString() : "1";
             ContactIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.ContactID].Text);
