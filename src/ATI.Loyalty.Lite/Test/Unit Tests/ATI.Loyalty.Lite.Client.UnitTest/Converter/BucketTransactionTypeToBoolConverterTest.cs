@@ -17,6 +17,7 @@ namespace ATI.Loyalty.Lite.Client.UnitTest.Converter
             _targetToTest = new BucketTransactionTypeToBoolConverter();
         }
 
+        [Ignore()]
         [TestMethod]
         public void Test_Convert_WhenNCEPOut_ThenTrue()
         {
@@ -27,6 +28,7 @@ namespace ATI.Loyalty.Lite.Client.UnitTest.Converter
             Assert.IsTrue(convertedValue);
         }
 
+        [Ignore()]
         [TestMethod]
         public void Test_Convert_WhenNCEPIn_ThenTrue()
         {

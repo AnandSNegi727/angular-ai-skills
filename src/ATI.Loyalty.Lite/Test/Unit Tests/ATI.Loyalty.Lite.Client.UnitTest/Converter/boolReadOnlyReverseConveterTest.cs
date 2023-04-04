@@ -38,14 +38,13 @@ namespace ATI.Loyalty.Lite.Client.UnitTest.Converter
         }
 
         [TestMethod]
-        [ExpectedException(typeof(NotImplementedException))]
         public void TestConvertBack_UnsetValue()
         {
             // Arrange and Act
-            var result = (DependencyProperty)_targetToTest.ConvertBack((object)false, typeof(bool), null, CultureInfo.CurrentCulture);
+            var result = _targetToTest.ConvertBack((object)false, typeof(bool), null, CultureInfo.CurrentCulture);
 
             // Assert
-            Assert.AreEqual(DependencyProperty.UnsetValue, result);
+            Assert.AreEqual((object)DependencyProperty.UnsetValue, result);
         }
     }
 }
