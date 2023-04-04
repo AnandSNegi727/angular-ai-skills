@@ -34,6 +34,10 @@
         width: 100% !important;
     }
 
+    .multiselect.dropdown-toggle {
+            text-align: left !important
+        }
+
     textarea {
         resize: none !important;
     }
@@ -168,17 +172,19 @@
 <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+<script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
-
 
 <script language="javascript" type="text/javascript">
     $(document).ready(function () {
         RenderMultiSelectDropDown();
+        SetMultiselectDropdown();
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('selectAll', false);
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('updateButtonText');
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
             RenderMultiSelectDropDown();
+            SetMultiselectDropdown();
         });
         RenderDatePicker();
         Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
@@ -236,7 +242,6 @@
 
     }
 
-
     function RenderMultiSelectDropDown() {
         $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
             buttonClass: 'form-control form-control-sm text-left',
@@ -249,19 +254,7 @@
             nSelectedText: '<%= Globalize("Selected") %>',
             allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
             selectAllText: '<%= Globalize("SelectAll") %>'
-        }),
-            $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedGroupTypes") %>',
-                nSelectedText: '<%= Globalize("Selected") %>',
-                allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
-                selectAllText: '<%= Globalize("SelectAll") %>'
-            });
+        });
     }
     function StopParent() {
     }
@@ -274,5 +267,10 @@
     function ShowProgress() {
         var spinner = document.getElementById("page-spinner");
         spinner.style.display = "block";
+    }
+
+    function SetMultiselectDropdown() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
     }
 </script>
