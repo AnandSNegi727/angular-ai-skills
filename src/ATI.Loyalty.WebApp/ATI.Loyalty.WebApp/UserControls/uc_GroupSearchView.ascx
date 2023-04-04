@@ -126,7 +126,7 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="row">
+                                <div class="row mr-1">
                                     <div class="col-12 text-right">
                                         <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
                                             <span class="spinner-border spinner-border-sm"></span>
