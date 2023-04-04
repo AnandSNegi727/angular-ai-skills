@@ -172,7 +172,6 @@
 <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-<script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
 
 <script language="javascript" type="text/javascript">
