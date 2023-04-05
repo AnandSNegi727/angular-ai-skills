@@ -96,6 +96,24 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnViewGroups;
 
         /// <summary>
+        /// pnlMasterOptions control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlMasterOptions;
+
+        /// <summary>
+        /// uc_MasterOption control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_MasterOptions uc_MasterOption;
+
+        /// <summary>
         /// CommonPopup control.
         /// </summary>
         /// <remarks>

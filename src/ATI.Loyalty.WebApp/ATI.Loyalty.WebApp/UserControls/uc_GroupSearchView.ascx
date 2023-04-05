@@ -1,16 +1,16 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_GroupSearchView.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView" %>
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
-<link href="../CSS/bootstrap-datepicker.css" rel="stylesheet" />
-<link href="../CSS/bootstrap-multiselect.css" rel="stylesheet" />
-<link href="../CSS/font-awesome.min.css" rel="stylesheet" />
-<link href="../Themes/google-font.css" rel="stylesheet" />
-<link href="../Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
-<link href="../Themes/dist/css/adminlte.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
-<link href="../Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
-<link href="../Themes/custom.css" rel="stylesheet" />
+<link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
+<link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
+<link href="CSS/font-awesome.min.css" rel="stylesheet" />
+<link href="Themes/google-font.css" rel="stylesheet" />
+<link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+<link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
+<link href="Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
+<link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
+<link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
+<link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+<link href="Themes/custom.css" rel="stylesheet" />
 
 <%--Style sheets--%>
 <style type="text/css">
@@ -33,6 +33,10 @@
     .multiselect-container {
         width: 100% !important;
     }
+
+    .multiselect.dropdown-toggle {
+            text-align: left !important
+        }
 
     textarea {
         resize: none !important;
@@ -122,7 +126,7 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="row">
+                                <div class="row mr-1">
                                     <div class="col-12 text-right">
                                         <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
                                             <span class="spinner-border spinner-border-sm"></span>
@@ -131,7 +135,7 @@
                                         <asp:Button ID="btnSearchResult" Text="<%$Resources:Search %>" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                     </div>
                                 </div>
-                                <div class="row p-1 m-3">
+                                <div class="row p-1">
                                     <div class="col GoLeft">
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
@@ -140,7 +144,7 @@
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             DownloadVisible="true"
-                                            DownloadFileName="Groups"
+                                            DownloadFileName="Groups.xls"
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
@@ -162,23 +166,24 @@
 </div>
 
 <!-- jQuery -->
-<script type="text/javascript" src="../Themes/plugins/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
 <!-- jQuery UI 1.11.4 -->
-<script type="text/javascript" src="../Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
-<script src="../JS/bootstrap-datepicker.js" type="text/javascript"></script>
-<script src="../JS/Bootstrap/Popper.js" type="text/javascript"></script>
-<script src="../JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-<script src="../JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
-
+<script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+<script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+<script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
+<script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+<script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
 
 <script language="javascript" type="text/javascript">
     $(document).ready(function () {
         RenderMultiSelectDropDown();
+        SetMultiselectDropdown();
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('selectAll', false);
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('updateButtonText');
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
             RenderMultiSelectDropDown();
+            SetMultiselectDropdown();
         });
         RenderDatePicker();
         Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
@@ -236,7 +241,6 @@
 
     }
 
-
     function RenderMultiSelectDropDown() {
         $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
             buttonClass: 'form-control form-control-sm text-left',
@@ -249,19 +253,7 @@
             nSelectedText: '<%= Globalize("Selected") %>',
             allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
             selectAllText: '<%= Globalize("SelectAll") %>'
-        }),
-            $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedGroupTypes") %>',
-                nSelectedText: '<%= Globalize("Selected") %>',
-                allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
-                selectAllText: '<%= Globalize("SelectAll") %>'
-            });
+        });
     }
     function StopParent() {
     }
@@ -274,5 +266,10 @@
     function ShowProgress() {
         var spinner = document.getElementById("page-spinner");
         spinner.style.display = "block";
+    }
+
+    function SetMultiselectDropdown() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
     }
 </script>
