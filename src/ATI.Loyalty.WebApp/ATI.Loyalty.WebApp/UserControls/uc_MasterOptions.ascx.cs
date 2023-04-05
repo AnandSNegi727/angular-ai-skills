@@ -153,8 +153,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void radioButton_CheckedChanged(object sender, EventArgs e)
         {
-            ddlStatus.SelectedValue = "All";
-            ddlStatus_SelectedIndexChanged(null, null);
+            ResetControls();
             rbBenefits.Checked = false;
             rbOptions.Checked = false;
             rbGroupType.Checked = false;
@@ -280,6 +279,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             masterConfigurationDetail.OptionDescription = txtDescription.Text;
                             masterConfigurationDetail.Active = chkActive.Checked;
                             result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterConfigurationDetail);
+                            masterConfigurationDetail.MasterConfigDetailID = (short)result;
                         }
                         MasterConfigurationDetails.Add(masterConfigurationDetail);
                         BindListBox(MasterConfigurationDetails, "OptionName", "MasterConfigDetailID");
@@ -306,6 +306,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             groupType.Active = chkActive.Checked;
                             groupType.UpdatedDate = DateTime.Now;
                             result = ApiHelper.RestApiAccess.CreateGroupType(groupType);
+                            groupType.GroupTypeId = (short)result;
                         }
                         MasterGroupTypes.Add(groupType);
                         BindListBox(MasterGroupTypes, "GroupTypeName", "GroupTypeID");
