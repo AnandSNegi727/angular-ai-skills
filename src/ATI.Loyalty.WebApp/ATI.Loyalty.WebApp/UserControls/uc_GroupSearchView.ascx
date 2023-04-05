@@ -34,6 +34,10 @@
         width: 100% !important;
     }
 
+    .multiselect.dropdown-toggle {
+            text-align: left !important
+        }
+
     textarea {
         resize: none !important;
     }
@@ -122,7 +126,7 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="row">
+                                <div class="row mr-1">
                                     <div class="col-12 text-right">
                                         <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
                                             <span class="spinner-border spinner-border-sm"></span>
@@ -131,7 +135,7 @@
                                         <asp:Button ID="btnSearchResult" Text="<%$Resources:Search %>" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                     </div>
                                 </div>
-                                <div class="row p-1 m-3">
+                                <div class="row p-1">
                                     <div class="col GoLeft">
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
@@ -140,7 +144,7 @@
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             DownloadVisible="true"
-                                            DownloadFileName="Groups"
+                                            DownloadFileName="Groups.xls"
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
@@ -170,15 +174,16 @@
 <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
 <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
 
-
 <script language="javascript" type="text/javascript">
     $(document).ready(function () {
         RenderMultiSelectDropDown();
+        SetMultiselectDropdown();
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('selectAll', false);
         $("#<%=lstGroupTypeSearch.ClientID%>").multiselect('updateButtonText');
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
             RenderMultiSelectDropDown();
+            SetMultiselectDropdown();
         });
         RenderDatePicker();
         Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
@@ -236,7 +241,6 @@
 
     }
 
-
     function RenderMultiSelectDropDown() {
         $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
             buttonClass: 'form-control form-control-sm text-left',
@@ -249,19 +253,7 @@
             nSelectedText: '<%= Globalize("Selected") %>',
             allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
             selectAllText: '<%= Globalize("SelectAll") %>'
-        }),
-            $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedGroupTypes") %>',
-                nSelectedText: '<%= Globalize("Selected") %>',
-                allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
-                selectAllText: '<%= Globalize("SelectAll") %>'
-            });
+        });
     }
     function StopParent() {
     }
@@ -274,5 +266,10 @@
     function ShowProgress() {
         var spinner = document.getElementById("page-spinner");
         spinner.style.display = "block";
+    }
+
+    function SetMultiselectDropdown() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
     }
 </script>

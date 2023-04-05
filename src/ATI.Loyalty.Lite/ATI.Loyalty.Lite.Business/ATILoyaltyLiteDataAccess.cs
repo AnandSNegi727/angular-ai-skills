@@ -42,6 +42,7 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.CardPrint;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -1252,7 +1253,8 @@ namespace ATI.Loyalty.Lite.Business
 
                                 // Step 2: Get final Default property on the basis of Network Subnet Configuration. Also get if RestrictTransaction need to be used for the finalised default property.
                                 propertyIdDet defaultOfUserGroup = propList.FirstOrDefault<propertyIdDet>(x => x.DefaultFlag);
-                                NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(GlobalConstants.PennDB);
+                                IConfigurationBLL configuration = new ConfigurationBLL();
+                                NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(configuration);
                                 long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(defaultOfUserGroup.PropertyID, out isRestrictTransaction, clientIpAddress);
                                 propList.ForEach(x => x.DefaultFlag = false);
                                 propList.FirstOrDefault(x => x.PropertyID == finalPropertyId).DefaultFlag = true;
@@ -16781,7 +16783,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompPromoBalance(long playerID)
+        public decimal GetPlayerCompPromoBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16812,7 +16814,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCashBackPointBaseBalance(long playerID)
+        public decimal GetPlayerCashBackPointBaseBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16842,7 +16844,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCashBackPointBonusBalance(long playerID)
+        public decimal GetPlayerCashBackPointBonusBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16872,7 +16874,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCashBackPointPromoBalance(long playerID)
+        public decimal GetPlayerCashBackPointPromoBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -17084,7 +17086,7 @@ namespace ATI.Loyalty.Lite.Business
             return propertyList;
         }
 
-        public static bool IsAccountDigitConversionEnabled()
+        public bool IsAccountDigitConversionEnabled()
         {
             bool IsAccountDigitConversion = false;
             SideCar.USP_UC_X_Config_GetDataTable dt = null;

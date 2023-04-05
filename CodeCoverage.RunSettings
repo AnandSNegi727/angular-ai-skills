@@ -12,6 +12,8 @@
 								<ModulePath>.*Dapper\.dll$</ModulePath>
 								<ModulePath>.*FluentValidation\.dll$</ModulePath>
 								<ModulePath>.*Moq\.dll$</ModulePath>
+								<ModulePath>.*Dapper\.Plumbing\.dll$</ModulePath>
+								<ModulePath>.*Prism\.dll$</ModulePath>
 								<ModulePath>.*twilio\.api\.dll$</ModulePath>
 								<ModulePath>.*ati\.buckets\.gateway\.client\.dll$</ModulePath>
 								<ModulePath>.*rabbitmq.client\.dll$</ModulePath>
@@ -27,6 +29,10 @@
 								<ModulePath>.*ATI\.Loyalty\.WebApp\.Rewards\.Data\.dll$</ModulePath>
 								<ModulePath>.*serilog\.plumbing\.dll$</ModulePath>
 								<ModulePath>.*ATI\.Loyalty\.WebApp\.dll$</ModulePath>
+								<ModulePath>.*ATI\.Loyalty\.Lite\.ScreenScraper\.dll$</ModulePath>
+								<ModulePath>.*ATI\.Loyalty\.Lite\.HostConsole\.dll$</ModulePath>
+								<ModulePath>.*ATI\.Loyalty\.Lite\.ClientSetUpHelper\.dll$</ModulePath>
+								<ModulePath>.*ATI\.Loyalty\.Lite\.Entity\.dll$</ModulePath>
 							</Exclude>
 						</ModulePaths>
 						<Attributes>
