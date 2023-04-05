@@ -4,6 +4,7 @@ using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -512,6 +513,39 @@ namespace ATI.Loyalty.WebApp
             ValidateControls();
         }
 
+        protected void CateringTypes_RowDataBound()
+        {
+
+        }
+
+        protected void CateringTypes_SelectedIndexChanged()
+        {
+
+        }
+
+        protected void CateringTypes_Deleting()
+        {
+
+        }
+
+        protected void btnConfigureBenefits_Click(object sender, EventArgs e)
+        {
+            string header = "Configure Catering Type";
+            try
+            {
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureCateringType", "ShowModal('" + header + "');", true);
+                BindDropDowns();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void BindDropDowns()
+        {
+
+        }
 
 
         /// <summary>
