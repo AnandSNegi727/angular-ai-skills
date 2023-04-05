@@ -11,12 +11,14 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data.Helper;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Entity;
+using Container = ATI.Loyalty.Common.Container;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -399,7 +401,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="objUserSessionInfo">The object user session information.</param>
         /// <returns></returns>
         private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo)
-        {
+        {            
+
             string adsgroup = null;
             string AdGroupSites = string.Empty;
             string LoginName = string.Empty;
