@@ -29,7 +29,7 @@
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
     <UseGlobalApplicationHostFile />
-	<Use64BitIISExpress>true</Use64BitIISExpress>
+    <Use64BitIISExpress>true</Use64BitIISExpress>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -730,6 +730,7 @@
     <Content Include="ManageContactPersons.aspx" />
     <Content Include="ManageGroupDefinition.aspx" />
     <Content Include="ManageGroupOptions.aspx" />
+    <Content Include="ManageGroupPatronDetails.aspx" />
     <Content Include="ManageGroupPatrons.aspx" />
     <Content Include="ManagePeriodicAwards.aspx" />
     <Content Include="ManagePropertyNetworkRange.aspx" />
@@ -964,7 +965,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx" />
-    <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx"/>
+    <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -976,6 +977,7 @@
     <Content Include="SampleDownloads\Limits\SeedBucket.xlsx" />
     <Content Include="SampleDownloads\Limits\BulkExpiration.xlsx" />
     <Content Include="SampleDownloads\Limits\GroupPatrons.xlsx" />
+    <Content Include="SampleDownloads\Limits\RewardGroupPatrons.xlsx" />
     <Content Include="ShoppingList_popup.aspx" />
     <Content Include="TempAccount_Popup.aspx" />
     <Content Include="TerminalGroups.aspx" />
@@ -4159,6 +4161,13 @@
     </Compile>
     <Compile Include="ManageGroupOptions.aspx.designer.cs">
       <DependentUpon>ManageGroupOptions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageGroupPatronDetails.aspx.cs">
+      <DependentUpon>ManageGroupPatronDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageGroupPatronDetails.aspx.designer.cs">
+      <DependentUpon>ManageGroupPatronDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageGroupPatrons.aspx.cs">
       <DependentUpon>ManageGroupPatrons.aspx</DependentUpon>

@@ -159,40 +159,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtTotalPatrons;
 
         /// <summary>
-        /// divTotalEarners control.
+        /// divEarnerRedemerDetails control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTotalEarners;
-
-        /// <summary>
-        /// txtTotalEarners control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTotalEarners;
-
-        /// <summary>
-        /// divTotalRedeemers control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTotalRedeemers;
-
-        /// <summary>
-        /// txtTotalRedeemers control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTotalRedeemers;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divEarnerRedemerDetails;
 
         /// <summary>
         /// divSetAllPlayer control.
@@ -211,6 +184,24 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlPlayerAction;
+
+        /// <summary>
+        /// txtTotalEarners control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTotalEarners;
+
+        /// <summary>
+        /// txtTotalRedeemers control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTotalRedeemers;
 
         /// <summary>
         /// lblErrorMsg control.

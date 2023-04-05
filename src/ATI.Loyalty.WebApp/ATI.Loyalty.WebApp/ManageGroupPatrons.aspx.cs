@@ -35,9 +35,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var fileName = IsCorporateGroup ? "RewardGroupPatrons" : "GroupPatrons";
                 Response.ContentType = "application/vnd.ms-excel";
-                Response.AppendHeader("Content-Disposition", "attachment; filename=GroupPatrons.xlsx");
-                Response.TransmitFile(Server.MapPath("~/SampleDownloads/Limits/GroupPatrons.xlsx"));
+                Response.AppendHeader("Content-Disposition", $"attachment; filename={fileName}.xlsx");
+                Response.TransmitFile(Server.MapPath($"~/SampleDownloads/Limits/{fileName}.xlsx"));
                 Response.Flush();
                 Response.Close();
                 return;
@@ -86,8 +87,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnViewList_Click(object sender, EventArgs e)
         {
-            // TODO: Need to redirect to View/Update patron list screen 
-            // Response.Redirect("")/
+            Response.Redirect($"ManageGroupPatronDetails.aspx?{Request.Url.Query}", false);
         }
 
 
@@ -158,15 +158,18 @@ namespace ATI.Loyalty.WebApp
         {
             divUploadList.Visible = false;
             divAddAndRemovePlayer.Visible = false;
-            divTotalEarners.Visible = false;
-            divTotalRedeemers.Visible = false;
+            divEarnerRedemerDetails.Visible = false;
 
+            ddlPlayerAction.Enabled = false;
             chkRedeemer.Visible = false;
             chkEarner.Visible = false;
 
+            btnClearList.Enabled = false;
+            btnViewList.Enabled = false;
+
             switch (rblActionType.SelectedIndex)
             {
-                case 0:
+                case 0: // Upload patron list 
                     divUploadList.Visible = true;
                     break;
 
@@ -179,12 +182,17 @@ namespace ATI.Loyalty.WebApp
                     break;
             }
 
+            int.TryParse(txtTotalPatrons.Text, out int totalPatron);
             if (IsCorporateGroup)
             {
-                divTotalEarners.Visible = true;
-                divTotalRedeemers.Visible = true;
-                chkEarner.Visible = true;
-                chkRedeemer.Visible = true;
+                divEarnerRedemerDetails.Visible = true;
+                chkEarner.Visible = chkRedeemer.Visible = (rblActionType.SelectedIndex == 1);
+                ddlPlayerAction.Enabled = (totalPatron) > 0;
+            }
+            if (totalPatron > 0)
+            {
+                btnViewList.Enabled = true;
+                btnClearList.Enabled = true;
             }
         }
 
