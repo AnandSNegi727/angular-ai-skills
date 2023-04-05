@@ -8296,7 +8296,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCompPromoBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCompPromoBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8317,7 +8317,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCashBackPointBaseBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCashBackPointBaseBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8338,7 +8338,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCashBackPointBonusBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCashBackPointBonusBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8358,7 +8358,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCashBackPointPromoBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCashBackPointPromoBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8417,7 +8417,7 @@ namespace ATI.Loyalty.Lite.Service
             bool IsAccountDigitConversion = true;
             try
             {
-                IsAccountDigitConversion = ATILoyaltyLiteDataAccess.IsAccountDigitConversionEnabled();
+                IsAccountDigitConversion = _dataAccessLayer.IsAccountDigitConversionEnabled();
             }
             catch (Exception ex)
             {
