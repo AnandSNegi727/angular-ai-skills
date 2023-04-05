@@ -401,9 +401,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="objUserSessionInfo">The object user session information.</param>
         /// <returns></returns>
         private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo)
-        {
-            //if (!Container.Unity.IsRegistered<IRepositoryHelper>())
-                Container.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString));
+        {            
 
             string adsgroup = null;
             string AdGroupSites = string.Empty;

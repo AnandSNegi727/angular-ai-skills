@@ -463,7 +463,6 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             FillDetail();
-            upDashboardOffer.Update();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();ToggleGridPanel('0','0');", true);
         }
 

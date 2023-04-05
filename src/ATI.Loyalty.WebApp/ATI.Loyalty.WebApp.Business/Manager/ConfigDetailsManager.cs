@@ -192,24 +192,6 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return ConfigDetailsDAL.GetConfigInfo(configID);
         }
-
-        /// <summary>
-        /// Gets the configuration property detail by configuration and property identifier.
-        /// </summary>
-        /// <param name="configCode">The configuration code.</param>
-        /// <param name="propertyID">The property identifier.</param>
-        /// <returns></returns>
-        public bool GetConfigPropDetailByConfigAndPropID(string configCode, long propertyID)
-        {
-            IConfigurationBLL configBll = new ConfigurationBLL();
-            return configBll.GetConfigPropDetailByConfigAndPropID(configCode, propertyID);
-        }
-
-        public List<UC_X_ConfigPropDetail> GetPropertyConfig(string configCode, long? propertyID)
-        {
-            IConfigurationBLL configBll = new ConfigurationBLL();
-            return configBll.GetPropertyConfigByCode(configCode, propertyID);
-        }
         #endregion
     }
 }
