@@ -124,7 +124,7 @@ namespace BUSINESS
                 }
                 if((transactionObject.OutboundTransactionTypeID == TransactionType.PlayerUpdate.ToInteger() || transactionObject.OutboundTransactionTypeID == TransactionType.ForceUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
                 { 
-                    cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
+                    cacheKeys.Add(universalPlayerId.Trim() + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
                     try
                     {
                         restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);

@@ -688,7 +688,8 @@ namespace ATI.Loyalty.WebApp
             long subnetPropertyID = 0;
             isRestrictTransaction = false;
             bool isValidIP = this.ValidateIPAddress(out subnetPropertyID);
-            NetworkSubnetBLL networkSubnetBll = new NetworkSubnetBLL(connectionStringName: GlobalConstants.LOYALTYCONNSTRING);
+            IConfigurationBLL configBll = new ConfigurationBLL();
+            NetworkSubnetBLL networkSubnetBll = new NetworkSubnetBLL(configBll);
             finalPropertyID = networkSubnetBll.DecideDefaultProperty(adGroupPropertyID, subnetPropertyID, isValidIP, out isRestrictTransaction);
             return finalPropertyID;
         }
@@ -905,7 +906,7 @@ namespace ATI.Loyalty.WebApp
 
             short[] ipAddressOctets = GetVisitorIpAddressOctets();
             //Get Property Network SubnetConfig
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
+            IConfigurationBLL configBll = new ConfigurationBLL();
             List<PropertyNetworkSubnetConfig> lstPropertyNetworkSubnetConfig = configBll.GetAllPropertyNetworkSubnetConfig();
 
             foreach (var item in lstPropertyNetworkSubnetConfig)
