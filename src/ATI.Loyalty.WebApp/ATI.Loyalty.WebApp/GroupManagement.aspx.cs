@@ -73,9 +73,7 @@ namespace ATI.Loyalty.WebApp
             switch (selectedButton)
             {
                 case "BtnGroups":
-                    btnGroups.AddCssClass("active");
-                    btnAddGroup.Visible = true;
-                    pnlGroupSearch.Visible = true;
+                    Response.Redirect("GroupManagement.aspx");
                     break;
 
                 case "BtnMasterOptions":
