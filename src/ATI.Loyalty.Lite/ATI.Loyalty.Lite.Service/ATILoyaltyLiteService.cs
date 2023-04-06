@@ -186,10 +186,10 @@ namespace ATI.Loyalty.Lite.Service
             _expirationDAL = new ExpirationDAL(GlobalConstants.PennDB);
             _expenseRevenueDAL = new ExpenseRevenueDAL(GlobalConstants.PennDB);
             _exclusionManager = new ExclusionManager(GlobalConstants.PennDB, SC_DAP_OVERRIDE);
-            _configurationBLL = new ConfigurationBLL(GlobalConstants.PennDB);
+            _configurationBLL = new ConfigurationBLL();
             _userLoginDAL = new UserLoginDAL(GlobalConstants.PennDB);
             _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.PennDB);
-            _playerBll = new PlayerBLL(GlobalConstants.PennDB);
+            _playerBll = new PlayerBLL();
             _timeZoneWrapper = new TimeZoneWrapper();
             _cardReaderHelper = new CommonUtility.CardReaderHelper();
 
@@ -10754,9 +10754,9 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public DataTable GetAllNonUniversePropertiesGamingDate()
+        public DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false)
         {
-            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino);
         }
 
         /// <summary>

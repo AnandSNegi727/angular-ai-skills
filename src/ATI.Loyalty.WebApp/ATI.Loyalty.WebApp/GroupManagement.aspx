@@ -97,7 +97,7 @@
         <div class="col-12 col-md-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title"><%= Localize("GROUP_MANAGEMENT_TITLE") %></h3>
+                    <h3 class="card-title"><asp:Literal runat="server" Text="<%$Resources:GROUP_MANAGEMENT_TITLE%>" /></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -133,8 +133,7 @@
                                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
                                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
                                                 <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                    <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />
-                                                    <asp:Button ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:ViewGroups %>" ToolTip="<%$Resources:ViewGroups %>" />
+                                                    <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />                                                    
                                                 </div>
                                             </asp:Panel>
                                                     <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">

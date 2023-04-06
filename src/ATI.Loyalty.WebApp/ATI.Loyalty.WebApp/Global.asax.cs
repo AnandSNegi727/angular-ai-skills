@@ -3,7 +3,9 @@ using System.Configuration;
 using System.Web;
 using System.Web.SessionState;
 using Ati.Buckets.Gateway.Client;
+using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
@@ -22,6 +24,10 @@ namespace ATI.Loyalty.WebApp
 
 		protected void Application_Start(object sender, EventArgs e)
 		{
+			string connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+			if (!Unity.IsRegistered<IRepositoryHelper>())
+				Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+
 			getCachedObjects();
 		}
 

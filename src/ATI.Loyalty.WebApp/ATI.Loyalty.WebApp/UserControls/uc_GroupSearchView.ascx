@@ -35,8 +35,8 @@
     }
 
     .multiselect.dropdown-toggle {
-            text-align: left !important
-        }
+        text-align: left !important
+    }
 
     textarea {
         resize: none !important;
@@ -94,6 +94,10 @@
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:GroupType %>" Visible="true" />
                                         <asp:ListBox ID="lstGroupTypeSearch" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="<%$Resources:GroupType %>" />
+                                        <asp:HiddenField runat="server" ID="hdnAllSelected" Value="<%$Resources:AllGroupTypesSelected %>" />
+                                        <asp:HiddenField runat="server" ID="hdnNoneSelected" Value="<%$Resources:NoneSelectedGroupTypes %>" />
+                                        <asp:HiddenField runat="server" ID="hdnFewSelected" Value="<%$Resources:Global, Selected %>" />
+                                        <asp:HiddenField runat="server" ID="hdnSelectAll" Value="<%$Resources:Global, SelectAll %>" />
                                     </div>
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:ContactName %>" Visible="true" />
@@ -102,7 +106,7 @@
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>"/>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" />
                                             <span class="input-group-addon cal">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -111,7 +115,7 @@
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>"/>
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
                                             <span class="input-group-addon cal">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
@@ -143,12 +147,15 @@
                                             OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false"
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
+                                            OnPositiveClicking="grid_GroupList_ViewClicking"
                                             DownloadVisible="true"
                                             DownloadFileName="Groups.xls"
                                             NegativeActionVisible="false"
-                                            PositiveActionVisible="false"
+                                            PositiveActionVisible="true"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
-                                            PageSize="10" CheckBoxVisible="true" />
+                                            PageSize="10" CheckBoxVisible="false"
+                                            ActionPositiveText="<%$Resources:View %>" 
+                                             />
                                     </div>
                                 </div>
                                 <div class="row justify-content-center">
@@ -242,6 +249,10 @@
     }
 
     function RenderMultiSelectDropDown() {
+        var allSelectedText = $('#<%=hdnAllSelected.ClientID%>').val();
+        var noneSelectedText = $('#<%=hdnNoneSelected.ClientID%>').val();
+        var fewSelectedText = $('#<%=hdnFewSelected.ClientID%>').val();
+        var selectAllText = $('#<%=hdnSelectAll.ClientID%>').val();
         $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
             buttonClass: 'form-control form-control-sm text-left',
             buttonWidth: '100%',
@@ -249,10 +260,10 @@
             numberDisplayed: 1,
             includeSelectAllOption: true,
             selectAllNumber: false,
-            nonSelectedText: '<%=Localize("NoneSelectedGroupTypes") %>',
-            nSelectedText: '<%= Globalize("Selected") %>',
-            allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
-            selectAllText: '<%= Globalize("SelectAll") %>'
+            nonSelectedText: noneSelectedText,
+            nSelectedText: fewSelectedText,
+            allSelectedText: allSelectedText,
+            selectAllText: selectAllText
         });
     }
     function StopParent() {
