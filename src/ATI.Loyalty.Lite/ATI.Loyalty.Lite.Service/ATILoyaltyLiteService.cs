@@ -186,10 +186,10 @@ namespace ATI.Loyalty.Lite.Service
             _expirationDAL = new ExpirationDAL(GlobalConstants.PennDB);
             _expenseRevenueDAL = new ExpenseRevenueDAL(GlobalConstants.PennDB);
             _exclusionManager = new ExclusionManager(GlobalConstants.PennDB, SC_DAP_OVERRIDE);
-            _configurationBLL = new ConfigurationBLL(GlobalConstants.PennDB);
+            _configurationBLL = new ConfigurationBLL();
             _userLoginDAL = new UserLoginDAL(GlobalConstants.PennDB);
             _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.PennDB);
-            _playerBll = new PlayerBLL(GlobalConstants.PennDB);
+            _playerBll = new PlayerBLL();
             _timeZoneWrapper = new TimeZoneWrapper();
             _cardReaderHelper = new CommonUtility.CardReaderHelper();
 
@@ -8296,7 +8296,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCompPromoBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCompPromoBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8317,7 +8317,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCashBackPointBaseBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCashBackPointBaseBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8338,7 +8338,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCashBackPointBonusBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCashBackPointBonusBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8358,7 +8358,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCashBackPointPromoBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCashBackPointPromoBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8417,7 +8417,7 @@ namespace ATI.Loyalty.Lite.Service
             bool IsAccountDigitConversion = true;
             try
             {
-                IsAccountDigitConversion = ATILoyaltyLiteDataAccess.IsAccountDigitConversionEnabled();
+                IsAccountDigitConversion = _dataAccessLayer.IsAccountDigitConversionEnabled();
             }
             catch (Exception ex)
             {
@@ -10754,9 +10754,9 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public DataTable GetAllNonUniversePropertiesGamingDate()
+        public DataTable GetAllNonUniversePropertiesGamingDate(bool excludeChildAndNonCasino = false)
         {
-            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+            return CommonUtility.TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino);
         }
 
         /// <summary>

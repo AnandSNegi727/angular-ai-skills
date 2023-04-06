@@ -88,7 +88,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                                      });
                 }
             }
-
             this.ConfigurePageSize();
             uc_GridView.DataSource = DataSource;
             uc_GridView.DataKeyNames = DataKeyNames;

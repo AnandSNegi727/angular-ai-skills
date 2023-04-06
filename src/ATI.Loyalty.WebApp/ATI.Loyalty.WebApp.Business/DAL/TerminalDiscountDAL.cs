@@ -142,13 +142,16 @@ namespace BUSINESS.DAL
             return discounts;
         }
 
-        public static List<LookupInfo> GetActiveDiscountsForNullPropertyID()
+        public static List<LookupInfo> GetActiveDiscountsForNullPropertyID(DateTime? startDate = null, DateTime? endDate = null)
         {
             List<LookupInfo> discounts = new List<LookupInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Discount_GetActiveDiscounts]");
-           
+            if (startDate.HasValue)
+                db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, startDate.Value);
+            if (endDate.HasValue)
+                db.AddInParameter(dbCommand, "@EndDate", DbType.DateTime, endDate.Value);
             try
             {
                 using (IDataReader reader = db.ExecuteReader(dbCommand))

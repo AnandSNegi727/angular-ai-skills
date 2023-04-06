@@ -40,6 +40,8 @@ namespace ATI.Loyalty.WebApp.Business
         private const string Is_Kiosk = "IsKiosk";
         private const string BucketViewID = "BucketViewID";
         private const string Bucket_Award_Transaction_ID = "BucketAwardTransactionID";
+        private const string START_DATE_PARAM = "StartDate";
+        private const string END_DATE_PARAM = "EndDate";
 
         // Stored Procedures
         private const string USP_UC_X_BucketAwardReason_Get = "dbo.usp_UC_X_BucketAwardReason_Get";
@@ -170,7 +172,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="status">The status.</param>
         /// <returns>List of bucket wards</returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? IsPrivate, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? IsPrivate, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, DateTime ? startDate = null, DateTime? endDate = null)
         {
             List<BucketAward> bucketAwards = new List<BucketAward>();
 
@@ -206,6 +208,10 @@ namespace ATI.Loyalty.WebApp.Business
                     dataPointStatusTvpProp.AddRange(itemsToPassProp);
                     dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>(TProperties, itemsToPassProp));
                 }
+                if (startDate.HasValue)
+                    db.AddInParameter(dbCommand, START_DATE_PARAM, DbType.DateTime, startDate.Value);
+                if (endDate.HasValue)
+                    db.AddInParameter(dbCommand, END_DATE_PARAM, DbType.DateTime, endDate.Value);
 
                 var reader = db.ExecuteReader(dbCommand);
                 while (reader.Read())
