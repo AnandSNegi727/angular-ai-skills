@@ -325,8 +325,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GroupMasterID = x.GroupMasterID,
                 Status = x.Active.GetValueOrDefault().ToString(),
                 ContactName = x.ContactName,
-                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
-                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
+                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
+                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
                 GroupName = x.GroupName,
                 GroupTypeName = x.GroupTypeName
             }).ToList();
