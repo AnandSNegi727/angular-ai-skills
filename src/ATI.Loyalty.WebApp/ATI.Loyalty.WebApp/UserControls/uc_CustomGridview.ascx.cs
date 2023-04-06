@@ -180,6 +180,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     LinkButton lnDownload = (LinkButton)e.Row.FindControl("lnkDownload");
                     lnDownload.Visible = DownloadVisible;
+                    if(lnDownload != null && lnDownload.Visible)
+                        ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
                 }
             }
 
@@ -200,9 +202,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
-                MethodInfo methodInfo = typeof(ScriptManager).GetMethods(BindingFlags.NonPublic | BindingFlags.Instance)
+                if (((UpdatePanel)sender).FindControl("lnkDownload") != null)
+                {
+                    MethodInfo methodInfo = typeof(ScriptManager).GetMethods(BindingFlags.NonPublic | BindingFlags.Instance)
                 .Where(i => i.Name.Equals("System.Web.UI.IScriptManagerInternal.RegisterUpdatePanel")).First();
-                methodInfo.Invoke(ScriptManager.GetCurrent(Page), new object[] { sender as UpdatePanel });
+                    methodInfo.Invoke(ScriptManager.GetCurrent(Page), new object[] { sender as UpdatePanel });
+                }
             }
             catch (Exception ex)
             {
