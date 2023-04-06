@@ -55,7 +55,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public string ActionPositiveText { get; set; } = "Redeem";
         public string ActionNegetiveText { get; set; } = "Void";
         public string EmptyDataText { get; set; } = "No Data Available";
-        public bool DownloadVisible { get; set; } = true;
+        public bool DownloadVisible { get; set; } = false;
         public string DownloadFileName { get; set; } = "OasisLoyaltyData.xls";
         public int PageSize { get; set; }
         #endregion
@@ -181,6 +181,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     LinkButton lnDownload = (LinkButton)e.Row.FindControl("lnkDownload");
                     lnDownload.Visible = DownloadVisible;
+                    if(lnDownload != null && lnDownload.Visible)
+                        ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
                 }
             }
 
@@ -201,9 +203,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
-                MethodInfo methodInfo = typeof(ScriptManager).GetMethods(BindingFlags.NonPublic | BindingFlags.Instance)
+                if (((UpdatePanel)sender).FindControl("lnkDownload") != null)
+                {
+                    MethodInfo methodInfo = typeof(ScriptManager).GetMethods(BindingFlags.NonPublic | BindingFlags.Instance)
                 .Where(i => i.Name.Equals("System.Web.UI.IScriptManagerInternal.RegisterUpdatePanel")).First();
-                methodInfo.Invoke(ScriptManager.GetCurrent(Page), new object[] { sender as UpdatePanel });
+                    methodInfo.Invoke(ScriptManager.GetCurrent(Page), new object[] { sender as UpdatePanel });
+                }
             }
             catch (Exception ex)
             {
@@ -255,7 +260,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 //Add the columns to the datatable            
                 uc_GridView.AllowPaging = false;
-                DataBind();
+                if (uc_GridView.DataSource != null)
+                    DataBind();
                 if (uc_GridView.HeaderRow != null)
                 {
                     for (int header = 1; header < uc_GridView.HeaderRow.Cells.Count - 2; header++)

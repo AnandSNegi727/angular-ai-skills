@@ -39,20 +39,12 @@
             </asp:TemplateField>
             <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
                 <HeaderTemplate>
-                    <asp:UpdatePanel ID="upDownload" runat="server" OnUnload="upDownload_Unload" ChildrenAsTriggers="true">
-                        <ContentTemplate>
                             <asp:LinkButton ID="lnkDownload" runat="server" OnClick="lnkDownload_Click">
                                 <i class="fa fa-solid fa-download"></i>
                             </asp:LinkButton>
-                        </ContentTemplate>
-                        <Triggers>
-                            <asp:PostBackTrigger ControlID="lnkDownload" />
-                        </Triggers>
-                    </asp:UpdatePanel>
-
                 </HeaderTemplate>
             </asp:TemplateField>
-        </Columns>
+        </Columns>        
         <HeaderStyle Font-Bold="True" ForeColor="Black" />
     </asp:GridView>
 </div>
