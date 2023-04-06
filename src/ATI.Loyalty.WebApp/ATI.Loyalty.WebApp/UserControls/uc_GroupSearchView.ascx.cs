@@ -245,19 +245,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
                         e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
                         e.Row.Cells[(int)RowIndex.Status].Text = e.Row.Cells[(int)RowIndex.Status].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
-                        if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 20)}..";
                         }
 
-                        if (e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.GroupTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.GroupTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Substring(0, 20)}..";
                         }
 
-                        if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20)}..";
                         }
                     }
                     break;
@@ -283,14 +283,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             lstGroupTypeSearch.Items.Clear();
             try
             {
-                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
-                foreach (var groupTypeItem in groupTypes)
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true});                
+				foreach (var groupTypeItem in groupTypes)
                 {
                     ListItem lsItem = new ListItem
                     {
                         Text = groupTypeItem.GroupTypeName,
                         Value = groupTypeItem.GroupTypeId.ToString(),
-                        Selected = true
+                        Selected = true                        
                     };
                     lstGroupTypeSearch.Items.Add(lsItem);
                 }
@@ -347,8 +347,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GroupMasterID = x.GroupMasterID,
                 Status = x.Active.GetValueOrDefault().ToString(),
                 ContactName = x.ContactName,
-                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
-                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
+                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
+                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
                 GroupName = x.GroupName,
                 GroupTypeName = x.GroupTypeName
             }).ToList();

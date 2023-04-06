@@ -1,4 +1,5 @@
 using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
@@ -225,6 +226,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     if (promo.TransactionTypeName.IsIn(BucketTransactionType.NCEPIn.Description(), BucketTransactionType.NCEPOut.Description()))
                     {
                         promo.Originator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Slots.ToString();
+                    }
+                    if (promo.TransactionTypeName == BucketTransactionType.Void.Description() && promo.InterfaceName.IsIn(InterfacesEnum.Mobility.GetDescription()))
+                    {
+                        promo.UserName = promo.InterfaceName;
                     }
                 }
             }

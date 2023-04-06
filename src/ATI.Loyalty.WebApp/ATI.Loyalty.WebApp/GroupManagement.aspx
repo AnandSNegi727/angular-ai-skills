@@ -83,9 +83,9 @@
     <!-- jQuery UI 1.11.4 -->
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
+    <%--<script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>--%>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+    <%--<script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>--%>
     <script language="javascript" type="text/javascript">
         $(document).ready(function () {
         });
@@ -97,7 +97,7 @@
         <div class="col-12 col-md-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title"><%= Localize("GROUP_MANAGEMENT_TITLE") %></h3>
+                    <h3 class="card-title"><asp:Literal runat="server" Text="<%$Resources:GROUP_MANAGEMENT_TITLE%>" /></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -136,9 +136,10 @@
                                                     <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />                                                    
                                                 </div>
                                             </asp:Panel>
-                                            <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
+                                                    <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
                                                 <uc2:uc_MasterOptions runat="server" ID="uc_MasterOption" />
                                             </asp:Panel>
+                                            
                                         </div>
                                     </div>
                                 </div>

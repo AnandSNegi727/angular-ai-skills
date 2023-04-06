@@ -132,7 +132,10 @@ namespace ATI.Loyalty.WebApp
                     _filterRatingData = null;
 
                     DefaultTripsTab();
-                    BindAllDataForTripRatings(true, true);
+                    if (dvTripPlayerRatings.Visible)
+                    {
+                        BindAllDataForTripRatings(true, true);
+                    }
                 }
 
                 if (Session[AppConstants.TRIP_SELECTED_TripNumber] != null

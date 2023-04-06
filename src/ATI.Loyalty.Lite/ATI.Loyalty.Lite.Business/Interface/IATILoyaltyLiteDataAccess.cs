@@ -468,5 +468,10 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <returns></returns>
         DataSet PlayerOfferBulkUpdate(long? offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource, string ipAddress, string comment, long? reasonId, long overrideTypeId);
 
+        bool IsAccountDigitConversionEnabled();
+        decimal GetPlayerCashBackPointPromoBalance(long playerID);
+        decimal GetPlayerCashBackPointBonusBalance(long playerID);
+        decimal GetPlayerCashBackPointBaseBalance(long playerID);
+        decimal GetPlayerCompPromoBalance(long playerID);
     }
 }

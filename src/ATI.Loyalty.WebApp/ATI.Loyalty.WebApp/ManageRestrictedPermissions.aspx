@@ -110,13 +110,13 @@
                                                 AutoGenerateBands="False" AutoGenerateColumns="False" DataKeyFields="FunctionID" BorderStyle="None"
                                                 EnableDataViewState="True" EnableAjax="False" OnDataFiltering="wdgEditFunction_DataFiltering">
                                                 <Columns>
-                                                    <ig:BoundDataField DataFieldName="FunctionID" Key="FunctionID" CssClass="wdgEditFunctionHide" Width="0">
+                                                    <ig:BoundDataField DataFieldName="FunctionID" Hidden="true" Key="FunctionID" CssClass="wdgEditFunctionHide" Width="0">
                                                         <Header CssClass="wdgEditFunctionHide" />
                                                     </ig:BoundDataField>
                                                     <ig:BoundCheckBoxField DataFieldName="IsRestricted" Key="IsRestricted"
-                                                        Header-Text="<input type='checkbox' Style='margin-left:-9px;' onchange='headerCheckedChangedHandler(this);'"
+                                                        Header-Text="<input type='checkbox' Style='margin-left:0px;' onchange='headerCheckedChangedHandler(this);'"
                                                         CssClass="wdgEditFunctionCheck"
-                                                        Width="20px">
+                                                        Width="25px">
                                                         <Header CssClass="wdgEditFunctionCheck1" />
                                                     </ig:BoundCheckBoxField>
                                                     <ig:BoundDataField DataFieldName="FunctionCode" Key="FunctionCode" Header-Text="Permission Name" CssClass="wdgEditFunctionPerm">
