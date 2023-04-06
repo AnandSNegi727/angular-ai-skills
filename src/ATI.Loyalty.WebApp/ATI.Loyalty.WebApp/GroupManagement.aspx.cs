@@ -100,10 +100,5 @@ namespace ATI.Loyalty.WebApp
         {
 
         }
-
-        protected void btnViewGroups_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

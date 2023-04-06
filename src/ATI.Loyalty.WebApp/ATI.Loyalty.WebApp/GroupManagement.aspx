@@ -133,8 +133,7 @@
                                             <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
                                                 <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
                                                 <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                    <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />
-                                                    <asp:Button ID="btnViewGroups" OnClick="btnViewGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:ViewGroups %>" ToolTip="<%$Resources:ViewGroups %>" />
+                                                    <asp:Button ID="btnCopyGroups" OnClick="btnCopyGroups_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CopyGroups %>" ToolTip="<%$Resources:CopyGroups %>" />                                                    
                                                 </div>
                                             </asp:Panel>
                                                     <asp:Panel ID="pnlMasterOptions" Width="100%" runat="server" Visible="false">
