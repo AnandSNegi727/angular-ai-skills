@@ -139,12 +139,15 @@
                                             OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false"
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
+                                            OnPositiveClicking="grid_GroupList_ViewClicking"
                                             DownloadVisible="true"
                                             DownloadFileName="Groups"
                                             NegativeActionVisible="false"
-                                            PositiveActionVisible="false"
+                                            PositiveActionVisible="true"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
-                                            PageSize="10" CheckBoxVisible="true" />
+                                            PageSize="10" CheckBoxVisible="false"
+                                            ActionPositiveText="<%$Resources:View %>" 
+                                             />
                                     </div>
                                 </div>
                                 <div class="row justify-content-center">

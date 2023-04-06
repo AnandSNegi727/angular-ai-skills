@@ -160,7 +160,7 @@
                                                                 <span>End Date</span>
                                                                 <span class="error">*</span>
                                                                 <div class="input-group date datePicker" id="endDate" data-target-input="nearest">
-                                                                    <asp:TextBox ID="txtGroupEndDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" onblur="javascript:SetEndTime(this.value)" />
+                                                                    <asp:TextBox ID="txtGroupEndDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" />
                                                                     <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
                                                                         <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                                     </div>

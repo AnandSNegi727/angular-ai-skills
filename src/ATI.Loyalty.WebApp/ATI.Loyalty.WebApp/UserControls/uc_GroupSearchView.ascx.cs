@@ -24,7 +24,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             StartDate = 5,
             EndDate = 6,
             Status = 7,
-            Delete = 8
+            Action = 8            
         };
 
         private List<Groups.GroupModel> Groups
@@ -77,6 +77,20 @@ namespace ATI.Loyalty.WebApp.UserControls
             catch (Exception ex)
             {
                 LoggingManager.WriteError($"Error occurred while selecting row in Groups' grid : {ex}");
+            }
+        }
+        protected void grid_GroupList_ViewClicking(object sender, EventArgs e)
+        {
+            try
+            {
+                LinkButton viewGroupButttom = (LinkButton)sender;
+                GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
+                var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
+                Response.Redirect($"ManageGroupDefinition.aspx?groupId={id}");
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occurred while viewing row in Groups' grid : {ex}");
             }
         }
 
@@ -153,7 +167,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = true;
+                        
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
@@ -178,6 +193,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].Text = Localize("Status");
+
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Action].Text = Localize("Action");
                     }
                     break;
                 case DataControlRowType.Footer:
@@ -190,7 +209,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.Status].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
                     }
                     break;
                 case DataControlRowType.DataRow:
@@ -203,14 +222,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = true;                        
+
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(20);
+                        e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);                        
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
 
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
@@ -218,6 +239,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
