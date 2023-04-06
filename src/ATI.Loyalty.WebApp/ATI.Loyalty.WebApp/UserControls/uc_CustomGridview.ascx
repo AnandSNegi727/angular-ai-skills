@@ -39,7 +39,7 @@
             </asp:TemplateField>
             <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
                 <HeaderTemplate>
-                            <asp:LinkButton ID="lnkDownload" runat="server" OnClick="lnkDownload_Click">
+                            <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="Download" OnClick="lnkDownload_Click">
                                 <i class="fa fa-solid fa-download"></i>
                             </asp:LinkButton>
                 </HeaderTemplate>
