@@ -132,6 +132,9 @@
   <data name="EditConfigurableExclusion" xml:space="preserve">
     <value>Edit Configurable Exclusion</value>
   </data>
+  <data name="EditNotAllowed" xml:space="preserve">
+    <value>Restrictions update not allowed as plan is assigned to Patron.</value>
+  </data>
   <data name="ErrorMessage" xml:space="preserve">
     <value>Error occurred while saving the exclusion Plan Type.</value>
   </data>
