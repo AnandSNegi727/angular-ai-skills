@@ -1,4 +1,5 @@
 using Ati.Buckets.Gateway.Client;
+using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
@@ -24,8 +25,8 @@ namespace ATI.Loyalty.WebApp
 		protected void Application_Start(object sender, EventArgs e)
 		{
 			string connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
-			if (!ATI.Loyalty.Common.Container.Unity.IsRegistered<IRepositoryHelper>())
-				ATI.Loyalty.Common.Container.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+			if (!ContainerUnity.IsRegistered<IRepositoryHelper>())
+				ContainerUnity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
 
 			getCachedObjects();
 		}
