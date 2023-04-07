@@ -1,7 +1,3 @@
-using System;
-using System.Configuration;
-using System.Web;
-using System.Web.SessionState;
 using Ati.Buckets.Gateway.Client;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
@@ -9,10 +5,14 @@ using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using System;
+using System.Configuration;
+using System.Web;
+using System.Web.SessionState;
 
 namespace ATI.Loyalty.WebApp
 {
-	public class Global : System.Web.HttpApplication, IReadOnlySessionState
+    public class Global : System.Web.HttpApplication, IReadOnlySessionState
 	{
 		#region CACHE REFRESH
 
