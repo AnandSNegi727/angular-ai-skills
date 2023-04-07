@@ -49,5 +49,6 @@ namespace ATI.Loyalty.Lite.Entity
         public string TypeOwner { get; set; }
         [DataMember]
         public List<CommentEntry> CommentEntry { get; set; }
+
     }
 }
