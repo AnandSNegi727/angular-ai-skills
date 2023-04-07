@@ -726,8 +726,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
                         ResetControls();
                     }
 
-                    ResetControlForEdit(plan);
-                    chkActive.Enabled = !plan.IsActiveOnPlayer;
+                    ResetControlForEdit(plan);                    
                     txtPlanName.Text = plan.ExclusionPlanName;
                     hdnTxtPlanName.Value = plan.ExclusionPlanNameString;
                     txtDescription.Text = plan.ExclusionPlanDescription;
@@ -819,6 +818,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
             {
                 btnExcludeOne.Text = "\r\n <i class=\"fa fa-2x fa-step-backward text-info\"></i>\r\n";
             }
+            chkActive.Enabled = !plan.IsActiveOnPlayer;
         }
 
         /// <summary>
