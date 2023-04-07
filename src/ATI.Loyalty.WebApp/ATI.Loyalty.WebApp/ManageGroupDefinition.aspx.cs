@@ -150,7 +150,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     ddlCity.SelectedIndex=-1;
                 }
-                txtZip.Text = groupForEdit.GroupAddress.ZipCodeID;
+                txtZip.Text = groupForEdit.GroupAddress.ZipCode;
             }
             if(groupForEdit.GroupAttribute != null)
             { 
@@ -525,7 +525,7 @@ namespace ATI.Loyalty.WebApp
                 groupForCreation.GroupAddress.CountryCodeID = GetDdlSelectedValue(ddlcountry);
                 groupForCreation.GroupAddress.StateCodeID = GetDdlSelectedValue(ddlState);
                 groupForCreation.GroupAddress.CityCodeID = GetDdlSelectedValue(ddlCity);
-                groupForCreation.GroupAddress.ZipCodeID = string.IsNullOrWhiteSpace(txtZip.Text) ? null : txtZip.Text;
+                groupForCreation.GroupAddress.ZipCode = string.IsNullOrWhiteSpace(txtZip.Text) ? null : txtZip.Text;
                 groupForCreation.Active= chkActive.Checked;
                 groupForCreation.GroupHosts = GetHosts();
                 groupForCreation.GroupProperties = GetSelectedPropertyIds().ToList();
