@@ -64,7 +64,7 @@ namespace ATI.Loyalty.Lite.Entity
             {
                 if (Edited)
                 {
-                    return string.Format("Edited by {0} on {1}", $"{User}-{UpdatedBy}", UpdatedDate);
+                    return string.Format("Edited by {0} on {1}", User, UpdatedDate);
                 }
                 else if (IsOriginalComment)
                 {
@@ -72,7 +72,7 @@ namespace ATI.Loyalty.Lite.Entity
                 }
                 else
                 {
-                    return string.Format("Reply by {0} on {1}", $"{User}-{CreatedBy}", CreatedDate);
+                    return string.Format("Reply by {0} on {1}", User, CreatedDate);
                 }
             }
         }
