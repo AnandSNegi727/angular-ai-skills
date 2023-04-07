@@ -80,7 +80,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnGroup_Click(object sender, EventArgs e)
         {
             var selected = sender as LinkButton;
-            short grpId = 1; //To Change
+            int grpId = 1; //To Change
             if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
@@ -208,7 +208,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
-            short grpId = 1;//todo set GroupId
+            int grpId = 1;//todo set GroupId
             if(btnContactPerson.CssClass == "nav-link active")
             {
                 var manageContacts = this.Page as ManageContactPersons;
