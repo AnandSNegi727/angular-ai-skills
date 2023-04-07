@@ -117,7 +117,7 @@
                                                                         <span class="font-weight-bold">Set All Player as</span>
                                                                     </div>
                                                                     <div class="col col-md">
-                                                                        <asp:DropDownList ID="ddlPlayerAction" runat="server" CssClass="form-control form-control-sm">
+                                                                        <asp:DropDownList ID="ddlPlayerAction" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerAction_SelectedIndexChanged">
                                                                             <asp:ListItem Text="Select" Value="0" />
                                                                             <asp:ListItem Text="Earner" Value="1" />
                                                                             <asp:ListItem Text="Redeemer" Value="2" />
