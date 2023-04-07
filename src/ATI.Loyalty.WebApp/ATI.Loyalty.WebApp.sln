@@ -289,8 +289,8 @@ Global
 		{31700135-678D-40ED-AD96-3EEC18A8232B} = {8929C12D-630C-4782-A213-16FF26845865}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = ges\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;ges\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Common.6.0.1304.0\lib\NET45;seLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Logging.6.0.1304.0\lib\NET45;seLibrary.Common.NetCore.6.3.0\lib\NET45;seLibrary.Data.NetCore.6.3.2\lib\NET45
-		EnterpriseLibraryConfigurationToolBinariesPath = ges\Unity.2.1.505.0\lib\NET35;ges\Unity.Interception.2.1.505.0\lib\NET35;ges\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
 		SolutionGuid = {B6C04EA8-739E-47BA-A87D-3087AA4C1E83}
+		EnterpriseLibraryConfigurationToolBinariesPath = ges\Unity.2.1.505.0\lib\NET35;ges\Unity.Interception.2.1.505.0\lib\NET35;ges\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = ges\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;ges\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Common.6.0.1304.0\lib\NET45;seLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Logging.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal
