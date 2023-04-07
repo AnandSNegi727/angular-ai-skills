@@ -94,7 +94,7 @@ namespace ATI.Loyalty.Lite.Entity
 
                 if (Edited)
                 {
-                    sb.AppendFormat("Edited by {0} on {1}", UpdatedBy, UpdatedDate);
+                    sb.AppendFormat("Edited by {0} on {1}", User, UpdatedDate);
                 }
 
                 return sb.ToString();
