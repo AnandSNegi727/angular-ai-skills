@@ -1,4 +1,6 @@
+using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.OfferImport.Common;
 using ATI.Loyalty.OfferImport.Entities;
@@ -21,7 +23,7 @@ namespace ATI.Loyalty.OfferImport
             try
             {
                 if (SetConnectionStringValues())
-                {
+                {                    
                     App.IsConnectionStringFetched = true;
                     if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["DefaultCulture"]))
                     {
@@ -83,6 +85,10 @@ namespace ATI.Loyalty.OfferImport
                     }
                     App.IsClientSecretDecrypted = true;
                     string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, decryptedClientSecret, backendApiUrl, clientId, "Offer Import");
+
+                    if (!Unity.IsRegistered<IRepositoryHelper>())
+                        Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+
                     var settings = ConfigurationManager.ConnectionStrings;
                     var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
                     collection.SetValue(settings, false);
