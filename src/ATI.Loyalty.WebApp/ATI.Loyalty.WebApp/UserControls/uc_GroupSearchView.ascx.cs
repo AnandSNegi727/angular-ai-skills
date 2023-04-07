@@ -301,9 +301,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private List<short> GetUIGroupTypes()
+        private List<int> GetUIGroupTypes()
         {
-            List<short> groupTypeIds = new List<short>();
+            List<int> groupTypeIds = new List<int>();
             var groupTypeSelectionCount = lstGroupTypeSearch.Items.Cast<ListItem>().Where(item => item.Selected).Count();
             if (groupTypeSelectionCount > 0)
             {
@@ -311,7 +311,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (item.Selected)
                     {
-                        groupTypeIds.Add(Convert.ToInt16(item.Value));
+                        groupTypeIds.Add(Convert.ToInt32(item.Value));
                     }
                 }
             }
@@ -319,7 +319,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 foreach (ListItem item in lstGroupTypeSearch.Items)
                 {
-                    groupTypeIds.Add(Convert.ToInt16(item.Value));
+                    groupTypeIds.Add(Convert.ToInt32(item.Value));
                 }
             }
             return groupTypeIds;

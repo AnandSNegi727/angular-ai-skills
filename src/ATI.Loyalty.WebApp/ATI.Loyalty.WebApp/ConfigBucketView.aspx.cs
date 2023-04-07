@@ -2086,7 +2086,7 @@ namespace ATI.Loyalty.WebApp
                 chkExtAllowExceptionView.Checked = bucketView.IsAllowExceptionViews;
                 btnExtException.Visible = btnExtException.Enabled = chkExtAllowExceptionView.Checked;
                 chkExtAllowAward.Checked = bucketView.IsAllowAwards;
-                chkExtAllowReward.Checked = bucketView.IsAllowCorporateRewards;
+                chkExtAllowReward.Checked = bucketView.IsAllowGroupRewards;
                 chkCashable.Checked = bucketView.IsCashable;
                 chkComps.Checked = bucketView.IsComp;
                 chkDownloadable.Checked = bucketView.IsDownloadable;
@@ -2208,7 +2208,7 @@ namespace ATI.Loyalty.WebApp
 
                 // Getting setting info
                 _eBucketViewInfo.IsAllowAwards = chkExtAllowAward.Checked;
-                _eBucketViewInfo.IsAllowCorporateRewards = chkExtAllowReward.Checked;
+                _eBucketViewInfo.IsAllowGroupRewards = chkExtAllowReward.Checked;
                 _eBucketViewInfo.IsAllowExceptionViews = chkExtAllowExceptionView.Checked;
                 _eBucketViewInfo.IsDownloadable = chkDownloadable.Checked;
                 _eBucketViewInfo.IsCashable = chkCashable.Checked;
