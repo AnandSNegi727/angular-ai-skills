@@ -295,7 +295,8 @@ namespace BUSINESS.DAL
                                 TimePeriodId = DBUtil.Parse<long>(row["TimePeriodId"], 0),
                                 TimePeriod = DBUtil.Parse<string>(row["TimePeriod"], string.Empty),
                                 TimeValue = DBUtil.Parse<long>(row["TimeValue"], 0),
-                                ExclusionPlanNameString = DBUtil.Parse<string>(row["StatusCode"], string.Empty)
+                                ExclusionPlanNameString = DBUtil.Parse<string>(row["StatusCode"], string.Empty),
+                                IsActiveOnPlayer = DBUtil.Parse<bool>(row["IsActiveOnPlayer"], false)
                             });
                         }
 
