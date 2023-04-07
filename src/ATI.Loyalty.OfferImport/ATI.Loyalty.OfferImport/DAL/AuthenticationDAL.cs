@@ -12,6 +12,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.Common.Business.System.Configuration;
 
 namespace ATI.Loyalty.OfferImport.DAL
 {
@@ -111,7 +112,8 @@ namespace ATI.Loyalty.OfferImport.DAL
                         dv.RowFilter = FILTER;
                         long userDirectoryDefaultPropertyId = Convert.ToInt64(dv.Table.Rows.Count > 0 ? dv[0][0] : dsProperty.Tables[0].Rows[0][0]);
                         bool isRestrictTransaction;
-                        NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(Constants.LoyaltyCoreDB);
+                        IConfigurationBLL configBll = new ConfigurationBLL();
+                        NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(configBll);
                         string ipAddress = NetworkSubnetHelper.GetVisitorIpAddress();
                         long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(userDirectoryDefaultPropertyId, out isRestrictTransaction, ipAddress);
                         App.UserDefaultPropId = finalPropertyId;
