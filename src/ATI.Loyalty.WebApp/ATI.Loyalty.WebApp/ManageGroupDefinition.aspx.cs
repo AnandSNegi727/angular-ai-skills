@@ -181,8 +181,12 @@ namespace ATI.Loyalty.WebApp
             List<Property> remainingProperties = allProperties;
             foreach (var propertyId in groupForEdit.GroupProperties)
             {
-                selectedProperties.Add(allProperties.Where(p=>p.PropertyID==propertyId).FirstOrDefault());
-                remainingProperties.RemoveAll(p => p.PropertyID == propertyId);
+                var matchedProperty = allProperties.Where(p => p.PropertyID == propertyId).FirstOrDefault();
+                if (matchedProperty != null)
+                {
+                    selectedProperties.Add(matchedProperty);
+                    remainingProperties.RemoveAll(p => p.PropertyID == propertyId);
+                }                
             }
             BindListBoxProperties(lstPropertiesIncluded, selectedProperties);
             BindListBoxProperties(lstExcludedProperties, remainingProperties);
@@ -206,7 +210,6 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
-
                 if (groupTypes != null && groupTypes.Count() > 0)
                 {                    
                     UIUtility.BindDropDown(ddlGroupType, groupTypes, GROUPTYPENAME, GROUPTYPEID);
