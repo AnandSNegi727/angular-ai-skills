@@ -5,17 +5,28 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Web.UI.WebControls;
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
+using BUSINESS.Utility;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -25,6 +36,7 @@ namespace ATI.Loyalty.WebApp
         private const string CONFIGURE = "Configure";
         private const string FIELD_ID = "ID";
         private const string FIELD_NAME = "Name";
+        private const string DISPLAY_NAME = "DisplayName";
         private const string MASTER_EVENT_NAME = "MasterEventName";
         private const string EVENT_MASTER_ID = "EventMasterID";
         private const string EVENT_NAME = "EventName";
@@ -33,6 +45,7 @@ namespace ATI.Loyalty.WebApp
         private const string BLOCK_NAME = "BlockName";
         private const string BENEFITID = "BenefitID";
         private const string BENEFITNAME = "BenefitName";
+        private const string STARTDATE = "EndDate";
         private const string ENDDATE = "EndDate";
         #endregion
 
@@ -49,6 +62,8 @@ namespace ATI.Loyalty.WebApp
         /// The object group permission
         /// </summary>
         GroupPermissionInfo _objGroupPermission;
+
+        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
         #endregion
 
 
@@ -76,6 +91,18 @@ namespace ATI.Loyalty.WebApp
         {
             get => (List<GroupMasterBenefits>)ViewState["SelectedBenefits"];
             set => ViewState["SelectedBenefits"] = value;
+        }
+
+        private List<BucketInfo> BucketInfoCollection
+        {
+            get => (List<BucketInfo>)ViewState["BucketInfo"];
+            set => ViewState["BucketInfo"] = value;
+        }
+
+        private List<BucketViewInfo> BucketViewCollection
+        {
+            get { return (List<BucketViewInfo>)ViewState["BucketViewMasterList"]; }
+            set { ViewState["BucketViewMasterList"] = value; }
         }
 
         #endregion Properties
@@ -114,14 +141,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits();
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
                 if (benefits != null && benefits.Count() > 0)
                 {
                     UIUtility.BindListBox(lstBenefits, benefits.OrderByDescending(x => x.IsConfigurable).ThenBy(y => y.BenefitName), BENEFITNAME, BENEFITID);
-                    //lstBenefits.DataSource = benefits.OrderByDescending(x => x.IsConfigurable).ThenBy(y => y.BenefitName);
-                    //lstBenefits.DataValueField = BENEFITID;
-                    //lstBenefits.DataTextField = BENEFITNAME;
-                    //lstBenefits.DataBind();
                     Benefits = benefits;
                 }
             }
@@ -199,9 +222,14 @@ namespace ATI.Loyalty.WebApp
             {
                 ValidateFromAndtoDate(out validFrom, out validTo);
                 DataTable dtEventDetails = new EventManagementDal().GetMasterEventDetails(value: "2"); // Active Events
-                if (dtEventDetails != null && dtEventDetails.Rows.Count > 0 && dtEventDetails.AsEnumerable().Where(row => row.Field<DateTime>(ENDDATE) >= validFrom && row.Field<DateTime>(ENDDATE) <= validTo).Count() > 0)
+                if (dtEventDetails != null && dtEventDetails.Rows.Count > 0 
+                    && dtEventDetails.AsEnumerable().Where(row => (row.Field<DateTime>(ENDDATE) >= validFrom && row.Field<DateTime>(ENDDATE) <= validTo) ||
+                                                                  (row.Field<DateTime>(STARTDATE) >= validFrom && row.Field<DateTime>(STARTDATE) <= validTo)).Count() > 0)
                 {
-                    DataTable dtFiltered = dtEventDetails.AsEnumerable().Where(row => row.Field<DateTime>(ENDDATE) >= validFrom && row.Field<DateTime>(ENDDATE) <= validTo).OrderBy(row => row.Field<String>(MASTER_EVENT_NAME)).CopyToDataTable();
+                    DataTable dtFiltered = dtEventDetails.AsEnumerable()
+                                          .Where(row => (row.Field<DateTime>(ENDDATE) >= validFrom && row.Field<DateTime>(ENDDATE) <= validTo) ||
+                                                        (row.Field<DateTime>(STARTDATE) >= validFrom && row.Field<DateTime>(STARTDATE) <= validTo))
+                                          .OrderBy(row => row.Field<String>(MASTER_EVENT_NAME)).CopyToDataTable();
                     if (dtFiltered != null)
                     {
                         UIUtility.BindDropDown(ddlEvent, dtFiltered, MASTER_EVENT_NAME, EVENT_MASTER_ID);
@@ -211,7 +239,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     ddlEvent.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
                 }
-                BindEventSchedulesAndBlocks(Convert.ToInt64(GlobalConstants.NEGONE));
+                BindEventSchedules(Convert.ToInt64(GlobalConstants.NEGONE));
             }
             catch (Exception ex)
             {
@@ -220,18 +248,16 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Bind Event's Schedules and Blocks
+        /// Bind Event's Schedules
         /// </summary>
-        private void BindEventSchedulesAndBlocks(long masterEventId)
+        private void BindEventSchedules(long masterEventId)
         {
             try
             {
                 if (masterEventId == Convert.ToInt64(GlobalConstants.NEGONE))
                 {
                     ddlEBSchedule.Items.Clear();
-                    ddlBlock.Items.Clear();
                     ddlEBSchedule.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
-                    ddlBlock.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
                 }
                 else
                 {
@@ -239,12 +265,50 @@ namespace ATI.Loyalty.WebApp
                     var dsMasterEventDetails = _objEventManagementDal.GetMasterEventDetailsByMasterEventId(masterEventId, 0);
                     if (dsMasterEventDetails != null && dsMasterEventDetails.Tables.Count > 1 && dsMasterEventDetails.Tables[1] != null)
                     {
-                        UIUtility.BindDropDown(ddlEBSchedule, dsMasterEventDetails.Tables[1], EVENT_NAME, EVENT_ID);
+                        UIUtility.BindDropDown(ddlEBSchedule, dsMasterEventDetails.Tables[1].AsEnumerable().OrderBy(row => row.Field<String>(EVENT_NAME)).CopyToDataTable(), EVENT_NAME, EVENT_ID);
                     }
+                    else
+                    {
+                        ddlEBSchedule.Items.Clear();
+                        ddlEBSchedule.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
+                    }
+                }
+                BindEventBlocks(masterEventId, Convert.ToInt64(GlobalConstants.NEGONE));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+
+        /// <summary>
+        /// Bind Event's Schedules and Blocks
+        /// </summary>
+        private void BindEventBlocks(long masterEventId, long eventId)
+        {
+            try
+            {
+                if (masterEventId == Convert.ToInt64(GlobalConstants.NEGONE) || eventId == Convert.ToInt64(GlobalConstants.NEGONE))
+                {
+                    ddlBlock.Items.Clear();
+                    ddlBlock.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
+                }
+                else
+                {
+                    var _objEventManagementDal = new EventManagementDal();
+                    var dsMasterEventDetails = _objEventManagementDal.GetMasterEventDetailsByMasterEventId(masterEventId, 0);
                     if (dsMasterEventDetails != null && dsMasterEventDetails.Tables.Count > 2 && dsMasterEventDetails.Tables[2] != null)
                     {
-                        UIUtility.BindDropDown(ddlBlock, dsMasterEventDetails.Tables[2], BLOCK_NAME, EVENT_BLOCK_ID);
+                        DataTable dtFiltered = dsMasterEventDetails.Tables[2].AsEnumerable().Where(row => row.Field<long>(EVENT_ID) == eventId).OrderBy(row => row.Field<String>(BLOCK_NAME)).CopyToDataTable();
+                        if (dtFiltered != null)
+                        {
+                            UIUtility.BindDropDown(ddlBlock, dtFiltered, BLOCK_NAME, EVENT_BLOCK_ID);
+                            return;
+                        }
                     }
+                    ddlBlock.Items.Clear();
+                    ddlBlock.Items.Insert(0, new ListItem() { Text = GlobalConstants.SELECT, Value = GlobalConstants.NEGONE });
                 }
             }
             catch (Exception ex)
@@ -265,7 +329,8 @@ namespace ATI.Loyalty.WebApp
                 var lstPeriodicAwards = _objPeriodicAwardsManager.GetPeriodicGroups();
                 if (lstPeriodicAwards != null && lstPeriodicAwards.Count > 0)
                 {
-                    lstPeriodicAwards = lstPeriodicAwards.Where(x => x.EndDate != null && x.EndDate >= validFrom && x.EndDate <= validTo).ToList();
+                    lstPeriodicAwards = lstPeriodicAwards.Where(x => (x.EndDate != null && x.EndDate >= validFrom && x.EndDate <= validTo) || 
+                                                                     (x.StartDate != null && x.StartDate <= validFrom && x.EndDate >= validFrom)).ToList();
                     if (lstPeriodicAwards != null)
                     {
                         UIUtility.BindDropDown(ddlPeriodicAward, lstPeriodicAwards, FIELD_NAME, FIELD_ID);
@@ -316,6 +381,77 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        /// <summary>
+        /// Bind Rewards
+        /// </summary>
+        private void BindRewards()
+        {
+            try
+            {
+                if (this.BucketInfoCollection.IsNullOrEmpty())
+                {
+                    this.BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+                }
+
+                if (this.BucketViewCollection.IsNullOrEmpty())
+                {
+                    List<BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
+                    if (extendedBucketViewList != null)
+                    {
+                        extendedBucketViewList = extendedBucketViewList.Where(x =>
+                            x.IsActive && (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0)).ToList();
+                        List<long> adGroupIds = this.GetAdGroupIds();
+                        var bucketViewAdGroups = _bucketPermissionDal.GetAllBucketViewAdGroup(adGroupIds);
+                        ValidateBucketViewRequest request = new ValidateBucketViewRequest()
+                        {
+                            BucketViewsToValidate = extendedBucketViewList,
+                            Buckets = this.BucketInfoCollection,
+                            BucketViewAdGroups = bucketViewAdGroups,
+                            BucketStatuses = new[] { BucketStatus.Active },
+                            CurrentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP])),
+                            ExcludeDComp = true,
+                            ExcludeFreePlayBuckets = true,
+                            ExcludeTierPoint = true,
+                            ExcludePromo = true
+                        };
+
+                        var response = BucketViewsHelper.Instance().ValidateBucketViews(request);
+                        this.BucketViewCollection = response.ValidBucketViews;
+                    }
+                }
+                if (this.BucketViewCollection != null)
+                {
+                    UIUtility.BindDropDown(ddlRewards, this.BucketViewCollection.OrderBy(x => x.DisplayName), DISPLAY_NAME, FIELD_ID);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+
+        private List<long> GetAdGroupIds()
+        {
+            List<long> adGroupIds = null;
+            try
+            {
+                SessionInfo objSessionInfo = new SessionInfo();
+                objSessionInfo = (SessionInfo)Session[GlobalConstants.USER_SESSION_DATA];
+                if (objSessionInfo != null)
+                {
+                    AccessControlManager objaccesscontrolmanager = new AccessControlManager();
+                    adGroupIds = objaccesscontrolmanager.GetAdGroupList(objSessionInfo.lstActiveDirGrpInfo, objSessionInfo.ADGroups.ToString().Split(',').ToList(), objSessionInfo.GlobalPrivilege);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
+            return adGroupIds;
         }
 
         private bool ValidateControls()
@@ -372,6 +508,11 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_MULTIPLIER_SELECTION");
                         return false;
                     }
+                    //else if (item.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()) && ddlRewards.SelectedValue == GlobalConstants.NEGONE)
+                    //{
+                    //    lblErrorMessage.Text = Localize("VALIDATION_REWARDS_SELECTION");
+                    //    return false;
+                    //}
                 }
                 lblErrorMessage.Text = string.Empty;
                 return true;
@@ -384,9 +525,13 @@ namespace ATI.Loyalty.WebApp
 
         protected void ddlEvent_SelectedIndexChanged(object sender, EventArgs e)
         {
-            BindEventSchedulesAndBlocks(Convert.ToInt64(ddlEvent.SelectedValue));
+            BindEventSchedules(Convert.ToInt64(ddlEvent.SelectedValue));
         }
 
+        protected void ddlEBSchedule_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            BindEventBlocks(Convert.ToInt64(ddlEvent.SelectedValue),Convert.ToInt64(ddlEBSchedule.SelectedValue));
+        }
 
         /// <summary>
         /// Handle rptConfigureBenefits_ItemCommand for configuring Benefits
@@ -455,6 +600,11 @@ namespace ATI.Loyalty.WebApp
                             divPeriodicMultiplier.Visible = true;
                             BindPeriodicMultiplier();
                         }
+                        //else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        //{
+                        //    divRewards.Visible = true;
+                        //    BindRewards();
+                        //}
                     }
                     else
                     {
@@ -486,6 +636,10 @@ namespace ATI.Loyalty.WebApp
                         {
                             divPeriodicMultiplier.Visible = false;
                         }
+                        //else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        //{
+                        //    divRewards.Visible = false;
+                        //}
                     }
                     if (selectedCount == 0)
                     {
@@ -511,8 +665,6 @@ namespace ATI.Loyalty.WebApp
         {
             ValidateControls();
         }
-
-
 
         /// <summary>
         /// Handles the Cancel event of the ucMessage control.
