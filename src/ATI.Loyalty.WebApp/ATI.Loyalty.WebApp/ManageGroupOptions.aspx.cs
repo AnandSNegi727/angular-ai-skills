@@ -409,7 +409,7 @@ namespace ATI.Loyalty.WebApp
                 var dtConfigureBenefits = new DataTable();
                 dtConfigureBenefits.Columns.Add(BENEFITID);
                 dtConfigureBenefits.Columns.Add(BENEFITNAME);
-                short selectedCount = 0;
+                int selectedCount = 0;
                 SelectedBenefits = new List<GroupMasterBenefits>();
                 foreach (ListItem item in lstBenefits.Items)
                 {
@@ -417,7 +417,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         selectedCount++;
                         SelectedBenefits.Add(new GroupMasterBenefits() {BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text});
-                        if (Benefits != null && Benefits.Any(x => x.BenefitID == Convert.ToInt16(item.Value) && x.IsConfigurable))
+                        if (Benefits != null && Benefits.Any(x => x.BenefitID == Convert.ToInt32(item.Value) && x.IsConfigurable))
                         {
                             dtConfigureBenefits.Rows.Add(item.Value, item.Text);
                         }

@@ -76,9 +76,9 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState[COUNTRY] != null) ? (List<Country>)ViewState[COUNTRY] : new List<Country>();
             set => ViewState[COUNTRY] = value;
         }    
-        private short GroupEditId
+        private int GroupEditId
         {
-            get => (ViewState[GROUPEDITID] != null) ? (short)ViewState[GROUPEDITID] : (short)0;
+            get => (ViewState[GROUPEDITID] != null) ? (int)ViewState[GROUPEDITID] : (int)0;
             set => ViewState[GROUPEDITID] = value;
         }
         protected void Page_Load(object sender, EventArgs e)
@@ -107,9 +107,9 @@ namespace ATI.Loyalty.WebApp
 
         private void HandleEditGroup()
         {
-            if (Request.QueryString["groupId"] != null && Convert.ToInt64(Request.QueryString["groupId"]) > 0)
+            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
             {
-                var groupId = GroupEditId = Convert.ToInt16(Request.QueryString["groupId"]);
+                var groupId = GroupEditId = Convert.ToInt32(Request.QueryString["groupId"]);
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
                 RestoreControlsState(groupForEdit);
             }
@@ -594,7 +594,7 @@ namespace ATI.Loyalty.WebApp
             return hosts;
         }
 
-        private DateTimeOffset? ConvertToDateTime(string textDate)
+        private DateTime? ConvertToDateTime(string textDate)
         {
             DateTime.TryParse(textDate, out DateTime dateTime);            
             return dateTime;
