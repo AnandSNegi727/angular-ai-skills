@@ -183,4 +183,7 @@
   <data name="VALIDATION_PERIODIC_MULTIPLIER_SELECTION" xml:space="preserve">
     <value>Please select Periodic Multiplier</value>
   </data>
+  <data name="VALIDATION_REWARDS_SELECTION" xml:space="preserve">
+    <value>Please select Reward</value>
+  </data>
 </root>
