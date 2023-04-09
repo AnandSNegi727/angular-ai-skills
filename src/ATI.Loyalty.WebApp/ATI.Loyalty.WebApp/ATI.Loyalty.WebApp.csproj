@@ -740,6 +740,7 @@
     <Content Include="ManageContactPersons.aspx" />
     <Content Include="ManageGroupDefinition.aspx" />
     <Content Include="ManageGroupOptions.aspx" />
+    <Content Include="ManageGroupPatronDetails.aspx" />
     <Content Include="ManageGroupPatrons.aspx" />
     <Content Include="ManagePeriodicAwards.aspx" />
     <Content Include="ManagePropertyNetworkRange.aspx" />
@@ -4171,6 +4172,13 @@
     </Compile>
     <Compile Include="ManageGroupOptions.aspx.designer.cs">
       <DependentUpon>ManageGroupOptions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageGroupPatronDetails.aspx.cs">
+      <DependentUpon>ManageGroupPatronDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageGroupPatronDetails.aspx.designer.cs">
+      <DependentUpon>ManageGroupPatronDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageGroupPatrons.aspx.cs">
       <DependentUpon>ManageGroupPatrons.aspx</DependentUpon>

@@ -1,0 +1,198 @@
+﻿using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Web.UI.WebControls;
+
+namespace ATI.Loyalty.WebApp
+{
+    // TODO :Work in progress  UI implemented ,
+    // 
+    public partial class ManageGroupPatronDetails : BasePage
+    {
+        private const string XLS_FORMAT = ".XLS";
+        private const string REWARD_GROUP_PATRONS = "RewardGroupPatrons";
+        private const string GROUP_PATRONS = "GroupPatrons";
+        private const string UNIVERSAL_PLAYER_ID = "UniversalPlayerID";
+        private const string PLAYER_NAME = "Player Name";
+        private const string EARNER = "Earner";
+        private const string REDEEMER = "Redeemer";
+
+        public int GroupMasterId
+        {
+            get
+            {
+                if (Request.QueryString["grpid"] != null
+                    && int.TryParse(Request.QueryString["grpid"].ToString(), out int groupMasterId))
+                {
+                    return groupMasterId;
+                }
+                return 0;
+            }
+        }
+
+        private bool IsRewardGroup => (Request.QueryString["isreward"] != null && Request.QueryString["isreward"] == "true");
+
+        protected void Page_Load(object sender, EventArgs e)        
+        {
+            if(!IsPostBack)
+            {
+                if (GroupMasterId > 0)
+                {
+                    LoadPlayers();
+                }
+            }            
+        }
+
+        protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (!IsRewardGroup)
+            {
+                e.Row.Cells[3].Visible = e.Row.Cells[4].Visible = false;
+            }
+        }
+
+        /// <summary>
+        /// Download button click event
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnDownloadList_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var filename = IsRewardGroup ? REWARD_GROUP_PATRONS : GROUP_PATRONS;
+                filename = filename + XLS_FORMAT.ToLower();
+                ExportListFromTable(ConvertToDataSet(GetPatrons()), filename);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Loads and binds player in group to view list gridview.
+        /// </summary>
+        private void LoadPlayers()
+        {
+            try
+            {
+                List<GroupPlayer> players = GetPatrons();
+                gvPlayers.DataSource = players;
+                gvPlayers.DataBind();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
+            }
+        }
+
+        
+        private List<GroupPlayer> GetPatrons()
+        {
+            List<GroupPlayer> players = new List<GroupPlayer>();       
+            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);            
+            if (result != null
+                && result.Count() > 0)
+            {
+                players = result.Select(s => new GroupPlayer()
+                {
+                    Id = s.PlayerID.GetValueOrDefault(),  //TODO : need to discuss player id or groupmaser id
+                    UniversalPlayerId = s.UniversalPlayerID,
+                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName}",
+                    Earner = s.IsEarner.GetValueOrDefault() ? "Y" : "N",
+                    Redeemer = s.IsEarner.GetValueOrDefault() ? "Y" : "N"
+                }).ToList();
+            }
+            return players;
+        }        
+
+        /// <summary>
+        /// Exports the list from table.
+        /// </summary>
+        private void ExportListFromTable(DataSet data, string fileName)
+        {
+            Response.ContentType = "application/vnd.ms-excel";
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", fileName));
+            Response.Clear();
+
+            MemoryStream result = null;
+            try
+            {
+                ExcelHandler exclhndlr = new ExcelHandler();
+                result = exclhndlr.ExportDataToExcel(data);
+                Response.BinaryWrite(result.GetBuffer());
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            finally
+            {
+                if (result != null)
+                {
+                    result.Dispose();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Convert list to data table
+        /// </summary>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        private DataSet ConvertToDataSet(List<GroupPlayer> items)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                DataTable dataTable = new DataTable(typeof(GroupPlayer).Name);
+
+                dataTable.Columns.Add(UNIVERSAL_PLAYER_ID);
+                dataTable.Columns.Add(PLAYER_NAME);
+
+                if (IsRewardGroup)
+                {
+                    dataTable.Columns.Add(EARNER);
+                    dataTable.Columns.Add(REDEEMER);
+                }
+
+                foreach (var item in items)
+                {
+                    var values = new object[dataTable.Columns.Count];
+                    values[0] = item.UniversalPlayerId;
+                    values[1] = item.PlayerName;
+
+                    if (IsRewardGroup)
+                    {
+                        values[2] = item.Earner;
+                        values[3] = item.Redeemer;
+                    }
+                    dataTable.Rows.Add(values);
+                }
+                ds.Tables.Add(dataTable);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return ds;
+        }
+
+        protected void gvPlayers_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvPlayers.PageIndex = e.NewPageIndex;
+            LoadPlayers();
+        }
+    }    
+
+}
