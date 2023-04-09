@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -33,8 +33,8 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionStausUpdaterTest
         public void Initialise()
         {
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
             _mergeTransactionStatusUpdater = new MergeTransactionStatusUpdater();
         }
         #endregion

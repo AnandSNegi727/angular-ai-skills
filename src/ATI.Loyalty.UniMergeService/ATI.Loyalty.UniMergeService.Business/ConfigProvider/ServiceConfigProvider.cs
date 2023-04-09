@@ -2,7 +2,7 @@
 using ATI.Loyalty.Shared.Entities;
 using System;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 
 namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
 {
@@ -23,8 +23,8 @@ namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
 		/// </summary>
 		public ServiceConfigProvider()
 		{
-			_uniMergeServiceDal = Unity.Resolve<IUniMergeServiceDAL>();
-			_logger = Unity.Resolve<ILogger>();
+			_uniMergeServiceDal = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+			_logger = UnityContainer.Unity.Resolve<ILogger>();
 		}
 
         /// <summary>
