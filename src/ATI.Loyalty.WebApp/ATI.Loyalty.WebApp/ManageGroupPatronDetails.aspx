@@ -23,15 +23,6 @@
                                 <div class="row">
                                     <div class="col-12 col-md-12s">
                                         <div class="card">
-                                            <div class="card-header" style="margin-top: 0">
-                                                <div class="row">
-                                                    <div class="col-10 col-md-10">
-                                                        <%--   <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />--%>
-                                                    </div>
-                                                    <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                    </div>
-                                                </div>
-                                            </div>
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
@@ -57,9 +48,10 @@
 
                                                 <div class="row">
                                                     <div class="col gridview">
-                                                        <asp:GridView runat="server" ID="GridView1" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
+                                                        <asp:GridView runat="server" ID="gvPlayers" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
                                                             PageSize="6" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5"
-                                                            DataKeyNames="Id" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap">
+                                                            DataKeyNames="Id" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap"
+                                                            OnRowDataBound="gvPlayers_RowDataBound">
                                                             <EmptyDataTemplate>
                                                                 <div class="row">
                                                                     <div class="col text-center">
@@ -68,13 +60,11 @@
                                                                 </div>
                                                             </EmptyDataTemplate>
                                                             <Columns>
-
                                                                 <asp:BoundField DataField="Id" Visible="false" HeaderText="Id" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
                                                                 <asp:BoundField DataField="UniversalPlayerId" HeaderText="UniversalPlayerId" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
                                                                 <asp:BoundField DataField="PlayerName" HeaderText="PlayerName" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="30%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
                                                                 <asp:BoundField DataField="Earner" HeaderText="Earner" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
                                                                 <asp:BoundField DataField="Redeemer" HeaderText="Redeemer" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
-
                                                             </Columns>
                                                         </asp:GridView>
                                                     </div>
@@ -85,7 +75,7 @@
 
                                             <div class="card-footer text-right">
 
-                                                <asp:Button ID="btnDownloadList" runat="server" Text="Download List" CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnDownloadList" runat="server" Text="Download List" CssClass="btn btn-sm btn-info" OnClick="btnDownloadList_Click" />
                                             </div>
                                         </div>
                                     </div>

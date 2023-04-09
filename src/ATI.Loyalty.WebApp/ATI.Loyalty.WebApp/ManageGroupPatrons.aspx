@@ -74,7 +74,7 @@
                                                                 <div class="row form-group" id="divUploadList" runat="server">
 
                                                                     <div class="col-10 col-md-10 ml-2">
-                                                                        <asp:FileUpload runat="server" CssClass="custom-file-input" ID="uploadPatronFile" accept=".xls,.xlsx,.csv" onchange='BrowseFile();' />
+                                                                        <asp:FileUpload runat="server" CssClass="custom-file-input" ID="uploadPatronFile" accept=".xls,.xlsx,.csv" onchange='BrowseFile();' onchange="ValidateFileExtension(this.value);" accept=".xls,.xlsx,.csv" />
                                                                         <label class="custom-file-label" for="uploadPatronFile" data-browse="Browse">Choose file</label>
                                                                     </div>
                                                                     <div class="col-1 col-md-1">
@@ -152,7 +152,7 @@
                                                 </div>
 
                                                 <div class="row">
-                                                    <div class="col col-md">
+                                                    <div class="col col-md text-center">
                                                         <asp:Label ID="lblErrorMsg" runat="server" />
                                                     </div>
                                                 </div>
@@ -211,7 +211,21 @@
 
         $(document).ready(function () {
             BrowseFile();
+
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+            function EndRequestHandler(sender, args) {
+                BrowseFile();
+            }
         });
+
+        function ValidateFileExtension(filePath) {
+            var validFileName = filePath.split('\\').pop();
+            var validExtension = validFileName.split('.').pop();
+            if (validExtension.toUpperCase() != "XLSX" && validExtension.toUpperCase() != "XLS" && validExtension.toUpperCase() != "CSV") {
+                $('#<%=lblErrorMsg.ClientID%>').html('Please select a valid .xlsx, .xls or .csv file.');
+            }
+        }
+
 
     </script>
 

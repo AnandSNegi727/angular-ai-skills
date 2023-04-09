@@ -330,6 +330,7 @@
     <Compile Include="BucketAwardBlackoutTransactions.cs" />
     <Compile Include="BucketAwardTransaction.cs" />
     <Compile Include="BucketTier.cs" />
+    <Compile Include="BulkApi\BulkRequest.cs" />
     <Compile Include="BUSAddress.cs" />
     <Compile Include="Campaign.cs" />
     <Compile Include="CampaignEmailAddress.cs" />
@@ -383,6 +384,7 @@
     <Compile Include="ExclusionPlan.cs" />
     <Compile Include="ExclusionPlanDetail.cs" />
     <Compile Include="GroupModel.cs" />
+    <Compile Include="GroupPlayer.cs" />
     <Compile Include="KeyValuePair.cs" />
     <Compile Include="KioskUrl.cs" />
     <Compile Include="ExtendedBucketView.cs" />
