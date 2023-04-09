@@ -473,10 +473,14 @@ namespace ATI.Loyalty.WebApp
                 };
 
                 BulkApiRequestToAddPlayer(bulkRequest, _headers, players);
+
+                var result = ApiHelper.RestApiAccess.BulkOperation(bulkRequest);
+                // TODO : need to capture bulk id for references 
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
+                throw;
             }
         }
 
@@ -511,14 +515,14 @@ namespace ATI.Loyalty.WebApp
 
         private object GetRequestBodyToAddPlayer(List<Patron> players)
         {
-            DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
+            DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
             var apiRequestBody = players.Select(p => new Patron()
             {
                 GroupMasterID = GroupMasterId,
                 UniversalPlayerID = p.UniversalPlayerID,
                 IsEarner = p.IsEarner,
                 IsRedeemer = p.IsRedeemer,
-                IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE ? 1 : 0, // TODO need to change 
+                IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE,
                 AddedDTO = currentPropertyDateTime
             });
 
