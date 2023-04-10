@@ -24,7 +24,10 @@ namespace ATI.Loyalty.WebApp
                         objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                         objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
                     }
-
+                    if(objGroupPermission.GROUPMANAGEMENT)
+                    {
+                        btnAddGroup.Visible = true;
+                    }
                     if (!IsPostBack)
                     {
                     }
