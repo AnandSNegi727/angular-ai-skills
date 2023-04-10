@@ -201,6 +201,11 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 LoggingManager.WriteInfo("Upload Player Started");
+                if (string.IsNullOrEmpty(uploadPatronFile.FileName))
+                {
+                    ShowMessage(false, "Please select a file to upload");
+                    return;
+                }
 
                 string fileExtension = Path.GetExtension(uploadPatronFile.FileName).ToLower();
                 string filePath = "~/Uploads/Groups" + uploadPatronFile.FileName + Guid.NewGuid().ToString() + fileExtension;
@@ -217,8 +222,6 @@ namespace ATI.Loyalty.WebApp
                 //IEnumerable<string> duplicates = universalPlayerIds.GroupBy(x => x.UniversalPlayerID)
                 //                        .Where(g => g.Count() > 1)
                 //                        .Select(x => x.Key);
-
-
 
 
                 LoggingManager.WriteInfo("Upload Player Finished");
