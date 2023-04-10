@@ -158,7 +158,8 @@ namespace ATI.Loyalty.WebApp
                 txtRewardCode.Text = groupForEdit.GroupAttribute.RewardCode;
                 txtNote.Text = groupForEdit.GroupAttribute.Note;
             }
-            SetIncludedProperties(groupForEdit);
+            chkActive.Checked = groupForEdit.Active.Value;
+            SetIncludedProperties(groupForEdit);            
         }
 
         private void DisableFieldsIfGroupStarted(Group group)
@@ -209,7 +210,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active=true});
                 if (groupTypes != null && groupTypes.Count() > 0)
                 {                    
                     UIUtility.BindDropDown(ddlGroupType, groupTypes, GROUPTYPENAME, GROUPTYPEID);
