@@ -150,6 +150,9 @@
   <data name="PERIODICMULTIPLIER" xml:space="preserve">
     <value>Periodic Multiplier</value>
   </data>
+  <data name="REWARDS" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
   <data name="VALIDATION_AWARD_SELECTION" xml:space="preserve">
     <value>Please select atleast one Award</value>
   </data>
@@ -179,5 +182,8 @@
   </data>
   <data name="VALIDATION_PERIODIC_MULTIPLIER_SELECTION" xml:space="preserve">
     <value>Please select Periodic Multiplier</value>
+  </data>
+  <data name="VALIDATION_REWARDS_SELECTION" xml:space="preserve">
+    <value>Please select Reward</value>
   </data>
 </root>
