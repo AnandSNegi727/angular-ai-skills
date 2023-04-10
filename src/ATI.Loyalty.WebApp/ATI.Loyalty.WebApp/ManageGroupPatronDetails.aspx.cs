@@ -13,9 +13,7 @@ using System.Reflection;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
-{
-    // TODO :Work in progress  UI implemented ,
-    // 
+{    
     public partial class ManageGroupPatronDetails : BasePage
     {
         private const string XLS_FORMAT = ".XLS";
@@ -41,15 +39,15 @@ namespace ATI.Loyalty.WebApp
 
         private bool IsRewardGroup => (Request.QueryString["isreward"] != null && Request.QueryString["isreward"] == "true");
 
-        protected void Page_Load(object sender, EventArgs e)        
+        protected void Page_Load(object sender, EventArgs e)
         {
             if(!IsPostBack)
             {
-                if (GroupMasterId > 0)
-                {
-                    LoadPlayers();
-                }
-            }            
+            if (GroupMasterId > 0)
+            {
+                LoadPlayers();
+            }
+        }
         }
 
         protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -99,8 +97,8 @@ namespace ATI.Loyalty.WebApp
         
         private List<GroupPlayer> GetPatrons()
         {
-            List<GroupPlayer> players = new List<GroupPlayer>();       
-            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);            
+            List<GroupPlayer> players = new List<GroupPlayer>();
+            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
             if (result != null
                 && result.Count() > 0)
             {
@@ -112,9 +110,12 @@ namespace ATI.Loyalty.WebApp
                     Earner = s.IsEarner.GetValueOrDefault() ? "Y" : "N",
                     Redeemer = s.IsEarner.GetValueOrDefault() ? "Y" : "N"
                 }).ToList();
+
+
             }
+
             return players;
-        }        
+        }
 
         /// <summary>
         /// Exports the list from table.
@@ -179,7 +180,9 @@ namespace ATI.Loyalty.WebApp
                     }
                     dataTable.Rows.Add(values);
                 }
+
                 ds.Tables.Add(dataTable);
+
             }
             catch (Exception ex)
             {
@@ -193,6 +196,6 @@ namespace ATI.Loyalty.WebApp
             gvPlayers.PageIndex = e.NewPageIndex;
             LoadPlayers();
         }
-    }    
+    }
 
 }

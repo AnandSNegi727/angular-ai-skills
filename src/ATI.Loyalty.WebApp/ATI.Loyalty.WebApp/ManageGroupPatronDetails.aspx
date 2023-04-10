@@ -51,7 +51,7 @@
 
                                                     </div>
                                                     <div class="col-3 col-md-3"  style="padding-top: 23px;">
-                                                        <asp:Button ID="Button1" runat="server" Text="Search" CssClass="btn btn-sm btn-info" />
+                                                        <asp:Button ID="Button1" runat="server" Text="Search" Visible="false" CssClass="btn btn-sm btn-info" />
                                                     </div>
                                                 </div>
 
