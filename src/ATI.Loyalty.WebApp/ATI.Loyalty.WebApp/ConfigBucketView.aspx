@@ -498,7 +498,7 @@
                                                                             <div class="col-3 col-md-3 form-check">
                                                                                 <asp:CheckBox ID="chkExtAllowAward" runat="server" Text="<%$Resources:ALLOW_AWARDS %>" Checked="false" />
                                                                             </div>
-                                                                         
+
                                                                             <div class="col-3  col-md-3 form-check">
                                                                                 <asp:CheckBox ID="chkDownloadable" runat="server" Text="<%$Resources:DOWNLOADABLE %>" Checked="false" OnCheckedChanged="chkDownloadable_CheckedChanged" AutoPostBack="true" />
                                                                             </div>
@@ -508,8 +508,9 @@
                                                                             <div class="col-3 col-md-3 form-check">
                                                                                 <asp:CheckBox ID="chkComps" runat="server" Text="<%$Resources:COMP_ON_OASIS %>" Checked="false" />
                                                                             </div>
-                                                                               <div class="col-3 col-md-3 form-check">
-                                                                                <asp:CheckBox ID="chkExtAllowReward" Visible="false" runat="server" Text="<%$Resources:ALLOW_CORPORATE_REWARDS %>" Checked="false" />
+                             
+                                                                            <div class="col-3 col-md-3 form-check">
+                                                                                <asp:CheckBox ID="chkAllowGroupReward" Visible="true" runat="server" Text="<%$Resources:ALLOW_GROUP_REWARDS %>" Checked="false" OnCheckedChanged="chkAllowGroupRewards_CheckedChanged" AutoPostBack="true"/>
                                                                             </div>
                                                                         </div>
 
@@ -563,24 +564,30 @@
 
                                                                 </asp:Panel>
                                                                 <asp:Panel ID="pnlExtTier" runat="server" Visible="false">
-                                                                     <asp:HiddenField ID="isChangedOnNext" runat="server" ClientIDMode="Static"/>                                                                    
+                                                                    <asp:HiddenField ID="isChangedOnNext" runat="server" ClientIDMode="Static" />
                                                                     <div class="row">
                                                                         <asp:ListView ID="LVExtTier" runat="server">
                                                                             <EmptyDataTemplate>
                                                                                 <div class="row text-center">
-                                                                                    <asp:Label ID="lblEmptyMsg" runat="server" Text="<%$Resources:NO_DATA_RETURNED %>"></asp:Label>                                                                                                                                                         
-                                                                                 
+                                                                                    <asp:Label ID="lblEmptyMsg" runat="server" Text="<%$Resources:NO_DATA_RETURNED %>"></asp:Label>
+
                                                                                 </div>
                                                                             </EmptyDataTemplate>
                                                                             <LayoutTemplate>
                                                                                 <table class="table table-head-fixed">
                                                                                     <tr>
-                                                                                        <th class="displayNone"><asp:Label ID="lblThId" runat="server" Text="<%$Resources:ID %>"></asp:Label></th>
-                                                                                        <th><asp:Label ID="lblThTier" runat="server" Text="<%$Resources:TIER %>"></asp:Label></th>
-                                                                                        <th><asp:Label ID="Label1" runat="server" Text="<%$Resources:VIEW_VALUE_MULTIPLIER %>"></asp:Label></th>
-                                                                                        <th><asp:Label ID="Label2" runat="server" Text="<%$Resources:MIN_REDEMPTION_TRAN_VAL %>"></asp:Label></th>
-                                                                                        <th><asp:Label ID="Label3" runat="server" Text="<%$Resources:MAX_REDEMPTION_TRAN_VAL %>"></asp:Label></th>
-                                                                                        <th><asp:Label ID="Label4" runat="server" Text="<%$Resources:MAX_DAILY_REDEMPTION_VALUE %>"></asp:Label></th>
+                                                                                        <th class="displayNone">
+                                                                                            <asp:Label ID="lblThId" runat="server" Text="<%$Resources:ID %>"></asp:Label></th>
+                                                                                        <th>
+                                                                                            <asp:Label ID="lblThTier" runat="server" Text="<%$Resources:TIER %>"></asp:Label></th>
+                                                                                        <th>
+                                                                                            <asp:Label ID="Label1" runat="server" Text="<%$Resources:VIEW_VALUE_MULTIPLIER %>"></asp:Label></th>
+                                                                                        <th>
+                                                                                            <asp:Label ID="Label2" runat="server" Text="<%$Resources:MIN_REDEMPTION_TRAN_VAL %>"></asp:Label></th>
+                                                                                        <th>
+                                                                                            <asp:Label ID="Label3" runat="server" Text="<%$Resources:MAX_REDEMPTION_TRAN_VAL %>"></asp:Label></th>
+                                                                                        <th>
+                                                                                            <asp:Label ID="Label4" runat="server" Text="<%$Resources:MAX_DAILY_REDEMPTION_VALUE %>"></asp:Label></th>
                                                                                     </tr>
                                                                                     <div id="itemPlaceholder" runat="server"></div>
                                                                                 </table>
@@ -682,7 +689,7 @@
                                         <div class="card-footer text-right">
                                             <asp:UpdatePanel ID="pnlUpdateBtnCmnd" runat="server">
                                                 <ContentTemplate>
-                                                    <asp:Panel ID="pnlExtCommand" runat="server" CssClass="NewLine WFull">                                                       
+                                                    <asp:Panel ID="pnlExtCommand" runat="server" CssClass="NewLine WFull">
                                                         <asp:Button ID="btnExtNxtBck" runat="server" Text="<%$Resources:NEXT %>" Visible="false" CssClass="btn btn-sm btn-primary" OnClick="btnExtNxtBck_Click" />
                                                         <asp:Button ID="btnCopy" runat="server" Text="Copy" Visible="false" CssClass="btn btn-sm btn-warning" OnClick="btnCopy_Click" />
                                                         <asp:Button ID="btnExtException" runat="server" Visible="false" Text="<%$Resources:GO_TO_BV_EXCEPTIONS %>" CssClass="btn btn-sm btn-danger" OnClick="btnExtException_Click" />
