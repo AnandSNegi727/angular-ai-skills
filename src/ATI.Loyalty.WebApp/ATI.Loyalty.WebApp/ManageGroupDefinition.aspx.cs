@@ -66,7 +66,7 @@ namespace ATI.Loyalty.WebApp
         private const string CONTACTADMINONERROR = "ContactAdminOnError";
         #endregion
 
-        private GroupPermissionInfo groupPermission = null;
+        private GroupPermissionInfo groupPermission = null;        
         private PropertyManager _objPropertyManager = new PropertyManager();
         private Group groupForEdit;
         private List<Property> allProperties;
@@ -86,9 +86,9 @@ namespace ATI.Loyalty.WebApp
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
+            }           
 
-            if (groupPermission != null && groupPermission.GROUPMANAGEMENT)
+            if (groupPermission != null && (groupPermission.GROUPMANAGEMENT || groupPermission.VIEWGROUPMANAGEMENT))
             {               
                 if (!IsPostBack)
                 {
@@ -96,7 +96,7 @@ namespace ATI.Loyalty.WebApp
                     BindCountry();
                     BindProperties();
                     BindHosts();
-                    HandleEditGroup();                   
+                    HandleEditGroup();                     
                 }                
             }
             else
@@ -158,7 +158,15 @@ namespace ATI.Loyalty.WebApp
                 txtRewardCode.Text = groupForEdit.GroupAttribute.RewardCode;
                 txtNote.Text = groupForEdit.GroupAttribute.Note;
             }
+            chkActive.Checked = groupForEdit.Active.Value;
             SetIncludedProperties(groupForEdit);
+            CheckGroupUpdatePermissions();
+        }
+
+        private void CheckGroupUpdatePermissions()
+        {
+            if(groupPermission.VIEWGROUPMANAGEMENT && !groupPermission.GROUPMANAGEMENT)
+                btnSave.Enabled=false;
         }
 
         private void DisableFieldsIfGroupStarted(Group group)
@@ -209,7 +217,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active=true});
                 if (groupTypes != null && groupTypes.Count() > 0)
                 {                    
                     UIUtility.BindDropDown(ddlGroupType, groupTypes, GROUPTYPENAME, GROUPTYPEID);

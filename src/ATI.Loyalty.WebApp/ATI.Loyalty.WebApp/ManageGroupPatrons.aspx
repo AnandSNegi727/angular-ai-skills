@@ -74,7 +74,7 @@
                                                                 <div class="row form-group" id="divUploadList" runat="server">
 
                                                                     <div class="col-10 col-md-10 ml-2">
-                                                                        <asp:FileUpload runat="server" CssClass="custom-file-input" ID="uploadPatronFile" accept=".xls,.xlsx,.csv" onchange='BrowseFile();' onchange="ValidateFileExtension(this.value);" accept=".xls,.xlsx,.csv" />
+                                                                        <asp:FileUpload runat="server" CssClass="custom-file-input" ID="uploadPatronFile" accept=".xls,.xlsx,.csv" onchange="ValidateFileExtension(this.value);" />
                                                                         <label class="custom-file-label" for="uploadPatronFile" data-browse="Browse">Choose file</label>
                                                                     </div>
                                                                     <div class="col-1 col-md-1">
