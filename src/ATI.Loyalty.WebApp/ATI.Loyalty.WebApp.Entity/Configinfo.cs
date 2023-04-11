@@ -353,8 +353,11 @@ namespace ATI.Loyalty.WebApp.Entity
 
         public bool UseGamingDateForTrips { get; set; }
 
-
+        
         public bool DisplayCaptureIdImage { get; set; }
+
+        public int BatchSizeGroupPatronUpload { get; set; }
+
         #endregion
     }
 

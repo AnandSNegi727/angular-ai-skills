@@ -116,7 +116,7 @@
                                                                                 <asp:DropDownList ID="ddlEvent" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEvent_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                                                             </div>
                                                                             <div class="col-2">
-                                                                                <asp:DropDownList ID="ddlEBSchedule" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                                <asp:DropDownList ID="ddlEBSchedule" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEBSchedule_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                                                             </div>
                                                                             <div class="col-2">
                                                                                 <asp:DropDownList ID="ddlBlock" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
@@ -159,6 +159,14 @@
                                                                             </div>
                                                                             <div class="col-6">
                                                                                 <asp:DropDownList ID="ddlPeriodicMultiplier" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="row pt-3 align-items-center"  id="divRewards" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblRewardsHeader" runat="server" Text='<%$Resources:REWARDS%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-6">
+                                                                                <asp:DropDownList ID="ddlRewards" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                         </div>
 
