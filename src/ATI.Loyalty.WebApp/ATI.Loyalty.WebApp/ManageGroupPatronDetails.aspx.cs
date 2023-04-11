@@ -55,6 +55,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (GroupMasterId > 0)
                 {
+                    lblErrorMessage.Text = string.Empty;
                     Session[GROUP_LIST] = null;
                     LoadPlayers();
                 }
