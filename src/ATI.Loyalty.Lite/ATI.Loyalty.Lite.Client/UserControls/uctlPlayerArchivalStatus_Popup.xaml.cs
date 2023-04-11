@@ -157,7 +157,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             }
                             else
                             {
-                                var dtPropertiesGamingDates = _clientManager.GetAllNonUniversePropertiesGamingDate();
+                                var dtPropertiesGamingDates = _clientManager.GetAllNonUniversePropertiesGamingDate(excludeChildAndNonCasino: true);
                                 operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value, dtPropertiesGamingDates);
                                 if (operationSuccess)
                                 {

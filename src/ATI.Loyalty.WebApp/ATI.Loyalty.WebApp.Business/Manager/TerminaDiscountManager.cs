@@ -1,6 +1,7 @@
 using ATI.Loyalty.Rewards.DAL;
 using BUSINESS.DAL;
 using Entity;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -24,9 +25,9 @@ namespace BUSINESS.Manager
             return TerminalDiscountDAL.GetActiveDiscountsByPropertyId(propertyId);
         }
 
-        public static List<LookupInfo> GetAllActiveDiscounts()
+        public static List<LookupInfo> GetAllActiveDiscounts(DateTime? startDate = null, DateTime? endDate = null)
         {
-            return TerminalDiscountDAL.GetActiveDiscountsForNullPropertyID();
+            return TerminalDiscountDAL.GetActiveDiscountsForNullPropertyID(startDate, endDate);
         }
         public static List<TerminalGroupDiscount> GetTerminalDiscountGroupsByID(long propertyId, long discountID)
         {

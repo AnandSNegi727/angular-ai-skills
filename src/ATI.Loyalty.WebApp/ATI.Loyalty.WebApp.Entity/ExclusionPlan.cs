@@ -195,6 +195,7 @@ namespace Entity
         public DateTime TransactionDateTime { get; set; }
         public DateTimeOffset TransactionDTO { get; set; }
         public string StatusCode { get; set; }
+        public bool IsActiveOnPlayer { get; set; }
     }
 
     [Serializable]

@@ -24,7 +24,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             StartDate = 5,
             EndDate = 6,
             Status = 7,
-            Delete = 8
+            Action = 8            
         };
 
         private List<Groups.GroupModel> Groups
@@ -77,6 +77,21 @@ namespace ATI.Loyalty.WebApp.UserControls
             catch (Exception ex)
             {
                 LoggingManager.WriteError($"Error occurred while selecting row in Groups' grid : {ex}");
+            }
+        }
+        protected void grid_GroupList_ViewClicking(object sender, EventArgs e)
+        {
+            try
+            {
+                LinkButton viewGroupButttom = (LinkButton)sender;
+                GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
+                var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
+                Response.Redirect($"ManageGroupDefinition.aspx?groupId={id}", false);
+                Context.ApplicationInstance.CompleteRequest();
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError($"Error occurred while viewing row in Groups' grid : {ex}");
             }
         }
 
@@ -153,7 +168,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = true;
+                        
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
@@ -178,6 +194,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].Text = Localize("Status");
+
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Action].Text = Localize("Action");
                     }
                     break;
                 case DataControlRowType.Footer:
@@ -190,7 +210,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.Status].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
                     }
                     break;
                 case DataControlRowType.DataRow:
@@ -203,14 +223,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Delete].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Action].Visible = true;                        
+
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(20);
+                        e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
+                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);                        
+                        e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
 
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.GroupTypeName].CssClass = "text-left";
@@ -218,24 +240,25 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.EndDate].CssClass = "text-left";
                         e.Row.Cells[(int)RowIndex.Status].CssClass = "text-left";
+                        e.Row.Cells[(int)RowIndex.Action].CssClass = "text-left";
 
                         e.Row.Cells[(int)RowIndex.GroupName].ToolTip = e.Row.Cells[(int)RowIndex.GroupName].Text;
                         e.Row.Cells[(int)RowIndex.GroupTypeName].ToolTip = e.Row.Cells[(int)RowIndex.GroupTypeName].Text;
                         e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
                         e.Row.Cells[(int)RowIndex.Status].Text = e.Row.Cells[(int)RowIndex.Status].Text.Equals("true", StringComparison.InvariantCultureIgnoreCase) ? Globalize("Active") : Globalize("Inactive");
-                        if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.GroupName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.GroupName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupName].Text.Substring(0, 20)}..";
                         }
 
-                        if (e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.GroupTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.GroupTypeName].Text = $@"{e.Row.Cells[(int)RowIndex.GroupTypeName].Text.Substring(0, 20)}..";
                         }
 
-                        if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 115)
+                        if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 22)
                         {
-                            e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 113)}..";
+                            e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20)}..";
                         }
                     }
                     break;
@@ -261,14 +284,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             lstGroupTypeSearch.Items.Clear();
             try
             {
-                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter());
-                foreach (var groupTypeItem in groupTypes)
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true});                
+				foreach (var groupTypeItem in groupTypes)
                 {
                     ListItem lsItem = new ListItem
                     {
                         Text = groupTypeItem.GroupTypeName,
                         Value = groupTypeItem.GroupTypeId.ToString(),
-                        Selected = true
+                        Selected = true                        
                     };
                     lstGroupTypeSearch.Items.Add(lsItem);
                 }
@@ -279,9 +302,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private List<short> GetUIGroupTypes()
+        private List<int> GetUIGroupTypes()
         {
-            List<short> groupTypeIds = new List<short>();
+            List<int> groupTypeIds = new List<int>();
             var groupTypeSelectionCount = lstGroupTypeSearch.Items.Cast<ListItem>().Where(item => item.Selected).Count();
             if (groupTypeSelectionCount > 0)
             {
@@ -289,7 +312,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (item.Selected)
                     {
-                        groupTypeIds.Add(Convert.ToInt16(item.Value));
+                        groupTypeIds.Add(Convert.ToInt32(item.Value));
                     }
                 }
             }
@@ -297,7 +320,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 foreach (ListItem item in lstGroupTypeSearch.Items)
                 {
-                    groupTypeIds.Add(Convert.ToInt16(item.Value));
+                    groupTypeIds.Add(Convert.ToInt32(item.Value));
                 }
             }
             return groupTypeIds;
@@ -325,8 +348,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GroupMasterID = x.GroupMasterID,
                 Status = x.Active.GetValueOrDefault().ToString(),
                 ContactName = x.ContactName,
-                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
-                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.CurrentCulture),
+                EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
+                StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
                 GroupName = x.GroupName,
                 GroupTypeName = x.GroupTypeName
             }).ToList();

@@ -909,7 +909,7 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_BACKEND_URL= "" OR EDIT_IDSERVER_URL = "" OR EDIT_CLIENT_SECRET = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_BACKEND_URL= "" OR EDIT_IDSERVER_URL = "" OR EDIT_CLIENT_SECRET = "" OR EDIT_HOST_NAME = "" OR EDIT_PORT = ""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -935,7 +935,7 @@
 		<row><td>DestinationFolder</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>SpawnDialog</td><td>InstallChangeFolder</td><td>1</td><td>1</td></row>
 		<row><td>DestinationFolder</td><td>ChangeFolder</td><td>[_BrowseProperty]</td><td>INSTALLDIR</td><td>1</td><td>2</td></row>
-		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td/></row>
+		<row><td>DestinationFolder</td><td>Next</td><td>NewDialog</td><td>SelectTransport</td><td>1</td><td>1</td></row>
 		<row><td>DiskSpaceRequirements</td><td>OK</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
@@ -2745,7 +2745,6 @@ Set objFSO = nothing</td><td/><td/></row>
 		<row><td>Port</td><td>DoormanService_URL</td><td>**PORT**</td><td>[EDIT_PORT]</td><td>1</td><td>4</td></row>
 		<row><td>Protocol</td><td>DoormanService_URL</td><td>**PROTOCOL**</td><td>[EDIT_PROTOCOL]</td><td>1</td><td>3</td></row>
 		<row><td>SECURITYMODE</td><td>DoormanService_URL</td><td>**SECURITY_MODE**</td><td>[SECURITYMODE]</td><td>1</td><td>2</td></row>
-		<row><td>URL</td><td>DoormanService_URL</td><td>**DOORMAN_SERVICE_URL**</td><td>[EDIT_LOUNGE_SERVICE_URL]</td><td>3</td><td>1</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -8067,7 +8066,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_DB_USER</td><td/><td/></row>
 		<row><td>EDIT_HOST_NAME</td><td/><td/></row>
 		<row><td>EDIT_IDSERVER_URL</td><td/><td/></row>
-		<row><td>EDIT_LOUNGE_SERVICE_URL</td><td/><td/></row>
 		<row><td>EDIT_MODE</td><td>Floating</td><td/></row>
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
 		<row><td>EDIT_PORT</td><td>9917</td><td/></row>

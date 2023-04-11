@@ -213,6 +213,12 @@ namespace ATI.Loyalty.WebApp
                 return;
             }
 
+            if (drpTelephoneStatus.SelectedValue.IsIn("4") && !string.IsNullOrEmpty(txtTelephoneNumber.Text))
+            {
+                lblPlayerPhoneMessage.Text = $"{drpTelephoneStatus.SelectedItem.Text} status cannot have Telephone number.";
+                return;
+            }
+
             var telephonesList = (List<PlayerPhone>)Session["CIPhoneList"];
 
             if ((drpTelephoneStatus.SelectedValue.IsIn(AppConstants.TWO) 
