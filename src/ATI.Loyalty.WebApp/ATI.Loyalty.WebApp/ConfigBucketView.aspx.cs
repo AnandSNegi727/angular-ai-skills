@@ -266,7 +266,7 @@ namespace ATI.Loyalty.WebApp
             return dsTier.Tables[0].Select("TierID=" + TierID).Count() > 0 ? dsTier.Tables[0].Select("TierID=" + TierID)[0]["TierName"].ToString() : string.Empty;
         }
 
-        
+
         private void SearchBucketView(string status = ACTIVE, bool forceReload = false, string filterType = "")
         {
             List<BucketViewData> displayList = new List<BucketViewData>();
@@ -524,6 +524,8 @@ namespace ATI.Loyalty.WebApp
             bool isDownloadable = extendedBucketViewList.Any(x => x.IsActive && x.IsDownloadable);
             bool isCashable = extendedBucketViewList.Any(x => x.IsActive && x.IsCashable);
             bool isCompOnOasis = extendedBucketViewList.Any(x => x.IsActive && x.IsComp);
+            //bool isAllowGroupRewards = extendedBucketViewList.Any(x => x.IsActive && x.IsAllowGroupRewards);
+
             bool isEGMRedeemableBucket = false;
             bool isCompAllow = false;
             if (bucketId == 0 && bucketViewId == 0)
@@ -539,11 +541,11 @@ namespace ATI.Loyalty.WebApp
                 isCompAllow = CheckIsCompBucket(bucketId);
                 if (isLeftToRight)
                 {
-                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis, isEGMRedeemableBucket, isCompAllow);
+                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis,isEGMRedeemableBucket, isCompAllow);
                 }
                 else
                 {
-                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis, isEGMRedeemableBucket, isCompAllow);
+                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis,isEGMRedeemableBucket, isCompAllow);
                 }
                 return;
             }
@@ -615,7 +617,7 @@ namespace ATI.Loyalty.WebApp
             chkComps.Enabled = isCompOnOasis && isCompAllow;
             chkDownloadable.Enabled = isRedeemable && isDownloadable;
             chkCashable.Enabled = isRedeemable && isCashable;
-
+            //chkAllowGroupReward.Enabled = isAllowGroupRewards; //TODO BY Nazim
             if (!chkComps.Enabled)
             {
                 chkComps.Checked = false;
@@ -625,10 +627,13 @@ namespace ATI.Loyalty.WebApp
             {
                 chkDownloadable.Checked = false;
             }
-
             if (!chkCashable.Enabled)
             {
                 chkCashable.Checked = false;
+            }
+            if (!chkAllowGroupReward.Enabled)
+            {
+                chkAllowGroupReward.Checked = false;
             }
         }
 
@@ -882,6 +887,40 @@ namespace ATI.Loyalty.WebApp
             {
                 chkCashable.Checked = false;
             }
+             if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
+            {
+                chkAllowGroupReward.Checked = false;
+                chkAllowGroupReward.Enabled = false;
+            }
+             if (chkDownloadable.Checked)
+            {
+                chkAllowGroupReward.Enabled = false;
+            }
+            if (!chkDownloadable.Checked)
+            {
+                chkAllowGroupReward.Enabled = true;
+            }
+
+        }
+        protected void chkAllowGroupRewards_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
+            {
+                chkDownloadable.Checked = false;
+                chkDownloadable.Enabled = false;
+            }
+            if (!chkAllowGroupReward.Checked)
+            {
+                chkDownloadable.Enabled = true;
+            }
+            if (chkCashable.Enabled==false)
+            {
+                chkDownloadable.Enabled = false;
+            }
+            if (chkAllowGroupReward.Checked)
+            {
+                chkDownloadable.Enabled = false;
+            }
 
         }
 
@@ -890,6 +929,7 @@ namespace ATI.Loyalty.WebApp
             if (chkCashable.Checked && chkDownloadable.Checked)
             {
                 chkDownloadable.Checked = false;
+                chkAllowGroupReward.Enabled = true;
             }
         }
 
@@ -1503,14 +1543,14 @@ namespace ATI.Loyalty.WebApp
             chkExtCmbndBcktVw.Checked = false;
             chkExtAllowExceptionView.Checked = false;
             chkExtAllowAward.Checked = false;
-            chkExtAllowReward.Checked = false;
+            chkAllowGroupReward.Checked = false;
             chkDownloadable.Checked = false;
             chkCashable.Checked = false;
             chkComps.Checked = false;
             chkExtCmbndBcktVw.Enabled = true;
             chkExtAllowExceptionView.Enabled = true;
             chkExtAllowAward.Enabled = true;
-            chkExtAllowReward.Enabled = true;
+            chkAllowGroupReward.Enabled = true;
             chkDownloadable.Enabled = true;
             chkCashable.Enabled = true;
             chkComps.Enabled = true;
@@ -1521,6 +1561,7 @@ namespace ATI.Loyalty.WebApp
             chkDownloadable.RemoveCssClass("disabled");
             chkCashable.RemoveCssClass("disabled");
             chkComps.RemoveCssClass("disabled");
+            chkAllowGroupReward.RemoveCssClass("disabled");
 
             //Dropdown
             ddlExtBucketType.ClearSelection();
@@ -1788,14 +1829,14 @@ namespace ATI.Loyalty.WebApp
                 chkExtCmbndBcktVw.Enabled = IsEnable;
                 chkExtAllowExceptionView.Enabled = IsEnable;
                 chkExtAllowAward.Enabled = IsEnable;
-                chkExtAllowReward.Enabled = IsEnable;
+                chkAllowGroupReward.Enabled = IsEnable;
                 btnExtDeleteBucketView.Visible = IsEnable;
             }
             else
             {
                 chkExtAllowExceptionView.Enabled = IsEnable;
                 chkExtAllowAward.Enabled = IsEnable;
-                chkExtAllowReward.Enabled = IsEnable;
+                chkAllowGroupReward.Enabled = IsEnable;
                 chkExtCmbndBcktVw.Enabled = chkExtCmbndBcktVw.Enabled;
                 btnExtDeleteBucketView.Visible = btnExtDeleteBucketView.Visible;
             }
@@ -2086,7 +2127,7 @@ namespace ATI.Loyalty.WebApp
                 chkExtAllowExceptionView.Checked = bucketView.IsAllowExceptionViews;
                 btnExtException.Visible = btnExtException.Enabled = chkExtAllowExceptionView.Checked;
                 chkExtAllowAward.Checked = bucketView.IsAllowAwards;
-                chkExtAllowReward.Checked = bucketView.IsAllowCorporateRewards;
+                chkAllowGroupReward.Checked = bucketView.IsAllowGroupRewards;
                 chkCashable.Checked = bucketView.IsCashable;
                 chkComps.Checked = bucketView.IsComp;
                 chkDownloadable.Checked = bucketView.IsDownloadable;
@@ -2208,7 +2249,7 @@ namespace ATI.Loyalty.WebApp
 
                 // Getting setting info
                 _eBucketViewInfo.IsAllowAwards = chkExtAllowAward.Checked;
-                _eBucketViewInfo.IsAllowCorporateRewards = chkExtAllowReward.Checked;
+                _eBucketViewInfo.IsAllowGroupRewards = chkAllowGroupReward.Checked;
                 _eBucketViewInfo.IsAllowExceptionViews = chkExtAllowExceptionView.Checked;
                 _eBucketViewInfo.IsDownloadable = chkDownloadable.Checked;
                 _eBucketViewInfo.IsCashable = chkCashable.Checked;
