@@ -15,15 +15,6 @@ namespace ATI.Loyalty.WebApp
     {
 
         /// <summary>
-        /// updGroupPatronsDfnitn control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel updGroupPatronsDfnitn;
-
-        /// <summary>
         /// pnlManageGroupPatrons control.
         /// </summary>
         /// <remarks>
@@ -256,14 +247,5 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
-
-        /// <summary>
-        /// updateProgress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdateProgress updateProgress;
     }
 }

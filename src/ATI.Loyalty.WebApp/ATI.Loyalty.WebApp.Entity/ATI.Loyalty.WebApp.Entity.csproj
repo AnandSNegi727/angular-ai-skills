@@ -331,7 +331,9 @@
     <Compile Include="BucketAwardBlackoutTransactions.cs" />
     <Compile Include="BucketAwardTransaction.cs" />
     <Compile Include="BucketTier.cs" />
+    <Compile Include="BulkApi\BulkOperationResponse.cs" />
     <Compile Include="BulkApi\BulkRequest.cs" />
+    <Compile Include="BulkApi\BulkResponse.cs" />
     <Compile Include="BUSAddress.cs" />
     <Compile Include="Campaign.cs" />
     <Compile Include="CampaignEmailAddress.cs" />
