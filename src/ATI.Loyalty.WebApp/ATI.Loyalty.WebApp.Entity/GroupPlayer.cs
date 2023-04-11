@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ATI.Loyalty.WebApp.Entity
 {
+    [Serializable]
     public class GroupPlayer
     {
         public long Id { get; set; }
