@@ -524,7 +524,6 @@ namespace ATI.Loyalty.WebApp
             bool isDownloadable = extendedBucketViewList.Any(x => x.IsActive && x.IsDownloadable);
             bool isCashable = extendedBucketViewList.Any(x => x.IsActive && x.IsCashable);
             bool isCompOnOasis = extendedBucketViewList.Any(x => x.IsActive && x.IsComp);
-            //bool isAllowGroupRewards = extendedBucketViewList.Any(x => x.IsActive && x.IsAllowGroupRewards);
 
             bool isEGMRedeemableBucket = false;
             bool isCompAllow = false;
@@ -617,7 +616,6 @@ namespace ATI.Loyalty.WebApp
             chkComps.Enabled = isCompOnOasis && isCompAllow;
             chkDownloadable.Enabled = isRedeemable && isDownloadable;
             chkCashable.Enabled = isRedeemable && isCashable;
-            //chkAllowGroupReward.Enabled = isAllowGroupRewards; //TODO BY Nazim
             if (!chkComps.Enabled)
             {
                 chkComps.Checked = false;
@@ -630,10 +628,6 @@ namespace ATI.Loyalty.WebApp
             if (!chkCashable.Enabled)
             {
                 chkCashable.Checked = false;
-            }
-            if (!chkAllowGroupReward.Enabled)
-            {
-                chkAllowGroupReward.Checked = false;
             }
         }
 
