@@ -1,19 +1,28 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest ="false" AutoEventWireup="true" CodeBehind="ManageGroupOptions.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
-
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
 <%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
-       
     </script>
+    <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
-
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
+    <link href="CSS/font-awesome.min.css" rel="stylesheet" />
+    <link href="Themes/google-font.css" rel="stylesheet" />
+    <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="Themes/custom.css" rel="stylesheet" />
+    
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Group Options</h3>
+                    <h3 class="card-title"><%=Localize("MANAGEGROUPOPTIONS") %></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -27,23 +36,158 @@
                                 <div class="row form-group">
                                     <div class="col-12 col-md-12s">
                                         <div class="card">
+                                          <asp:UpdatePanel runat="server" ID="upAddExclusion">
+                                           <ContentTemplate>
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row">
                                                     <div class="col-10 col-md-10">
-                                                         <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
+                                                        <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
                                                     </div>
                                                     <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                        
                                                     </div>
-                                                </div> 
+                                                </div>
                                             </div>
-                                            <div class="card-body">
-                                                                                            
+
+                                            <div id="dvContent" class="card-body">
+                                                <div class="row">
+                                                    <div class="col-12 col-md-12">
+                                                        <div class="card">
+                                                           <div class="p-2 scroll-y-auto" style="height: 400px; overflow-y:auto">
+
+                                                                        <div class="row pb-2 align-items-center">
+                                                                            <div class="col font-weight-bold">
+                                                                                <asp:Label ID="lblBenefitsHeader" runat="server" Text='<%$Resources:BENEFITS%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-9">
+                                                                                <asp:ListBox runat="server" ID="lstBenefits" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            </div>
+                                                                            <div class="col-1">
+                                                                                <asp:Button ID="btnAdd" runat="server" Text='<%$Resources:ADD%>' CssClass="btn btn-sm btn-info" OnClick="btnAdd_Click" />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="row pb-2">
+                                                                            <div class="col-12 align-items-center" style="border-block-end:solid 1px #dfdfdf"></div>
+                                                                         </div>
+                                                                        
+                                                                        <div class="row form-group">
+                                                                            <div class="col-12 col-md-12">
+                                                                                <asp:Repeater ID="rptConfigureBenefits" runat="server" OnItemCommand="rptConfigureBenefits_ItemCommand"> 
+                                                                                    <ItemTemplate>
+                                                                                        <div class="row pt-3 align-items-center">
+                                                                                            <div class="col">
+                                                                                                <asp:Label runat="server" ID="lblBenefitId"  Visible="false" Width="0px" Text='<%# Eval("BenefitID") %>' />
+                                                                                                <asp:Label runat="server"  ID="lblBenefitName" Text='<%# Eval("BenefitName") %>' />
+                                                                                            </div>
+                                                                                            <div class="col-6">
+                                                                                                <asp:LinkButton ID="btnConfigureBenefits" runat="server" Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>'/>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </ItemTemplate>
+                                                                                </asp:Repeater>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="row pt-3 align-items-center" id="divAwards" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblAwardsHeader" runat="server" Text='<%$Resources:AWARDS%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-6">
+                                                                                <asp:ListBox runat="server" ID="lstAwards" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="row pt-3 align-items-center" id="divDiscounts" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblDiscountsHeader" runat="server" Text='<%$Resources:DISCOUNTS%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-6">
+                                                                                <asp:ListBox runat="server" ID="lstDiscounts" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="row pt-3 align-items-center" id="divEventBlocks" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblEventBlocksHeader" runat="server" Text='<%$Resources:EVENTBLOCK%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-2">
+                                                                                <asp:DropDownList ID="ddlEvent" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEvent_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                                            </div>
+                                                                            <div class="col-2">
+                                                                                <asp:DropDownList ID="ddlEBSchedule" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEBSchedule_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                                            </div>
+                                                                            <div class="col-2">
+                                                                                <asp:DropDownList ID="ddlBlock" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            </div>
+                                                                        </div>
+                                                               
+                                                                        <div class="row pt-3 align-items-center" id="divGroupMultiplier" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblGroupMultiplierHeader" runat="server" Text='<%$Resources:GROUPMULTIPLIER%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-2">
+                                                                                <asp:TextBox ID="txtGroupMultiplier" MaxLength="7" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);" 
+                                                                                    onkeypress="return allowOnlyDecimal(this,event);" runat="server" CssClass="form-control form-control-sm lvTier" />
+                                                                            </div>
+                                                                            <div class="col-4">
+
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="row pt-3 align-items-center" id="divOffers" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblOffersHeader" runat="server" Text='<%$Resources:OFFERS%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-6">
+                                                                                <asp:ListBox runat="server" ID="lbOffers" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="row pt-3 align-items-center" id="divPeriodicAward" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblPeriodicAwardHeader" runat="server" Text='<%$Resources:PERIODICAWARD%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-6">
+                                                                                <asp:DropDownList ID="ddlPeriodicAward" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="row pt-3 align-items-center"  id="divPeriodicMultiplier" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblPeriodicMultiplierHeader" runat="server" Text='<%$Resources:PERIODICMULTIPLIER%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-6">
+                                                                                <asp:DropDownList ID="ddlPeriodicMultiplier" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="row pt-3 align-items-center"  id="divRewards" runat="server" visible="false">
+                                                                            <div class="col">
+                                                                                <asp:Label ID="lblRewardsHeader" runat="server" Text='<%$Resources:REWARDS%>'></asp:Label>
+                                                                            </div>
+                                                                            <div class="col-6">
+                                                                                <asp:DropDownList ID="ddlRewards" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                
+                                                <div class="row">
+                                                    <div class="col-12 text-center" style="color:red">
+                                                        <asp:Label ID="lblErrorMessage" runat="server"></asp:Label>
+                                                    </div>
+                                                </div>
                                             </div>
+
+
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary"/>
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info"/>
+                                                <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global, Save %>" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click"/>
                                             </div>
+                                             </ContentTemplate>
+                                           </asp:UpdatePanel>
                                         </div>
                                     </div>
                                 </div>
@@ -60,6 +204,41 @@
                 </asp:UpdatePanel>
             </div>
         </div>
-    </div>    
+    </div>
 
+    <!-- jQuery -->
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <!-- jQuery UI 1.11.4 -->
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>    
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+    <script src="js/utility.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        function RenderPlanNamesMultiSelectDropDown() {
+            $('.multiselected-list').multiselect({
+                buttonClass: 'form-control text-left',
+                buttonWidth: '100%',
+                includeSelectAllOption: true,
+                nonSelectedText: '<%= Globalize("NoneSelected") %>',
+                nSelectedText: '<%= Globalize("Selected") %>',
+                allSelectedText: '<%= Globalize("AllSelected") %>',
+                selectAllText: '<%= Globalize("SelectAll") %>',
+                enableFiltering: true,
+                enableCaseInsensitiveFiltering: true,
+                maxHeight: 300,
+                includeFilterClearBtn: true,
+                numberDisplayed: 10
+            });
+        };
+
+        $(document).ready(function () {
+            RenderPlanNamesMultiSelectDropDown();
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+            function EndRequestHandler(sender, args) {
+                RenderPlanNamesMultiSelectDropDown();
+            }
+        });
+    </script>
 </asp:Content>

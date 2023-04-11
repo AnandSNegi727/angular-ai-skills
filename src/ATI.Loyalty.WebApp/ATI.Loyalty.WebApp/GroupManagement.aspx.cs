@@ -24,7 +24,10 @@ namespace ATI.Loyalty.WebApp
                         objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                         objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
                     }
-
+                    if(objGroupPermission.GROUPMANAGEMENT)
+                    {
+                        btnAddGroup.Visible = true;
+                    }
                     if (!IsPostBack)
                     {
                     }
@@ -60,7 +63,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
-
+            Response.Redirect("ManageGroupDefinition.aspx");
         }
 
         private void LinkActivationsAndPanelManagement(string selectedButton)
@@ -73,14 +76,13 @@ namespace ATI.Loyalty.WebApp
             switch (selectedButton)
             {
                 case "BtnGroups":
-                    btnGroups.AddCssClass("active");
-                    btnAddGroup.Visible = true;
-                    pnlGroupSearch.Visible = true;
+                    Response.Redirect("GroupManagement.aspx");
                     break;
 
                 case "BtnMasterOptions":
                     btnMasterOptions.AddCssClass("active");
                     pnlMasterOptions.Visible = true;
+                    uc_MasterOption.InitialSetup();
                     break;
             }
         }
@@ -96,11 +98,6 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCopyGroups_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void btnViewGroups_Click(object sender, EventArgs e)
         {
 
         }

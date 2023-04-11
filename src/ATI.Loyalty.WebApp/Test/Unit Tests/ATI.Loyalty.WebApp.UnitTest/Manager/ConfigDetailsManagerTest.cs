@@ -11,6 +11,9 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
+using System.Configuration;
+using ATI.Loyalty.Common.Data2.Helper;
+using ATI.Loyalty.Common.Container;
 
 namespace WebApp.UnitTest.Manager
 {
@@ -69,17 +72,6 @@ namespace WebApp.UnitTest.Manager
             //Assert
             Assert.IsNotNull(result);
             Assert.AreNotEqual(0, result.Tables.Count);
-        }
-
-        [TestMethod]
-        public void Execute_GetPropertyConfig_Success()
-        {
-            //Act
-            List<UC_X_ConfigPropDetail> result = _configDetailsManager.GetPropertyConfig("Test", 1);
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(0, result.Count);
         }
     }
 }

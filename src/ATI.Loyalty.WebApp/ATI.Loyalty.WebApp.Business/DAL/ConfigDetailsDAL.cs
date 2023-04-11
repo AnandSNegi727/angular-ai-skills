@@ -826,6 +826,11 @@ namespace ATI.Loyalty.WebApp.Business
                                 string useGamingDate = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
                                 objInfo.UseGamingDateForTrips = useGamingDate.Equals("Y");
                             }
+                            if (strConfigCode.Equals("BatchSizeGroupPatronUpload", StringComparison.InvariantCultureIgnoreCase))
+                            {
+                                objInfo.BatchSizeGroupPatronUpload = DataParser.GetSafeInt(dataReader, "ConfigValue1", 1);
+                            }
+
                             if (strConfigCode.ToUpper() == "DISPLAYCAPTUREIDIMAGE")
                             {
                                 string IsDisplayCaptureIdImage = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);

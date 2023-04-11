@@ -6,7 +6,9 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.BulkUpdateUtility
@@ -83,6 +85,10 @@ namespace ATI.Loyalty.BulkUpdateUtility
                     App.IsClientSecretDecrypted = true;
 
                     string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, decryptedClientSecret, backendApiUrl, clientId, "Mass Importer");
+
+                    if (!Unity.IsRegistered<IRepositoryHelper>())
+                        Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+
                     var settings = ConfigurationManager.ConnectionStrings;
                     var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
                     collection.SetValue(settings, false);
@@ -139,7 +145,7 @@ namespace ATI.Loyalty.BulkUpdateUtility
             string uriString = App.IsRestrictTransaction ? @"/Images/redbadge.png" : @"/Images/greenbadge.png";
             UserVerificationBadge.Visibility = Visibility.Visible;
             UserVerificationBadge.Source = new BitmapImage(new Uri(uriString, UriKind.Relative));
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTY_DB);
+            IConfigurationBLL configBll = new ConfigurationBLL();
             UC_X_Property propertyDetail = configBll.GetPropertyByPropID(App.UserDefaultPropId);
             App.UniverseProperty = configBll.GetPropertyByPropID(21);
             UserVerificationBadge.ToolTip = propertyDetail.PropertyName;

@@ -45,7 +45,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
 
         private const string Y_KEY = "Y";
         private const string N_KEY = "N";
-
+        private const string EditNotAllowed = "EditNotAllowed";
         private const string SINGLE_QUOTE = "'";
         private const string REPLACE_SINGLE_QUOTE = "\\'";
         private const string TIMEPERIOD = "TimePeriod";
@@ -336,6 +336,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
 
             ResetModal();
             ResetControls();
+            ResetControlForEdit(new ExclusionPlan() { IsActiveOnPlayer = false });
             BindConfigurableExclusionModal(null);
 
             string header = Localize(ADD_CONFIGURABLE_EXCLUSION_HEADER_KEY).Replace(SINGLE_QUOTE, REPLACE_SINGLE_QUOTE);
@@ -712,7 +713,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
 
                 if (plan != null)
                 {
-                    if(!plan.IsConfigurableExclusion && !plan.IsLocalExclusion)
+                    if (!plan.IsConfigurableExclusion && !plan.IsLocalExclusion)
                     {
                         ResetControls(false);
                     }
@@ -724,6 +725,8 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
                     {
                         ResetControls();
                     }
+
+                    ResetControlForEdit(plan);                    
                     txtPlanName.Text = plan.ExclusionPlanName;
                     hdnTxtPlanName.Value = plan.ExclusionPlanNameString;
                     txtDescription.Text = plan.ExclusionPlanDescription;
@@ -770,6 +773,52 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private void ResetControlForEdit(ExclusionPlan plan)
+        {
+            btnRestrictAll.Enabled = !plan.IsActiveOnPlayer;
+            if (plan.IsActiveOnPlayer && plan.IsConfigurableExclusion)
+            {
+                ExclusionError(ModalType.Warning, Localize(EditNotAllowed), true);
+            }
+            if (plan.IsActiveOnPlayer)
+            {
+                btnRestrictAll.Text = "\r\n <i class=\"fa fa-2x fa-fast-forward text-secondary\"></i>\r\n";
+            }
+            else
+            {
+                btnRestrictAll.Text = "\r\n <i class=\"fa fa-2x fa-fast-forward text-info\"></i>\r\n";
+            }
+
+            btnRestrictOne.Enabled = !plan.IsActiveOnPlayer;
+            if (plan.IsActiveOnPlayer)
+            {
+                btnRestrictOne.Text = "\r\n <i class=\"fa fa-2x fa-step-forward text-secondary\"></i>\r\n";
+            }
+            else
+            {
+                btnRestrictOne.Text = "\r\n <i class=\"fa fa-2x fa-step-forward text-info\"></i>\r\n";
+            }
+            btnExcludeAll.Enabled = !plan.IsActiveOnPlayer;
+            if (plan.IsActiveOnPlayer)
+            {
+                btnExcludeAll.Text = "\r\n <i class=\"fa fa-2x fa-fast-backward text-secondary\"></i>\r\n";
+            }
+            else
+            {
+                btnExcludeAll.Text = "\r\n <i class=\"fa fa-2x fa-fast-backward text-info\"></i>\r\n";
+            }
+            btnExcludeOne.Enabled = !plan.IsActiveOnPlayer;
+            if (plan.IsActiveOnPlayer)
+            {
+                btnExcludeOne.Text = "\r\n <i class=\"fa fa-2x fa-step-backward text-secondary\"></i>\r\n";
+            }
+            else
+            {
+                btnExcludeOne.Text = "\r\n <i class=\"fa fa-2x fa-step-backward text-info\"></i>\r\n";
+            }
+            chkActive.Enabled = !plan.IsActiveOnPlayer;
         }
 
         /// <summary>
