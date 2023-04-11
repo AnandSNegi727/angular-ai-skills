@@ -13,7 +13,7 @@ using System.Reflection;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
-{    
+{
     public partial class ManageGroupPatronDetails : BasePage
     {
         private const string XLS_FORMAT = ".XLS";
@@ -23,6 +23,8 @@ namespace ATI.Loyalty.WebApp
         private const string PLAYER_NAME = "Player Name";
         private const string EARNER = "Earner";
         private const string REDEEMER = "Redeemer";
+        private const string YES = "Y";
+        private const string NO = "N";
 
         public int GroupMasterId
         {
@@ -41,13 +43,13 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if(!IsPostBack)
+            if (!IsPostBack)
             {
-            if (GroupMasterId > 0)
-            {
-                LoadPlayers();
+                if (GroupMasterId > 0)
+                {
+                    LoadPlayers();
+                }
             }
-        }
         }
 
         protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
@@ -73,6 +75,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_IN_EXPORT");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
@@ -90,11 +93,12 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");                
                 ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
             }
         }
 
-        
+
         private List<GroupPlayer> GetPatrons()
         {
             List<GroupPlayer> players = new List<GroupPlayer>();
@@ -104,16 +108,13 @@ namespace ATI.Loyalty.WebApp
             {
                 players = result.Select(s => new GroupPlayer()
                 {
-                    Id = s.PlayerID.GetValueOrDefault(),  //TODO : need to discuss player id or groupmaser id
+                    Id = s.PlayerID.GetValueOrDefault(), 
                     UniversalPlayerId = s.UniversalPlayerID,
-                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName}",
-                    Earner = s.IsEarner.GetValueOrDefault() ? "Y" : "N",
-                    Redeemer = s.IsEarner.GetValueOrDefault() ? "Y" : "N"
+                    PlayerName = $"{s.FirstName} {s.LastName}",
+                    Earner = s.IsEarner.GetValueOrDefault() ?  YES : NO,
+                    Redeemer = s.IsEarner.GetValueOrDefault() ? YES : NO
                 }).ToList();
-
-
             }
-
             return players;
         }
 
@@ -135,6 +136,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_IN_EXPORT");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             finally
@@ -180,12 +182,11 @@ namespace ATI.Loyalty.WebApp
                     }
                     dataTable.Rows.Add(values);
                 }
-
                 ds.Tables.Add(dataTable);
-
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return ds;
