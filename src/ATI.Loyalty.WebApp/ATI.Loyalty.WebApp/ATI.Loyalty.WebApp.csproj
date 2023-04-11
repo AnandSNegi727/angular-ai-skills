@@ -29,8 +29,7 @@
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
     <UseGlobalApplicationHostFile />
-    <Use64BitIISExpress>
-    </Use64BitIISExpress>
+    <Use64BitIISExpress>true</Use64BitIISExpress>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -8546,6 +8545,12 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\ManageGroupOptions.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\ManageGroupPatronDetails.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\ManageGroupPatrons.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="Resources\Resource.resx">

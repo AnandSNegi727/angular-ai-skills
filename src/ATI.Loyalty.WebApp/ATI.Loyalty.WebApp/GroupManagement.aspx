@@ -113,7 +113,8 @@
                                         <div class="col-10 col-md-10">
                                             <ul class="nav nav-pills ml-auto p-2">
                                                 <li class="nav-item">
-                                                    <asp:LinkButton ID="btnGroups" runat="server" OnClick="groupsTab_OnClick" CssClass="nav-link active" Text="<%$Resources:Groups %>" ToolTip="<%$Resources:Groups %>" />
+                                                    <asp:LinkButton ID="btnGroups"  runat="server" OnClick="groupsTab_OnClick" 
+                                                         CssClass="nav-link active" Text="<%$Resources:Groups %>" ToolTip="<%$Resources:Groups %>" />
                                                 </li>
                                                 <li class="nav-item">
                                                     <asp:LinkButton ID="btnMasterOptions" runat="server" OnClick="masterOptionTab_OnClick" CssClass="nav-link" Text="<%$Resources:MasterOptions %>" ToolTip="<%$Resources:MasterOptions %>" />
@@ -121,7 +122,7 @@
                                             </ul>
                                         </div>
                                         <div class="col-1 col-md-1 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:AddGroup %>">
+                                            <asp:LinkButton ID="btnAddGroup" OnClick="btnAddGroup_Click" runat="server" Visible="false" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:AddGroup %>">
                                                         <i class="fa fa-plus"></i>     
                                             </asp:LinkButton>
                                         </div>

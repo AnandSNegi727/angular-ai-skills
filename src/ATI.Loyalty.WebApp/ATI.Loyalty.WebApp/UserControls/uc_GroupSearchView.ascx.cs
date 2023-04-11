@@ -86,7 +86,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LinkButton viewGroupButttom = (LinkButton)sender;
                 GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
                 var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
-                Response.Redirect($"ManageGroupDefinition.aspx?groupId={id}");
+                Response.Redirect($"ManageGroupDefinition.aspx?groupId={id}", false);
+                Context.ApplicationInstance.CompleteRequest();
             }
             catch (Exception ex)
             {
