@@ -154,7 +154,7 @@ namespace ATI.Loyalty.WebApp
                     UniversalPlayerId = s.UniversalPlayerID,
                     PlayerName = $"{s.FirstName} {s.LastName}",
                     Earner = s.IsEarner.GetValueOrDefault() ?  YES : NO,
-                    Redeemer = s.IsEarner.GetValueOrDefault() ? YES : NO
+                    Redeemer = s.IsRedeemer.GetValueOrDefault() ? YES : NO
                 }).ToList();
                 Session[GROUP_LIST] = players;
             }
