@@ -22,16 +22,7 @@
                             <div class="card-body" id="expandCard">
                                 <div class="row">
                                     <div class="col-12 col-md-12s">
-                                        <div class="card">
-                                            <div class="card-header" style="margin-top: 0">
-                                                <div class="row">
-                                                    <div class="col-10 col-md-10">
-                                                        <%--   <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />--%>
-                                                    </div>
-                                                    <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div class="card">                                            
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
@@ -60,7 +51,7 @@
                                                         <asp:GridView runat="server" ID="gvPlayers" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False" AllowPaging ="true"
                                                             PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5"
                                                             DataKeyNames="Id" SelectedIndex="-1" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap"
-                                                            OnRowDataBound="gvPlayers_RowDataBound" OnPageIndexChanging="gvPlayers_PageIndexChanging">
+                                                            OnPageIndexChanging="gvPlayers_PageIndexChanging">
                                                             <EmptyDataTemplate>
                                                                 <div class="row">
                                                                     <div class="col text-center">

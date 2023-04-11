@@ -60,15 +60,7 @@ namespace ATI.Loyalty.WebApp
                     LoadPlayers();
                 }
             }
-        }
-
-        protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            if (!IsRewardGroup)
-            {
-                e.Row.Cells[3].Visible = e.Row.Cells[4].Visible = false;
-            }
-        }
+        }        
 
         /// <summary>
         /// Download button click event
@@ -98,6 +90,17 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<GroupPlayer> players = GetPatrons();
+                if (!IsRewardGroup)
+                {
+                    gvPlayers.Columns[3].Visible = false;
+                    gvPlayers.Columns[4].Visible = false;
+                }
+                else
+                {
+                    gvPlayers.Columns[3].Visible = true;
+                    gvPlayers.Columns[4].Visible = true;
+                }
+                
                 gvPlayers.DataSource = players;
                 gvPlayers.DataBind();
             }
