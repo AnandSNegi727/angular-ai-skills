@@ -54,10 +54,10 @@
                                     <div class="card-header" style="margin-top: 2">
                                         <div class="row">
                                             <div class="col-3 col-md-3 col-sm-3">
-                                                <asp:RadioButton ID="rbBenefits" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Benefits" />
+                                                <asp:RadioButton ID="rbBenefits" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Master Options" />
                                             </div>
                                             <div class="col-3 col-md-3 col-sm-3">
-                                                <asp:RadioButton ID="rbOptions" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Master Options" />
+                                                <asp:RadioButton ID="rbOptions" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Master Option Configuration" />
                                             </div>
                                             <div class="col-3 col-md-3 col-sm-3">
                                                 <asp:RadioButton ID="rbGroupType" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Group Type" />
