@@ -149,10 +149,10 @@ namespace ATI.Loyalty.WebApp
                 && result.Count() > 0)
             {
                 players = result.Select(s => new GroupPlayer()
-                {
+                {                    
                     Id = s.PlayerID.GetValueOrDefault(), 
                     UniversalPlayerId = s.UniversalPlayerID,
-                    PlayerName = $"{s.FirstName} {s.LastName}",
+                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName}",
                     Earner = s.IsEarner.GetValueOrDefault() ?  YES : NO,
                     Redeemer = s.IsRedeemer.GetValueOrDefault() ? YES : NO
                 }).ToList();
