@@ -18,8 +18,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_MasterOptions : BaseUserControl
     {
-        private const string Benefits = "Benefits";
         private const string MasterOptions = "Master Options";
+        private const string MasterOptionConfiguration = "aster Option Configuration";
         private const string GroupType = "Group Type";
 
         public List<GroupMasterBenefits> MasterBenefits
@@ -80,7 +80,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public void InitialSetup()
         {
             radioButton_CheckedChanged(rbBenefits, null);
-            FetchListItemsToBind(Benefits);
+            FetchListItemsToBind(MasterOptions);
         }
 
         private void BindDropDownOptions()
@@ -107,12 +107,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 switch (text)
                 {
-                    case Benefits:
+                    case MasterOptions:
                         List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
                         BindListBox(masterBenefits, "BenefitName", "BenefitID");
                         MasterBenefits = masterBenefits;
                         break;
-                    case MasterOptions:
+                    case MasterOptionConfiguration:
                         List<GroupMasterConfigurationDetail> masterConfigurationDetail = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(optionId);
                         BindListBox(masterConfigurationDetail, "OptionName", "MasterConfigDetailID");
                         MasterConfigurationDetails = masterConfigurationDetail;
@@ -146,6 +146,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtDescription.Text = String.Empty;
             lblErrorMessage.Text = String.Empty;
             chkActive.Checked = true;
+            txtName.Enabled = true;
+            txtDescription.Enabled = true;
+            chkActive.Enabled = true;
+            btnSave.Enabled = true;
             lstData.ClearSelection();
             ddlStatus.SelectedValue = "All";
             ddlStatus_SelectedIndexChanged(null, null);
@@ -163,10 +167,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 string text = (sender as RadioButton).Text;
                 switch (text)
                 {
-                    case Benefits:
+                    case MasterOptions:
                         rbBenefits.Checked = true;
                         break;
-                    case MasterOptions:
+                    case MasterOptionConfiguration:
                         rbOptions.Checked = true;
                         ddlOption.Visible = true;
                         BindDropDownOptions();
@@ -482,6 +486,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             txtName.Text = masterBenefit.BenefitName;
                             txtDescription.Text = masterBenefit.BenefitDescription;
                             chkActive.Checked = masterBenefit.Active;
+                            txtName.Enabled = txtDescription.Enabled = chkActive.Enabled = btnSave.Enabled = masterBenefit.IsConfigurable;
                         }
                     }
 
