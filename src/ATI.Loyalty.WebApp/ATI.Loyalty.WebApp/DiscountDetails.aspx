@@ -11,6 +11,7 @@
     Namespace="Infragistics.Web.UI.ListControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
+<%@ Register Src="~/UserControls/uc_GroupSearchView.ascx" TagName="uc_GroupSearchView" TagPrefix="uc1" %>
 
 <!DOCTYPE html>
 
@@ -325,6 +326,11 @@
         function LaunchDiscountCriteriaPopUp(title) {
             $("#divDiscountCriteriaPopup .modal-title").html(title);
             $("#divDiscountCriteriaPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function LaunchGroupSearchPopup(title) {
+            $("#divGroupSearchPopup .modal-title").html(title);
+            $("#divGroupSearchPopup").modal({ backdrop: 'static', keyboard: false });
         }
 
         function HideModelPopUp(divId) {
@@ -746,7 +752,8 @@
                                                             <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
                                                                 DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
                                                             </asp:DropDownList>
-
+                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ReadOnly="true" Enabled ="false" />
+                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>'/>
                                                         </td>
                                                         <td>
                                                             <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
@@ -771,7 +778,8 @@
                                                             <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
                                                                 DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
                                                             </asp:DropDownList>
-
+                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ReadOnly="true" Enabled ="false"/>
+                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>'/>
                                                         </td>
                                                         <td>
                                                             <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
@@ -834,8 +842,20 @@
                 </div>
             </div>
         </div>
-        <asp:HiddenField runat="server" ID="hdnDiscountTypeID" />
-
+       <div id="divGroupSearchPopup" class="modal fade">
+            <div class="modal-body">
+                <div class="modal-content">
+                        <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
+                            <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
+                                <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
+                                     <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
+                                     <asp:Button ID="btnSelect" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Select %>" ToolTip="<%$Resources:Select %>" />
+                                </div>
+                        </asp:Panel>
+                    </div>
+            </div>
+       </div>
+       <asp:HiddenField runat="server" ID="hdnDiscountTypeID" />
     </form>
 </body>
 

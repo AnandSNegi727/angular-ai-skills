@@ -136,7 +136,8 @@
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
-                                            OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false"
+                                            OnRowDataBound="grid_GroupList_RowDataBound" 
+                                            ActionVisible="false" CheckBoxVisible="true" 
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             DownloadVisible="true"
@@ -144,7 +145,7 @@
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
-                                            PageSize="10" CheckBoxVisible="true" />
+                                            PageSize="10"/>
                                     </div>
                                 </div>
                                 <div class="row justify-content-center">
@@ -274,5 +275,11 @@
     function ShowProgress() {
         var spinner = document.getElementById("page-spinner");
         spinner.style.display = "block";
+    }
+
+    function OnCheckChanged(checkBox) {
+        var id = checkBox.children[0].id;
+        $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
+        ShowProgress();
     }
 </script>

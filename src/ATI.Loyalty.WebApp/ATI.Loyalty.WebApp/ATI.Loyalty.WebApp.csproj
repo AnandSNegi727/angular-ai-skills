@@ -547,6 +547,7 @@
     <Content Include="App_LocalResources\SelectPrintCardNumber_Popup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_LocalResources\DiscountDetails.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
