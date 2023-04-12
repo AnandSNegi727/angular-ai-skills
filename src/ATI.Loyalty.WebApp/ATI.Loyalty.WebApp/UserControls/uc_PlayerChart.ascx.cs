@@ -52,12 +52,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (!Page.IsPostBack)
             {
                 _dashboardPlayerChart = null;
-                LoadData();
             }
         }
 
         public void LoadCharts()
         {
+            LoadData();
             BindTheoWinPieChart();
             BindTierPointsChart();
             BindDominantProperty();

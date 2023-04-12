@@ -715,6 +715,134 @@ namespace ATI.Loyalty.Test.Lite.Service
         }
         #endregion
 
+        [TestMethod]
+        public void IsAccountDigitConversionEnabled_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.IsAccountDigitConversionEnabled()).Returns(true);
+
+            //Act
+            var result = _sideCarService.IsAccountDigitConversionEnabled();
+
+            //Assert
+            Assert.IsTrue(result);
+        }
+        [TestMethod]
+        public void IsAccountDigitConversionEnabled_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.IsAccountDigitConversionEnabled()).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.IsAccountDigitConversionEnabled();
+
+            //Assert
+            Assert.IsTrue(result);
+        }
+        [TestMethod]
+        public void GetPlayerCashBackPointPromoBalance_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCashBackPointPromoBalance(It.IsAny<long>())).Returns(1);
+
+            //Act
+            var result = _sideCarService.GetPlayerCashBackPointPromoBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(1,result);
+        }
+        [TestMethod]
+        public void GetPlayerCashBackPointPromoBalance_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCashBackPointPromoBalance(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerCashBackPointPromoBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(0,result);
+        }
+        [TestMethod]
+        public void GetPlayerCashBackPointBonusBalance_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCashBackPointBonusBalance(It.IsAny<long>())).Returns(1);
+
+            //Act
+            var result = _sideCarService.GetPlayerCashBackPointBonusBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(1,result);
+        }
+        [TestMethod]
+        public void GetPlayerCashBackPointBonusBalance_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCashBackPointBonusBalance(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerCashBackPointBonusBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(0,result);
+        }
+        [TestMethod]
+        public void GetPlayerCashBackPointBaseBalance_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCashBackPointBaseBalance(It.IsAny<long>())).Returns(1);
+
+            //Act
+            var result = _sideCarService.GetPlayerCashBackPointBaseBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(1,result);
+        }
+        [TestMethod]
+        public void GetPlayerCashBackPointBaseBalance_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCashBackPointBaseBalance(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerCashBackPointBaseBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(0,result);
+        }
+        [TestMethod]
+        public void GetPlayerCompPromoBalance_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCompPromoBalance(It.IsAny<long>())).Returns(1);
+
+            //Act
+            var result = _sideCarService.GetPlayerCompPromoBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(1,result);
+        }
+        [TestMethod]
+        public void GetPlayerCompPromoBalance_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCompPromoBalance(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerCompPromoBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(0,result);
+        }
         /// <summary>
         /// Gets the event block details success.
         /// </summary>

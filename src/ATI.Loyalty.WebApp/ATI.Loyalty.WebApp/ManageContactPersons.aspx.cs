@@ -74,17 +74,17 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["SearchContactPageIndex"] = value;
         }
         #endregion
-        enum RowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3, ContactPhone = 4, ContactExtension = 5, ContactType = 6,Active=7, ContactTypeID=8, Top=9,Skip=10}
-        enum GroupContactsRowIndex { No = 0, ContactID = 1, ContactName = 2, ContactEmail = 3, ContactPhone = 4, ContactExtension = 5, ContactType = 6, ContactTypeID = 7,Top=8,Skip=9}
+        enum RowIndex { No = 0, ContactID = 1, GroupContactID =2,GroupMasterID=3, ContactName = 4, ContactEmail = 5, ContactPhone = 6, ContactExtension = 7, ContactType = 8,Active=9, ContactTypeID=10, Top=11,Skip=12}
+        enum GroupContactsRowIndex { No = 0, ContactID = 1, GroupContactID = 2, GroupMasterID = 3, ContactName = 4, ContactEmail = 5, ContactPhone = 6, ContactExtension = 7, ContactType = 8, ContactTypeID = 9,Top=10,Skip=11}
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 lblErrorMainMessage.Text = String.Empty;
-                short masterGroupId = 0;
+                int masterGroupId = 0;
                 if (Request.QueryString["grpId"] != null
-                       && Int16.TryParse(Request.QueryString["grpId"], out Int16 groupId))
+                       && int.TryParse(Request.QueryString["grpId"], out int groupId))
                 {
                     masterGroupId = groupId;
                 }
@@ -118,6 +118,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)GroupContactsRowIndex.ContactTypeID].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Top].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Skip].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.GroupContactID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.GroupMasterID].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -129,6 +131,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text = e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text.Length > 20 ? e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text.Substring(0,20) + "..." : e.Row.Cells[(int)GroupContactsRowIndex.ContactName].Text;
                 e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].ToolTip = e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text;
                 e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text = e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text.Length > 20 ? e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)GroupContactsRowIndex.ContactEmail].Text;
+                e.Row.Cells[(int)GroupContactsRowIndex.GroupContactID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.GroupMasterID].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
@@ -136,6 +140,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)GroupContactsRowIndex.ContactTypeID].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Top].Visible = false;
                 e.Row.Cells[(int)GroupContactsRowIndex.Skip].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.GroupContactID].Visible = false;
+                e.Row.Cells[(int)GroupContactsRowIndex.GroupMasterID].Visible = false;
             }
             // Set Header text 
             if (e.Row.RowType == DataControlRowType.Header)
@@ -161,10 +167,18 @@ namespace ATI.Loyalty.WebApp
         {
             DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
             HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
-            short.TryParse(hdnRowIndex.Value, out short rowIndex);
+            int.TryParse(hdnRowIndex.Value, out int rowIndex);
             if (GroupContacts?.Any() == true)
             {
+                var deletedGroupContact = GroupContacts[rowIndex - 1];
                 GroupContacts.RemoveAt(rowIndex - 1);
+                if (MasterContacts?.Any() == true)
+                {
+                    if(deletedGroupContact != null)
+                    {
+                        MasterContacts.Add(deletedGroupContact);
+                    }
+                }
                 //Put the data
                 long result = ApiHelper.RestApiAccess.AddContactsToGroup(GroupContacts.Select(x => x.ContactID).ToList(), 1);//to do put here the groupId
                 if (result > 0)
@@ -208,6 +222,7 @@ namespace ATI.Loyalty.WebApp
             txtSearchPhone.Text = String.Empty;
             ContactIdsToAdd = emptyContactIds ?  null : ContactIdsToAdd;
             MasterContacts = emptyMasterContacts ? null : MasterContacts;
+            ContactIdToUpdate = 0;
         }
         private void BindContactTypeDropdown()
         {
@@ -217,7 +232,7 @@ namespace ATI.Loyalty.WebApp
             ddlContactType.DataBind();
         }
 
-        public void BindExistingContactPersons(short masterGroupId)
+        public void BindExistingContactPersons(int masterGroupId)
         {
             try
             {
@@ -233,6 +248,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 lblErrorMainMessage.Text = Localize("ERROR_LOADING_GROUP_CONTACTS");
+                lblErrorMainMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 BindGroupContactsGrid(ToDataTable(new List<Contacts>()));
             }
@@ -253,17 +269,20 @@ namespace ATI.Loyalty.WebApp
                 if(MasterContacts?.Any() == true)
                 {
                     MasterContacts.AddRange(lstPointOfContacts);
+                    
                 }
                 else
                 {
                     MasterContacts = lstPointOfContacts;
                 }
+                MasterContacts = MasterContacts.DistinctBy(x => x.ContactID).ToList();
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
             }
             catch(Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 lblErrorMessage.Text = Localize("ERROR_LOADING_MASTER_CONTACTS");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 BindSearchContactsGrid(ToDataTable(new List<Contacts>()));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
             }
@@ -288,6 +307,7 @@ namespace ATI.Loyalty.WebApp
 
         private DataTable ToDataTable<T>(List<T> items)
         {
+           items = items.Distinct().ToList();
             DataTable dataTable = new DataTable(typeof(T).Name);
             PropertyInfo[] Props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
             foreach (PropertyInfo prop in Props)
@@ -314,7 +334,7 @@ namespace ATI.Loyalty.WebApp
             {
                 DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
                 HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
-                short.TryParse(hdnRowIndex.Value, out short rowIndex);
+                int.TryParse(hdnRowIndex.Value, out int rowIndex);
                 if (ContactIdsToAdd == null)
                 {
                     ContactIdsToAdd = new List<int>();
@@ -353,6 +373,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Top].Visible = false;
                 e.Row.Cells[(int)RowIndex.Skip].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupContactID].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -361,6 +383,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Top].Visible = false;
                 e.Row.Cells[(int)RowIndex.Skip].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupContactID].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
@@ -369,12 +393,14 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Top].Visible = false;
                 e.Row.Cells[(int)RowIndex.Skip].Visible = false;
                 e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupContactID].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
                 e.Row.Cells[(int)RowIndex.ContactName].ToolTip = e.Row.Cells[(int)RowIndex.ContactName].Text;
                 e.Row.Cells[(int)RowIndex.ContactName].Text = e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.ContactName].Text;
                 e.Row.Cells[(int)RowIndex.ContactEmail].ToolTip = e.Row.Cells[(int)RowIndex.ContactEmail].Text;
                 e.Row.Cells[(int)RowIndex.ContactEmail].Text = e.Row.Cells[(int)RowIndex.ContactEmail].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.ContactEmail].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.ContactEmail].Text;
                 CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
-                chkActive.Checked = ContactIdsToAdd != null && ContactIdsToAdd.Contains(Convert.ToInt16(e.Row.Cells[(int)RowIndex.ContactID].Text));
+                chkActive.Checked = ContactIdsToAdd != null && ContactIdsToAdd.Contains(Convert.ToInt32(e.Row.Cells[(int)RowIndex.ContactID].Text));
 
             }
             // Set Header text 
@@ -396,9 +422,9 @@ namespace ATI.Loyalty.WebApp
             {
                 hdnRowIndex.Value = row.RowIndex.ToString();
             }     
-            txtContactName.Text = row.Cells[(int)RowIndex.ContactName].Text;
-            txtEmail.Text = row.Cells[(int)RowIndex.ContactEmail].Text;
-            txtPhone.Text = row.Cells[(int)RowIndex.ContactPhone].Text;
+            txtContactName.Text = row.Cells[(int)RowIndex.ContactName].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.ContactName].ToolTip;
+            txtEmail.Text = row.Cells[(int)RowIndex.ContactEmail].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.ContactEmail].ToolTip;
+            txtPhone.Text = row.Cells[(int)RowIndex.ContactPhone].Text == "&nbsp;"? String.Empty : row.Cells[(int)RowIndex.ContactPhone].Text;
             txExt.Text = row.Cells[(int)RowIndex.ContactExtension].Text == "&nbsp;" ?String.Empty : row.Cells[(int)RowIndex.ContactExtension].Text;
             ddlContactType.SelectedValue =MasterContacts != null && MasterContacts.Any() ? MasterContacts.Where(x => x.ContactID.ToString() == row.Cells[(int)RowIndex.ContactID].Text)?.FirstOrDefault().ContactTypeID.ToString() : "1";
             ContactIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.ContactID].Text);
@@ -415,6 +441,7 @@ namespace ATI.Loyalty.WebApp
                     if (GroupContacts.Count + ContactIdsToAdd.Count > 4)
                     {
                         lblErrorMessage.Text = Localize("MAX_CONTACTS_ERROR");
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                         BindSearchContactsGrid(ToDataTable(MasterContacts));
                         BindGroupContactsGrid(ToDataTable(GroupContacts));
                     }
@@ -430,9 +457,19 @@ namespace ATI.Loyalty.WebApp
                         if (result > 0)
                         {
                             GroupContacts.Clear();
-                            short masterGroupId = 0;
+                            if(ContactIdsToAdd?.Any() == true)
+                            {
+                                foreach(int id in ContactIdsToAdd)
+                                {
+                                    if(MasterContacts?.FirstOrDefault(x => x.ContactID == id) != null)
+                                    {
+                                        MasterContacts.Remove(MasterContacts?.FirstOrDefault(x => x.ContactID == id));
+                                    }
+                                }
+                            }
+                            int masterGroupId = 0;
                             if (Request.QueryString["grpId"] != null
-                       && Int16.TryParse(Request.QueryString["grpId"], out Int16 groupId))
+                       && int.TryParse(Request.QueryString["grpId"], out int groupId))
                             {
                                 masterGroupId = groupId;
                             }
@@ -456,6 +493,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 lblErrorMessage.Text = Localize("ERROR_ADDING_CONTACTS_TO_GROUP");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
@@ -469,37 +507,44 @@ namespace ATI.Loyalty.WebApp
             if (txtPhone.Text.Length > 0 && txtPhone.Text.Length < 7)
             {
                 lblErrorMessage.Text = Localize("TELEPHONE_SHORT_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (txtPhone.Text.Length > 14)
             {
                 lblErrorMessage.Text= Localize("TELEPHONE_LONG_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (txtPhone.Text.Length > 0 && !rx.IsMatch(txtPhone.Text))
             {
                 lblErrorMessage.Text = Localize("TELEPHONE_NOT_VALID");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (!string.IsNullOrEmpty(txtEmail.Text) && FormValidator.IsValidSpecificEmail(txtEmail.Text, lblErrorMessage, "Email Address"))
             {
                 lblErrorMessage.Text = Localize("EMAIL_NOT_VALID");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (!string.IsNullOrEmpty(txtContactName.Text)
                 && txtContactName.Text.ContainsSpecificSpecialCharacters())
             {
                 lblErrorMessage.Text = Localize("CONTACT_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (string.IsNullOrEmpty(txtPhone.Text) && !string.IsNullOrEmpty(txExt.Text))
             {
                 lblErrorMessage.Text = Localize("EXT_WITHOUT_PHONE_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (string.IsNullOrEmpty(txtEmail.Text) && string.IsNullOrEmpty(txtPhone.Text) && string.IsNullOrEmpty(txtContactName.Text))
             {
                 lblErrorMessage.Text = Localize("ALL_DETAILS_EMPTY_ERROR");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             return result;
@@ -523,7 +568,7 @@ namespace ATI.Loyalty.WebApp
                     if (ContactIdToUpdate > 0)
                     {
                         contact.ContactID = ContactIdToUpdate;
-                        result = (int)ApiHelper.RestApiAccess.UpdatePointOfContact(contact, (short)contact.ContactID);
+                        result = (int)ApiHelper.RestApiAccess.UpdatePointOfContact(contact, contact.ContactID);
                     }
                     else
                     {
@@ -544,7 +589,9 @@ namespace ATI.Loyalty.WebApp
                         MasterContacts.Remove(MasterContacts.Where(x => x.ContactID == ContactIdToUpdate).FirstOrDefault());
                     }
                     MasterContacts.Insert(0, contact);
-                    ResetControls();                   
+                    ResetControls();
+                    lblErrorMessage.Text = ContactIdToUpdate > 0 ? Localize("CONTACT_UPDATED_SUCCESSFULLY") : Localize("CONTACT_ADDED_SUCCESSFULLY"); ;
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
                 BindSearchContactsGrid(ToDataTable(MasterContacts));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));
@@ -609,6 +656,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     contact.ContactType = ContactTypes?.Where(x => x.ContactTypeID == contact.ContactTypeID)?.FirstOrDefault().ContactTypeName;
                 }
+                contacts.RemoveAll(item => GroupContacts.Any(item2 => item.ContactID == item2.ContactID));
                 MasterContacts = contacts;
                 BindSearchContactsGrid(ToDataTable(contacts));
                 BindGroupContactsGrid(ToDataTable(GroupContacts));

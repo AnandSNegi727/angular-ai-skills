@@ -1,4 +1,5 @@
 ﻿using Api.ResponseModel;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Filter.Group;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.WebApp.Business;
@@ -17,8 +18,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_MasterOptions : BaseUserControl
     {
-        private const string Benefits = "Benefits";
         private const string MasterOptions = "Master Options";
+        private const string MasterOptionConfiguration = "Master Option Configuration";
         private const string GroupType = "Group Type";
 
         public List<GroupMasterBenefits> MasterBenefits
@@ -72,9 +73,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (!IsPostBack)
             {
-                radioButton_CheckedChanged(rbBenefits, null);
-                FetchListItemsToBind(Benefits);
+                InitialSetup();
             }
+        }
+
+        public void InitialSetup()
+        {
+            radioButton_CheckedChanged(rbBenefits, null);
+            FetchListItemsToBind(MasterOptions);
         }
 
         private void BindDropDownOptions()
@@ -95,18 +101,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             
         }
 
-        private void FetchListItemsToBind(string text,short optionId = 0)
+        private void FetchListItemsToBind(string text,int optionId = 0)
         {
             try
             {
                 switch (text)
                 {
-                    case Benefits:
+                    case MasterOptions:
                         List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
                         BindListBox(masterBenefits, "BenefitName", "BenefitID");
                         MasterBenefits = masterBenefits;
                         break;
-                    case MasterOptions:
+                    case MasterOptionConfiguration:
                         List<GroupMasterConfigurationDetail> masterConfigurationDetail = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(optionId);
                         BindListBox(masterConfigurationDetail, "OptionName", "MasterConfigDetailID");
                         MasterConfigurationDetails = masterConfigurationDetail;
@@ -140,11 +146,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtDescription.Text = String.Empty;
             lblErrorMessage.Text = String.Empty;
             chkActive.Checked = true;
+            txtName.Enabled = true;
+            txtDescription.Enabled = true;
+            chkActive.Enabled = true;
+            btnSave.Enabled = true;
             lstData.ClearSelection();
+            ddlStatus.SelectedValue = "All";
+            ddlStatus_SelectedIndexChanged(null, null);
         }
 
         protected void radioButton_CheckedChanged(object sender, EventArgs e)
         {
+            ResetControls();
             rbBenefits.Checked = false;
             rbOptions.Checked = false;
             rbGroupType.Checked = false;
@@ -154,10 +167,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 string text = (sender as RadioButton).Text;
                 switch (text)
                 {
-                    case Benefits:
+                    case MasterOptions:
                         rbBenefits.Checked = true;
                         break;
-                    case MasterOptions:
+                    case MasterOptionConfiguration:
                         rbOptions.Checked = true;
                         ddlOption.Visible = true;
                         BindDropDownOptions();
@@ -167,7 +180,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         break;
 
                 }
-                FetchListItemsToBind(text, ddlOption.Visible ? Convert.ToInt16(ddlOption.SelectedValue) : (short)0);
+                FetchListItemsToBind(text, ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : (int)0);
             }
             catch(Exception ex)
             {
@@ -180,88 +193,133 @@ namespace ATI.Loyalty.WebApp.UserControls
             ResetControls();          
         }
 
+        private bool ValidateControls()
+        {
+            bool result = true;
+            if(string.IsNullOrEmpty(txtName.Text))
+            {
+                lblErrorMessage.Text = "Name can not empty.";
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            if(string.IsNullOrEmpty(lstData.SelectedValue) && !chkActive.Checked)
+            {
+                lblErrorMessage.Text = "New option can not be added in inactive state.";
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            if (!string.IsNullOrEmpty(txtName.Text)
+                           && txtName.Text.ContainsSpecificSpecialCharacters())
+            {
+                lblErrorMessage.Text = "Name can not contain special characters";
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+
+            if (!string.IsNullOrEmpty(txtDescription.Text)
+                           && txtDescription.Text.ContainsSpecificSpecialCharacters())
+            {
+                lblErrorMessage.Text = "Description can not contain special characters";
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            return result;
+        }
         protected void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
+                bool isValid = ValidateControls();
+                int selectedValue = 0;
                 long result = 0;
-                if (rbBenefits.Checked)
+                if(isValid)
                 {
-                    GroupMasterBenefits masterBenefits = new GroupMasterBenefits();
-                    byte selectedValue = !string.IsNullOrEmpty(lstData.SelectedValue) ? Convert.ToByte(lstData.SelectedValue) : (byte)0;
-                    if (selectedValue > 0)
+                    if (rbBenefits.Checked)
                     {
-                        masterBenefits.BenefitID = selectedValue;
-                        masterBenefits.BenefitName = txtName.Text;
-                        masterBenefits.BenefitDescription = txtDescription.Text;
-                        masterBenefits.Active = chkActive.Checked;
-                        result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterBenefits, selectedValue);
-                        MasterBenefits.Remove(MasterBenefits.FirstOrDefault(x => x.BenefitID == selectedValue));
+                        GroupMasterBenefits masterBenefits = new GroupMasterBenefits();
+                        selectedValue = !string.IsNullOrEmpty(lstData.SelectedValue) ? Convert.ToInt32(lstData.SelectedValue) : (int)0;
+                        if (selectedValue > 0)
+                        {
+                            var selectedMasterbenefit = MasterBenefits.Where(x => x.BenefitID == selectedValue).FirstOrDefault();
+                            masterBenefits.BenefitID = selectedValue;
+                            masterBenefits.BenefitName = txtName.Text;
+                            masterBenefits.BenefitDescription = txtDescription.Text;
+                            masterBenefits.Active = chkActive.Checked;
+                            masterBenefits.IsConfigurable = selectedMasterbenefit.IsConfigurable;
+                            result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterBenefits, selectedValue);
+                            MasterBenefits.Remove(MasterBenefits.FirstOrDefault(x => x.BenefitID == selectedValue));
+                        }
+                        else
+                        {
+                            masterBenefits.BenefitName = txtName.Text;
+                            masterBenefits.BenefitDescription = txtDescription.Text;
+                            masterBenefits.Active = chkActive.Checked;
+                            masterBenefits.IsConfigurable = true;
+                            result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterBenefits);
+                            masterBenefits.BenefitID = (int)result;
+                        }
+                        MasterBenefits.Add(masterBenefits);
+                        BindListBox(MasterBenefits, "BenefitName", "BenefitID");
+                        ResetControls();
                     }
-                    else
+                    if (rbOptions.Checked)
                     {
-                        masterBenefits.BenefitName = txtName.Text;
-                        masterBenefits.BenefitDescription = txtDescription.Text;
-                        masterBenefits.Active = chkActive.Checked;
-                        result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterBenefits);
-                        masterBenefits.BenefitID = (byte)result;
+                        GroupMasterConfigurationDetail masterConfigurationDetail = new GroupMasterConfigurationDetail();
+                        selectedValue = !string.IsNullOrEmpty(lstData.SelectedValue) ? Convert.ToInt32(lstData.SelectedValue) : (int)0;
+                        if (selectedValue > 0)
+                        {
+                            masterConfigurationDetail.MasterConfigDetailID = selectedValue;
+                            masterConfigurationDetail.MasterConfigID = Convert.ToInt32(ddlOption.SelectedValue);
+                            masterConfigurationDetail.OptionName = txtName.Text;
+                            masterConfigurationDetail.OptionDescription = txtDescription.Text;
+                            masterConfigurationDetail.Active = chkActive.Checked;
+                            result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterConfigurationDetail, selectedValue);
+                            MasterConfigurationDetails.Remove(MasterConfigurationDetails.FirstOrDefault(x => x.MasterConfigDetailID == selectedValue));
+                        }
+                        else
+                        {
+                            masterConfigurationDetail.MasterConfigID = Convert.ToInt32(ddlOption.SelectedValue);
+                            masterConfigurationDetail.OptionName = txtName.Text;
+                            masterConfigurationDetail.OptionDescription = txtDescription.Text;
+                            masterConfigurationDetail.Active = chkActive.Checked;
+                            result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterConfigurationDetail);
+                            masterConfigurationDetail.MasterConfigDetailID = (int)result;
+                        }
+                        MasterConfigurationDetails.Add(masterConfigurationDetail);
+                        BindListBox(MasterConfigurationDetails, "OptionName", "MasterConfigDetailID");
+                        ResetControls();
                     }
-                    MasterBenefits.Add(masterBenefits);
-                    BindListBox(MasterBenefits, "BenefitName", "BenefitID");
-                    ResetControls();
+                    if (rbGroupType.Checked)
+                    {
+                        GroupType groupType = new GroupType();
+                        selectedValue = !string.IsNullOrEmpty(lstData.SelectedValue) ? Convert.ToInt32(lstData.SelectedValue) : (int)0;
+                        if (selectedValue > 0)
+                        {
+                            groupType.GroupTypeId = selectedValue;
+                            groupType.GroupTypeName = txtName.Text;
+                            groupType.GroupTypeDescription = txtDescription.Text;
+                            groupType.Active = chkActive.Checked;
+                            groupType.UpdatedDate = DateTime.Now;
+                            result = ApiHelper.RestApiAccess.UpdateGroupType(groupType, selectedValue);
+                            MasterGroupTypes.Remove(MasterGroupTypes.FirstOrDefault(x => x.GroupTypeId == selectedValue));
+                        }
+                        else
+                        {
+                            groupType.GroupTypeName = txtName.Text;
+                            groupType.GroupTypeDescription = txtDescription.Text;
+                            groupType.Active = chkActive.Checked;
+                            groupType.UpdatedDate = DateTime.Now;
+                            result = ApiHelper.RestApiAccess.CreateGroupType(groupType);
+                            groupType.GroupTypeId = (int)result;
+                        }
+                        MasterGroupTypes.Add(groupType);
+                        BindListBox(MasterGroupTypes, "GroupTypeName", "GroupTypeID");
+                        ResetControls();
+                    }
+                    lblErrorMessage.Text = selectedValue > 0 ? "Updated successfully" : "Saved successfully";
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
-                if (rbOptions.Checked)
-                {
-                    GroupMasterConfigurationDetail masterConfigurationDetail = new GroupMasterConfigurationDetail();
-                    short selectedValue = !string.IsNullOrEmpty(lstData.SelectedValue) ? Convert.ToInt16(lstData.SelectedValue): (short)0;
-                    if (selectedValue > 0)
-                    {
-                        masterConfigurationDetail.MasterConfigDetailID = selectedValue;
-                        masterConfigurationDetail.MasterConfigID = Convert.ToInt16(ddlOption.SelectedValue);
-                        masterConfigurationDetail.OptionName = txtName.Text;
-                        masterConfigurationDetail.OptionDescription = txtDescription.Text;
-                        masterConfigurationDetail.Active = chkActive.Checked;
-                        result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterConfigurationDetail, selectedValue);
-                        MasterConfigurationDetails.Remove(MasterConfigurationDetails.FirstOrDefault(x => x.MasterConfigDetailID == selectedValue));
-                    }
-                    else
-                    {
-                        masterConfigurationDetail.MasterConfigID = Convert.ToInt16(ddlOption.SelectedValue);
-                        masterConfigurationDetail.OptionName = txtName.Text;
-                        masterConfigurationDetail.OptionDescription = txtDescription.Text;
-                        masterConfigurationDetail.Active = chkActive.Checked;
-                        result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterConfigurationDetail);
-                    }
-                    MasterConfigurationDetails.Add(masterConfigurationDetail);
-                    BindListBox(MasterConfigurationDetails, "OptionName", "MasterConfigDetailID");
-                    ResetControls();
-                }
-                if (rbGroupType.Checked)
-                {
-                    GroupType groupType = new GroupType();
-                    short selectedValue = !string.IsNullOrEmpty(lstData.SelectedValue) ? Convert.ToInt16(lstData.SelectedValue) : (short)0;
-                    if (selectedValue > 0)
-                    {
-                        groupType.GroupTypeId = selectedValue;
-                        groupType.GroupTypeName = txtName.Text;
-                        groupType.GroupTypeDescription = txtDescription.Text;
-                        groupType.Active = chkActive.Checked;
-                        groupType.UpdatedDate = DateTime.Now;
-                        result = ApiHelper.RestApiAccess.UpdateGroupType(groupType, selectedValue);
-                        MasterGroupTypes.Remove(MasterGroupTypes.FirstOrDefault(x => x.GroupTypeId == selectedValue));
-                    }
-                    else
-                    {
-                        groupType.GroupTypeName = txtName.Text;
-                        groupType.GroupTypeDescription = txtDescription.Text;
-                        groupType.Active = chkActive.Checked;
-                        groupType.UpdatedDate = DateTime.Now;
-                        result = ApiHelper.RestApiAccess.CreateGroupType(groupType);
-                    }
-                    MasterGroupTypes.Add(groupType);
-                    BindListBox(MasterGroupTypes, "GroupTypeName", "GroupTypeID");
-                    ResetControls();
-                }
+               
             }
             catch(Exception ex)
             {
@@ -319,7 +377,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void ddlOption_SelectedIndexChanged(object sender, EventArgs e)
         {
             ResetControls();
-            FetchListItemsToBind(MasterOptions, ddlOption.Visible ? Convert.ToInt16(ddlOption.SelectedValue) : (short)0);
+            FetchListItemsToBind(MasterOptions, ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : (int)0);
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -416,9 +474,10 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
+                lblErrorMessage.Text = String.Empty;
                 if (rbBenefits.Checked)
                 {
-                    byte selectedValue = Convert.ToByte(lstData.SelectedValue);
+                    int selectedValue = Convert.ToInt32(lstData.SelectedValue);
                     if (selectedValue > 0)
                     {
                         var masterBenefit = MasterBenefits?.Where(x => x.BenefitID == selectedValue)?.FirstOrDefault();
@@ -427,13 +486,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                             txtName.Text = masterBenefit.BenefitName;
                             txtDescription.Text = masterBenefit.BenefitDescription;
                             chkActive.Checked = masterBenefit.Active;
+                            txtName.Enabled = txtDescription.Enabled = chkActive.Enabled = btnSave.Enabled = masterBenefit.IsConfigurable;
                         }
                     }
 
                 }
                 if (rbOptions.Checked)
                 {
-                    short selectedValue = Convert.ToInt16(lstData.SelectedValue);
+                    int selectedValue = Convert.ToInt32(lstData.SelectedValue);
                     if (selectedValue > 0)
                     {
                         var masterOptions = MasterConfigurationDetails?.Where(x => x.MasterConfigDetailID == selectedValue)?.FirstOrDefault();
@@ -448,7 +508,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 if (rbGroupType.Checked)
                 {
-                    short selectedValue = Convert.ToInt16(lstData.SelectedValue);
+                    int selectedValue = Convert.ToInt32(lstData.SelectedValue);
                     if (selectedValue > 0)
                     {
                         var masterGroupType = MasterGroupTypes?.Where(x => x.GroupTypeId == selectedValue)?.FirstOrDefault();
