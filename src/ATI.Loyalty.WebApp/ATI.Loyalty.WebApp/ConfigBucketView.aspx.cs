@@ -1830,7 +1830,10 @@ namespace ATI.Loyalty.WebApp
             {
                 chkExtAllowExceptionView.Enabled = IsEnable;
                 chkExtAllowAward.Enabled = IsEnable;
-                chkAllowGroupReward.Enabled = IsEnable;
+                if (chkDownloadable.Checked)
+                {
+                    chkAllowGroupReward.Enabled = false;
+                }              
                 chkExtCmbndBcktVw.Enabled = chkExtCmbndBcktVw.Enabled;
                 btnExtDeleteBucketView.Visible = btnExtDeleteBucketView.Visible;
             }
