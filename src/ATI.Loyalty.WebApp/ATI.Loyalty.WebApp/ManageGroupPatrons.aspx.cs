@@ -1,4 +1,5 @@
-﻿using ATI.Loyalty.Common.Data.BucketsApiHelper;
+﻿using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
@@ -8,6 +9,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Entity.BulkApi;
 using ATI.Loyalty.WebApp.Utils;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -15,13 +17,12 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Web;
 using System.Web.UI;
 using CommonShared = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    // TODO : work in progres 
-
     public partial class ManageGroupPatrons : BasePage
     {
         enum PlayerActionEnum
@@ -39,6 +40,7 @@ namespace ATI.Loyalty.WebApp
         private const string XLSX_FORMAT = ".XLSX";
         private const string XLS_FORMAT = ".XLS";
         private const string CSV_FORMAT = ".CSV";
+        private const string YES = "Yes";
 
         private bool IsCorporateGroup => (Request.QueryString["isreward"] != null && Request.QueryString["isreward"] == "true");
 
@@ -55,11 +57,32 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        GroupPermissionInfo _objGroupPermission;
-
-
+        private GroupPermissionInfo _objGroupPermission;
+        private GroupManager _groupManager = new GroupManager();
         private CommonShared.Interface.IExcelUtil excelUtility;
 
+        private int SessionUserId
+        {
+            get
+            {
+                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                int.TryParse(loginId, out int loginUserId);
+                return loginUserId;
+            }
+        }
+        private List<BulkOperationResponse> _bulkOperationDetails
+        {
+            get
+            {
+                return (ViewState["BulkOperationResponse"] != null)
+                    ? (List<BulkOperationResponse>)ViewState["BulkOperationResponse"]
+                    : null;
+            }
+            set
+            {
+                ViewState["BulkOperationResponse"] = value;
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -74,6 +97,8 @@ namespace ATI.Loyalty.WebApp
                 BindPatronDetails();
             }
             RenderControls();
+
+            GetPlayerStatuses();
         }
 
         protected void LbDownloadSampleXls_Click(object sender, EventArgs e)
@@ -96,6 +121,23 @@ namespace ATI.Loyalty.WebApp
 
         protected void LnkDownloadErros_Click(object sender, EventArgs e)
         {
+            Guid bulkId = Guid.Empty;
+            try
+            {
+                // TODO : work in progress 
+                //if (!_bulkOperationDetails.IsNullOrEmpty())
+                //{
+
+                //    ExportListFromTable(new DataSet(), "");
+
+                //ApiHelper.RestApiAccess.GetBulkOperationDetail(new Guid("7C81B93A-F163-4076-8B0E-7BD6C2EF8658"));
+                //}
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+                ShowMessage(false, "An error occured while downloading.");
+            }
         }
 
         protected void rblActionType_SelectedIndexChanged(object sender, EventArgs e)
@@ -131,7 +173,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnViewList_Click(object sender, EventArgs e)
         {
-            Response.Redirect($"ManageGroupPatronDetails.aspx?{Request.Url.Query}", false);
+            Response.Redirect($"ManageGroupPatronDetails.aspx{Request.Url.Query}", false);
         }
 
         protected void ddlPlayerAction_SelectedIndexChanged(object sender, EventArgs e)
@@ -156,11 +198,9 @@ namespace ATI.Loyalty.WebApp
         }
 
 
-
-
-
         private void BindGroupDetails()
         {
+            LnkDownloadErros.Visible = false;
             try
             {
                 var group = ApiHelper.RestApiAccess.GetGroupById(GroupMasterId);
@@ -168,6 +208,16 @@ namespace ATI.Loyalty.WebApp
                 {
                     txtGroupName.Text = group.GroupName;
                     txtGroupType.Text = group.GroupTypeName;
+                }
+
+                if (_bulkOperationDetails == null)
+                {
+                    _bulkOperationDetails = _groupManager.GetBulkOperationDetails(GroupMasterId).ToList();
+                }
+
+                if (_bulkOperationDetails.Any())
+                {
+                    LnkDownloadErros.Visible = true;
                 }
             }
             catch (Exception ex)
@@ -196,7 +246,7 @@ namespace ATI.Loyalty.WebApp
 
         private void UploadPlayerList()
         {
-            bool deleteFile = false;
+            //bool deleteFile = false;
             string path = string.Empty;
             try
             {
@@ -210,19 +260,11 @@ namespace ATI.Loyalty.WebApp
                 string fileExtension = Path.GetExtension(uploadPatronFile.FileName).ToLower();
                 string filePath = "~/Uploads/Groups" + uploadPatronFile.FileName + Guid.NewGuid().ToString() + fileExtension;
                 path = Server.MapPath(filePath);
-
                 uploadPatronFile.SaveAs(path);
-                var universalPlayerIds = ReadExcel(path);
-                deleteFile = true;
-
-                if (universalPlayerIds.IsNullOrEmpty()) return;
-
-
-                Bulkoperation(universalPlayerIds);
-                //IEnumerable<string> duplicates = universalPlayerIds.GroupBy(x => x.UniversalPlayerID)
-                //                        .Where(g => g.Count() > 1)
-                //                        .Select(x => x.Key);
-
+                var players = ReadExcel(path);
+                //deleteFile = true;
+                if (players.IsNullOrEmpty()) return;
+                ProcessBulkoperation(players);
 
                 LoggingManager.WriteInfo("Upload Player Finished");
             }
@@ -233,8 +275,8 @@ namespace ATI.Loyalty.WebApp
             }
             finally
             {
-                if (deleteFile && File.Exists(path))
-                    File.Delete(path);
+                //if (deleteFile && File.Exists(path))
+                //   // File.Delete(path);
             }
         }
 
@@ -242,9 +284,9 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (!IsValidatePlayer()) { return; }
+                if (!isClearList && !IsValidatePlayer()) { return; }
                 DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
-
+                string errorMessage;
                 var patron = new Patron()
                 {
                     GroupMasterID = GroupMasterId,
@@ -256,24 +298,25 @@ namespace ATI.Loyalty.WebApp
 
                 if (isClearList)
                 {
-                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, String.Empty);
-                    ShowActionMessage(result, CLEAR);
+                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, String.Empty, out errorMessage);
+                    ShowActionMessage(result, CLEAR, errorMessage);
                 }
                 else if (isRemove && !isClearList)
                 {
-                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, patron.UniversalPlayerID);
-                    ShowActionMessage(result, REMOVE);
+                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, patron.UniversalPlayerID, out errorMessage);
+                    ShowActionMessage(result, REMOVE, errorMessage);
                 }
                 else
                 {
                     List<Patron> patrons = new List<Patron>() { patron };
-                    var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons);
-                    ShowActionMessage(result, ADD);
+                    var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons, out errorMessage);
+                    ShowActionMessage(result, ADD, errorMessage);
                 }
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
+                ShowMessage(false, "An error occured while processing the request.");
             }
         }
 
@@ -281,24 +324,37 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<Patron> patrons = new List<Patron>() { new Patron() { IsEarner = isEarner, IsRedeemer = isRedeemer } };
-                var result = ApiHelper.RestApiAccess.SetAllAsEarnerRedeemer(GroupMasterId, patrons);
-                ShowActionMessage(result, SETALL);
+                string errorMessage;
+                List<Patron> patrons = new List<Patron>()
+                {
+                    new Patron() { GroupMasterID = GroupMasterId, IsEarner = isEarner, IsRedeemer = isRedeemer }
+                };
+                var result = ApiHelper.RestApiAccess.SetAllAsEarnerRedeemer(GroupMasterId, patrons, out errorMessage);
+                ShowActionMessage(result, SETALL, errorMessage);
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
+                ShowMessage(false, "An error occured while processing the request.");
             }
         }
 
-        private void ShowActionMessage(bool result, string action = ADD)
+        private void ShowActionMessage(bool result, string action = ADD, string message = "")
         {
+            if (!string.IsNullOrEmpty(message))
+            {
+                ShowMessage(false, message);
+                return;
+            }
+
             switch (action)
             {
                 case ADD:
                     if (result)
                     {
                         ShowMessage(true, "Player added successfully in group.");
+                        txtPlayer.Text = String.Empty;
+                        chkEarner.Checked = chkRedeemer.Checked = false;
                     }
                     else
                     {
@@ -310,6 +366,7 @@ namespace ATI.Loyalty.WebApp
                     if (result)
                     {
                         ShowMessage(true, "Player removed successfully from group.");
+                        txtPlayer.Text = String.Empty;
                     }
                     else
                     {
@@ -344,6 +401,8 @@ namespace ATI.Loyalty.WebApp
                     break;
             }
 
+            BindPatronDetails();
+            RenderControls();
         }
 
         private void ShowMessage(bool isSuccess, string msg)
@@ -414,16 +473,15 @@ namespace ATI.Loyalty.WebApp
 
         }
 
-
         /// <summary>
         /// Reads the excel.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <returns></returns>
-        private List<Patron> ReadExcel(string path)
+        private List<GroupPlayer> ReadExcel(string path)
         {
             string fileExtension = Path.GetExtension(path).ToLower();
-            List<Patron> universalPlayerIds = new List<Patron>();
+            List<GroupPlayer> players = new List<GroupPlayer>();
             DataTable dtPatrons;
             bool success = true;
             try
@@ -439,7 +497,7 @@ namespace ATI.Loyalty.WebApp
                     dtPatrons = excelUtility.ConvertCSVtoDataTable();
                     if (dtPatrons != null)
                     {
-                        universalPlayerIds = dtPatrons.ToList<Patron>();
+                        players = dtPatrons.ToList<GroupPlayer>();
                     }
                 }
                 else if (fileExtension.ToUpper() == XLSX_FORMAT || fileExtension.ToUpper() == XLS_FORMAT)
@@ -447,11 +505,11 @@ namespace ATI.Loyalty.WebApp
                     DataSet dsPatrons = excelUtility.ExcelAsDataSet();
                     if (dsPatrons != null && dsPatrons.Tables.Count > 0)
                     {
-                        universalPlayerIds = dsPatrons.Tables[0].ToList<Patron>();
+                        players = dsPatrons.Tables[0].ToList<GroupPlayer>();
                     }
                 }
                 if (success
-                    && (universalPlayerIds.Count == 0 || !universalPlayerIds.Any(x => !string.IsNullOrEmpty(x.UniversalPlayerID))))
+                    && (players.Count == 0 || !players.Any(x => !string.IsNullOrEmpty(x.UniversalPlayerID))))
                 {
                     ShowMessage(false, "The selected file has invalid content");
                 }
@@ -461,10 +519,10 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
-            return universalPlayerIds;
+            return players;
         }
 
-        private void Bulkoperation(IEnumerable<Patron> players)
+        private void ProcessBulkoperation(IEnumerable<GroupPlayer> players)
         {
             try
             {
@@ -472,32 +530,39 @@ namespace ATI.Loyalty.WebApp
                 Dictionary<string, string> _headers = new Dictionary<string, string>
                 {
                     { "content-type", "application/json;" },
-                    { "x-user-id", ApiHelper.SessionUserId.ToString() }
+                    { "UserId", ApiHelper.SessionUserId.ToString() }
                 };
 
                 BulkApiRequestToAddPlayer(bulkRequest, _headers, players);
-
                 var result = ApiHelper.RestApiAccess.BulkOperation(bulkRequest);
-                // TODO : need to capture bulk id for references 
+                if (!result.IsNullOrEmpty())
+                {
+                    var bulkResponse = JsonConvert.DeserializeObject<BulkResponse>(result);
+                    if (!bulkResponse.Single.Responses.IsNullOrEmpty()
+                        && bulkResponse.Single.Responses.ElementAt(0).Id != Guid.Empty)
+                    {
+                        _groupManager.InsertBulkReference(bulkResponse.Single.Responses.ElementAt(0).Id, GroupMasterId, (int)InterfacesEnum.OasisLoyaltyWeb, SessionUserId);
+                    }
+                }
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                throw;
+                ShowMessage(false, "An error occured while processing the request.");
             }
         }
 
-        private void BulkApiRequestToAddPlayer(BulkRequest bulkRequest, Dictionary<string, string> _headers, IEnumerable<Patron> players)
+        private void BulkApiRequestToAddPlayer(BulkRequest bulkRequest, Dictionary<string, string> _headers, IEnumerable<GroupPlayer> players)
         {
             try
             {
                 var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 var _logger = LoggingManagerSerilog.Log;
                 var apiClientConfig = new ApiClientConfiguration(_logger, connectionString);
-                var apiUrl = $"{apiClientConfig.GetBackendApiAddress()}/api/v1/group/{GroupMasterId}/player";
+                var apiUrl = $"{apiClientConfig.GetBackendApiAddress()}api/v1/group/{GroupMasterId}/player";
 
                 int batchSize = StaticGlobalInfo.objConfigInfo.BatchSizeGroupPatronUpload;
-                var results = WebAppPageHelper.GetBatch<Patron>(players.ToList(), StaticGlobalInfo.objConfigInfo.BatchSizeGroupPatronUpload);
+                var results = WebAppPageHelper.GetBatch<GroupPlayer>(players.ToList(), batchSize);
                 foreach (var request in results)
                 {
                     bulkRequest.Requests.Add(new BulkOperationRequest()
@@ -513,23 +578,113 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
+                ShowMessage(false, "An error occured while processing the request.");
             }
         }
 
-        private object GetRequestBodyToAddPlayer(List<Patron> players)
+        private IEnumerable<Patron> GetRequestBodyToAddPlayer(List<GroupPlayer> players)
         {
             DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
-            var apiRequestBody = players.Select(p => new Patron()
+            var apiRequestBody = new List<Patron>();
+            try
             {
-                GroupMasterID = GroupMasterId,
-                UniversalPlayerID = p.UniversalPlayerID,
-                IsEarner = p.IsEarner,
-                IsRedeemer = p.IsRedeemer,
-                IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE,
-                AddedDTO = currentPropertyDateTime
-            });
+                foreach (var player in players)
+                {
+                    var patron = new Patron();
+                    patron.GroupMasterID = GroupMasterId;
+                    patron.UniversalPlayerID = player.UniversalPlayerID;
+                    patron.IsEarner = player.Earner != null && player.Earner.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
+                    patron.IsRedeemer = player.Redeemer != null && player.Redeemer.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
+                    patron.IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE;
+                    patron.AddedDTO = currentPropertyDateTime;
+                    apiRequestBody.Add(patron);
+                }
+            }
+            catch (Exception)
+            {
+                ShowMessage(false, "An error occured while processing the request.");
+            }
 
             return apiRequestBody;
         }
+
+
+
+        /// <summary>
+        /// Exports the list from table.
+        /// </summary>
+        private void ExportListFromTable(DataSet data, string fileName)
+        {
+            Response.ContentType = "application/vnd.ms-excel";
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", fileName));
+            Response.Clear();
+
+            MemoryStream result = null;
+            try
+            {
+                ExcelHandler exclhndlr = new ExcelHandler();
+                result = exclhndlr.ExportDataToExcel(data);
+                Response.BinaryWrite(result.GetBuffer());
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            finally
+            {
+                if (result != null)
+                {
+                    result.Dispose();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Convert list to data table
+        /// </summary>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        private DataSet ConvertToDataSet(List<PlayerStatus> playerStatuses)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                DataTable dataTable = new DataTable(typeof(PlayerStatus).Name);
+
+                dataTable.Columns.Add("UniversalPlayerID");
+                dataTable.Columns.Add("Comments");
+
+                foreach (var item in playerStatuses)
+                {
+                    var values = new object[dataTable.Columns.Count];
+                    values[0] = item.UniversalPlayerID;
+                    values[1] = item.Comments;
+                    dataTable.Rows.Add(values);
+                }
+
+                ds.Tables.Add(dataTable);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return ds;
+        }
+
+
+        private List<PlayerStatus> GetPlayerStatuses()
+        {
+            var list = new List<PlayerStatus>();
+
+            foreach (var bulkOperation in _bulkOperationDetails)
+            {
+                // var x = JsonConvert.DeserializeObject<API>(bulkOperation.Response);
+                // var x = JsonConvert.DeserializeObject<Ati.Buckets.Models.Messages.Responses.Response>(bulkOperation.Response);
+            }
+
+
+            return list;
+        }
+
     }
 }

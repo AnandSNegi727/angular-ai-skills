@@ -828,7 +828,8 @@ namespace ATI.Loyalty.WebApp.Business
                             }
                             if (strConfigCode.Equals("BatchSizeGroupPatronUpload", StringComparison.InvariantCultureIgnoreCase))
                             {
-                                objInfo.BatchSizeGroupPatronUpload = DataParser.GetSafeInt(dataReader, "ConfigValue1", 1);
+                                string batchSizeValue = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.BatchSizeGroupPatronUpload = Convert.ToInt32(batchSizeValue);
                             }
 
                             if (strConfigCode.ToUpper() == "DISPLAYCAPTUREIDIMAGE")

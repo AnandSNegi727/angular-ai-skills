@@ -150,8 +150,8 @@ namespace ATI.Loyalty.WebApp
             {
                 players = result.Select(s => new GroupPlayer()
                 {
-                    Id = s.PlayerID.GetValueOrDefault(), 
-                    UniversalPlayerId = s.UniversalPlayerID,
+                    Id = s.PlayerID.GetValueOrDefault(),
+                    UniversalPlayerID = s.UniversalPlayerID,
                     PlayerName = $"{s.FirstName} {s.LastName}",
                     Earner = s.IsEarner.GetValueOrDefault() ?  YES : NO,
                     Redeemer = s.IsRedeemer.GetValueOrDefault() ? YES : NO
@@ -215,7 +215,7 @@ namespace ATI.Loyalty.WebApp
                 foreach (var item in items)
                 {
                     var values = new object[dataTable.Columns.Count];
-                    values[0] = item.UniversalPlayerId;
+                    values[0] = item.UniversalPlayerID;
                     values[1] = item.PlayerName;
 
                     if (IsRewardGroup)
