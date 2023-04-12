@@ -89,7 +89,7 @@
                                                                 <span>Add/Remove player</span>
                                                             </div>
                                                             <div class="col-4 col-md-4 ">
-                                                                <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" />
+                                                                <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" MaxLength="12" />
                                                             </div>
                                                             <div class="col col-md">
                                                                 <asp:CheckBox runat="server" ID="chkRedeemer" Text="Redeemer" CssClass="mr-2" />
@@ -162,7 +162,7 @@
                                         <asp:LinkButton ID="LnkDownloadErros" runat="server" CssClass="btn btn-sm btn-danger" OnClick="LnkDownloadErros_Click" Text="Download Error Records"></asp:LinkButton>
                                         <asp:Button ID="btnClearList" runat="server" Text="Clear List" CssClass="btn btn-sm btn-danger" OnClick="btnClearList_Click" />
                                         <asp:Button ID="btnViewList" runat="server" Text="View/Update List" CssClass="btn btn-sm btn-primary" OnClick="btnViewList_Click" />
-                                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" />
+                                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
                                         <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                     </div>
 
