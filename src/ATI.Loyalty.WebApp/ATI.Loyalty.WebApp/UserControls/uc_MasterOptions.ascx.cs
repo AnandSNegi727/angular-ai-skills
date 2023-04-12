@@ -19,7 +19,7 @@ namespace ATI.Loyalty.WebApp.UserControls
     public partial class uc_MasterOptions : BaseUserControl
     {
         private const string MasterOptions = "Master Options";
-        private const string MasterOptionConfiguration = "aster Option Configuration";
+        private const string MasterOptionConfiguration = "Master Option Configuration";
         private const string GroupType = "Group Type";
 
         public List<GroupMasterBenefits> MasterBenefits
