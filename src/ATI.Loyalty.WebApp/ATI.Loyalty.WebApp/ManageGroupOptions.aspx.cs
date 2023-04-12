@@ -572,7 +572,7 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_MULTIPLIER_SELECTION");
                         return false;
                     }
-                    else if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && ddlRewards.SelectedValue == GlobalConstants.NEGONE)
+                    else if (item.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()) && ddlRewards.SelectedValue == GlobalConstants.NEGONE)
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_REWARDS_SELECTION");
                         return false;
@@ -664,7 +664,7 @@ namespace ATI.Loyalty.WebApp
                             divPeriodicMultiplier.Visible = true;
                             BindPeriodicMultiplier();
                         }
-                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                         {
                             divRewards.Visible = true;
                             BindRewards();
@@ -700,7 +700,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             divPeriodicMultiplier.Visible = false;
                         }
-                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                         {
                             divRewards.Visible = false;
                         }
