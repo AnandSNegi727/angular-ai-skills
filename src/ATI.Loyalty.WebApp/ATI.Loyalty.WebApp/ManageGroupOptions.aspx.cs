@@ -785,13 +785,13 @@ namespace ATI.Loyalty.WebApp
             // Set Header text 
             if (e.Row.RowType == DataControlRowType.Header)
             {
-                e.Row.Cells[(int)RowIndex.CateringTypeName].Text = "Catering Type";
-                e.Row.Cells[(int)RowIndex.LocationName].Text = "Location";
-                e.Row.Cells[(int)RowIndex.VenueName].Text = "Venue";
-                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = "Guests";
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = "Comp Amount";
-                e.Row.Cells[(int)RowIndex.TotalCost].Text = "Total Cost";
-                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = "Date";
+                e.Row.Cells[(int)RowIndex.CateringTypeName].Text = Localize("CATERINGTYPE");
+                e.Row.Cells[(int)RowIndex.LocationName].Text = Localize("LOCATION");
+                e.Row.Cells[(int)RowIndex.VenueName].Text = Localize("VENUE");
+                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("GUESTS");
+                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = Localize("COMPAMOUNT");
+                e.Row.Cells[(int)RowIndex.TotalCost].Text = Localize("TOTALCOST");
+                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATETIME");
             }
         }
 
@@ -864,11 +864,11 @@ namespace ATI.Loyalty.WebApp
             // Set Header text 
             if (e.Row.RowType == DataControlRowType.Header)
             {
-                e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text = "Transportation Type";
-                e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = "Vendor";
-                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = "Units";
-                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = "Total Cost";
-                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = "Date";
+                e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text = Localize("TRANSPORTATIONTYPE");
+                e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = Localize("VENDOR");
+                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("UNITS");
+                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = Localize("TOTALCOST");
+                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = Localize("DATETIME");
             }
         }
 
@@ -916,7 +916,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnConfigureBenefits_Command(object sender, CommandEventArgs e)
         {
-            string header = String.Empty;
+            string header;
             try
             {
                 if (e != null)
@@ -924,13 +924,13 @@ namespace ATI.Loyalty.WebApp
                     switch (e.CommandArgument.ToString())
                     {
                         case "1":
-                            header = "Configure Catering Type";
+                            header = Localize("CONFIGURE_CATERING_TYPE");
                             BindCateringGrid(ToDataTable(GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits : new List<GroupCateringBenefits>()));
                             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureCateringType", "ShowCateringModal('" + header + "');", true);
                             upCateringBenefit.Update();
                             break;
                         case "2":
-                            header = "Configure Transportation Type";
+                            header = Localize("CONFIGURE_TRANSPORTATION_TYPE");
                             BindTransportationGrid(ToDataTable(GroupTransportationBenefits != null && GroupTransportationBenefits.Any() ? GroupTransportationBenefits : new List<GroupTransportationBenefits>()));
                             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationType", "ShowTransportationModal('" + header + "');", true);
                             upTransportation.Update();
