@@ -738,6 +738,7 @@
     <Content Include="ManageCampaignMasterOfferEdit.aspx" />
     <Content Include="ManageCampaignPhoto.aspx" />
     <Content Include="ManageContactPersons.aspx" />
+    <Content Include="GroupBalanceRundown.aspx" />
     <Content Include="ManageGroupDefinition.aspx" />
     <Content Include="ManageGroupOptions.aspx" />
     <Content Include="ManageGroupPatrons.aspx" />
@@ -4157,6 +4158,13 @@
     </Compile>
     <Compile Include="ManageContactPersons.aspx.designer.cs">
       <DependentUpon>ManageContactPersons.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupBalanceRundown.aspx.cs">
+      <DependentUpon>GroupBalanceRundown.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupBalanceRundown.aspx.designer.cs">
+      <DependentUpon>GroupBalanceRundown.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageGroupDefinition.aspx.cs">
       <DependentUpon>ManageGroupDefinition.aspx</DependentUpon>
