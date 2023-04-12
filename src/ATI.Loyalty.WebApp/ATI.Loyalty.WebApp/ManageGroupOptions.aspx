@@ -82,7 +82,7 @@
                                                                                                 <asp:Label runat="server" ID="lblBenefitName" Text='<%# Eval("BenefitName") %>' />
                                                                                             </div>
                                                                                             <div class="col-6">
-                                                                                                <asp:LinkButton ID="btnConfigureBenefits" runat="server" Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnConfigureBenefits_Click" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>' />
+                                                                                                <asp:LinkButton ID="btnConfigureBenefits" runat="server" Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnConfigureBenefits_Click" OnCommand="btnConfigureBenefits_Command" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>' />
                                                                                             </div>
                                                                                         </div>
                                                                                     </ItemTemplate>
@@ -210,7 +210,6 @@
     <div class="bootstrap-iso">
         <div class="container-fluid">
             <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
-
             <div id="ConfigureCateringPopUp" class="modal fade">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
@@ -270,12 +269,12 @@
                                             </div>
                                         </div>
                                         <div class="row p-1">
-                                            <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-6 col-sm-6 text-right">
                                                 
                                             </div>
-                                               <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Button ID="btnCancelSave" runat="server" Text="Cancel" Visible="true" />
-                                                <asp:Button ID="btnAddUpdate"  runat="server" Text="Add/Update" CssClass="form-control form-control-sm" ></asp:Button>
+                                               <div class="col-md-6 col-sm-6 text-right">
+                                                <asp:Button ID="btnCancelSave" runat="server" Text="Cancel" CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnAddUpdate"  runat="server" Text="Add/Update" CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -283,13 +282,98 @@
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
                                                  <div id="dvGrid" class="p-1">
-                                                        <uc2:uc_CustomGridview ID="CateringTypes" runat="server" OnRowDataBound="CateringTypes_RowDataBound" OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                        <uc2:uc_CustomGridview ID="CateringTypesGrid" runat="server" OnRowDataBound="CateringTypes_RowDataBound" OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
                                                     </div>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 col-sm-12">
                                                 <asp:Label ID="Label1" ForeColor="Red" runat="server"></asp:Label>
+                                            </div>
+                                        </div>
+                                    </asp:Panel>
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+     <div class="bootstrap-iso">
+        <div class="container-fluid">
+            <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
+            <div id="ConfigureTransportationPopUp" class="modal fade">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header alert-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <asp:UpdatePanel runat="server" ID="upTransportation" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="modal-body">
+                                    <asp:Panel ID="Panel1" runat="server" CssClass="pnlEUniversalLimits">
+                                        <div class="row">
+                                            <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label runat="server" Text="Transportation Type" Visible="true" />
+                                                <asp:DropDownList ID="ddlTransportationType" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                            </div>
+                                            <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label ID="lblVendor" runat="server" Text="Vendor" Visible="true" />
+                                                <asp:DropDownList ID="ddlVendor" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                            </div>
+                                          
+                                        </div>
+                                        <div class="row p-1">
+                                               <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label runat="server" Text="Date/Time" Visible="true" />
+                                                <div class="input-group date datepicker" id="transportationStartDate">
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip="Date/Time" />
+                                                    <span class="input-group-addon cal">
+                                                        <em class="fa fa-calendar p-2"></em>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                             <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label  runat="server" Text="Number of Units" Visible="true" />
+                                                <asp:TextBox ID="txtNoOfUnits" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                            </div>
+                                        </div>
+                                        <div class="row p-1">
+                                               <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label runat="server" Text="Total Cost" Visible="true" />
+                                                <asp:TextBox ID="txtTotalCostTransportation" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                            </div>
+                                               <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label runat="server" Text="Notes" Visible="true" />
+                                                <asp:TextBox ID="txtNotesTransportation" TextMode="MultiLine" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                            </div>
+                                        </div>
+                        
+                                        <div class="row p-1">
+                                            <div class="col-md-6 col-sm-6 text-right">
+                                                
+                                            </div>
+                                               <div class="col-md-6 col-sm-6 text-right">
+                                                <asp:Button ID="btnCancelTransportation" runat="server" Text="Cancel" CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnSaveTransportation"  runat="server" Text="Add/Update" CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
+                                            </div>
+                                        </div>
+                                    </asp:Panel>
+                                    <asp:Panel ID="Panel2" runat="server" CssClass="pnlEUniversalLimits mt-2">
+                                        <div class="row">
+                                            <div class="col-md-12 col-sm-col-12 text-left">
+                                                 <div id="dvGridTransportation" class="p-1">
+                                                        <uc2:uc_CustomGridview ID="uc_TransportationTypesGrid" runat="server" OnRowDataBound="uc_TransportationTypesGrid_RowDataBound" OnSelectedIndexChanged="uc_TransportationTypesGrid_SelectedIndexChanged" OnDeleting="uc_TransportationTypesGrid_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                    </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-sm-12">
+                                                <asp:Label ID="Label3" ForeColor="Red" runat="server"></asp:Label>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -336,13 +420,19 @@
                 RenderPlanNamesMultiSelectDropDown();
             }
         });
-  function ShowModal(title) {
-            $("#ConfigureCateringPopUp .modal-title").html(title);
-            $("#ConfigureCateringPopUp").modal({ backdrop: 'static', keyboard: false });
+        function ShowCateringModal(title) {
+                $("#ConfigureCateringPopUp .modal-title").html(title);
+                $("#ConfigureCateringPopUp").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function ShowTransportationModal(title) {
+                $("#ConfigureTransportationPopUp .modal-title").html(title);
+                $("#ConfigureTransportationPopUp").modal({ backdrop: 'static', keyboard: false });
         }
 
         function HideModal() {
             $('#ConfigureCateringPopUp').modal('hide');
+            $('#ConfigureTransportationPopUp').modal('hide');
         }
     </script>
 </asp:Content>
