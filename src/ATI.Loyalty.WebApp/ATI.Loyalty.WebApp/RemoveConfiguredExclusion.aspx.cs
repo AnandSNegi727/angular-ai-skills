@@ -16,7 +16,6 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared.Helpers;
@@ -402,8 +401,8 @@ namespace ATI.Loyalty.WebApp
                 DataTable dtUniversalIds = ListExtensions.ToDataTable(data);
                 ExclusionPlan plan = SetExclusionDetails(exclusionPlanId, comment);
                 plan.Authorizer = userName;
-
-                DataTable errorData = _manager.RemoveExclusionFromPatrons(dtUniversalIds, plan, (long)OverRideType.AddConfigExclusion, ipAddress, reasonId, passwordUsed, genericErrorHeader, genericError, 'D');
+                var endDate = DateTime.Now.Date.AddDays(-1);
+                DataTable errorData = _manager.RemoveExclusionFromPatrons(dtUniversalIds, plan, (long)OverRideType.AddConfigExclusion, ipAddress, reasonId, passwordUsed, genericErrorHeader, genericError, 'D', endDate);
                 ViewState[ERROR_DETAILS] = null;
 
                 //Clear Data from Cache.

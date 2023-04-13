@@ -18,9 +18,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_MasterOptions : BaseUserControl
     {
-        private const string Benefits = "Benefits";
-        private const string MasterOptions = "Master Options";
-        private const string GroupType = "Group Type";
+        private const string MasterOptions = "O";
+        private const string MasterOptionConfiguration = "C";
+        private const string GroupType = "G";
 
         public List<GroupMasterBenefits> MasterBenefits
         {
@@ -80,7 +80,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public void InitialSetup()
         {
             radioButton_CheckedChanged(rbBenefits, null);
-            FetchListItemsToBind(Benefits);
+            FetchListItemsToBind(MasterOptions);
         }
 
         private void BindDropDownOptions()
@@ -107,12 +107,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 switch (text)
                 {
-                    case Benefits:
+                    case MasterOptions:
                         List<GroupMasterBenefits> masterBenefits = ApiHelper.RestApiAccess.GetMasterBenefits();
                         BindListBox(masterBenefits, "BenefitName", "BenefitID");
                         MasterBenefits = masterBenefits;
                         break;
-                    case MasterOptions:
+                    case MasterOptionConfiguration:
                         List<GroupMasterConfigurationDetail> masterConfigurationDetail = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(optionId);
                         BindListBox(masterConfigurationDetail, "OptionName", "MasterConfigDetailID");
                         MasterConfigurationDetails = masterConfigurationDetail;
@@ -146,6 +146,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             txtDescription.Text = String.Empty;
             lblErrorMessage.Text = String.Empty;
             chkActive.Checked = true;
+            txtName.Enabled = true;
+            txtDescription.Enabled = true;
+            chkActive.Enabled = true;
+            btnSave.Enabled = true;
             lstData.ClearSelection();
             ddlStatus.SelectedValue = "All";
             ddlStatus_SelectedIndexChanged(null, null);
@@ -160,13 +164,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             ddlOption.Visible = false;
             try
             {
-                string text = (sender as RadioButton).Text;
-                switch (text)
+                string accessKey = (sender as RadioButton).AccessKey;
+
+                switch (accessKey)
                 {
-                    case Benefits:
+                    case MasterOptions:
                         rbBenefits.Checked = true;
                         break;
-                    case MasterOptions:
+                    case MasterOptionConfiguration:
                         rbOptions.Checked = true;
                         ddlOption.Visible = true;
                         BindDropDownOptions();
@@ -176,7 +181,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         break;
 
                 }
-                FetchListItemsToBind(text, ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : (int)0);
+                FetchListItemsToBind(accessKey, ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : (int)0);
             }
             catch(Exception ex)
             {
@@ -194,20 +199,20 @@ namespace ATI.Loyalty.WebApp.UserControls
             bool result = true;
             if(string.IsNullOrEmpty(txtName.Text))
             {
-                lblErrorMessage.Text = "Name can not empty.";
+                lblErrorMessage.Text = Localize("NAME_NOT_EMPTY");
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if(string.IsNullOrEmpty(lstData.SelectedValue) && !chkActive.Checked)
             {
-                lblErrorMessage.Text = "New option can not be added in inactive state.";
+                lblErrorMessage.Text = Localize("CANNOT_ADD_INACTIVE");
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
             if (!string.IsNullOrEmpty(txtName.Text)
                            && txtName.Text.ContainsSpecificSpecialCharacters())
             {
-                lblErrorMessage.Text = "Name can not contain special characters";
+                lblErrorMessage.Text = Localize("NO_SPECIAL_CHARACTERS");
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -215,7 +220,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (!string.IsNullOrEmpty(txtDescription.Text)
                            && txtDescription.Text.ContainsSpecificSpecialCharacters())
             {
-                lblErrorMessage.Text = "Description can not contain special characters";
+                lblErrorMessage.Text = Localize("DESC_NO_SPECIAL_CHARACTERS");
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -312,7 +317,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         BindListBox(MasterGroupTypes, "GroupTypeName", "GroupTypeID");
                         ResetControls();
                     }
-                    lblErrorMessage.Text = selectedValue > 0 ? "Updated successfully" : "Saved successfully";
+                    lblErrorMessage.Text = selectedValue > 0 ? Localize("UPDATESUCCESS") : Localize("SAVESUCCESS");
                     lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
                
@@ -328,7 +333,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else
                 {
-                    lblErrorMessage.Text = "Error, see log for more details.";
+                    lblErrorMessage.Text = Localize("ERROR");
                     lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                     CommonSharedRef.LoggingManager.WriteError(ex.Message);
                 }
@@ -482,6 +487,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             txtName.Text = masterBenefit.BenefitName;
                             txtDescription.Text = masterBenefit.BenefitDescription;
                             chkActive.Checked = masterBenefit.Active;
+                            txtName.Enabled = txtDescription.Enabled = chkActive.Enabled = btnSave.Enabled = masterBenefit.IsEditable;
                         }
                     }
 

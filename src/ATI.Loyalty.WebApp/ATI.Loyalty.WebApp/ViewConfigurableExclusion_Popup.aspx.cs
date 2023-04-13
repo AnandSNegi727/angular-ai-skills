@@ -850,7 +850,8 @@ namespace ATI.Loyalty.WebApp
 				{
 					try
 					{
-						long output = this.UpdateExclusionPlan(exclusionPlanid, propertyId, patronId, DateTime.Now, null, DBAction.DELETE, false, _sessionInfo.LoginName, authorizer, false,
+						var expiryDate = DateTime.Now.Date.AddDays(-1);
+						long output = this.UpdateExclusionPlan(exclusionPlanid, propertyId, patronId, DateTime.Now, expiryDate, DBAction.DELETE, false, _sessionInfo.LoginName, authorizer, false,
 															   planNameId.ToString(), isOverrideLog ? Convert.ToString(Session[GlobalConstants.AUTH_COMMENT]) : "", planNameId);
 						if (output > Convert.ToInt64(ErrorCodes.Warning))
 						{
