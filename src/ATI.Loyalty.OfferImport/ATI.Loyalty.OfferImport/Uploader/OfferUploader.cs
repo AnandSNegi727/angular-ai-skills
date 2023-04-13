@@ -301,7 +301,6 @@ namespace ATI.Loyalty.OfferImport.Uploader
                         }
                         offersMaster.ProcessStatus = "O";
                         offersMaster.ProcessStatusDate = DateTime.Now;
-                        offersMaster.AllowPartialRedemption = true;
                         offersMaster.RowNo = rowCount;
                         listOfferMaster.Add(offersMaster);
                         #endregion
