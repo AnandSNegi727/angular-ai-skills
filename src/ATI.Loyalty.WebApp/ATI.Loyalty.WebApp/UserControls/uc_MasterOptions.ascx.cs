@@ -487,7 +487,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             txtName.Text = masterBenefit.BenefitName;
                             txtDescription.Text = masterBenefit.BenefitDescription;
                             chkActive.Checked = masterBenefit.Active;
-                            txtName.Enabled = txtDescription.Enabled = chkActive.Enabled = btnSave.Enabled = masterBenefit.IsConfigurable;
+                            txtName.Enabled = txtDescription.Enabled = chkActive.Enabled = btnSave.Enabled = masterBenefit.IsEditable;
                         }
                     }
 
