@@ -13,7 +13,10 @@
         </li>                     
         <li class="nav-item">
             <asp:LinkButton ID="btnPatrons" runat="server"  CssClass="nav-link" Text="Patrons" ToolTip="Patrons" OnClick="btnGroup_Click" />
-        </li>
+        </li>  
+         <li class="nav-item">
+            <asp:LinkButton ID="btnGroupBalanceRundown" runat="server"  CssClass="nav-link" Text="Balance Rundown" ToolTip="Balance Rundown" OnClick="btnGroup_Click" />
+        </li>  
     </ul>
 </div>
 
