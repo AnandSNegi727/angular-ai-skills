@@ -89,7 +89,7 @@
                                                                 <span>Add/Remove player</span>
                                                             </div>
                                                             <div class="col-4 col-md-4 ">
-                                                                <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" MaxLength="12" />
+                                                                <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" />
                                                             </div>
                                                             <div class="col col-md">
                                                                 <asp:CheckBox runat="server" ID="chkRedeemer" Text="Redeemer" CssClass="mr-2" />

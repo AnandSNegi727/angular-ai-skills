@@ -378,36 +378,36 @@ namespace ATI.Loyalty.WebApp
                 case ADD:
                     if (result)
                     {
-                        ShowMessage(true, "Player added successfully in group.");
+                        ShowMessage(true, "Player added successfully in Group.");
                         ResetControl();
                         chkEarner.Checked = chkRedeemer.Checked = false;
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while adding player in group.");
+                        ShowMessage(false, "An error occured while adding player in Group.");
                     }
                     break;
 
                 case REMOVE:
                     if (result)
                     {
-                        ShowMessage(true, "Player removed successfully from group.");
+                        ShowMessage(true, "Player removed successfully from Group.");
                         ResetControl();
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while removing from group.");
+                        ShowMessage(false, "An error occured while removing player from Group.");
                     }
                     break;
 
                 case CLEAR:
                     if (result)
                     {
-                        ShowMessage(true, "Players cleared successfully from group.");
+                        ShowMessage(true, "Player List removed Successfully from Group.");
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while clearing group.");
+                        ShowMessage(false, "An error occured while removing players from Group.");
                     }
                     break;
 
@@ -569,10 +569,9 @@ namespace ATI.Loyalty.WebApp
                     if (!bulkResponse.Single.Responses.IsNullOrEmpty()
                         && bulkResponse.Single.Responses.ElementAt(0).Id != Guid.Empty)
                     {
-                        _groupManager.InsertBulkReference(bulkResponse.Single.Responses.ElementAt(0).Id, GroupMasterId, (int)InterfacesEnum.OasisLoyaltyWeb, SessionUserId);
+                        var isSaved = _groupManager.InsertBulkReference(bulkResponse.Single.Responses.ElementAt(0).Id, GroupMasterId, (int)InterfacesEnum.OasisLoyaltyWeb, SessionUserId);
 
-                        ShowMessage(true, "Players uploaded successfully.");
-                        return;
+                        if (isSaved) ShowMessage(true, "Players uploaded successfully.");
                     }
                 }
             }
