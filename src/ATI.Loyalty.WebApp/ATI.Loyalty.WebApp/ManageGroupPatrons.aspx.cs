@@ -43,6 +43,9 @@ namespace ATI.Loyalty.WebApp
         private const string CSV_FORMAT = ".CSV";
         private const string YES = "Yes";
         private const string ErrorFileName = "PlayerStatusReport.xls";
+        private const string REWARDGROUPPATRONS = "RewardGroupPatrons";
+        private const string GROUPPATRONS = "GroupPatrons";
+
 
         private bool IsRewardGroup => (Request.QueryString["isreward"] != null && Request.QueryString["isreward"] == "true");
 
@@ -107,7 +110,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                var fileName = IsRewardGroup ? "RewardGroupPatrons" : "GroupPatrons";
+                var fileName = IsRewardGroup ? REWARDGROUPPATRONS : GROUPPATRONS;
                 Response.ContentType = "application/vnd.ms-excel";
                 Response.AppendHeader("Content-Disposition", $"attachment; filename={fileName}.xlsx");
                 Response.TransmitFile(Server.MapPath($"~/SampleDownloads/Limits/{fileName}.xlsx"));
