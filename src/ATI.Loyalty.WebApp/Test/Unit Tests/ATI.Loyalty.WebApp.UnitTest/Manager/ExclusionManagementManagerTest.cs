@@ -403,10 +403,10 @@ namespace WebApp.UnitTest.Manager
         public void RemoveExclusionFromPatrons_Success()
         {
             //Arrange
-            _exclusionDal.Setup(fake => fake.RemoveExclusionFromPatrons(It.IsAny<DataTable>(), It.IsAny<ExclusionPlan>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<char>())).Returns(new DataTable());
+            _exclusionDal.Setup(fake => fake.RemoveExclusionFromPatrons(It.IsAny<DataTable>(), It.IsAny<ExclusionPlan>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<char>(), It.IsAny<DateTime>())).Returns(new DataTable());
 
             //Act
-            DataTable output = _manager.RemoveExclusionFromPatrons(new DataTable(), new ExclusionPlan() { ExclusionPlanId = IDENTITY_ONE, ExclusionPlanName = EXCLUSION_PLAN_NAME }, IDENTITY_ONE, string.Empty, IDENTITY_ONE, false, string.Empty, string.Empty, 'D');
+            DataTable output = _manager.RemoveExclusionFromPatrons(new DataTable(), new ExclusionPlan() { ExclusionPlanId = IDENTITY_ONE, ExclusionPlanName = EXCLUSION_PLAN_NAME }, IDENTITY_ONE, string.Empty, IDENTITY_ONE, false, string.Empty, string.Empty, 'D', DateTime.Now);
 
             //Assert
             Assert.IsNotNull(output);
@@ -419,12 +419,12 @@ namespace WebApp.UnitTest.Manager
         public void RemoveExclusionFromPatrons_Throws_SystemException()
         {
             //Arrange
-            _exclusionDal.Setup(fake => fake.RemoveExclusionFromPatrons(It.IsAny<DataTable>(), It.IsAny<ExclusionPlan>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<char>())).Throws(new Exception { });
+            _exclusionDal.Setup(fake => fake.RemoveExclusionFromPatrons(It.IsAny<DataTable>(), It.IsAny<ExclusionPlan>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long?>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<char>(), It.IsAny<DateTime>())).Throws(new Exception { });
 
             try
             {
                 //Act
-                DataTable output = _manager.RemoveExclusionFromPatrons(new DataTable(), new ExclusionPlan() { ExclusionPlanId = IDENTITY_ONE, ExclusionPlanName = EXCLUSION_PLAN_NAME }, IDENTITY_ONE, string.Empty, IDENTITY_ONE, false, string.Empty, string.Empty, 'D');
+                DataTable output = _manager.RemoveExclusionFromPatrons(new DataTable(), new ExclusionPlan() { ExclusionPlanId = IDENTITY_ONE, ExclusionPlanName = EXCLUSION_PLAN_NAME }, IDENTITY_ONE, string.Empty, IDENTITY_ONE, false, string.Empty, string.Empty, 'D', DateTime.Now);
             }
             catch (Exception ex)
             {

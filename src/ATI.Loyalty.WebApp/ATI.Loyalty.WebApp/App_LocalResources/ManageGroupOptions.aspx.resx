@@ -120,14 +120,35 @@
   <data name="ADD" xml:space="preserve">
     <value>Add</value>
   </data>
+  <data name="ADDUPDATE" xml:space="preserve">
+    <value>Add/Update</value>
+  </data>
   <data name="AWARDS" xml:space="preserve">
     <value>Awards</value>
   </data>
   <data name="BENEFITS" xml:space="preserve">
     <value>Benefits</value>
   </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CATERINGTYPE" xml:space="preserve">
+    <value>Catering Type</value>
+  </data>
+  <data name="COMPAMOUNT" xml:space="preserve">
+    <value>Comp Amount</value>
+  </data>
   <data name="CONFIGURE" xml:space="preserve">
     <value>Configure</value>
+  </data>
+  <data name="CONFIGURE_CATERING_TYPE" xml:space="preserve">
+    <value>Configure Catering Type</value>
+  </data>
+  <data name="CONFIGURE_TRANSPORTATION_TYPE" xml:space="preserve">
+    <value>Configure Transportation Type</value>
+  </data>
+  <data name="DATETIME" xml:space="preserve">
+    <value>Date/Time</value>
   </data>
   <data name="DISCOUNTS" xml:space="preserve">
     <value>Discounts</value>
@@ -138,8 +159,23 @@
   <data name="GROUPMULTIPLIER" xml:space="preserve">
     <value>Group Multiplier</value>
   </data>
+  <data name="GUESTS" xml:space="preserve">
+    <value>Guests</value>
+  </data>
+  <data name="LOCATION" xml:space="preserve">
+    <value>Location</value>
+  </data>
   <data name="ManageGroupOptions" xml:space="preserve">
     <value>Manage Group Options</value>
+  </data>
+  <data name="NOOFGUESTS" xml:space="preserve">
+    <value>Number of Guests</value>
+  </data>
+  <data name="NOOFUNITS" xml:space="preserve">
+    <value>Number of Units</value>
+  </data>
+  <data name="NOTES" xml:space="preserve">
+    <value>Notes</value>
   </data>
   <data name="OFFERS" xml:space="preserve">
     <value>Offers</value>
@@ -149,6 +185,18 @@
   </data>
   <data name="PERIODICMULTIPLIER" xml:space="preserve">
     <value>Periodic Multiplier</value>
+  </data>
+  <data name="REWARDS" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="TOTALCOST" xml:space="preserve">
+    <value>Total Cost</value>
+  </data>
+  <data name="TRANSPORTATIONTYPE" xml:space="preserve">
+    <value>Transportation Type</value>
+  </data>
+  <data name="UNITS" xml:space="preserve">
+    <value>Units</value>
   </data>
   <data name="VALIDATION_AWARD_SELECTION" xml:space="preserve">
     <value>Please select atleast one Award</value>
@@ -179,5 +227,14 @@
   </data>
   <data name="VALIDATION_PERIODIC_MULTIPLIER_SELECTION" xml:space="preserve">
     <value>Please select Periodic Multiplier</value>
+  </data>
+  <data name="VALIDATION_REWARDS_SELECTION" xml:space="preserve">
+    <value>Please select Reward</value>
+  </data>
+  <data name="VENDOR" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="VENUE" xml:space="preserve">
+    <value>Venue</value>
   </data>
 </root>

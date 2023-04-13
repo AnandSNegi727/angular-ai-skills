@@ -10,6 +10,8 @@ using System.Globalization;
 using System.Linq;
 using System.Web.UI.WebControls;
 using Groups = ATI.Loyalty.WebApp.Entity;
+
+
 namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_GroupSearchView : BaseUserControl
@@ -24,13 +26,25 @@ namespace ATI.Loyalty.WebApp.UserControls
             StartDate = 5,
             EndDate = 6,
             Status = 7,
-            Action = 8            
+            Action = 8,
+            Active=9,
         };
+        public bool IsDiscount
+        {
+            get => (Session["IsDiscount"] != null) ? (bool)Session["IsDiscount"] : false;
+        }
+        public long DiscountId
+        {
+            get => (Session["DiscountId"] != null) ? (long)Session["DiscountId"] : 0;
+        }
 
         private List<Groups.GroupModel> Groups
         {
             get => (ViewState["Groups"] != null) ? (List<Groups.GroupModel>)ViewState["Groups"] : new List<Groups.GroupModel>();
-            set => ViewState["Groups"] = value;
+            set { 
+                ViewState["Groups"] = value;
+                Session["DiscountGroups"] = value;
+            }
         }
         private const int PageVisible = 5;
         protected void Page_Load(object sender, EventArgs e)
@@ -44,6 +58,30 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                
+            }
+        }
+        public void DiscountPageLoad(bool searchClick = false)
+        {            
+            if (IsDiscount)
+            {
+                spnPickerStartDate.Controls.Clear();
+                spnPickerEndDate.Controls.Clear();
+                spnPickerStartDate.Attributes.Add("class", "input-group-addon");
+                spnPickerEndDate.Attributes.Add("class", "input-group-addon");
+                grid_GroupList.PositiveActionVisible = false;
+                if (Session["DiscountStartDate"] != null)
+                {
+                    txtStartDate.Text = Session["DiscountStartDate"].ToString();
+                    txtStartDate.Enabled = false;
+                }
+                if (Session["DiscountEndDate"] != null)
+                {
+                    txtEndDate.Text = Session["DiscountEndDate"].ToString();
+                    txtEndDate.Enabled = false;
+                }
+                if (searchClick)
+                    btnSearchResult_Click(null, null);
             }
         }
 
@@ -134,6 +172,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
             grid_GroupList.DataBind();
+            DiscountPageLoad();
         }
 
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
@@ -146,7 +185,21 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
-                // TO DO
+                if(IsDiscount)
+                {
+                    grid_GroupList.PositiveActionVisible = false;
+                    DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+                    HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
+                    CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
+                    int.TryParse(hdnRow.Value, out int rowIndex);
+                    if (Groups?.Any() == true)
+                    {
+                       Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
+                       Groups = Groups;
+                    }
+                    BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+
+                }
             }
             catch (Exception ex)
             {
@@ -168,8 +221,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = true;
-                        
+                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
@@ -211,6 +264,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = false;
                         e.Row.Cells[(int)RowIndex.Status].Visible = false;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
                     }
                     break;
                 case DataControlRowType.DataRow:
@@ -223,8 +277,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.Status].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = true;                        
-
+                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                        e.Row.Cells[(int)RowIndex.Active].Visible = true;
 
                         e.Row.Cells[(int)RowIndex.GroupName].Width = Unit.Percentage(20);
                         e.Row.Cells[(int)RowIndex.GroupTypeName].Width = Unit.Percentage(15);
@@ -259,6 +313,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (e.Row.Cells[(int)RowIndex.ContactName].Text.Length > 22)
                         {
                             e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20)}..";
+                        }
+                        if (IsDiscount)
+                        {
+                            CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
+                            chkActive.Checked = Groups.FirstOrDefault(x => x.GroupMasterID.ToString().Equals(e.Row.Cells[(int)RowIndex.GroupMasterID].Text)).Active;
                         }
                     }
                     break;
