@@ -571,7 +571,17 @@ namespace ATI.Loyalty.WebApp
                     {
                         var isSaved = _groupManager.InsertBulkReference(bulkResponse.Single.Responses.ElementAt(0).Id, GroupMasterId, (int)InterfacesEnum.OasisLoyaltyWeb, SessionUserId);
 
-                        if (isSaved) ShowMessage(true, "Players uploaded successfully.");
+                        if (isSaved)
+                        {
+                            ShowMessage(true, "Players uploaded successfully.");
+                            return;
+                        }
+                        else
+                        {
+                            ShowMessage(false, "An error occured while processing the request.");
+                            return;
+
+                        }
                     }
                 }
             }
