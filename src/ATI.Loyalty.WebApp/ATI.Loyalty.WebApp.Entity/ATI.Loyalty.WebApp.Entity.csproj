@@ -331,6 +331,7 @@
     <Compile Include="BucketAwardBlackoutTransactions.cs" />
     <Compile Include="BucketAwardTransaction.cs" />
     <Compile Include="BucketTier.cs" />
+    <Compile Include="BulkApi\ApiResponse.cs" />
     <Compile Include="BulkApi\BulkOperationResponse.cs" />
     <Compile Include="BulkApi\BulkRequest.cs" />
     <Compile Include="BulkApi\BulkResponse.cs" />
