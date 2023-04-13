@@ -401,7 +401,7 @@ namespace ATI.Loyalty.WebApp
                 DataTable dtUniversalIds = ListExtensions.ToDataTable(data);
                 ExclusionPlan plan = SetExclusionDetails(exclusionPlanId, comment);
                 plan.Authorizer = userName;
-                var endDate = DateTime.Now.Date.AddDays(-1);
+                var endDate = DateTime.Now.Date;
                 DataTable errorData = _manager.RemoveExclusionFromPatrons(dtUniversalIds, plan, (long)OverRideType.AddConfigExclusion, ipAddress, reasonId, passwordUsed, genericErrorHeader, genericError, 'D', endDate);
                 ViewState[ERROR_DETAILS] = null;
 
