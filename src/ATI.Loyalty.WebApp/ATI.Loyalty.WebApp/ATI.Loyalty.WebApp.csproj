@@ -738,6 +738,7 @@
     <Content Include="ManageCampaignMasterOfferEdit.aspx" />
     <Content Include="ManageCampaignPhoto.aspx" />
     <Content Include="ManageContactPersons.aspx" />
+    <Content Include="GroupBalanceRundown.aspx" />
     <Content Include="ManageGroupDefinition.aspx" />
     <Content Include="ManageGroupOptions.aspx" />
     <Content Include="ManageGroupPatronDetails.aspx" />
@@ -977,6 +978,7 @@
     <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_CustomGridview.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -4159,6 +4161,13 @@
     </Compile>
     <Compile Include="ManageContactPersons.aspx.designer.cs">
       <DependentUpon>ManageContactPersons.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GroupBalanceRundown.aspx.cs">
+      <DependentUpon>GroupBalanceRundown.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GroupBalanceRundown.aspx.designer.cs">
+      <DependentUpon>GroupBalanceRundown.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageGroupDefinition.aspx.cs">
       <DependentUpon>ManageGroupDefinition.aspx</DependentUpon>
