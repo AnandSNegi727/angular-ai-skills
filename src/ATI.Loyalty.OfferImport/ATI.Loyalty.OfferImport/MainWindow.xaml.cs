@@ -1,4 +1,4 @@
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Data.ConfigurationServiceHelper;
 using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
@@ -86,8 +86,8 @@ namespace ATI.Loyalty.OfferImport
                     App.IsClientSecretDecrypted = true;
                     string connectionString = configurationServiceHelper.GetConnectionStringValues(identityServerUrl, decryptedClientSecret, backendApiUrl, clientId, "Offer Import");
 
-                    if (!Unity.IsRegistered<IRepositoryHelper>())
-                        Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+                    if (!UnityContainer.Unity.IsRegistered<IRepositoryHelper>())
+                        UnityContainer.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
 
                     var settings = ConfigurationManager.ConnectionStrings;
                     var collection = typeof(ConfigurationElementCollection).GetField("bReadOnly", BindingFlags.Instance | BindingFlags.NonPublic);
