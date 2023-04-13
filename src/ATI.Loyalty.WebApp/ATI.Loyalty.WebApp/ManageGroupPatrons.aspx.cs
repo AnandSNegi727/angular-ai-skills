@@ -128,21 +128,22 @@ namespace ATI.Loyalty.WebApp
                 if (!_bulkOperationDetails.IsNullOrEmpty())
                 {
                     var errorcollections = GetPlayerStatuses();
+                    if (!errorcollections.IsNullOrEmpty())
+                    {
+                        var data = (from error in errorcollections
+                                    select new
+                                    {
+                                        UniversalPlayerID = error.UniversalPlayerID.Trim(),
+                                        Reason = error.Comments.Trim()
+                                    }).ToList();
 
-                    var data = (from error in errorcollections
-                                select new
-                                {
-                                    UniversalPlayerID = error.UniversalPlayerID.Trim(),
-                                    Reason = error.Comments.Trim()
-                                }).ToList();
+                        var datatable = CommonShared.Helpers.ListExtensions.ToDataTable(data);
+                        var dataset = new DataSet();
+                        dataset.Tables.Add(datatable);
 
-                    var datatable = CommonShared.Helpers.ListExtensions.ToDataTable(data);
-                    var dataset = new DataSet();
-                    dataset.Tables.Add(datatable);
-
-                    ExportListFromTable(dataset, ErrorFileName);
-                    ApiHelper.RestApiAccess.GetBulkOperationDetail(_bulkOperationDetails.FirstOrDefault().BulkID);
-
+                        ExportListFromTable(dataset, ErrorFileName);
+                        ApiHelper.RestApiAccess.GetBulkOperationDetail(_bulkOperationDetails.FirstOrDefault().BulkID);
+                    }
                     LnkDownloadErros.Visible = false;
                 }
             }
@@ -491,14 +492,16 @@ namespace ATI.Loyalty.WebApp
 
         private bool IsValidatePlayer()
         {
+            LoggingManager.WriteInfo("IsValidatePlayer started...");
+
             if (string.IsNullOrEmpty(txtPlayer.Text.Trim()))
             {
                 ShowMessage(false, "Please enter a valid PlayerId.");
                 return false;
             }
 
+            LoggingManager.WriteInfo("IsValidatePlayer finished...");
             return true;
-
         }
 
         /// <summary>
@@ -679,6 +682,7 @@ namespace ATI.Loyalty.WebApp
 
         private List<PlayerStatus> GetPlayerStatuses()
         {
+            LoggingManager.WriteInfo("GetPlayerStatuses started...");
             var playerStatusList = new List<PlayerStatus>();
             try
             {
@@ -712,12 +716,15 @@ namespace ATI.Loyalty.WebApp
 
                             if (!errors.IsNullOrEmpty()) { playerStatusList.AddRange(errors); }
                         }
-
                     }
                 }
+
+                LoggingManager.WriteInfo("GetPlayerStatuses finished.");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                ErrorLoggerDAL.ErrorLog("lbDownloadSampleXls_Click", "GetPlayerStatuses", ex.Message);
+
                 throw;
             }
             return playerStatusList;

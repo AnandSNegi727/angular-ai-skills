@@ -7,7 +7,7 @@ namespace ATI.Loyalty.WebApp.Entity.BulkApi
     public class ApiResponse<T> where T : class
     {
         [JsonProperty("CorrelationId")]
-        public Guid CorrelationId { get; set; }
+        public Guid CorrelationID { get; set; }
 
         [JsonProperty("IsSuccess")]
         public bool IsSuccess { get; set; }
