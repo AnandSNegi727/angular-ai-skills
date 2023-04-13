@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
-<%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
