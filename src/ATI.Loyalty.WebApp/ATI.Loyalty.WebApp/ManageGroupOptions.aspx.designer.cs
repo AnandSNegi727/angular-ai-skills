@@ -492,13 +492,13 @@ namespace ATI.Loyalty.WebApp
         protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview CateringTypesGrid;
 
         /// <summary>
-        /// Label1 control.
+        /// lblCateringErrorMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label1;
+        protected global::System.Web.UI.WebControls.Label lblCateringErrorMessage;
 
         /// <summary>
         /// upTransportation control.
@@ -618,12 +618,12 @@ namespace ATI.Loyalty.WebApp
         protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview uc_TransportationTypesGrid;
 
         /// <summary>
-        /// Label3 control.
+        /// lblTransportationErrorMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label3;
+        protected global::System.Web.UI.WebControls.Label lblTransportationErrorMessage;
     }
 }

@@ -225,13 +225,13 @@
                                     <asp:Panel ID="pnlConfigureCateringbenefit" runat="server" CssClass="pnlEUniversalLimits">
                                         <div class="row">
                                             <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Catering Type" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:CATERINGTYPE%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlCateringType" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Date/Time" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
                                                 <div class="input-group date datepicker" id="startDate">
-                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip="Date/Time" />
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>
@@ -240,31 +240,31 @@
                                         </div>
                                         <div class="row p-1">
                                              <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label ID="lblLocation" runat="server" Text="Location" Visible="true" />
+                                                <asp:Label ID="lblLocation" runat="server" Text='<%$Resources:LOCATION%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlLocation" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Venue" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:VENUE%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlVenue" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                              <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label  runat="server" Text="Number of Guests" Visible="true" />
+                                                <asp:Label  runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
                                                 <asp:TextBox ID="txtNoOfGuests" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Comp Amount" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
                                                 <asp:TextBox ID="txtCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                            <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label  runat="server" Text="Total Cost" Visible="true" />
+                                                <asp:Label  runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
                                                 <asp:TextBox ID="txtTotalCost" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Notes" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
                                                 <asp:TextBox ID="txtNotes"  runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine"></asp:TextBox>
                                             </div>
                                         </div>
@@ -273,8 +273,8 @@
                                                 
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelSave" runat="server" Text="Cancel" CssClass="btn btn-sm btn-info" />
-                                                <asp:Button ID="btnAddUpdate"  runat="server" Text="Add/Update" CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
+                                                <asp:Button ID="btnCancelSave" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnAddUpdate"  runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -288,7 +288,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 col-sm-12">
-                                                <asp:Label ID="Label1" ForeColor="Red" runat="server"></asp:Label>
+                                                <asp:Label ID="lblCateringErrorMessage" ForeColor="Red" runat="server"></asp:Label>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -318,37 +318,37 @@
                                     <asp:Panel ID="Panel1" runat="server" CssClass="pnlEUniversalLimits">
                                         <div class="row">
                                             <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Transportation Type" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:TRANSPORTATIONTYPE%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlTransportationType" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label ID="lblVendor" runat="server" Text="Vendor" Visible="true" />
+                                                <asp:Label ID="lblVendor" runat="server" Text='<%$Resources:VENDOR%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlVendor" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
                                           
                                         </div>
                                         <div class="row p-1">
                                                <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Date/Time" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
                                                 <div class="input-group date datepicker" id="transportationStartDate">
-                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip="Date/Time" />
+                                                    <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>
                                                 </div>
                                             </div>
                                              <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label  runat="server" Text="Number of Units" Visible="true" />
+                                                <asp:Label  runat="server" Text='<%$Resources:NOOFUNITS%>' Visible="true" />
                                                 <asp:TextBox ID="txtNoOfUnits" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                                <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Total Cost" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
                                                 <asp:TextBox ID="txtTotalCostTransportation" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text="Notes" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
                                                 <asp:TextBox ID="txtNotesTransportation" TextMode="MultiLine" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
@@ -358,8 +358,8 @@
                                                 
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelTransportation" runat="server" Text="Cancel" CssClass="btn btn-sm btn-info" />
-                                                <asp:Button ID="btnSaveTransportation"  runat="server" Text="Add/Update" CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
+                                                <asp:Button ID="btnCancelTransportation" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnSaveTransportation"  runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -373,7 +373,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 col-sm-12">
-                                                <asp:Label ID="Label3" ForeColor="Red" runat="server"></asp:Label>
+                                                <asp:Label ID="lblTransportationErrorMessage" ForeColor="Red" runat="server"></asp:Label>
                                             </div>
                                         </div>
                                     </asp:Panel>
