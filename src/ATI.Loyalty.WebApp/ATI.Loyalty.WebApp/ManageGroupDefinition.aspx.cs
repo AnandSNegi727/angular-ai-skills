@@ -179,6 +179,10 @@ namespace ATI.Loyalty.WebApp
                 chkActive.Enabled = false;
                 lstExcludedProperties.Enabled= false;
                 lstPropertiesIncluded.Enabled= false;
+                btnAddAllProperty.Enabled=false;
+                btnRemoveAllProperty.Enabled=false;
+                btnAddOneProperty.Enabled=false;
+                btnRemoveOneProperty.Enabled=false;
             }
 
         }
