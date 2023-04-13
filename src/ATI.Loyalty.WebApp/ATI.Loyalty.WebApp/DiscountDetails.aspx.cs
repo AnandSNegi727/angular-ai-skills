@@ -1236,6 +1236,7 @@ namespace ATI.Loyalty.WebApp
                             CriteriaID = Convert.ToInt32(lstCriteriaType.Items[i].Value),
                             CriteriaType = Convert.ToString(lstCriteriaType.Items[i].Text)
                         };
+                        uc_GroupSearchView.DiscountPageLoad(true);
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add Groups');", true);
                     }
                     else
@@ -1633,7 +1634,9 @@ namespace ATI.Loyalty.WebApp
                     if(Session["DiscountGroups"] != null)
                     {
                         List<Groups.GroupModel> groups = (List<Groups.GroupModel>)Session["DiscountGroups"];
-                        TxtGroups.Text = string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName));
+                        TxtGroups.Text = (string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName)));
+                        TxtGroups.ToolTip = (string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName)));
+                        TxtGroups.Text = TxtGroups.Text.Length > 80 ? TxtGroups.Text.Substring(0, 80) + "..." : TxtGroups.Text;
                     }
                 }
             }

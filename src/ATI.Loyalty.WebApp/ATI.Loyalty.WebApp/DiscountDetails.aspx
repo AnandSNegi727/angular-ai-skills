@@ -778,7 +778,7 @@
                                                             <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
                                                                 DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
                                                             </asp:DropDownList>
-                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ReadOnly="true" Enabled ="false"/>
+                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ToolTip='<%# Eval("CriteriaValue") %>' ReadOnly="true"/>
                                                             <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>'/>
                                                         </td>
                                                         <td>
@@ -843,17 +843,26 @@
             </div>
         </div>
        <div id="divGroupSearchPopup" class="modal fade">
-            <div class="modal-body">
-                <div class="modal-content">
-                        <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
-                            <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
-                                <div class="col-11 col-md-11 offset-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
-                                     <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
-                                     <asp:Button ID="btnSelect" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Select %>" ToolTip="<%$Resources:Select %>" />
-                                </div>
-                        </asp:Panel>
+             <div class="modal-dialog">
+                <div class="modal-content" style="width:fit-content;position:absolute">
+                    <div class="modal-header bg-info">
+                       <h4 class="modal-title">Select Groups</h4>
                     </div>
-            </div>
+                    <div class="modal-body">
+                           <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
+                               <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
+                           </asp:Panel>
+                       </div>
+                    <div class="modal-footer">
+                        <div class="row pt-2">
+                            <div class="col-12">
+                                <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
+                                <asp:Button ID="btnSelect" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Select %>" ToolTip="<%$Resources:Select %>" />
+                            </div>
+                        </div>
+                    </div>
+               </div>
+           </div>
        </div>
        <asp:HiddenField runat="server" ID="hdnDiscountTypeID" />
     </form>

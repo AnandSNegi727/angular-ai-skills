@@ -107,7 +107,7 @@
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
                                             <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" />
-                                            <span class="input-group-addon cal">
+                                            <span class="input-group-addon cal" id="spnPickerStartDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
@@ -116,7 +116,7 @@
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
                                             <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
-                                            <span class="input-group-addon cal">
+                                            <span class="input-group-addon cal" id="spnPickerEndDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>

@@ -49,8 +49,27 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const int PageVisible = 5;
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (IsDiscount && string.IsNullOrEmpty(txtStartDate.Text) && string.IsNullOrEmpty(txtEndDate.Text))
+            if (!this.IsPostBack)
             {
+                this.SetActiveUIStatus();
+                this.SetUIGroupTypes();
+                btnSearchResult_Click(sender, e);
+            }
+            else
+            {
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                
+            }
+        }
+        public void DiscountPageLoad(bool searchClick = false)
+        {            
+            if (IsDiscount)
+            {
+                spnPickerStartDate.Controls.Clear();
+                spnPickerEndDate.Controls.Clear();
+                spnPickerStartDate.Attributes.Add("class", "input-group-addon");
+                spnPickerEndDate.Attributes.Add("class", "input-group-addon");
+                grid_GroupList.PositiveActionVisible = false;
                 if (Session["DiscountStartDate"] != null)
                 {
                     txtStartDate.Text = Session["DiscountStartDate"].ToString();
@@ -61,19 +80,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     txtEndDate.Text = Session["DiscountEndDate"].ToString();
                     txtEndDate.Enabled = false;
                 }
-                btnSearchResult_Click(sender, e);
-            }
-            
-
-            if (!this.IsPostBack)
-            {
-                this.SetActiveUIStatus();
-                this.SetUIGroupTypes();
-                btnSearchResult_Click(sender, e);
-            }
-            else
-            {
-                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
+                if (searchClick)
+                    btnSearchResult_Click(null, null);
             }
         }
 
@@ -164,6 +172,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
             grid_GroupList.DataBind();
+            DiscountPageLoad();
         }
 
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
@@ -178,6 +187,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if(IsDiscount)
                 {
+                    grid_GroupList.PositiveActionVisible = false;
                     DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
                     HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
                     CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
