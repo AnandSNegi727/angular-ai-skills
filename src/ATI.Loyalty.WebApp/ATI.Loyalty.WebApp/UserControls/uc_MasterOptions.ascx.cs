@@ -378,7 +378,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void ddlOption_SelectedIndexChanged(object sender, EventArgs e)
         {
             ResetControls();
-            FetchListItemsToBind(MasterOptions, ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : (int)0);
+            FetchListItemsToBind(MasterOptionConfiguration, ddlOption.Visible ? Convert.ToInt32(ddlOption.SelectedValue) : (int)0);
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)

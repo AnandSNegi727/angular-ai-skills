@@ -89,7 +89,7 @@
                                                         <div class="row">
                                                             <div class="form-group col-6 col-md-6">
                                                                 <asp:Label ID="lblName" runat="server" Text="<%$Resources:NAME %>"></asp:Label>
-                                                                <asp:TextBox ID="txtName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                                <asp:TextBox ID="txtName" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-6 col-md-6 mt-4">
                                                                 <asp:CheckBox ID="chkActive" runat="server" Text="<%$Resources:ACTIVE %>" />
@@ -98,7 +98,7 @@
                                                         <div class="row">
                                                             <div class="form-group col-6 col-md-6">
                                                                 <asp:Label ID="lblDescription" runat="server" Text="<%$Resources:DESCRIPTION %>"></asp:Label>
-                                                                <asp:TextBox ID="txtDescription" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                                <asp:TextBox ID="txtDescription" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                             </div>
                                                         </div>
                                                         <div class="row form-group">
