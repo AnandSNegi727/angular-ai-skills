@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageGroupDefinition.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupDefinition" %>
 
-<%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
 <asp:Content ID="ManageGroupDefinition" ContentPlaceHolderID="head" runat="server">
     <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
@@ -111,7 +111,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Group Definition </h3>
+                    <h3 class="card-title"><%= Localize("MANAGEGROUPDEFINITION")%></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -147,7 +147,7 @@
                                                                 <asp:DropDownList ID="ddlGroupType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
-                                                                <span>Start Date</span>
+                                                                <span><%= Localize("STARTDATE")%></span>
                                                                 <span class="error">*</span>
                                                                 <div class="input-group date datePicker" id="startDate" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtGroupStartDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
@@ -157,10 +157,10 @@
                                                                 </div>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
-                                                                <span>End Date</span>
+                                                                <span><%= Localize("ENDDATE")%></span>
                                                                 <span class="error">*</span>
                                                                 <div class="input-group date datePicker" id="endDate" data-target-input="nearest">
-                                                                    <asp:TextBox ID="txtGroupEndDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" onblur="javascript:SetEndTime(this.value)" />
+                                                                    <asp:TextBox ID="txtGroupEndDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" />
                                                                     <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
                                                                         <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                                     </div>
@@ -206,7 +206,7 @@
                                                                 <asp:TextBox ID="txtRewardCode" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-1 col-md-1 form-check mt-4  ">
-                                                                <asp:CheckBox ID="chkActive" Checked="true" runat="server" Text="Active" />
+                                                                <asp:CheckBox ID="chkActive" Checked="true" runat="server" Text="<%$Resources:ACTIVE %>" />
                                                             </div>
                                                         </div>
                                                          <div class="row">
@@ -267,8 +267,8 @@
                                                 </asp:Panel>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                                <asp:Button ID="btnCancel" runat="server" Text="<%$ Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnSave" runat="server" Text="<%$ Resources:SAVE %>" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             </div>
                                         </div>
                                     </div>

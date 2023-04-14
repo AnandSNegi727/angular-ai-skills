@@ -201,4 +201,22 @@
   <data name="GROUPSAVED" xml:space="preserve">
     <value>Group saved successfully</value>
   </data>
+  <data name="MANAGEGROUPDEFINITION" xml:space="preserve">
+    <value>Manage Group Definition</value>
+  </data>
+  <data name="STARTDATE" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="ENDDATE" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="SAVE" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ACTIVE" xml:space="preserve">
+    <value>Active</value>
+  </data>
 </root>

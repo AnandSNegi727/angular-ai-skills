@@ -1,0 +1,197 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="GroupBalanceRundown.aspx.cs" Inherits="ATI.Loyalty.WebApp.GroupBalanceRundown" %>
+<%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
+
+<asp:Content ID="GroupBalanceRundown" ContentPlaceHolderID="head" runat="server">
+    <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/bucket-vertical-slice.css" rel="stylesheet" />
+    <script type="text/javascript">
+
+        function IsNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        function ShowPopUp() {
+            $("#ViewReinstatingModal .modal-title").html("ERROR!");
+            $("#ViewReinstatingModal").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function HidePopUp() {
+            $('#ViewReinstatingModal').modal('hide');
+        }
+
+        function ShowProgress() {
+            var spinner = document.getElementById("page-spinner");
+            spinner.style.display = "block";
+        }
+
+        function HideProgress() {
+            var spinner = document.getElementById("page-spinner");
+            spinner.style.display = "none";
+        }
+
+        function setTooltip(ev, obj) {
+            var text = $(obj).val();
+            obj.title = text;
+        }
+
+        function ToggleCard(postback) {
+            var className = $('#toggleButton')[0].children[0].className;
+            if (postback == 'false') {
+                if (className == 'fas fa-compress') {
+                    //Remove Style
+                    $('#expandCard').removeAttr("style");
+                }
+                else {
+                    //Add Style
+                    $('#expandCard').attr('style', 'overflow-y:auto;height:90vh;overflow-x:hidden');
+                }
+            }
+            else {
+                if (className == 'fas fa-compress') {
+                    //Remove Style
+                    $('#expandCard').attr('style', 'overflow-y:auto;height:90vh;overflow-x:hidden');
+                }
+                else {
+                    //Add Style
+                    $('#expandCard').removeAttr("style");
+                }
+            }
+        }
+    
+
+    </script>
+</asp:Content>
+
+<asp:Content ID="Content2" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
+
+    <div class="row">
+        <div class="col-12 col-md-12 col-sm-12">
+            <div class="card card-outline card-info">
+                <div class="card-header">
+                    <h3 class="card-title">Group Balance Rundown </h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <asp:UpdatePanel ID="updGroupDfnitn" runat="server">
+                    <ContentTemplate>
+                        <asp:Panel ID="pnlManageGroups" runat="server">
+                            <div class="card-body" id="expandCard">
+                                <div class="row form-group">
+                                    <div class="col-12 col-md-12">
+                                        <div class="card">
+                                            <div class="card-header" style="margin-top: 0">
+                                                <div class="row">
+                                                    <div class="col-11 col-md-11">
+                                                        <uc1:uc_ManageGroupTabs runat="server" ID="uc_ManageGroupTabs" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <asp:Panel ID="pnlGroup" runat="server">
+                                                    <div class="card-body" style="min-height: 450px;">
+                                                     <div class="row">
+                                                        <div class="form-group col-3 col-md-3">
+                                                            <asp:Label ID="lblUniversalPlayerId" runat="server" Text='<%$Resources:UNIVERSALID%>'></asp:Label>                                                                
+                                                            <asp:TextBox ID="txtUniversalPlayerId" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                        </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                            <asp:Label ID="lblTransactionType" runat="server" Text='<%$Resources:TRANSACTIONTYPE %>'></asp:Label>                                                                 
+                                                            <asp:DropDownList ID="ddlTransactionType" OnSelectedIndexChanged="ddlTransactionType_SelectedIndexChanged" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                        </div>
+                                                        <div class="form-group col-3 col-md-3 mt-3 pt-1">
+                                                            <asp:Button ID="btnSearch" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="btnSearch_Click" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row p-1">
+                                                        <div class="col GoLeft">
+                                                            <uc1:uc_CustomGridview ID="grid_GroupBalance" runat="server"
+                                                                 ActionVisible="false"                                                              
+                                                                EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
+                                                                PageSize="10" CheckBoxVisible="false"                                                                    
+                                                                    />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-3 col-md-3">                                                            
+                                                            <asp:Label ID="lblGroupBucketView" runat="server" Text='<%$Resources:GROUPBUCKETVIEW %>'></asp:Label>                                                                 
+                                                            <asp:TextBox ID="txtGroupBucketView" CssClass="form-control form-control-sm" Enabled="false" runat="server" MaxLength="50"></asp:TextBox>
+                                                        </div>
+                                                        <div class="form-group col-3 col-md-3">
+                                                            <asp:Label ID="lblAdjustmentAmount" runat="server" Text='<%$Resources:AMOUNT %>'></asp:Label>                                                                 
+                                                            <asp:TextBox ID="txtAdjustmentAmount" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                        </div>
+                                                        <div class="form-group col-3 col-md-3 mt-3 pt-1">
+                                                            <asp:Button ID="btnAdjustGroupBalance" runat="server" Text="<%$Resources:ADJUSTGROUPBALANCE %>" CssClass="btn btn-sm btn-info" 
+                                                                OnClick="btnAdjustGroupBalance_Click" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row form-group">
+                                                        <div class="col-12 col-md-12 mt-3 text-center">
+                                                            <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
+                                                        </div>
+                                                    </div>
+                                                    </div>
+                                                </asp:Panel>
+                                            </div>                                          
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </asp:Panel>
+                        <asp:HiddenField ID="hidID" runat="server" />
+                        <asp:UpdateProgress ID="updateProgress" runat="server">
+                            <ProgressTemplate>
+                                <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
+                                    <asp:Image ID="imgUpdateProgress" runat="server" ImageUrl="~/images/ajax-loader-black.gif" AlternateText="Loading...Please wait." ToolTip="Loading...Please wait." Style="padding: 10px; position: fixed; left: 60%;" />
+                                </div>
+                            </ProgressTemplate>
+                        </asp:UpdateProgress>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+
+    <%--Modal for Reinstating--%>
+    <div class="bootstrap-iso">
+        <div id="ViewReinstatingModal" class="modal fade border-success modal-lg" role="dialog" style="margin-left: 650px; margin-top: 100px;">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content" style="width: 400px; height: 220px;">
+                    <div class="modal-header alert-danger" style="font-size: small">
+                        <h6 class="modal-title font-weight-bold text-dark"></h6>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div>
+                            <div class="row">
+                                <div class="col">
+                                    <asp:Label ID="lblMessage" Font-Size="Small" runat="server"></asp:Label>
+                                </div>
+                            </div>
+                            <div class="row pt-6">
+                                <div class="col" style="margin-top: 40px; margin-left: 130px;">
+                                    <asp:Button ID="btnCancelMessage" Font-Size="Small" Width="100px" Height="40px" CssClass="btn btn-danger" runat="server" Text="Ok" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>   
+
+    <script type="text/javascript">
+
+        function ShowWarningModal() {
+            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+        };
+
+    </script>
+</asp:Content>

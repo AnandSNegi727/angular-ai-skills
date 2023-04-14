@@ -591,6 +591,42 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnDiscountCriteriaSelect;
 
         /// <summary>
+        /// pnlGroupSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlGroupSearch;
+
+        /// <summary>
+        /// uc_GroupSearchView control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_GroupSearchView uc_GroupSearchView;
+
+        /// <summary>
+        /// btnCancelGroupPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancelGroupPopup;
+
+        /// <summary>
+        /// btnSelect control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSelect;
+
+        /// <summary>
         /// hdnDiscountTypeID control.
         /// </summary>
         /// <remarks>

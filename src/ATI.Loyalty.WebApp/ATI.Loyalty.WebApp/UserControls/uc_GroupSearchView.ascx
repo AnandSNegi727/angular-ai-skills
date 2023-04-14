@@ -35,8 +35,8 @@
     }
 
     .multiselect.dropdown-toggle {
-            text-align: left !important
-        }
+        text-align: left !important
+    }
 
     textarea {
         resize: none !important;
@@ -94,6 +94,10 @@
                                     <div class="col-2 col-md-2 col-sm-2 text-left">
                                         <asp:Label runat="server" Text="<%$Resources:GroupType %>" Visible="true" />
                                         <asp:ListBox ID="lstGroupTypeSearch" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" ToolTip="<%$Resources:GroupType %>" />
+                                        <asp:HiddenField runat="server" ID="hdnAllSelected" Value="<%$Resources:AllGroupTypesSelected %>" />
+                                        <asp:HiddenField runat="server" ID="hdnNoneSelected" Value="<%$Resources:NoneSelectedGroupTypes %>" />
+                                        <asp:HiddenField runat="server" ID="hdnFewSelected" Value="<%$Resources:Global, Selected %>" />
+                                        <asp:HiddenField runat="server" ID="hdnSelectAll" Value="<%$Resources:Global, SelectAll %>" />
                                     </div>
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:ContactName %>" Visible="true" />
@@ -102,8 +106,8 @@
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>"/>
-                                            <span class="input-group-addon cal">
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" />
+                                            <span class="input-group-addon cal" id="spnPickerStartDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
@@ -111,8 +115,8 @@
                                     <div class="col-2">
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
-                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>"/>
-                                            <span class="input-group-addon cal">
+                                            <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
+                                            <span class="input-group-addon cal" id="spnPickerEndDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
@@ -140,15 +144,19 @@
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
-                                            OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false"
+                                            OnRowDataBound="grid_GroupList_RowDataBound" 
+                                            ActionVisible="false" CheckBoxVisible="true" 
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
+                                            OnPositiveClicking="grid_GroupList_ViewClicking"
                                             DownloadVisible="true"
                                             DownloadFileName="Groups.xls"
                                             NegativeActionVisible="false"
-                                            PositiveActionVisible="false"
+                                            PositiveActionVisible="true"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
-                                            PageSize="10" CheckBoxVisible="true" />
+                                            PageSize="10"
+                                            ActionPositiveText="<%$Resources:View %>" 
+                                             />
                                     </div>
                                 </div>
                                 <div class="row justify-content-center">
@@ -242,6 +250,10 @@
     }
 
     function RenderMultiSelectDropDown() {
+        var allSelectedText = $('#<%=hdnAllSelected.ClientID%>').val();
+        var noneSelectedText = $('#<%=hdnNoneSelected.ClientID%>').val();
+        var fewSelectedText = $('#<%=hdnFewSelected.ClientID%>').val();
+        var selectAllText = $('#<%=hdnSelectAll.ClientID%>').val();
         $('#<%=lstGroupTypeSearch.ClientID%>').multiselect({
             buttonClass: 'form-control form-control-sm text-left',
             buttonWidth: '100%',
@@ -249,10 +261,10 @@
             numberDisplayed: 1,
             includeSelectAllOption: true,
             selectAllNumber: false,
-            nonSelectedText: '<%=Localize("NoneSelectedGroupTypes") %>',
-            nSelectedText: '<%= Globalize("Selected") %>',
-            allSelectedText: '<%= Localize("AllGroupTypesSelected") %>',
-            selectAllText: '<%= Globalize("SelectAll") %>'
+            nonSelectedText: noneSelectedText,
+            nSelectedText: fewSelectedText,
+            allSelectedText: allSelectedText,
+            selectAllText: selectAllText
         });
     }
     function StopParent() {
@@ -271,5 +283,11 @@
     function SetMultiselectDropdown() {
         $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
         $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+    }
+
+    function OnCheckChanged(checkBox) {
+        var id = checkBox.children[0].id;
+        $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
+        ShowProgress();
     }
 </script>

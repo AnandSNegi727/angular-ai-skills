@@ -24,7 +24,10 @@ namespace ATI.Loyalty.WebApp
                         objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                         objGroupPermission = (GroupPermissionInfo)Session[GROUPPERMISSIONS];
                     }
-
+                    if(objGroupPermission.GROUPMANAGEMENT)
+                    {
+                        btnAddGroup.Visible = true;
+                    }
                     if (!IsPostBack)
                     {
                     }
@@ -95,11 +98,6 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCopyGroups_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void btnViewGroups_Click(object sender, EventArgs e)
         {
 
         }

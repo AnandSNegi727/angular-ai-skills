@@ -140,5 +140,14 @@
   </data>
   <data name="PATRONS" xml:space="preserve">
     <value>Patrons</value>
+  </data> 
+  <data name="POINTOFCONTACT" xml:space="preserve">
+    <value>Point Of Contact</value>
+  </data> 
+  <data name="GROUPSETUP" xml:space="preserve">
+    <value>Group Setup</value>
+  </data>
+  <data name="BALANCERUNDOWN" xml:space="preserve">
+    <value>Balance Rundown</value>
   </data>
 </root>

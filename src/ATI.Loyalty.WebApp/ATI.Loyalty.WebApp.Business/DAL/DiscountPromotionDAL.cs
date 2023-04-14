@@ -151,8 +151,10 @@ namespace BUSINESS.DAL
                     {
                         while (dataReader.Read())
                         {
-                            if (criteriatype == "UserGroup (equal to)")
+                            if (criteriatype == "Group (equal to)")
+                            {
                                 _listQueryResult.Add(Convert.ToInt32(dataReader["ID"]), Convert.ToString(dataReader["NAME"]));
+                            }
                             else
                                 _listQueryResult.Add(Convert.ToInt32(dataReader["ID"]), Convert.ToString(dataReader["Value"]));
                         }

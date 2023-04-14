@@ -23,13 +23,13 @@
                     <asp:Label runat="server" ID="lblIndex"><%# Container.DataItemIndex + 1 %></asp:Label>
                 </ItemTemplate>
             </asp:TemplateField>
-            <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Action">
+            <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:Action %>">
                 <ItemTemplate>
                     <div class="text-right py-0 align-middle">
                         <div class="btn-group btn-group-sm">
-                            <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='Delete' OnClick="btnDelete_Click" />
-                            <asp:LinkButton ID="btnPositive" CssClass="btn btn-info" runat="server" Text='Redeem' OnClick="btnPositive_Click" />
-                            <asp:LinkButton ID="btnNegetive" CssClass="btn btn-danger" runat="server" Text='Void' OnClick="btnNegetive_Click" />
+                            <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:Delete%>' OnClick="btnDelete_Click" />
+                            <asp:LinkButton ID="btnPositive" CssClass="btn btn-info" runat="server" Text='<%$Resources:Redeem %>' OnClick="btnPositive_Click" />
+                            <asp:LinkButton ID="btnNegetive" CssClass="btn btn-danger" runat="server" Text='<%$Resources:Void %>' OnClick="btnNegetive_Click" />
                             <asp:CheckBox ID="chkActive" runat="server" onchange="OnCheckChanged(this)" />
                             <asp:LinkButton ID="lnkActive" runat="server" OnClick="chkActive_CheckedChanged" />
                         </div>
@@ -39,7 +39,7 @@
             </asp:TemplateField>
             <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
                 <HeaderTemplate>
-                            <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="Download" OnClick="lnkDownload_Click">
+                            <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="<%$Resources:Download%>" OnClick="lnkDownload_Click">
                                 <i class="fa fa-solid fa-download"></i>
                             </asp:LinkButton>
                 </HeaderTemplate>

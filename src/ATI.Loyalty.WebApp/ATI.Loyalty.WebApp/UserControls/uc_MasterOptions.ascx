@@ -54,13 +54,13 @@
                                     <div class="card-header" style="margin-top: 2">
                                         <div class="row">
                                             <div class="col-3 col-md-3 col-sm-3">
-                                                <asp:RadioButton ID="rbBenefits" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Benefits" />
+                                                <asp:RadioButton ID="rbBenefits" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" AccessKey="O" Text="<%$Resources:MASTER_OPTIONS %>" />
                                             </div>
                                             <div class="col-3 col-md-3 col-sm-3">
-                                                <asp:RadioButton ID="rbOptions" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Master Options" />
+                                                <asp:RadioButton ID="rbOptions" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" AccessKey="C" Text="<%$Resources:MASTER_OPTION_CONFIGURATION %>" />
                                             </div>
                                             <div class="col-3 col-md-3 col-sm-3">
-                                                <asp:RadioButton ID="rbGroupType" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" Text="Group Type" />
+                                                <asp:RadioButton ID="rbGroupType" OnCheckedChanged="radioButton_CheckedChanged" AutoPostBack="true" runat="server" AccessKey="G" Text="<%$Resources:GROUP_TYPE %>" />
                                             </div>
                                             <div class="col-3 col-md-3 col-sm-3 text-align-right">
                                                 <asp:LinkButton ID="btnAddData" runat="server" CssClass="btn btn-tool bg-info" OnClick="btnAddData_Click">
@@ -76,9 +76,9 @@
                                                     <div class="col-3">
                                                         <asp:DropDownList ID="ddlOption" OnSelectedIndexChanged="ddlOption_SelectedIndexChanged" AutoPostBack="true" Visible="false" Style="margin-bottom: 5px;" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                         <asp:DropDownList ID="ddlStatus" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true" runat="server" CssClass="form-control form-control-sm">
-                                                            <asp:ListItem Text="All" Value="All"></asp:ListItem>
-                                                            <asp:ListItem Text="Active" Value="Active" Selected="true"></asp:ListItem>
-                                                            <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
+                                                            <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
                                                         </asp:DropDownList>
                                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism()" onsearch="SearchMechanism()" runat="server" placeholder="Search"
                                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
@@ -88,17 +88,17 @@
                                                     <div class="col-9">
                                                         <div class="row">
                                                             <div class="form-group col-6 col-md-6">
-                                                                <asp:Label ID="lblName" runat="server" Text="Name"></asp:Label>
-                                                                <asp:TextBox ID="txtName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                                <asp:Label ID="lblName" runat="server" Text="<%$Resources:NAME %>"></asp:Label>
+                                                                <asp:TextBox ID="txtName" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-6 col-md-6 mt-4">
-                                                                <asp:CheckBox ID="chkActive" runat="server" Text="Active" />
+                                                                <asp:CheckBox ID="chkActive" runat="server" Text="<%$Resources:ACTIVE %>" />
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="form-group col-6 col-md-6">
-                                                                <asp:Label ID="lblDescription" runat="server" Text="Description"></asp:Label>
-                                                                <asp:TextBox ID="txtDescription" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                                <asp:Label ID="lblDescription" runat="server" Text="<%$Resources:DESCRIPTION %>"></asp:Label>
+                                                                <asp:TextBox ID="txtDescription" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                             </div>
                                                         </div>
                                                         <div class="row form-group">
@@ -113,8 +113,8 @@
                                         </asp:Panel>
                                     </div>
                                     <div class="card-footer text-right">
-                                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" />
-                                        <asp:Button ID="btnSave" runat="server" Text="Save" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
+                                        <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:CANCEL %>" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" />
+                                        <asp:Button ID="btnSave" runat="server" Text="<%$Resources:SAVE %>" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
                                     </div>
                                 </div>
                             </div>
