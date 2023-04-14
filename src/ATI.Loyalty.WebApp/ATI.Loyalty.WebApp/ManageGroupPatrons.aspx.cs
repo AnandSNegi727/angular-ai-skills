@@ -265,6 +265,7 @@ namespace ATI.Loyalty.WebApp
             BindPatronDetails();
             ResetControl();
             ddlPlayerAction.SelectedIndex = 0;
+            rblActionType.SelectedIndex = 0;
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManageGroupPatrons", "HideWarningModalPatron();", true);
         }
 
