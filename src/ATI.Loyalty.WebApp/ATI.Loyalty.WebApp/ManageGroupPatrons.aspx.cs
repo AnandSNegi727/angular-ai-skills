@@ -104,6 +104,7 @@ namespace ATI.Loyalty.WebApp
                 BindGroupDetails();
             }
             RenderControls();
+            lblErrorMsg.Text = String.Empty;
         }
 
         protected void LbDownloadSampleXls_Click(object sender, EventArgs e)
@@ -243,7 +244,8 @@ namespace ATI.Loyalty.WebApp
                 }
                 _bulkOperationDetails = _groupManager.GetBulkOperationDetails(GroupMasterId).ToList();
 
-                if (_bulkOperationDetails.Any())
+                if (!_bulkOperationDetails.IsNullOrEmpty()
+                      && GetPlayerStatuses()?.Count() > 0)
                 {
                     IsDownloadErrosVisible = true;
                 }
@@ -605,10 +607,8 @@ namespace ATI.Loyalty.WebApp
                 var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 var _logger = LoggingManagerSerilog.Log;
                 var apiClientConfig = new ApiClientConfiguration(_logger, connectionString);
-                var apiUrl = $"{apiClientConfig.GetBackendApiAddress()}api/v1/group/{GroupMasterId}/player";
-
-                int batchSize = StaticGlobalInfo.objConfigInfo.BatchSizeGroupPatronUpload;
-                var results = WebAppPageHelper.GetBatch<GroupPlayer>(players.ToList(), batchSize);
+                var apiUrl = $"{RemoveForwardSlash(apiClientConfig.GetBackendApiAddress())}/api/v1/group/{GroupMasterId}/player";
+                var results = WebAppPageHelper.GetBatch<GroupPlayer>(players.ToList(), StaticGlobalInfo.objConfigInfo.BatchSizeGroupPatronUpload);
                 foreach (var request in results)
                 {
                     bulkRequest.Requests.Add(new BulkOperationRequest()
@@ -736,6 +736,16 @@ namespace ATI.Loyalty.WebApp
         private void ResetControl()
         {
             txtPlayer.Text = String.Empty;
+        }
+
+        private string RemoveForwardSlash(string url)
+        {
+            if (!string.IsNullOrEmpty(url) && url.EndsWith("/"))
+            {
+                url = url.Substring(0, url.LastIndexOf('/'));
+            }
+
+            return url;
         }
 
     }
