@@ -41,8 +41,8 @@ namespace ATI.Loyalty.WebApp
         private const string XLSX_FORMAT = ".XLSX";
         private const string XLS_FORMAT = ".XLS";
         private const string CSV_FORMAT = ".CSV";
-        private const string YES = "Yes";
-        private const string ErrorFileName = "PlayerStatusReport.xls";
+        private const string YES = "Y";
+        private const string ErrorFileName = "PlayerUploadErrorReport.xls";
         private const string REWARDGROUPPATRONS = "RewardGroupPatrons";
         private const string GROUPPATRONS = "GroupPatrons";
 
@@ -97,7 +97,7 @@ namespace ATI.Loyalty.WebApp
             {
                 _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
             }
-
+            
             if (!Page.IsPostBack)
             {
                 BindPatronDetails();
@@ -162,6 +162,8 @@ namespace ATI.Loyalty.WebApp
         {
             RenderControls();
             ResetControl();
+            ddlPlayerAction.SelectedIndex = 0;
+            updEarnerRedeemer.Update();
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
@@ -187,8 +189,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnClearList_Click(object sender, EventArgs e)
         {
-            AddRemovePlyer(true, true);
-            ResetControl();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManageGroupPatrons", "ShowWarningModalPatron();", true);
         }
 
         protected void btnViewList_Click(object sender, EventArgs e)
@@ -198,31 +199,75 @@ namespace ATI.Loyalty.WebApp
 
         protected void ddlPlayerAction_SelectedIndexChanged(object sender, EventArgs e)
         {
+            lblErrorMsg.Text = string.Empty;
+            updMessage.Update();
+            ResetControl();
+
+            int.TryParse(txtTotalPatrons.Text, out int totalPatrons);
+            int.TryParse(txtTotalEarners.Text, out int totalEarners);
+            int.TryParse(txtTotalRedeemers.Text, out int totalRedeemers);
+
             switch (ddlPlayerAction.SelectedIndex)
             {
                 case (int)PlayerActionEnum.Earner:
-                    SetAllPlayer(true, null);
+                    if (totalPatrons == totalEarners)
+                    {
+                        ShowMessage(false, "All players are already earner in group.");
+                        return;
+                    }
+                    else
+                    {
+                        SetAllPlayer(true, null);
+                    }
                     break;
 
                 case (int)PlayerActionEnum.Redeemer:
-                    SetAllPlayer(null, true);
+                    if (totalPatrons == totalRedeemers)
+                    {
+                        ShowMessage(false, "All players are already redeemer in group.");
+                        return;
+                    }
+                    else
+                    {
+                        SetAllPlayer(null, true);
+                    }
                     break;
 
                 case (int)PlayerActionEnum.RedeemerAndEarner:
-                    SetAllPlayer(true, true);
+                    if ((totalPatrons == totalRedeemers)
+                        && (totalPatrons == totalEarners))
+                    {
+                        ShowMessage(false, "All players are already earner & redeemer in group.");
+                        return;
+                    }
+                    else
+                    {
+                        SetAllPlayer(true, true);
+                    }
                     break;
 
                 default:
                     break;
             }
-            ResetControl();
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             ResetControl();
             rblActionType.SelectedIndex = 0;
+            ddlPlayerAction.SelectedIndex = 0;
+            lblErrorMsg.Text = string.Empty;
         }
+
+        protected void btnDialogOK_Click(object sender, EventArgs e)
+        {
+            AddRemovePlyer(true, true);
+            BindPatronDetails();
+            ResetControl();
+            ddlPlayerAction.SelectedIndex = 0;
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManageGroupPatrons", "HideWarningModalPatron();", true);
+        }
+
 
         private void BindGroupDetails()
         {
@@ -267,6 +312,9 @@ namespace ATI.Loyalty.WebApp
                     txtTotalEarners.Text = result?.Where(x => x.IsEarner.GetValueOrDefault()).Count().ToString();
                     txtTotalRedeemers.Text = result?.Where(x => x.IsRedeemer.GetValueOrDefault()).Count().ToString();
                 }
+
+                updTotalPatron.Update();
+                updEarnerRedeemer.Update();
             }
             catch (Exception ex)
             {
@@ -420,11 +468,11 @@ namespace ATI.Loyalty.WebApp
                 case SETALL:
                     if (result)
                     {
-                        ShowMessage(true, $"Successfully setted all player as {ddlPlayerAction.SelectedItem.Text} in group.");
+                        ShowMessage(true, $"All players have been set as {ddlPlayerAction.SelectedItem.Text} in group.");
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while seting all as  earner/redeemer in group.");
+                        ShowMessage(false, $"An error occured while setting all as {ddlPlayerAction.SelectedItem.Text} in group.");
                     }
                     break;
 
@@ -442,13 +490,15 @@ namespace ATI.Loyalty.WebApp
             lblErrorMsg.Text = string.Empty;
             lblErrorMsg.Text = msg;
             lblErrorMsg.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+
+            updMessage.Update();
         }
 
         private void RenderControls()
         {
             divUploadList.Visible = false;
             divAddAndRemovePlayer.Visible = false;
-            divEarnerRedemerDetails.Visible = false;
+            updEarnerRedeemer.Visible = false;
 
             ddlPlayerAction.Enabled = false;
             chkRedeemer.Visible = false;
@@ -475,7 +525,7 @@ namespace ATI.Loyalty.WebApp
             int.TryParse(txtTotalPatrons.Text, out int totalPatron);
             if (IsRewardGroup)
             {
-                divEarnerRedemerDetails.Visible = true;
+                updEarnerRedeemer.Visible = true;
                 chkEarner.Visible = chkRedeemer.Visible = (rblActionType.SelectedIndex == 1);
                 ddlPlayerAction.Enabled = (totalPatron) > 0;
             }
@@ -736,6 +786,7 @@ namespace ATI.Loyalty.WebApp
         private void ResetControl()
         {
             txtPlayer.Text = String.Empty;
+            updTotalPatron.Update();
         }
 
         private string RemoveForwardSlash(string url)
@@ -747,6 +798,5 @@ namespace ATI.Loyalty.WebApp
 
             return url;
         }
-
     }
 }
