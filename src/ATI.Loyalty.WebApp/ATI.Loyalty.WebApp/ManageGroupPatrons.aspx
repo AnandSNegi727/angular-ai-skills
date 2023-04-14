@@ -84,77 +84,92 @@
 
                                                         </div>
 
-                                                        <div class="row form-group mt-2" id="divAddAndRemovePlayer" runat="server">
-                                                            <div class="col-3 col-md-3">
-                                                                <span>Add/Remove player</span>
-                                                            </div>
-                                                            <div class="col-4 col-md-4 ">
-                                                                <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" />
-                                                            </div>
-                                                            <div class="col col-md">
-                                                                <asp:CheckBox runat="server" ID="chkRedeemer" Text="Redeemer" CssClass="mr-2" />
-                                                                <asp:CheckBox runat="server" ID="chkEarner" Text="Earner" CssClass="mr-2" />
-                                                            </div>
-                                                        </div>
+                                                        <asp:UpdatePanel ID="updTotalPatron" runat="server" UpdateMode="Conditional">
+                                                            <ContentTemplate>
+                                                                <div class="row form-group mt-2" id="divAddAndRemovePlayer" runat="server">
+                                                                    <div class="col-3 col-md-3">
+                                                                        <span>Add/Remove player</span>
+                                                                    </div>
+                                                                    <div class="col-4 col-md-4 ">
+                                                                        <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" />
+                                                                    </div>
+                                                                    <div class="col col-md">
+                                                                        <asp:CheckBox runat="server" ID="chkRedeemer" Text="Redeemer" CssClass="mr-2" />
+                                                                        <asp:CheckBox runat="server" ID="chkEarner" Text="Earner" CssClass="mr-2" />
+                                                                    </div>
+                                                                </div>
 
-                                                        <div class="row form-group">
-                                                            <div class="col-3 col-md-3">
-                                                                <span>Total Players</span>
-                                                            </div>
-                                                            <div class="col-4 col-md-4">
-                                                                <asp:TextBox ID="txtTotalPatrons" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
-                                                            </div>
-                                                        </div>
+                                                                <div class="row form-group">
+                                                                    <div class="col-3 col-md-3">
+                                                                        <span>Total Players</span>
+                                                                    </div>
+                                                                    <div class="col-4 col-md-4">
+                                                                        <asp:TextBox ID="txtTotalPatrons" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                                    </div>
+                                                                </div>
+                                                            </ContentTemplate>
+                                                        </asp:UpdatePanel>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-4 col-md-4" id="divEarnerRedemerDetails" runat="server">
-                                                <div class="card">
-                                                    <div class="card-body" style="height: 250px">
-                                                        <div class="row from-group form-group" id="divSetAllPlayer" runat="server">
-                                                            <div class="col-4 col-md-4">
-                                                                <span class="font-weight-bold">Set All Player as</span>
+
+                                            <asp:UpdatePanel ID="updEarnerRedeemer" runat="server" UpdateMode="Conditional" class="col-4 col-md-4">
+                                                <ContentTemplate>
+                                                    <div class="card">
+                                                        <div class="card-body" style="height: 250px">
+                                                            <div class="row from-group form-group" id="divSetAllPlayer" runat="server">
+                                                                <div class="col-4 col-md-4">
+                                                                    <span class="font-weight-bold">Set All Players As</span>
+                                                                </div>
+                                                                <div class="col col-md">
+                                                                    <asp:DropDownList ID="ddlPlayerAction" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerAction_SelectedIndexChanged">
+                                                                        <asp:ListItem Text="Select" Value="0" />
+                                                                        <asp:ListItem Text="Earner" Value="1" />
+                                                                        <asp:ListItem Text="Redeemer" Value="2" />
+                                                                        <asp:ListItem Text="Earner & Redeemer" Value="3" />
+                                                                    </asp:DropDownList>
+                                                                </div>
                                                             </div>
-                                                            <div class="col col-md">
-                                                                <asp:DropDownList ID="ddlPlayerAction" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerAction_SelectedIndexChanged">
-                                                                    <asp:ListItem Text="Select" Value="0" />
-                                                                    <asp:ListItem Text="Earner" Value="1" />
-                                                                    <asp:ListItem Text="Redeemer" Value="2" />
-                                                                    <asp:ListItem Text="Earner & Redeemer" Value="3" />
-                                                                </asp:DropDownList>
+
+
+                                                            <div class="form-group row">
+                                                                <div class="col-4 col-md-4">
+                                                                    <span>Total Earners</span>
+                                                                </div>
+                                                                <div class="col col-md">
+                                                                    <asp:TextBox ID="txtTotalEarners" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                                </div>
                                                             </div>
+
+                                                            <div class="form-group row">
+                                                                <div class="col-4 col-md-4">
+                                                                    <span>Total Redeemers</span>
+                                                                </div>
+                                                                <div class="col col-md">
+                                                                    <asp:TextBox ID="txtTotalRedeemers" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                                </div>
+                                                            </div>
+
                                                         </div>
+                                                    </div>
+                                                </ContentTemplate>
+                                                <Triggers>
+                                                </Triggers>
+                                            </asp:UpdatePanel>
+                                        </div>
 
 
-                                                        <div class="form-group row">
-                                                            <div class="col-4 col-md-4">
-                                                                <span>Total Earners</span>
-                                                            </div>
-                                                            <div class="col col-md">
-                                                                <asp:TextBox ID="txtTotalEarners" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="form-group row">
-                                                            <div class="col-4 col-md-4">
-                                                                <span>Total Redeemers</span>
-                                                            </div>
-                                                            <div class="col col-md">
-                                                                <asp:TextBox ID="txtTotalRedeemers" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
-                                                            </div>
-                                                        </div>
-
+                                        <asp:UpdatePanel ID="updMessage" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="row">
+                                                    <div class="col col-md text-center">
+                                                        <asp:Label ID="lblErrorMsg" runat="server" />
                                                     </div>
                                                 </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
 
-                                            </div>
-                                        </div>
 
-                                        <div class="row">
-                                            <div class="col col-md text-center">
-                                                <asp:Label ID="lblErrorMsg" runat="server" />
-                                            </div>
-                                        </div>
                                     </div>
 
 
@@ -172,6 +187,40 @@
                     </div>
                 </asp:Panel>
 
+            </div>
+        </div>
+    </div>
+
+
+    <div id="PatronViewWarningModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title">Manage Groups</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="upWarningModal" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-center">
+                                    <span>Are you sure to remove all players from group?</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModalPatron();" />
+                                    <asp:Button ID="btnDialogOK" runat="server" Text="Ok" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
+                                </div>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
             </div>
         </div>
     </div>
@@ -216,6 +265,15 @@
             }
         }
 
+        function ShowWarningModalPatron() {
+            $("#PatronViewWarningModal").modal({ backdrop: 'static', keyboard: false });
+            return false;
+        };
+
+        function HideWarningModalPatron() {
+            $('#PatronViewWarningModal').modal('hide');
+            $('.modal-backdrop').hide();
+        };
 
     </script>
 
