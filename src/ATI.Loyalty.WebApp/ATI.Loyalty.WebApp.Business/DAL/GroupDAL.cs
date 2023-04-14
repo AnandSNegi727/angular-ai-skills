@@ -659,7 +659,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
         }
 
-        public IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId)
+        public IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId, int userId)
         {
             List<BulkOperationResponse> operationResponses = new List<BulkOperationResponse>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();

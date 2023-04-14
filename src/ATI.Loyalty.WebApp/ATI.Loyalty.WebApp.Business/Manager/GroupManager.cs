@@ -211,9 +211,9 @@ namespace ATI.Loyalty.WebApp.Business
             return _groupDAL.InsertBulkReference(bulkId, groupMasterId, interfaceId, userId);
         }
 
-        public IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId)
+        public IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId, int userId)
         {
-            return _groupDAL.GetBulkOperationDetails(groupMasterId);
+            return _groupDAL.GetBulkOperationDetails(groupMasterId, userId);
         }
     }
 }
