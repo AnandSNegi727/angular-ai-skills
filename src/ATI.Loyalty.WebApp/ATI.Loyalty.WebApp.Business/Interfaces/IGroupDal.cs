@@ -1,5 +1,6 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity.BulkApi;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,7 +8,7 @@ using System.Linq;
 using System.Text;
 
 namespace BUSINESS.Interfaces
-{    
+{
     public interface IGroupDal
     {
         /// <summary>
@@ -60,5 +61,10 @@ namespace BUSINESS.Interfaces
         /// <param name="UniversalPlayerId">The universal player identifier.</param>
         /// <returns></returns>
         PlayerValid usp_playerValid_sel(long? PlayerId, string UniversalPlayerId);
+
+        // TODO : below methods will be moved to Backend API
+        bool InsertBulkReference(Guid bulkId, int groupMasterId, short interfaceId, int userId);
+
+        IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId);
     }
 }

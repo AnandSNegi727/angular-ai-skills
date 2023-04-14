@@ -11,6 +11,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
+using ATI.Loyalty.WebApp.Entity.BulkApi;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -581,7 +582,7 @@ namespace ATI.Loyalty.WebApp.Business
                     {
                         Direction = ParameterDirection.InputOutput
                     };
-                    if(!string.IsNullOrEmpty(UniversalPlayerId))
+                    if (!string.IsNullOrEmpty(UniversalPlayerId))
                         parameterUniversalId.Value = UniversalPlayerId;
 
                     dbCommand.Parameters.Add(parameterUniversalId);
@@ -628,7 +629,72 @@ namespace ATI.Loyalty.WebApp.Business
                 ErrorLoggerDAL.ErrorLog("usp_playerValid_sel", "PlayerGroupDAL", ex.ToString());
                 throw;
             }
-            
+
+        }
+
+        // TODO : Below methods will be moved to Backend API
+        public bool InsertBulkReference(Guid bulkId, int groupMasterId, short interfaceId, int userId)
+        {
+            using (TransactionScope scope = new TransactionScope())
+            {
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = db.GetStoredProcCommand("EAPIBLK.usp_GroupPatronUploadDetails_ins");
+
+                db.AddInParameter(dbCommand, "@BulkID", DbType.Guid, bulkId);
+                db.AddInParameter(dbCommand, "@GroupMasterID", DbType.Int32, groupMasterId);
+                db.AddInParameter(dbCommand, "@InterfaceID", DbType.Int16, interfaceId);
+                db.AddInParameter(dbCommand, "@UserID", DbType.Int64, userId);
+                try
+                {
+                    var obj = db.ExecuteNonQuery(dbCommand);
+                    scope.Complete();
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog("InsertGroup", "PlayerGroupDAL", ex.Message);
+                    return false;
+                }
+            }
+        }
+
+        public IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId)
+        {
+            List<BulkOperationResponse> operationResponses = new List<BulkOperationResponse>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("EAPIBLK.usp_GroupPatronUploadDetails_sel");
+            db.AddInParameter(dbCommand, "@GroupMasterID", DbType.Int32, groupMasterId);
+
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        var bulkOperationResponse = new BulkOperationResponse
+                        {
+                            BulkID = DataParser.GetSafeGuid(dataReader, "BulkID", Guid.Empty),
+                            OperationName = DataParser.GetSafeString(dataReader, "OperationName", string.Empty),
+                            HttpMethod = DataParser.GetSafeString(dataReader, "HttpMethod", string.Empty),
+                            RequestUrl = DataParser.GetSafeString(dataReader, "RequestUrl", string.Empty),
+                            RequestHeaders = DataParser.GetSafeString(dataReader, "RequestHeaders", string.Empty),
+                            Request = DataParser.GetSafeString(dataReader, "Request", string.Empty),
+                            HttpStatus = DataParser.GetSafeInt(dataReader, "HttpStatus", 0),
+                            ResponseHeaders = DataParser.GetSafeString(dataReader, "ResponseHeaders", string.Empty),
+                            Status = DataParser.GetSafeByte(dataReader, "Status", 0),
+                            Response = DataParser.GetSafeString(dataReader, "Response", string.Empty)
+                        };
+                        operationResponses.Add(bulkOperationResponse);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetBulkReferenceID", "GroupDAL", ex.Message);
+            }
+            return operationResponses;
         }
     }
 }

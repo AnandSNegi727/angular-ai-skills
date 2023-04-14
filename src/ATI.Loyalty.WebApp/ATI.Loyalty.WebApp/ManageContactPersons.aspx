@@ -1,7 +1,7 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageContactPersons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageContactPersons" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
-<%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
      <link href="Themes/custom.css" rel="stylesheet" type="text/css" />

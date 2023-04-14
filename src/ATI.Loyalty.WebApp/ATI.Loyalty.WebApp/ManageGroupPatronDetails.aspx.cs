@@ -1,4 +1,5 @@
-﻿using ATI.Loyalty.Models.BO.GroupsAndRewards;
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -16,6 +17,18 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class ManageGroupPatronDetails : BasePage
     {
+        private const string XLS_FORMAT = ".XLS";
+        private const string REWARD_GROUP_PATRONS = "RewardGroupPatrons";
+        private const string GROUP_PATRONS = "GroupPatrons";
+        private const string UNIVERSAL_PLAYER_ID = "Universal ID";
+        private const string PLAYER_NAME = "Player Name";
+        private const string EARNER = "Earner";
+        private const string REDEEMER = "Redeemer";
+        private const string YES = "Y";
+        private const string NO = "N";
+        private const string GROUP_LIST = "GroupList";
+        private GroupPermissionInfo _objGroupPermission = null;
+
         public int GroupMasterId
         {
             get
@@ -33,43 +46,97 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (GroupMasterId > 0)
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
             {
-                LoadPlayers();
+                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
             }
-        }
 
-        protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            if (!IsRewardGroup)
+            if (!IsPostBack)
             {
-                e.Row.Cells[3].Visible = e.Row.Cells[4].Visible = false;
+                if (GroupMasterId > 0)
+                {
+                    lblErrorMessage.Text = string.Empty;
+                    Session[GROUP_LIST] = null;
+                    LoadPlayers();
+                }
             }
-        }
+        }        
 
+        /// <summary>
+        /// Download button click event
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnDownloadList_Click(object sender, EventArgs e)
         {
             try
             {
-                var filename = IsRewardGroup ? "RewardGroupPatrons" : "GroupPatrons";
+                var filename = IsRewardGroup ? REWARD_GROUP_PATRONS : GROUP_PATRONS;
+                filename = filename + XLS_FORMAT.ToLower();
                 ExportListFromTable(ConvertToDataSet(GetPatrons()), filename);
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_IN_EXPORT");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
+        /// <summary>
+        /// Loads and binds player in group to view list gridview.
+        /// </summary>
         private void LoadPlayers()
         {
             try
             {
                 List<GroupPlayer> players = GetPatrons();
+                if (!IsRewardGroup)
+                {
+                    gvPlayers.Columns[3].Visible = false;
+                    gvPlayers.Columns[4].Visible = false;
+                }
+                else
+                {
+                    gvPlayers.Columns[3].Visible = true;
+                    gvPlayers.Columns[4].Visible = true;
+                }
+                
                 gvPlayers.DataSource = players;
                 gvPlayers.DataBind();
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");                
+                ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
+            }
+        }
+
+        private void BindGridForPagination()
+        {
+            try
+            {
+                List<GroupPlayer> players = new List<GroupPlayer>();
+                if (Session[GROUP_LIST] != null)
+                {
+                    var sessiongrouplist = (List<GroupPlayer>)Session[GROUP_LIST];
+                    if(sessiongrouplist != null)
+                    {
+                        gvPlayers.DataSource = sessiongrouplist;                        
+                    }
+                    else
+                    {
+                        gvPlayers.DataSource = new List<GroupPlayer>();
+                    }
+                    gvPlayers.DataBind();
+                }
+                else
+                {
+                    LoadPlayers();
+                }                
+            }
+            catch(Exception ex)
+            {
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
                 ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
             }
         }
@@ -82,18 +149,17 @@ namespace ATI.Loyalty.WebApp
                 && result.Count() > 0)
             {
                 players = result.Select(s => new GroupPlayer()
-                {
-                    UniversalPlayerId = s.UniversalPlayerID,
+                {                    
+                    Id = s.PlayerID.GetValueOrDefault(),
+                    UniversalPlayerID = s.UniversalPlayerID,
                     PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName}",
-                    Earner = s.IsEarner.GetValueOrDefault() ? "Y" : "N",
-                    Redeemer = s.IsEarner.GetValueOrDefault() ? "Y" : "N"
+                    Earner = s.IsEarner.GetValueOrDefault() ?  YES : NO,
+                    Redeemer = s.IsRedeemer.GetValueOrDefault() ? YES : NO
                 }).ToList();
-
-
+                Session[GROUP_LIST] = players;
             }
-
             return players;
-        }
+        }        
 
         /// <summary>
         /// Exports the list from table.
@@ -113,6 +179,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_IN_EXPORT");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             finally
@@ -136,19 +203,19 @@ namespace ATI.Loyalty.WebApp
             {
                 DataTable dataTable = new DataTable(typeof(GroupPlayer).Name);
 
-                dataTable.Columns.Add("UniversalPlayerID");
-                dataTable.Columns.Add("Player Name");
+                dataTable.Columns.Add(UNIVERSAL_PLAYER_ID);
+                dataTable.Columns.Add(PLAYER_NAME);
 
                 if (IsRewardGroup)
                 {
-                    dataTable.Columns.Add("Earner");
-                    dataTable.Columns.Add("Redeemer");
+                    dataTable.Columns.Add(EARNER);
+                    dataTable.Columns.Add(REDEEMER);
                 }
 
                 foreach (var item in items)
                 {
                     var values = new object[dataTable.Columns.Count];
-                    values[0] = item.UniversalPlayerId;
+                    values[0] = item.UniversalPlayerID;
                     values[1] = item.PlayerName;
 
                     if (IsRewardGroup)
@@ -158,16 +225,21 @@ namespace ATI.Loyalty.WebApp
                     }
                     dataTable.Rows.Add(values);
                 }
-
                 ds.Tables.Add(dataTable);
-
             }
             catch (Exception ex)
             {
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-
             return ds;
         }
+
+        protected void gvPlayers_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvPlayers.PageIndex = e.NewPageIndex;
+            BindGridForPagination();
+        }
     }
+
 }
