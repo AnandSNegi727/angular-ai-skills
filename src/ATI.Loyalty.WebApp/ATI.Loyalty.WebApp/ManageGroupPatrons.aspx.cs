@@ -256,18 +256,18 @@ namespace ATI.Loyalty.WebApp
 
                 if (isClearList)
                 {
-                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, String.Empty);
+                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, String.Empty, out string message);
                     ShowActionMessage(result, CLEAR);
                 }
                 else if (isRemove && !isClearList)
                 {
-                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, patron.UniversalPlayerID);
+                    var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, patron.UniversalPlayerID, out string message);
                     ShowActionMessage(result, REMOVE);
                 }
                 else
                 {
                     List<Patron> patrons = new List<Patron>() { patron };
-                    var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons);
+                    var result = ApiHelper.RestApiAccess.AddPlayersToGroup(GroupMasterId, patrons, out string message);
                     ShowActionMessage(result, ADD);
                 }
             }
@@ -282,7 +282,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<Patron> patrons = new List<Patron>() { new Patron() { IsEarner = isEarner, IsRedeemer = isRedeemer } };
-                var result = ApiHelper.RestApiAccess.SetAllAsEarnerRedeemer(GroupMasterId, patrons);
+                var result = ApiHelper.RestApiAccess.SetAllAsEarnerRedeemer(GroupMasterId, patrons,out string message);
                 ShowActionMessage(result, SETALL);
             }
             catch (Exception ex)
