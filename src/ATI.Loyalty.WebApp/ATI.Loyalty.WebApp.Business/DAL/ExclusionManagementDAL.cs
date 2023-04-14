@@ -493,7 +493,7 @@ namespace BUSINESS.DAL
         /// <param name="errorHeader"></param>
         /// <param name="errorMessage"></param>
         /// <returns></returns>
-        public DataTable RemoveExclusionFromPatrons(DataTable patrons, ExclusionPlan exclusionPlan, long overrideTypeId, string ipAddress, long? reasonId, bool isPasswordUsed, string errorHeader, string errorMessage, char operation)
+        public DataTable RemoveExclusionFromPatrons(DataTable patrons, ExclusionPlan exclusionPlan, long overrideTypeId, string ipAddress, long? reasonId, bool isPasswordUsed, string errorHeader, string errorMessage, char operation, DateTime endDateTime)
         {
             DataTable dtOutput = new DataTable();
             dtOutput.Columns.Add(errorHeader);
@@ -523,6 +523,7 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "Operation", DbType.String, operation);
                     db.AddInParameter(dbCommand, "ApprovedBy", DbType.String, exclusionPlan.Authorizer);
                     db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
+                    db.AddInParameter(dbCommand, "EndDate", DbType.DateTime, endDateTime);
                     DataSet ds = db.ExecuteDataSet(dbCommand);
                     dtOutput = ds != null && ds.Tables.Count > 0 ? ds.Tables[0] : dtOutput;
 

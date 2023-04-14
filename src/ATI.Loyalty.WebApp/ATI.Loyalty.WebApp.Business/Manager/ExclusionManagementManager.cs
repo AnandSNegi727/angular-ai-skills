@@ -148,9 +148,9 @@ namespace BUSINESS.Manager
         /// <param name="reasonId">The reason identifier.</param>
         /// <param name="isPasswordUsed">if set to <c>true</c> [is password used].</param>
         /// <returns></returns>
-        public DataTable RemoveExclusionFromPatrons(DataTable patrons, ExclusionPlan exclusionPlan, long overrideTypeId, string ipAddress, long? reasonId, bool isPasswordUsed, string errorHeader, string errorMessage, char operation)
+        public DataTable RemoveExclusionFromPatrons(DataTable patrons, ExclusionPlan exclusionPlan, long overrideTypeId, string ipAddress, long? reasonId, bool isPasswordUsed, string errorHeader, string errorMessage, char operation, DateTime endDate)
         {
-            return _exclusionDal.RemoveExclusionFromPatrons(patrons, exclusionPlan, overrideTypeId, ipAddress, reasonId, isPasswordUsed, errorHeader, errorMessage, operation);
+            return _exclusionDal.RemoveExclusionFromPatrons(patrons, exclusionPlan, overrideTypeId, ipAddress, reasonId, isPasswordUsed, errorHeader, errorMessage, operation, endDate);
         }
 
         /// <summary>

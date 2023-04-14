@@ -550,6 +550,7 @@
     <Content Include="App_LocalResources\SelectPrintCardNumber_Popup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_LocalResources\DiscountDetails.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
@@ -965,7 +966,6 @@
     <Content Include="Scripts\webapp.issue-comp.js" />
     <Content Include="SearchMasterEvent.aspx" />
     <Content Include="SecondaryInformationPopup.aspx" />
-    <Content Include="uc_ManageGroupRewardsTabs.ascx" />
     <Content Include="UserControls\App_LocalResources\uc_TripSummaryView.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -975,7 +975,9 @@
     <Content Include="UserControls\App_LocalResources\uc_TripDataPoints.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_CustomGridview.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
@@ -3250,6 +3252,7 @@
     <Content Include="UserControls\uc_GroupSearchView.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_ManageGroupRewardsTabs.ascx" />
     <Content Include="UserControls\uc_MasterOptions.ascx" />
     <Content Include="UserControls\uc_PlayerChart.ascx" />
     <Content Include="UserControls\uc_PlayerLTDTripSummary.ascx" />
@@ -5102,13 +5105,6 @@
     <Compile Include="ucTripHisotryUserSelectGraph.ascx.designer.cs">
       <DependentUpon>ucTripHisotryUserSelectGraph.ascx</DependentUpon>
     </Compile>
-    <Compile Include="uc_ManageGroupRewardsTabs.ascx.cs">
-      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="uc_ManageGroupRewardsTabs.ascx.designer.cs">
-      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UpdateContactInformationEmail_PopUp.aspx.cs">
       <DependentUpon>UpdateContactInformationEmail_PopUp.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5788,6 +5784,13 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageGroupRewardsTabs.ascx.cs">
+      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageGroupRewardsTabs.ascx.designer.cs">
+      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_MasterOptions.ascx.cs">
       <DependentUpon>uc_MasterOptions.ascx</DependentUpon>
@@ -8560,6 +8563,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\ManageGroupPatrons.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\GroupBalanceRundown.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="Resources\Resource.resx">
