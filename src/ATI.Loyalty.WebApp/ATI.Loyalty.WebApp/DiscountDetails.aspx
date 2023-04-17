@@ -529,7 +529,7 @@
                             <div class="card">
                                 <div class="card-header">
                                     <div class="card-tools">
-                                        <asp:LinkButton ID="btnAdddiscountDefinition" runat="server" CssClass="btn btn-tool bg-info" OnClick="btnAdddiscountDefinition_Click" ToolTip="Add Discount Defintion">
+                                        <asp:LinkButton ID="btnAdddiscountDefinition" runat="server" CssClass="btn btn-sm bg-info" OnClick="btnAdddiscountDefinition_Click" ToolTip="Add Discount Defintion">
                                             <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
                                     </div>
@@ -771,7 +771,7 @@
                                             <asp:Label ID="lblError" runat="server" ForeColor="Red"></asp:Label>
                                         </div>
                                         <div class="col-3 col-md-3 text-right mt-3">
-                                            <asp:Button ID="btnAddDiscountCriteria" runat="server" CssClass="btn btn-tool bg-info" Text="Add Discount Criteria" ToolTip="Add Discount Criteria" OnClick="btnAddDiscountCriteria_Click" />
+                                            <asp:Button ID="btnAddDiscountCriteria" runat="server" CssClass="btn btn-sm btn-info" Text="Add Discount Criteria" ToolTip="Add Discount Criteria" OnClick="btnAddDiscountCriteria_Click" />
                                         </div>
                                     </div>
 
