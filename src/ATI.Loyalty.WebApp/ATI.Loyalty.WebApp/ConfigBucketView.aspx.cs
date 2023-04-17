@@ -592,6 +592,11 @@ namespace ATI.Loyalty.WebApp
                     {
                         chkDownloadable.Enabled = false;
                     }
+                    else if(extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsAllowGroupRewards))
+                    {
+
+                        chkDownloadable.Enabled = false;
+                    }
                     else
                     {
                         chkDownloadable.Enabled = true;
@@ -905,14 +910,20 @@ namespace ATI.Loyalty.WebApp
             }
             if (!chkAllowGroupReward.Checked)
             {
-                chkDownloadable.Enabled = true;
+                if (!BucketViewCollection.Any(x => x.IsActive && x.IsDownloadable))
+                {
+                    chkDownloadable.Enabled = true;
+                }
             }
-            if (chkCashable.Enabled==false)
+            int bucketViewId;
+            var selectedID = lstBucketView.SelectedValue;
+            int.TryParse(selectedID, out bucketViewId);
+            if (IsCompAllowed(bucketViewId))
             {
                 chkDownloadable.Enabled = false;
             }
             if (chkAllowGroupReward.Checked)
-            {
+            {          
                 chkDownloadable.Enabled = false;
             }
 
