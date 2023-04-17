@@ -666,6 +666,7 @@ namespace ATI.Loyalty.WebApp.Business
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("EAPIBLK.usp_GroupPatronUploadDetails_sel");
             db.AddInParameter(dbCommand, "@GroupMasterID", DbType.Int32, groupMasterId);
+            db.AddInParameter(dbCommand, "@UserID", DbType.Int32, userId);
 
             try
             {
