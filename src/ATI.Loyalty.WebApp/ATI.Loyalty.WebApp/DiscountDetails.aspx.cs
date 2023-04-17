@@ -1314,6 +1314,29 @@ namespace ATI.Loyalty.WebApp
                 {
                     CheckBox1.Text = TextBox1.Text; //Items.IndexOf(Convert.ToInt32(TextBox1.Text));
                 }
+
+                Label CriteriaID = (Label)e.Item.FindControl("CriteriaType");
+                TextBox CriteriaText = (TextBox)e.Item.FindControl("CriteriaValue");
+                DropDownList CriteriaCmb = (DropDownList)e.Item.FindControl("cboCriteria");
+                TextBox TxtGroups = (TextBox)e.Item.FindControl("txtGroups");
+
+                if (CriteriaID.Text.Equals("Group (equal to)", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    CriteriaCmb.Visible = false;
+                    TxtGroups.Visible = true;
+                    if (Session["DiscountGroups"] != null)
+                    {
+                        List<Groups.GroupModel> groups = (List<Groups.GroupModel>)Session["DiscountGroups"];
+                        TxtGroups.Text = (string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName)));
+                        TxtGroups.ToolTip = (string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName)));
+                        TxtGroups.Text = TxtGroups.Text.Length > 80 ? TxtGroups.Text.Substring(0, 80) + "..." : TxtGroups.Text;
+                    }
+                }
+                else
+                {
+                    CriteriaCmb.Visible = true;
+                    TxtGroups.Visible = false;
+                }
             }
         }
 
@@ -1624,26 +1647,6 @@ namespace ATI.Loyalty.WebApp
                 Repeater1.DataBind();
 
                 ViewState["ControlVal"] = ct;
-            }
-            foreach (RepeaterItem ri in Repeater1.Items)
-            {
-                Label CriteriaID = (Label)ri.FindControl("CriteriaType");
-                TextBox CriteriaText = (TextBox)ri.FindControl("CriteriaValue");
-                DropDownList CriteriaCmb = (DropDownList)ri.FindControl("cboCriteria");
-                TextBox TxtGroups = (TextBox)ri.FindControl("txtGroups");
-
-                if (CriteriaID.Text.Equals("Group (equal to)", StringComparison.InvariantCultureIgnoreCase))
-                {
-                    CriteriaCmb.Visible = false;
-                    TxtGroups.Visible = true;
-                    if (Session["DiscountGroups"] != null)
-                    {
-                        List<Groups.GroupModel> groups = (List<Groups.GroupModel>)Session["DiscountGroups"];
-                        TxtGroups.Text = (string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName)));
-                        TxtGroups.ToolTip = (string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName)));
-                        TxtGroups.Text = TxtGroups.Text.Length > 80 ? TxtGroups.Text.Substring(0, 80) + "..." : TxtGroups.Text;
-                    }
-                }
             }
             Session["IsDiscount"] = null;
             Session["DiscountId"] = null;
