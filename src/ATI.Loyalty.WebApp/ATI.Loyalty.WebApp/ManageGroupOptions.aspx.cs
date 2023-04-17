@@ -824,7 +824,8 @@ namespace ATI.Loyalty.WebApp
             txtNoOfGuests.Text = row.Cells[(int)RowIndex.NoOfGuests].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.NoOfGuests].ToolTip;
             txtCompAmount.Text = row.Cells[(int)RowIndex.CompAmopunt].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.CompAmopunt].Text;
             txtTotalCost.Text = row.Cells[(int)RowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.TotalCost].Text;
-            txtStartDate.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.CateringDateTime].Text;
+            txtStartDate.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).Date.ToShortDateString();
+            txtStartTime.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).TimeOfDay.ToString();
             GroupCateringIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.GroupCateringBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)RowIndex.GroupBenefitID].Text);
             BindCateringGrid(ToDataTable(GroupCateringBenefits));
@@ -916,7 +917,8 @@ namespace ATI.Loyalty.WebApp
             ddlVendor.SelectedValue = GroupTransportationBenefits != null && GroupTransportationBenefits.Any() ? GroupTransportationBenefits.Where(x => x.VendorID.ToString() == row.Cells[(int)TransportationRowIndex.VendorID].Text)?.FirstOrDefault().VendorID.ToString() : "1";
             txtNoOfUnits.Text = row.Cells[(int)TransportationRowIndex.NoOfUnits].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.NoOfUnits].ToolTip;
             txtTotalCost.Text = row.Cells[(int)TransportationRowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.TotalCost].Text;
-            txtTransportationStartDate.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text;
+            txtTransportationStartDate.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).Date.ToShortDateString();
+            txtTransportationStartTime.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).TimeOfDay.ToString();
             GroupTransportationIdToUpdate = Convert.ToInt32(row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)TransportationRowIndex.GroupBenefitID].Text);
             BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
@@ -1084,7 +1086,14 @@ namespace ATI.Loyalty.WebApp
             }
             if (string.IsNullOrEmpty(txtStartDate.Text))
             {
-                lblCateringErrorMessage.Text = "Please enter Catering Date/Time.";
+                lblCateringErrorMessage.Text = "Please enter Catering Date.";
+                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(txtStartTime.Text))
+            {
+                lblCateringErrorMessage.Text = "Please enter Catering Time.";
                 lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -1124,7 +1133,7 @@ namespace ATI.Loyalty.WebApp
                     groupCateringBenefits.VenueID = Convert.ToInt16(ddlVenue.SelectedValue);
                     groupCateringBenefits.NoOfGuests = txtNoOfGuests.Text != String.Empty ? Convert.ToInt32(txtNoOfGuests.Text) : 0;
                     groupCateringBenefits.Notes = txtNotes.Text;
-                    groupCateringBenefits.CateringDateTime = Convert.ToDateTime(txtStartDate.Text);
+                    groupCateringBenefits.CateringDateTime = Convert.ToDateTime(txtStartDate.Text) + DateTime.Parse(txtStartTime.Text).TimeOfDay;
                     groupCateringBenefits.CompAmount = string.IsNullOrEmpty(txtCompAmount.Text) ? 0 : Convert.ToDecimal(txtCompAmount.Text);
                     groupCateringBenefits.TotalCost = string.IsNullOrEmpty(txtTotalCost.Text) ? 0 : Convert.ToDecimal(txtTotalCost.Text);
                     groupCateringBenefits.LocationID = Convert.ToInt16(ddlLocation.SelectedValue);
@@ -1235,7 +1244,14 @@ namespace ATI.Loyalty.WebApp
             }
             if (string.IsNullOrEmpty(txtTransportationStartDate.Text))
             {
-                lblTransportationErrorMessage.Text = "Please enter Transportation Date/Time.";
+                lblTransportationErrorMessage.Text = "Please enter Transportation Date.";
+                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(txtTransportationStartTime.Text))
+            {
+                lblTransportationErrorMessage.Text = "Please enter Transportation Time.";
                 lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -1274,7 +1290,7 @@ namespace ATI.Loyalty.WebApp
                     groupTransportationBenefits.VendorID = Convert.ToInt16(ddlVendor.SelectedValue);
                     groupTransportationBenefits.NoOfUnits = txtNoOfUnits.Text != String.Empty ? Convert.ToInt32(txtNoOfUnits.Text) : 0;
                     groupTransportationBenefits.Notes = txtNotesTransportation.Text;
-                    groupTransportationBenefits.TransportationDateTime = Convert.ToDateTime(txtTransportationStartDate.Text);
+                    groupTransportationBenefits.TransportationDateTime = Convert.ToDateTime(txtTransportationStartDate.Text) + DateTime.Parse(txtTransportationStartTime.Text).TimeOfDay;
                     groupTransportationBenefits.TotalCost = string.IsNullOrEmpty(txtTotalCostTransportation.Text) ? 0 : Convert.ToDecimal(txtTotalCostTransportation.Text);
                     groupTransportationBenefits.GroupMasterID = masterGroupId;
                     groupTransportationBenefits.GroupBenefitID = GroupBenefitID;
