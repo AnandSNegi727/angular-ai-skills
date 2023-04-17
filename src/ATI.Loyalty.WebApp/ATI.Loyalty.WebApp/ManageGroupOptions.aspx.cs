@@ -1070,6 +1070,7 @@ namespace ATI.Loyalty.WebApp
             ddlLocation.SelectedIndex = 0;
             ddlVenue.SelectedIndex = 0;
             txtStartDate.Text = string.Empty;
+            txtStartTime.Text = string.Empty;
             txtNotes.Text = string.Empty;
             txtNoOfGuests.Text = string.Empty;
             txtCompAmount.Text = string.Empty;
@@ -1229,6 +1230,7 @@ namespace ATI.Loyalty.WebApp
             ddlTransportationType.SelectedIndex = 0;
             ddlVendor.SelectedIndex = 0;
             txtTransportationStartDate.Text = string.Empty;
+            txtTransportationStartTime.Text = string.Empty;
             txtNotesTransportation.Text = string.Empty;
             txtNoOfUnits.Text = string.Empty;
             txtTotalCostTransportation.Text = string.Empty;
