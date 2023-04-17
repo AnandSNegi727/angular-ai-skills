@@ -76,11 +76,12 @@
                                                                                 <asp:Repeater ID="rptConfigureBenefits" runat="server" OnItemCommand="rptConfigureBenefits_ItemCommand">
                                                                                     <ItemTemplate>
                                                                                         <div class="row pt-3 align-items-center">
-                                                                                            <div class="col">
+                                                                                            <div class="col"></div>
+                                                                                            <div class="col-2">
                                                                                                 <asp:Label runat="server" ID="lblBenefitId" Visible="false" Width="0px" Text='<%# Eval("BenefitID") %>' />
                                                                                                 <asp:Label runat="server" ID="lblBenefitName" Text='<%# Eval("BenefitName") %>' />
                                                                                             </div>
-                                                                                            <div class="col-6">
+                                                                                            <div class="col-9">
                                                                                                 <asp:LinkButton ID="btnConfigureBenefits" runat="server" Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnConfigureBenefits_Click" OnCommand="btnConfigureBenefits_Command" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>' />
                                                                                             </div>
                                                                                         </div>
@@ -89,82 +90,90 @@
                                                                             </div>
                                                                         </div>
 
-                                                                        <div class="row pt-3 align-items-center" id="divAwards" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                        <div class="row align-items-center" id="divAwards" runat="server" visible="false">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblAwardsHeader" runat="server" Text='<%$Resources:AWARDS%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-6">
+                                                                            <div class="col-9">
                                                                                 <asp:ListBox runat="server" ID="lstAwards" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
                                                                             </div>
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divDiscounts" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblDiscountsHeader" runat="server" Text='<%$Resources:DISCOUNTS%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-6">
+                                                                            <div class="col-9">
                                                                                 <asp:ListBox runat="server" ID="lstDiscounts" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
                                                                             </div>
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divEventBlocks" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblEventBlocksHeader" runat="server" Text='<%$Resources:EVENTBLOCK%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-2">
+                                                                            <div class="col-3">
                                                                                 <asp:DropDownList ID="ddlEvent" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEvent_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                                                             </div>
-                                                                            <div class="col-2">
+                                                                            <div class="col-3">
                                                                                 <asp:DropDownList ID="ddlEBSchedule" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlEBSchedule_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                                                             </div>
-                                                                            <div class="col-2">
+                                                                            <div class="col-3">
                                                                                 <asp:DropDownList ID="ddlBlock" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divGroupMultiplier" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblGroupMultiplierHeader" runat="server" Text='<%$Resources:GROUPMULTIPLIER%>'></asp:Label>
                                                                             </div>
                                                                             <div class="col-2">
                                                                                 <asp:TextBox ID="txtGroupMultiplier" MaxLength="7" onfocusout="return DefaultValueMultiplier(this,event);" onpaste="return isValidDecimal(event);"
                                                                                     onkeypress="return allowOnlyDecimal(this,event);" runat="server" CssClass="form-control form-control-sm lvTier" />
                                                                             </div>
-                                                                            <div class="col-4">
+                                                                            <div class="col-7">
                                                                             </div>
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divOffers" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblOffersHeader" runat="server" Text='<%$Resources:OFFERS%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-6">
+                                                                            <div class="col-9">
                                                                                 <asp:ListBox runat="server" ID="lbOffers" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
                                                                             </div>
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divPeriodicAward" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblPeriodicAwardHeader" runat="server" Text='<%$Resources:PERIODICAWARD%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-6">
+                                                                            <div class="col-3">
                                                                                 <asp:DropDownList ID="ddlPeriodicAward" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                         </div>
 
                                                                         <div class="row pt-3 align-items-center" id="divPeriodicMultiplier" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblPeriodicMultiplierHeader" runat="server" Text='<%$Resources:PERIODICMULTIPLIER%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-6">
+                                                                            <div class="col-3">
                                                                                 <asp:DropDownList ID="ddlPeriodicMultiplier" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                         </div>
                                                                         <div class="row pt-3 align-items-center"  id="divRewards" runat="server" visible="false">
-                                                                            <div class="col">
+                                                                            <div class="col-1"></div>
+                                                                            <div class="col-2">
                                                                                 <asp:Label ID="lblRewardsHeader" runat="server" Text='<%$Resources:REWARDS%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-6">
+                                                                            <div class="col-3">
                                                                                 <asp:DropDownList ID="ddlRewards" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                                                             </div>
                                                                         </div>
