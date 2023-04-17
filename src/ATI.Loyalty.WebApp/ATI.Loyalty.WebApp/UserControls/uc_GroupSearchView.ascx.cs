@@ -51,6 +51,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool StatusVisible { get; set; } = true;
         public bool PositiveActionVisible { get; set; } = true;
         public bool StatusEnabled { get; set; } = true;
+        public bool StatusDataColumnVisible { get; set; } = true;
+
+        public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
         protected void Page_Load(object sender, EventArgs e)
@@ -97,6 +100,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             grid_GroupList.PositiveActionVisible = PositiveActionVisible;
             lblStatus.Enabled = StatusEnabled;
             ddlStatuses.Enabled = StatusEnabled;
+            grid_GroupList.DownloadVisible = DownloadVisible;
         }
 
 
@@ -230,7 +234,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
 
@@ -286,7 +290,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = true;
 

@@ -892,7 +892,7 @@
             </div>
         </div>
         <div id="divGroupSearchPopup" class="modal fade">
-            <div class="modal-dialog" style="max-width:2000px">
+           <div class="modal-dialog" style="max-width:2000px">
                 <div class="modal-content">
                     <div class="modal-header bg-info">
                         <h4 class="modal-title">Select Groups</h4>
@@ -900,7 +900,8 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-12">
-                                <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true" PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false"/>
+                                <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true" 
+                                    PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false" StatusDataColumnVisible="false" DownloadVisible="false"/>
                             </div>
                         </div>
                         <div class="row">
