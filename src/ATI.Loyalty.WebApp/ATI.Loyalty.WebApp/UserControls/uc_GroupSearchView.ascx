@@ -288,6 +288,6 @@
     function OnCheckChanged(checkBox) {
         var id = checkBox.children[0].id;
         $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
-        //ShowProgress();
+        ShowProgress();
     }
 </script>
