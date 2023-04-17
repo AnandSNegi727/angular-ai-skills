@@ -97,7 +97,7 @@ namespace ATI.Loyalty.WebApp
             {
                 _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
             }
-            
+
             if (!Page.IsPostBack)
             {
                 BindPatronDetails();
@@ -288,7 +288,7 @@ namespace ATI.Loyalty.WebApp
                         txtGroupType.Text = groupType.GroupTypeName;
                     }
                 }
-                _bulkOperationDetails = _groupManager.GetBulkOperationDetails(GroupMasterId).ToList();
+                _bulkOperationDetails = _groupManager.GetBulkOperationDetails(GroupMasterId, SessionUserId).ToList();
 
                 if (!_bulkOperationDetails.IsNullOrEmpty()
                       && GetPlayerStatuses()?.Count() > 0)
