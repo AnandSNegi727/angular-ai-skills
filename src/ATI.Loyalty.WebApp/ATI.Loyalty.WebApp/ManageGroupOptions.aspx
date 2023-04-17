@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
@@ -299,7 +299,7 @@
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
                                                 <div id="dvGrid" class="p-1">
-                                                    <uc2:uc_CustomGridview ID="CateringTypesGrid" runat="server" OnRowDataBound="CateringTypes_RowDataBound" OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                    <uc2:uc_CustomGridview ID="CateringTypesGrid" runat="server" OnRowDataBound="CateringTypes_RowDataBound"  OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
                                                 </div>
                                             </div>
                                         </div>
