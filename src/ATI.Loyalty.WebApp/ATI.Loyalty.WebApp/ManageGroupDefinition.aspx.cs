@@ -243,8 +243,16 @@ namespace ATI.Loyalty.WebApp
                     if (states != null && states.Count > 0)
                     {
                         UIUtility.BindDropDown(ddlState, states, STATE_CODE_DESC, STATE_CODE_ID);                       
-                    }                    
-                }                
+                    }
+                    else
+                    {
+                        UIUtility.BindDropDown(ddlState, new List<State>(), STATE_CODE_DESC, STATE_CODE_ID);
+                    }
+                }
+                else
+                {
+                    UIUtility.BindDropDown(ddlState, new List<State>(), STATE_CODE_DESC, STATE_CODE_ID);
+                }
             }
             catch (Exception ex)
             {
@@ -269,6 +277,9 @@ namespace ATI.Loyalty.WebApp
                 {
                     UIUtility.BindDropDown(ddlcountry, countries, GlobalConstants.COUNTRY_NAME, COUNTRY_CODE_ID);
                 }
+                UIUtility.BindDropDown(ddlState, new List<State>(), STATE_CODE_DESC, STATE_CODE_ID);
+                UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
+
             }
             catch (Exception ex)
             {
@@ -282,6 +293,7 @@ namespace ATI.Loyalty.WebApp
                 ddlState.Items.Clear();
                 ddlCity.Items.Clear();                
                 FillStatesNotIncluded(GetCountryCodeMasterId(Convert.ToInt64(ddlcountry.SelectedValue)));
+                UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
             }
             catch (Exception ex)
             {
@@ -294,9 +306,16 @@ namespace ATI.Loyalty.WebApp
             {
                 ddlCity.Items.Clear();
                 var states = new List<long>();
-                states.Add(Convert.ToInt64(ddlState.SelectedValue));
-                FillCityNotIncluded(states);
-
+                bool isValidStateId=Int64.TryParse(ddlState.SelectedValue, out long stateId);
+                if (isValidStateId && stateId>=0)
+                {
+                    states.Add(Convert.ToInt64(ddlState.SelectedValue));
+                    FillCityNotIncluded(states);
+                }
+                else
+                {
+                    UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
+                }                
             }
             catch (Exception ex)
             {
@@ -315,8 +334,16 @@ namespace ATI.Loyalty.WebApp
                     if (cities != null && cities.Count > 0)
                     {                      
                         UIUtility.BindDropDown(ddlCity, cities.Where(p => !string.IsNullOrEmpty(p.CityCodeDesc)).OrderBy(p => p.CityCodeDesc), CITY_CODE_DESC, CITY_CODE_ID);                      
-                    }                   
-                }                
+                    }    
+                    else
+                    {
+                        UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
+                    }
+                }
+                else
+                {
+                    UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
+                }
             }
             catch (Exception ex)
             {

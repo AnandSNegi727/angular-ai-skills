@@ -76,6 +76,12 @@ namespace ATI.Loyalty.WebApp
                     }
                     RefreshListView();
                 }
+                else
+                {
+                    uc_GroupSearchView.StartDate = txtStartDate.Text;
+                    uc_GroupSearchView.EndDate = txtEndDate.Text;
+                }
+
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "dvProgressHide", "dvProgressHide();", true);
             }
@@ -1228,15 +1234,14 @@ namespace ATI.Loyalty.WebApp
                         if (lstDiscounts.SelectedValue != null && lstDiscounts.SelectedValue != "0")
                         {
                             Session["DiscountId"] = Convert.ToInt64(lstDiscounts.SelectedValue);
-                            Session["DiscountStartDate"] = txtStartDate.Text;
-                            Session["DiscountEndDate"] = txtEndDate.Text;
+                            uc_GroupSearchView.StartDate = txtStartDate.Text;
+                            uc_GroupSearchView.EndDate = txtEndDate.Text;
                         }
                         Session["GroupCriteriaListItem"] = new Criteria()
                         {
                             CriteriaID = Convert.ToInt32(lstCriteriaType.Items[i].Value),
                             CriteriaType = Convert.ToString(lstCriteriaType.Items[i].Text)
                         };
-                        uc_GroupSearchView.DiscountPageLoad(true);
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchGroupSearchPopup", "LaunchGroupSearchPopup('Add Groups');", true);
                     }
                     else
@@ -1631,7 +1636,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     CriteriaCmb.Visible = false;
                     TxtGroups.Visible = true;
-                    if(Session["DiscountGroups"] != null)
+                    if (Session["DiscountGroups"] != null)
                     {
                         List<Groups.GroupModel> groups = (List<Groups.GroupModel>)Session["DiscountGroups"];
                         TxtGroups.Text = (string.Join(", ", groups.Where(x => x.Active).Select(x => x.GroupName)));

@@ -18,31 +18,80 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
     <title></title>
-    <!-- jQuery -->
-    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
-    <!-- jQuery UI 1.11.4 -->
-    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
-    <!-- Bootstrap 4 -->
-    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
+    <link href="CSS/font-awesome.min.css" rel="stylesheet" />
     <link href="Themes/google-font.css" rel="stylesheet" />
-    <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
     <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
     <link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
-    <link href="Themes/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" />
     <link href="Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
-
     <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
-
-      <style type="text/css">
+    
+    <style type="text/css">
         .select2-container {
             width: 100% !important;
-        }   
-      </style>
+        }
+        .header {
+            padding: 10px 16px !important;
+            background: #555;
+            color: #f1f1f1;
+        }
 
+        .sticky {
+            position: fixed !important;
+            top: 0;
+            width: 100%;
+        }
+
+            .sticky + .contentBody {
+                padding-top: 102px;
+            }
+
+        .multiselect-container {
+            width: 100% !important;
+        }
+
+        textarea {
+            resize: none !important;
+        }
+
+        .day {
+            background-image: none !important;
+        }
+
+        .dateStyle {
+            margin-left: -1% !important;
+        }
+
+        .bootstrap-iso .text-left {
+            text-align: left !important;
+        }
+
+        .multiselect-selected-text {
+            font-size: .875rem !important;
+        }
+
+        .cal {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            margin-left: -28px !important;
+            z-index: 100;
+        }
+
+        .text-left {
+            text-align: left !important;
+        }
+    </style>
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+    
     <script type="text/javascript">
-
         function StopParent() {
 
         }
@@ -322,7 +371,7 @@
                 }
             });
         });
-      
+
         function LaunchDiscountCriteriaPopUp(title) {
             $("#divDiscountCriteriaPopup .modal-title").html(title);
             $("#divDiscountCriteriaPopup").modal({ backdrop: 'static', keyboard: false });
@@ -341,7 +390,7 @@
         function SearchList() {
 
             var selectionEl = document.getElementById('<%= lstDiscounts.ClientID %>');
-                var tb = document.getElementById('<%= txtFilter.ClientID %>');
+            var tb = document.getElementById('<%= txtFilter.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -361,7 +410,7 @@
         function IncludedFilterSearchList() {
 
             var selectionEl = document.getElementById('<%= lstDiscountIncluded.ClientID %>');
-                var tb = document.getElementById('<%= txtIncludedFilter.ClientID %>');
+            var tb = document.getElementById('<%= txtIncludedFilter.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -381,7 +430,7 @@
         function ExcludedFilterSearchList() {
 
             var selectionEl = document.getElementById('<%= lstDiscountExcluded.ClientID %>');
-                var tb = document.getElementById('<%= txtExcludedFilter.ClientID %>');
+            var tb = document.getElementById('<%= txtExcludedFilter.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -401,7 +450,7 @@
         function IncludedRevenueCenterearchList() {
 
             var selectionEl = document.getElementById('<%= lstIncludeRevenueCenter.ClientID %>');
-                var tb = document.getElementById('<%= txtIncludedRevenueCenter.ClientID %>');
+            var tb = document.getElementById('<%= txtIncludedRevenueCenter.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -421,7 +470,7 @@
         function ExcludedTerminalSearchList() {
 
             var selectionEl = document.getElementById('<%= lstExcludeRevenueCenter.ClientID %>');
-                var tb = document.getElementById('<%= txtExcludedTerminal.ClientID %>');
+            var tb = document.getElementById('<%= txtExcludedTerminal.ClientID %>');
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -740,10 +789,10 @@
                                                 <ItemTemplate>
                                                     <tr>
                                                         <td>
-                                                            <asp:Label runat="server" ID="CriteriaID"  Visible="false" Width="0px"
+                                                            <asp:Label runat="server" ID="CriteriaID" Visible="false" Width="0px"
                                                                 Text='<%# Eval("CriteriaID") %>' />
 
-                                                            <asp:Label runat="server"  ID="Label2" 
+                                                            <asp:Label runat="server" ID="Label2"
                                                                 Text='<%# Eval("CriteriaType") %>' />
                                                         </td>
                                                         <td>
@@ -752,8 +801,8 @@
                                                             <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
                                                                 DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
                                                             </asp:DropDownList>
-                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ReadOnly="true" Enabled ="false" />
-                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>'/>
+                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ReadOnly="true" Enabled="false" />
+                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>' />
                                                         </td>
                                                         <td>
                                                             <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
@@ -769,7 +818,7 @@
                                                             <asp:Label runat="server" ID="CriteriaID" Visible="false" Width="0px"
                                                                 Text='<%# Eval("CriteriaID") %>' />
 
-                                                            <asp:Label runat="server" ID="Label4" 
+                                                            <asp:Label runat="server" ID="Label4"
                                                                 Text='<%# Eval("CriteriaType") %>' />
                                                         </td>
                                                         <td>
@@ -778,8 +827,8 @@
                                                             <asp:DropDownList runat="server" CssClass="form-control form-control-sm searchable" ID="cboCriteria"
                                                                 DataSource='<%# GetOptions( Eval("CriteriaID")) %>' DataTextField="CriteriaValue" DataValueField="CriteriaID">
                                                             </asp:DropDownList>
-                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ToolTip='<%# Eval("CriteriaValue") %>' ReadOnly="true"/>
-                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>'/>
+                                                            <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ToolTip='<%# Eval("CriteriaValue") %>' ReadOnly="true" />
+                                                            <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>' />
                                                         </td>
                                                         <td>
                                                             <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
@@ -842,52 +891,66 @@
                 </div>
             </div>
         </div>
-       <div id="divGroupSearchPopup" class="modal fade">
-             <div class="modal-dialog">
-                <div class="modal-content" style="width:fit-content;position:absolute">
+        <div id="divGroupSearchPopup" class="modal fade">
+            <div class="modal-dialog" style="max-width:2000px">
+                <div class="modal-content">
                     <div class="modal-header bg-info">
-                       <h4 class="modal-title">Select Groups</h4>
+                        <h4 class="modal-title">Select Groups</h4>
                     </div>
                     <div class="modal-body">
-                           <asp:Panel ID="pnlGroupSearch" Width="100%" runat="server">
-                               <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" />
-                           </asp:Panel>
-                       </div>
-                    <div class="modal-footer">
-                        <div class="row pt-2">
+                        <div class="row">
                             <div class="col-12">
+                                <uc1:uc_GroupSearchView runat="server" ID="uc_GroupSearchView" CheckBoxVisible="true" PageSize="5" DisableStartDate="true" DisableEndDate="true" PositiveActionVisible="false" StatusVisible="true" StatusEnabled ="false"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-right">
                                 <asp:Button ID="btnCancelGroupPopup" OnClick="btnCancelGroupPopup_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Cancel %>" ToolTip="<%$Resources:Cancel %>" />
-                                <asp:Button ID="btnSelect" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Select %>" ToolTip="<%$Resources:Select %>" />
+                                <asp:Button ID="btnSelect" Class="btn btn-secondary" OnClick="btnSelect_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:Select %>" ToolTip="<%$Resources:Select %>" />
                             </div>
                         </div>
                     </div>
-               </div>
-           </div>
-       </div>
-       <asp:HiddenField runat="server" ID="hdnDiscountTypeID" />
+                </div>
+            </div>
+        </div>
+        <asp:HiddenField runat="server" ID="hdnDiscountTypeID" />
     </form>
 </body>
 
+<script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script type="text/javascript" src="Themes/plugins/jqvmap/jquery.vmap.min.js"></script>
 <script type="text/javascript" src="Themes/plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
 <script type="text/javascript" src="Themes/plugins/moment/moment.min.js"></script>
 <script type="text/javascript" src="Themes/plugins/daterangepicker/daterangepicker.js"></script>
-
 <script type="text/javascript" src="Themes/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
 <script type="text/javascript" src="Themes/dist/js/adminlte.js"></script>
 <script type="text/javascript" src="Themes/plugins/select2/js/select2.full.min.js"></script>
-
 <script type="text/javascript" src="Scripts/webapp-master.js"></script>
-
 <script type="text/javascript">
 
-        function Cancel() {
-            parent.hideModalPopup('lgCommonModalPopup1');
-        }
+    function Cancel() {
+        parent.hideModalPopup('lgCommonModalPopup1');
+    }
+
+    $('.datePicker').datetimepicker({
+        format: 'MM/DD/yyyy',
+        //format: getLocaleDateString($('#ctl00_hdnDateFormat').val()),  //'MM/DD/yyyy',
+        useCurrent: false
+    });
+
+    $('.timePicker').datetimepicker({
+        format: 'LT',
+        useCurrent: false
+    });
+
+
+    // Getting called after page postback
+    Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+    function EndRequestHandler(sender, args) {
+        $('.searchable').select2({});
 
         $('.datePicker').datetimepicker({
             format: 'MM/DD/yyyy',
-            //format: getLocaleDateString($('#ctl00_hdnDateFormat').val()),  //'MM/DD/yyyy',
             useCurrent: false
         });
 
@@ -896,23 +959,7 @@
             useCurrent: false
         });
 
-
-        // Getting called after page postback
-        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
-        function EndRequestHandler(sender, args) {
-            $('.searchable').select2({});
-
-            $('.datePicker').datetimepicker({
-                format: 'MM/DD/yyyy',
-                useCurrent: false
-            });
-
-            $('.timePicker').datetimepicker({
-                format: 'LT',
-                useCurrent: false
-            });
-
-        }
+    }
 
 </script>
 </html>
