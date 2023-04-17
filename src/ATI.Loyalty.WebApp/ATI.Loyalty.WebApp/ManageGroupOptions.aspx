@@ -210,7 +210,7 @@
         <div class="container-fluid">
             <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
             <div id="ConfigureCateringPopUp" class="modal fade">
-                <div class="modal-dialog modal-lg">
+                <div class="modal-dialog" style="max-width:860px">
                     <div class="modal-content">
                         <div class="modal-header alert-info">
                             <h4 class="modal-title"></h4>
@@ -272,8 +272,8 @@
                                                 
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelSave" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
-                                                <asp:Button ID="btnAddUpdate"  runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
+                                                <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnAddUpdate"  runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -357,8 +357,8 @@
                                                 
                                             </div>
                                                <div class="col-md-6 col-sm-6 text-right">
-                                                <asp:Button ID="btnCancelTransportation" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
-                                                <asp:Button ID="btnSaveTransportation"  runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
+                                                <asp:Button ID="btnCancelTransportation" OnClick="btnCancelTransportation_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnSaveTransportation" OnClick="btnSaveTransportation_Click"  runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -384,7 +384,7 @@
             </div>
         </div>
     </div>
-
+     <asp:HiddenField ID="hdnRowIndex" runat="server" />
     <!-- jQuery -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <!-- jQuery UI 1.11.4 -->
