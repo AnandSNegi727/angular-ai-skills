@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageGroupOptions.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupOptions" %>
+
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
@@ -219,7 +220,7 @@
         <div class="container-fluid">
             <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
             <div id="ConfigureCateringPopUp" class="modal fade">
-                <div class="modal-dialog" style="max-width:860px">
+                <div class="modal-dialog" style="max-width: 860px">
                     <div class="modal-content">
                         <div class="modal-header alert-info">
                             <h4 class="modal-title"></h4>
@@ -236,8 +237,8 @@
                                                 <asp:Label runat="server" Text='<%$Resources:CATERINGTYPE%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlCateringType" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
-                                            <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
+                                            <div class="col-md-4 col-sm-4 text-left">
+                                                <asp:Label runat="server" Text="Date" Visible="true" />
                                                 <div class="input-group date datepicker" id="startDate">
                                                     <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
@@ -245,53 +246,61 @@
                                                     </span>
                                                 </div>
                                             </div>
+                                            <div class="col-2 col-md-2 text-left mt-1">
+                                                <asp:Label runat="server" Text="Time" Visible="true" />
+                                                <div class="input-group date timePicker" id="startTime" data-target-input="nearest">
+                                                    <asp:TextBox ID="txtStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#startTime"></asp:TextBox>
+                                                    <div class="input-group-append" data-target="#startTime" data-toggle="datetimepicker">
+                                                        <div class="input-group-text"><i class="far fa-clock"></i></div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="row p-1">
-                                             <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label ID="lblLocation" runat="server" Text='<%$Resources:LOCATION%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlLocation" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
-                                               <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:VENUE%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlVenue" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
                                         </div>
                                         <div class="row p-1">
-                                             <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label  runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
+                                            <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
                                                 <asp:TextBox ID="txtNoOfGuests" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
-                                               <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
                                                 <asp:TextBox ID="txtCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
-                                           <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label  runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
+                                            <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
                                                 <asp:TextBox ID="txtTotalCost" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
-                                               <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
-                                                <asp:TextBox ID="txtNotes"  runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine"></asp:TextBox>
+                                                <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-right">
-                                                
                                             </div>
-                                               <div class="col-md-6 col-sm-6 text-right">
+                                            <div class="col-md-6 col-sm-6 text-right">
                                                 <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
-                                                <asp:Button ID="btnAddUpdate"  runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
+                                                <asp:Button ID="btnAddUpdate" runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
                                     <asp:Panel ID="pnlCateringBenefits" runat="server" CssClass="pnlEUniversalLimits mt-2">
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
-                                                 <div id="dvGrid" class="p-1">
-                                                        <uc2:uc_CustomGridview ID="CateringTypesGrid" runat="server" OnRowDataBound="CateringTypes_RowDataBound" OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
-                                                    </div>
+                                                <div id="dvGrid" class="p-1">
+                                                    <uc2:uc_CustomGridview ID="CateringTypesGrid" runat="server" OnRowDataBound="CateringTypes_RowDataBound" OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -308,7 +317,7 @@
             </div>
         </div>
     </div>
-     <div class="bootstrap-iso">
+    <div class="bootstrap-iso">
         <div class="container-fluid">
             <%--Modal for View Detail button DComp modal-dialog-scrollable--%>
             <div id="ConfigureTransportationPopUp" class="modal fade">
@@ -333,10 +342,10 @@
                                                 <asp:Label ID="lblVendor" runat="server" Text='<%$Resources:VENDOR%>' Visible="true" />
                                                 <asp:DropDownList ID="ddlVendor" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
-                                          
+
                                         </div>
                                         <div class="row p-1">
-                                               <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
                                                 <div class="input-group date datepicker" id="transportationStartDate">
                                                     <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtTransportationStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
@@ -345,38 +354,46 @@
                                                     </span>
                                                 </div>
                                             </div>
-                                             <div class="col-md-6 col-sm-6 text-left">
-                                                <asp:Label  runat="server" Text='<%$Resources:NOOFUNITS%>' Visible="true" />
+                                            <div class="col-2 col-md-2 text-left mt-1">
+                                                <asp:Label runat="server" Text="Time" Visible="true" />
+                                                <div class="input-group date timePicker" id="transportationStartTime" data-target-input="nearest">
+                                                    <asp:TextBox ID="txtTransportationStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#transportationStartTime"></asp:TextBox>
+                                                    <div class="input-group-append" data-target="#transportationStartTime" data-toggle="datetimepicker">
+                                                        <div class="input-group-text"><i class="far fa-clock"></i></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-6 text-left">
+                                                <asp:Label runat="server" Text='<%$Resources:NOOFUNITS%>' Visible="true" />
                                                 <asp:TextBox ID="txtNoOfUnits" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
-                                               <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
                                                 <asp:TextBox ID="txtTotalCostTransportation" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
-                                               <div class="col-md-6 col-sm-6 text-left">
+                                            <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
                                                 <asp:TextBox ID="txtNotesTransportation" TextMode="MultiLine" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
-                        
+
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-right">
-                                                
                                             </div>
-                                               <div class="col-md-6 col-sm-6 text-right">
+                                            <div class="col-md-6 col-sm-6 text-right">
                                                 <asp:Button ID="btnCancelTransportation" OnClick="btnCancelTransportation_Click" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-info" />
-                                                <asp:Button ID="btnSaveTransportation" OnClick="btnSaveTransportation_Click"  runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"  ></asp:Button>
+                                                <asp:Button ID="btnSaveTransportation" OnClick="btnSaveTransportation_Click" runat="server" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                             </div>
                                         </div>
                                     </asp:Panel>
                                     <asp:Panel ID="Panel2" runat="server" CssClass="pnlEUniversalLimits mt-2">
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
-                                                 <div id="dvGridTransportation" class="p-1">
-                                                        <uc2:uc_CustomGridview ID="uc_TransportationTypesGrid" runat="server" OnRowDataBound="uc_TransportationTypesGrid_RowDataBound" OnSelectedIndexChanged="uc_TransportationTypesGrid_SelectedIndexChanged" OnDeleting="uc_TransportationTypesGrid_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
-                                                    </div>
+                                                <div id="dvGridTransportation" class="p-1">
+                                                    <uc2:uc_CustomGridview ID="uc_TransportationTypesGrid" runat="server" OnRowDataBound="uc_TransportationTypesGrid_RowDataBound" OnSelectedIndexChanged="uc_TransportationTypesGrid_SelectedIndexChanged" OnDeleting="uc_TransportationTypesGrid_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -393,11 +410,12 @@
             </div>
         </div>
     </div>
-     <asp:HiddenField ID="hdnRowIndex" runat="server" />
+    <asp:HiddenField ID="hdnRowIndex" runat="server" />
     <!-- jQuery -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <!-- jQuery UI 1.11.4 -->
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
@@ -423,9 +441,13 @@
 
         $(document).ready(function () {
             RenderPlanNamesMultiSelectDropDown();
+            RenderDatePicker();
+            RenderTransportationDatePicker();
             Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
             function EndRequestHandler(sender, args) {
                 RenderPlanNamesMultiSelectDropDown();
+                RenderDatePicker();
+                RenderTransportationDatePicker();
             }
         });
         function ShowCateringModal(title) {
@@ -442,5 +464,76 @@
             $('#ConfigureCateringPopUp').modal('hide');
             $('#ConfigureTransportationPopUp').modal('hide');
         }
+
+  function RenderDatePicker() {
+        $("#startDate").datepicker({
+            format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+            //endDate: "dateToday",
+            todayHighlight: true,
+            autoclose: true
+        }).on('clearDate', function (selected) {
+            $(this).data('stickyStartDate', 'clear');
+        }).on('show', function (e) {
+            if (e.date) {
+                $(this).data('stickyStartDate', e.date);
+            }
+            else {
+                $(this).data('stickyStartDate', null);
+            }
+        }).on('hide', function (e) {
+            var stickyDate = $(this).data('stickyStartDate');
+            if (!e.date && stickyDate && stickyDate != 'clear') {
+                $(this).datepicker('setDate', stickyDate);
+                $(this).data('stickyStartDate', null);
+            }
+        });
+
+    }
+ function RenderTransportationDatePicker() {
+        $("#transportationStartDate").datepicker({
+            format: '<%= Globalize("OFFER_DATE_FORMAT_JS") %>',
+            //endDate: "dateToday",
+            todayHighlight: true,
+            autoclose: true
+        }).on('clearDate', function (selected) {
+            $(this).data('stickyStartDate', 'clear');
+        }).on('show', function (e) {
+            if (e.date) {
+                $(this).data('stickyStartDate', e.date);
+            }
+            else {
+                $(this).data('stickyStartDate', null);
+            }
+        }).on('hide', function (e) {
+            var stickyDate = $(this).data('stickyStartDate');
+            if (!e.date && stickyDate && stickyDate != 'clear') {
+                $(this).datepicker('setDate', stickyDate);
+                $(this).data('stickyStartDate', null);
+            }
+        });
+
+    }
+$(document).on('click', '#startTime', function () {
+            $(this).timepicker().on('changeTime', startTimeChanged1);
+        });
+
+        function startTimeChanged1(ev) {
+            if (ev != undefined) {
+                var output = $('#startTime').timepicker('getFormatTime').toString();
+                document.getElementById("<%=txtStartTime.ClientID%>").value = output;
+            }
+        };
+
+$(document).on('click', '#transportationStartTime', function () {
+            $(this).timepicker().on('changeTime', startTimeChanged2);
+        });
+
+function startTimeChanged2(ev) {
+            if (ev != undefined) {
+                var output = $('#transportationStartTime').timepicker('getFormatTime').toString();
+                document.getElementById("<%=txtTransportationStartTime.ClientID%>").value = output;
+            }
+        };
+
     </script>
 </asp:Content>

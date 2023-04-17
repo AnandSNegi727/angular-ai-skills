@@ -247,6 +247,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             masterBenefits.BenefitDescription = txtDescription.Text;
                             masterBenefits.Active = chkActive.Checked;
                             masterBenefits.IsConfigurable = selectedMasterbenefit.IsConfigurable;
+                            masterBenefits.IsEditable = selectedMasterbenefit.IsEditable;
                             result = ApiHelper.RestApiAccess.UpdateMasterBenefit(masterBenefits, selectedValue);
                             MasterBenefits.Remove(MasterBenefits.FirstOrDefault(x => x.BenefitID == selectedValue));
                         }
@@ -256,6 +257,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             masterBenefits.BenefitDescription = txtDescription.Text;
                             masterBenefits.Active = chkActive.Checked;
                             masterBenefits.IsConfigurable = true;
+                            masterBenefits.IsEditable = true;
                             result = ApiHelper.RestApiAccess.CreateMasterBenefit(masterBenefits);
                             masterBenefits.BenefitID = (int)result;
                         }
