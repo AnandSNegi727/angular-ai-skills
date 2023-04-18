@@ -16471,7 +16471,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="CardString">The card string.</param>
         /// <returns></returns>
-        public static DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString)
+        public DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16721,7 +16721,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompBaseBalance(long playerID)
+        public decimal GetPlayerCompBaseBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16752,7 +16752,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompBonusBalance(long playerID)
+        public decimal GetPlayerCompBonusBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
