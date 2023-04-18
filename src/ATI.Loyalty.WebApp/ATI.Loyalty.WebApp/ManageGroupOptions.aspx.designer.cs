@@ -393,6 +393,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtStartDate;
 
         /// <summary>
+        /// txtStartTime control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtStartTime;
+
+        /// <summary>
         /// lblLocation control.
         /// </summary>
         /// <remarks>
@@ -555,6 +564,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtTransportationStartDate;
 
         /// <summary>
+        /// txtTransportationStartTime control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTransportationStartTime;
+
+        /// <summary>
         /// txtNoOfUnits control.
         /// </summary>
         /// <remarks>
@@ -625,5 +643,14 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTransportationErrorMessage;
+
+        /// <summary>
+        /// hdnRowIndex control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnRowIndex;
     }
 }
