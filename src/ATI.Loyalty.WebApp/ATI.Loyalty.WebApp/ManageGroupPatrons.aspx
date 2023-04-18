@@ -91,7 +91,7 @@
                                                                         <span><%= Localize("ADD_REMOVE_PLAYER") %></span>
                                                                     </div>
                                                                     <div class="col-4 col-md-4 ">
-                                                                        <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder='<%$Resources:LBL_PLAYER_ID %>' />
+                                                                        <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="<%$Resources:Global, PlayerID %>" />
                                                                     </div>
                                                                     <div class="col col-md">
                                                                         <asp:CheckBox runat="server" ID="chkRedeemer" Text='<%$Resources:REDEEMER %>' CssClass="mr-2" />
@@ -177,8 +177,8 @@
                                         <asp:LinkButton ID="LnkDownloadErros" runat="server" CssClass="btn btn-sm btn-danger" OnClick="LnkDownloadErros_Click" Text='<%$Resources:DOWNLOAD_ERROR_RECORDS%>'></asp:LinkButton>
                                         <asp:Button ID="btnClearList" runat="server" Text='<%$Resources:CLEAR_LIST%>' CssClass="btn btn-sm btn-danger" OnClick="btnClearList_Click" />
                                         <asp:Button ID="btnViewList" runat="server" Text='<%$Resources:VIEW_LIST%>' CssClass="btn btn-sm btn-primary" OnClick="btnViewList_Click" />
-                                        <asp:Button ID="btnCancel" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                        <asp:Button ID="btnSave" runat="server" Text='<%$Resources:SAVE%>' ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                        <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                        <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global, Save %>" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                     </div>
 
                                 </div>
@@ -214,8 +214,8 @@
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
-                                    <asp:Button ID="btnDialogCancel" runat="server" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModalPatron();" />
-                                    <asp:Button ID="btnDialogOK" runat="server" Text='<%$Resources:OK%>' CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModalPatron();" />
+                                    <asp:Button ID="btnDialogOK" runat="server" Text="<%$Resources:Global, OK %>" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
                                 </div>
                             </div>
                         </div>

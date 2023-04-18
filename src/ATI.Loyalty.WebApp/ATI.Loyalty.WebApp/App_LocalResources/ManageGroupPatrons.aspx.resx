@@ -268,6 +268,6 @@
     <value>All players have been set as {0} in group.</value>
   </data>
   <data name="MSG_WARNING" xml:space="preserve">
-    <value>Are you sure to remove all players from group?</value>
+    <value>Are you sure want to remove all players from group?</value>
   </data>
 </root>

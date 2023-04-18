@@ -350,7 +350,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ShowMessage(false, Localize("MSG_ERROR"));
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("UploadPlayerList", "ManageGroupPatrons", ex.Message);
             }
             finally
@@ -397,7 +397,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, Localize("MSG_ERROR"));
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -416,7 +416,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, Localize("MSG_ERROR"));
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -478,7 +478,7 @@ namespace ATI.Loyalty.WebApp
                     break;
 
                 default:
-                    ShowMessage(false, Localize("MSG_ERROR"));
+                    ShowMessage(false, Globalize("GenericError"));
                     break;
             }
 
@@ -637,7 +637,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            ShowMessage(false, Localize("MSG_ERROR"));
+                            ShowMessage(false, Globalize("GenericError"));
                             return;
 
                         }
@@ -647,7 +647,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, Localize("MSG_ERROR"));
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -675,7 +675,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, Localize("MSG_ERROR"));
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -699,7 +699,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception)
             {
-                ShowMessage(false, Localize("MSG_ERROR"));
+                ShowMessage(false, Globalize("GenericError"));
             }
 
             return apiRequestBody;
