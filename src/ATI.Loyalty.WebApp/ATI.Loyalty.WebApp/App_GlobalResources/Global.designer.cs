@@ -826,6 +826,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Player ID.
+        /// </summary>
+        internal static string PlayerID {
+            get {
+                return ResourceManager.GetString("PlayerID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Player Identity.
         /// </summary>
         internal static string PlayerIdentity {
