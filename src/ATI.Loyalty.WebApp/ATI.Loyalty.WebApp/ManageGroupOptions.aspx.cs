@@ -1389,6 +1389,16 @@ namespace ATI.Loyalty.WebApp
             return ParseSucess;
         }
 
+        protected void CateringTypesGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            BindCateringGrid(ToDataTable(GroupCateringBenefits));
+        }
+
+        protected void uc_TransportationTypesGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
+        }
+
         /// <summary>
         /// Handles the Cancel event of the ucMessage control.
         /// </summary>

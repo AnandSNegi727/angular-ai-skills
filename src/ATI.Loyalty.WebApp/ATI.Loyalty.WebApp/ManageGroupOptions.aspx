@@ -299,7 +299,7 @@
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
                                                 <div id="dvGrid" class="p-1">
-                                                    <uc2:uc_CustomGridview ID="CateringTypesGrid" runat="server" OnRowDataBound="CateringTypes_RowDataBound"  OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                    <uc2:uc_CustomGridview ID="CateringTypesGrid" PageSize="11" OnPageIndexChanging="CateringTypesGrid_PageIndexChanging" runat="server" OnRowDataBound="CateringTypes_RowDataBound"  OnSelectedIndexChanged="CateringTypes_SelectedIndexChanged" OnDeleting="CateringTypes_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
                                                 </div>
                                             </div>
                                         </div>
@@ -392,7 +392,7 @@
                                         <div class="row">
                                             <div class="col-md-12 col-sm-col-12 text-left">
                                                 <div id="dvGridTransportation" class="p-1">
-                                                    <uc2:uc_CustomGridview ID="uc_TransportationTypesGrid" runat="server" OnRowDataBound="uc_TransportationTypesGrid_RowDataBound" OnSelectedIndexChanged="uc_TransportationTypesGrid_SelectedIndexChanged" OnDeleting="uc_TransportationTypesGrid_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
+                                                    <uc2:uc_CustomGridview ID="uc_TransportationTypesGrid" PageSize ="11" OnPageIndexChanging="uc_TransportationTypesGrid_PageIndexChanging" runat="server" OnRowDataBound="uc_TransportationTypesGrid_RowDataBound" OnSelectedIndexChanged="uc_TransportationTypesGrid_SelectedIndexChanged" OnDeleting="uc_TransportationTypesGrid_Deleting" ActionText="Delete" ActionCss="btn btn-danger" />
                                                 </div>
                                             </div>
                                         </div>
