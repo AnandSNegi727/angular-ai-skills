@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_MasterOptions.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_MasterOptions" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_MasterOptions.ascx.cs"  Inherits="ATI.Loyalty.WebApp.UserControls.uc_MasterOptions" %>
 <link href="../CSS/bootstrap-datepicker.css" rel="stylesheet" />
 <link href="../CSS/bootstrap-multiselect.css" rel="stylesheet" />
 <link href="../CSS/font-awesome.min.css" rel="stylesheet" />
