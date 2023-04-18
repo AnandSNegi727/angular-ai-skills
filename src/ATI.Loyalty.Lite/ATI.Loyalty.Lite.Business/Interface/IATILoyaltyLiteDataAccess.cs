@@ -473,5 +473,8 @@ namespace ATI.Loyalty.Lite.Business.Interface
         decimal GetPlayerCashBackPointBonusBalance(long playerID);
         decimal GetPlayerCashBackPointBaseBalance(long playerID);
         decimal GetPlayerCompPromoBalance(long playerID);
+        decimal GetPlayerCompBonusBalance(long playerID);
+        decimal GetPlayerCompBaseBalance(long playerID);
+        DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString);
     }
 }

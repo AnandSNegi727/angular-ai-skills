@@ -8090,7 +8090,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet Result = new DataSet();
             try
             {
-                Result = ATILoyaltyLiteDataAccess.CheckDuplicateEncoreID(EncoreID, PlayerID, CardString);
+                Result = _dataAccessLayer.CheckDuplicateEncoreID(EncoreID, PlayerID, CardString);
             }
             catch (Exception ex)
             {
@@ -8254,7 +8254,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCompBaseBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCompBaseBalance(playerID);
             }
             catch (Exception ex)
             {
@@ -8275,7 +8275,7 @@ namespace ATI.Loyalty.Lite.Service
             decimal Result = 0;
             try
             {
-                Result = ATILoyaltyLiteDataAccess.GetPlayerCompBonusBalance(playerID);
+                Result = _dataAccessLayer.GetPlayerCompBonusBalance(playerID);
             }
             catch (Exception ex)
             {
