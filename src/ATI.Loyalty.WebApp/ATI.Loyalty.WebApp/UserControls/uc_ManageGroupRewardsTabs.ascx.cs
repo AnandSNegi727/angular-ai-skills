@@ -166,8 +166,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             btnContactPerson.CssClass = "nav-link";
             btnOptions.CssClass = "nav-link";
             btnPatrons.CssClass = "nav-link";
-            string grpId = "1";
-            //todo: Person working on group page will be seting this value probably retrieve from hidden field
+            string grpId = String.Empty;
+            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
+            {
+                grpId = Request.QueryString["groupId"];
+            }
             switch (selectedLinkButtonId)
             {
                 case BtnGroup:
@@ -177,8 +180,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnContactPerson:
                     btnContactPerson.AddCssClass("active");
-
-                    //todo: Person working on group page will be seting this value probably from bhidden field
                     Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&grpId={grpId}", false);
                     break;
 
@@ -202,8 +203,11 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnDialogOK_Click(object sender, EventArgs e)
         {
-            string grpId = "1";
-            //todo: Person working on group page will be seting this value probably retrieve from hidden field
+            string grpId = String.Empty;
+            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
+            {
+                grpId = Request.QueryString["groupId"];
+            }
             switch (Group_Action)
             {
                 case BtnGroup:
@@ -237,8 +241,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
-            int grpId = 1;//todo set GroupId
-            if(btnContactPerson.CssClass == "nav-link active")
+            int grpId = 0;
+            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
+            {
+                grpId = Convert.ToInt32(Request.QueryString["groupId"]);
+            }
+            if (btnContactPerson.CssClass == "nav-link active")
             {
                 var manageContacts = this.Page as ManageContactPersons;
                 if (manageContacts != null)

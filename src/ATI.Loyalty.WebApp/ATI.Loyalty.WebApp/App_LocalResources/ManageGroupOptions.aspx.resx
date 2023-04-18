@@ -136,7 +136,7 @@
     <value>Catering Type</value>
   </data>
   <data name="COMPAMOUNT" xml:space="preserve">
-    <value>Comp Amount</value>
+    <value>Internal Cost</value>
   </data>
   <data name="CONFIGURE" xml:space="preserve">
     <value>Configure</value>
