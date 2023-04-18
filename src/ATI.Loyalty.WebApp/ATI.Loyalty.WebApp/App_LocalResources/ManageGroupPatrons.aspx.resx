@@ -168,7 +168,7 @@
   <data name="ADD_PLAYERS" xml:space="preserve">
     <value>Add Players</value>
   </data>
-  <data name="ALL_REMOVE_PLAYER" xml:space="preserve">
+  <data name="ADD_REMOVE_PLAYER" xml:space="preserve">
     <value>Add/Remove player</value>
   </data>
   <data name="CHOOSE_FILE" xml:space="preserve">
@@ -193,7 +193,7 @@
     <value>Remove Player</value>
   </data>
   <data name="SET_ALL_PLAYER_AS" xml:space="preserve">
-    <value>Set All Player as</value>
+    <value>Set All Player As</value>
   </data>
   <data name="TOTAL_EARNERS" xml:space="preserve">
     <value>Total Earners</value>
@@ -203,5 +203,71 @@
   </data>
   <data name="TOTAL_REDEEMERS" xml:space="preserve">
     <value>Total Redeemers</value>
+  </data>
+  <data name="EARNER" xml:space="preserve">
+    <value>Earner</value>
+  </data>
+  <data name="LBL_MANAGE_GROUP" xml:space="preserve">
+    <value>Manage Groups</value>
+  </data>
+  <data name="LBL_PLAYER_ID" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="MSG_ERROR" xml:space="preserve">
+    <value>An error occured while processing the request.</value>
+  </data>
+  <data name="MSG_ERROR_ADD_PLAYER" xml:space="preserve">
+    <value>An error occured while adding player in Group.</value>
+  </data>
+  <data name="MSG_ERROR_ALREADY_EARNER" xml:space="preserve">
+    <value>All players are already earner in group.</value>
+  </data>
+  <data name="MSG_ERROR_ALREADY_EARNER_REDEEMER" xml:space="preserve">
+    <value>All players are already earner &amp; redeemer in group.</value>
+  </data>
+  <data name="MSG_ERROR_ALREADY_REDEEMER" xml:space="preserve">
+    <value>All players are already redeemer in group.</value>
+  </data>
+  <data name="MSG_ERROR_CLEAR_ALL" xml:space="preserve">
+    <value>An error occured while removing players from Group.</value>
+  </data>
+  <data name="MSG_ERROR_DONLOAD" xml:space="preserve">
+    <value>An error occured while downloading.</value>
+  </data>
+  <data name="MSG_ERROR_REMOVE_PLAYER" xml:space="preserve">
+    <value>An error occured while removing player from Group.</value>
+  </data>
+  <data name="MSG_ERROR_SET_ALL_AS" xml:space="preserve">
+    <value>An error occured while setting all as {0} in group.</value>
+  </data>
+  <data name="MSG_FILE_REQUIRED" xml:space="preserve">
+    <value>Please select a file to upload</value>
+  </data>
+  <data name="MSG_INVALID_FILE_CONTENT" xml:space="preserve">
+    <value>The selected file has invalid content</value>
+  </data>
+  <data name="MSG_INVALID_FILE_FORMAT" xml:space="preserve">
+    <value>Invalid file format.</value>
+  </data>
+  <data name="MSG_INVALID_PLAYER_ID" xml:space="preserve">
+    <value>Please enter a valid PlayerId.</value>
+  </data>
+  <data name="MSG_PLAYERS_UPLOAD" xml:space="preserve">
+    <value>Players uploaded successfully.</value>
+  </data>
+  <data name="MSG_SUCCESS_ADD_PLAYER" xml:space="preserve">
+    <value>Player added successfully in Group.</value>
+  </data>
+  <data name="MSG_SUCCESS_CLEAR_ALL" xml:space="preserve">
+    <value>Player List removed Successfully from Group.</value>
+  </data>
+  <data name="MSG_SUCCESS_REMOVE_PLAYER" xml:space="preserve">
+    <value>Player removed successfully from Group.</value>
+  </data>
+  <data name="MSG_SUCCESS_SET_ALL_AS" xml:space="preserve">
+    <value>All players have been set as {0} in group.</value>
+  </data>
+  <data name="MSG_WARNING" xml:space="preserve">
+    <value>Are you sure to remove all players from group?</value>
   </data>
 </root>
