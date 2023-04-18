@@ -325,9 +325,6 @@ namespace ATI.Loyalty.WebApp
 
         private void UploadPlayerList()
         {
-            // TODO : file need to be delete after upload
-            //bool deleteFile = false;
-            string path = string.Empty;
             try
             {
                 LoggingManager.WriteInfo("Upload Player Started");
@@ -339,10 +336,12 @@ namespace ATI.Loyalty.WebApp
 
                 string fileExtension = Path.GetExtension(uploadPatronFile.FileName).ToLower();
                 string filePath = "~/Uploads/Groups" + uploadPatronFile.FileName + Guid.NewGuid().ToString() + fileExtension;
-                path = Server.MapPath(filePath);
+                string path = Server.MapPath(filePath);
                 uploadPatronFile.SaveAs(path);
                 var players = ReadExcel(path);
-                //deleteFile = true;
+
+                if (File.Exists(path)) File.Delete(path);
+
                 if (players.IsNullOrEmpty()) return;
                 ProcessBulkoperation(players);
 
@@ -352,11 +351,6 @@ namespace ATI.Loyalty.WebApp
             {
                 ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("UploadPlayerList", "ManageGroupPatrons", ex.Message);
-            }
-            finally
-            {
-                //if (deleteFile && File.Exists(path))
-                //   // File.Delete(path);
             }
         }
 
