@@ -259,7 +259,7 @@
     <value>Player added successfully in Group.</value>
   </data>
   <data name="MSG_SUCCESS_CLEAR_ALL" xml:space="preserve">
-    <value>Player List removed Successfully from Group.</value>
+    <value>Player List removed successfully from Group.</value>
   </data>
   <data name="MSG_SUCCESS_REMOVE_PLAYER" xml:space="preserve">
     <value>Player removed successfully from Group.</value>
