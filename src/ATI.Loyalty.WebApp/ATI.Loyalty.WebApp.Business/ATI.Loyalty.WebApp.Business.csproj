@@ -644,7 +644,6 @@
     <Compile Include="Manager\ErrorLoggerManager.cs" />
     <Compile Include="Manager\ExpirationRulesAssosciateTransTypeManager.cs" />
     <Compile Include="Manager\ExpirationRulesBucketManager.cs" />
-    <Compile Include="Manager\ExpirationRuleTestManager.cs" />
     <Compile Include="Manager\MergeAccountInquiryManager.cs" />
     <Compile Include="Manager\MergeAccountManager.cs" />
     <Compile Include="Manager\SystemMessageManager.cs" />
