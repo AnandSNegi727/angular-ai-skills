@@ -133,7 +133,7 @@
     <value>Description</value>
   </data>
   <data name="DESC_NO_SPECIAL_CHARACTERS" xml:space="preserve">
-    <value>Description can not contain special characters</value>
+    <value>Description can not contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
   </data>
   <data name="ERROR" xml:space="preserve">
     <value>Error, see log for more details.</value>
@@ -157,7 +157,7 @@
     <value>Name can not empty.</value>
   </data>
   <data name="NO_SPECIAL_CHARACTERS" xml:space="preserve">
-    <value>Name can not contain special characters</value>
+    <value>Name can not contain special characters ( /\(){}[]^&lt;&gt;*&amp;'" )</value>
   </data>
   <data name="SAVE" xml:space="preserve">
     <value>SAVE</value>

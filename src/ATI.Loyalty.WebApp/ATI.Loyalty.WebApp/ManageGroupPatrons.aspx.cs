@@ -41,8 +41,8 @@ namespace ATI.Loyalty.WebApp
         private const string XLSX_FORMAT = ".XLSX";
         private const string XLS_FORMAT = ".XLS";
         private const string CSV_FORMAT = ".CSV";
-        private const string YES = "Yes";
-        private const string ErrorFileName = "PlayerStatusReport.xls";
+        private const string YES = "Y";
+        private const string ErrorFileName = "PlayerUploadErrorReport.xls";
         private const string REWARDGROUPPATRONS = "RewardGroupPatrons";
         private const string GROUPPATRONS = "GroupPatrons";
 
@@ -104,6 +104,7 @@ namespace ATI.Loyalty.WebApp
                 BindGroupDetails();
             }
             RenderControls();
+            lblErrorMsg.Text = String.Empty;
         }
 
         protected void LbDownloadSampleXls_Click(object sender, EventArgs e)
@@ -153,7 +154,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, "An error occured while downloading.");
+                ShowMessage(false, Localize("MSG_ERROR_DONLOAD"));
             }
         }
 
@@ -161,6 +162,8 @@ namespace ATI.Loyalty.WebApp
         {
             RenderControls();
             ResetControl();
+            ddlPlayerAction.SelectedIndex = 0;
+            updEarnerRedeemer.Update();
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
@@ -186,8 +189,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnClearList_Click(object sender, EventArgs e)
         {
-            AddRemovePlyer(true, true);
-            ResetControl();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManageGroupPatrons", "ShowWarningModalPatron();", true);
         }
 
         protected void btnViewList_Click(object sender, EventArgs e)
@@ -197,31 +199,76 @@ namespace ATI.Loyalty.WebApp
 
         protected void ddlPlayerAction_SelectedIndexChanged(object sender, EventArgs e)
         {
+            lblErrorMsg.Text = string.Empty;
+            updMessage.Update();
+            ResetControl();
+
+            int.TryParse(txtTotalPatrons.Text, out int totalPatrons);
+            int.TryParse(txtTotalEarners.Text, out int totalEarners);
+            int.TryParse(txtTotalRedeemers.Text, out int totalRedeemers);
+
             switch (ddlPlayerAction.SelectedIndex)
             {
                 case (int)PlayerActionEnum.Earner:
-                    SetAllPlayer(true, null);
+                    if (totalPatrons == totalEarners)
+                    {
+                        ShowMessage(false, Localize("MSG_ERROR_ALREADY_EARNER"));
+                        return;
+                    }
+                    else
+                    {
+                        SetAllPlayer(true, null);
+                    }
                     break;
 
                 case (int)PlayerActionEnum.Redeemer:
-                    SetAllPlayer(null, true);
+                    if (totalPatrons == totalRedeemers)
+                    {
+                        ShowMessage(false, Localize("MSG_ERROR_ALREADY_REDEEMER"));
+                        return;
+                    }
+                    else
+                    {
+                        SetAllPlayer(null, true);
+                    }
                     break;
 
                 case (int)PlayerActionEnum.RedeemerAndEarner:
-                    SetAllPlayer(true, true);
+                    if ((totalPatrons == totalRedeemers)
+                        && (totalPatrons == totalEarners))
+                    {
+                        ShowMessage(false, Localize("MSG_ERROR_ALREADY_EARNER_REDEEMER"));
+                        return;
+                    }
+                    else
+                    {
+                        SetAllPlayer(true, true);
+                    }
                     break;
 
                 default:
                     break;
             }
-            ResetControl();
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             ResetControl();
             rblActionType.SelectedIndex = 0;
+            ddlPlayerAction.SelectedIndex = 0;
+            lblErrorMsg.Text = string.Empty;
         }
+
+        protected void btnDialogOK_Click(object sender, EventArgs e)
+        {
+            AddRemovePlyer(true, true);
+            BindPatronDetails();
+            ResetControl();
+            ddlPlayerAction.SelectedIndex = 0;
+            rblActionType.SelectedIndex = 0;
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ManageGroupPatrons", "HideWarningModalPatron();", true);
+        }
+
 
         private void BindGroupDetails()
         {
@@ -241,9 +288,10 @@ namespace ATI.Loyalty.WebApp
                         txtGroupType.Text = groupType.GroupTypeName;
                     }
                 }
-                _bulkOperationDetails = _groupManager.GetBulkOperationDetails(GroupMasterId).ToList();
+                _bulkOperationDetails = _groupManager.GetBulkOperationDetails(GroupMasterId, SessionUserId).ToList();
 
-                if (_bulkOperationDetails.Any())
+                if (!_bulkOperationDetails.IsNullOrEmpty()
+                      && GetPlayerStatuses()?.Count() > 0)
                 {
                     IsDownloadErrosVisible = true;
                 }
@@ -265,6 +313,9 @@ namespace ATI.Loyalty.WebApp
                     txtTotalEarners.Text = result?.Where(x => x.IsEarner.GetValueOrDefault()).Count().ToString();
                     txtTotalRedeemers.Text = result?.Where(x => x.IsRedeemer.GetValueOrDefault()).Count().ToString();
                 }
+
+                updTotalPatron.Update();
+                updEarnerRedeemer.Update();
             }
             catch (Exception ex)
             {
@@ -274,24 +325,23 @@ namespace ATI.Loyalty.WebApp
 
         private void UploadPlayerList()
         {
-            // TODO : file need to be delete after upload
-            //bool deleteFile = false;
-            string path = string.Empty;
             try
             {
                 LoggingManager.WriteInfo("Upload Player Started");
                 if (string.IsNullOrEmpty(uploadPatronFile.FileName))
                 {
-                    ShowMessage(false, "Please select a file to upload");
+                    ShowMessage(false, Localize("MSG_FILE_REQUIRED"));
                     return;
                 }
 
                 string fileExtension = Path.GetExtension(uploadPatronFile.FileName).ToLower();
                 string filePath = "~/Uploads/Groups" + uploadPatronFile.FileName + Guid.NewGuid().ToString() + fileExtension;
-                path = Server.MapPath(filePath);
+                string path = Server.MapPath(filePath);
                 uploadPatronFile.SaveAs(path);
                 var players = ReadExcel(path);
-                //deleteFile = true;
+
+                if (File.Exists(path)) File.Delete(path);
+
                 if (players.IsNullOrEmpty()) return;
                 ProcessBulkoperation(players);
 
@@ -299,13 +349,8 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ShowMessage(false, "Something went wrong. Please try again later");
+                ShowMessage(false, Globalize("GenericError"));
                 ErrorLoggerDAL.ErrorLog("UploadPlayerList", "ManageGroupPatrons", ex.Message);
-            }
-            finally
-            {
-                //if (deleteFile && File.Exists(path))
-                //   // File.Delete(path);
             }
         }
 
@@ -346,7 +391,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, "An error occured while processing the request.");
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -365,7 +410,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, "An error occured while processing the request.");
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -382,52 +427,52 @@ namespace ATI.Loyalty.WebApp
                 case ADD:
                     if (result)
                     {
-                        ShowMessage(true, "Player added successfully in Group.");
+                        ShowMessage(true, Localize("MSG_SUCCESS_ADD_PLAYER"));
                         ResetControl();
                         chkEarner.Checked = chkRedeemer.Checked = false;
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while adding player in Group.");
+                        ShowMessage(false, Localize("MSG_ERROR_ADD_PLAYER"));
                     }
                     break;
 
                 case REMOVE:
                     if (result)
                     {
-                        ShowMessage(true, "Player removed successfully from Group.");
+                        ShowMessage(true, Localize("MSG_SUCCESS_REMOVE_PLAYER"));
                         ResetControl();
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while removing player from Group.");
+                        ShowMessage(false, Localize("MSG_ERROR_REMOVE_PLAYER"));
                     }
                     break;
 
                 case CLEAR:
                     if (result)
                     {
-                        ShowMessage(true, "Player List removed Successfully from Group.");
+                        ShowMessage(true, Localize("MSG_SUCCESS_CLEAR_ALL"));
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while removing players from Group.");
+                        ShowMessage(false, Localize("MSG_ERROR_CLEAR_ALL"));
                     }
                     break;
 
                 case SETALL:
                     if (result)
                     {
-                        ShowMessage(true, $"Successfully setted all player as {ddlPlayerAction.SelectedItem.Text} in group.");
+                        ShowMessage(true, string.Format(Localize("MSG_SUCCESS_SET_ALL_AS"), ddlPlayerAction.SelectedItem.Text));
                     }
                     else
                     {
-                        ShowMessage(false, "An error occured while seting all as  earner/redeemer in group.");
+                        ShowMessage(false, string.Format(Localize("MSG_ERROR_SET_ALL_AS"), ddlPlayerAction.SelectedItem.Text));
                     }
                     break;
 
                 default:
-                    ShowMessage(false, "An error occured.");
+                    ShowMessage(false, Globalize("GenericError"));
                     break;
             }
 
@@ -440,13 +485,15 @@ namespace ATI.Loyalty.WebApp
             lblErrorMsg.Text = string.Empty;
             lblErrorMsg.Text = msg;
             lblErrorMsg.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+
+            updMessage.Update();
         }
 
         private void RenderControls()
         {
             divUploadList.Visible = false;
             divAddAndRemovePlayer.Visible = false;
-            divEarnerRedemerDetails.Visible = false;
+            updEarnerRedeemer.Visible = false;
 
             ddlPlayerAction.Enabled = false;
             chkRedeemer.Visible = false;
@@ -473,7 +520,7 @@ namespace ATI.Loyalty.WebApp
             int.TryParse(txtTotalPatrons.Text, out int totalPatron);
             if (IsRewardGroup)
             {
-                divEarnerRedemerDetails.Visible = true;
+                updEarnerRedeemer.Visible = true;
                 chkEarner.Visible = chkRedeemer.Visible = (rblActionType.SelectedIndex == 1);
                 ddlPlayerAction.Enabled = (totalPatron) > 0;
             }
@@ -499,7 +546,7 @@ namespace ATI.Loyalty.WebApp
 
             if (string.IsNullOrEmpty(txtPlayer.Text.Trim()))
             {
-                ShowMessage(false, "Please enter a valid PlayerId.");
+                ShowMessage(false, Localize("MSG_INVALID_PLAYER_ID"));
                 return false;
             }
 
@@ -523,7 +570,7 @@ namespace ATI.Loyalty.WebApp
                 excelUtility = new ExcelUtil(path);
                 if (fileExtension.ToUpper() != XLSX_FORMAT && fileExtension.ToUpper() != XLS_FORMAT && fileExtension.ToUpper() != CSV_FORMAT)
                 {
-                    ShowMessage(false, "invalid file format");
+                    ShowMessage(false, Localize("MSG_INVALID_FILE_FORMAT"));
                     success = false;
                 }
                 else if (fileExtension.ToUpper() == CSV_FORMAT)
@@ -545,7 +592,7 @@ namespace ATI.Loyalty.WebApp
                 if (success
                     && (players.Count == 0 || !players.Any(x => !string.IsNullOrEmpty(x.UniversalPlayerID))))
                 {
-                    ShowMessage(false, "The selected file has invalid content");
+                    ShowMessage(false, Localize("MSG_INVALID_FILE_CONTENT"));
                 }
             }
             catch (Exception ex)
@@ -579,12 +626,12 @@ namespace ATI.Loyalty.WebApp
 
                         if (isSaved)
                         {
-                            ShowMessage(true, "Players uploaded successfully.");
+                            ShowMessage(true, Localize("MSG_PLAYERS_UPLOAD"));
                             return;
                         }
                         else
                         {
-                            ShowMessage(false, "An error occured while processing the request.");
+                            ShowMessage(false, Globalize("GenericError"));
                             return;
 
                         }
@@ -594,7 +641,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, "An error occured while processing the request.");
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -605,10 +652,8 @@ namespace ATI.Loyalty.WebApp
                 var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 var _logger = LoggingManagerSerilog.Log;
                 var apiClientConfig = new ApiClientConfiguration(_logger, connectionString);
-                var apiUrl = $"{apiClientConfig.GetBackendApiAddress()}api/v1/group/{GroupMasterId}/player";
-
-                int batchSize = StaticGlobalInfo.objConfigInfo.BatchSizeGroupPatronUpload;
-                var results = WebAppPageHelper.GetBatch<GroupPlayer>(players.ToList(), batchSize);
+                var apiUrl = $"{RemoveForwardSlash(apiClientConfig.GetBackendApiAddress())}/api/v1/group/{GroupMasterId}/player";
+                var results = WebAppPageHelper.GetBatch<GroupPlayer>(players.ToList(), StaticGlobalInfo.objConfigInfo.BatchSizeGroupPatronUpload);
                 foreach (var request in results)
                 {
                     bulkRequest.Requests.Add(new BulkOperationRequest()
@@ -624,7 +669,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-                ShowMessage(false, "An error occured while processing the request.");
+                ShowMessage(false, Globalize("GenericError"));
             }
         }
 
@@ -648,7 +693,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception)
             {
-                ShowMessage(false, "An error occured while processing the request.");
+                ShowMessage(false, Globalize("GenericError"));
             }
 
             return apiRequestBody;
@@ -736,7 +781,17 @@ namespace ATI.Loyalty.WebApp
         private void ResetControl()
         {
             txtPlayer.Text = String.Empty;
+            updTotalPatron.Update();
         }
 
+        private string RemoveForwardSlash(string url)
+        {
+            if (!string.IsNullOrEmpty(url) && url.EndsWith("/"))
+            {
+                url = url.Substring(0, url.LastIndexOf('/'));
+            }
+
+            return url;
+        }
     }
 }

@@ -105,6 +105,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton lbDownloadSampleXls;
 
         /// <summary>
+        /// updTotalPatron control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updTotalPatron;
+
+        /// <summary>
         /// divAddAndRemovePlayer control.
         /// </summary>
         /// <remarks>
@@ -150,13 +159,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtTotalPatrons;
 
         /// <summary>
-        /// divEarnerRedemerDetails control.
+        /// updEarnerRedeemer control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divEarnerRedemerDetails;
+        protected global::System.Web.UI.UpdatePanel updEarnerRedeemer;
 
         /// <summary>
         /// divSetAllPlayer control.
@@ -193,6 +202,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTotalRedeemers;
+
+        /// <summary>
+        /// updMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updMessage;
 
         /// <summary>
         /// lblErrorMsg control.
@@ -247,5 +265,32 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
+
+        /// <summary>
+        /// upWarningModal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel upWarningModal;
+
+        /// <summary>
+        /// btnDialogCancel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDialogCancel;
+
+        /// <summary>
+        /// btnDialogOK control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDialogOK;
     }
 }

@@ -82,7 +82,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-30-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-66-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-70-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -5581,13 +5581,6 @@
     <Compile Include="EditGroupPermissions.aspx.designer.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ExpirationRuleTestValidate.aspx.cs">
-      <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRuleTestValidate.aspx.designer.cs">
-      <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -5688,13 +5681,6 @@
     </Compile>
     <Compile Include="TierExpirationRuleRules.aspx.designer.cs">
       <DependentUpon>TierExpirationRuleRules.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="TierExpirationTestAndSave.aspx.cs">
-      <DependentUpon>TierExpirationTestAndSave.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="TierExpirationTestAndSave.aspx.designer.cs">
-      <DependentUpon>TierExpirationTestAndSave.aspx</DependentUpon>
     </Compile>
     <Compile Include="ConfigScreen.aspx.cs">
       <DependentUpon>ConfigScreen.aspx</DependentUpon>
@@ -6013,7 +5999,6 @@
     <Content Include="DashBoardTrips.aspx" />
     <Content Include="DisplaySoftwareVersions.aspx" />
     <Content Include="EditGroupPermissions.aspx" />
-    <Content Include="ExpirationRuleTestValidate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Home.aspx" />
     <Content Include="ig_res\Default\ig_calendar.css" />
@@ -7646,7 +7631,6 @@
     <Content Include="SelectPrinter_Popup.aspx" />
     <Content Include="TierExpirationRule.aspx" />
     <Content Include="TierExpirationRuleRules.aspx" />
-    <Content Include="TierExpirationTestAndSave.aspx" />
     <Content Include="ViewBucketBalances_Popup.aspx" />
     <Content Include="ViewTierInformation_Popup.aspx" />
   </ItemGroup>

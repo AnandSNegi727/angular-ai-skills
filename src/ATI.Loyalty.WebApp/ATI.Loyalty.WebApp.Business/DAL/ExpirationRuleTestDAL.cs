@@ -94,58 +94,7 @@ namespace ATI.Loyalty.WebApp.Business
                 ErrorLoggerDAL.ErrorLog("InsertExpirationRules", "ExpirationRuleTestDAL", ex.Message);
             }
         }
-        /// <summary>
-        /// Function to Retrieve the Expration Date From the DataBase
-        /// </summary>
-        /// <param name="iTimePeriod">The i time period.</param>
-        /// <param name="ScheduleTimePeriodValue">The schedule time period value.</param>
-        /// <param name="ScheduleStartTime">The schedule start time.</param>
-        /// <param name="BeginFlag">if set to <c>true</c> [begin flag].</param>
-        /// <param name="MiddleFlag">if set to <c>true</c> [middle flag].</param>
-        /// <param name="EndFlag">if set to <c>true</c> [end flag].</param>
-        /// <param name="SkipSunday">if set to <c>true</c> [skip sunday].</param>
-        /// <param name="SkipMonday">if set to <c>true</c> [skip monday].</param>
-        /// <param name="SkipTuesday">if set to <c>true</c> [skip tuesday].</param>
-        /// <param name="SkipWednesday">if set to <c>true</c> [skip wednesday].</param>
-        /// <param name="SkipThursday">if set to <c>true</c> [skip thursday].</param>
-        /// <param name="SkipFriday">if set to <c>true</c> [skip friday].</param>
-        /// <param name="SkipSaturday">if set to <c>true</c> [skip saturday].</param>
-        /// <returns></returns>
-        public DataSet GetExpirationDate(Int64 iTimePeriod, Int64 ScheduleTimePeriodValue, Int64 ScheduleStartTime, bool BeginFlag, bool MiddleFlag, bool EndFlag, bool SkipSunday, 
-            bool SkipMonday, bool SkipTuesday, bool SkipWednesday, bool SkipThursday, bool SkipFriday, bool SkipSaturday)
-        {
-            DataSet dsExpiration = new DataSet();
 
-            try
-            {
-
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRule_CalNext");
-                db.AddInParameter(dbCommand, "@TimePeriod", DbType.Int64, iTimePeriod);
-                db.AddInParameter(dbCommand, "@ScheduleTimePeriodValue", DbType.Int64, ScheduleTimePeriodValue);
-                db.AddInParameter(dbCommand, "@ScheduleStartTime", DbType.Int64, ScheduleStartTime);
-                db.AddInParameter(dbCommand, "@BeginFlag", DbType.Boolean, BeginFlag);
-                db.AddInParameter(dbCommand, "@MiddleFlag", DbType.Boolean, MiddleFlag);
-                db.AddInParameter(dbCommand, "@EndFlag", DbType.Boolean, MiddleFlag);
-                db.AddInParameter(dbCommand, "@SkipSunday", DbType.Boolean, SkipSunday);
-                db.AddInParameter(dbCommand, "@SkipMonday", DbType.Boolean, SkipMonday);
-                db.AddInParameter(dbCommand, "@SkipTuesday", DbType.Boolean, SkipTuesday);
-                db.AddInParameter(dbCommand, "@SkipWednesday", DbType.Boolean, SkipWednesday);
-                db.AddInParameter(dbCommand, "@SkipThursday", DbType.Boolean, SkipThursday);
-                db.AddInParameter(dbCommand, "@SkipFriday", DbType.Boolean, SkipFriday);
-                db.AddInParameter(dbCommand, "@SkipSaturday", DbType.Boolean, SkipSaturday);
-
-                dsExpiration = db.ExecuteDataSet(dbCommand);
-                return dsExpiration;
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetExpirationDate", "ExpirationRuleTestDAL", ex.Message);
-
-            }
-            return dsExpiration;
-        }
         #endregion
     }
 }

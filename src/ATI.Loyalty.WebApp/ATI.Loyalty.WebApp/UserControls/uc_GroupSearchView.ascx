@@ -122,7 +122,7 @@
                                         </div>
                                     </div>
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" />
+                                        <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" ID="lblStatus"/>
                                         <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="form-control form-control-sm" ToolTip="<%$Resources:Status %>">
                                             <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
                                             <asp:ListItem Value="1" Text="<%$Resources:Active %>"></asp:ListItem>
@@ -145,7 +145,7 @@
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
                                             OnRowDataBound="grid_GroupList_RowDataBound" 
-                                            ActionVisible="false" CheckBoxVisible="true" 
+                                            ActionVisible="false" CheckBoxVisible="false" 
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             OnPositiveClicking="grid_GroupList_ViewClicking"

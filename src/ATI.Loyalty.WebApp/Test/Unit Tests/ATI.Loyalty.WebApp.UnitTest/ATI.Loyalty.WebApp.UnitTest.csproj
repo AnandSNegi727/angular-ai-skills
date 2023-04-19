@@ -69,7 +69,7 @@
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-30-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-65-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-70-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -356,7 +356,6 @@
     <Compile Include="Manager\ExpirationRulesAssosciateTransTypeManagerTest.cs" />
     <Compile Include="Manager\FunctionAuthorizationManagerTest.cs" />
     <Compile Include="Manager\ConfigADGroupManagerTest.cs" />
-    <Compile Include="Manager\ExpirationRuleTestManagerTest.cs" />
     <Compile Include="Manager\GroupPermissionManagerTest.cs" />
     <Compile Include="Manager\LoginManagerTest.cs" />
     <Compile Include="Manager\ManageCampaignManagerTest.cs" />
@@ -379,7 +378,6 @@
     <Compile Include="Manager\TourManagerTest.cs" />
     <Compile Include="Manager\TripManagerTest.cs" />
     <Compile Include="Manager\ReportConfigurationManagerTest.cs" />
-    <Compile Include="Manager\ExpirationRulesBucketManagerTest.cs" />
     <Compile Include="Manager\ConfigurationPropertyManagerTest.cs" />
     <Compile Include="Manager\DiscountManagerTest.cs" />
     <Compile Include="Manager\OfferTypeManagerTest.cs" />

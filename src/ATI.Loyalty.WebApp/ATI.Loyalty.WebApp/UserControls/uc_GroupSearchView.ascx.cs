@@ -27,12 +27,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             EndDate = 6,
             Status = 7,
             Action = 8,
-            Active=9,
+            Active = 9,
         };
-        public bool IsDiscount
-        {
-            get => (Session["IsDiscount"] != null) ? (bool)Session["IsDiscount"] : false;
-        }
         public long DiscountId
         {
             get => (Session["DiscountId"] != null) ? (long)Session["DiscountId"] : 0;
@@ -41,14 +37,28 @@ namespace ATI.Loyalty.WebApp.UserControls
         private List<Groups.GroupModel> Groups
         {
             get => (ViewState["Groups"] != null) ? (List<Groups.GroupModel>)ViewState["Groups"] : new List<Groups.GroupModel>();
-            set { 
+            set
+            {
                 ViewState["Groups"] = value;
                 Session["DiscountGroups"] = value;
             }
         }
+        public bool DisableStartDate { get; set; } = false;
+        public bool DisableEndDate { get; set; } = false;
+        public string StartDate { get; set; }
+        public string EndDate { get; set; }
+        public bool CheckBoxVisible { get; set; } = false;
+        public bool StatusVisible { get; set; } = true;
+        public bool PositiveActionVisible { get; set; } = true;
+        public bool StatusEnabled { get; set; } = true;
+        public bool StatusDataColumnVisible { get; set; } = true;
+
+        public bool DownloadVisible { get; set; } = true;
+        public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoadGroupSearch();
             if (!this.IsPostBack)
             {
                 this.SetActiveUIStatus();
@@ -58,32 +68,41 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
-                
             }
         }
-        public void DiscountPageLoad(bool searchClick = false)
-        {            
-            if (IsDiscount)
+
+        private void LoadGroupSearch()
+        {
+            grid_GroupList.CheckBoxVisible = CheckBoxVisible;
+            grid_GroupList.PageSize = PageSize;
+            if (DisableStartDate)
             {
                 spnPickerStartDate.Controls.Clear();
-                spnPickerEndDate.Controls.Clear();
                 spnPickerStartDate.Attributes.Add("class", "input-group-addon");
-                spnPickerEndDate.Attributes.Add("class", "input-group-addon");
-                grid_GroupList.PositiveActionVisible = false;
-                if (Session["DiscountStartDate"] != null)
-                {
-                    txtStartDate.Text = Session["DiscountStartDate"].ToString();
-                    txtStartDate.Enabled = false;
-                }
-                if (Session["DiscountEndDate"] != null)
-                {
-                    txtEndDate.Text = Session["DiscountEndDate"].ToString();
-                    txtEndDate.Enabled = false;
-                }
-                if (searchClick)
-                    btnSearchResult_Click(null, null);
+                txtStartDate.Enabled = false;
             }
+            if (DisableEndDate)
+            {
+                spnPickerEndDate.Controls.Clear();
+                spnPickerEndDate.Attributes.Add("class", "input-group-addon");
+                txtEndDate.Enabled = false;
+            }
+            if (!string.IsNullOrEmpty(StartDate))
+            {
+                txtStartDate.Text = StartDate;
+            }
+            if (!string.IsNullOrEmpty(EndDate))
+            {
+                txtEndDate.Text = EndDate;
+            }
+            lblStatus.Visible = StatusVisible;
+            ddlStatuses.Visible = StatusVisible;
+            grid_GroupList.PositiveActionVisible = PositiveActionVisible;
+            lblStatus.Enabled = StatusEnabled;
+            ddlStatuses.Enabled = StatusEnabled;
+            grid_GroupList.DownloadVisible = DownloadVisible;
         }
+
 
         protected void btnSearchResult_Click(object sender, EventArgs e)
         {
@@ -172,7 +191,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             grid_GroupList.DataSource = data;
             grid_GroupList.DataKeyNames = new string[] { "GroupMasterID" };
             grid_GroupList.DataBind();
-            DiscountPageLoad();
+            //DiscountPageLoad();
         }
 
         protected void grid_GroupList_CheckBoxClick(object sender, GridViewPageEventArgs e)
@@ -185,21 +204,16 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
-                if(IsDiscount)
+                DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
+                CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
+                int.TryParse(hdnRow.Value, out int rowIndex);
+                if (Groups?.Any() == true)
                 {
-                    grid_GroupList.PositiveActionVisible = false;
-                    DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
-                    HiddenField hdnRow = (HiddenField)data.FindControl("hdnRowIndex");
-                    CheckBox chkActive = (CheckBox)data.FindControl("chkActive");
-                    int.TryParse(hdnRow.Value, out int rowIndex);
-                    if (Groups?.Any() == true)
-                    {
-                       Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
-                       Groups = Groups;
-                    }
-                    BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
-
+                    Groups[rowIndex - 1].Active = !Groups[rowIndex - 1].Active;
+                    Groups = Groups;
                 }
+                BindCustomGrid(DBUtil.ListToDataTable<Groups.GroupModel>(Groups));
             }
             catch (Exception ex)
             {
@@ -220,7 +234,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
 
@@ -276,7 +290,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Visible = true;
                         e.Row.Cells[(int)RowIndex.StartDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.EndDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.Status].Visible = true;
+                        e.Row.Cells[(int)RowIndex.Status].Visible = StatusDataColumnVisible;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = true;
 
@@ -285,7 +299,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.ContactName].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.StartDate].Width = Unit.Percentage(15);
                         e.Row.Cells[(int)RowIndex.EndDate].Width = Unit.Percentage(15);
-                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);                        
+                        e.Row.Cells[(int)RowIndex.Status].Width = Unit.Percentage(10);
                         e.Row.Cells[(int)RowIndex.Action].Width = Unit.Percentage(10);
 
                         e.Row.Cells[(int)RowIndex.GroupName].CssClass = "text-left";
@@ -314,7 +328,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             e.Row.Cells[(int)RowIndex.ContactName].Text = $@"{e.Row.Cells[(int)RowIndex.ContactName].Text.Substring(0, 20)}..";
                         }
-                        if (IsDiscount)
+                        if (CheckBoxVisible)
                         {
                             CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                             chkActive.Checked = Groups.FirstOrDefault(x => x.GroupMasterID.ToString().Equals(e.Row.Cells[(int)RowIndex.GroupMasterID].Text)).Active;
@@ -343,14 +357,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             lstGroupTypeSearch.Items.Clear();
             try
             {
-                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true});                
-				foreach (var groupTypeItem in groupTypes)
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true });
+                foreach (var groupTypeItem in groupTypes)
                 {
                     ListItem lsItem = new ListItem
                     {
                         Text = groupTypeItem.GroupTypeName,
                         Value = groupTypeItem.GroupTypeId.ToString(),
-                        Selected = true                        
+                        Selected = true
                     };
                     lstGroupTypeSearch.Items.Add(lsItem);
                 }
