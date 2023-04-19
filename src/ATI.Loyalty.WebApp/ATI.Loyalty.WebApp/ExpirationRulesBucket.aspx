@@ -1,14 +1,14 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false" 
-                    CodeBehind="ExpirationRulesBucket.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigExpirationRule" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false"
+    CodeBehind="ExpirationRulesBucket.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigExpirationRule" %>
 
 <asp:Content ID="ManageExpRulesBucket" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-    .hidecolumn {
+        .hidecolumn {
             display: none;
         }
-         </style>
+    </style>
     <script src="js/jquery.limitkeypress.min.js" type="text/javascript"></script>
-    
+
     <script type="text/javascript">
 
         $(document).ready(function () {
@@ -340,11 +340,11 @@
                                                     </div>
 
                                                 </div>
-                                                
+
                                                 <div class="row">
                                                     <div class="form-group col-5 col-md-5">
                                                         <asp:RadioButton ID="rbdNone" GroupName="SeedBucket" Text="<%$ Resources: None %>" runat="server" AutoPostBack="false" />
-                                                    </div>                                                    
+                                                    </div>
                                                 </div>
 
                                             </asp:Panel>
@@ -364,6 +364,8 @@
                                 </div>
                             </div>
                         </div>
+                        <asp:HiddenField ID="hidExpirationRuleID" Value="0" runat="server" />
+                        <asp:HiddenField ID="hidID" runat="server" />
                     </ContentTemplate>
                     <Triggers>
                         <asp:PostBackTrigger ControlID="btnSave" />
@@ -373,121 +375,120 @@
         </div>
     </div>
 
-        <div id="seedBucket" class="modal fade">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header alert-info">
-                        <h4 class="modal-title"><%=Localize("PopUPHeader") %></h4>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                        <asp:UpdatePanel runat="server" ID="pnlVoidCompModalPopup" UpdateMode="Conditional">
-                            <ContentTemplate>
-                                <div class="modal-body">
-                                    <div class="row">
-                                        <div class="col-md-4 col-sm-4">
-                                            <div class="form-group">
-                                                <span id="MinVal"><%=Localize("DivMinValueTxt") %></span>
-                                                <asp:TextBox ID="txtMinVal" CssClass="form-control form-control-sm numeric" onblur="DisablelTier();" runat="server" autocomplete="off" />
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-4 col-sm-4">
-                                            <div class="form-group">
-                                                <span id="MaxVal"><%=Localize("DivMaxValueTxt") %></span>
-                                                <asp:TextBox ID="txtMaxVal" CssClass="form-control form-control-sm numeric" onblur="DisablelTier();" runat="server" autocomplete="off" />
-                                            </div>
-                                        </div>
-                                        <div class="col-md-1 col-sm-1 mt-4">
-                                            <span>(Or)</span>
-                                        </div>
-                                        <div class="col-md-3 col-sm-3">
-                                            <div class="form-group">
-                                                <span id="Tier">Tier</span>
-                                                <asp:DropDownList ID="ddlTier" runat="server" CssClass="form-control form-control-sm searchable" onchange="DisableMinMax();">
-                                                </asp:DropDownList>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="col-md-4 col-sm-4">
-                                            <span id="criteria"><%=Localize("DivCriteriaValueTxt") %></span>
-                                            <asp:DropDownList ID="ddlCriteria" runat="server" CssClass="form-control form-control-sm searchable" onchange="DisableMaxValue();">
-                                                <asp:ListItem Text="<%$ Resources: DdlCriteriaValue1 %>" Value="Percentage" Selected="True" />
-                                                <asp:ListItem Text="<%$ Resources: DdlCriteriaValue2 %>" Value="Fixed" />
-                                            </asp:DropDownList>
-                                        </div>
-                                         <div class="col-md-4 col-sm-4">
-                                            <asp:Label ID="lblAmnt" runat="server" Text="Seeded % Bucket Balance"></asp:Label>
-                                            <asp:TextBox ID="txtPercAmt" CssClass="form-control form-control-sm numeric" runat="server" />
-                                        </div>
-                                        <div class="col-md-4 col-sm-4">
-                                             <span id="ValCriteria"><%=Localize("SpanCarryOver") %></span>
-                                            <asp:TextBox ID="txtCriteria" CssClass="form-control form-control-sm numeric" runat="server" />
-                                        </div>
-                                        
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="col-md-12 col-sm-12 mt-2 text-right">
-                                            <div class="form-group">
-                                                <asp:Button ID="BtnSeedCancel" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:btnCancel %>" runat="server" OnClick="BtnSeedCancel_Click" />
-                                                <asp:Button ID="BtnSeedSave" OnClick="BtnSeedSave_Click" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnSave %>" runat="server"/>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="col-md-12 col-sm-12 text-right">
-                                            <div class="form-group scroll-y" style="height:300px;">
-                                                <asp:GridView ID="gvBucketLimits" runat="server" AutoGenerateColumns="false" ShowHeader="true" ShowHeaderWhenEmpty="true" Width="100%"
-                                                    CellPadding="3"
-                                                    GridLines="None" Visible="true"
-                                                    DataKeyNames="TempBucketSeedingRuleID" SelectedIndex="-1"
-                                                    OnSelectedIndexChanged="OnSelectedIndexChanged" 
-                                                    CssClass="table table-head-fixed text-nowrap scroll-y"
-                                                    OnRowDataBound="gvBucketLimits_RowDataBound" OnRowCommand="gvBucketLimits_RowCommand">
-                                                    <Columns>
-                                                        <asp:BoundField DataField="MinMaxValue" HeaderText="Min/Max Bucket Value" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap"/>
-                                                        <asp:BoundField DataField="TierName" HeaderText="Tier" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap"/>
-                                                        <asp:BoundField DataField="CriteriaName" HeaderText="Criteria" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap"/>
-                                                        <asp:BoundField DataField="GrdCriteriaValue" HeaderText="%Bucket Balance/Fixed Amount" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap"/>
-                                                        <asp:BoundField DataField="GrdCarryOverValue" HeaderText="Carry Over Max Bucket Value" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap"/>
-
-                                                        <asp:TemplateField Visible="true" ItemStyle-CssClass="text-center" HeaderStyle-CssClass="text-center">
-                                                            <ItemTemplate>
-                                                                <asp:LinkButton ID="btndel" runat="server" ToolTip="delete" CssClass="btn btn-tool bg-danger mt-0" CommandName="del" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'>
-                                                                                  <i class="fas fa-trash"></i>
-                                                                </asp:LinkButton>
-                                                            </ItemTemplate>
-                                                            <HeaderTemplate>
-                                                                Action
-                                                            </HeaderTemplate>
-                                                        </asp:TemplateField>
-                                                        <asp:BoundField DataField="TempBucketSeedingRuleID" ItemStyle-CssClass="hidecolumn" />
-                                                    </Columns>
-                                                </asp:GridView>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="form-group col-md-12 col-sm-12 text-center">
-                                            <asp:Label ID="lblError" runat="server" class="error"></asp:Label>
-                                        </div>
+    <div id="seedBucket" class="modal fade">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header alert-info">
+                    <h4 class="modal-title"><%=Localize("PopUPHeader") %></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="pnlVoidCompModalPopup" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-4">
+                                    <div class="form-group">
+                                        <span id="MinVal"><%=Localize("DivMinValueTxt") %></span>
+                                        <asp:TextBox ID="txtMinVal" CssClass="form-control form-control-sm numeric" onblur="DisablelTier();" runat="server" autocomplete="off" />
                                     </div>
                                 </div>
-                                <asp:HiddenField ID="hidTypeID" runat="server" />
-                            </ContentTemplate>
-                        </asp:UpdatePanel>
-                </div>
+
+                                <div class="col-md-4 col-sm-4">
+                                    <div class="form-group">
+                                        <span id="MaxVal"><%=Localize("DivMaxValueTxt") %></span>
+                                        <asp:TextBox ID="txtMaxVal" CssClass="form-control form-control-sm numeric" onblur="DisablelTier();" runat="server" autocomplete="off" />
+                                    </div>
+                                </div>
+                                <div class="col-md-1 col-sm-1 mt-4">
+                                    <span>(Or)</span>
+                                </div>
+                                <div class="col-md-3 col-sm-3">
+                                    <div class="form-group">
+                                        <span id="Tier">Tier</span>
+                                        <asp:DropDownList ID="ddlTier" runat="server" CssClass="form-control form-control-sm searchable" onchange="DisableMinMax();">
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4 col-sm-4">
+                                    <span id="criteria"><%=Localize("DivCriteriaValueTxt") %></span>
+                                    <asp:DropDownList ID="ddlCriteria" runat="server" CssClass="form-control form-control-sm searchable" onchange="DisableMaxValue();">
+                                        <asp:ListItem Text="<%$ Resources: DdlCriteriaValue1 %>" Value="Percentage" Selected="True" />
+                                        <asp:ListItem Text="<%$ Resources: DdlCriteriaValue2 %>" Value="Fixed" />
+                                    </asp:DropDownList>
+                                </div>
+                                <div class="col-md-4 col-sm-4">
+                                    <asp:Label ID="lblAmnt" runat="server" Text="Seeded % Bucket Balance"></asp:Label>
+                                    <asp:TextBox ID="txtPercAmt" CssClass="form-control form-control-sm numeric" runat="server" />
+                                </div>
+                                <div class="col-md-4 col-sm-4">
+                                    <span id="ValCriteria"><%=Localize("SpanCarryOver") %></span>
+                                    <asp:TextBox ID="txtCriteria" CssClass="form-control form-control-sm numeric" runat="server" />
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12 mt-2 text-right">
+                                    <div class="form-group">
+                                        <asp:Button ID="BtnSeedCancel" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:btnCancel %>" runat="server" OnClick="BtnSeedCancel_Click" />
+                                        <asp:Button ID="BtnSeedSave" OnClick="BtnSeedSave_Click" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnSave %>" runat="server" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12 text-right">
+                                    <div class="form-group scroll-y" style="height: 300px;">
+                                        <asp:GridView ID="gvBucketLimits" runat="server" AutoGenerateColumns="false" ShowHeader="true" ShowHeaderWhenEmpty="true" Width="100%"
+                                            CellPadding="3"
+                                            GridLines="None" Visible="true"
+                                            DataKeyNames="TempBucketSeedingRuleID" SelectedIndex="-1"
+                                            OnSelectedIndexChanged="OnSelectedIndexChanged"
+                                            CssClass="table table-head-fixed text-nowrap scroll-y"
+                                            OnRowDataBound="gvBucketLimits_RowDataBound" OnRowCommand="gvBucketLimits_RowCommand">
+                                            <Columns>
+                                                <asp:BoundField DataField="MinMaxValue" HeaderText="Min/Max Bucket Value" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap" />
+                                                <asp:BoundField DataField="TierName" HeaderText="Tier" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap" />
+                                                <asp:BoundField DataField="CriteriaName" HeaderText="Criteria" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap" />
+                                                <asp:BoundField DataField="GrdCriteriaValue" HeaderText="%Bucket Balance/Fixed Amount" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap" />
+                                                <asp:BoundField DataField="GrdCarryOverValue" HeaderText="Carry Over Max Bucket Value" ItemStyle-CssClass="text-center text-wrap" HeaderStyle-CssClass="text-center text-wrap" />
+
+                                                <asp:TemplateField Visible="true" ItemStyle-CssClass="text-center" HeaderStyle-CssClass="text-center">
+                                                    <ItemTemplate>
+                                                        <asp:LinkButton ID="btndel" runat="server" ToolTip="delete" CssClass="btn btn-tool bg-danger mt-0" CommandName="del" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'>
+                                                                                  <i class="fas fa-trash"></i>
+                                                        </asp:LinkButton>
+                                                    </ItemTemplate>
+                                                    <HeaderTemplate>
+                                                        Action
+                                                    </HeaderTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField DataField="TempBucketSeedingRuleID" ItemStyle-CssClass="hidecolumn" />
+                                            </Columns>
+                                        </asp:GridView>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="form-group col-md-12 col-sm-12 text-center">
+                                    <asp:Label ID="lblError" runat="server" class="error"></asp:Label>
+                                </div>
+                            </div>
+                        </div>
+                        <asp:HiddenField ID="hidTypeID" runat="server" />
+                    </ContentTemplate>
+                </asp:UpdatePanel>
             </div>
         </div>
+    </div>
 
-    <asp:HiddenField ID="hidExpirationRuleID" Value="0" runat="server" />
-    <asp:HiddenField ID="hidID" runat="server" />
+
     <asp:HiddenField ID="hidTabName" runat="server" />
     <asp:HiddenField ID="hidActiveFilter" runat="server" />
     <asp:HiddenField ID="BucketSeedingID" Value="" runat="server" />
