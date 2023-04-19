@@ -230,7 +230,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-                objInfo = ATILoyaltyLiteDataAccess.getAllDomain();
+                objInfo = _dataAccessLayer.getAllDomain();
             }
             catch (Exception ex)
             {
@@ -315,7 +315,7 @@ namespace ATI.Loyalty.Lite.Service
             string result = string.Empty;
             try
             {
-                result = ATILoyaltyLiteDataAccess.ChangePassword(_Username, _OldPassword, _NewPassword, _configdetailcode);
+                result = _dataAccessLayer.ChangePassword(_Username, _OldPassword, _NewPassword, _configdetailcode);
             }
             catch (Exception ex)
             {
