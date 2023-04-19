@@ -813,6 +813,11 @@ namespace ATI.Loyalty.WebApp
                 {
                     e.Row.Cells[(int)TransportationRowIndex.Action].Visible = false;
                 }
+                e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text = Localize("TRANSPORTATIONTYPE");
+                e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = Localize("VENDOR");
+                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("UNITS");
+                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = Localize("TOTALCOST");
+                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = Localize("DATETIME");
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -839,15 +844,6 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.VendorName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text);
-            }
-            // Set Header text 
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text = Localize("TRANSPORTATIONTYPE");
-                e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = Localize("VENDOR");
-                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("UNITS");
-                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = Localize("TOTALCOST");
-                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = Localize("DATETIME");
             }
 
         }
@@ -965,7 +961,7 @@ namespace ATI.Loyalty.WebApp
                                 header = headerName;
                                 ResetOtherNShowsControls();
                                 BindOtherNShowControls(masterGroupId, benefitId);
-                                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureOtherShowType", "ShowOthernShowsModal('" + header + "');", true);
+                                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureOtherShowType", "ShowOthersNShowsModal('" + header + "');", true);
                                 upOthernShows.Update();
                                 break;
                             }
@@ -1016,6 +1012,13 @@ namespace ATI.Loyalty.WebApp
                 {
                     e.Row.Cells[(int)RowIndex.Action].Visible = false;
                 }
+                e.Row.Cells[(int)RowIndex.CateringTypeName].Text = Localize("CATERINGTYPE");
+                e.Row.Cells[(int)RowIndex.LocationName].Text = Localize("LOCATION");
+                e.Row.Cells[(int)RowIndex.VenueName].Text = Localize("VENUE");
+                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("GUESTS");
+                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = Localize("COMPAMOUNT");
+                e.Row.Cells[(int)RowIndex.TotalCost].Text = Localize("TOTALCOST");
+                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATETIME");
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -1048,17 +1051,6 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.Notes].Text;
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.TotalCost].Text);
                 CompCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmopunt].Text);
-            }
-            // Set Header text 
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[(int)RowIndex.CateringTypeName].Text = Localize("CATERINGTYPE");
-                e.Row.Cells[(int)RowIndex.LocationName].Text = Localize("LOCATION");
-                e.Row.Cells[(int)RowIndex.VenueName].Text = Localize("VENUE");
-                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("GUESTS");
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = Localize("COMPAMOUNT");
-                e.Row.Cells[(int)RowIndex.TotalCost].Text = Localize("TOTALCOST");
-                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATETIME");
             }
         }
         protected void CateringTypes_SelectedIndexChanged(object sender, EventArgs e)
@@ -1472,7 +1464,7 @@ namespace ATI.Loyalty.WebApp
         #endregion
 
         #region Others N Shows
-        private bool ValidateOthernShowsControls()
+        private bool ValidateOtherNShowsControls()
         {
             bool result = true;
             if (string.IsNullOrEmpty(txtOtherNoOfGuests.Text))

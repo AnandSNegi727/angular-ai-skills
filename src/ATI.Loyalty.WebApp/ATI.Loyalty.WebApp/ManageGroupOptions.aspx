@@ -563,7 +563,7 @@
                 $("#ConfigureTransportationPopUp").modal({ backdrop: 'static', keyboard: false });
         }
 
-        function ShowOthernShowsModal(title) {
+        function ShowOthersNShowsModal(title) {
             $("#ConfigureOtherNShowsPopUp .modal-title").html(title);
             $("#ConfigureOtherNShowsPopUp").modal({ backdrop: 'static', keyboard: false });
         }
