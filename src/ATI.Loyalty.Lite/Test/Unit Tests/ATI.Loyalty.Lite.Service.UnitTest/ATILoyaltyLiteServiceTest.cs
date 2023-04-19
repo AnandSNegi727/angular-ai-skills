@@ -2320,5 +2320,56 @@ namespace ATI.Loyalty.Test.Lite.Service
             _dataAccessLayer.Verify(x => x.PlayerCardSeedsGetAll(It.IsAny<long>()), Times.Once);
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
         }
+        [TestMethod]
+        public void GetADDomain_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.getAllDomain()).Returns(new List<DomainInfo>() { new DomainInfo() });
+
+            //Act
+            var result = _sideCarService.getADDomain();
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+        [TestMethod]
+        public void GetADDomain_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.getAllDomain()).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.getADDomain();
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Any());
+        }
+        [TestMethod]
+        public void ChangePassword_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.ChangePassword(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns("Success");
+
+            //Act
+            var result = _sideCarService.ChangePassword("userName", "oldPassword", "newPassword", "configDetailCode");
+
+            //Assert
+            Assert.AreEqual("Success", result);
+            Assert.IsFalse(string.IsNullOrEmpty(result));
+        }
+        [TestMethod]
+        public void ChangePassword_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.ChangePassword(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.ChangePassword("userName", "oldPassword", "newPassword", "configDetailCode");
+
+            //Assert
+            Assert.IsTrue(string.IsNullOrEmpty(result));
+        }
     }
 }

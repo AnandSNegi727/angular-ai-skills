@@ -841,7 +841,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// A list of domain details
         /// </returns>
-        public static List<ATI.Loyalty.Lite.Entity.DomainInfo> getAllDomain()
+        public List<ATI.Loyalty.Lite.Entity.DomainInfo> getAllDomain()
         {
             List<ATI.Loyalty.Lite.Entity.DomainInfo> objDomaininfo = new List<ATI.Loyalty.Lite.Entity.DomainInfo>();
 
@@ -1468,7 +1468,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.String.
         /// </returns>
-        public static string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode)
+        public string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode)
         {
             string msg = string.Empty;
             bool PasswordChanged = false;
