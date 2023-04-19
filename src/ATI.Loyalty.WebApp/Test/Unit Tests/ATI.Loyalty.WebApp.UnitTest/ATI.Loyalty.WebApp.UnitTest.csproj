@@ -356,7 +356,6 @@
     <Compile Include="Manager\ExpirationRulesAssosciateTransTypeManagerTest.cs" />
     <Compile Include="Manager\FunctionAuthorizationManagerTest.cs" />
     <Compile Include="Manager\ConfigADGroupManagerTest.cs" />
-    <Compile Include="Manager\ExpirationRuleTestManagerTest.cs" />
     <Compile Include="Manager\GroupPermissionManagerTest.cs" />
     <Compile Include="Manager\LoginManagerTest.cs" />
     <Compile Include="Manager\ManageCampaignManagerTest.cs" />
@@ -379,7 +378,6 @@
     <Compile Include="Manager\TourManagerTest.cs" />
     <Compile Include="Manager\TripManagerTest.cs" />
     <Compile Include="Manager\ReportConfigurationManagerTest.cs" />
-    <Compile Include="Manager\ExpirationRulesBucketManagerTest.cs" />
     <Compile Include="Manager\ConfigurationPropertyManagerTest.cs" />
     <Compile Include="Manager\DiscountManagerTest.cs" />
     <Compile Include="Manager\OfferTypeManagerTest.cs" />
