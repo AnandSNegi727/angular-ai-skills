@@ -129,7 +129,7 @@ namespace ATI.Loyalty.OfferImport.DAL
 
                     if (permissions != null)
                     {
-                        authorized = permissions.Contains("OFFERBULKUPLOAD");
+                        authorized = permissions.Contains("OFFERUPLOAD");
                         App.IsDAPOVERRIDEGranted = permissions.Contains(GlobalConstants.DAP_OVERRIDE);
                         App.IsPrivateOfferGranted = permissions.Contains(GlobalConstants.PRIVATEOFFERUPLOAD);
                         App.IsAssignBulkPrivateOfferGranted = permissions.Contains(GlobalConstants.ASSIGNBULKPRIVATEOFFER);
