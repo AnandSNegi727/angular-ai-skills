@@ -1516,6 +1516,22 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateOtherNShowsControls()
         {
             bool result = true;
+            if (string.IsNullOrEmpty(txtEventActivities.Text))
+            {
+                lblOthersNShowErrorMessage.Text = Localize("EVENT_ERROR");
+                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+
+            if (!string.IsNullOrEmpty(txtEventActivities.Text)
+                && txtEventActivities.Text.ContainsSpecificSpecialCharacters())
+            {
+                lblOthersNShowErrorMessage.Text = Localize("EVENT_SPECIAL_CHARACTER_ERROR");
+                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+
+            
             if (string.IsNullOrEmpty(txtOtherNoOfGuests.Text))
             {
                 lblOthersNShowErrorMessage.Text = Localize("GUESTS_ERROR");
