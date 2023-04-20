@@ -269,17 +269,17 @@
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
-                                                <asp:TextBox ID="txtNoOfGuests" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtNoOfGuests" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
-                                                <asp:TextBox ID="txtCompAmount" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>                                         
+                                                <asp:TextBox ID="txtCompAmount" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>                                         
                                         </div>
                                             </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtTotalCost" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtTotalCost" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -365,13 +365,13 @@
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFUNITS%>' Visible="true" />
-                                                <asp:TextBox ID="txtNoOfUnits" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtNoOfUnits" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtTotalCostTransportation" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtTotalCostTransportation" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -462,17 +462,17 @@
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherNoOfGuests" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherNoOfGuests" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                              <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherCompAmount" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherCompAmount" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtIOtherTotalCost" onkeypress="return isNumberKey(this, event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtIOtherTotalCost" onkeypress="return isNumberKey(event);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -523,21 +523,10 @@
     <script src="js/utility.js" type="text/javascript"></script>
 
     <script type="text/javascript">
-
-        function isNumberKey(txt, evt) {
+        function isNumberKey(evt) {
             var charCode = (evt.which) ? evt.which : evt.keyCode;
-            if (charCode == 46) {
-                //Check if the text already contains the . character
-                if (txt.value.indexOf('.') === -1) {
-                    return true;
-                } else {
-                    return false;
-                }
-            } else {
-                if (charCode > 31 &&
-                    (charCode < 48 || charCode > 57))
-                    return false;
-            }
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
             return true;
         }
         function RenderPlanNamesMultiSelectDropDown() {
