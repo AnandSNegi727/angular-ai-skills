@@ -3,7 +3,7 @@ using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Bus.Interface;
 using ATI.Loyalty.Common.Bus.Model;
 using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -30,11 +30,11 @@ namespace ATI.Loyalty.UniMergeService.Business.Common
         public PlayerMergeS2SMessage151()
         {
             _objPennUnivDBDB = new PennUnivDBDB();
-            _factory = Unity.Resolve<IBusFactory>();
+            _factory = UnityContainer.Unity.Resolve<IBusFactory>();
             _factory.AssignPublisherConfirmCallbackToPublisher(_retryCount, BusConstant.Exchanges.Fanout.ServiceBus);
             _bus = _factory.GetBus();
             _publisher = _bus.GetPublisher();
-            _logger = Unity.Resolve<ILogger>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
         }
 
         public PlayerMergeS2SMessage151(IPennUnivDBDB pennUnivDBDB, IBusFactory busFactory, ILogger logger)
