@@ -168,6 +168,12 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["GroupStartDate"] = value;
         }
 
+        private int SelectedBenefitId
+        {
+            get => ViewState["SelectedBenefitId"] != null ? (int)ViewState["SelectedBenefitId"] : (int)0;
+            set => ViewState["SelectedBenefitId"] = value;
+        }
+
         enum RowIndex
         {
             No = 0,
@@ -991,6 +997,7 @@ namespace ATI.Loyalty.WebApp
                             if(!string.IsNullOrEmpty(e.CommandArgument.ToString()))
                             {
                                 int benefitId = Convert.ToInt32(e.CommandArgument);
+                                SelectedBenefitId = benefitId;
                                 string headerName = Benefits.FirstOrDefault(x => x.BenefitID == benefitId).BenefitName;
                                 header = headerName;
                                 ResetOtherNShowsControls();
@@ -1021,11 +1028,11 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             CateringTypesGrid.ActionVisible = result;
+            CateringTypesGrid.ActionText = String.Empty;
             if (result)
             {
                 CateringTypesGrid.ActionText = Localize("DELETE");
-            }
-            CateringTypesGrid.ActionText = String.Empty;
+            }        
             CateringTypesGrid.DataSource = null;
             CateringTypesGrid.DataSource = dt;
             CateringTypesGrid.DataKeyNames = new string[] { "GroupCateringBenefitID" };
@@ -1589,6 +1596,8 @@ namespace ATI.Loyalty.WebApp
             GroupOtherBenefits = ApiHelper.RestApiAccess.GetGroupOtherBenefits(masterGroupId,benefitId);
             foreach (var group in GroupOtherBenefits)
             {
+                group.GroupMasterID = masterGroupId;
+                group.BenefitID = SelectedBenefitId;
                 group.VenueName = venues?.FirstOrDefault(x => x.MasterConfigDetailID == group.VenueID)?.OptionName;
                 group.LocationName = locations?.FirstOrDefault(x => x.MasterConfigDetailID == group.LocationID)?.OptionName;
             }
@@ -1606,12 +1615,11 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             OtherNShowsGrid.ActionVisible = result;
+            OtherNShowsGrid.ActionText = String.Empty;
             if (result)
             {
                 OtherNShowsGrid.ActionText = Localize("DELETE");
             }
-            OtherNShowsGrid.ActionText = String.Empty;
-
             OtherNShowsGrid.DataSource = null;
             OtherNShowsGrid.DataSource = dt;
             OtherNShowsGrid.DataKeyNames = new string[] { "GroupOtherConfigurableBenefitID" };
@@ -1639,6 +1647,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     GroupOtherBenefits groupOtherBenefits = new GroupOtherBenefits();
                     groupOtherBenefits.EventActivityName = txtEventActivities.Text;
+                    groupOtherBenefits.BenefitID = SelectedBenefitId;
                     groupOtherBenefits.VenueID = Convert.ToInt16(ddlOtherVenue.SelectedValue);
                     groupOtherBenefits.NumberOfUnits = txtOtherNoOfGuests.Text != String.Empty ? Convert.ToInt32(txtOtherNoOfGuests.Text) : 0;
                     groupOtherBenefits.Notes = txtOtherNotes.Text;
