@@ -148,7 +148,7 @@
     <value>Group Catering updated successfully.</value>
   </data>
   <data name="COMPAMOUNT" xml:space="preserve">
-    <value>Internal Cost</value>
+    <value>Internal Cost($)</value>
   </data>
   <data name="CONFIGURE" xml:space="preserve">
     <value>Configure</value>
@@ -229,7 +229,7 @@
     <value>Total</value>
   </data>
   <data name="TOTALCOST" xml:space="preserve">
-    <value>Total Cost</value>
+    <value>Total Cost ($)</value>
   </data>
   <data name="TOTAL_COST_ERROR" xml:space="preserve">
     <value>Please enter Total cost.</value>

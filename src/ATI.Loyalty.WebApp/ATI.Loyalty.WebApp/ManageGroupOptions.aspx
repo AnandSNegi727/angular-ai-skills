@@ -239,14 +239,14 @@
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text="Date" Visible="true" />
-                                                <div class="input-group date datepicker" id="startDate">
+                                                <div class="input-group date datepicker" id="startDate" style="padding:1px;">
                                                     <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>
                                                 </div>
                                             </div>
-                                            <div class="col-2 col-md-2 text-left mt-1">
+                                            <div class="col-2 col-md-2 text-left">
                                                 <asp:Label runat="server" Text="Time" Visible="true" />
                                                 <div class="input-group date timePicker" id="startTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#startTime"></asp:TextBox>
@@ -273,8 +273,7 @@
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
-                                                <asp:TextBox ID="txtCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
+                                                <asp:TextBox ID="txtCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>                                         
                                         </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
