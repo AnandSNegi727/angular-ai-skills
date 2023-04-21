@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2" 
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-             xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls" xmlns:cnvrtr1="clr-namespace:ATI.Loyalty.Lite.Client.AppCode"
              mc:Ignorable="d" Height="600" Width="1032" Background="GhostWhite" Loaded="UserControl_Loaded"  Unloaded="UserControl_Unloaded">
     <Grid>

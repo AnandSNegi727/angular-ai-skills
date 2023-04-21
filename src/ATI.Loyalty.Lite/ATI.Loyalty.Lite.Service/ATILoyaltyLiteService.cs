@@ -58,6 +58,8 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.Common.Data2.Helper;
+using UnityContainer = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -182,6 +184,8 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         public ATILoyaltyLiteService()
         {
+            if (!UnityContainer.IsRegistered<IRepositoryHelper>())
+                UnityContainer.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(System.Configuration.ConfigurationManager.ConnectionStrings[GlobalConstants.PennDB].ConnectionString));
             _dataAccessLayer = new ATILoyaltyLiteDataAccess();
             _expirationDAL = new ExpirationDAL(GlobalConstants.PennDB);
             _expenseRevenueDAL = new ExpenseRevenueDAL(GlobalConstants.PennDB);
@@ -2798,7 +2802,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);                
+                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);
             }
             catch (Exception ex)
             {
@@ -7410,7 +7414,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey,propertyId);
+                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey, propertyId);
             }
             catch (Exception ex)
             {
@@ -10896,7 +10900,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet ds = new DataSet();
             try
             {
-                ds = _dataAccessLayer.PlayerOfferBulkUpdate(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);   
+                ds = _dataAccessLayer.PlayerOfferBulkUpdate(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);
             }
             catch (Exception ex)
             {
