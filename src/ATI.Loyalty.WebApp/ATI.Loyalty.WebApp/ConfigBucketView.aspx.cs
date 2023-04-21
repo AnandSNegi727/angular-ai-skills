@@ -906,8 +906,7 @@ namespace ATI.Loyalty.WebApp
             int bucketViewId;
             var selectedID = lstBucketView.SelectedValue;
             int.TryParse(selectedID, out bucketViewId);
-        //    //private List<EBucketViewInfo> BucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
-        //List<BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews(true);
+       
             if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
             {
                 chkDownloadable.Checked = false;
