@@ -906,7 +906,8 @@ namespace ATI.Loyalty.WebApp
             int bucketViewId;
             var selectedID = lstBucketView.SelectedValue;
             int.TryParse(selectedID, out bucketViewId);
-            List<BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews(true);
+        //    //private List<EBucketViewInfo> BucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
+        //List<BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews(true);
             if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
             {
                 chkDownloadable.Checked = false;
@@ -914,11 +915,11 @@ namespace ATI.Loyalty.WebApp
             }
             if (!chkAllowGroupReward.Checked)
             {
-                if (!extendedBucketViewList.Any(x => x.IsActive && x.IsDownloadable))
+                if (!BucketViewCollection.Any(x => x.IsActive && x.IsDownloadable))
                 {
                     chkDownloadable.Enabled = true;
                 }
-                if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsDownloadable))
+                if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsDownloadable))
                 {
                     chkDownloadable.Enabled = true;
                 }
@@ -930,11 +931,11 @@ namespace ATI.Loyalty.WebApp
                 if (isCompAllow)
                 {
                     // If bucket is comp 
-                    if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsComp))
+                    if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsComp))
                     {
                         chkComps.Enabled = true;
                     }
-                    else if (extendedBucketViewList.Any(x => x.IsActive && x.IsComp))
+                    else if (BucketViewCollection.Any(x => x.IsActive && x.IsComp))
                     {
                         chkComps.Enabled = false;
                     }
