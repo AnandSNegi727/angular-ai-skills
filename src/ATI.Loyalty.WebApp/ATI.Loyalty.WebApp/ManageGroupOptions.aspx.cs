@@ -192,7 +192,7 @@ namespace ATI.Loyalty.WebApp
             CompAmopunt = 13,
             IsActive = 14,
             Notes = 15,
-            Action=16
+            Action = 16
         }
 
         enum TransportationRowIndex
@@ -829,10 +829,10 @@ namespace ATI.Loyalty.WebApp
             }
 
             uc_TransportationTypesGrid.ActionVisible = result;
-            if(result)
+            if (result)
             {
                 uc_TransportationTypesGrid.ActionText = Localize("DELETE");
-            }         
+            }
             uc_TransportationTypesGrid.DataSource = null;
             uc_TransportationTypesGrid.DataSource = dt;
             uc_TransportationTypesGrid.DataKeyNames = new string[] { "GroupTransportationBenefitID" };
@@ -849,7 +849,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeID].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.IsActive].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Visible = false;
-                if(DateTime.Now > GroupStartDate)
+                if (DateTime.Now > GroupStartDate)
                 {
                     e.Row.Cells[(int)TransportationRowIndex.Action].Visible = false;
                 }
@@ -996,7 +996,7 @@ namespace ATI.Loyalty.WebApp
                             upTransportation.Update();
                             break;
                         default:
-                            if(!string.IsNullOrEmpty(e.CommandArgument.ToString()))
+                            if (!string.IsNullOrEmpty(e.CommandArgument.ToString()))
                             {
                                 int benefitId = Convert.ToInt32(e.CommandArgument);
                                 SelectedBenefitId = benefitId;
@@ -1034,7 +1034,7 @@ namespace ATI.Loyalty.WebApp
             if (result)
             {
                 CateringTypesGrid.ActionText = Localize("DELETE");
-            }        
+            }
             CateringTypesGrid.DataSource = null;
             CateringTypesGrid.DataSource = dt;
             CateringTypesGrid.DataKeyNames = new string[] { "GroupCateringBenefitID" };
@@ -1234,36 +1234,52 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateCateringControls()
         {
             bool result = true;
-            if (string.IsNullOrEmpty(txtNoOfGuests.Text))
+            try
             {
-                lblCateringErrorMessage.Text = Localize("GUESTS_ERROR");
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
-            if (string.IsNullOrEmpty(txtStartDate.Text))
-            {
-                lblCateringErrorMessage.Text = Localize("DATE_ERROR");
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtNoOfGuests.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("GUESTS_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (string.IsNullOrEmpty(txtStartDate.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("DATE_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtStartTime.Text))
-            {
-                lblCateringErrorMessage.Text = Localize("TIME_ERROR");
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtStartTime.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("TIME_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (Convert.ToDateTime(txtStartDate.Text) + DateTime.Parse(txtStartTime.Text).TimeOfDay < DateTime.Now)
+                {
+                    lblCateringErrorMessage.Text = Localize("INVALID_DATETIME");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
 
-            if (string.IsNullOrEmpty(txtCompAmount.Text))
-            {
-                lblCateringErrorMessage.Text = Localize("COST_ERROR");
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                }
+                if (string.IsNullOrEmpty(txtCompAmount.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("COST_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtTotalCost.Text))
+                if (string.IsNullOrEmpty(txtTotalCost.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+            }
+            catch (Exception ex)
             {
-                lblCateringErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                CommonSharedRef.LoggingManager.WriteError(ex.Message);
+                lblCateringErrorMessage.Text = Localize("ERROR");
                 lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -1406,30 +1422,46 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateTransportationControls()
         {
             bool result = true;
-            if (string.IsNullOrEmpty(txtNoOfUnits.Text))
+            try
             {
-                lblTransportationErrorMessage.Text = Localize("UNITS_ERROR");
-                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
-            if (string.IsNullOrEmpty(txtTransportationStartDate.Text))
-            {
-                lblTransportationErrorMessage.Text = Localize("DATE_ERROR");
-                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtNoOfUnits.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("UNITS_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (string.IsNullOrEmpty(txtTransportationStartDate.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("DATE_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtTransportationStartTime.Text))
-            {
-                lblTransportationErrorMessage.Text = Localize("TIME_ERROR");
+                if (string.IsNullOrEmpty(txtTransportationStartTime.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("TIME_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (Convert.ToDateTime(txtTransportationStartDate.Text) + DateTime.Parse(txtTransportationStartTime.Text).TimeOfDay < DateTime.Now)
+                {
+                    lblTransportationErrorMessage.Text = Localize("INVALID_DATETIME");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
 
-                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
+                }
+
+                if (string.IsNullOrEmpty(txtTotalCostTransportation.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
             }
-
-            if (string.IsNullOrEmpty(txtTotalCostTransportation.Text))
+            catch (Exception ex)
             {
-                lblTransportationErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                CommonSharedRef.LoggingManager.WriteError(ex.Message);
+                lblTransportationErrorMessage.Text = Localize("ERROR");
                 lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -1516,54 +1548,71 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateOtherNShowsControls()
         {
             bool result = true;
-            if (string.IsNullOrEmpty(txtEventActivities.Text))
+            try
             {
-                lblOthersNShowErrorMessage.Text = Localize("EVENT_ERROR");
-                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtEventActivities.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("EVENT_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (!string.IsNullOrEmpty(txtEventActivities.Text)
-                && txtEventActivities.Text.ContainsSpecificSpecialCharacters())
-            {
-                lblOthersNShowErrorMessage.Text = Localize("EVENT_SPECIAL_CHARACTER_ERROR");
-                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (!string.IsNullOrEmpty(txtEventActivities.Text)
+                    && txtEventActivities.Text.ContainsSpecificSpecialCharacters())
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("EVENT_SPECIAL_CHARACTER_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            
-            if (string.IsNullOrEmpty(txtOtherNoOfGuests.Text))
-            {
-                lblOthersNShowErrorMessage.Text = Localize("GUESTS_ERROR");
-                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
-            if (string.IsNullOrEmpty(txtOtherStartDate.Text))
-            {
-                lblOthersNShowErrorMessage.Text = Localize("DATE_ERROR");
-                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
 
-            if (string.IsNullOrEmpty(txtOtherStartTime.Text))
-            {
-                lblOthersNShowErrorMessage.Text = Localize("TIME_ERROR");
-                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtOtherNoOfGuests.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("GUESTS_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (string.IsNullOrEmpty(txtOtherStartDate.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("DATE_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtOtherCompAmount.Text))
-            {
-                lblOthersNShowErrorMessage.Text = Localize("COST_ERROR");
-                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtOtherStartTime.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("TIME_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtIOtherTotalCost.Text))
+                if (Convert.ToDateTime(txtOtherStartDate.Text) + DateTime.Parse(txtOtherStartTime.Text).TimeOfDay < DateTime.Now)
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("INVALID_DATETIME");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+
+                }
+
+                if (string.IsNullOrEmpty(txtOtherCompAmount.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("COST_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+
+                if (string.IsNullOrEmpty(txtIOtherTotalCost.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+            }
+            catch(Exception ex)
             {
-                lblOthersNShowErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                lblOthersNShowErrorMessage.Text = Localize("ERROR");
                 lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
+                CommonSharedRef.LoggingManager.WriteError(ex.Message);
             }
             return result;
         }
@@ -1618,7 +1667,7 @@ namespace ATI.Loyalty.WebApp
                 ddlOtheLocation.DataValueField = "MasterConfigDetailID";
                 ddlOtheLocation.DataBind();
             }
-            GroupOtherBenefits = ApiHelper.RestApiAccess.GetGroupOtherBenefits(masterGroupId,benefitId);
+            GroupOtherBenefits = ApiHelper.RestApiAccess.GetGroupOtherBenefits(masterGroupId, benefitId);
             foreach (var group in GroupOtherBenefits)
             {
                 group.GroupMasterID = masterGroupId;
