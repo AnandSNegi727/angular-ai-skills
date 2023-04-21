@@ -81,6 +81,13 @@ namespace ATI.Loyalty.WebApp
             get => (ViewState[GROUPEDITID] != null) ? (int)ViewState[GROUPEDITID] : (int)0;
             set => ViewState[GROUPEDITID] = value;
         }
+        private int SessionUserId
+        {
+            get
+            {
+                return Convert.ToInt32(Session["LoginUserId"]);
+            }
+        }
         protected void Page_Load(object sender, EventArgs e)
         {            
             if (Session["GROUPPERMISSIONS"] != null)
@@ -555,7 +562,17 @@ namespace ATI.Loyalty.WebApp
 
                 Group groupForCreation = new Group();
                 if (GroupEditId > 0)
+                {
                     groupForCreation.GroupMasterID = GroupEditId;
+                    groupForCreation.UpdatedDTO = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
+                    groupForCreation.UpdatedBy = SessionUserId;
+                }
+                else
+                {
+                    groupForCreation.CreatedDTO = new DateTimeOffset(GetCurrentDefaultPropertyDateTime());
+                    groupForCreation.CreatedBy = SessionUserId;
+                }
+
                 groupForCreation.GroupName = txtGroupName.Text;
                 groupForCreation.GroupTypeID= ddlGroupType.SelectedItem.Value;
                 groupForCreation.GroupAddress = new Models.BO.MasterData.Address();
@@ -577,6 +594,7 @@ namespace ATI.Loyalty.WebApp
                 groupAttribute.RewardCode = string.IsNullOrWhiteSpace(txtRewardCode.Text) ? null : txtRewardCode.Text;
 
                 groupForCreation.GroupAttribute = groupAttribute;
+                groupForCreation.InterfaceID = InterfacesEnum.OasisLoyaltyWeb;
 
                 try
                 {

@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -38,7 +38,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.Thread_Test
             Mock<ITransaction> mTransaction = new Mock<ITransaction>();
             mTransaction.Name = "test";
             transactions.Add(mTransaction.Object);
-            Unity.CheckRegistered<ITransactionSource>(_transactionSource.Object);
+            UnityContainer.Unity.CheckRegistered<ITransactionSource>(_transactionSource.Object);
         }
         #endregion
 

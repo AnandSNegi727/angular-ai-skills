@@ -10,6 +10,8 @@ using System.Configuration;
 using System.Reflection;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Business.System.Configuration;
+using UnityContainer = ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace GiftPointsRedemptionClient
 {
@@ -26,7 +28,8 @@ namespace GiftPointsRedemptionClient
             if (SetConnectionStringValues())
             {
                 App.IsConnectionStringFetched = true;
-                ConfigurationBLL configurationBLL = new ConfigurationBLL(GlobalConstants.OasisLoyaltyDB);
+                ConfigurationBLL configurationBLL = new ConfigurationBLL();
+
                 App.PropertyId = configurationBLL.GetPropertyIdFromCode(CardSwipeConfig.CorpProp);
                 InitializeComponent();
                 App.ObjAwardPurchasesDetail = new Entities.AwardPurchasesDetail();
@@ -52,7 +55,7 @@ namespace GiftPointsRedemptionClient
         private bool SetConnectionStringValues()
         {
             bool areValuesSet = false;
-            ConfigurationServiceHelper configurationServiceHelper = new ConfigurationServiceHelper();
+            ConfigurationServiceHelper  configurationServiceHelper = new ConfigurationServiceHelper();
             string backendApiUrl = ConfigurationManager.AppSettings[GlobalConstants.BACKEND_API_URL].ToString();
             string identityServerUrl = ConfigurationManager.AppSettings[GlobalConstants.IDENTITY_SERVER_URL].ToString();
             string clientSecret = ConfigurationManager.AppSettings[GlobalConstants.CLIENT_SECRET].ToString();
@@ -62,7 +65,7 @@ namespace GiftPointsRedemptionClient
             {
                 try
                 {
-                    string  decryptedClientSecret = configurationServiceHelper.DecryptClientSecret(clientSecret);
+                    string decryptedClientSecret = configurationServiceHelper.DecryptClientSecret(clientSecret);
                     if (string.IsNullOrWhiteSpace(decryptedClientSecret))
                     {
                         App.IsClientSecretDecrypted = false;
@@ -82,6 +85,10 @@ namespace GiftPointsRedemptionClient
 
                     collection.SetValue(settings, true);
                     areValuesSet = true;
+
+                    if (!UnityContainer.Unity.IsRegistered<IRepositoryHelper>())
+                        UnityContainer.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
+
                 }
                 catch
                 {
