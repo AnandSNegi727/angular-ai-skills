@@ -1253,7 +1253,13 @@ namespace ATI.Loyalty.WebApp
                 lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
+            if (Convert.ToDateTime(txtStartDate.Text) + DateTime.Parse(txtStartTime.Text).TimeOfDay < DateTime.Now)
+            {
+                lblCateringErrorMessage.Text = Localize("INVALID_DATETIME");
+                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
 
+            }
             if (string.IsNullOrEmpty(txtCompAmount.Text))
             {
                 lblCateringErrorMessage.Text = Localize("COST_ERROR");
@@ -1422,9 +1428,15 @@ namespace ATI.Loyalty.WebApp
             if (string.IsNullOrEmpty(txtTransportationStartTime.Text))
             {
                 lblTransportationErrorMessage.Text = Localize("TIME_ERROR");
-
                 lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
+            }
+            if(Convert.ToDateTime(txtTransportationStartDate.Text) + DateTime.Parse(txtTransportationStartTime.Text).TimeOfDay < DateTime.Now)
+            {
+                lblTransportationErrorMessage.Text = Localize("INVALID_DATETIME");
+                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
             }
 
             if (string.IsNullOrEmpty(txtTotalCostTransportation.Text))
@@ -1550,6 +1562,14 @@ namespace ATI.Loyalty.WebApp
                 lblOthersNShowErrorMessage.Text = Localize("TIME_ERROR");
                 lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
+            }
+
+            if (Convert.ToDateTime(txtOtherStartDate.Text) + DateTime.Parse(txtOtherStartTime.Text).TimeOfDay < DateTime.Now)
+            {
+                lblOthersNShowErrorMessage.Text = Localize("INVALID_DATETIME");
+                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
             }
 
             if (string.IsNullOrEmpty(txtOtherCompAmount.Text))
