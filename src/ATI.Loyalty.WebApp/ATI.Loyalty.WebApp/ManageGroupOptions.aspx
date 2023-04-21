@@ -241,14 +241,14 @@
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text="Date" Visible="true" />
-                                                <div class="input-group date datepicker" id="startDate">
+                                                <div class="input-group date datepicker" id="startDate" style="padding:1px;">
                                                     <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>
                                                 </div>
                                             </div>
-                                            <div class="col-2 col-md-2 text-left mt-1">
+                                            <div class="col-2 col-md-2 text-left">
                                                 <asp:Label runat="server" Text="Time" Visible="true" />
                                                 <div class="input-group date timePicker" id="startTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#startTime"></asp:TextBox>
@@ -271,17 +271,17 @@
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
-                                                <asp:TextBox ID="txtNoOfGuests" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtNoOfGuests" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
-                                                <asp:TextBox ID="txtCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
+                                                <asp:TextBox ID="txtCompAmount" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>                                         
                                         </div>
+                                            </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtTotalCost" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtTotalCost" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -367,13 +367,13 @@
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFUNITS%>' Visible="true" />
-                                                <asp:TextBox ID="txtNoOfUnits" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtNoOfUnits" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtTotalCostTransportation" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtTotalCostTransportation" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -464,17 +464,17 @@
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherNoOfGuests" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherNoOfGuests" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                              <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherCompAmount" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtIOtherTotalCost" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtIOtherTotalCost" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -525,6 +525,42 @@
     <script src="js/utility.js" type="text/javascript"></script>
 
     <script type="text/javascript">
+        function ValidateDecimal(evt) {
+    var e = event || evt;
+    var charCode = e.which || e.keyCode;
+    var dot;
+    if (charCode == 13) {
+        return false;
+    }
+    if (charCode == 46) {
+        // Allow only 1 decimal point ('.')...
+        if ((evt.value) && (evt.value.indexOf('.') >= 0))
+            return false;
+        else
+            return true;
+    }
+    else if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+        return false;
+    }
+}
+
+function ValidateDeciamlScale(evt) {
+    if (evt.value != null && evt.value.includes('.')) {
+        const values = evt.value.split('.');
+        if (values.length > 1) {
+            var scalingLength = $("[id$='hdnScalingLength']").val();
+            scalingLength = scalingLength == '' || scalingLength == undefined ? 4 : scalingLength;
+            if (values[1].length == scalingLength) {
+                return true;
+            }
+            else if (values[1].length > scalingLength) {
+                values[1] = values[1].substring(0, scalingLength);
+                $('#' + evt.id).val(values[0] + '.' + values[1]);
+            }
+        }
+    }
+}
+
         function RenderPlanNamesMultiSelectDropDown() {
             $('.multiselected-list').multiselect({
                 buttonClass: 'form-control text-left',

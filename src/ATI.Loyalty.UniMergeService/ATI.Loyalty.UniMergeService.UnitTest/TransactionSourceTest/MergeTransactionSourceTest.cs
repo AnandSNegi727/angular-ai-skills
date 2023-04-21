@@ -7,7 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using OasisLoyalty.UniMergeService.Business.TransactionSource;
 
@@ -36,11 +36,11 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionSourceTest
             _logger = new Mock<ILogger>();
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
             _transactionFactory = new Mock<IGenericTransactionFactory<MergeTransactionDetail>>();
-            Unity.CheckRegistered<ILogger>(_logger.Object);
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            Unity.RegisterInstance<ILogger>(_logger.Object);
-            Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(_transactionFactory.Object);
+            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<ILogger>(_logger.Object);
+            UnityContainer.Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(_transactionFactory.Object);
             _mergeTransactionSource = new MergeTransactionSource();
         }
         #endregion

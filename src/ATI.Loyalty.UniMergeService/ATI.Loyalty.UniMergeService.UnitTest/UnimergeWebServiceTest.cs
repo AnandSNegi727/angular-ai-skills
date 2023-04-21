@@ -1,6 +1,6 @@
 ﻿using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
@@ -63,13 +63,13 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Initialise()
         {
             _logger = new Mock<ILogger>();
-            Unity.CheckRegistered<ILogger>(_logger.Object);
+            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
             _uniMergeServiceDAL = new Mock<IUniMergeServiceDAL>();
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeServiceDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_uniMergeServiceDAL.Object);
             _balanceDAL = new Mock<IBalanceDAL>();
-            Unity.CheckRegistered<IBalanceDAL>(_balanceDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IBalanceDAL>(_balanceDAL.Object);
             _exclusionManager = new Mock<IExclusionManager>();
-            Unity.CheckRegistered<IExclusionManager>(_exclusionManager.Object);
+            UnityContainer.Unity.CheckRegistered<IExclusionManager>(_exclusionManager.Object);
             unimergeWebService = new UniMergeWebService(_uniMergeServiceDAL.Object, _logger.Object, _balanceDAL.Object, _exclusionManager.Object);
         }
         #endregion

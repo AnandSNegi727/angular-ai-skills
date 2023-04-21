@@ -87,7 +87,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnGroup_Click(object sender, EventArgs e)
         {
             var selected = sender as LinkButton;
-            int grpId = 1; //To Change
+            int groupId = 0;
+            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
+            {
+                groupId =Convert.ToInt32(Request.QueryString["groupId"]);
+            }
             if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
@@ -133,7 +137,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (manageContacts != null)
                 {
                     Group_Action = selected.ID;
-                    manageContacts.BindExistingContactPersons(grpId);
+                    manageContacts.BindExistingContactPersons(groupId);
                     ShowWarningModal();
                 }
                 else
@@ -180,23 +184,23 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnContactPerson:
                     btnContactPerson.AddCssClass("active");
-                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&grpId={grpId}", false);
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&groupId={grpId}", false);
                     break;
 
                 case BtnOptions:
                     btnOptions.AddCssClass("active");
 
-                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&grpId={grpId}", false);
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&groupId={grpId}", false);
                     break;
 
                 case BtnPatrons:
                     btnPatrons.AddCssClass("active");
-                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&grpId={grpId}", false);
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&groupId={grpId}", false);
                     break;
 
                 case BtnGroupBalanceRundown:
                     btnGroupBalanceRundown.AddCssClass("active");
-                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}&grpId={grpId}", false);
+                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}&groupId={grpId}", false);
                     break;
             }
         }
@@ -215,19 +219,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnContactPerson:
-                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&grpId={grpId}");
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&groupId={grpId}");
                     break;
 
                 case BtnOptions:
-                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&grpId={grpId}");
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&groupId={grpId}");
                     break;
 
                 case BtnPatrons:
-                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&grpId={grpId}");
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&groupId={grpId}");
                     break;
 
                 case BtnGroupBalanceRundown:
-                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}&grpId={grpId}");
+                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}&groupId={grpId}");
                     break;
 
             }

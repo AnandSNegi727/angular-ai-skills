@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Foreign_Enrollment;
@@ -35,9 +35,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public ForeignEnrollmentTransaction(MergeTransactionDetail data)
         {
             _data = data;
-            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
-            _logger = Unity.Resolve<ILogger>();
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
+            _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
         }
         #endregion
 

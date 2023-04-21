@@ -328,7 +328,7 @@
     <value>Upload Source:</value>
   </data>
   <data name="UserDoesNotHavePermissions" xml:space="preserve">
-    <value>User does not have permissions to use this function</value>
+    <value>User does not have permission to access the application</value>
   </data>
   <data name="UserNameMissing" xml:space="preserve">
     <value>Please enter Username</value>

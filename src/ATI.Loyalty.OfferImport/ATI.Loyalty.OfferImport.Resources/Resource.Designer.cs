@@ -997,7 +997,7 @@ namespace ATI.Loyalty.OfferImport.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to User does not have permissions to use this function.
+        ///   Looks up a localized string similar to User does not have permission to access the application.
         /// </summary>
         public static string UserDoesNotHavePermissions {
             get {
