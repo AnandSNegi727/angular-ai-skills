@@ -27,3 +27,9 @@
 .text-left {
     text-align: left !important;
 }
+
+
+.ratingrowalign {
+    font-style: italic !important;
+    padding-left: 40px !important;
+}    
