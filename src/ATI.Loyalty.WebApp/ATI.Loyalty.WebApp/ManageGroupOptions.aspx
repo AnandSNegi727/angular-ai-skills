@@ -6,6 +6,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
     </script>
+    </script>
     <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -51,7 +52,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div id="dvContent" class="card-body">
+                                                    <div runat="server" id="dvContent" class="card-body">
                                                         <div class="row">
                                                             <div class="col-12 col-md-12">
                                                                 <div class="card">
@@ -84,7 +85,8 @@
                                                                                             </div>
                                                                                             <div class="col-9">
                                                                                                 <asp:LinkButton ID="btnConfigureBenefits" runat="server" Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnConfigureBenefits_Click" OnCommand="btnConfigureBenefits_Command" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>' />
-                                                                                            </div>
+                                                                                           <asp:Label runat="server" ID="LblStatus" CssClass='<%# Convert.ToBoolean(Eval("IsConfigured")) ? "btn-circle btn-sm bg-green ml-3" : "btn-circle btn-sm bg-danger ml-3"%>' />
+                                                                                                </div>
                                                                                         </div>
                                                                                     </ItemTemplate>
                                                                                 </asp:Repeater>

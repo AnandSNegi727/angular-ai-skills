@@ -37,7 +37,7 @@ namespace ATI.Loyalty.WebApp
         #region CommonConstants
         private const string WEBSITE_REGEX = "^(http:\\/\\/www\\.|https:\\/\\/www\\.|http:\\/\\/|https:\\/\\/)?[a-z0-9]+([\\-\\.]{1}[a-z0-9]+)*\\.[a-z]{2,5}(:[0-9]{1,5})?(\\/.*)?$";
         private const string COUNTRY = "Country";
-        private const string COUNTRY_CODE_ID = "CountryCodeID";                
+        private const string COUNTRY_CODE_ID = "CountryCodeID";
         private const string STATE_CODE_DESC = "StateCodeDesc";
         private const string STATE_CODE_ID = "StateCodeID";
         private const string CITY_CODE_ID = "CityCodeID";
@@ -66,7 +66,7 @@ namespace ATI.Loyalty.WebApp
         private const string CONTACTADMINONERROR = "ContactAdminOnError";
         #endregion
 
-        private GroupPermissionInfo groupPermission = null;        
+        private GroupPermissionInfo groupPermission = null;
         private PropertyManager _objPropertyManager = new PropertyManager();
         private Group groupForEdit;
         private List<Property> allProperties;
@@ -75,7 +75,7 @@ namespace ATI.Loyalty.WebApp
         {
             get => (ViewState[COUNTRY] != null) ? (List<Country>)ViewState[COUNTRY] : new List<Country>();
             set => ViewState[COUNTRY] = value;
-        }    
+        }
         private int GroupEditId
         {
             get => (ViewState[GROUPEDITID] != null) ? (int)ViewState[GROUPEDITID] : (int)0;
@@ -89,22 +89,22 @@ namespace ATI.Loyalty.WebApp
             }
         }
         protected void Page_Load(object sender, EventArgs e)
-        {            
+        {
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }           
+            }
 
             if (groupPermission != null && (groupPermission.GROUPMANAGEMENT || groupPermission.VIEWGROUPMANAGEMENT))
-            {               
+            {
                 if (!IsPostBack)
                 {
                     BindGroupTypes();
                     BindCountry();
                     BindProperties();
                     BindHosts();
-                    HandleEditGroup();                     
-                }                
+                    HandleEditGroup();
+                }
             }
             else
             {
@@ -117,14 +117,16 @@ namespace ATI.Loyalty.WebApp
             if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
             {
                 var groupId = GroupEditId = Convert.ToInt32(Request.QueryString["groupId"]);
+
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
+                Session["GroupInfo"] = groupForEdit;
                 RestoreControlsState(groupForEdit);
             }
         }
 
         private void RestoreControlsState(Group groupForEdit)
         {
-            txtGroupName.Text= groupForEdit.GroupName;
+            txtGroupName.Text = groupForEdit.GroupName;
             txtGroupStartDate.Text = groupForEdit.StartDate.Value.Date.ToString();
             txtGroupEndDate.Text = groupForEdit.EndDate.Value.Date.ToString();
 
@@ -146,21 +148,21 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    ddlState.SelectedIndex=-1;
+                    ddlState.SelectedIndex = -1;
                 }
-                ddlState_SelectedIndexChanged(null, null);  
+                ddlState_SelectedIndexChanged(null, null);
                 if (groupForEdit.GroupAddress.CityCodeID.HasValue)
                 {
                     ddlCity.SelectedValue = groupForEdit.GroupAddress.CityCodeID.Value.ToString();
                 }
                 else
                 {
-                    ddlCity.SelectedIndex=-1;
+                    ddlCity.SelectedIndex = -1;
                 }
                 txtZip.Text = groupForEdit.GroupAddress.ZipCode;
             }
-            if(groupForEdit.GroupAttribute != null)
-            { 
+            if (groupForEdit.GroupAttribute != null)
+            {
                 txtWebsite.Text = groupForEdit.GroupAttribute.Website;
                 txtRewardCode.Text = groupForEdit.GroupAttribute.RewardCode;
                 txtNote.Text = groupForEdit.GroupAttribute.Note;
@@ -172,24 +174,24 @@ namespace ATI.Loyalty.WebApp
 
         private void CheckGroupUpdatePermissions()
         {
-            if(groupPermission.VIEWGROUPMANAGEMENT && !groupPermission.GROUPMANAGEMENT)
-                btnSave.Enabled=false;
+            if (groupPermission.VIEWGROUPMANAGEMENT && !groupPermission.GROUPMANAGEMENT)
+                btnSave.Enabled = false;
         }
 
         private void DisableFieldsIfGroupStarted(Group group)
         {
             DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
-            if(group.StartDate.Value.Date<=currentDefaultPropertyDateTime.Date)
+            if (group.StartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
             {
                 txtGroupStartDate.Enabled = false;
                 txtGroupEndDate.Enabled = false;
                 chkActive.Enabled = false;
-                lstExcludedProperties.Enabled= false;
-                lstPropertiesIncluded.Enabled= false;
-                btnAddAllProperty.Enabled=false;
-                btnRemoveAllProperty.Enabled=false;
-                btnAddOneProperty.Enabled=false;
-                btnRemoveOneProperty.Enabled=false;
+                lstExcludedProperties.Enabled = false;
+                lstPropertiesIncluded.Enabled = false;
+                btnAddAllProperty.Enabled = false;
+                btnRemoveAllProperty.Enabled = false;
+                btnAddOneProperty.Enabled = false;
+                btnRemoveOneProperty.Enabled = false;
             }
 
         }
@@ -205,7 +207,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     selectedProperties.Add(matchedProperty);
                     remainingProperties.RemoveAll(p => p.PropertyID == propertyId);
-                }                
+                }
             }
             BindListBoxProperties(lstPropertiesIncluded, selectedProperties);
             BindListBoxProperties(lstExcludedProperties, remainingProperties);
@@ -215,7 +217,7 @@ namespace ATI.Loyalty.WebApp
 
         private void SetSelectedHosts(Group groupForEdit)
         {
-            if(groupForEdit.GroupHosts != null && groupForEdit.GroupHosts.Count>0)
+            if (groupForEdit.GroupHosts != null && groupForEdit.GroupHosts.Count > 0)
             {
                 foreach (var hostId in groupForEdit.GroupHosts)
                 {
@@ -228,9 +230,9 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active=true});
+                IEnumerable<GroupType> groupTypes = ApiHelper.RestApiAccess.GetGroupTypes(new Models.BO.Filter.Group.GroupTypeFilter() { Active = true });
                 if (groupTypes != null && groupTypes.Count() > 0)
-                {                    
+                {
                     UIUtility.BindDropDown(ddlGroupType, groupTypes, GROUPTYPENAME, GROUPTYPEID);
                 }
             }
@@ -249,7 +251,7 @@ namespace ATI.Loyalty.WebApp
                     List<State> states = ApiHelper.RestApiAccess.GetAllStatesByCountryId(CountryCodeId);
                     if (states != null && states.Count > 0)
                     {
-                        UIUtility.BindDropDown(ddlState, states, STATE_CODE_DESC, STATE_CODE_ID);                       
+                        UIUtility.BindDropDown(ddlState, states, STATE_CODE_DESC, STATE_CODE_ID);
                     }
                     else
                     {
@@ -273,7 +275,7 @@ namespace ATI.Loyalty.WebApp
             if (Country != null)
                 selectedCountryCodeMasterID = Country.CountryCodeMasterID;
             return selectedCountryCodeMasterID;
-        }              
+        }
         private void BindCountry()
         {
             try
@@ -298,7 +300,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 ddlState.Items.Clear();
-                ddlCity.Items.Clear();                
+                ddlCity.Items.Clear();
                 FillStatesNotIncluded(GetCountryCodeMasterId(Convert.ToInt64(ddlcountry.SelectedValue)));
                 UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
             }
@@ -313,8 +315,8 @@ namespace ATI.Loyalty.WebApp
             {
                 ddlCity.Items.Clear();
                 var states = new List<long>();
-                bool isValidStateId=Int64.TryParse(ddlState.SelectedValue, out long stateId);
-                if (isValidStateId && stateId>=0)
+                bool isValidStateId = Int64.TryParse(ddlState.SelectedValue, out long stateId);
+                if (isValidStateId && stateId >= 0)
                 {
                     states.Add(Convert.ToInt64(ddlState.SelectedValue));
                     FillCityNotIncluded(states);
@@ -322,13 +324,13 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
-                }                
+                }
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex.ToString());
             }
-        }      
+        }
 
         private void FillCityNotIncluded(List<long> selectedStateCodeIds)
         {
@@ -339,9 +341,9 @@ namespace ATI.Loyalty.WebApp
                     string jsonSelectedStateCodeIds = JsonConvert.SerializeObject(selectedStateCodeIds);
                     List<City> cities = ApiHelper.RestApiAccess.GetAllCitiesByStatesCodeIds(jsonSelectedStateCodeIds);
                     if (cities != null && cities.Count > 0)
-                    {                      
-                        UIUtility.BindDropDown(ddlCity, cities.Where(p => !string.IsNullOrEmpty(p.CityCodeDesc)).OrderBy(p => p.CityCodeDesc), CITY_CODE_DESC, CITY_CODE_ID);                      
-                    }    
+                    {
+                        UIUtility.BindDropDown(ddlCity, cities.Where(p => !string.IsNullOrEmpty(p.CityCodeDesc)).OrderBy(p => p.CityCodeDesc), CITY_CODE_DESC, CITY_CODE_ID);
+                    }
                     else
                     {
                         UIUtility.BindDropDown(ddlCity, new List<City>(), CITY_CODE_DESC, CITY_CODE_ID);
@@ -430,7 +432,7 @@ namespace ATI.Loyalty.WebApp
                 DataSet ds = _objPropertyManager.GetAllProperty(0);
                 if (ds != null && ds.Tables[0] != null)
                 {
-                    DataTable table = ds.Tables[0];                    
+                    DataTable table = ds.Tables[0];
                     allProperties = ConversionHelper.ConvertDataTableToList<Property>(table);
                     BindListBoxProperties(lstExcludedProperties, allProperties);
                 }
@@ -442,8 +444,8 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void BindListBoxProperties(ListBox listBox, List<Property> properties)
-        {            
-            listBox.DataSource = properties?.OrderBy(p => p.PropertyName); 
+        {
+            listBox.DataSource = properties?.OrderBy(p => p.PropertyName);
             listBox.DataValueField = "PropertyID";
             listBox.DataTextField = "PropertyName";
             listBox.DataBind();
@@ -454,7 +456,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 lstBoxHost.Items.Clear();
-                var propertyIds=GetSelectedPropertyIds();
+                var propertyIds = GetSelectedPropertyIds();
                 if (propertyIds.Count() > 0)
                 {
                     IEnumerable<Host> hosts = ApiHelper.RestApiAccess.GetHostByPropertyId(propertyIds);
@@ -464,7 +466,7 @@ namespace ATI.Loyalty.WebApp
                         lstBoxHost.DataSource = hosts;
                         lstBoxHost.DataTextField = HOSTNAME;
                         lstBoxHost.DataValueField = HOSTID;
-                        lstBoxHost.DataBind();                       
+                        lstBoxHost.DataBind();
                     }
                 }
             }
@@ -476,7 +478,7 @@ namespace ATI.Loyalty.WebApp
 
         private IEnumerable<long> GetSelectedPropertyIds()
         {
-            List<long> propertyIds= new List<long>();
+            List<long> propertyIds = new List<long>();
             for (int i = lstPropertiesIncluded.Items.Count - 1; i >= 0; i--)
             {
                 Int64.TryParse(lstPropertiesIncluded.Items[i].Value.ToString(), out long propertyId);
@@ -488,27 +490,27 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateForm()
         {
             lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-            if(string.IsNullOrWhiteSpace(txtGroupName.Text))
+            if (string.IsNullOrWhiteSpace(txtGroupName.Text))
             {
                 lblMessageGroup.Text = Localize(MANDATORYGROUPNAME);
                 return false;
             }
-            if(ddlGroupType.SelectedIndex == 0)
+            if (ddlGroupType.SelectedIndex == 0)
             {
                 lblMessageGroup.Text = Localize(MANDATORYGROUPTYPE);
                 return false;
-            }        
+            }
 
             var groupStartDate = txtGroupStartDate.Text;
             var groupEndDate = txtGroupEndDate.Text;
-            var dateValidationMessage=ValidateDates(groupStartDate, groupEndDate);
+            var dateValidationMessage = ValidateDates(groupStartDate, groupEndDate);
 
             if (!string.IsNullOrWhiteSpace(dateValidationMessage))
             {
                 lblMessageGroup.Text = Localize(dateValidationMessage);
                 return false;
             }
-            if(!string.IsNullOrWhiteSpace(txtWebsite.Text) && !Regex.Match(txtWebsite.Text, WEBSITE_REGEX).Success)
+            if (!string.IsNullOrWhiteSpace(txtWebsite.Text) && !Regex.Match(txtWebsite.Text, WEBSITE_REGEX).Success)
             {
                 lblMessageGroup.Text = Localize(WEBSITEVALIDATION);
                 return false;
@@ -518,9 +520,9 @@ namespace ATI.Loyalty.WebApp
                 lblMessageGroup.Text = Localize(PROPERTYMANDATORY);
                 return false;
             }
-            
+
             return true;
-        }        
+        }
 
         private string ValidateDates(string groupStartDate, string groupEndDate)
         {
@@ -555,7 +557,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
-        {           
+        {
             if (ValidateForm())
             {
                 lblMessageGroup.Text = String.Empty;
@@ -574,15 +576,15 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 groupForCreation.GroupName = txtGroupName.Text;
-                groupForCreation.GroupTypeID= ddlGroupType.SelectedItem.Value;
+                groupForCreation.GroupTypeID = ddlGroupType.SelectedItem.Value;
                 groupForCreation.GroupAddress = new Models.BO.MasterData.Address();
-                groupForCreation.GroupAddress.Address1= string.IsNullOrWhiteSpace(txtAddress1.Text)?null: txtAddress1.Text;
-                groupForCreation.GroupAddress.Address2= string.IsNullOrWhiteSpace(txtAddress2.Text) ? null : txtAddress2.Text;
+                groupForCreation.GroupAddress.Address1 = string.IsNullOrWhiteSpace(txtAddress1.Text) ? null : txtAddress1.Text;
+                groupForCreation.GroupAddress.Address2 = string.IsNullOrWhiteSpace(txtAddress2.Text) ? null : txtAddress2.Text;
                 groupForCreation.GroupAddress.CountryCodeID = GetDdlSelectedValue(ddlcountry);
                 groupForCreation.GroupAddress.StateCodeID = GetDdlSelectedValue(ddlState);
                 groupForCreation.GroupAddress.CityCodeID = GetDdlSelectedValue(ddlCity);
                 groupForCreation.GroupAddress.ZipCode = string.IsNullOrWhiteSpace(txtZip.Text) ? null : txtZip.Text;
-                groupForCreation.Active= chkActive.Checked;
+                groupForCreation.Active = chkActive.Checked;
                 groupForCreation.GroupHosts = GetHosts();
                 groupForCreation.GroupProperties = GetSelectedPropertyIds().ToList();
                 groupForCreation.StartDate = ConvertToDateTime(txtGroupStartDate.Text);
@@ -601,42 +603,47 @@ namespace ATI.Loyalty.WebApp
                     var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForCreation);
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = Localize(GROUPSAVED);
+
+                    groupForCreation.GroupMasterID = Convert.ToInt32(res);
+                    Session["GroupInfo"] = groupForCreation;
+
+
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     LoggingManager.WriteError(ex.ToString());
-                    bool errorParsedSuccessfully=false;
+                    bool errorParsedSuccessfully = false;
                     ErrorModel errorModel = null;
                     try
                     {
                         errorParsedSuccessfully = WebAppPageHelper.TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
                     }
                     catch (Exception parsingException)
-                    {                        
+                    {
                         ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, parsingException.ToString());
                     }
-                    if (errorParsedSuccessfully && errorModel != null && !string.IsNullOrWhiteSpace(errorModel.ErrorCode) 
+                    if (errorParsedSuccessfully && errorModel != null && !string.IsNullOrWhiteSpace(errorModel.ErrorCode)
                                                                       && errorModel.ErrorCode.Equals(((int)ErrorMessageEnum.GroupAlreadyExist).ToString()))
                     {
                         lblMessageGroup.Text = Localize(GROUPNAMEVALIDATION);
-                    }       
+                    }
                     else
                     {
                         lblMessageGroup.Text = Globalize(CONTACTADMINONERROR);
                     }
                 }
             }
-        }        
+        }
         protected void btnCancel_Click(object sender, EventArgs e)
-        {           
+        {
             Response.Redirect("GroupManagement.aspx");
 
         }
-                    
+
 
         private long? GetDdlSelectedValue(DropDownList dropDownList)
         {
-            if (dropDownList.SelectedIndex <=0)
+            if (dropDownList.SelectedIndex <= 0)
                 return null;
             return Convert.ToInt64(dropDownList.SelectedItem.Value);
         }
@@ -656,7 +663,7 @@ namespace ATI.Loyalty.WebApp
 
         private DateTime? ConvertToDateTime(string textDate)
         {
-            DateTime.TryParse(textDate, out DateTime dateTime);            
+            DateTime.TryParse(textDate, out DateTime dateTime);
             return dateTime;
         }
     }
