@@ -240,6 +240,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lbOffers;
 
         /// <summary>
+        /// btnAddOffer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddOffer;
+
+        /// <summary>
         /// divPeriodicAward control.
         /// </summary>
         /// <remarks>
@@ -787,6 +796,24 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblOthersNShowErrorMessage;
+
+        /// <summary>
+        /// updPnlOfferSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updPnlOfferSearch;
+
+        /// <summary>
+        /// uc_AdvanceOfferSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_AdvanceOfferSearch uc_AdvanceOfferSearch;
 
         /// <summary>
         /// hdnRowIndex control.

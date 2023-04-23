@@ -153,9 +153,12 @@
                                             PageSize="10"/>
                                     </div>
                                 </div>
-                                <div class="row justify-content-center">
-                                    <div class="col-3 align-self-center">
+                                <div class="row">
+                                    <div class="col-11 align-self-center">
                                         <asp:Label ID="lblErrorMessage" CssClass="error" runat="server"></asp:Label>
+                                    </div>
+                                    <div class="col-1 align-content-end">
+                                        <asp:Button ID="btnSelectOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Text="Select"  /><%--OnClick="btnSelectOffer_Click"--%>
                                     </div>
                                 </div>
                             </asp:Panel>

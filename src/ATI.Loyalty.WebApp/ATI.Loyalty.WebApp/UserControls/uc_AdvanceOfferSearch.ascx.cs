@@ -333,7 +333,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = true;
                         e.Row.Cells[(int)RowIndex.OfferAmount].Visible = true;
                         e.Row.Cells[(int)RowIndex.CorpProps].Visible = true;
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER; ;
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
                         e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
@@ -380,14 +380,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         e.Row.Cells[(int)RowIndex.No].Visible = false;
                         e.Row.Cells[(int)RowIndex.OfferMasterId].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferName].Visible = true;
-                        e.Row.Cells[(int)RowIndex.OfferCode].Visible = true;
-                        e.Row.Cells[(int)RowIndex.OfferTypeName].Visible = true;
-                        e.Row.Cells[(int)RowIndex.OfferStartDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = true;
-                        e.Row.Cells[(int)RowIndex.OfferAmount].Visible = true;
-                        e.Row.Cells[(int)RowIndex.CorpProps].Visible = true;
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = _objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER; ;
+                        e.Row.Cells[(int)RowIndex.OfferName].Visible = false;
+                        e.Row.Cells[(int)RowIndex.OfferCode].Visible = false;
+                        e.Row.Cells[(int)RowIndex.OfferTypeName].Visible = false;
+                        e.Row.Cells[(int)RowIndex.OfferStartDate].Visible = false;
+                        e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = false;
+                        e.Row.Cells[(int)RowIndex.OfferAmount].Visible = false;
+                        e.Row.Cells[(int)RowIndex.CorpProps].Visible = false;
+                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = false;
                         e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
                         e.Row.Cells[(int)RowIndex.Action].Visible = false;
                         e.Row.Cells[(int)RowIndex.Active].Visible = false;
