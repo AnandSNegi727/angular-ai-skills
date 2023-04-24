@@ -803,6 +803,8 @@
                                                             </asp:DropDownList>
                                                             <asp:TextBox runat="server" ID="txtGroups" CssClass="form-control form-control-sm" Text='<%# Eval("CriteriaValue") %>' ReadOnly="true" Enabled="false" />
                                                             <asp:Label runat="server" ID="CriteriaType" Visible="false" Width="0px" Text='<%# Eval("CriteriaType") %>' />
+                                                            <asp:Label runat="server" ID="GroupMasterIDs" Visible="false" Width="0px" Text='<%# Eval("GroupMasterIDs") %>' />
+
                                                         </td>
                                                         <td>
                                                             <asp:LinkButton ID="ImageButton2" runat="server" CssClass="btn btn-tool bg-danger" CommandName="Delete" CommandArgument='<%#Eval("CriteriaID") %>' ToolTip="Delete">
