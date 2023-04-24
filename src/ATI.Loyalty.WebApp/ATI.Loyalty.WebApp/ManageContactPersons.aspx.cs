@@ -83,10 +83,10 @@ namespace ATI.Loyalty.WebApp
             {
                 lblErrorMainMessage.Text = String.Empty;
                 int masterGroupId = 0;
-                if (Request.QueryString["groupId"] != null
-                       && int.TryParse(Request.QueryString["groupId"], out int groupId))
+                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+                if (masterGroup != null)
                 {
-                    masterGroupId = groupId;
+                    masterGroupId = masterGroup.GroupMasterID;
                 }
                 GetContactTypes();
                 BindExistingContactPersons(masterGroupId);
@@ -437,10 +437,10 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 int masterGroupId = 0;
-                if (Request.QueryString["groupId"] != null
-           && int.TryParse(Request.QueryString["groupId"], out int groupId))
+                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+                if (masterGroup != null)
                 {
-                    masterGroupId = groupId;
+                    masterGroupId = masterGroup.GroupMasterID;
                 }
                 if (ContactIdsToAdd?.Any() == true)
                 {

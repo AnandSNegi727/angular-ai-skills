@@ -819,6 +819,7 @@ namespace ATI.Loyalty.WebApp.ConfigurableExclusion
                 btnExcludeOne.Text = "\r\n <i class=\"fa fa-2x fa-step-backward text-info\"></i>\r\n";
             }
             chkActive.Enabled = !plan.IsActiveOnPlayer;
+            lstProperty.Enabled = !plan.IsActiveOnPlayer;
         }
 
         /// <summary>
