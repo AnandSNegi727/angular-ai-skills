@@ -126,10 +126,10 @@
                                         </asp:DropDownList>                                          
                                     </div>
                                     <div class="col-1">
-                                        <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
+                                        <%--<button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
                                             <span class="spinner-border spinner-border-sm"></span>
                                             Search
-                                        </button>
+                                        </button>--%>
                                         <asp:Button ID="btnSearchResult" Text="<%$Resources:Search %>" runat="server" OnClientClick="ShowLoadButton();" CssClass="btn btn-sm btn-info mt-3" Font-Size="Small" OnClick="btnSearchResult_Click" />
                                     </div>
 
@@ -149,16 +149,13 @@
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="false"
                                             EmptyDataText="<%$Resources:NoOfferFound %>"
-                                            
+                                            ShowFooter ="false"
                                             PageSize="10"/>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-11 align-self-center">
+                                <div class="row justify-content-center">
+                                    <div class="col-12 align-self-center">
                                         <asp:Label ID="lblErrorMessage" CssClass="error" runat="server"></asp:Label>
-                                    </div>
-                                    <div class="col-1 align-content-end">
-                                        <asp:Button ID="btnSelectOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Text="Select"  /><%--OnClick="btnSelectOffer_Click"--%>
                                     </div>
                                 </div>
                             </asp:Panel>

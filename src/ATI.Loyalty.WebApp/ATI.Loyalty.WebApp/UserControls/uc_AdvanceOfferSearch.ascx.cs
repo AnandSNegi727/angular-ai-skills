@@ -1,29 +1,27 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Models.BO.Filter.Group;
-using ATI.Loyalty.Models.BO.Group;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.WebApp.Entity;
-using Entity;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using System.Web.UI.WebControls;
-using Groups = ATI.Loyalty.WebApp.Entity;
+using Ati.Buckets.Models.BO.BucketStore;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using Entity;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using System.Reflection;
-using ATI.Loyalty.Common.Shared.BucketApiEnums;
-using ATI.Loyalty.Common.Data;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -57,10 +55,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             set
             {
                 ViewState["Offers"] = value;
-                Session["GroupOffers"] = value;
             }
         }
 
+        public List<SearchOffer> SelectedOffers
+        {
+            get => (ViewState["SelectedOffers"] != null) ? (List<SearchOffer>)ViewState["SelectedOffers"] : new List<SearchOffer>();
+            set
+            {
+                ViewState["SelectedOffers"] = value;
+                //Session["SelectedOffers"] = value;
+            }
+        }
         /// <summary>
         /// Gets or sets the currency collection.
         /// </summary>
@@ -145,10 +151,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool PositiveActionVisible { get; set; } = false;
         public bool StatusEnabled { get; set; } = true;
         public bool StatusDataColumnVisible { get; set; } = true;
-
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
+
         private const int PageVisible = 5;
+        public string SelectedOfferIds { get; set; }
+        public List<long> FilteredProperties { get; set; }
+
         /// <summary>
         /// The object group permission
         /// </summary>
@@ -160,11 +169,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
             }
-            LoadGroupSearch();
+            LoadOfferSearch();
             if (!this.IsPostBack)
             {
                 BindBuckets();
-                //this.SetUIGroupTypes();
+                this.BindProperties(lbProperties);
                 btnSearchResult_Click(sender, e);
             }
             else
@@ -173,7 +182,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private void LoadGroupSearch()
+        private void LoadOfferSearch()
         {
             grid_OfferList.CheckBoxVisible = CheckBoxVisible;
             grid_OfferList.PageSize = PageSize;
@@ -231,7 +240,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError($"Error occurred while selecting row in Groups' grid : {ex}");
+                LoggingManager.WriteError($"Error occurred while selecting row in Offer's grid : {ex}");
             }
         }
         protected void grid_OfferList_ViewClicking(object sender, EventArgs e)
@@ -246,7 +255,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError($"Error occurred while viewing row in Groups' grid : {ex}");
+                LoggingManager.WriteError($"Error occurred while viewing row in Offer's grid : {ex}");
             }
         }
 
@@ -311,6 +320,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     Offers = Offers;
                 }
                 BindCustomGrid(DBUtil.ListToDataTable<SearchOffer>(Offers));
+                SelectedOffers = Offers.Where(x => x.Active).ToList();
             }
             catch (Exception ex)
             {
@@ -376,23 +386,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                         e.Row.Cells[(int)RowIndex.Action].Text = Localize("Action");
                     }
                     break;
-                case DataControlRowType.Footer:
-                    {
-                        e.Row.Cells[(int)RowIndex.No].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferMasterId].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferName].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferCode].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferTypeName].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferStartDate].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = false;
-                        e.Row.Cells[(int)RowIndex.OfferAmount].Visible = false;
-                        e.Row.Cells[(int)RowIndex.CorpProps].Visible = false;
-                        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = false;
-                        e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Action].Visible = false;
-                        e.Row.Cells[(int)RowIndex.Active].Visible = false;
-                    }
-                    break;
+                //case DataControlRowType.Footer:
+                //    {
+                //        e.Row.Cells[(int)RowIndex.No].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.OfferMasterId].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.OfferName].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.OfferCode].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.OfferTypeName].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.OfferStartDate].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.OfferEndDate].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.OfferAmount].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.CorpProps].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.PrivateStatus].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.PropertyNames].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                //        e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                //    }
+                //    break;
                 case DataControlRowType.DataRow:
                     {
                         e.Row.Cells[(int)RowIndex.No].Visible = false;
@@ -472,6 +482,42 @@ namespace ATI.Loyalty.WebApp.UserControls
             return (txtCampaignCode.Text?.Trim().Equals(string.Empty) == true ? null : txtCampaignCode.Text?.Trim());
         }
 
+        private void BindProperties(ListBox listBox)
+        {
+            listBox.Items.Clear();
+            try
+            {
+                var objConfigurationPropertyManager = new ConfigurationPropertyManager();
+                StringBuilder sbPropertyList = (StringBuilder)Session["LoginProperties"];
+                DataSet dsProperty = new DataSet();
+                dsProperty = objConfigurationPropertyManager.getConfigurationProperty(sbPropertyList.ToString(), false);
+                if (dsProperty.Tables[0].Rows.Count > 0)
+                {
+                    DataView dv = dsProperty.Tables[0].DefaultView;
+                    dv.Sort = "PropertyDesc";
+                    foreach (DataRowView row in dv)
+                    {
+                        ListItem lsitem = new ListItem
+                        {
+                            Text = row["PropertyName"].ToString(),
+                            Value = row["PropertyID"].ToString()
+                        };
+                        listBox.Items.Add(lsitem);
+                        dv.Sort = "PropertyName";
+                    }
+
+                    foreach (ListItem item in listBox.Items)
+                    {
+                        item.Selected = true;
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
 
         //private List<int> GetUIGroupTypes()
         //{
@@ -503,20 +549,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             var objOffer = new DashBoardOfferManager();
             var lstMasterOffers = new List<MasterOffer>(); 
             var lstSearchOffers = new List<SearchOffer>();
-            //GroupFilter groupFilter = new GroupFilter()
-            //{
-            //    Active = true,
-            //    ContactName = this.GetUIContactName(),
-            //    EndDate = txtEndDate.Text,
-            //    GroupName = this.GetUIGroupName(),
-            //    IncludeExpiredGroups = this.GetIncludeExpiredGroups(),
-            //    StartDate = txtStartDate.Text,
-            //    Skip = skip,
-            //    Top = top//,
-            //    //GroupTypeIDs = this.GetUIGroupTypes()
-            //};
-            string propertyIds = "1,2";
+            var allListItems = lbProperties.Items.Cast<ListItem>();
+            var selectedProperty = allListItems.Where(item => item.Selected).Select(y => Convert.ToInt64(y.Value)).ToList();
+            string propertyIds = selectedProperty.Count > 0 ? string.Join(",", selectedProperty) : string.Join(",", allListItems.Select(y => Convert.ToInt64(y.Value)).ToList());
             long defaultPropertyID = 1;
+            if (Session[GlobalConstants.DEFAULTPROP] != null)
+                defaultPropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
             DateTime? validFrom = null, validTo = null;
             var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
             lblErrorMessage.Text = string.Empty;
@@ -566,10 +604,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     isPrivate = (ddlIsPrivate.SelectedValue.Equals("1")) ? true : false;
             else
                 isPrivate = false;
-            //var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
             lstMasterOffers = objOffer.GetNotAssignedOffer(playerID: 0, propertyIDs : string.IsNullOrEmpty(propertyIds) ? Session["ASSIGNEDPROPERTIES"].ToString() : propertyIds,
                                                            defaultPropertyID: defaultPropertyID, isPrivate : isPrivate, skip: skip, top: top, offerName: GetUIOfferName(), 
-                                                           validFrom: validFrom, validTo: validTo);
+                                                           validFrom: validFrom, validTo: validTo, 
+                                                           campaignCode: string.IsNullOrWhiteSpace(txtCampaignCode.Text) ? null : txtCampaignCode.Text, 
+                                                           selectedOfferIds: SelectedOfferIds, 
+                                                           isAdvanceSearch: false);
 
             if (lstMasterOffers != null && lstMasterOffers.Count > 0)
             {
@@ -581,22 +621,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     OfferTypeName = x.OfferTypeName,
                     OfferStartDate = x.AvailableStartDate.ToString("d", CultureInfo.InvariantCulture),
                     OfferEndDate = x.AvailableEndDate.ToString("d", CultureInfo.InvariantCulture),
-                    PropertyNames = x.PropertyName,
-                    CorpProps = x.PropertyName,
+                    PropertyNames = x.PropertyNames,
+                    CorpProps = x.CorpProps,
                     OfferAmount = GetFormattedBalance(x.OfferTypeName, x.Amount),
                     PrivateStatus = x.IsPrivate ? Localize("Y") : Localize("N")
                 }).ToList();
             }
-            //groups = groupsData.Select(x => new Groups.GroupModel
-            //{
-            //    GroupMasterID = x.GroupMasterID,
-            //    Status = x.Active.GetValueOrDefault().ToString(),
-            //    ContactName = x.ContactName,
-            //    EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
-            //    StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
-            //    GroupName = x.GroupName,
-            //    GroupTypeName = x.GroupTypeName
-            //}).ToList();
             return lstSearchOffers;
         }
 
@@ -776,11 +806,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             return new Tuple<int, int>(dataPrecision, bucket.CurrencyID);
         }
         #endregion Currency Logic 
-
-        private bool GetIncludeExpiredGroups()
-        {
-            return this.IsPostBack;
-        }
        
         private DateTime? GetUIDate(TextBox txtDate)
         {
@@ -788,6 +813,22 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || !DateTime.TryParseExact(txtDate.Text, ATI.Loyalty.Models.Constants.DateTimeFormats.MM_dd_yyyy, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime resolvedDate)) ?
                 default(Nullable<DateTime>)
                 : resolvedDate;
+        }
+
+        /// <summary>
+        /// Resets the control.
+        /// </summary>
+        public void ResetControl()
+        {
+            ClearControlValue();
+            grid_OfferList.ClearDataSource();
+        }
+
+        private void ClearControlValue()
+        {
+            txtCampaignCode.Text = txtOfferName.Text = txtStartDate.Text = txtEndDate.Text = string.Empty;
+            ddlIsPrivate.SelectedIndex = 0;
+            lbProperties.ClearSelection();
         }
     }
 }

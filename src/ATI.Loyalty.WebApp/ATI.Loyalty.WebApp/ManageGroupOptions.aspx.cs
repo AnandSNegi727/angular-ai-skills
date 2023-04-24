@@ -173,7 +173,11 @@ namespace ATI.Loyalty.WebApp
             get => ViewState["SelectedBenefitId"] != null ? (int)ViewState["SelectedBenefitId"] : (int)0;
             set => ViewState["SelectedBenefitId"] = value;
         }
-
+        private List<SearchOffer> SelectedBenefitOffers
+        {
+            get => (ViewState["SelectedBenefitOffers"] != null) ? (List<SearchOffer>)ViewState["SelectedBenefitOffers"] : new List<SearchOffer>();
+            set => ViewState["SelectedBenefitOffers"] = value;
+        }
         enum RowIndex
         {
             No = 0,
@@ -1942,26 +1946,63 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                //if (sender == null)
-                //{
-                //    ucEventOfferSearch.Contorl = Localize("UcBlock");
-                //}
-                //else
-                //{
-                //    ucEventOfferSearch.Contorl = Localize("UcManageEvent");
-                //}
+               // uc_AdvanceOfferSearch.ResetControl();
 
-                //lblMessage.Text = "";
-                //ucEventOfferSearch.ResetControl();
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "OfferSearchPopUp", "OfferSearchPopUp('Offer Search');", true);
                 updPnlOfferSearch.Update();
+
+                
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnAddOffer_Click", "EVTManageEventsEdit", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
+        protected void uc_CustomDataListOffer_Deleting(object sender, EventArgs e)
+        {
+            try
+            {
+                DataListItem data = (DataListItem)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnDataKeyValue = (HiddenField)data.FindControl("hdnDataKeyValue");
+                long.TryParse(hdnDataKeyValue.Value, out long offerId);
+                var selectedOffers = uc_AdvanceOfferSearch.SelectedOffers;
+                if (selectedOffers?.Any() == true)
+                {
+                    selectedOffers.Remove(selectedOffers.Find(x => x.OfferMasterId == offerId));
+                }
+                BindSelectedOffers(ToDataTable(selectedOffers));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+
+        protected void btnSelectOfferSearch_Click(object sender, EventArgs e)
+        {
+            if (uc_AdvanceOfferSearch.SelectedOffers != null)
+            {
+                var selectedOffers = uc_AdvanceOfferSearch.SelectedOffers;
+                BindSelectedOffers(ToDataTable(uc_AdvanceOfferSearch.SelectedOffers?.OrderBy(x => x.OfferName).ToList()));
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
+        }
+
+        protected void btnCancelOfferSearch_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAdvanceOfferSearchPopup');", true);
+        }
+
+
+        private void BindSelectedOffers(DataTable data)
+        {
+            uc_CustomDataListOffer.DataSource = data;
+            uc_CustomDataListOffer.DataKeyName = "OfferMasterId";
+            uc_CustomDataListOffer.DisplayFieldName = "OfferName";
+            uc_CustomDataListOffer.DataBind();
+        }
         #endregion
     }
 }

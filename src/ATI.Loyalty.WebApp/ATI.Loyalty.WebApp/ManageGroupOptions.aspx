@@ -3,6 +3,8 @@
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 <%@ Register Src="~/UserControls/uc_AdvanceOfferSearch.ascx" TagPrefix="ucAOS" TagName="uc_AdvanceOfferSearch" %>
+<%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="ucCDLOffer" TagName="uc_CustomDataListOffer" %>
+
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
@@ -147,7 +149,10 @@
                                                                                 <asp:Label ID="lblOffersHeader" runat="server" Text='<%$Resources:OFFERS%>'></asp:Label>
                                                                             </div>
                                                                             <div class="col-7">
-                                                                                <asp:ListBox runat="server" ID="lbOffers" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                                <ucCDLOffer:uc_CustomDataListOffer runat="server" id="uc_CustomDataListOffer" 
+                                                                                    DeleteVisible="true" 
+                                                                                    RepeatColumns="5"
+                                                                                    OnDeleting="uc_CustomDataListOffer_Deleting"/>
                                                                             </div>
                                                                             <div class="col-2">
                                                                                 <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Text="Add/Change Offer" OnClick="btnAddOffer_Click" />
@@ -535,6 +540,13 @@
                                      CheckBoxVisible="true" 
                                      PositiveActionVisible ="false"/>
                             </div>
+
+                            <div class="row">
+                            <div class="col-12 text-right">
+                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                               <asp:Button ID="btnSelectOfferSearch" Class="btn btn-secondary" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="Select" ToolTip="Select" />
+                            </div>
+                        </div>
                         </div>
                     </ContentTemplate>
                 </asp:UpdatePanel>
@@ -750,6 +762,10 @@ function startTimeChanged2(ev) {
         function OfferSearchPopUp(title) {
             $("#divAdvanceOfferSearchPopup .modal-title").html(title);
             $("#divAdvanceOfferSearchPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function HideModelPopUp(divId) {
+            parent.hideModalPopup(divId);
         }
     </script>
 </asp:Content>

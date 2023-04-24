@@ -51,6 +51,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         public string ActionText { get; set; } = "Delete";
         public bool PositiveActionVisible { get; set; } = false;
         public bool NegativeActionVisible { get; set; } = false;
+        public bool ShowFooter { get; set; } = true;
         public string ActionPositiveCss { get; set; } = "btn btn-info";
         public string ActionPositiveText { get; set; } = "Redeem";
         public string ActionNegetiveText { get; set; } = "Void";
@@ -91,6 +92,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             this.ConfigurePageSize();
             uc_GridView.DataSource = DataSource;
             uc_GridView.DataKeyNames = DataKeyNames;
+            uc_GridView.ShowFooter = ShowFooter;
             uc_GridView.DataBind();
         }
 

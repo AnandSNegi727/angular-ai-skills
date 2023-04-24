@@ -3249,6 +3249,7 @@
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
+    <Content Include="UserControls\uc_CustomDataList.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_AdvanceOfferSearch.ascx" />
     <Content Include="UserControls\uc_GroupSearchView.ascx" />
@@ -5758,6 +5759,13 @@
     </Compile>
     <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.designer.cs">
       <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.designer.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_GroupSearchView.ascx.cs">
       <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
