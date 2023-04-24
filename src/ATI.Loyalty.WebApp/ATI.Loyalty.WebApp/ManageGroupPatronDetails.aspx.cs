@@ -33,8 +33,7 @@ namespace ATI.Loyalty.WebApp
         private const string YES = "Y";
         private const string NO = "N";
         private const string GROUP_LIST_PAGE_INDEX = "GroupListPageIndex";
-        private GroupPermissionInfo _objGroupPermission = null;
-        private int LastSelectedRow = 0;
+        private GroupPermissionInfo _objGroupPermission = null;        
 
         enum RowIndex { ID = 0, UniversalPlayerID = 1, PlayerName = 2, Earner = 3, Redeemer = 4 }
 
@@ -228,8 +227,7 @@ namespace ATI.Loyalty.WebApp
 
         private List<GroupPlayer> GetPatrons(string PlayerIds = "", int top = 50, int skip = 0)
         {
-            List<GroupPlayer> players = GetPatronsFromServer();
-            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, PlayerIds, top, skip);
+            List<GroupPlayer> players = GetPatronsFromServer(top:top, skip: skip);           
             if (GroupPatrons?.Any() == true)
             {
                 GroupPatrons.AddRange(players);
@@ -321,10 +319,11 @@ namespace ATI.Loyalty.WebApp
                 BindGridForPagination();
             }
             catch (Exception ex)
-            {
-                lblErrorMessage.Text = "Error, see log for more details.";
+            {                
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS"); ;
                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                 LoggingManager.WriteError(ex.Message);
+                BindGridForPagination();
             }
         }
 
@@ -335,7 +334,7 @@ namespace ATI.Loyalty.WebApp
             var row = gvPlayers.SelectedRow;            
             patron.GroupMasterID = GroupMasterId;            
             patron.UniversalPlayerID = row.Cells[(int)RowIndex.UniversalPlayerID].Text;
-
+            patron.Active = true;
             CheckBox chkEarner = (CheckBox)row.FindControl("chkEarner");
             patron.IsEarner = Convert.ToBoolean(chkEarner.Checked);
 
@@ -348,6 +347,7 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateControl()
         {
             bool result = true;
+            lblErrorMessage.Text = string.Empty;
             if (gvPlayers.SelectedRow == null)
             {
                 lblErrorMessage.Text = Localize("PLEASE_SELECT_A_PLAYER_TO_UPDATE");
@@ -418,21 +418,8 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<GroupPlayer> players = new List<GroupPlayer>();
-                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, txtPlayerSearch.Text);
-                if (result != null
-                    && result.Count() > 0)
-                {
-                    players = result.Select(s => new GroupPlayer()
-                    {
-                        Id = s.PlayerID.GetValueOrDefault(),
-                        UniversalPlayerID = s.UniversalPlayerID,
-                        PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName}",
-                        Earner = s.IsEarner.GetValueOrDefault(),
-                        Redeemer = s.IsRedeemer.GetValueOrDefault()
-                    }).ToList();                    
-                }
-                GroupPatrons = players;
+                lblErrorMessage.Text = string.Empty;
+                List<GroupPlayer> players = GetPatronsFromServer(GetDistinctPlayerIdsToSearch());                                
                 GroupPatrons = GroupPatrons.DistinctBy(x => x.Id).ToList();
                 BindGridForPagination();
             }
@@ -440,6 +427,17 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private string GetDistinctPlayerIdsToSearch()
+        {
+            string PlayersToSearch = txtPlayerSearch.Text;
+            if (!string.IsNullOrEmpty(PlayersToSearch))
+            {
+                var distictPatronIdsList = PlayersToSearch.Split(',').Select( s => s.Trim()).ToList().Distinct();
+                PlayersToSearch = string.Join(",", distictPatronIdsList);
+            }
+            return PlayersToSearch;
         }
 
         private List<GroupPlayer> GetPatronsFromServer(string PlayerIds = "", int top = 50, int skip = 0)

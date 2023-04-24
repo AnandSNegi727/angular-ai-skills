@@ -26,7 +26,7 @@
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
-                                                        <asp:Label ID="lblPlayerSearch" runat="server" Text='<%$Resources:UNIVERSAL_ID %>'></asp:Label>
+                                                        <asp:Label ID="lblPlayerSearch" runat="server" Text='<%$Resources:PLAYER_ID %>'></asp:Label>
                                                         <asp:TextBox ID="txtPlayerSearch" CssClass="form-control form-control-sm disabled" runat="server" />
                                                     </div>
                                                     <div class="col-3 col-md-3" style="padding-top: 23px;">
@@ -50,10 +50,10 @@
                                                             </EmptyDataTemplate>
                                                             <Columns>
                                                                 <asp:BoundField DataField="Id" Visible="false" HeaderText="<%$Resources:ID %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
-                                                                <asp:BoundField DataField="UniversalPlayerId" HeaderText="<%$Resources:UNIVERSAL_ID %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
+                                                                <asp:BoundField DataField="UniversalPlayerId" HeaderText="<%$Resources:PLAYER_ID %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="20%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />
                                                                 <asp:BoundField DataField="PlayerName" HeaderText="<%$Resources:PLAYER_NAME %>" HeaderStyle-HorizontalAlign="Left" ItemStyle-HorizontalAlign="Left" HeaderStyle-Width="20%" ItemStyle-Width="30%" HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left" />                                                                                                                                  
 
-                                                                <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Earner">
+                                                                <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:EARNER %>">
                                                                     <ItemTemplate>
                                                                         <div class="text-right py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
@@ -63,12 +63,10 @@
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
 
-
-                                                                <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Redeemer">
+                                                                <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:REDEEMER %>">
                                                                     <ItemTemplate>
                                                                         <div class="text-right py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
-
                                                                                 <asp:CheckBox ID="chkRedeemer" DataField="Redeemer"  runat="server" Checked='<%# Eval("Redeemer") %>'/>                                                                                                                                                                                                                   
                                                                             </div>
                                                                         </div>                                                                        
@@ -78,9 +76,8 @@
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Action">
                                                                     <ItemTemplate>
                                                                         <div class="text-right py-0 align-middle">
-                                                                            <div class="btn-group btn-group-sm">
-                                                                                
-                                                                                <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='Delete' OnClick="btnDelete_Click" />                                                                               
+                                                                            <div class="btn-group btn-group-sm">                                                                                
+                                                                                <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:DELETE %>' OnClick="btnDelete_Click" />                                                                               
                                                                             </div>
                                                                         </div>
                                                                         <asp:HiddenField ID="hdnRowIndex" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
@@ -89,12 +86,11 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%">
                                                                     <HeaderTemplate>
-                                                                        <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="Download" OnClick="lnkDownload_Click">
+                                                                        <asp:LinkButton ID="lnkDownload" runat="server" ToolTip="<%$Resources:DOWNLOAD %>" OnClick="lnkDownload_Click">
                                                                         <i class="fa fa-solid fa-download"></i>
                                                                         </asp:LinkButton>
                                                                     </HeaderTemplate>
                                                                 </asp:TemplateField>
-
 
                                                             </Columns>
                                                         </asp:GridView>
@@ -106,12 +102,11 @@
                                                         <asp:Label ID="lblErrorMessage" runat="server"></asp:Label>
                                                     </div>
                                                 </div>
-
                                             </div>
 
-                                            <div class="card-footer text-right">                                                
-                                                <asp:Button ID="SaveBtn" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="SaveBtn_Click" />
-                                                <asp:Button ID="CancelBtn" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnBack_Click" />                                                
+                                            <div class="card-footer text-right">                                               
+                                                <asp:Button ID="CancelBtn" runat="server" Text="<%$Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClick="btnBack_Click" />
+                                                <asp:Button ID="SaveBtn" runat="server" Text="<%$Resources:SAVE %>" CssClass="btn btn-sm btn-info" OnClick="SaveBtn_Click" />                                                                                                
                                             </div>
                                         </div>
                                     </div>
