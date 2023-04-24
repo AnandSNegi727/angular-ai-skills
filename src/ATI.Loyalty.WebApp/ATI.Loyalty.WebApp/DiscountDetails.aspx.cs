@@ -148,7 +148,7 @@ namespace ATI.Loyalty.WebApp
         {
             uc_GroupSearchView.StartDate = txtStartDate.Text;
             uc_GroupSearchView.EndDate = txtEndDate.Text;
-            uc_GroupSearchView.GroupMasterIds = new List<long>();
+            uc_GroupSearchView.GroupMasterIds = new List<int>();
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             DiscountManager mgr = new DiscountManager();
             DataTable dt = mgr.GetDiscountCriteriaByDiscountID(DiscountID);
@@ -1355,8 +1355,8 @@ namespace ATI.Loyalty.WebApp
                         if (string.IsNullOrWhiteSpace(groups) && !string.IsNullOrWhiteSpace(groupMasterIDs.Text))
                         {
                             string[] groupIDs = groupMasterIDs.Text.Split(',');
-                            uc_GroupSearchView.GroupMasterIds = uc_GroupSearchView.Groups.Where(x => groupIDs.Any(y => x.GroupMasterID.ToString() == y)).Select(x => (long)x.GroupMasterID).ToList();
-                            LoggingManager.WriteError($"Repeater1_ItemDataBound :: DiscountDetails :: Refreshing Groups for #{uc_GroupSearchView.GroupMasterIds?.Count} GroupMasterIDs: {groupMasterIDs.Text}");
+                            uc_GroupSearchView.GroupMasterIds = uc_GroupSearchView.Groups.Where(x => groupIDs.Any(y => x.GroupMasterID.ToString() == y)).Select(x => (int)x.GroupMasterID).ToList();
+                            LoggingManager.WriteDebug($"Repeater1_ItemDataBound :: DiscountDetails :: Refreshing Groups for #{uc_GroupSearchView.GroupMasterIds?.Count} GroupMasterIDs: {groupMasterIDs.Text}");
                             uc_GroupSearchView.btnSearchResult_Click(null, null);
                         }
                         TxtGroups.Text = TxtGroups.Text.Length > 80 ? TxtGroups.Text.Substring(0, 80) + "..." : TxtGroups.Text;
@@ -1679,20 +1679,6 @@ namespace ATI.Loyalty.WebApp
                     ct.AddRange(temp);
 
                 }
-                //foreach(Criteria ctr in ct)
-                //{
-                //    if (ctr.CriteriaType.Equals("Group (equal to)", StringComparison.InvariantCultureIgnoreCase) && ctr.CriteriaValue == null)
-                //    {
-                //        var mgr = new DiscountManager();
-                //        if (lstDiscounts != null && !string.IsNullOrEmpty(lstDiscounts.SelectedValue))
-                //        {
-                //            mgr.DeleteCriteriaValue(Convert.ToInt64(ctr.CriteriaID), Convert.ToInt64(lstDiscounts.SelectedValue), _objGetSessionInfo.LoginName);
-                //        }
-                //        ct.Remove(ctr);
-                //        break;
-                //    }
-
-                //}
                 dt = ToDataTable(ct);
 
                 Repeater1.DataSource = dt;

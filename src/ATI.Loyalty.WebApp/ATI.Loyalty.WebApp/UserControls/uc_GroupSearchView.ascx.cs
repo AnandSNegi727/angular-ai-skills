@@ -47,8 +47,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool PositiveActionVisible { get; set; } = true;
         public bool StatusEnabled { get; set; } = true;
         public bool StatusDataColumnVisible { get; set; } = true;
-        public List<long> GroupMasterIds {
-            get => (ViewState["GroupMasterIds"] != null) ? (List<long>)ViewState["GroupMasterIds"] : new List<long>();
+        public List<int> GroupMasterIds {
+            get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
             set { ViewState["GroupMasterIds"] = value; }
         }
         public bool DownloadVisible { get; set; } = true;
@@ -175,7 +175,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private void BindGroups(int topRecords, int skip = 0, List<long> groupMasterIds = null)
+        private void BindGroups(int topRecords, int skip = 0, List<int> groupMasterIds = null)
         {
             var groups = this.GetUIGroups(top: topRecords, skip: skip, groupMasterIds);
             List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
@@ -402,7 +402,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
 
-        private List<Groups.GroupModel> GetUIGroups(int top = 10000, int skip = 0, List<long> groupMasterIds = null)
+        private List<Groups.GroupModel> GetUIGroups(int top = 10000, int skip = 0, List<int> groupMasterIds = null)
         {
             List<Groups.GroupModel> groups = new List<Groups.GroupModel>();
             GroupFilter groupFilter = new GroupFilter()

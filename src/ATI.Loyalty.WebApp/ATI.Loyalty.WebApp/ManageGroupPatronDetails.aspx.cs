@@ -144,7 +144,7 @@ namespace ATI.Loyalty.WebApp
         private List<GroupPlayer> GetPatrons()
         {
             List<GroupPlayer> players = new List<GroupPlayer>();
-            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
+            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId,String.Empty);
             if (result != null
                 && result.Count() > 0)
             {
