@@ -292,6 +292,10 @@ namespace ATI.Loyalty.WebApp
             }
 
         }
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
 
         public bool IsGroupOptionsChanged()
         {

@@ -66,6 +66,10 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
         private List<GroupBalance> GetBalanceFromAPI()
         {
             List<GroupBalance> groupBalances = new List<GroupBalance>();

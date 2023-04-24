@@ -91,7 +91,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
-                if (groupDefinitionPage != null && groupDefinitionPage.IsGroupDefinitionChanged())
+                if(groupDefinitionPage != null && !groupDefinitionPage.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupDefinitionPage != null && groupDefinitionPage.IsGroupDefinitionChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -104,7 +108,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupOptions.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupOptions groupOptions = this.Page as ManageGroupOptions;
-                if (groupOptions != null && groupOptions.IsGroupOptionsChanged())
+                if(groupOptions != null && groupOptions.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupOptions != null && groupOptions.IsGroupOptionsChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -117,6 +125,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupPatrons.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupPatrons manageGroupPatrons = this.Page as ManageGroupPatrons;
+                if (manageGroupPatrons != null && manageGroupPatrons.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
                 if (manageGroupPatrons != null && manageGroupPatrons.IsPatronListChanged())
                 {
                     Group_Action = selected.ID;
@@ -130,7 +142,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageContactPersons.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 var manageContacts = this.Page as ManageContactPersons;
-                if (manageContacts != null)
+                if(manageContacts != null && manageContacts.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (manageContacts != null)
                 {
                     int groupId = 0;
                     var group = (Group)Session["GroupInfo"];
@@ -146,7 +162,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupBalanceRundown.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 GroupBalanceRundown groupBalanceRundown = this.Page as GroupBalanceRundown;
-                if (groupBalanceRundown != null)
+                if(groupBalanceRundown != null && groupBalanceRundown.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupBalanceRundown != null)
                 {
                     Group_Action = selected.ID;
                     DoLinkActivation(selected.ID);
@@ -225,6 +245,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void ShowWarningModal()
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+        }
+
+        private void ShowGroupWarningModal()
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowGroupWarningModal();", true);
         }
 
         protected void btnDialogCancel_Click(object sender, EventArgs e)

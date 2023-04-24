@@ -63,6 +63,8 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddGroup_Click(object sender, EventArgs e)
         {
+            Session["GroupMasterId"] = null;
+            Session["GroupInfo"] = null;
             Response.Redirect("ManageGroupDefinition.aspx");
         }
 
