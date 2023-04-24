@@ -418,9 +418,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var group = (Group)Session["GroupInfo"];
                 DashBoardBucketAwardManager bucketAwardManager = new DashBoardBucketAwardManager();
-                string validFromDate = Request.QueryString["startDate"];
-                string validToDate = Request.QueryString["endDate"];
+                string validFromDate = group != null ? group.StartDate.HasValue ? group.StartDate.Value.ToString() : string.Empty: string.Empty;
+                string validToDate = group != null ? group.EndDate.HasValue ? group.EndDate.Value.ToString() : string.Empty : string.Empty; ;
                 var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
                 DateTime? validFrom = null, validTo = null;
                 if (!string.IsNullOrEmpty(validFromDate) && !string.IsNullOrEmpty(validToDate))
@@ -1185,10 +1186,11 @@ namespace ATI.Loyalty.WebApp
         protected void btnConfigureBenefits_Command(object sender, CommandEventArgs e)
         {
             int masterGroupId = 0;
-            if (Request.QueryString["groupId"] != null
-                   && int.TryParse(Request.QueryString["groupId"], out int groupId))
+
+            var group = (Group)Session["GroupInfo"];
+            if (group != null)
             {
-                masterGroupId = groupId;
+                masterGroupId = group.GroupMasterID;
             }
             string header;
             try
@@ -1505,10 +1507,10 @@ namespace ATI.Loyalty.WebApp
         {
             int result = -1;
             int masterGroupId = 0;
-            if (Request.QueryString["groupId"] != null
-                   && int.TryParse(Request.QueryString["groupId"], out int groupId))
+            var group = (Group)Session["GroupInfo"];
+            if(group != null)
             {
-                masterGroupId = groupId;
+                masterGroupId = group.GroupMasterID;
             }
             bool isValidated = ValidateCateringControls();
 
@@ -1693,10 +1695,10 @@ namespace ATI.Loyalty.WebApp
 
             int result = -1;
             int masterGroupId = 0;
-            if (Request.QueryString["groupId"] != null
-                   && int.TryParse(Request.QueryString["groupId"], out int groupId))
+            var group = (Group)Session["GroupInfo"];
+            if(group != null)
             {
-                masterGroupId = groupId;
+                masterGroupId = group.GroupMasterID;
             }
             bool isValidated = ValidateTransportationControls();
 
@@ -1924,10 +1926,10 @@ namespace ATI.Loyalty.WebApp
         {
             int result = -1;
             int masterGroupId = 0;
-            if (Request.QueryString["groupId"] != null
-                   && int.TryParse(Request.QueryString["groupId"], out int groupId))
+            var group = (Group)Session["GroupInfo"];
+            if(group != null)
             {
-                masterGroupId = groupId;
+                masterGroupId = group.GroupMasterID;
             }
             bool isValidated = ValidateOtherNShowsControls();
 

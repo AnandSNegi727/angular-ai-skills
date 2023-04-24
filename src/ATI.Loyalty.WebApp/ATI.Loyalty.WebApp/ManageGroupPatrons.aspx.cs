@@ -2,6 +2,7 @@
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -53,12 +54,13 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                if (Request.QueryString["groupId"] != null
-                    && int.TryParse(Request.QueryString["groupId"].ToString(), out int groupMasterId))
+                int groupMasterId = 0;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
                 {
-                    return groupMasterId;
+                    groupMasterId = group.GroupMasterID;
                 }
-                return 0;
+                return groupMasterId;
             }
         }
 
