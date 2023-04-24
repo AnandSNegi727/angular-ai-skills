@@ -114,14 +114,103 @@ namespace ATI.Loyalty.WebApp
 
         private void HandleEditGroup()
         {
-            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
+            if (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0)
             {
-                var groupId = GroupEditId = Convert.ToInt32(Request.QueryString["groupId"]);
+                var groupId = GroupEditId = Convert.ToInt32(Session["GroupMasterId"]);
 
                 groupForEdit = ApiHelper.RestApiAccess.GetGroupById(groupId);
                 Session["GroupInfo"] = groupForEdit;
                 RestoreControlsState(groupForEdit);
             }
+        }
+        public bool IsGroupDefinitionChanged()
+        {
+            bool isChanged = false;
+            try
+            {
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
+                {
+                    if (!string.Equals(group.GroupName, txtGroupName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                    ||!string.Equals(group.GroupTypeID, ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || group.StartDate == null && !string.IsNullOrEmpty(txtGroupStartDate.Text)
+                    || group.EndDate == null && !string.IsNullOrEmpty(txtGroupEndDate.Text)
+                    || !group.StartDate.Value.Date.ToShortDateString().Equals(txtGroupStartDate.Text)
+                    || !group.EndDate.Value.Date.ToShortDateString().Equals(txtGroupEndDate.Text)
+                    ||(group.GroupAddress != null && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
+                    ||(group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address1) && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
+                    ||(group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.Address1) && !string.IsNullOrEmpty(txtAddress1.Text))
+                    ||(group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address2) && !group.GroupAddress.Address2.Equals(txtAddress2.Text))
+                    || (group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.Address2) && !string.IsNullOrEmpty(txtAddress2.Text))
+                    || group.GroupAddress != null && group.GroupAddress.CountryCodeID.HasValue && !group.GroupAddress.CountryCodeID.ToString().Equals(ddlcountry.SelectedValue)
+                    || group.GroupAddress != null && !group.GroupAddress.CountryCodeID.HasValue && !string.IsNullOrEmpty(ddlcountry.SelectedItem.Text) && ddlcountry.SelectedIndex != 0
+                    || group.GroupAddress != null && group.GroupAddress.StateCodeID.HasValue && !group.GroupAddress.StateCodeID.ToString().Equals(ddlState.SelectedValue)
+                    || group.GroupAddress != null && !group.GroupAddress.StateCodeID.HasValue && !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
+                    || group.GroupAddress != null && group.GroupAddress.CityCodeID.HasValue && !group.GroupAddress.CityCodeID.ToString().Equals(ddlCity.SelectedValue)
+                    || group.GroupAddress != null && !group.GroupAddress.CityCodeID.HasValue && !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
+                    || group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !group.GroupAddress.ZipCode.Equals(txtZip.Text) 
+                    || group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !string.IsNullOrEmpty(txtZip.Text)
+                    || group.GroupAttribute != null && !group.GroupAttribute.RewardCode.Equals(txtRewardCode.Text)
+                    || group.GroupAttribute != null && !group.GroupAttribute.Website.Equals(txtWebsite.Text)
+                    || group.GroupAttribute != null && !group.GroupAttribute.Note.Equals(txtNote.Text)
+                    ||!group.Active.Equals(chkActive.Checked)
+                    || IsPropertyChanged(group.GroupProperties)
+                    || IsHostsChanged(group.GroupHosts))
+                    {
+                        isChanged = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageGroupDefinition", ex.ToString());
+            }
+            return isChanged;
+        }
+
+        private bool IsPropertyChanged(List<long> propertyGroups)
+        {
+            var isPropertyChanged = false;
+            if (lstPropertiesIncluded.Items.Count != propertyGroups.Count) { isPropertyChanged = true; return isPropertyChanged; }
+
+            var propertyGroupIds = propertyGroups.Select(p => p);
+            if (propertyGroupIds != null)
+            {
+                foreach (ListItem item in lstPropertiesIncluded.Items)
+                {
+                    long.TryParse(item.Value, out long id);
+
+                    if (!propertyGroupIds.Contains(id))
+                    {
+                        isPropertyChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isPropertyChanged;
+
+        }
+
+        private bool IsHostsChanged(List<long> hosts)
+        {
+            List<long> newHosts = GetHosts();
+            var isHostChanged = false;
+            if (newHosts.Count != hosts.Distinct().ToList().Count) { isHostChanged = true; return isHostChanged; }
+
+            var hostIds = hosts.Select(p => p);
+            if (hostIds != null)
+            {
+                foreach (var id in newHosts)
+                {
+                    if (!hostIds.Contains(id))
+                    {
+                        isHostChanged = true;
+                        break;
+                    }
+                }
+            }
+            return isHostChanged;
+
         }
 
         private void RestoreControlsState(Group groupForEdit)
