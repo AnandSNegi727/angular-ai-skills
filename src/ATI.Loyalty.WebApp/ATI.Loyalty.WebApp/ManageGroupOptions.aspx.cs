@@ -1514,6 +1514,13 @@ namespace ATI.Loyalty.WebApp
                     lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
+
+                if (Convert.ToInt32(txtNoOfGuests.Text) == 0)
+                {
+                    lblCateringErrorMessage.Text = Localize("GUESTS_NO_ZERO");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrEmpty(txtStartDate.Text))
                 {
                     lblCateringErrorMessage.Text = Localize("DATE_ERROR");
@@ -1533,6 +1540,18 @@ namespace ATI.Loyalty.WebApp
                     lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
 
+                }
+                DateTime? startDate = null;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
+                {
+                    startDate = group.StartDate;
+                }
+                if (startDate != null && DateTime.Parse(txtStartDate.Text).Date < startDate)
+                {
+                    lblCateringErrorMessage.Text = Localize("INVALID_GROUPDATETIME");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
                 }
                 if (string.IsNullOrEmpty(txtCompAmount.Text))
                 {
@@ -1711,6 +1730,13 @@ namespace ATI.Loyalty.WebApp
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
+
+                if (Convert.ToInt32(txtNoOfUnits.Text) == 0)
+                {
+                    lblTransportationErrorMessage.Text = Localize("UNITS_NO_ZERO");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrEmpty(txtTransportationStartDate.Text))
                 {
                     lblTransportationErrorMessage.Text = Localize("DATE_ERROR");
@@ -1730,6 +1756,19 @@ namespace ATI.Loyalty.WebApp
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
 
+                }
+
+                DateTime? startDate = null;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
+                {
+                    startDate = group.StartDate;
+                }
+                if(startDate != null && DateTime.Parse(txtTransportationStartDate.Text).Date < startDate)
+                {
+                    lblTransportationErrorMessage.Text = Localize("INVALID_GROUPDATETIME");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
                 }
 
                 if (string.IsNullOrEmpty(txtTotalCostTransportation.Text))
@@ -1865,6 +1904,12 @@ namespace ATI.Loyalty.WebApp
                     lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
+                if (Convert.ToInt32(txtOtherNoOfGuests.Text) > 0)
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("GUESTS_NO_ZERO");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrEmpty(txtOtherStartDate.Text))
                 {
                     lblOthersNShowErrorMessage.Text = Localize("DATE_ERROR");
@@ -1885,6 +1930,18 @@ namespace ATI.Loyalty.WebApp
                     lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
 
+                }
+                DateTime? startDate = null;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
+                {
+                    startDate = group.StartDate;
+                }
+                if (startDate != null && DateTime.Parse(txtOtherStartDate.Text).Date < startDate)
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("INVALID_GROUPDATETIME");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
                 }
 
                 if (string.IsNullOrEmpty(txtOtherCompAmount.Text))

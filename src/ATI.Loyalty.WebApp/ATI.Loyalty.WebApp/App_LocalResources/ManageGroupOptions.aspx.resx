@@ -201,8 +201,14 @@
   <data name="GUESTS_ERROR" xml:space="preserve">
     <value>Please enter the number of guests.</value>
   </data>
+  <data name="GUESTS_NO_ZERO" xml:space="preserve">
+    <value>Number of guests can not be zero</value>
+  </data>
   <data name="INVALID_DATETIME" xml:space="preserve">
     <value>Start Date Time cant be less than current date time</value>
+  </data>
+  <data name="INVALID_GROUPDATETIME" xml:space="preserve">
+    <value>Date can not be less than group's start date</value>
   </data>
   <data name="LOCATION" xml:space="preserve">
     <value>Location</value>
@@ -272,6 +278,9 @@
   </data>
   <data name="UNITS_ERROR" xml:space="preserve">
     <value>Please enter the number of units.</value>
+  </data>
+  <data name="UNITS_NO_ZERO" xml:space="preserve">
+    <value>Number of units can not be zero</value>
   </data>
   <data name="VALIDATION_AWARD_SELECTION" xml:space="preserve">
     <value>Please select atleast one Award</value>
