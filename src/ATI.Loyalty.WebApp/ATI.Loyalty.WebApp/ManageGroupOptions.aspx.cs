@@ -257,7 +257,6 @@ namespace ATI.Loyalty.WebApp
 
                     if (!IsPostBack)
                     {
-
                         masterGroupId = group.GroupMasterID;
 
                         DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
@@ -1123,7 +1122,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("TOTAL");
                 e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Font.Bold = true;
-                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = TotalCost.ToString() + "$";
+                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = "$" + TotalCost.ToString();
                 e.Row.Cells[(int)TransportationRowIndex.TotalCost].Font.Bold = true;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
@@ -1136,6 +1135,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].ToolTip = e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.VendorName].Text;
+                e.Row.Cells[(int)TransportationRowIndex.Notes].ToolTip = e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
                 e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
                 e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text;
                 e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text;
@@ -1156,7 +1156,7 @@ namespace ATI.Loyalty.WebApp
             txtTotalCostTransportation.Text = row.Cells[(int)TransportationRowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.TotalCost].Text;
             txtTransportationStartDate.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).Date.ToShortDateString();
             txtTransportationStartTime.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).TimeOfDay.ToString();
-            txtNotesTransportation.Text = row.Cells[(int)TransportationRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.Notes].Text;
+            txtNotesTransportation.Text = row.Cells[(int)TransportationRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.Notes].ToolTip;
             if (GroupStartDate != null)
             {
                 if (DateTime.Now > GroupStartDate)
@@ -1255,7 +1255,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 int benefitId = Convert.ToInt32(e.CommandArgument);
                                 SelectedBenefitId = benefitId;
-                                string headerName = Benefits.FirstOrDefault(x => x.BenefitID == benefitId).BenefitName;
+                                string headerName = Localize("CONFIGURE") + " " + Benefits.FirstOrDefault(x => x.BenefitID == benefitId).BenefitName;
                                 header = headerName;
                                 ResetOtherNShowsControls();
                                 BindOtherNShowControls(masterGroupId, benefitId);
@@ -1329,9 +1329,9 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.GroupCateringBenefitID].Visible = false;
                 e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("TOTAL");
                 e.Row.Cells[(int)RowIndex.NoOfGuests].Font.Bold = true;
-                e.Row.Cells[(int)RowIndex.TotalCost].Text = TotalCost.ToString() + "$";
+                e.Row.Cells[(int)RowIndex.TotalCost].Text ="$" + TotalCost.ToString();
                 e.Row.Cells[(int)RowIndex.TotalCost].Font.Bold = true;
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = CompCost.ToString() + "$";
+                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = "$" + CompCost.ToString();
                 e.Row.Cells[(int)RowIndex.CompAmopunt].Font.Bold = true;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
@@ -1346,7 +1346,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)RowIndex.CateringTypeName].ToolTip = e.Row.Cells[(int)RowIndex.CateringTypeName].Text;
                 e.Row.Cells[(int)RowIndex.LocationName].Text = e.Row.Cells[(int)RowIndex.LocationName].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.LocationName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.LocationName].Text;
                 e.Row.Cells[(int)RowIndex.VenueName].ToolTip = e.Row.Cells[(int)RowIndex.VenueName].Text;
-                e.Row.Cells[(int)RowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.Notes].Text;
+                e.Row.Cells[(int)RowIndex.Notes].ToolTip = e.Row.Cells[(int)RowIndex.Notes].Text;
+                e.Row.Cells[(int)RowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.Notes].Text;         
                 e.Row.Cells[(int)RowIndex.NoOfGuests].Text = e.Row.Cells[(int)RowIndex.NoOfGuests].Text;
                 e.Row.Cells[(int)RowIndex.CompAmopunt].Text = e.Row.Cells[(int)RowIndex.CompAmopunt].Text;
                 e.Row.Cells[(int)RowIndex.TotalCost].Text = e.Row.Cells[(int)RowIndex.TotalCost].Text;
@@ -1368,7 +1369,7 @@ namespace ATI.Loyalty.WebApp
             txtTotalCost.Text = row.Cells[(int)RowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.TotalCost].Text;
             txtStartDate.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).Date.ToShortDateString();
             txtStartTime.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).TimeOfDay.ToString();
-            txtNotes.Text = row.Cells[(int)RowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.Notes].Text;
+            txtNotes.Text = row.Cells[(int)RowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.Notes].ToolTip;
             if (GroupStartDate != null)
             {
                 if (DateTime.Now > GroupStartDate)
@@ -2051,7 +2052,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text = Localize("EVENTACTIVITY");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text = Localize("LOCATION");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].Text = Localize("VENUE");
-                e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text = Localize("UNITS");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text = Localize("GUESTS");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = Localize("COMPAMOUNT");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text = Localize("TOTALCOST");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text = Localize("DATETIME");
@@ -2067,9 +2068,9 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Visible = false;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text = Localize("TOTAL");
                 e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Font.Bold = true;
-                e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text = TotalCost.ToString() + "$";
+                e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text = "$" + TotalCost.ToString();
                 e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Font.Bold = true;
-                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = CompCost.ToString() + "$";
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = "$" + CompCost.ToString();
                 e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Font.Bold = true;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
@@ -2088,7 +2089,8 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].ToolTip = e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].Text;
-                e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].ToolTip = e.Row.Cells[(int)RowIndex.Notes].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text;           
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text);
                 CompCost += Convert.ToDecimal(e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text);
             }
@@ -2105,7 +2107,7 @@ namespace ATI.Loyalty.WebApp
             txtIOtherTotalCost.Text = row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text;
             txtOtherStartDate.Text = row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text).Date.ToShortDateString();
             txtOtherStartTime.Text = row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text).TimeOfDay.ToString();
-            txtOtherNotes.Text = row.Cells[(int)OtherBenefitsRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.Notes].Text;
+            txtOtherNotes.Text = row.Cells[(int)OtherBenefitsRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.Notes].ToolTip;
             txtEventActivities.Text = row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip;
             txtOtherCompAmount.Text = row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text;
             if (GroupStartDate != null)
