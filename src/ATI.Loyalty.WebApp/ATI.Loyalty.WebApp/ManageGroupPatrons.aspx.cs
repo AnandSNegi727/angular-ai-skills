@@ -304,6 +304,27 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public bool IsPatronListChanged()
+        {
+            bool isChanged = false;
+            try
+            {
+                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
+                if(!txtTotalPatrons.Text.Equals(result?.Count().ToString())
+                     || ((rblActionType.SelectedIndex == 1 || rblActionType.SelectedIndex == 2) && !string.IsNullOrEmpty(txtPlayer.Text))
+                     || (rblActionType.SelectedIndex == 0  && !string.IsNullOrEmpty(uploadPatronFile.FileName))
+                    )
+                {
+                    isChanged = true;
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageGroupPatrons", ex.ToString());
+            }
+            return isChanged;
+        }
+
         private void BindPatronDetails()
         {
             try

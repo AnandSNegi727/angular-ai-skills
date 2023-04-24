@@ -91,7 +91,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
-                if (groupDefinitionPage != null)
+                if (groupDefinitionPage != null && groupDefinitionPage.IsGroupDefinitionChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -104,7 +104,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupOptions.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupOptions groupOptions = this.Page as ManageGroupOptions;
-                if (groupOptions != null)
+                if (groupOptions != null && groupOptions.IsGroupOptionsChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -117,7 +117,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupPatrons.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupPatrons manageGroupPatrons = this.Page as ManageGroupPatrons;
-                if (manageGroupPatrons != null)
+                if (manageGroupPatrons != null && manageGroupPatrons.IsPatronListChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -140,10 +140,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     Group_Action = selected.ID;
                     manageContacts.BindExistingContactPersons(groupId);
-                    ShowWarningModal();
-                }
-                else
-                {
                     DoLinkActivation(selected.ID);
                 }
             }
@@ -153,10 +149,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (groupBalanceRundown != null)
                 {
                     Group_Action = selected.ID;
-                    ShowWarningModal();
-                }
-                else
-                {
                     DoLinkActivation(selected.ID);
                 }
             }
