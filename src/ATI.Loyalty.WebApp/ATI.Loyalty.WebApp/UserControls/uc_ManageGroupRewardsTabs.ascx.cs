@@ -235,7 +235,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnGroupGamingStatistics:
                     btnGroupGamingStatistics.AddCssClass("active");
-                    Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}&grpId={grpId}", false);
+                    Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}", false);
                     break;
 
             }
@@ -266,7 +266,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnGroupGamingStatistics:
-                    Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}&grpId={grpId}");
+                    Response.Redirect($"GroupGamingStatistics.aspx?tab={(int)GroupTabEnum.GamingStatistics}");
                     break;
             }
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
