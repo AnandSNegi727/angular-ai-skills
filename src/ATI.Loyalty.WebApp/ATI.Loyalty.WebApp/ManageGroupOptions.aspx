@@ -2,9 +2,13 @@
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc2" %>
 <%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_AdvanceOfferSearch.ascx" TagPrefix="ucAOS" TagName="uc_AdvanceOfferSearch" %>
+<%@ Register Src="~/UserControls/uc_CustomDataList.ascx" TagPrefix="ucCDLOffer" TagName="uc_CustomDataListOffer" %>
+
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
+    </script>
     </script>
     <link href="CSS/manage-group.css" rel="stylesheet" />
 </asp:Content>
@@ -51,7 +55,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div id="dvContent" class="card-body">
+                                                    <div runat="server" id="dvContent" class="card-body">
                                                         <div class="row">
                                                             <div class="col-12 col-md-12">
                                                                 <div class="card">
@@ -84,7 +88,8 @@
                                                                                             </div>
                                                                                             <div class="col-9">
                                                                                                 <asp:LinkButton ID="btnConfigureBenefits" runat="server" Text='<%$Resources:CONFIGURE%>' CssClass="btn btn-sm btn-info" OnClick="btnConfigureBenefits_Click" OnCommand="btnConfigureBenefits_Command" CommandName="Configure" CommandArgument='<%#Eval("BenefitID") %>' />
-                                                                                            </div>
+                                                                                           <asp:Label runat="server" ID="LblStatus" CssClass='<%# Convert.ToBoolean(Eval("IsConfigured")) ? "btn-circle btn-sm bg-green ml-3" : "btn-circle btn-sm bg-danger ml-3"%>' />
+                                                                                                </div>
                                                                                         </div>
                                                                                     </ItemTemplate>
                                                                                 </asp:Repeater>
@@ -145,8 +150,14 @@
                                                                             <div class="col-2">
                                                                                 <asp:Label ID="lblOffersHeader" runat="server" Text='<%$Resources:OFFERS%>'></asp:Label>
                                                                             </div>
-                                                                            <div class="col-9">
-                                                                                <asp:ListBox runat="server" ID="lbOffers" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                            <div class="col-7">
+                                                                                <ucCDLOffer:uc_CustomDataListOffer runat="server" id="uc_CustomDataListOffer" 
+                                                                                    DeleteVisible="true" 
+                                                                                    RepeatColumns="5"
+                                                                                    OnDeleting="uc_CustomDataListOffer_Deleting"/>
+                                                                            </div>
+                                                                            <div class="col-2">
+                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Text="Add/Change Offer" OnClick="btnAddOffer_Click" />
                                                                             </div>
                                                                         </div>
 
@@ -238,16 +249,16 @@
                                                 <asp:DropDownList ID="ddlCateringType" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
-                                                <asp:Label runat="server" Text="Date" Visible="true" />
-                                                <div class="input-group date datepicker" id="startDate">
+                                                <asp:Label runat="server" Text='<%$Resources:DATETIME%>' Visible="true" />
+                                                <div class="input-group date datepicker" id="startDate" style="padding:1px;">
                                                     <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="MM/DD/YYYY" ToolTip='<%$Resources:DATETIME%>' />
                                                     <span class="input-group-addon cal">
                                                         <em class="fa fa-calendar p-2"></em>
                                                     </span>
                                                 </div>
                                             </div>
-                                            <div class="col-2 col-md-2 text-left mt-1">
-                                                <asp:Label runat="server" Text="Time" Visible="true" />
+                                            <div class="col-2 col-md-2 text-left">
+                                                <asp:Label runat="server" Text='<%$Resources:TIME%>' Visible="true" />
                                                 <div class="input-group date timePicker" id="startTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#startTime"></asp:TextBox>
                                                     <div class="input-group-append" data-target="#startTime" data-toggle="datetimepicker">
@@ -269,17 +280,17 @@
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
-                                                <asp:TextBox ID="txtNoOfGuests" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtNoOfGuests" onkeypress="return ValidateDecimal(this);" MaxLength="6" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
-                                                <asp:TextBox ID="txtCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
+                                                <asp:TextBox ID="txtCompAmount" onkeypress="return ValidateDecimal(this);" MaxLength="10" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>                                         
                                         </div>
+                                            </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtTotalCost" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtTotalCost" onkeypress="return ValidateDecimal(this);" MaxLength="10" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -355,7 +366,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-2 col-md-2 text-left mt-1">
-                                                <asp:Label runat="server" Text="Time" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:TIME%>' Visible="true" />
                                                 <div class="input-group date timePicker" id="transportationStartTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtTransportationStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#transportationStartTime"></asp:TextBox>
                                                     <div class="input-group-append" data-target="#transportationStartTime" data-toggle="datetimepicker">
@@ -365,13 +376,13 @@
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFUNITS%>' Visible="true" />
-                                                <asp:TextBox ID="txtNoOfUnits" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtNoOfUnits" MaxLength="6" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtTotalCostTransportation" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtTotalCostTransportation" MaxLength="10" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-6 col-sm-6 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -452,7 +463,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-4 col-md-4 text-left mt-1">
-                                                <asp:Label runat="server" Text="Time" Visible="true" />
+                                                <asp:Label runat="server" Text='<%$Resources:TIME%>' Visible="true" />
                                                 <div class="input-group date timePicker" id="otherStartTime" data-target-input="nearest">
                                                     <asp:TextBox ID="txtOtherStartTime" CssClass="form-control form-control-sm datetimepicker-input timepicker" runat="server" data-target="#otherStartTime"></asp:TextBox>
                                                     <div class="input-group-append" data-target="#otherStartTime" data-toggle="datetimepicker">
@@ -462,17 +473,17 @@
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherNoOfGuests" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherNoOfGuests" MaxLength="6" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
                                              <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:COMPAMOUNT%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherCompAmount" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherCompAmount" MaxLength="10" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:TOTALCOST%>' Visible="true" />
-                                                <asp:TextBox ID="txtIOtherTotalCost" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtIOtherTotalCost" MaxLength="10" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOTES%>' Visible="true" />
@@ -511,6 +522,41 @@
             </div>
         </div>
     </div>
+
+     <%-- Offer Search model popup --%>
+    <div id="divAdvanceOfferSearchPopup" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content" style="width:900px !important">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title">Offer Search</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="updPnlOfferSearch" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                 <ucAOS:uc_AdvanceOfferSearch runat="server" ID="uc_AdvanceOfferSearch" 
+                                     DownloadVisible="false"  
+                                     CheckBoxVisible="true" 
+                                     PositiveActionVisible ="false"/>
+                            </div>
+
+                            <div class="row">
+                            <div class="col-12 text-right">
+                               <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
+                               <asp:Button ID="btnSelectOfferSearch" Class="btn btn-secondary" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="Select" ToolTip="Select" />
+                            </div>
+                        </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+
+
     <asp:HiddenField ID="hdnRowIndex" runat="server" />
     <!-- jQuery -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
@@ -523,6 +569,42 @@
     <script src="js/utility.js" type="text/javascript"></script>
 
     <script type="text/javascript">
+        function ValidateDecimal(evt) {
+    var e = event || evt;
+    var charCode = e.which || e.keyCode;
+    var dot;
+    if (charCode == 13) {
+        return false;
+    }
+    if (charCode == 46) {
+        // Allow only 1 decimal point ('.')...
+        if ((evt.value) && (evt.value.indexOf('.') >= 0))
+            return false;
+        else
+            return true;
+    }
+    else if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+        return false;
+    }
+}
+
+function ValidateDeciamlScale(evt) {
+    if (evt.value != null && evt.value.includes('.')) {
+        const values = evt.value.split('.');
+        if (values.length > 1) {
+            var scalingLength = $("[id$='hdnScalingLength']").val();
+            scalingLength = scalingLength == '' || scalingLength == undefined ? 4 : scalingLength;
+            if (values[1].length == scalingLength) {
+                return true;
+            }
+            else if (values[1].length > scalingLength) {
+                values[1] = values[1].substring(0, scalingLength);
+                $('#' + evt.id).val(values[0] + '.' + values[1]);
+            }
+        }
+    }
+}
+
         function RenderPlanNamesMultiSelectDropDown() {
             $('.multiselected-list').multiselect({
                 buttonClass: 'form-control text-left',
@@ -679,5 +761,13 @@ function startTimeChanged2(ev) {
             }
         };
 
+        function OfferSearchPopUp(title) {
+            $("#divAdvanceOfferSearchPopup .modal-title").html(title);
+            $("#divAdvanceOfferSearchPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function HideModelPopUp(divId) {
+            parent.hideModalPopup(divId);
+        }
     </script>
 </asp:Content>

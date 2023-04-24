@@ -98,5 +98,7 @@ namespace Entity
 
         public string AmountStr { get; set; }
         public bool IsPrivate { get; set; }
+        public string PropertyNames { get; set; }
+        public string CorpProps { get; set; }
     }
 }

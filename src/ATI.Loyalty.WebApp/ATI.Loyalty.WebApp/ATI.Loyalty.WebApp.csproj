@@ -76,7 +76,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-74-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-154-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-158-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-30-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
@@ -88,7 +88,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-131-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-140-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -981,6 +981,7 @@
     <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_CustomGridview.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdvanceOfferSearch.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3248,7 +3249,9 @@
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
+    <Content Include="UserControls\uc_CustomDataList.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
+    <Content Include="UserControls\uc_AdvanceOfferSearch.ascx" />
     <Content Include="UserControls\uc_GroupSearchView.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
@@ -5749,6 +5752,20 @@
     </Compile>
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.designer.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.cs">
+      <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.designer.cs">
+      <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.designer.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_GroupSearchView.ascx.cs">
       <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>

@@ -7,7 +7,7 @@ using System.ServiceProcess;
 using ATI.Loyalty.Common.Prometheus;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Engine;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Data;
@@ -29,6 +29,7 @@ using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using Prometheus;
 using ATI.Loyalty.UniMergeService.Business.Interfaces;
 using ATI.Loyalty.UniMergeService.Business.Common;
+using ATI.Loyalty.Common.Data2.Helper;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -149,28 +150,32 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         private void InitializeDependencies()
         {
             string connectionString = ConfigurationManager.ConnectionStrings["LoyaltyDB"].ConnectionString;
-            if (!Unity.IsRegistered<IBusServiceCollection>())
-                Unity.RegisterInstance<IBusServiceCollection>(new BusServiceCollection());
-            if (!Unity.IsRegistered<ISystemSettingsDal>())
-                Unity.RegisterInstance<ISystemSettingsDal>(new SystemSettingsDal(connectionString));
-            if (!Unity.IsRegistered<IBusConfigurator>())
-                Unity.RegisterType<IBusConfigurator, BusConfigurator>();
 
-            if (!Unity.IsRegistered<IBusFactory>())
-                Unity.RegisterType<IBusFactory, BusFactory>();
+            if (!UnityContainer.Unity.IsRegistered<IRepositoryHelper>())
+                UnityContainer.Unity.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(connectionString));
 
-            Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL());
-            Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
-            Unity.CheckRegistered<ITransactionStatusUpdater>(new MergeTransactionStatusUpdater());
-            Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(new TransactionFactory());
-            Unity.CheckRegistered<ILogger>(new UniMergeServiceLogger());
-            Unity.CheckRegistered<IServiceConfigProvider>(new ServiceConfigProvider());
-            Unity.CheckRegistered<ITransactionSource>(new MergeTransactionSource());
-            Unity.CheckRegistered<IPennUnivDBDB>(new PennUnivDBDB());
-            Unity.CheckRegistered<IBalanceDAL>(new BalanceDAL(GlobalConstants.LOYALTY_DB));
-            Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(GlobalConstants.LOYALTY_DB, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
-            if (!Unity.IsRegistered<IPlayerMergeS2SMessage151>())
-                Unity.RegisterType<IPlayerMergeS2SMessage151, PlayerMergeS2SMessage151>();
+            if (!UnityContainer.Unity.IsRegistered<IBusServiceCollection>())
+                UnityContainer.Unity.RegisterInstance<IBusServiceCollection>(new BusServiceCollection());
+            if (!UnityContainer.Unity.IsRegistered<ISystemSettingsDal>())
+                UnityContainer.Unity.RegisterInstance<ISystemSettingsDal>(new SystemSettingsDal(connectionString));
+            if (!UnityContainer.Unity.IsRegistered<IBusConfigurator>())
+                UnityContainer.Unity.RegisterType<IBusConfigurator, BusConfigurator>();
+
+            if (!UnityContainer.Unity.IsRegistered<IBusFactory>())
+                UnityContainer.Unity.RegisterType<IBusFactory, BusFactory>();
+
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL());
+            UnityContainer.Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
+            UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(new MergeTransactionStatusUpdater());
+            UnityContainer.Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(new TransactionFactory());
+            UnityContainer.Unity.CheckRegistered<ILogger>(new UniMergeServiceLogger());
+            UnityContainer.Unity.CheckRegistered<IServiceConfigProvider>(new ServiceConfigProvider());
+            UnityContainer.Unity.CheckRegistered<ITransactionSource>(new MergeTransactionSource());
+            UnityContainer.Unity.CheckRegistered<IPennUnivDBDB>(new PennUnivDBDB());
+            UnityContainer.Unity.CheckRegistered<IBalanceDAL>(new BalanceDAL(GlobalConstants.LOYALTY_DB));
+            UnityContainer.Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(GlobalConstants.LOYALTY_DB, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
+            if (!UnityContainer.Unity.IsRegistered<IPlayerMergeS2SMessage151>())
+                UnityContainer.Unity.RegisterType<IPlayerMergeS2SMessage151, PlayerMergeS2SMessage151>();
         }
         private void InitializeCache()
         {

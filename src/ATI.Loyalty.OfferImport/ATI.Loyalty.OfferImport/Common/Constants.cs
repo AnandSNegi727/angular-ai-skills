@@ -58,7 +58,7 @@ namespace ATI.Loyalty.OfferImport.Common
 
         public const string PlayerBarcodeUploadErrorGeneric = "Error occured at line {0} - Unknown reason";
         public const string PlayerBarcodeUploadError = "Error occured at line {0} - {1}";
-        public const string PermissionError = "User does not have permissions to use this function";
+        public const string PermissionError = "User does not have permission to access the application";
         public const string PlayerUploadFile = "PlayerUpload";
         public const string OfferUploadFile = "OfferUpload";
         public const string XLSXEXTENSION = ".xlsx";

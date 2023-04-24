@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using OasisLoyalty.UniMergeService.Business.Interfaces;
@@ -31,7 +31,7 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionStausUpdater
         /// </summary>
         public MergeTransactionStatusUpdater()
         {
-            _dal = Unity.Resolve<IUniMergeServiceDAL>();
+            _dal = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
         }
         #endregion
 

@@ -156,6 +156,10 @@ namespace ATI.Loyalty.WebApp
             formatedBalance = formattedValue.Length > 10 ? formattedValue.Substring(0, 10) + "..." : formattedValue;
         }
 
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
         private void BindTransactionTypes()
         {
             //todo: Add earning

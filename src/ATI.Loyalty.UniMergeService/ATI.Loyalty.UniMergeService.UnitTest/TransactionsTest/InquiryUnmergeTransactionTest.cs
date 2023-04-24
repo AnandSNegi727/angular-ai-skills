@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -70,11 +70,11 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
 
             _penn = new Mock<IPennUnivDBDB>();
 
-            Unity.CheckRegistered<ILogger>(_logger.Object);
-            Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            Unity.CheckRegistered<IPennUnivDBDB>(_penn.Object);
+            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
+            UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IPennUnivDBDB>(_penn.Object);
 
             _mergeTransactionDetail = new MergeTransactionDetail();
             _mergeTransactionDetail.SurvivorPlayerId = 100000;
@@ -113,7 +113,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             DataSet dsProperty = new DataSet(PROPERTIES);
             dsProperty.Tables.Add(property);
             _unimergeServiceDAL.Setup(x => x.GetAllActiveProperties()).Returns(dsProperty);
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
 
             //Act
             _inquiryUnmergeTransaction = new InquiryUnmergeTransaction(_mergeTransactionDetail);
@@ -137,7 +137,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             dsProperty.Tables.Add(property);
             _unimergeServiceDAL.Setup(x => x.GetAllActiveProperties()).Returns(dsProperty);
             _unimergeServiceDAL.Setup(x => x.InsertUpdateMergeAction(It.IsAny<MergeTransactionDetail>(), It.IsAny<long>())).Throws(new Exception("SQL Exception"));
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
 
             _mergeTransactionDetail.MergeEnquirySessionId = 1;
             _mergeTransactionDetail.MergeActionId = 1;
@@ -162,7 +162,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             DataSet dsProperty = new DataSet(PROPERTIES);
             dsProperty.Tables.Add(property);
             _unimergeServiceDAL.Setup(x => x.GetAllActiveProperties()).Returns(dsProperty);
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
             _mergeTransactionDetail.MergeEnquirySessionId = 1;
             _mergeTransactionDetail.MergeActionId = 1;
 

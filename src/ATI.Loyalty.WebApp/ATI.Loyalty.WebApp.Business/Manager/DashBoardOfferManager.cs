@@ -117,9 +117,11 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="propertyIDs">The property i ds.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
+        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null, 
+                                                     string campaignCode = null, string selectedOfferIds = null, bool isAdvanceSearch = false)
         {
-            List<MasterOffer> offers = _dashboardOfferDAL.GetNotAssignedOffer(playerID, propertyIDs, defaultPropertyID, isPrivate, skip, top, offerName: offerName, validFrom: validFrom, validTo: validTo);
+            List<MasterOffer> offers = _dashboardOfferDAL.GetNotAssignedOffer(playerID, propertyIDs, defaultPropertyID, isPrivate, skip, top, offerName: offerName, validFrom: validFrom, validTo: validTo,
+                campaignCode: campaignCode, selectedOfferIds: selectedOfferIds, isAdvanceSearch: isAdvanceSearch);
             
             return offers;
         }

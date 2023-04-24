@@ -2,6 +2,7 @@
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -53,12 +54,13 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                if (Request.QueryString["grpid"] != null
-                    && int.TryParse(Request.QueryString["grpid"].ToString(), out int groupMasterId))
+                int groupMasterId = 0;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
                 {
-                    return groupMasterId;
+                    groupMasterId = group.GroupMasterID;
                 }
-                return 0;
+                return groupMasterId;
             }
         }
 
@@ -302,11 +304,36 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
+        public bool IsPatronListChanged()
+        {
+            bool isChanged = false;
+            try
+            {
+                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
+                if(!txtTotalPatrons.Text.Equals(result?.Count().ToString())
+                     || ((rblActionType.SelectedIndex == 1 || rblActionType.SelectedIndex == 2) && !string.IsNullOrEmpty(txtPlayer.Text))
+                     || (rblActionType.SelectedIndex == 0  && !string.IsNullOrEmpty(uploadPatronFile.FileName))
+                    )
+                {
+                    isChanged = true;
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageGroupPatrons", ex.ToString());
+            }
+            return isChanged;
+        }
+
         private void BindPatronDetails()
         {
             try
             {
-                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
+                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
                 txtTotalPatrons.Text = result?.Count().ToString();
                 if (IsRewardGroup)
                 {
@@ -684,8 +711,10 @@ namespace ATI.Loyalty.WebApp
                     var patron = new Patron();
                     patron.GroupMasterID = GroupMasterId;
                     patron.UniversalPlayerID = player.UniversalPlayerID.Trim();
-                    patron.IsEarner = player.Earner != null && player.Earner.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
-                    patron.IsRedeemer = player.Redeemer != null && player.Redeemer.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
+                    patron.IsEarner = player.Earner;
+                    patron.IsRedeemer = player.Redeemer;
+                    patron.IsEarner = true;
+                    patron.IsRedeemer = true;
                     patron.IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE;
                     patron.AddedDTO = currentPropertyDateTime;
                     apiRequestBody.Add(patron);
