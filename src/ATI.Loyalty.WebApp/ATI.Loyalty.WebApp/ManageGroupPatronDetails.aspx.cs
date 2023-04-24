@@ -450,7 +450,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     Id = s.PlayerID.GetValueOrDefault(),
                     UniversalPlayerID = s.UniversalPlayerID,
-                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName}",
+                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName} {s.Suffix}",
                     Earner = s.IsEarner.GetValueOrDefault(),
                     Redeemer = s.IsRedeemer.GetValueOrDefault()
                 }).ToList();
