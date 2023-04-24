@@ -51,6 +51,15 @@ namespace ATI.Loyalty.WebApp
         protected global::ATI.Loyalty.WebApp.UserControls.uc_ManageGroupRewardsTabs uc_ManageGroupTabs;
 
         /// <summary>
+        /// dvContent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvContent;
+
+        /// <summary>
         /// lblBenefitsHeader control.
         /// </summary>
         /// <remarks>

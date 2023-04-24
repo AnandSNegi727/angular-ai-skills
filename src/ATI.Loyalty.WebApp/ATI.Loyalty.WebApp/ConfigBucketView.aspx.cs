@@ -540,11 +540,11 @@ namespace ATI.Loyalty.WebApp
                 isCompAllow = CheckIsCompBucket(bucketId);
                 if (isLeftToRight)
                 {
-                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis,isEGMRedeemableBucket, isCompAllow);
+                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis, isEGMRedeemableBucket, isCompAllow);
                 }
                 else
                 {
-                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis,isEGMRedeemableBucket, isCompAllow);
+                    SetSettingVisiblity(!isDownloadable, !isCashable, !isCompOnOasis, isEGMRedeemableBucket, isCompAllow);
                 }
                 return;
             }
@@ -592,7 +592,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         chkDownloadable.Enabled = false;
                     }
-                    else if(extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsAllowGroupRewards))
+                    else if (extendedBucketViewList.Any(x => x.IsActive && x.Id == bucketViewId && x.IsAllowGroupRewards))
                     {
 
                         chkDownloadable.Enabled = false;
@@ -886,12 +886,12 @@ namespace ATI.Loyalty.WebApp
             {
                 chkCashable.Checked = false;
             }
-             if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
+            if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
             {
                 chkAllowGroupReward.Checked = false;
                 chkAllowGroupReward.Enabled = false;
             }
-             if (chkDownloadable.Checked)
+            if (chkDownloadable.Checked)
             {
                 chkAllowGroupReward.Enabled = false;
             }
@@ -903,6 +903,10 @@ namespace ATI.Loyalty.WebApp
         }
         protected void chkAllowGroupRewards_CheckedChanged(object sender, EventArgs e)
         {
+            int bucketViewId;
+            var selectedID = lstBucketView.SelectedValue;
+            int.TryParse(selectedID, out bucketViewId);
+       
             if (chkDownloadable.Checked && chkAllowGroupReward.Checked)
             {
                 chkDownloadable.Checked = false;
@@ -914,16 +918,32 @@ namespace ATI.Loyalty.WebApp
                 {
                     chkDownloadable.Enabled = true;
                 }
+                if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsDownloadable))
+                {
+                    chkDownloadable.Enabled = true;
+                }
             }
-            int bucketViewId;
-            var selectedID = lstBucketView.SelectedValue;
-            int.TryParse(selectedID, out bucketViewId);
-            if (IsCompAllowed(bucketViewId))
+            if (bucketViewId > 0)
             {
-                chkDownloadable.Enabled = false;
+                bool isCompAllow = IsCompAllowed(bucketViewId);
+
+                if (isCompAllow)
+                {
+                    // If bucket is comp 
+                    if (BucketViewCollection.Any(x => x.IsActive && x.Id == bucketViewId && x.IsComp))
+                    {
+                        chkComps.Enabled = true;
+                    }
+                    else if (BucketViewCollection.Any(x => x.IsActive && x.IsComp))
+                    {
+                        chkComps.Enabled = false;
+                    }
+                    chkCashable.Enabled = false;
+                    chkDownloadable.Enabled = false;
+                }
             }
             if (chkAllowGroupReward.Checked)
-            {          
+            {
                 chkDownloadable.Enabled = false;
             }
 
@@ -1844,7 +1864,7 @@ namespace ATI.Loyalty.WebApp
                 if (chkDownloadable.Checked)
                 {
                     chkAllowGroupReward.Enabled = false;
-                }              
+                }
                 chkExtCmbndBcktVw.Enabled = chkExtCmbndBcktVw.Enabled;
                 btnExtDeleteBucketView.Visible = btnExtDeleteBucketView.Visible;
             }

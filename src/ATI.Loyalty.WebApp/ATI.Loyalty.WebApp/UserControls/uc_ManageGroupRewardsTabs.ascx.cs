@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Web;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Models.BO.Group;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -87,15 +88,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnGroup_Click(object sender, EventArgs e)
         {
             var selected = sender as LinkButton;
-            int groupId = 0;
-            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
-            {
-                groupId =Convert.ToInt32(Request.QueryString["groupId"]);
-            }
             if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupDefinition.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupDefinition groupDefinitionPage = this.Page as ManageGroupDefinition;
-                if (groupDefinitionPage != null)
+                if(groupDefinitionPage != null && !groupDefinitionPage.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupDefinitionPage != null && groupDefinitionPage.IsGroupDefinitionChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -108,7 +108,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupOptions.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupOptions groupOptions = this.Page as ManageGroupOptions;
-                if (groupOptions != null)
+                if(groupOptions != null && !groupOptions.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupOptions != null && groupOptions.IsGroupOptionsChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -121,7 +125,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupPatrons.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupPatrons manageGroupPatrons = this.Page as ManageGroupPatrons;
-                if (manageGroupPatrons != null)
+                if (manageGroupPatrons != null && !manageGroupPatrons.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                if (manageGroupPatrons != null && manageGroupPatrons.IsPatronListChanged())
                 {
                     Group_Action = selected.ID;
                     ShowWarningModal();
@@ -134,27 +142,33 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageContactPersons.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 var manageContacts = this.Page as ManageContactPersons;
-                if (manageContacts != null)
+                if(manageContacts != null && !manageContacts.IsGroupSaved())
                 {
+                    ShowGroupWarningModal();
+                }
+                else if (manageContacts != null)
+                {
+                    int groupId = 0;
+                    var group = (Group)Session["GroupInfo"];
+                    if (group != null)
+                    {
+                        groupId = group.GroupMasterID;
+                    }
                     Group_Action = selected.ID;
                     manageContacts.BindExistingContactPersons(groupId);
-                    ShowWarningModal();
-                }
-                else
-                {
                     DoLinkActivation(selected.ID);
                 }
             }
             else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupBalanceRundown.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 GroupBalanceRundown groupBalanceRundown = this.Page as GroupBalanceRundown;
-                if (groupBalanceRundown != null)
+                if(groupBalanceRundown != null && !groupBalanceRundown.IsGroupSaved())
+                {
+                    ShowGroupWarningModal();
+                }
+                else if (groupBalanceRundown != null)
                 {
                     Group_Action = selected.ID;
-                    ShowWarningModal();
-                }
-                else
-                {
                     DoLinkActivation(selected.ID);
                 }
             }
@@ -169,12 +183,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             btnGroup.CssClass = "nav-link";
             btnContactPerson.CssClass = "nav-link";
             btnOptions.CssClass = "nav-link";
-            btnPatrons.CssClass = "nav-link";
-            string grpId = String.Empty;
-            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
-            {
-                grpId = Request.QueryString["groupId"];
-            }
+            btnPatrons.CssClass = "nav-link";           
             switch (selectedLinkButtonId)
             {
                 case BtnGroup:
@@ -184,34 +193,29 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnContactPerson:
                     btnContactPerson.AddCssClass("active");
-                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&groupId={grpId}", false);
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}", false);
                     break;
 
                 case BtnOptions:
                     btnOptions.AddCssClass("active");
 
-                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&groupId={grpId}", false);
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}", false);
                     break;
 
                 case BtnPatrons:
                     btnPatrons.AddCssClass("active");
-                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&groupId={grpId}", false);
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}", false);
                     break;
 
                 case BtnGroupBalanceRundown:
                     btnGroupBalanceRundown.AddCssClass("active");
-                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}&groupId={grpId}", false);
+                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}", false);
                     break;
             }
         }
 
         protected void btnDialogOK_Click(object sender, EventArgs e)
         {
-            string grpId = String.Empty;
-            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
-            {
-                grpId = Request.QueryString["groupId"];
-            }
             switch (Group_Action)
             {
                 case BtnGroup:
@@ -219,19 +223,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnContactPerson:
-                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}&groupId={grpId}");
+                    Response.Redirect($"ManageContactPersons.aspx?tab={(int)GroupTabEnum.ContactPerson}");
                     break;
 
                 case BtnOptions:
-                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}&groupId={grpId}");
+                    Response.Redirect($"ManageGroupOptions.aspx?tab={(int)GroupTabEnum.Options}");
                     break;
 
                 case BtnPatrons:
-                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}&groupId={grpId}");
+                    Response.Redirect($"ManageGroupPatrons.aspx?tab={(int)GroupTabEnum.Patrons}");
                     break;
 
                 case BtnGroupBalanceRundown:
-                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}&groupId={grpId}");
+                    Response.Redirect($"GroupBalanceRundown.aspx?tab={(int)GroupTabEnum.BalanceRunDown}");
                     break;
 
             }
@@ -243,12 +247,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
         }
 
+        private void ShowGroupWarningModal()
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowGroupWarningModal();", true);
+        }
+
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
             int grpId = 0;
-            if (Request.QueryString["groupId"] != null && Convert.ToInt32(Request.QueryString["groupId"]) > 0)
+            var group = (Group)Session["GroupInfo"];
+            if(group != null)
             {
-                grpId = Convert.ToInt32(Request.QueryString["groupId"]);
+                grpId = group.GroupMasterID;
             }
             if (btnContactPerson.CssClass == "nav-link active")
             {
