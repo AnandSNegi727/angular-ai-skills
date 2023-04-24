@@ -22,6 +22,10 @@ using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using ATI.Loyalty.Common.Data.DAL;
 using ATI.Loyalty.Models.BO.Flag;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
+using System.Net;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -3807,13 +3811,27 @@ namespace OasisLoyalty.UniMergeService.DAL
         /// <returns></returns>
         public long ValidateDefaultProperty(long userGroupDefaultProperty, out bool isRestrictTransaction)
         {
-            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(LOYALTY_DB);
+            IConfigurationBLL configBll = new ConfigurationBLL();
+            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(configBll);
 
             // Get client IP address from Request
-            string ip = NetworkSubnetHelper.GetClientIpAddressAtWcfServer();
+            string ip = GetClientIpAddressAtWcfServer();
             long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(userGroupDefaultProperty, out isRestrictTransaction, ip);
             return finalPropertyId;
         }
+
+        /// <summary>
+        /// Gets the client ip address at WCF server.
+        /// </summary>
+        /// <returns></returns>
+        public static string GetClientIpAddressAtWcfServer()
+        {
+            OperationContext context = OperationContext.Current;
+            MessageProperties prop = context.IncomingMessageProperties;
+            System.ServiceModel.Channels.RemoteEndpointMessageProperty endpoint = prop[System.ServiceModel.Channels.RemoteEndpointMessageProperty.Name] as System.ServiceModel.Channels.RemoteEndpointMessageProperty;
+            return endpoint.Address == "::1" ? Convert.ToString(IPAddress.Loopback) : endpoint.Address;
+        }
+
         /// <summary>
         /// Get player is valid or not
         /// </summary>

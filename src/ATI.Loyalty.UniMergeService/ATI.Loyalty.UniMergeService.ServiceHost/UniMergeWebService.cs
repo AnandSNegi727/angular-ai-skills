@@ -1,6 +1,6 @@
 ﻿using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data;
@@ -64,10 +64,10 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// </summary>
         public UniMergeWebService()
         {
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _logger = Unity.Resolve<ILogger>();
-            _balanceDAL = Unity.Resolve<IBalanceDAL>();
-            _exclusionManager = Unity.Resolve<IExclusionManager>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
+            _balanceDAL = UnityContainer.Unity.Resolve<IBalanceDAL>();
+            _exclusionManager = UnityContainer.Unity.Resolve<IExclusionManager>();
         }
 
         /// <summary>
@@ -1167,7 +1167,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
                 ApplicationVariables.UserDefaultProperty = defaultProperty;
                 if (result)
                 {
-                    ConfigurationBLL configurationBLL = new ConfigurationBLL(GlobalConstants.PennDB);
+                    ConfigurationBLL configurationBLL = new ConfigurationBLL();
                     var userAdded = configurationBLL.MergeUser(domain, userId);
                     if (userAdded)
                     {

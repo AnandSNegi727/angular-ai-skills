@@ -510,6 +510,24 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnSave;
 
         /// <summary>
+        /// hidExpirationRuleID control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hidExpirationRuleID;
+
+        /// <summary>
+        /// hidID control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hidID;
+
+        /// <summary>
         /// pnlVoidCompModalPopup control.
         /// </summary>
         /// <remarks>
@@ -625,24 +643,6 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidTypeID;
-
-        /// <summary>
-        /// hidExpirationRuleID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidExpirationRuleID;
-
-        /// <summary>
-        /// hidID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hidID;
 
         /// <summary>
         /// hidTabName control.

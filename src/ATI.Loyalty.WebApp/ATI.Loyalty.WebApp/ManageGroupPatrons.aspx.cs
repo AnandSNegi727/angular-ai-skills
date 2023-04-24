@@ -2,6 +2,7 @@
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -53,12 +54,13 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                if (Request.QueryString["grpid"] != null
-                    && int.TryParse(Request.QueryString["grpid"].ToString(), out int groupMasterId))
+                int groupMasterId = 0;
+                var group = (Group)Session["GroupInfo"];
+                if (group != null)
                 {
-                    return groupMasterId;
+                    groupMasterId = group.GroupMasterID;
                 }
-                return 0;
+                return groupMasterId;
             }
         }
 
@@ -300,6 +302,27 @@ namespace ATI.Loyalty.WebApp
             {
                 LoggingManager.WriteError(ex);
             }
+        }
+
+        public bool IsPatronListChanged()
+        {
+            bool isChanged = false;
+            try
+            {
+                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
+                if(!txtTotalPatrons.Text.Equals(result?.Count().ToString())
+                     || ((rblActionType.SelectedIndex == 1 || rblActionType.SelectedIndex == 2) && !string.IsNullOrEmpty(txtPlayer.Text))
+                     || (rblActionType.SelectedIndex == 0  && !string.IsNullOrEmpty(uploadPatronFile.FileName))
+                    )
+                {
+                    isChanged = true;
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageGroupPatrons", ex.ToString());
+            }
+            return isChanged;
         }
 
         private void BindPatronDetails()

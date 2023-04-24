@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.Common.Prometheus;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Business.System.Configuration.UniMerge;
 using ATI.Loyalty.Common.Business.Utilities;
@@ -48,9 +48,9 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public PropertyUnmergeTransaction(MergeTransactionDetail data)
         {
             _data = data;
-            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _logger = Unity.Resolve<ILogger>();
+            _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
             this._objPennUnivDBDB = new PennUnivDBDB();
             _publisher = new OutboundMessagePublisher();
         }

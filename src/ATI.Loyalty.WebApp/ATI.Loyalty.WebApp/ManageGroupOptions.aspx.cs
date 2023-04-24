@@ -49,6 +49,7 @@ namespace ATI.Loyalty.WebApp
         private const string BLOCK_NAME = "BlockName";
         private const string BENEFITID = "BenefitID";
         private const string BENEFITNAME = "BenefitName";
+        private const string IsConfigured = "IsConfigured";
         private const string STARTDATE = "EndDate";
         private const string ENDDATE = "EndDate";
         #endregion
@@ -62,6 +63,8 @@ namespace ATI.Loyalty.WebApp
         private DateTime? validFrom, validTo;
         private decimal TotalCost = (decimal)0.0;
         private decimal CompCost = (decimal)0.0;
+        private Group group;
+        private int masterGroupId;
 
         private readonly GroupManager _objManager = new GroupManager();
         /// <summary>
@@ -70,6 +73,9 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo _objGroupPermission;
 
         private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
+
+        private EventBlockManager _eventBlockManager = new EventBlockManager();
+
         #endregion
 
 
@@ -86,6 +92,7 @@ namespace ATI.Loyalty.WebApp
             get => (IEnumerable<GroupMasterBenefits>)ViewState["BenefitList"];
             set => ViewState["BenefitList"] = value;
         }
+
 
         /// <summary>
         /// Gets or sets the Benefit list.
@@ -117,6 +124,12 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["GroupCateringBenefits"] = value;
         }
 
+        private List<GroupOtherBenefits> GroupOtherBenefits
+        {
+            get => (List<GroupOtherBenefits>)ViewState["GroupOtherBenefits"];
+            set => ViewState["GroupOtherBenefits"] = value;
+        }
+
         private List<GroupTransportationBenefits> GroupTransportationBenefits
         {
             get => (List<GroupTransportationBenefits>)ViewState["GroupTransportationBenefits"];
@@ -129,6 +142,13 @@ namespace ATI.Loyalty.WebApp
 
         }
 
+        private int GroupOtherBenefitIdToUpdate
+        {
+            get => ViewState["GroupOtherBenefitIdToUpdate"] != null ? (int)ViewState["GroupOtherBenefitIdToUpdate"] : (int)0;
+            set => ViewState["GroupOtherBenefitIdToUpdate"] = value;
+
+        }
+
         private List<GroupMasterConfiguration> GroupMasterConfigurationCollection
         {
             get => (List<GroupMasterConfiguration>)ViewState["GroupMasterConfigurationCollection"];
@@ -137,7 +157,7 @@ namespace ATI.Loyalty.WebApp
 
         private int GroupTransportationIdToUpdate
         {
-            get => ViewState["GroupTransportationIdToUpdate"] != null ?(int)ViewState["GroupTransportationIdToUpdate"] : (int)0;
+            get => ViewState["GroupTransportationIdToUpdate"] != null ? (int)ViewState["GroupTransportationIdToUpdate"] : (int)0;
             set => ViewState["GroupTransportationIdToUpdate"] = value;
 
         }
@@ -146,6 +166,18 @@ namespace ATI.Loyalty.WebApp
         {
             get => ViewState["GroupBenefitID"] != null ? (short)ViewState["GroupBenefitID"] : (short)0;
             set => ViewState["GroupBenefitID"] = value;
+        }
+
+        private DateTime? GroupStartDate
+        {
+            get => (DateTime?)ViewState["GroupStartDate"];
+            set => ViewState["GroupStartDate"] = value;
+        }
+
+        private int SelectedBenefitId
+        {
+            get => ViewState["SelectedBenefitId"] != null ? (int)ViewState["SelectedBenefitId"] : (int)0;
+            set => ViewState["SelectedBenefitId"] = value;
         }
 
         enum RowIndex
@@ -165,7 +197,8 @@ namespace ATI.Loyalty.WebApp
             TotalCost = 12,
             CompAmopunt = 13,
             IsActive = 14,
-            Notes = 15
+            Notes = 15,
+            Action = 16
         }
 
         enum TransportationRowIndex
@@ -182,7 +215,29 @@ namespace ATI.Loyalty.WebApp
             NoOfUnits = 9,
             TotalCost = 10,
             Notes = 11,
-            IsActive = 12
+            IsActive = 12,
+            Action = 13
+        }
+
+        enum OtherBenefitsRowIndex
+        {
+            No = 0,
+            GroupOtherConfigurableBenefitID = 1,
+            GroupBenefitID = 2,
+            GroupMasterID = 3,
+            BenefitID = 4,
+            EventActivityName = 5,
+            LocationID = 6,
+            LocationName = 7,
+            VenueID = 8,
+            VenueName = 9,
+            Active = 10,
+            BenefitDateTime = 11,
+            NumberOfUnits = 12,
+            BenefitAmount = 13,
+            TotalCost = 14,
+            Notes = 15,
+            Action = 16
         }
 
         #endregion Properties
@@ -195,13 +250,41 @@ namespace ATI.Loyalty.WebApp
                 {
                     _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
                 }
-                if (!IsPostBack)
+                if (_objGroupPermission != null && (_objGroupPermission.GROUPMANAGEMENT || _objGroupPermission.VIEWGROUPMANAGEMENT))
                 {
-                    DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
-                    validFromDate = Request.QueryString["startDate"];
-                    validToDate = Request.QueryString["endDate"];
-                    btnSave.Enabled = false;
-                    BindBenefits();
+                    group = (Group)Session["GroupInfo"];
+
+
+                    if (!IsPostBack)
+                    {
+
+                        masterGroupId = group.GroupMasterID;
+
+                        DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
+                        validFromDate = group.StartDate.Value.ToString(DATE_FORMAT);
+                        validToDate = group.EndDate.Value.ToString(DATE_FORMAT);
+                        btnSave.Enabled = false;
+                        BindBenefits();
+                        GroupStartDate = group.StartDate;
+
+                        IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                        populateBenefits(selectedBenfits);
+
+                    }
+
+                    if (!_objGroupPermission.GROUPMANAGEMENT && _objGroupPermission.VIEWGROUPMANAGEMENT)
+                    {
+
+                        btnAdd.Enabled = false;
+                        btnSave.Enabled = false;
+                        btnCancel.Enabled = false;
+                        dvContent.Disabled = true;
+                    }
+                }
+                else
+                {
+                    Response.Redirect("Login.aspx");
+
                 }
             }
             catch (Exception ex)
@@ -209,6 +292,137 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
+        }
+
+        public bool IsGroupOptionsChanged()
+        {
+            bool isChanged = false;
+            try
+            {
+                var group = (Group)Session["GroupInfo"];
+                masterGroupId = group.GroupMasterID;
+                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                if (selectedBenfits != null && selectedBenfits.Count() != GetSelectedOptions().Count
+                    ||(selectedBenfits == null &&  GetSelectedOptions().Count() > 0)
+                    ||(selectedBenfits != null && !selectedBenfits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains) 
+                    || selectedBenfits != null && !GetSelectedOptions().Select(x => x).All(selectedBenfits.Select(y => y.BenefitID).Contains)
+                    ))
+                {
+                    isChanged = true;
+                }              
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageGroupOptions", ex.ToString());
+            }
+            return isChanged;
+        }
+
+        private List<int> GetSelectedOptions()
+        {
+            List<int> bemefits = new List<int>();
+            foreach (ListItem item in lstBenefits.Items)
+            {
+                if (item.Selected)
+                {
+                    bemefits.Add(Convert.ToInt32(item.Value));
+                }
+            }
+            return bemefits;
+        }
+
+        private void populateBenefits(IEnumerable<GroupBenefit> selectedBenfits)
+        {
+            if (selectedBenfits != null && selectedBenfits.Any())
+            {
+                var dtConfigureBenefits = new DataTable();
+                dtConfigureBenefits.Columns.Add(BENEFITID);
+                dtConfigureBenefits.Columns.Add(BENEFITNAME);
+                dtConfigureBenefits.Columns.Add(IsConfigured, typeof(bool));
+
+                for (int i = 0; i < lstBenefits.Items.Count; i++)
+                {
+                    if (selectedBenfits.Any(x => x.BenefitID == Convert.ToInt32(lstBenefits.Items[i].Value)))
+                        lstBenefits.Items[i].Selected = true;
+
+                }
+                btnAdd_Click(null, null);
+                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+
+                foreach (var selectedBenefit in selectedBenfits)
+                {
+                    var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
+                    if (benefit != null)
+                    {
+                        if (benefit.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName()))
+                        {
+
+                            for (int i = 0; i < lstDiscounts.Items.Count; i++)
+                            {
+                                if (Convert.ToInt64(lstDiscounts.Items[i].Value) == selectedBenefit.OtherBenefitTypeID)
+                                    lstDiscounts.Items[i].Selected = true;
+                            }
+
+                        }
+                        else if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
+                        {
+                            txtGroupMultiplier.Text = selectedBenefit.GroupMultiplier.Value.ToString();
+
+                        }
+                        else if (benefit.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
+                        {
+                            ddlPeriodicMultiplier.SelectedIndex = ddlPeriodicMultiplier.Items.IndexOf(ddlPeriodicMultiplier.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
+                        }
+                        else if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        {
+                            ddlRewards.SelectedIndex = ddlRewards.Items.IndexOf(ddlRewards.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
+                        }
+                        else if (benefit.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
+                        {
+
+                            List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(selectedBenefit.OtherBenefitTypeID.Value);
+
+                            long? EventScheduleId = lstBlockDetails?.FirstOrDefault().EventScheduleID;
+
+                            List<EventScheduleOneTime> lsteventSchedule = new EventManagementDal().GetOneTimeEventSchedule(EventScheduleId);
+
+                            long? eventMasterId = lsteventSchedule.FirstOrDefault().MasterEventID;
+
+                            if (eventMasterId != null)
+                            {
+                                BindEvents();
+                                ddlEvent.SelectedIndex = ddlEvent.Items.IndexOf(ddlEvent.Items.FindByValue(eventMasterId.Value.ToString()));
+                                BindEventSchedules(eventMasterId.Value);
+
+                                ddlEBSchedule.SelectedIndex = ddlEBSchedule.Items.IndexOf(ddlEBSchedule.Items.FindByValue(EventScheduleId.Value.ToString()));
+                                BindEventBlocks(eventMasterId.Value, EventScheduleId.Value);
+
+                                ddlBlock.SelectedIndex = ddlBlock.Items.IndexOf(ddlBlock.Items.FindByValue(selectedBenefit.OtherBenefitTypeID.Value.ToString()));
+
+                            }
+                        }
+
+                        else if (benefit.BenefitName.IsIn(FixedBenefits.Catering.GetDisplayName()))
+                        {
+                            dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
+
+                        }
+                        else if (benefit.BenefitName.IsIn(FixedBenefits.Shows.GetDisplayName()))
+                        {
+                            dtConfigureBenefits.Rows.Add(benefit.BenefitID, benefit.BenefitName, selectedBenefit.IsConfigured);
+
+                        }
+
+                    }
+
+
+                }
+
+                rptConfigureBenefits.DataSource = dtConfigureBenefits;
+                rptConfigureBenefits.DataBind();
+
+            }
         }
 
 
@@ -241,9 +455,10 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var group = (Group)Session["GroupInfo"];
                 DashBoardBucketAwardManager bucketAwardManager = new DashBoardBucketAwardManager();
-                string validFromDate = Request.QueryString["startDate"];
-                string validToDate = Request.QueryString["endDate"];
+                string validFromDate = group != null ? group.StartDate.HasValue ? group.StartDate.Value.ToString() : string.Empty : string.Empty;
+                string validToDate = group != null ? group.EndDate.HasValue ? group.EndDate.Value.ToString() : string.Empty : string.Empty; ;
                 var DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
                 DateTime? validFrom = null, validTo = null;
                 if (!string.IsNullOrEmpty(validFromDate) && !string.IsNullOrEmpty(validToDate))
@@ -437,8 +652,8 @@ namespace ATI.Loyalty.WebApp
             validFrom = null;
             validTo = null;
             DATE_FORMAT = Globalize("OFFER_DATE_FORMAT_CS");
-            validFromDate = Request.QueryString["startDate"];
-            validToDate = Request.QueryString["endDate"];
+            validFromDate = group.StartDate.Value.ToString(DATE_FORMAT);
+            validToDate = group.EndDate.Value.ToString(DATE_FORMAT);
             if (!string.IsNullOrEmpty(validFromDate) && !string.IsNullOrEmpty(validToDate))
             {
                 DateTime.TryParseExact(validFromDate, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime startDate);
@@ -640,6 +855,7 @@ namespace ATI.Loyalty.WebApp
                 var dtConfigureBenefits = new DataTable();
                 dtConfigureBenefits.Columns.Add(BENEFITID);
                 dtConfigureBenefits.Columns.Add(BENEFITNAME);
+                dtConfigureBenefits.Columns.Add(IsConfigured, typeof(bool));
                 int selectedCount = 0;
                 SelectedBenefits = new List<GroupMasterBenefits>();
                 foreach (ListItem item in lstBenefits.Items)
@@ -650,19 +866,19 @@ namespace ATI.Loyalty.WebApp
                         SelectedBenefits.Add(new GroupMasterBenefits() { BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text });
                         if (Benefits != null && Benefits.Any(x => x.BenefitID == Convert.ToInt32(item.Value) && x.IsConfigurable))
                         {
-                            dtConfigureBenefits.Rows.Add(item.Value, item.Text);
+                            dtConfigureBenefits.Rows.Add(item.Value, item.Text, false);
                         }
-                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem == null)
                         {
                             divAwards.Visible = true;
                             BindBucketAwards();
                         }
-                        else if (item.Text.IsIn(FixedBenefits.Discounts.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.Discounts.GetDisplayName()) && lstDiscounts.SelectedItem == null)
                         {
                             divDiscounts.Visible = true;
                             BindDiscounts();
                         }
-                        else if (item.Text.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.EventBlock.GetDisplayName()) && ddlEvent.SelectedItem == null)
                         {
                             divEventBlocks.Visible = true;
                             BindEvents();
@@ -676,17 +892,17 @@ namespace ATI.Loyalty.WebApp
                         //{
                         //    divOffers.Visible = true;
                         //}
-                        else if (item.Text.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()))
-                        {
-                            divPeriodicAward.Visible = true;
-                            BindPeriodicAwards();
-                        }
-                        else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
+                        //else if (item.Text.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()))
+                        //{
+                        //    divPeriodicAward.Visible = true;
+                        //    BindPeriodicAwards();
+                        //}
+                        else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && (ddlPeriodicMultiplier.SelectedValue.IsNullOrEmpty() || ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE))
                         {
                             divPeriodicMultiplier.Visible = true;
                             BindPeriodicMultiplier();
                         }
-                        else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()) && (ddlRewards.SelectedValue.IsNullOrEmpty() || ddlRewards.SelectedValue == GlobalConstants.NEGONE))
                         {
                             divRewards.Visible = true;
                             BindRewards();
@@ -700,14 +916,20 @@ namespace ATI.Loyalty.WebApp
                         }
                         else if (item.Text.IsIn(FixedBenefits.Discounts.GetDisplayName()))
                         {
+                            lstDiscounts.ClearSelection();
                             divDiscounts.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
                         {
+                            ddlEvent.ClearSelection();
+                            ddlEBSchedule.ClearSelection();
+                            ddlBlock.ClearSelection();
+
                             divEventBlocks.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
                         {
+                            txtGroupMultiplier.Text = string.Empty;
                             divGroupMultiplier.Visible = false;
                         }
                         //else if (item.Text.IsIn(FixedBenefits.Offers.GetDisplayName()))
@@ -720,10 +942,12 @@ namespace ATI.Loyalty.WebApp
                         }
                         else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
                         {
+                            ddlPeriodicMultiplier.ClearSelection();
                             divPeriodicMultiplier.Visible = false;
                         }
                         else if (item.Text.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                         {
+                            ddlRewards.ClearSelection();
                             divRewards.Visible = false;
                         }
                     }
@@ -749,7 +973,94 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            ValidateControls();
+            if (ValidateControls())
+            {
+                if (SelectedBenefits.Count > 0)
+                {
+                    GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
+
+                    groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
+                    groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>();
+
+                    foreach (GroupMasterBenefits item in SelectedBenefits)
+                    {
+                        //Add awards to request object
+                        if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && lstAwards.SelectedItem != null)
+                        {
+
+                            foreach (ListItem award in lstAwards.Items)
+                            {
+                                if (award.Selected)
+                                {
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.Value) });
+                                }
+                            }
+                        }
+                        //Add Discount
+                        else if (item.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName()) && lstDiscounts.SelectedItem != null)
+                        {
+                            foreach (ListItem discount in lstDiscounts.Items)
+                            {
+                                if (discount.Selected)
+                                {
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(discount.Value) });
+                                }
+                            }
+
+                        }
+                        //Add Evnt block
+                        else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
+                        {
+                            if (ddlBlock.SelectedValue != GlobalConstants.NEGONE)
+
+                            {
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlBlock.SelectedValue) });
+
+
+                            }
+
+                        }//Add GroupMultiplier
+                        else if (item.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && !string.IsNullOrWhiteSpace(txtGroupMultiplier.Text))
+                        {
+
+                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, GroupMultiplier = Convert.ToDecimal(txtGroupMultiplier.Text) });
+
+                        }//Add PeriodicAward
+                        //else if (item.BenefitName.IsIn(FixedBenefits.PeriodicAward.GetDisplayName()) && ddlPeriodicAward.SelectedValue != GlobalConstants.NEGONE)
+                        //{
+                        //    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlPeriodicAward.SelectedValue) });
+
+                        //}
+                        //Add PeriodicMultiplier
+                        else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue != GlobalConstants.NEGONE)
+                        {
+                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlPeriodicMultiplier.SelectedValue) });
+
+                        }//Add Rewards
+                        else if (item.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()) && ddlRewards.SelectedValue != GlobalConstants.NEGONE)
+                        {
+                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlRewards.SelectedValue) });
+
+                        }
+                        else if (item.BenefitName.IsIn(FixedBenefits.Catering.GetDisplayName()))
+                        {
+                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
+
+                        }
+                        else if (item.BenefitName.IsIn(FixedBenefits.Shows.GetDisplayName()))
+                        {
+                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
+
+                        }
+
+                    }
+
+                    var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(group.GroupMasterID, groupOptionBenefitRequest);
+                    lblErrorMessage.Text = Localize("SAVE_MESSAGE");
+                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                }
+
+            }
         }
 
 
@@ -757,117 +1068,25 @@ namespace ATI.Loyalty.WebApp
         {
         }
 
-        #region Catering Events
-        private void BindCateringGrid(DataTable dt)
-        {
-            CateringTypesGrid.DataSource = null;
-            CateringTypesGrid.DataSource = dt;
-            CateringTypesGrid.DataKeyNames = new string[] { "GroupCateringBenefitID" };
-            CateringTypesGrid.DataBind();
-        }
-        protected void CateringTypes_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
-                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
-                e.Row.Cells[(int)RowIndex.VenueID].Visible = false;
-                e.Row.Cells[(int)RowIndex.CateringTypeID].Visible = false;
-                e.Row.Cells[(int)RowIndex.LocationID].Visible = false;
-                e.Row.Cells[(int)RowIndex.IsActive].Visible = false;
-                e.Row.Cells[(int)RowIndex.GroupCateringBenefitID].Visible = false;
-            }
-            else if (e.Row.RowType == DataControlRowType.Footer)
-            {
-                e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
-                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
-                e.Row.Cells[(int)RowIndex.VenueID].Visible = false;
-                e.Row.Cells[(int)RowIndex.CateringTypeID].Visible = false;
-                e.Row.Cells[(int)RowIndex.LocationID].Visible = false;
-                e.Row.Cells[(int)RowIndex.IsActive].Visible = false;
-                e.Row.Cells[(int)RowIndex.GroupCateringBenefitID].Visible = false;
-                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = "Total";
-                e.Row.Cells[(int)RowIndex.NoOfGuests].Font.Bold = true;
-                e.Row.Cells[(int)RowIndex.TotalCost].Text = TotalCost.ToString();
-                e.Row.Cells[(int)RowIndex.TotalCost].Font.Bold = true;
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = CompCost.ToString();
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Font.Bold=true;
-            }
-            else if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
-                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
-                e.Row.Cells[(int)RowIndex.VenueID].Visible = false;
-                e.Row.Cells[(int)RowIndex.CateringTypeID].Visible = false;
-                e.Row.Cells[(int)RowIndex.LocationID].Visible = false;
-                e.Row.Cells[(int)RowIndex.IsActive].Visible = false;
-                e.Row.Cells[(int)RowIndex.GroupCateringBenefitID].Visible = false;
-                e.Row.Cells[(int)RowIndex.CateringTypeName].ToolTip = e.Row.Cells[(int)RowIndex.CateringTypeName].Text;
-                e.Row.Cells[(int)RowIndex.LocationName].Text = e.Row.Cells[(int)RowIndex.LocationName].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.LocationName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.LocationName].Text;
-                e.Row.Cells[(int)RowIndex.VenueName].ToolTip = e.Row.Cells[(int)RowIndex.VenueName].Text;
-                e.Row.Cells[(int)RowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.Notes].Text;
-                TotalCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.TotalCost].Text);
-                CompCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmopunt].Text);
-            }
-            // Set Header text 
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[(int)RowIndex.CateringTypeName].Text = Localize("CATERINGTYPE");
-                e.Row.Cells[(int)RowIndex.LocationName].Text = Localize("LOCATION");
-                e.Row.Cells[(int)RowIndex.VenueName].Text = Localize("VENUE");
-                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("GUESTS");
-                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = Localize("COMPAMOUNT");
-                e.Row.Cells[(int)RowIndex.TotalCost].Text = Localize("TOTALCOST");
-                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATETIME");
-            }
-        }
 
-        protected void CateringTypes_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            var gridView = (GridView)sender;
-            var row = gridView.SelectedRow;
-            var rowIndex = gridView.SelectedIndex;
-            hdnRowIndex.Value = rowIndex.ToString();
-            ddlCateringType.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.CateringTypeID.ToString() == row.Cells[(int)RowIndex.CateringTypeID].Text)?.FirstOrDefault().CateringTypeID.ToString() : "1";
-            ddlLocation.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.LocationID.ToString() == row.Cells[(int)RowIndex.LocationID].Text)?.FirstOrDefault().LocationID.ToString() : "1";
-            ddlVenue.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.VenueID.ToString() == row.Cells[(int)RowIndex.VenueID].Text)?.FirstOrDefault().VenueID.ToString() : "1";
-            txtNoOfGuests.Text = row.Cells[(int)RowIndex.NoOfGuests].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.NoOfGuests].ToolTip;
-            txtCompAmount.Text = row.Cells[(int)RowIndex.CompAmopunt].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.CompAmopunt].Text;
-            txtTotalCost.Text = row.Cells[(int)RowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.TotalCost].Text;
-            txtStartDate.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).Date.ToShortDateString();
-            txtStartTime.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).TimeOfDay.ToString();
-            GroupCateringIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.GroupCateringBenefitID].Text);
-            GroupBenefitID = Convert.ToInt16(row.Cells[(int)RowIndex.GroupBenefitID].Text);
-            BindCateringGrid(ToDataTable(GroupCateringBenefits));
-        }
-
-        protected void CateringTypes_Deleting(object sender, EventArgs e)
-        {
-            DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
-            HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
-            int.TryParse(hdnRowIndex.Value, out int rowIndex);
-            if (GroupCateringBenefits?.Any() == true)
-            {
-                var deletedGroupCateringBenefit = GroupCateringBenefits[rowIndex - 1];
-                GroupCateringBenefits.RemoveAt(rowIndex - 1);
-
-                //Put the data
-                deletedGroupCateringBenefit.IsActive = false;
-                long result = ApiHelper.RestApiAccess.UpdateGroupCateringBenefit(deletedGroupCateringBenefit, deletedGroupCateringBenefit.GroupCateringBenefitID);
-                if (result > 0)
-                {
-                    lblCateringErrorMessage.Text = "Removed successfully from group";
-                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Green;
-                    BindCateringGrid(ToDataTable(GroupCateringBenefits));
-                }
-            }
-        }
-
-        #endregion
 
         #region Transportation Type
         private void BindTransportationGrid(DataTable dt)
         {
+            bool result = true;
+            if (GroupStartDate != null)
+            {
+                if (DateTime.Now > GroupStartDate)
+                {
+                    result = false;
+                }
+            }
+
+            uc_TransportationTypesGrid.ActionVisible = result;
+            if (result)
+            {
+                uc_TransportationTypesGrid.ActionText = Localize("DELETE");
+            }
             uc_TransportationTypesGrid.DataSource = null;
             uc_TransportationTypesGrid.DataSource = dt;
             uc_TransportationTypesGrid.DataKeyNames = new string[] { "GroupTransportationBenefitID" };
@@ -884,6 +1103,15 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeID].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.IsActive].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Visible = false;
+                if (DateTime.Now > GroupStartDate)
+                {
+                    e.Row.Cells[(int)TransportationRowIndex.Action].Visible = false;
+                }
+                e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text = Localize("TRANSPORTATIONTYPE");
+                e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = Localize("VENDOR");
+                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("UNITS");
+                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = Localize("TOTALCOST");
+                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = Localize("DATETIME");
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -893,9 +1121,9 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeID].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.IsActive].Visible = false;
                 e.Row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Visible = false;
-                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = "Total";
+                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("TOTAL");
                 e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Font.Bold = true;
-                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = TotalCost.ToString();
+                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = TotalCost.ToString() + "$";
                 e.Row.Cells[(int)TransportationRowIndex.TotalCost].Font.Bold = true;
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
@@ -909,17 +1137,11 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].ToolTip = e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.VendorName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
+                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text;
+                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text;
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text);
             }
-            // Set Header text 
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text = Localize("TRANSPORTATIONTYPE");
-                e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = Localize("VENDOR");
-                e.Row.Cells[(int)TransportationRowIndex.NoOfUnits].Text = Localize("UNITS");
-                e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text = Localize("TOTALCOST");
-                e.Row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text = Localize("DATETIME");
-            }
+
         }
 
         protected void uc_TransportationTypesGrid_SelectedIndexChanged(object sender, EventArgs e)
@@ -930,10 +1152,23 @@ namespace ATI.Loyalty.WebApp
             hdnRowIndex.Value = rowIndex.ToString();
             ddlTransportationType.SelectedValue = GroupTransportationBenefits != null && GroupTransportationBenefits.Any() ? GroupTransportationBenefits.Where(x => x.TransportationTypeID.ToString() == row.Cells[(int)TransportationRowIndex.TransportationTypeID].Text)?.FirstOrDefault().TransportationTypeID.ToString() : "1";
             ddlVendor.SelectedValue = GroupTransportationBenefits != null && GroupTransportationBenefits.Any() ? GroupTransportationBenefits.Where(x => x.VendorID.ToString() == row.Cells[(int)TransportationRowIndex.VendorID].Text)?.FirstOrDefault().VendorID.ToString() : "1";
-            txtNoOfUnits.Text = row.Cells[(int)TransportationRowIndex.NoOfUnits].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.NoOfUnits].ToolTip;
-            txtTotalCost.Text = row.Cells[(int)TransportationRowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.TotalCost].Text;
+            txtNoOfUnits.Text = row.Cells[(int)TransportationRowIndex.NoOfUnits].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.NoOfUnits].Text;
+            txtTotalCostTransportation.Text = row.Cells[(int)TransportationRowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.TotalCost].Text;
             txtTransportationStartDate.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).Date.ToShortDateString();
             txtTransportationStartTime.Text = row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)TransportationRowIndex.TransportationDateTime].Text).TimeOfDay.ToString();
+            txtNotesTransportation.Text = row.Cells[(int)TransportationRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)TransportationRowIndex.Notes].Text;
+            if (GroupStartDate != null)
+            {
+                if (DateTime.Now > GroupStartDate)
+                {
+                    txtNoOfUnits.Enabled = false;
+                    ddlTransportationType.Enabled = false;
+                    ddlVendor.Enabled = false;
+                    txtTransportationStartDate.Enabled = false;
+                    txtTransportationStartTime.Enabled = false;
+                    txtNotesTransportation.Enabled = false;
+                }
+            }
             GroupTransportationIdToUpdate = Convert.ToInt32(row.Cells[(int)TransportationRowIndex.GroupTransportationBenefitID].Text);
             GroupBenefitID = Convert.ToInt16(row.Cells[(int)TransportationRowIndex.GroupBenefitID].Text);
             BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
@@ -952,10 +1187,10 @@ namespace ATI.Loyalty.WebApp
 
                 //Put the data
                 deletedGroupTransportationBenefit.IsActive = false;
-                long result = ApiHelper.RestApiAccess.UpdateGroupTransportationBenefit(deletedGroupTransportationBenefit,deletedGroupTransportationBenefit.GroupTransportationBenefitID);
+                long result = ApiHelper.RestApiAccess.UpdateGroupTransportationBenefit(deletedGroupTransportationBenefit, deletedGroupTransportationBenefit.GroupTransportationBenefitID);
                 if (result > 0)
                 {
-                    lblTransportationErrorMessage.Text = "Removed successfully from group";
+                    lblTransportationErrorMessage.Text = Localize("REMOVE_SUCCESS");
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Green;
                     BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
                 }
@@ -984,14 +1219,15 @@ namespace ATI.Loyalty.WebApp
 
             return dataTable;
         }
-       
+
         protected void btnConfigureBenefits_Command(object sender, CommandEventArgs e)
         {
             int masterGroupId = 0;
-            if (Request.QueryString["grpId"] != null
-                   && int.TryParse(Request.QueryString["grpId"], out int groupId))
+
+            var group = (Group)Session["GroupInfo"];
+            if (group != null)
             {
-                masterGroupId = groupId;
+                masterGroupId = group.GroupMasterID;
             }
             string header;
             try
@@ -1014,6 +1250,20 @@ namespace ATI.Loyalty.WebApp
                             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationType", "ShowTransportationModal('" + header + "');", true);
                             upTransportation.Update();
                             break;
+                        default:
+                            if (!string.IsNullOrEmpty(e.CommandArgument.ToString()))
+                            {
+                                int benefitId = Convert.ToInt32(e.CommandArgument);
+                                SelectedBenefitId = benefitId;
+                                string headerName = Benefits.FirstOrDefault(x => x.BenefitID == benefitId).BenefitName;
+                                header = headerName;
+                                ResetOtherNShowsControls();
+                                BindOtherNShowControls(masterGroupId, benefitId);
+                                ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureOtherShowType", "ShowOthersNShowsModal('" + header + "');", true);
+                                upOthernShows.Update();
+                                break;
+                            }
+                            break;
                     }
                 }
             }
@@ -1023,7 +1273,140 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        #region Catering
+        #region Catering Events
+        private void BindCateringGrid(DataTable dt)
+        {
+            bool result = true;
+            if (GroupStartDate != null)
+            {
+                if (DateTime.Now > GroupStartDate)
+                {
+                    result = false;
+                }
+            }
+            CateringTypesGrid.ActionVisible = result;
+            CateringTypesGrid.ActionText = String.Empty;
+            if (result)
+            {
+                CateringTypesGrid.ActionText = Localize("DELETE");
+            }
+            CateringTypesGrid.DataSource = null;
+            CateringTypesGrid.DataSource = dt;
+            CateringTypesGrid.DataKeyNames = new string[] { "GroupCateringBenefitID" };
+            CateringTypesGrid.DataBind();
+        }
+        protected void CateringTypes_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.Header)
+            {
+                e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
+                e.Row.Cells[(int)RowIndex.VenueID].Visible = false;
+                e.Row.Cells[(int)RowIndex.CateringTypeID].Visible = false;
+                e.Row.Cells[(int)RowIndex.LocationID].Visible = false;
+                e.Row.Cells[(int)RowIndex.IsActive].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupCateringBenefitID].Visible = false;
+                if (DateTime.Now > GroupStartDate)
+                {
+                    e.Row.Cells[(int)RowIndex.Action].Visible = false;
+                }
+                e.Row.Cells[(int)RowIndex.CateringTypeName].Text = Localize("CATERINGTYPE");
+                e.Row.Cells[(int)RowIndex.LocationName].Text = Localize("LOCATION");
+                e.Row.Cells[(int)RowIndex.VenueName].Text = Localize("VENUE");
+                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("GUESTS");
+                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = Localize("COMPAMOUNT");
+                e.Row.Cells[(int)RowIndex.TotalCost].Text = Localize("TOTALCOST");
+                e.Row.Cells[(int)RowIndex.CateringDateTime].Text = Localize("DATETIME");
+            }
+            else if (e.Row.RowType == DataControlRowType.Footer)
+            {
+                e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
+                e.Row.Cells[(int)RowIndex.VenueID].Visible = false;
+                e.Row.Cells[(int)RowIndex.CateringTypeID].Visible = false;
+                e.Row.Cells[(int)RowIndex.LocationID].Visible = false;
+                e.Row.Cells[(int)RowIndex.IsActive].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupCateringBenefitID].Visible = false;
+                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = Localize("TOTAL");
+                e.Row.Cells[(int)RowIndex.NoOfGuests].Font.Bold = true;
+                e.Row.Cells[(int)RowIndex.TotalCost].Text = TotalCost.ToString() + "$";
+                e.Row.Cells[(int)RowIndex.TotalCost].Font.Bold = true;
+                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = CompCost.ToString() + "$";
+                e.Row.Cells[(int)RowIndex.CompAmopunt].Font.Bold = true;
+            }
+            else if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                e.Row.Cells[(int)RowIndex.GroupBenefitID].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupMasterID].Visible = false;
+                e.Row.Cells[(int)RowIndex.VenueID].Visible = false;
+                e.Row.Cells[(int)RowIndex.CateringTypeID].Visible = false;
+                e.Row.Cells[(int)RowIndex.LocationID].Visible = false;
+                e.Row.Cells[(int)RowIndex.IsActive].Visible = false;
+                e.Row.Cells[(int)RowIndex.GroupCateringBenefitID].Visible = false;
+                e.Row.Cells[(int)RowIndex.CateringTypeName].ToolTip = e.Row.Cells[(int)RowIndex.CateringTypeName].Text;
+                e.Row.Cells[(int)RowIndex.LocationName].Text = e.Row.Cells[(int)RowIndex.LocationName].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.LocationName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.LocationName].Text;
+                e.Row.Cells[(int)RowIndex.VenueName].ToolTip = e.Row.Cells[(int)RowIndex.VenueName].Text;
+                e.Row.Cells[(int)RowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)RowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)RowIndex.Notes].Text;
+                e.Row.Cells[(int)RowIndex.NoOfGuests].Text = e.Row.Cells[(int)RowIndex.NoOfGuests].Text;
+                e.Row.Cells[(int)RowIndex.CompAmopunt].Text = e.Row.Cells[(int)RowIndex.CompAmopunt].Text;
+                e.Row.Cells[(int)RowIndex.TotalCost].Text = e.Row.Cells[(int)RowIndex.TotalCost].Text;
+                TotalCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.TotalCost].Text);
+                CompCost += Convert.ToDecimal(e.Row.Cells[(int)RowIndex.CompAmopunt].Text);
+            }
+        }
+        protected void CateringTypes_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var gridView = (GridView)sender;
+            var row = gridView.SelectedRow;
+            var rowIndex = gridView.SelectedIndex;
+            hdnRowIndex.Value = rowIndex.ToString();
+            ddlCateringType.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.CateringTypeID.ToString() == row.Cells[(int)RowIndex.CateringTypeID].Text)?.FirstOrDefault().CateringTypeID.ToString() : "1";
+            ddlLocation.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.LocationID.ToString() == row.Cells[(int)RowIndex.LocationID].Text)?.FirstOrDefault().LocationID.ToString() : "1";
+            ddlVenue.SelectedValue = GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits.Where(x => x.VenueID.ToString() == row.Cells[(int)RowIndex.VenueID].Text)?.FirstOrDefault().VenueID.ToString() : "1";
+            txtNoOfGuests.Text = row.Cells[(int)RowIndex.NoOfGuests].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.NoOfGuests].Text;
+            txtCompAmount.Text = row.Cells[(int)RowIndex.CompAmopunt].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.CompAmopunt].Text;
+            txtTotalCost.Text = row.Cells[(int)RowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.TotalCost].Text;
+            txtStartDate.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).Date.ToShortDateString();
+            txtStartTime.Text = row.Cells[(int)RowIndex.CateringDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)RowIndex.CateringDateTime].Text).TimeOfDay.ToString();
+            txtNotes.Text = row.Cells[(int)RowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)RowIndex.Notes].Text;
+            if (GroupStartDate != null)
+            {
+                if (DateTime.Now > GroupStartDate)
+                {
+                    txtNoOfGuests.Enabled = false;
+                    ddlCateringType.Enabled = false;
+                    ddlVenue.Enabled = false;
+                    ddlLocation.Enabled = false;
+                    txtStartDate.Enabled = false;
+                    txtStartTime.Enabled = false;
+                    txtNotes.Enabled = false;
+                }
+            }
+            GroupCateringIdToUpdate = Convert.ToInt32(row.Cells[(int)RowIndex.GroupCateringBenefitID].Text);
+            GroupBenefitID = Convert.ToInt16(row.Cells[(int)RowIndex.GroupBenefitID].Text);
+            BindCateringGrid(ToDataTable(GroupCateringBenefits));
+        }
+        protected void CateringTypes_Deleting(object sender, EventArgs e)
+        {
+            DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+            HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
+            int.TryParse(hdnRowIndex.Value, out int rowIndex);
+            if (GroupCateringBenefits?.Any() == true)
+            {
+                var deletedGroupCateringBenefit = GroupCateringBenefits[rowIndex - 1];
+                GroupCateringBenefits.RemoveAt(rowIndex - 1);
+
+                //Put the data
+                deletedGroupCateringBenefit.IsActive = false;
+                long result = ApiHelper.RestApiAccess.UpdateGroupCateringBenefit(deletedGroupCateringBenefit, deletedGroupCateringBenefit.GroupCateringBenefitID);
+                if (result > 0)
+                {
+                    lblCateringErrorMessage.Text = Localize("REMOVE_SUCCESS");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    BindCateringGrid(ToDataTable(GroupCateringBenefits));
+                }
+            }
+        }
         private void BindCateringControls(int masterGroupId)
         {
             List<GroupMasterConfigurationDetail> cateringTypes = null;
@@ -1073,6 +1456,10 @@ namespace ATI.Loyalty.WebApp
             }
             BindCateringGrid(ToDataTable(GroupCateringBenefits != null && GroupCateringBenefits.Any() ? GroupCateringBenefits : new List<GroupCateringBenefits>()));
         }
+        protected void CateringTypesGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            BindCateringGrid(ToDataTable(GroupCateringBenefits));
+        }
         protected void btnCancelSave_Click(object sender, EventArgs e)
         {
             ResetCateringControls();
@@ -1090,40 +1477,64 @@ namespace ATI.Loyalty.WebApp
             txtNoOfGuests.Text = string.Empty;
             txtCompAmount.Text = string.Empty;
             txtTotalCost.Text = string.Empty;
+            txtNoOfGuests.Enabled = true;
+            ddlCateringType.Enabled = true;
+            ddlVenue.Enabled = true;
+            ddlLocation.Enabled = true;
+            txtStartDate.Enabled = true;
+            txtStartTime.Enabled = true;
+            txtNotes.Enabled = true;
+            GroupCateringIdToUpdate = 0;
         }
         private bool ValidateCateringControls()
         {
             bool result = true;
-            if (string.IsNullOrEmpty(txtNoOfGuests.Text))
+            try
             {
-                lblCateringErrorMessage.Text = "Please input the no of guests.";
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
-            if (string.IsNullOrEmpty(txtStartDate.Text))
-            {
-                lblCateringErrorMessage.Text = "Please enter Catering Date.";
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtNoOfGuests.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("GUESTS_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (string.IsNullOrEmpty(txtStartDate.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("DATE_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtStartTime.Text))
-            {
-                lblCateringErrorMessage.Text = "Please enter Catering Time.";
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtStartTime.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("TIME_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (Convert.ToDateTime(txtStartDate.Text) + DateTime.Parse(txtStartTime.Text).TimeOfDay < DateTime.Now)
+                {
+                    lblCateringErrorMessage.Text = Localize("INVALID_DATETIME");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
 
-            if (string.IsNullOrEmpty(txtCompAmount.Text))
-            {
-                lblCateringErrorMessage.Text = "Please enter Comp Amount.";
-                lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                }
+                if (string.IsNullOrEmpty(txtCompAmount.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("COST_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtTotalCost.Text))
+                if (string.IsNullOrEmpty(txtTotalCost.Text))
+                {
+                    lblCateringErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+            }
+            catch (Exception ex)
             {
-                lblCateringErrorMessage.Text = "Please enter Total cost.";
+                CommonSharedRef.LoggingManager.WriteError(ex.Message);
+                lblCateringErrorMessage.Text = Localize("ERROR");
                 lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -1133,15 +1544,15 @@ namespace ATI.Loyalty.WebApp
         {
             int result = -1;
             int masterGroupId = 0;
-            if (Request.QueryString["grpId"] != null
-                   && int.TryParse(Request.QueryString["grpId"], out int groupId))
+            var group = (Group)Session["GroupInfo"];
+            if (group != null)
             {
-                masterGroupId = groupId;
+                masterGroupId = group.GroupMasterID;
             }
             bool isValidated = ValidateCateringControls();
-            
+
             try
-            {               
+            {
                 if (isValidated)
                 {
                     GroupCateringBenefits groupCateringBenefits = new GroupCateringBenefits();
@@ -1176,7 +1587,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     GroupCateringBenefits.Insert(0, groupCateringBenefits);
                     ResetCateringControls();
-                    lblCateringErrorMessage.Text = GroupCateringIdToUpdate > 0 ? "Group Catering updated successfully." : "Group Catering saved successfully.";
+                    lblCateringErrorMessage.Text = GroupCateringIdToUpdate > 0 ? Localize("CATERING_UPDATE_SUCCESS") : Localize("CATERING_SAVE_SUCCESS");
                     lblCateringErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
                 BindCateringGrid(ToDataTable(GroupCateringBenefits));
@@ -1192,7 +1603,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    lblCateringErrorMessage.Text = "Error, see log for more details.";
+                    lblCateringErrorMessage.Text = Localize("ERROR");
                     lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
                     CommonSharedRef.LoggingManager.WriteError(ex.Message);
                 }
@@ -1202,6 +1613,12 @@ namespace ATI.Loyalty.WebApp
         #endregion
 
         #region Transportation
+
+        protected void uc_TransportationTypesGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
+        }
+
         private void BindTransportationControls(int masterGroupId)
         {
             List<GroupMasterConfigurationDetail> transportationTypes = null;
@@ -1249,33 +1666,57 @@ namespace ATI.Loyalty.WebApp
             txtNotesTransportation.Text = string.Empty;
             txtNoOfUnits.Text = string.Empty;
             txtTotalCostTransportation.Text = string.Empty;
+            txtNoOfUnits.Enabled = true;
+            ddlTransportationType.Enabled = true;
+            ddlVendor.Enabled = true;
+            txtTransportationStartDate.Enabled = true;
+            txtTransportationStartTime.Enabled = true;
+            txtNotesTransportation.Enabled = true;
+            GroupTransportationIdToUpdate = 0;
         }
         private bool ValidateTransportationControls()
         {
             bool result = true;
-            if (string.IsNullOrEmpty(txtNoOfUnits.Text))
+            try
             {
-                lblTransportationErrorMessage.Text = "Please input the no of units.";
-                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
-            if (string.IsNullOrEmpty(txtTransportationStartDate.Text))
-            {
-                lblTransportationErrorMessage.Text = "Please enter Transportation Date.";
-                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtNoOfUnits.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("UNITS_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (string.IsNullOrEmpty(txtTransportationStartDate.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("DATE_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
 
-            if (string.IsNullOrEmpty(txtTransportationStartTime.Text))
-            {
-                lblTransportationErrorMessage.Text = "Please enter Transportation Time.";
-                lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+                if (string.IsNullOrEmpty(txtTransportationStartTime.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("TIME_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (Convert.ToDateTime(txtTransportationStartDate.Text) + DateTime.Parse(txtTransportationStartTime.Text).TimeOfDay < DateTime.Now)
+                {
+                    lblTransportationErrorMessage.Text = Localize("INVALID_DATETIME");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
 
-            if (string.IsNullOrEmpty(txtTotalCostTransportation.Text))
+                }
+
+                if (string.IsNullOrEmpty(txtTotalCostTransportation.Text))
+                {
+                    lblTransportationErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+            }
+            catch (Exception ex)
             {
-                lblTransportationErrorMessage.Text = "Please enter Total cost.";
+                CommonSharedRef.LoggingManager.WriteError(ex.Message);
+                lblTransportationErrorMessage.Text = Localize("ERROR");
                 lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -1291,15 +1732,15 @@ namespace ATI.Loyalty.WebApp
 
             int result = -1;
             int masterGroupId = 0;
-            if (Request.QueryString["grpId"] != null
-                   && int.TryParse(Request.QueryString["grpId"], out int groupId))
+            var group = (Group)Session["GroupInfo"];
+            if (group != null)
             {
-                masterGroupId = groupId;
+                masterGroupId = group.GroupMasterID;
             }
             bool isValidated = ValidateTransportationControls();
-           
+
             try
-            {           
+            {
                 if (isValidated)
                 {
                     GroupTransportationBenefits groupTransportationBenefits = new GroupTransportationBenefits();
@@ -1332,7 +1773,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     GroupTransportationBenefits.Insert(0, groupTransportationBenefits);
                     ResetTransportationControls();
-                    lblTransportationErrorMessage.Text = GroupTransportationIdToUpdate > 0 ? "Group Transportation updated successfully." : "Group Transportation saved successfully.";
+                    lblTransportationErrorMessage.Text = GroupTransportationIdToUpdate > 0 ? Localize("TRANSPORTATION_UPDATE_SUCCESS") : Localize("TRANSPORTATION_SAVE_SUCCESS");
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Green;
                 }
                 BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
@@ -1348,11 +1789,362 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    lblTransportationErrorMessage.Text = "Error, see log for more details.";
+                    lblTransportationErrorMessage.Text = Localize("ERROR");
                     lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
                     CommonSharedRef.LoggingManager.WriteError(ex.Message);
                 }
                 BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
+            }
+        }
+
+        #endregion
+
+        #region Others N Shows
+        private bool ValidateOtherNShowsControls()
+        {
+            bool result = true;
+            try
+            {
+                if (string.IsNullOrEmpty(txtEventActivities.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("EVENT_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+
+                if (!string.IsNullOrEmpty(txtEventActivities.Text)
+                    && txtEventActivities.Text.ContainsSpecificSpecialCharacters())
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("EVENT_SPECIAL_CHARACTER_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+
+
+                if (string.IsNullOrEmpty(txtOtherNoOfGuests.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("GUESTS_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (string.IsNullOrEmpty(txtOtherStartDate.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("DATE_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+
+                if (string.IsNullOrEmpty(txtOtherStartTime.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("TIME_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+
+                if (Convert.ToDateTime(txtOtherStartDate.Text) + DateTime.Parse(txtOtherStartTime.Text).TimeOfDay < DateTime.Now)
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("INVALID_DATETIME");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+
+                }
+
+                if (string.IsNullOrEmpty(txtOtherCompAmount.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("COST_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+
+                if (string.IsNullOrEmpty(txtIOtherTotalCost.Text))
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("TOTAL_COST_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                lblOthersNShowErrorMessage.Text = Localize("ERROR");
+                lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                CommonSharedRef.LoggingManager.WriteError(ex.Message);
+            }
+            return result;
+        }
+        private void ResetOtherNShowsControls()
+        {
+            lblOthersNShowErrorMessage.Text = String.Empty;
+            ddlOtheLocation.SelectedIndex = 0;
+            ddlOtherVenue.SelectedIndex = 0;
+            txtOtherStartDate.Text = string.Empty;
+            txtOtherStartTime.Text = string.Empty;
+            txtOtherNotes.Text = string.Empty;
+            txtOtherNoOfGuests.Text = string.Empty;
+            txtOtherCompAmount.Text = string.Empty;
+            txtIOtherTotalCost.Text = string.Empty;
+            txtEventActivities.Text = string.Empty;
+            txtOtherNoOfGuests.Enabled = true;
+            ddlOtherVenue.Enabled = true;
+            ddlOtheLocation.Enabled = true;
+            txtOtherStartDate.Enabled = true;
+            txtOtherStartTime.Enabled = true;
+            txtOtherNotes.Enabled = true;
+            txtEventActivities.Enabled = true;
+            GroupOtherBenefitIdToUpdate = 0;
+
+        }
+        private void BindOtherNShowControls(int masterGroupId, int benefitId)
+        {
+            List<GroupMasterConfigurationDetail> locations = null;
+            List<GroupMasterConfigurationDetail> venues = null;
+            if (GroupMasterConfigurationCollection == null || GroupMasterConfigurationCollection.Count == 0)
+            {
+                List<GroupMasterConfiguration> groupMasterConfigurations = ApiHelper.RestApiAccess.GetGroupMasterConfigurationOptions();
+                GroupMasterConfigurationCollection = groupMasterConfigurations;
+            }
+
+            var venueOptions = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("Venue", StringComparison.InvariantCultureIgnoreCase));
+            if (venueOptions != null)
+            {
+                venues = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(venueOptions.MasterConfigID);
+                ddlOtherVenue.DataSource = venues;
+                ddlOtherVenue.DataTextField = "OptionName";
+                ddlOtherVenue.DataValueField = "MasterConfigDetailID";
+                ddlOtherVenue.DataBind();
+            }
+
+            var locationOptions = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("Location", StringComparison.InvariantCultureIgnoreCase));
+            if (locationOptions != null)
+            {
+                locations = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(locationOptions.MasterConfigID);
+                ddlOtheLocation.DataSource = locations;
+                ddlOtheLocation.DataTextField = "OptionName";
+                ddlOtheLocation.DataValueField = "MasterConfigDetailID";
+                ddlOtheLocation.DataBind();
+            }
+            GroupOtherBenefits = ApiHelper.RestApiAccess.GetGroupOtherBenefits(masterGroupId, benefitId);
+            foreach (var group in GroupOtherBenefits)
+            {
+                group.GroupMasterID = masterGroupId;
+                group.BenefitID = SelectedBenefitId;
+                group.VenueName = venues?.FirstOrDefault(x => x.MasterConfigDetailID == group.VenueID)?.OptionName;
+                group.LocationName = locations?.FirstOrDefault(x => x.MasterConfigDetailID == group.LocationID)?.OptionName;
+            }
+            BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits != null && GroupOtherBenefits.Any() ? GroupOtherBenefits : new List<GroupOtherBenefits>()));
+
+        }
+        private void BindOtherNShowsGrid(DataTable dt)
+        {
+            bool result = true;
+            if (GroupStartDate != null)
+            {
+                if (DateTime.Now > GroupStartDate)
+                {
+                    result = false;
+                }
+            }
+            OtherNShowsGrid.ActionVisible = result;
+            OtherNShowsGrid.ActionText = String.Empty;
+            if (result)
+            {
+                OtherNShowsGrid.ActionText = Localize("DELETE");
+            }
+            OtherNShowsGrid.DataSource = null;
+            OtherNShowsGrid.DataSource = dt;
+            OtherNShowsGrid.DataKeyNames = new string[] { "GroupOtherConfigurableBenefitID" };
+            OtherNShowsGrid.DataBind();
+        }
+        protected void btnCancelOther_Click(object sender, EventArgs e)
+        {
+            ResetOtherNShowsControls();
+            BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+        }
+        protected void btnSaveOther_Click(object sender, EventArgs e)
+        {
+            int result = -1;
+            int masterGroupId = 0;
+            var group = (Group)Session["GroupInfo"];
+            if (group != null)
+            {
+                masterGroupId = group.GroupMasterID;
+            }
+            bool isValidated = ValidateOtherNShowsControls();
+
+            try
+            {
+                if (isValidated)
+                {
+                    GroupOtherBenefits groupOtherBenefits = new GroupOtherBenefits();
+                    groupOtherBenefits.EventActivityName = txtEventActivities.Text;
+                    groupOtherBenefits.BenefitID = SelectedBenefitId;
+                    groupOtherBenefits.VenueID = Convert.ToInt16(ddlOtherVenue.SelectedValue);
+                    groupOtherBenefits.NumberOfUnits = txtOtherNoOfGuests.Text != String.Empty ? Convert.ToInt32(txtOtherNoOfGuests.Text) : 0;
+                    groupOtherBenefits.Notes = txtOtherNotes.Text;
+                    groupOtherBenefits.BenefitDateTime = Convert.ToDateTime(txtOtherStartDate.Text) + DateTime.Parse(txtOtherStartTime.Text).TimeOfDay;
+                    groupOtherBenefits.BenefitAmount = string.IsNullOrEmpty(txtOtherCompAmount.Text) ? 0 : Convert.ToDecimal(txtOtherCompAmount.Text);
+                    groupOtherBenefits.TotalCost = string.IsNullOrEmpty(txtIOtherTotalCost.Text) ? 0 : Convert.ToDecimal(txtIOtherTotalCost.Text);
+                    groupOtherBenefits.LocationID = Convert.ToInt16(ddlOtheLocation.SelectedValue);
+                    groupOtherBenefits.LocationName = ddlOtheLocation.SelectedItem.Text;
+                    groupOtherBenefits.Active = true;
+                    groupOtherBenefits.VenueName = ddlOtherVenue.SelectedItem.Text;
+                    groupOtherBenefits.GroupMasterID = masterGroupId;
+                    groupOtherBenefits.GroupBenefitID = GroupBenefitID;
+                    if (GroupOtherBenefitIdToUpdate > 0)
+                    {
+                        groupOtherBenefits.GroupOtherConfigurableBenefitID = GroupOtherBenefitIdToUpdate;
+                        result = (int)ApiHelper.RestApiAccess.UpdateGroupOtherBenefit(groupOtherBenefits, groupOtherBenefits.GroupOtherConfigurableBenefitID);
+                    }
+                    else
+                    {
+                        result = (int)ApiHelper.RestApiAccess.CreateGroupOtherBenefit(groupOtherBenefits);
+                        groupOtherBenefits.GroupOtherConfigurableBenefitID = result;
+                    }
+
+                    if (GroupOtherBenefitIdToUpdate > 0)
+                    {
+                        GroupOtherBenefits.Remove(GroupOtherBenefits.Where(x => x.GroupOtherConfigurableBenefitID == GroupOtherBenefitIdToUpdate).FirstOrDefault());
+                    }
+                    GroupOtherBenefits.Insert(0, groupOtherBenefits);
+                    ResetOtherNShowsControls();
+                    lblOthersNShowErrorMessage.Text = GroupOtherBenefitIdToUpdate > 0 ? Localize("BENEFITS_UPDATE_SUCCESS") : Localize("BENEFITS_SAVE_SUCCESS");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Green;
+                }
+                BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+            }
+            catch (Exception ex)
+            {
+                ErrorModel errorModel = null;
+                bool IsSucess = TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
+                if (IsSucess && errorModel != null)
+                {
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblOthersNShowErrorMessage.Text = errorModel.Detail;
+                }
+                else
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    CommonSharedRef.LoggingManager.WriteError(ex.Message);
+                }
+                BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+            }
+        }
+        protected void OtherNShowsGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+        }
+        protected void OtherNShowsGrid_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.Header)
+            {
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupBenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupMasterID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.VenueID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.Active].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.LocationID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Visible = false;
+                if (DateTime.Now > GroupStartDate)
+                {
+                    e.Row.Cells[(int)OtherBenefitsRowIndex.Action].Visible = false;
+                }
+                e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text = Localize("EVENTACTIVITY");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text = Localize("LOCATION");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].Text = Localize("VENUE");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text = Localize("UNITS");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = Localize("COMPAMOUNT");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text = Localize("TOTALCOST");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text = Localize("DATETIME");
+            }
+            else if (e.Row.RowType == DataControlRowType.Footer)
+            {
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupBenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupMasterID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.VenueID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.LocationID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.Active].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text = Localize("TOTAL");
+                e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Font.Bold = true;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text = TotalCost.ToString() + "$";
+                e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Font.Bold = true;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = CompCost.ToString() + "$";
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Font.Bold = true;
+            }
+            else if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupBenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupMasterID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.VenueID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.LocationID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.Active].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Visible = false;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip = e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].ToolTip = e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].Text;
+                e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text = e.Row.Cells[(int)RowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].Text;
+                TotalCost += Convert.ToDecimal(e.Row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text);
+                CompCost += Convert.ToDecimal(e.Row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text);
+            }
+        }
+        protected void OtherNShowsGrid_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var gridView = (GridView)sender;
+            var row = gridView.SelectedRow;
+            var rowIndex = gridView.SelectedIndex;
+            hdnRowIndex.Value = rowIndex.ToString();
+            ddlOtheLocation.SelectedValue = GroupOtherBenefits != null && GroupOtherBenefits.Any() ? GroupOtherBenefits.Where(x => x.LocationID.ToString() == row.Cells[(int)OtherBenefitsRowIndex.LocationID].Text)?.FirstOrDefault().LocationID.ToString() : "1";
+            ddlOtherVenue.SelectedValue = GroupOtherBenefits != null && GroupOtherBenefits.Any() ? GroupOtherBenefits.Where(x => x.VenueID.ToString() == row.Cells[(int)OtherBenefitsRowIndex.VenueID].Text)?.FirstOrDefault().VenueID.ToString() : "1";
+            txtOtherNoOfGuests.Text = row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.NumberOfUnits].Text;
+            txtIOtherTotalCost.Text = row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.TotalCost].Text;
+            txtOtherStartDate.Text = row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text).Date.ToShortDateString();
+            txtOtherStartTime.Text = row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text == "&nbsp;" ? String.Empty : Convert.ToDateTime(row.Cells[(int)OtherBenefitsRowIndex.BenefitDateTime].Text).TimeOfDay.ToString();
+            txtOtherNotes.Text = row.Cells[(int)OtherBenefitsRowIndex.Notes].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.Notes].Text;
+            txtEventActivities.Text = row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip;
+            txtOtherCompAmount.Text = row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text == "&nbsp;" ? String.Empty : row.Cells[(int)OtherBenefitsRowIndex.BenefitAmount].Text;
+            if (GroupStartDate != null)
+            {
+                if (DateTime.Now > GroupStartDate)
+                {
+                    txtOtherNoOfGuests.Enabled = false;
+                    ddlOtherVenue.Enabled = false;
+                    ddlOtheLocation.Enabled = false;
+                    txtOtherStartDate.Enabled = false;
+                    txtOtherStartTime.Enabled = false;
+                    txtOtherNotes.Enabled = false;
+                    txtEventActivities.Enabled = false;
+                }
+            }
+            GroupOtherBenefitIdToUpdate = Convert.ToInt32(row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Text);
+            GroupBenefitID = Convert.ToInt16(row.Cells[(int)OtherBenefitsRowIndex.GroupBenefitID].Text);
+            BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+
+        }
+        protected void OtherNShowsGrid_Deleting(object sender, EventArgs e)
+        {
+            DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+            HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
+            int.TryParse(hdnRowIndex.Value, out int rowIndex);
+            if (GroupOtherBenefits?.Any() == true)
+            {
+                var deletedGroupOtherBenefit = GroupOtherBenefits[rowIndex - 1];
+                GroupOtherBenefits.RemoveAt(rowIndex - 1);
+
+                //Put the data
+                deletedGroupOtherBenefit.Active = false;
+                long result = ApiHelper.RestApiAccess.UpdateGroupOtherBenefit(deletedGroupOtherBenefit, deletedGroupOtherBenefit.GroupOtherConfigurableBenefitID);
+                if (result > 0)
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("REMOVE_SUCCESS");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    BindOtherNShowsGrid(ToDataTable(GroupOtherBenefits));
+                }
             }
         }
 
@@ -1389,15 +2181,7 @@ namespace ATI.Loyalty.WebApp
             return ParseSucess;
         }
 
-        protected void CateringTypesGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
-        {
-            BindCateringGrid(ToDataTable(GroupCateringBenefits));
-        }
 
-        protected void uc_TransportationTypesGrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
-        {
-            BindTransportationGrid(ToDataTable(GroupTransportationBenefits));
-        }
 
         /// <summary>
         /// Handles the Cancel event of the ucMessage control.

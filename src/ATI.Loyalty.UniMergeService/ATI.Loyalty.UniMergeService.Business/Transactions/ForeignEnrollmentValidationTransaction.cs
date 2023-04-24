@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.Common.Prometheus;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
@@ -34,8 +34,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public ForeignEnrollmentValidationTransaction(MergeTransactionDetail data)
         {
             _data = data;
-            _logger = Unity.Resolve<ILogger>();
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
+            _logger =  UnityContainer.Unity.Resolve<ILogger>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
         }
         #endregion
 

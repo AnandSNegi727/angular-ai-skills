@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
@@ -48,9 +48,9 @@ namespace OasisLoyalty.UniMergeService.Business.TransactionSource
         /// </summary>
         public MergeTransactionSource()
         {
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _logger = Unity.Resolve<ILogger>();
-            _transactionFactory = Unity.Resolve<IGenericTransactionFactory<MergeTransactionDetail>>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
+            _transactionFactory = UnityContainer.Unity.Resolve<IGenericTransactionFactory<MergeTransactionDetail>>();
         }
 
         #endregion

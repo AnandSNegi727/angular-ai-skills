@@ -2,7 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OasisLoyalty.UniMergeService.Business.Transactions;
 using ATI.Loyalty.Shared.Interfaces;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.Collections.Generic;
@@ -50,14 +50,14 @@ namespace OasisLoyalty.UniMergeService.UnitTest.Transactions
             _mergeTransactionDetail.MergeEnquirySessionId = 1;
 
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
 
             _logger = new Mock<ILogger>();
-            Unity.CheckRegistered<ILogger>(_logger.Object);
+            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
 
             _transactionUpdater = new Mock<ITransactionStatusUpdater>();
-            Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
+            UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
         }
 
         #endregion

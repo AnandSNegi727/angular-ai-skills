@@ -909,7 +909,7 @@ namespace ATI.Loyalty.WebApp
         {
             lstExpirationRule.SelectedIndex = -1;
             ResetExpirationRule();
-            chkActive.Checked = true;
+            chkActive.Checked = true;         
             hidExpirationRuleID.Value = "-1";
             IsBucketSeeded.Value = "-1";
             hidID.Value = "-1";
@@ -1382,7 +1382,7 @@ namespace ATI.Loyalty.WebApp
                 rangeList.Add(bucketSeedingRange);
             }
             ListSeedBuckets.Clear();
-            ListSeedBuckets = rangeList.OrderBy(x => x.MinValue).ToList(); ;
+            ListSeedBuckets = rangeList.OrderBy(x => x.MinValue).ToList();
             gvBucketLimits.DataSource = ListSeedBuckets;
             gvBucketLimits.DataBind();
             gvBucketLimits.Visible = true;
