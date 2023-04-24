@@ -108,7 +108,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupOptions.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupOptions groupOptions = this.Page as ManageGroupOptions;
-                if(groupOptions != null && groupOptions.IsGroupSaved())
+                if(groupOptions != null && !groupOptions.IsGroupSaved())
                 {
                     ShowGroupWarningModal();
                 }
@@ -125,7 +125,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageGroupPatrons.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 ManageGroupPatrons manageGroupPatrons = this.Page as ManageGroupPatrons;
-                if (manageGroupPatrons != null && manageGroupPatrons.IsGroupSaved())
+                if (manageGroupPatrons != null && !manageGroupPatrons.IsGroupSaved())
                 {
                     ShowGroupWarningModal();
                 }
@@ -142,7 +142,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageContactPersons.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 var manageContacts = this.Page as ManageContactPersons;
-                if(manageContacts != null && manageContacts.IsGroupSaved())
+                if(manageContacts != null && !manageContacts.IsGroupSaved())
                 {
                     ShowGroupWarningModal();
                 }
@@ -162,7 +162,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/GroupBalanceRundown.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 GroupBalanceRundown groupBalanceRundown = this.Page as GroupBalanceRundown;
-                if(groupBalanceRundown != null && groupBalanceRundown.IsGroupSaved())
+                if(groupBalanceRundown != null && !groupBalanceRundown.IsGroupSaved())
                 {
                     ShowGroupWarningModal();
                 }
