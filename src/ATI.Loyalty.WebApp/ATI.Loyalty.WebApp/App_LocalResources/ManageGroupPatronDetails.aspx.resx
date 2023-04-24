@@ -157,9 +157,15 @@
     <value>Search</value>
   </data>
   <data name="UNIVERSAL_ID" xml:space="preserve">
-    <value>Universal ID</value>
+    <value>Player ID</value>
   </data>
   <data name="VIEW_LIST" xml:space="preserve">
     <value>View/Update List</value>
+  </data>
+  <data name="PLEASE_SELECT_A_PLAYER_TO_UPDATE" xml:space="preserve">
+    <value>Please select a player to update.</value>
+  </data>
+  <data name="SAVE_SUCCESSFULLY" xml:space="preserve">
+    <value>Player details saved successfully.</value>
   </data>
 </root>

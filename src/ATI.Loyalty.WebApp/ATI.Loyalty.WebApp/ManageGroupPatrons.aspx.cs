@@ -306,7 +306,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
+                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
                 txtTotalPatrons.Text = result?.Count().ToString();
                 if (IsRewardGroup)
                 {
@@ -684,8 +684,10 @@ namespace ATI.Loyalty.WebApp
                     var patron = new Patron();
                     patron.GroupMasterID = GroupMasterId;
                     patron.UniversalPlayerID = player.UniversalPlayerID.Trim();
-                    patron.IsEarner = player.Earner != null && player.Earner.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
-                    patron.IsRedeemer = player.Redeemer != null && player.Redeemer.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
+                    patron.IsEarner = player.Earner;
+                    patron.IsRedeemer = player.Redeemer;
+                    patron.IsEarner = true;
+                    patron.IsRedeemer = true;
                     patron.IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE;
                     patron.AddedDTO = currentPropertyDateTime;
                     apiRequestBody.Add(patron);
