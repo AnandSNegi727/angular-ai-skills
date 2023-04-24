@@ -464,6 +464,7 @@
     <Compile Include="SoftwareVersion.cs" />
     <Compile Include="SpendEarningLog.cs" />
     <Compile Include="StaggingBulkAsset.cs" />
+    <Compile Include="TransactionTypeEntity.cs" />
     <Compile Include="Status.cs" />
     <Compile Include="Terminal.cs" />
     <Compile Include="TerminalGroup.cs" />

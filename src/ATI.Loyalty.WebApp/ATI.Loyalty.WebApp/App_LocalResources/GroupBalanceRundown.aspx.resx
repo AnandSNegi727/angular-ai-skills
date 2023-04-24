@@ -118,7 +118,13 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="UNIVERSALID" xml:space="preserve">
-    <value>Universal Id</value>
+    <value>Player ID</value>
+  </data>
+  <data name="PROPERTY" xml:space="preserve">
+    <value>Property</value>
+  </data>
+  <data name="STATUS" xml:space="preserve">
+    <value>Status</value>
   </data>
   <data name="TRANSACTIONTYPE" xml:space="preserve">
     <value>Transaction Type</value>
@@ -133,72 +139,19 @@
     <value>Bucket View</value>
   </data>
   <data name="AMOUNT" xml:space="preserve">
-    <value>Adjustment Amount</value>
+    <value>Adjustment Value</value>
   </data>
   <data name="ADJUSTGROUPBALANCE" xml:space="preserve">
-    <value>Adjust Reward Amount</value>
+    <value>Adjust Reward Balance</value>
   </data>
-   <data name="ZIP" xml:space="preserve">
-    <value>Zip/Postal Code</value>
+  <data name="TRANSACTIONDATETIME" xml:space="preserve">
+    <value>Transaction Date/Time</value>
   </data>
-  <data name="WEBSITE" xml:space="preserve">
-    <value>Website</value>
+  <data name="TRANSACTIONAMOUNT" xml:space="preserve">
+    <value>Amount</value>
   </data>
-  <data name="REWARDCODE" xml:space="preserve">
-    <value>Reward Code</value>
+  <data name="AVAILABLEBALANCE" xml:space="preserve">
+    <value>Balance</value>
   </data>
-  <data name="EXCLUDEDPROPERTY" xml:space="preserve">
-    <value>Excluded Property</value>
-  </data>
-  <data name="INCLUDEDPROPERTY" xml:space="preserve">
-    <value>Included Property</value>
-  </data>
-  <data name="HOST" xml:space="preserve">
-    <value>Host</value>
-  </data>
-  <data name="NOTE" xml:space="preserve">
-    <value>Note</value>
-  </data>
-  <data name="ACTIVE" xml:space="preserve">
-    <value>Active</value>
-  </data>
-  <data name="MANDATORYSTARTDATE" xml:space="preserve">
-    <value>Group start date is mandatory</value>
-  </data>
-  <data name="MANDATORYENDDATE" xml:space="preserve">
-    <value>Group end date is mandatory</value>
-  </data>
-  <data name="INVALIDSTARTDATE" xml:space="preserve">
-    <value>Group start date is not valid date</value>
-  </data>
-  <data name="INVALIDENDDATE" xml:space="preserve">
-    <value>Group end date is not valid date</value>
-  </data>
-  <data name="PASTSTARTDATE" xml:space="preserve">
-    <value>Group start date can't be past date</value>
-  </data>
-  <data name="PASTENDDATE" xml:space="preserve">
-    <value>Group end date can't be past date</value>
-  </data>
-  <data name="DATEVALIDATIONERROR" xml:space="preserve">
-    <value>Group end date should be later than start date</value>
-  </data>
-  <data name="GROUPNAMEVALIDATION" xml:space="preserve">
-    <value>Group name already exists</value>
-  </data>
-  <data name="PROPERTYMANDATORY" xml:space="preserve">
-    <value>Property is mandatory</value>
-  </data>
-  <data name="MANDATORYGROUPNAME" xml:space="preserve">
-    <value>Group name is mandatory</value>
-  </data>
-  <data name="MANDATORYGROUPTYPE" xml:space="preserve">
-    <value>Group type is mandatory</value>
-  </data>
-  <data name="WEBSITEVALIDATION" xml:space="preserve">
-    <value>Website provided is not valid</value>
-  </data>
-  <data name="GROUPSAVED" xml:space="preserve">
-    <value>Group saved successfully</value>
-  </data>
+  
 </root>

@@ -112,7 +112,8 @@
                                                     <div class="row p-1">
                                                         <div class="col GoLeft">
                                                             <uc1:uc_CustomGridview ID="grid_GroupBalance" runat="server"
-                                                                 ActionVisible="false"                                                              
+                                                                 ActionVisible="false"    
+                                                                 OnRowDataBound="grid_GroupBalance_RowDataBound" 
                                                                 EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
                                                                 PageSize="10" CheckBoxVisible="false"                                                                    
                                                                     />
