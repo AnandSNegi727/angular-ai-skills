@@ -55,7 +55,7 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:EARNER %>">
                                                                     <ItemTemplate>
-                                                                        <div class="text-right py-0 align-middle">
+                                                                        <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
                                                                                 <asp:CheckBox ID="chkEarner" DataField="Earner"  runat="server" Checked='<%# Eval("Earner") %>'/>                                                                                                                     
                                                                             </div>
@@ -65,7 +65,7 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="<%$Resources:REDEEMER %>">
                                                                     <ItemTemplate>
-                                                                        <div class="text-right py-0 align-middle">
+                                                                        <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">
                                                                                 <asp:CheckBox ID="chkRedeemer" DataField="Redeemer"  runat="server" Checked='<%# Eval("Redeemer") %>'/>                                                                                                                                                                                                                   
                                                                             </div>
@@ -75,7 +75,7 @@
 
                                                                 <asp:TemplateField Visible="true" HeaderStyle-Width="5%" ItemStyle-Width="5%" HeaderText="Action">
                                                                     <ItemTemplate>
-                                                                        <div class="text-right py-0 align-middle">
+                                                                        <div class="py-0 align-middle">
                                                                             <div class="btn-group btn-group-sm">                                                                                
                                                                                 <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='<%$Resources:DELETE %>' OnClick="btnDelete_Click" />                                                                               
                                                                             </div>
