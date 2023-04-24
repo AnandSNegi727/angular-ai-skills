@@ -1238,14 +1238,14 @@ namespace ATI.Loyalty.WebApp
                     {
                         case "1":
                             header = Localize("CONFIGURE_CATERING_TYPE");
-                            ResetCateringControls();
+                            ResetCateringControls(false);
                             BindCateringControls(masterGroupId);
                             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureCateringType", "ShowCateringModal('" + header + "');", true);
                             upCateringBenefit.Update();
                             break;
                         case "2":
                             header = Localize("CONFIGURE_TRANSPORTATION_TYPE");
-                            ResetTransportationControls();
+                            ResetTransportationControls(false);
                             BindTransportationControls(masterGroupId);
                             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationType", "ShowTransportationModal('" + header + "');", true);
                             upTransportation.Update();
@@ -1257,7 +1257,7 @@ namespace ATI.Loyalty.WebApp
                                 SelectedBenefitId = benefitId;
                                 string headerName = Localize("CONFIGURE") + " " + Benefits.FirstOrDefault(x => x.BenefitID == benefitId).BenefitName;
                                 header = headerName;
-                                ResetOtherNShowsControls();
+                                ResetOtherNShowsControls(false);
                                 BindOtherNShowControls(masterGroupId, benefitId);
                                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureOtherShowType", "ShowOthersNShowsModal('" + header + "');", true);
                                 upOthernShows.Update();
@@ -1421,31 +1421,22 @@ namespace ATI.Loyalty.WebApp
             var cateringTypeOption = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("CateringType", StringComparison.InvariantCultureIgnoreCase));
             if (cateringTypeOption != null)
             {
-                cateringTypes = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(cateringTypeOption.MasterConfigID);
-                ddlCateringType.DataSource = cateringTypes;
-                ddlCateringType.DataTextField = "OptionName";
-                ddlCateringType.DataValueField = "MasterConfigDetailID";
-                ddlCateringType.DataBind();
+                cateringTypes = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(cateringTypeOption.MasterConfigID);               
+                 UIUtility.BindDropDown(ddlCateringType, cateringTypes, "OptionName", "MasterConfigDetailID");         
             }
 
             var venueOptions = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("Venue", StringComparison.InvariantCultureIgnoreCase));
             if (venueOptions != null)
             {
                 venues = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(venueOptions.MasterConfigID);
-                ddlVenue.DataSource = venues;
-                ddlVenue.DataTextField = "OptionName";
-                ddlVenue.DataValueField = "MasterConfigDetailID";
-                ddlVenue.DataBind();
+                UIUtility.BindDropDown(ddlVenue, venues, "OptionName", "MasterConfigDetailID");
             }
 
             var locationOptions = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("Location", StringComparison.InvariantCultureIgnoreCase));
             if (locationOptions != null)
             {
                 locations = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(locationOptions.MasterConfigID);
-                ddlLocation.DataSource = locations;
-                ddlLocation.DataTextField = "OptionName";
-                ddlLocation.DataValueField = "MasterConfigDetailID";
-                ddlLocation.DataBind();
+                UIUtility.BindDropDown(ddlLocation, locations, "OptionName", "MasterConfigDetailID");
             }
 
             GroupCateringBenefits = ApiHelper.RestApiAccess.GetGroupCateringBenefits(masterGroupId);
@@ -1466,12 +1457,15 @@ namespace ATI.Loyalty.WebApp
             ResetCateringControls();
             BindCateringGrid(ToDataTable(GroupCateringBenefits));
         }
-        private void ResetCateringControls()
+        private void ResetCateringControls(bool resetDropDownControls = true)
         {
             lblCateringErrorMessage.Text = String.Empty;
-            ddlCateringType.SelectedIndex = 0;
-            ddlLocation.SelectedIndex = 0;
-            ddlVenue.SelectedIndex = 0;
+            if(resetDropDownControls)
+            {
+                ddlCateringType.SelectedValue = "-1";
+                ddlLocation.SelectedValue = "-1";
+                ddlVenue.SelectedValue = "-1";
+            }           
             txtStartDate.Text = string.Empty;
             txtStartTime.Text = string.Empty;
             txtNotes.Text = string.Empty;
@@ -1492,6 +1486,24 @@ namespace ATI.Loyalty.WebApp
             bool result = true;
             try
             {
+                if(ddlCateringType.SelectedValue == "-1")
+                {
+                    lblCateringErrorMessage.Text = Localize("CATERING_TYPE_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if(ddlLocation.SelectedValue == "-1")
+                {
+                    lblCateringErrorMessage.Text = Localize("LOCATION_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if(ddlVenue.SelectedValue == "-1")
+                {
+                    lblCateringErrorMessage.Text = Localize("VENUE_ERROR");
+                    lblCateringErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrEmpty(txtNoOfGuests.Text))
                 {
                     lblCateringErrorMessage.Text = Localize("GUESTS_ERROR");
@@ -1633,20 +1645,14 @@ namespace ATI.Loyalty.WebApp
             if (transportationTypeOption != null)
             {
                 transportationTypes = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(transportationTypeOption.MasterConfigID);
-                ddlTransportationType.DataSource = transportationTypes;
-                ddlTransportationType.DataTextField = "OptionName";
-                ddlTransportationType.DataValueField = "MasterConfigDetailID";
-                ddlTransportationType.DataBind();
+                UIUtility.BindDropDown(ddlTransportationType, transportationTypes, "OptionName", "MasterConfigDetailID");
             }
 
             var vendorOptions = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("Vendor", StringComparison.InvariantCultureIgnoreCase));
             if (vendorOptions != null)
             {
                 vendors = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(vendorOptions.MasterConfigID);
-                ddlVendor.DataSource = vendors;
-                ddlVendor.DataTextField = "OptionName";
-                ddlVendor.DataValueField = "MasterConfigDetailID";
-                ddlVendor.DataBind();
+                UIUtility.BindDropDown(ddlVendor, vendors, "OptionName", "MasterConfigDetailID");
             }
             GroupTransportationBenefits = ApiHelper.RestApiAccess.GetGroupTransportationBenefits(masterGroupId);
             foreach (var group in GroupTransportationBenefits)
@@ -1657,11 +1663,14 @@ namespace ATI.Loyalty.WebApp
             BindTransportationGrid(ToDataTable(GroupTransportationBenefits != null && GroupTransportationBenefits.Any() ? GroupTransportationBenefits : new List<GroupTransportationBenefits>()));
 
         }
-        private void ResetTransportationControls()
+        private void ResetTransportationControls(bool resetDropDownValues = true)
         {
             lblTransportationErrorMessage.Text = string.Empty;
-            ddlTransportationType.SelectedIndex = 0;
-            ddlVendor.SelectedIndex = 0;
+            if(resetDropDownValues)
+            {
+                ddlTransportationType.SelectedValue = "-1";
+                ddlVendor.SelectedValue = "-1";
+            }                  
             txtTransportationStartDate.Text = string.Empty;
             txtTransportationStartTime.Text = string.Empty;
             txtNotesTransportation.Text = string.Empty;
@@ -1680,6 +1689,18 @@ namespace ATI.Loyalty.WebApp
             bool result = true;
             try
             {
+                if(ddlTransportationType.SelectedValue == "-1")
+                {
+                    lblTransportationErrorMessage.Text = Localize("TRANSPORTATION_TYPE_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if(ddlVendor.SelectedValue == "-1")
+                {
+                    lblTransportationErrorMessage.Text = Localize("VENDOR_ERROR");
+                    lblTransportationErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrEmpty(txtNoOfUnits.Text))
                 {
                     lblTransportationErrorMessage.Text = Localize("UNITS_ERROR");
@@ -1806,6 +1827,18 @@ namespace ATI.Loyalty.WebApp
             bool result = true;
             try
             {
+                if(ddlOtheLocation.SelectedValue == "-1")
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("LOCATION_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if(ddlOtherVenue.SelectedValue == "-1")
+                {
+                    lblOthersNShowErrorMessage.Text = Localize("VENUE_ERROR");
+                    lblOthersNShowErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrEmpty(txtEventActivities.Text))
                 {
                     lblOthersNShowErrorMessage.Text = Localize("EVENT_ERROR");
@@ -1872,11 +1905,14 @@ namespace ATI.Loyalty.WebApp
             }
             return result;
         }
-        private void ResetOtherNShowsControls()
+        private void ResetOtherNShowsControls(bool resetDropDownValues = true)
         {
             lblOthersNShowErrorMessage.Text = String.Empty;
-            ddlOtheLocation.SelectedIndex = 0;
-            ddlOtherVenue.SelectedIndex = 0;
+            if(resetDropDownValues)
+            {
+                ddlOtheLocation.SelectedValue = "-1";
+                ddlOtherVenue.SelectedValue = "-1";
+            }
             txtOtherStartDate.Text = string.Empty;
             txtOtherStartTime.Text = string.Empty;
             txtOtherNotes.Text = string.Empty;
@@ -1908,20 +1944,14 @@ namespace ATI.Loyalty.WebApp
             if (venueOptions != null)
             {
                 venues = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(venueOptions.MasterConfigID);
-                ddlOtherVenue.DataSource = venues;
-                ddlOtherVenue.DataTextField = "OptionName";
-                ddlOtherVenue.DataValueField = "MasterConfigDetailID";
-                ddlOtherVenue.DataBind();
+                UIUtility.BindDropDown(ddlOtherVenue, venues, "OptionName", "MasterConfigDetailID");
             }
 
             var locationOptions = GroupMasterConfigurationCollection.FirstOrDefault(x => x.ConfigName.Equals("Location", StringComparison.InvariantCultureIgnoreCase));
             if (locationOptions != null)
             {
                 locations = ApiHelper.RestApiAccess.GetMasterConfigurationOptionDetailsbyOptionId(locationOptions.MasterConfigID);
-                ddlOtheLocation.DataSource = locations;
-                ddlOtheLocation.DataTextField = "OptionName";
-                ddlOtheLocation.DataValueField = "MasterConfigDetailID";
-                ddlOtheLocation.DataBind();
+                UIUtility.BindDropDown(ddlOtheLocation, locations, "OptionName", "MasterConfigDetailID");
             }
             GroupOtherBenefits = ApiHelper.RestApiAccess.GetGroupOtherBenefits(masterGroupId, benefitId);
             foreach (var group in GroupOtherBenefits)

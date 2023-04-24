@@ -144,6 +144,9 @@
   <data name="CATERING_SAVE_SUCCESS" xml:space="preserve">
     <value>Group catering saved successfully.</value>
   </data>
+  <data name="CATERING_TYPE_ERROR" xml:space="preserve">
+    <value>Please select the catering type</value>
+  </data>
   <data name="CATERING_UPDATE_SUCCESS" xml:space="preserve">
     <value>Group catering updated successfully.</value>
   </data>
@@ -204,6 +207,9 @@
   <data name="LOCATION" xml:space="preserve">
     <value>Location</value>
   </data>
+  <data name="LOCATION_ERROR" xml:space="preserve">
+    <value>Please select the location</value>
+  </data>
   <data name="ManageGroupOptions" xml:space="preserve">
     <value>Manage Group Options</value>
   </data>
@@ -255,6 +261,9 @@
   <data name="TRANSPORTATION_SAVE_SUCCESS" xml:space="preserve">
     <value>Group transportation saved successfully.</value>
   </data>
+  <data name="TRANSPORTATION_TYPE_ERROR" xml:space="preserve">
+    <value>Please select the transportation type</value>
+  </data>
   <data name="TRANSPORTATION_UPDATE_SUCCESS" xml:space="preserve">
     <value>Group transportation updated successfully.</value>
   </data>
@@ -300,7 +309,13 @@
   <data name="VENDOR" xml:space="preserve">
     <value>Vendor</value>
   </data>
+  <data name="VENDOR_ERROR" xml:space="preserve">
+    <value>Please select vendor</value>
+  </data>
   <data name="VENUE" xml:space="preserve">
     <value>Venue</value>
+  </data>
+  <data name="VENUE_ERROR" xml:space="preserve">
+    <value>Please select the venue</value>
   </data>
 </root>
