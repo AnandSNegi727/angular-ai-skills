@@ -123,6 +123,11 @@ namespace ATI.Loyalty.WebApp
                 RestoreControlsState(groupForEdit);
             }
         }
+
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
         public bool IsGroupDefinitionChanged()
         {
             bool isChanged = false;
@@ -132,15 +137,15 @@ namespace ATI.Loyalty.WebApp
                 if (group != null)
                 {
                     if (!string.Equals(group.GroupName, txtGroupName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
-                    ||!string.Equals(group.GroupTypeID, ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || !string.Equals(group.GroupTypeID, ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
                     || group.StartDate == null && !string.IsNullOrEmpty(txtGroupStartDate.Text)
                     || group.EndDate == null && !string.IsNullOrEmpty(txtGroupEndDate.Text)
                     || !group.StartDate.Value.Date.ToShortDateString().Equals(txtGroupStartDate.Text)
                     || !group.EndDate.Value.Date.ToShortDateString().Equals(txtGroupEndDate.Text)
-                    ||(group.GroupAddress != null && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
-                    ||(group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address1) && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
-                    ||(group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.Address1) && !string.IsNullOrEmpty(txtAddress1.Text))
-                    ||(group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address2) && !group.GroupAddress.Address2.Equals(txtAddress2.Text))
+                    || (group.GroupAddress != null && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
+                    || (group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address1) && !group.GroupAddress.Address1.Equals(txtAddress1.Text))
+                    || (group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.Address1) && !string.IsNullOrEmpty(txtAddress1.Text))
+                    || (group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.Address2) && !group.GroupAddress.Address2.Equals(txtAddress2.Text))
                     || (group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.Address2) && !string.IsNullOrEmpty(txtAddress2.Text))
                     || group.GroupAddress != null && group.GroupAddress.CountryCodeID.HasValue && !group.GroupAddress.CountryCodeID.ToString().Equals(ddlcountry.SelectedValue)
                     || group.GroupAddress != null && !group.GroupAddress.CountryCodeID.HasValue && !string.IsNullOrEmpty(ddlcountry.SelectedItem.Text) && ddlcountry.SelectedIndex != 0
@@ -148,14 +153,36 @@ namespace ATI.Loyalty.WebApp
                     || group.GroupAddress != null && !group.GroupAddress.StateCodeID.HasValue && !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
                     || group.GroupAddress != null && group.GroupAddress.CityCodeID.HasValue && !group.GroupAddress.CityCodeID.ToString().Equals(ddlCity.SelectedValue)
                     || group.GroupAddress != null && !group.GroupAddress.CityCodeID.HasValue && !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
-                    || group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !group.GroupAddress.ZipCode.Equals(txtZip.Text) 
+                    || group.GroupAddress != null && !string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !group.GroupAddress.ZipCode.Equals(txtZip.Text)
                     || group.GroupAddress != null && string.IsNullOrEmpty(group.GroupAddress.ZipCode) && !string.IsNullOrEmpty(txtZip.Text)
                     || group.GroupAttribute != null && !group.GroupAttribute.RewardCode.Equals(txtRewardCode.Text)
                     || group.GroupAttribute != null && !group.GroupAttribute.Website.Equals(txtWebsite.Text)
                     || group.GroupAttribute != null && !group.GroupAttribute.Note.Equals(txtNote.Text)
-                    ||!group.Active.Equals(chkActive.Checked)
+                    || !group.Active.Equals(chkActive.Checked)
                     || IsPropertyChanged(group.GroupProperties)
                     || IsHostsChanged(group.GroupHosts))
+                    {
+                        isChanged = true;
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtGroupName.Text.Trim())
+                   || !string.Equals("-1", ddlGroupType.SelectedValue.Trim(), StringComparison.OrdinalIgnoreCase)
+                   || !string.IsNullOrEmpty(txtGroupStartDate.Text)
+                   | !string.IsNullOrEmpty(txtGroupEndDate.Text)
+                   || !string.IsNullOrEmpty(txtAddress1.Text)
+                   || !string.IsNullOrEmpty(txtAddress2.Text)
+                   || !string.IsNullOrEmpty(ddlcountry.SelectedItem.Text) && ddlcountry.SelectedIndex != 0
+                   || !string.IsNullOrEmpty(ddlState.SelectedItem.Text) && ddlState.SelectedIndex != 0
+                   || !string.IsNullOrEmpty(ddlCity.SelectedItem.Text) && ddlCity.SelectedIndex != 0
+                   || !string.IsNullOrEmpty(txtZip.Text)
+                   || !string.IsNullOrEmpty(txtRewardCode.Text)
+                   || !string.IsNullOrEmpty(txtWebsite.Text)
+                   || !string.IsNullOrEmpty(txtNote.Text)
+                   || !chkActive.Checked
+                   || lstPropertiesIncluded.Items.Count > 0
+                   || GetHosts().Count > 0)
                     {
                         isChanged = true;
                     }
@@ -694,9 +721,8 @@ namespace ATI.Loyalty.WebApp
                     lblMessageGroup.Text = Localize(GROUPSAVED);
 
                     groupForCreation.GroupMasterID = Convert.ToInt32(res);
+                    Session["GroupMasterId"] = groupForCreation.GroupMasterID;
                     Session["GroupInfo"] = groupForCreation;
-
-
                 }
                 catch (Exception ex)
                 {

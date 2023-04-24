@@ -130,10 +130,10 @@
     <value>Benefits</value>
   </data>
   <data name="BENEFITS_SAVE_SUCCESS" xml:space="preserve">
-    <value>Group Benefits saved successfully.</value>
+    <value>Group benefits saved successfully.</value>
   </data>
   <data name="BENEFITS_UPDATE_SUCCESS" xml:space="preserve">
-    <value>Group Benefits updated successfully.</value>
+    <value>Group benefits updated successfully.</value>
   </data>
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
@@ -142,10 +142,13 @@
     <value>Catering Type</value>
   </data>
   <data name="CATERING_SAVE_SUCCESS" xml:space="preserve">
-    <value>Group Catering saved successfully.</value>
+    <value>Group catering saved successfully.</value>
+  </data>
+  <data name="CATERING_TYPE_ERROR" xml:space="preserve">
+    <value>Please select the catering type</value>
   </data>
   <data name="CATERING_UPDATE_SUCCESS" xml:space="preserve">
-    <value>Group Catering updated successfully.</value>
+    <value>Group catering updated successfully.</value>
   </data>
   <data name="COMPAMOUNT" xml:space="preserve">
     <value>Internal Cost($)</value>
@@ -160,10 +163,10 @@
     <value>Configure Transportation Type</value>
   </data>
   <data name="COST_ERROR" xml:space="preserve">
-    <value>Please enter Internal cost.</value>
+    <value>Please enter internal cost.</value>
   </data>
   <data name="DATETIME" xml:space="preserve">
-    <value>Date/Time</value>
+    <value>Date</value>
   </data>
   <data name="DATE_ERROR" xml:space="preserve">
     <value>Please enter Date.</value>
@@ -196,13 +199,22 @@
     <value>Guests</value>
   </data>
   <data name="GUESTS_ERROR" xml:space="preserve">
-    <value>Please input the no of guests.</value>
+    <value>Please enter the number of guests.</value>
+  </data>
+  <data name="GUESTS_NO_ZERO" xml:space="preserve">
+    <value>Number of guests can not be zero</value>
   </data>
   <data name="INVALID_DATETIME" xml:space="preserve">
-    <value>Satrt Date Time cant be less than current date time</value>
+    <value>Start Date Time cant be less than current date time</value>
+  </data>
+  <data name="INVALID_GROUPDATETIME" xml:space="preserve">
+    <value>Date can not be less than group's start date</value>
   </data>
   <data name="LOCATION" xml:space="preserve">
     <value>Location</value>
+  </data>
+  <data name="LOCATION_ERROR" xml:space="preserve">
+    <value>Please select the location</value>
   </data>
   <data name="ManageGroupOptions" xml:space="preserve">
     <value>Manage Group Options</value>
@@ -234,6 +246,9 @@
   <data name="SAVE_MESSAGE" xml:space="preserve">
     <value>Group benefits saved successfully</value>
   </data>
+  <data name="TIME" xml:space="preserve">
+    <value>Time</value>
+  </data>
   <data name="TIME_ERROR" xml:space="preserve">
     <value>Please enter Time.</value>
   </data>
@@ -244,22 +259,28 @@
     <value>Total Cost ($)</value>
   </data>
   <data name="TOTAL_COST_ERROR" xml:space="preserve">
-    <value>Please enter Total cost.</value>
+    <value>Please enter total cost.</value>
   </data>
   <data name="TRANSPORTATIONTYPE" xml:space="preserve">
     <value>Transportation Type</value>
   </data>
   <data name="TRANSPORTATION_SAVE_SUCCESS" xml:space="preserve">
-    <value>Group Transportation saved successfully.</value>
+    <value>Group transportation saved successfully.</value>
+  </data>
+  <data name="TRANSPORTATION_TYPE_ERROR" xml:space="preserve">
+    <value>Please select the transportation type</value>
   </data>
   <data name="TRANSPORTATION_UPDATE_SUCCESS" xml:space="preserve">
-    <value>Group Transportation updated successfully.</value>
+    <value>Group transportation updated successfully.</value>
   </data>
   <data name="UNITS" xml:space="preserve">
     <value>Units</value>
   </data>
   <data name="UNITS_ERROR" xml:space="preserve">
-    <value>Please input the no of units.</value>
+    <value>Please enter the number of units.</value>
+  </data>
+  <data name="UNITS_NO_ZERO" xml:space="preserve">
+    <value>Number of units can not be zero</value>
   </data>
   <data name="VALIDATION_AWARD_SELECTION" xml:space="preserve">
     <value>Please select atleast one Award</value>
@@ -297,7 +318,13 @@
   <data name="VENDOR" xml:space="preserve">
     <value>Vendor</value>
   </data>
+  <data name="VENDOR_ERROR" xml:space="preserve">
+    <value>Please select vendor</value>
+  </data>
   <data name="VENUE" xml:space="preserve">
     <value>Venue</value>
+  </data>
+  <data name="VENUE_ERROR" xml:space="preserve">
+    <value>Please select the venue</value>
   </data>
 </root>
