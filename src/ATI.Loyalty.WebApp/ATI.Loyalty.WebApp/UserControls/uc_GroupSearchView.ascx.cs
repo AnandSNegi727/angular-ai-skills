@@ -177,7 +177,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void BindGroups(int topRecords, int skip = 0, List<int> groupMasterIds = null)
         {
-            var groups = this.GetUIGroups(top: topRecords, skip: skip, groupMasterIds);
+            var groups = this.GetUIGroups(top: topRecords, skip: skip,groupMasterIds: groupMasterIds);
             List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
             availableGroups.AddRange(Groups);
             availableGroups.AddRange(groups);
