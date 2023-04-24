@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Business.Common;
@@ -48,10 +48,10 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public UniverseMergeTransaction(MergeTransactionDetail data)
         {
             _data = data;
-            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
-            _logger = Unity.Resolve<ILogger>();
-            _unimergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _playerMergeS2SMessage151 = Unity.Resolve<IPlayerMergeS2SMessage151>();
+            _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
+            _unimergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+            _playerMergeS2SMessage151 = UnityContainer.Unity.Resolve<IPlayerMergeS2SMessage151>();
         }
         #endregion
 

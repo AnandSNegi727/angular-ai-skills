@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.Common.Prometheus;
-using ATI.Loyalty.Common.Container;
+using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration.UniMerge;
@@ -54,10 +54,10 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         public StopCodeUpdateTransaction(MergeTransactionDetail data)
         {
             _data = data;            
-            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
-            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
-            _logger = Unity.Resolve<ILogger>();
-            _objPennUnivDBDB = Unity.Resolve<IPennUnivDBDB>();
+            _transactionUpdater = UnityContainer.Unity.Resolve<ITransactionStatusUpdater>();
+            _uniMergeServiceDAL = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
+            _objPennUnivDBDB = UnityContainer.Unity.Resolve<IPennUnivDBDB>();
             _publisher = new OutboundMessagePublisher();
             
         }

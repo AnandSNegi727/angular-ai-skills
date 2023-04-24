@@ -32,12 +32,7 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <returns></returns>
         DataSet GetExpirationMethod();
-        /// <summary>
-        /// Gets the specific expiration rules.
-        /// </summary>
-        /// <param name="lExpirationRuleId">The l expiration rule identifier.</param>
-        /// <returns></returns>
-        DataSet GetSpecificExpirationRules(long lExpirationRuleId);
+        
         /// <summary>
         /// Gets the expiration rule transaction types.
         /// </summary>

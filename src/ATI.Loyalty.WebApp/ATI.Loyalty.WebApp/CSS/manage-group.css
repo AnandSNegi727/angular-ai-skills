@@ -28,8 +28,12 @@
     text-align: left !important;
 }
 
-
+btn-circle.btn-sm {
+    border-radius: 15px;
+    font-size: 6px !important;
+    text-align: center;
+}
 .ratingrowalign {
     font-style: italic !important;
     padding-left: 40px !important;
-}    
+}

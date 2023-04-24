@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
@@ -18,7 +18,7 @@ namespace OasisLoyalty.UniMergeService.Business.Logger
         /// </summary>
         public UniMergeServiceLogger()
         {
-            _dal = Unity.Resolve<IUniMergeServiceDAL>();
+            _dal = UnityContainer.Unity.Resolve<IUniMergeServiceDAL>();
         }
 
         /// <summary>

@@ -12,7 +12,7 @@ using System.Collections.ObjectModel;
 using System.Data;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-
+using DomainInfo = ATI.Loyalty.Lite.Entity.DomainInfo;
 
 namespace ATI.Loyalty.Lite.Business.Interface
 {
@@ -473,5 +473,11 @@ namespace ATI.Loyalty.Lite.Business.Interface
         decimal GetPlayerCashBackPointBonusBalance(long playerID);
         decimal GetPlayerCashBackPointBaseBalance(long playerID);
         decimal GetPlayerCompPromoBalance(long playerID);
+        decimal GetPlayerCompBonusBalance(long playerID);
+        decimal GetPlayerCompBaseBalance(long playerID);
+        DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString);
+        List<DomainInfo> getAllDomain();
+        string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode);
+
     }
 }

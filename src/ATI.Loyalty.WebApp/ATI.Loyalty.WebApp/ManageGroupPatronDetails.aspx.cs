@@ -33,8 +33,8 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                if (Request.QueryString["grpid"] != null
-                    && int.TryParse(Request.QueryString["grpid"].ToString(), out int groupMasterId))
+                if (Request.QueryString["groupId"] != null
+                    && int.TryParse(Request.QueryString["groupId"].ToString(), out int groupMasterId))
                 {
                     return groupMasterId;
                 }

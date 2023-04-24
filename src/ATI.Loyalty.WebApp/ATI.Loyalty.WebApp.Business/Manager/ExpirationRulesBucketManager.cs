@@ -83,15 +83,6 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return _expirationBucketDAL.GetExpirationMethod();
         }
-        /// <summary>
-        /// Gets the specific expiration rules.
-        /// </summary>
-        /// <param name="expiraionRuleId">The l expiraion rule identifier.</param>
-        /// <returns></returns>
-        public DataSet GetSpecificExpirationRules(long expiraionRuleId)
-        {
-            return _expirationBucketDAL.GetSpecificExpirationRules(expiraionRuleId);
-        }
 
         /// <summary>
         /// Gets the expiration rule transaction types.
