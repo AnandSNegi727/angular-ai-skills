@@ -309,7 +309,7 @@ namespace ATI.Loyalty.WebApp
             bool isChanged = false;
             try
             {
-                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
+                IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, string.Empty, Int32.MaxValue, 0);
                 if(!txtTotalPatrons.Text.Equals(result?.Count().ToString())
                      || ((rblActionType.SelectedIndex == 1 || rblActionType.SelectedIndex == 2) && !string.IsNullOrEmpty(txtPlayer.Text))
                      || (rblActionType.SelectedIndex == 0  && !string.IsNullOrEmpty(uploadPatronFile.FileName))
