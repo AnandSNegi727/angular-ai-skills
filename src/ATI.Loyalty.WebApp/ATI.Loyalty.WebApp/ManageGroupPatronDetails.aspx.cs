@@ -1,4 +1,5 @@
 ﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -8,15 +9,19 @@ using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageGroupPatronDetails : BasePage
     {
+        #region Constant and variable declaration
+
         private const string XLS_FORMAT = ".XLS";
         private const string REWARD_GROUP_PATRONS = "RewardGroupPatrons";
         private const string GROUP_PATRONS = "GroupPatrons";
@@ -24,10 +29,25 @@ namespace ATI.Loyalty.WebApp
         private const string PLAYER_NAME = "Player Name";
         private const string EARNER = "Earner";
         private const string REDEEMER = "Redeemer";
+        private const string GROUP_LIST = "GroupList";
         private const string YES = "Y";
         private const string NO = "N";
-        private const string GROUP_LIST = "GroupList";
-        private GroupPermissionInfo _objGroupPermission = null;
+        private const string GROUP_LIST_PAGE_INDEX = "GroupListPageIndex";
+        private GroupPermissionInfo _objGroupPermission = null;        
+
+        enum RowIndex { ID = 0, UniversalPlayerID = 1, PlayerName = 2, Earner = 3, Redeemer = 4 }
+
+        private int PageIndex
+        {
+            get => (ViewState[GROUP_LIST_PAGE_INDEX] != null) ? (int)ViewState[GROUP_LIST_PAGE_INDEX] : 0;
+            set => ViewState[GROUP_LIST_PAGE_INDEX] = value;
+        }
+
+        private List<GroupPlayer> GroupPatrons
+        {
+            get => (ViewState[GROUP_LIST] != null) ? (List<GroupPlayer>)ViewState[GROUP_LIST] : new List<GroupPlayer>();
+            set => ViewState[GROUP_LIST] = value;
+        }
 
         public int GroupMasterId
         {
@@ -44,6 +64,10 @@ namespace ATI.Loyalty.WebApp
 
         private bool IsRewardGroup => (Request.QueryString["isreward"] != null && Request.QueryString["isreward"] == "true");
 
+        #endregion
+
+        #region Page Load
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session[GlobalConstants.GROUP_PERMISSION] != null)
@@ -53,134 +77,47 @@ namespace ATI.Loyalty.WebApp
 
             if (!IsPostBack)
             {
+                if (Request != null && Request.UrlReferrer != null)
+                {
+                    ViewState["RefUrl"] = Request.UrlReferrer.ToString();
+                }
                 if (GroupMasterId > 0)
                 {
                     lblErrorMessage.Text = string.Empty;
-                    Session[GROUP_LIST] = null;
+                    GroupPatrons = null;
                     LoadPlayers();
                 }
             }
-        }        
+        }
+
+        #endregion
+
+        #region Download list
 
         /// <summary>
         /// Download button click event
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void btnDownloadList_Click(object sender, EventArgs e)
+        protected void lnkDownload_Click(object sender, EventArgs e)
         {
-            try
-            {
-                var filename = IsRewardGroup ? REWARD_GROUP_PATRONS : GROUP_PATRONS;
-                filename = filename + XLS_FORMAT.ToLower();
-                ExportListFromTable(ConvertToDataSet(GetPatrons()), filename);
-            }
-            catch (Exception ex)
-            {
-                lblErrorMessage.Text = Localize("ERROR_IN_EXPORT");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-            }
-        }
-
-        /// <summary>
-        /// Loads and binds player in group to view list gridview.
-        /// </summary>
-        private void LoadPlayers()
-        {
-            try
-            {
-                List<GroupPlayer> players = GetPatrons();
-                if (!IsRewardGroup)
-                {
-                    gvPlayers.Columns[3].Visible = false;
-                    gvPlayers.Columns[4].Visible = false;
-                }
-                else
-                {
-                    gvPlayers.Columns[3].Visible = true;
-                    gvPlayers.Columns[4].Visible = true;
-                }
-                
-                gvPlayers.DataSource = players;
-                gvPlayers.DataBind();
-            }
-            catch (Exception ex)
-            {
-                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");                
-                ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
-            }
-        }
-
-        private void BindGridForPagination()
-        {
-            try
-            {
-                List<GroupPlayer> players = new List<GroupPlayer>();
-                if (Session[GROUP_LIST] != null)
-                {
-                    var sessiongrouplist = (List<GroupPlayer>)Session[GROUP_LIST];
-                    if(sessiongrouplist != null)
-                    {
-                        gvPlayers.DataSource = sessiongrouplist;                        
-                    }
-                    else
-                    {
-                        gvPlayers.DataSource = new List<GroupPlayer>();
-                    }
-                    gvPlayers.DataBind();
-                }
-                else
-                {
-                    LoadPlayers();
-                }                
-            }
-            catch(Exception ex)
-            {
-                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
-                ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
-            }
-        }
-
-        private List<GroupPlayer> GetPatrons()
-        {
-            List<GroupPlayer> players = new List<GroupPlayer>();
-            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId);
-            if (result != null
-                && result.Count() > 0)
-            {
-                players = result.Select(s => new GroupPlayer()
-                {                    
-                    Id = s.PlayerID.GetValueOrDefault(),
-                    UniversalPlayerID = s.UniversalPlayerID,
-                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName}",
-                    Earner = s.IsEarner.GetValueOrDefault() ?  YES : NO,
-                    Redeemer = s.IsRedeemer.GetValueOrDefault() ? YES : NO
-                }).ToList();
-                Session[GROUP_LIST] = players;
-            }
-            return players;
-        }        
-
-        /// <summary>
-        /// Exports the list from table.
-        /// </summary>
-        private void ExportListFromTable(DataSet data, string fileName)
-        {
+            var filename = IsRewardGroup ? REWARD_GROUP_PATRONS : GROUP_PATRONS;
+            filename = filename + XLS_FORMAT.ToLower();
             Response.ContentType = "application/vnd.ms-excel";
-            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", fileName));
+            Response.AddHeader("Content-Disposition", string.Format("attachment;filename={0}", filename));
             Response.Clear();
 
             MemoryStream result = null;
             try
             {
                 ExcelHandler exclhndlr = new ExcelHandler();
-                result = exclhndlr.ExportDataToExcel(data);
+                result = exclhndlr.ExportDataToExcel(ConvertToDataSet(GetPatronsFromServer(top: Int32.MaxValue)));
                 Response.BinaryWrite(result.GetBuffer());
             }
             catch (Exception ex)
             {
                 lblErrorMessage.Text = Localize("ERROR_IN_EXPORT");
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             finally
             {
@@ -188,8 +125,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     result.Dispose();
                 }
-            }
-        }
+            }            
+        }       
 
         /// <summary>
         /// Convert list to data table
@@ -220,8 +157,8 @@ namespace ATI.Loyalty.WebApp
 
                     if (IsRewardGroup)
                     {
-                        values[2] = item.Earner;
-                        values[3] = item.Redeemer;
+                        values[2] = item.Earner ? YES : NO;
+                        values[3] = item.Redeemer ? YES : NO;
                     }
                     dataTable.Rows.Add(values);
                 }
@@ -235,10 +172,291 @@ namespace ATI.Loyalty.WebApp
             return ds;
         }
 
+        #endregion
+
+        /// <summary>
+        /// Loads and binds player in group to view list gridview.
+        /// </summary>
+        private void LoadPlayers(int top = 50, int skip = 0)
+        {
+            try
+            {
+                List<GroupPlayer> players = GetPatrons(skip: skip);
+                if (!IsRewardGroup)
+                {
+                    gvPlayers.Columns[3].Visible = false;
+                    gvPlayers.Columns[4].Visible = false;
+                }
+                else
+                {
+                    gvPlayers.Columns[3].Visible = true;
+                    gvPlayers.Columns[4].Visible = true;
+                }
+
+                gvPlayers.DataSource = players;
+                gvPlayers.DataBind();
+            }
+            catch (Exception ex)
+            {
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
+            }
+        }
+
+        private void BindGridForPagination()
+        {
+            try
+            {
+                List<GroupPlayer> players = new List<GroupPlayer>();
+                if (GroupPatrons != null && GroupPatrons.Count > 0)
+                {
+                    gvPlayers.DataSource = GroupPatrons;
+                    gvPlayers.DataBind();                   
+                }
+                else
+                {
+                    LoadPlayers();
+                }
+            }
+            catch (Exception ex)
+            {
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                ErrorLoggerDAL.ErrorLog("LoadPlayers", "ManageGroupPatronDetails", ex.Message);
+            }
+        }
+
+        private List<GroupPlayer> GetPatrons(string PlayerIds = "", int top = 50, int skip = 0)
+        {
+            List<GroupPlayer> players = GetPatronsFromServer(top:top, skip: skip);           
+            if (GroupPatrons?.Any() == true)
+            {
+                GroupPatrons.AddRange(players);
+            }
+            else
+            {
+                GroupPatrons = players;
+            }
+            GroupPatrons = GroupPatrons.DistinctBy(x => x.Id).ToList();
+            return players;
+        }
+
         protected void gvPlayers_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
             gvPlayers.PageIndex = e.NewPageIndex;
+            PageIndex = e.NewPageIndex;
             BindGridForPagination();
+        }
+
+        protected void btnBack_Click(object sender, EventArgs e)
+        {
+            object refUrl = ViewState["RefUrl"];
+            if (refUrl != null)
+            {
+                Response.Redirect((string)refUrl);
+            }
+        }
+
+        protected void btnDelete_Click(object sender, EventArgs e)
+        {
+            DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+            HiddenField hdnRowIndex = (HiddenField)data.FindControl("hdnRowIndex");
+            int.TryParse(hdnRowIndex.Value, out int rowIndex);
+            if (GroupPatrons?.Any() == true)
+            {
+                var deletedGroupContact = GroupPatrons[rowIndex - 1];
+                string errorMessage = string.Empty;
+                var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, deletedGroupContact.UniversalPlayerID, out errorMessage);
+                //Put the data                
+                if (result)
+                {
+                    GroupPatrons.RemoveAt(rowIndex - 1);
+                    BindGridForPagination();
+                }
+            }
+        }
+
+        protected void OnSelectedIndexChanged(object sender, EventArgs e)
+        {
+            foreach (GridViewRow row in gvPlayers.Rows)
+            {
+                if (row.RowIndex == gvPlayers.SelectedIndex)
+                {
+                    row.BackColor = ColorTranslator.FromHtml("#17a2b8");
+                    row.ToolTip = string.Empty;
+                }
+                else
+                {
+                    row.BackColor = Color.White;
+                }
+            }
+                        
+            var rowIndex = gvPlayers.SelectedIndex;            
+            hdnRowIndex.Value = rowIndex.ToString();
+        }
+
+        protected void SaveBtn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (ValidateControl())
+                {
+                    var patron = GetPatronInstance();                    
+                    if (GroupPatrons?.Any() == true)
+                    {                        
+                        string errorMessage = string.Empty;
+                        var result = ApiHelper.RestApiAccess.SetAllAsEarnerRedeemer(GroupMasterId, new List<Patron>() { patron }, out errorMessage, true);                                   
+                        if (result)
+                        {
+                            var groupPatronToUpdate = GroupPatrons.Where(x => x.UniversalPlayerID == patron.UniversalPlayerID).FirstOrDefault();
+                            groupPatronToUpdate.Earner = patron.IsEarner.GetValueOrDefault();
+                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();
+                            gvPlayers.SelectedIndex = -1;
+                            lblErrorMessage.Text = Localize("SAVE_SUCCESSFULLY");
+                            lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        }
+                    }
+                }
+                BindGridForPagination();
+            }
+            catch (Exception ex)
+            {                
+                lblErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS"); ;
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                LoggingManager.WriteError(ex.Message);
+                BindGridForPagination();
+            }
+        }
+
+        private Patron GetPatronInstance()
+        {
+            Patron patron = new Patron();
+
+            var row = gvPlayers.SelectedRow;            
+            patron.GroupMasterID = GroupMasterId;            
+            patron.UniversalPlayerID = row.Cells[(int)RowIndex.UniversalPlayerID].Text;
+            patron.Active = true;
+            CheckBox chkEarner = (CheckBox)row.FindControl("chkEarner");
+            patron.IsEarner = Convert.ToBoolean(chkEarner.Checked);
+
+            CheckBox chkRedeemer = (CheckBox)row.FindControl("chkRedeemer");
+            patron.IsRedeemer = Convert.ToBoolean(chkRedeemer.Checked);
+
+            return patron;
+        }
+
+        private bool ValidateControl()
+        {
+            bool result = true;
+            lblErrorMessage.Text = string.Empty;
+            if (gvPlayers.SelectedRow == null)
+            {
+                lblErrorMessage.Text = Localize("PLEASE_SELECT_A_PLAYER_TO_UPDATE");
+                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            return result;
+        }
+
+        protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvPlayers, "Select$" + e.Row.RowIndex);
+
+                if (e.Row.RowIndex == -1)
+                {
+                    return;
+                }
+            }
+            else if (e.Row.RowType == DataControlRowType.Header)
+            {
+                LinkButton lnDownload = (LinkButton)e.Row.FindControl("lnkDownload");
+                lnDownload.Visible = true;
+                if (lnDownload != null && lnDownload.Visible)
+                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
+            }
+        }
+
+        protected override void Render(HtmlTextWriter writer)
+        {
+            foreach (GridViewRow row in gvPlayers.Rows)
+            {
+                this.Page.ClientScript.RegisterForEventValidation(gvPlayers.UniqueID.ToString(), "Select$" + row.RowIndex);
+            }
+            base.Render(writer);
+        }
+
+        protected void gvPlayers_PageIndexChanged(object sender, EventArgs e)
+        {
+            int skip = 0;
+            int pageCount = 0;
+            int mod = GroupPatrons.Count % 10;
+            if (mod == 0)
+            {
+                pageCount = Convert.ToInt32(GroupPatrons.Count / 10);
+            }
+            else
+            {
+                pageCount = Convert.ToInt32(GroupPatrons.Count / 10) + 1;
+            }
+            if (PageIndex + 1 == pageCount)
+            {
+                skip = gvPlayers.PageSize * pageCount * ((PageIndex + 1) / pageCount);
+            }
+            if (skip == 0)
+            {
+                BindGridForPagination();
+            }
+            else
+            {
+                GetPatrons(skip: skip);
+                BindGridForPagination();
+            }
+        }
+
+        protected void SearchBtn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                lblErrorMessage.Text = string.Empty;
+                List<GroupPlayer> players = GetPatronsFromServer(GetDistinctPlayerIdsToSearch());                                
+                GroupPatrons = GroupPatrons.DistinctBy(x => x.Id).ToList();
+                BindGridForPagination();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private string GetDistinctPlayerIdsToSearch()
+        {
+            string PlayersToSearch = txtPlayerSearch.Text;
+            if (!string.IsNullOrEmpty(PlayersToSearch))
+            {
+                var distictPatronIdsList = PlayersToSearch.Split(',').Select( s => s.Trim()).ToList().Distinct();
+                PlayersToSearch = string.Join(",", distictPatronIdsList);
+            }
+            return PlayersToSearch;
+        }
+
+        private List<GroupPlayer> GetPatronsFromServer(string PlayerIds = "", int top = 50, int skip = 0)
+        {
+            List<GroupPlayer> players = new List<GroupPlayer>();
+            IEnumerable<Patron> result = ApiHelper.RestApiAccess.GetGroupPlayer(GroupMasterId, PlayerIds, top, skip);
+            if (result != null && result.Count() > 0)
+            {
+                players = result.Select(s => new GroupPlayer()
+                {
+                    Id = s.PlayerID.GetValueOrDefault(),
+                    UniversalPlayerID = s.UniversalPlayerID,
+                    PlayerName = $"{s.FirstName} {s.MiddleName} {s.LastName} {s.Suffix}",
+                    Earner = s.IsEarner.GetValueOrDefault(),
+                    Redeemer = s.IsRedeemer.GetValueOrDefault()
+                }).ToList();
+                players = players.OrderBy(p => p.PlayerName).ToList();                
+            }
+            return players;
         }
     }
 

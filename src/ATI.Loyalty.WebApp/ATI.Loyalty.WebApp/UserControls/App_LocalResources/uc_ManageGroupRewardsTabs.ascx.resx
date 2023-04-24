@@ -141,14 +141,17 @@
 	<data name="PATRONS" xml:space="preserve">
     <value>Patrons</value>
   </data>
-	<data name="POINTOFCONTACT" xml:space="preserve">
+  <data name="POINTOFCONTACT" xml:space="preserve">
     <value>Point Of Contact</value>
   </data>
-	<data name="GROUPSETUP" xml:space="preserve">
+  <data name="GROUPSETUP" xml:space="preserve">
     <value>Group Setup</value>
   </data>
 	<data name="BALANCERUNDOWN" xml:space="preserve">
     <value>Balance Rundown</value>
+  </data>
+  <data name="GROUP_TEXT" xml:space="preserve">
+    <value>Please save/select a group before accessing other tabs.</value>
   </data>
 	<data name="GROUP_GAMING_STATISTICS" xml:space="preserve">
     <value>Gaming Statistics</value>

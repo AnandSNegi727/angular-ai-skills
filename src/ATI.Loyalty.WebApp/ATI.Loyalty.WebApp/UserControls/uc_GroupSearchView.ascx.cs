@@ -29,18 +29,13 @@ namespace ATI.Loyalty.WebApp.UserControls
             Action = 8,
             Active = 9,
         };
-        public long DiscountId
-        {
-            get => (Session["DiscountId"] != null) ? (long)Session["DiscountId"] : 0;
-        }
 
-        private List<Groups.GroupModel> Groups
+        public List<Groups.GroupModel> Groups
         {
             get => (ViewState["Groups"] != null) ? (List<Groups.GroupModel>)ViewState["Groups"] : new List<Groups.GroupModel>();
             set
             {
                 ViewState["Groups"] = value;
-                Session["DiscountGroups"] = value;
             }
         }
         public bool DisableStartDate { get; set; } = false;
@@ -52,7 +47,10 @@ namespace ATI.Loyalty.WebApp.UserControls
         public bool PositiveActionVisible { get; set; } = true;
         public bool StatusEnabled { get; set; } = true;
         public bool StatusDataColumnVisible { get; set; } = true;
-
+        public List<int> GroupMasterIds {
+            get => (ViewState["GroupMasterIds"] != null) ? (List<int>)ViewState["GroupMasterIds"] : new List<int>();
+            set { ViewState["GroupMasterIds"] = value; }
+        }
         public bool DownloadVisible { get; set; } = true;
         public int PageSize { get; set; } = 10;
         private const int PageVisible = 5;
@@ -104,7 +102,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
 
-        protected void btnSearchResult_Click(object sender, EventArgs e)
+        public void btnSearchResult_Click(object sender, EventArgs e)
         {
             lblErrorMessage.Text = string.Empty;
             grid_GroupList.ClearDataSource();
@@ -117,8 +115,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else
             {
-                Groups = new List<Groups.GroupModel>();
-                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1);
+                Groups = new List<Groups.GroupModel>();                
+                this.BindGroups((PageVisible * grid_GroupList.PageSize) + 1,0,GroupMasterIds);
             }
         }
 
@@ -143,7 +141,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LinkButton viewGroupButttom = (LinkButton)sender;
                 GridViewRow group = (GridViewRow)viewGroupButttom.NamingContainer;
                 var id = group.Cells[(int)RowIndex.GroupMasterID].Text;
-                Response.Redirect($"ManageGroupDefinition.aspx?groupId={id}", false);
+                Session["GroupMasterId"] = id;
+                Response.Redirect($"ManageGroupDefinition.aspx?tab=1", false);
                 Context.ApplicationInstance.CompleteRequest();
             }
             catch (Exception ex)
@@ -176,9 +175,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private void BindGroups(int topRecords, int skip = 0)
+        private void BindGroups(int topRecords, int skip = 0, List<int> groupMasterIds = null)
         {
-            var groups = this.GetUIGroups(top: topRecords, skip: skip);
+            var groups = this.GetUIGroups(top: topRecords, skip: skip,groupMasterIds: groupMasterIds);
             List<Groups.GroupModel> availableGroups = new List<Groups.GroupModel>();
             availableGroups.AddRange(Groups);
             availableGroups.AddRange(groups);
@@ -340,7 +339,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-
+        public void ResetGridPageIndex()
+        {
+            grid_GroupList.ResetPageIndex();
+        }
 
         private string GetUIGroupName()
         {
@@ -400,7 +402,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
 
-        private List<Groups.GroupModel> GetUIGroups(int top = 10000, int skip = 0)
+        private List<Groups.GroupModel> GetUIGroups(int top = 10000, int skip = 0, List<int> groupMasterIds = null)
         {
             List<Groups.GroupModel> groups = new List<Groups.GroupModel>();
             GroupFilter groupFilter = new GroupFilter()
@@ -413,7 +415,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 StartDate = txtStartDate.Text,
                 Skip = skip,
                 Top = top,
-                GroupTypeIDs = this.GetUIGroupTypes()
+                GroupTypeIDs = this.GetUIGroupTypes(),
+                GroupMasterIDs = groupMasterIds
             };
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
             groups = groupsData.Select(x => new Groups.GroupModel
@@ -424,7 +427,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 EndDate = x.EndDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
                 StartDate = x.StartDate.GetValueOrDefault().ToString("d", CultureInfo.InvariantCulture),
                 GroupName = x.GroupName,
-                GroupTypeName = x.GroupTypeName
+                GroupTypeName = x.GroupTypeName,
+                Active = (x.IsGroupAdded.HasValue) ? x.IsGroupAdded.Value : false,
             }).ToList();
             return groups;
         }

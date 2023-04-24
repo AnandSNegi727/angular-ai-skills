@@ -9,6 +9,7 @@ using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Rewards.DAL.Utilities;
 using BUSINESS.Interfaces;
+using System.Transactions;
 
 namespace BUSINESS.DAL
 {
@@ -269,16 +270,20 @@ namespace BUSINESS.DAL
                 try
                 {
                     result = db.ExecuteNonQuery(dbCommand);
-                    var db1 = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
-                    var dbCriteriaCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountsCriteriaDiscount_Insert]");
-                    foreach (var item in objPromo.DiscountCriteriaValues)
+                    using (TransactionScope scope = new TransactionScope())
                     {
-                        dbCriteriaCommand.Parameters.Clear();
-                        db.AddInParameter(dbCriteriaCommand, "@CriteriaID", DbType.Int64, item.CriteriaID);
-                        db.AddInParameter(dbCriteriaCommand, "@CriteriaValue", DbType.String, item.CriteriaValue);
-                        db.AddInParameter(dbCriteriaCommand, DISCOUNTID_PARAM, DbType.Int64, objPromo.DiscountID);
-                        db.AddInParameter(dbCriteriaCommand, "@UserName", DbType.String, objPromo.UpdatedBy);
-                        db.ExecuteNonQuery(dbCriteriaCommand);
+                        var db1 = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
+                        var dbCriteriaCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountsCriteriaDiscount_Insert]");
+                        foreach (var item in objPromo.DiscountCriteriaValues)
+                        {
+                            dbCriteriaCommand.Parameters.Clear();
+                            db.AddInParameter(dbCriteriaCommand, "@CriteriaID", DbType.Int64, item.CriteriaID);
+                            db.AddInParameter(dbCriteriaCommand, "@CriteriaValue", DbType.String, item.CriteriaValue);
+                            db.AddInParameter(dbCriteriaCommand, DISCOUNTID_PARAM, DbType.Int64, objPromo.DiscountID);
+                            db.AddInParameter(dbCriteriaCommand, "@UserName", DbType.String, objPromo.UpdatedBy);
+                            db.ExecuteNonQuery(dbCriteriaCommand);
+                        }
+                        scope.Complete();
                     }
                 }
                 catch (Exception ex)

@@ -83,16 +83,20 @@ namespace ATI.Loyalty.WebApp
             {
                 lblErrorMainMessage.Text = String.Empty;
                 int masterGroupId = 0;
-                if (Request.QueryString["groupId"] != null
-                       && int.TryParse(Request.QueryString["groupId"], out int groupId))
+                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+                if (masterGroup != null)
                 {
-                    masterGroupId = groupId;
+                    masterGroupId = masterGroup.GroupMasterID;
                 }
                 GetContactTypes();
                 BindExistingContactPersons(masterGroupId);
             }
         }
 
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
         private void GetContactTypes()
         {
             try
@@ -437,10 +441,10 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 int masterGroupId = 0;
-                if (Request.QueryString["groupId"] != null
-           && int.TryParse(Request.QueryString["groupId"], out int groupId))
+                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+                if (masterGroup != null)
                 {
-                    masterGroupId = groupId;
+                    masterGroupId = masterGroup.GroupMasterID;
                 }
                 if (ContactIdsToAdd?.Any() == true)
                 {

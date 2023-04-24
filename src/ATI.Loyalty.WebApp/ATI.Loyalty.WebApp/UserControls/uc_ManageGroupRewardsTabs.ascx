@@ -57,14 +57,54 @@
     </div>
 </div>
 
+<div id="ViewGroupWarningModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title" ><%= Localize("MANAGE_GROUPS") %></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="UpdatePanel1" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-center">
+                                    <span><%=Localize("GROUP_TEXT") %></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                   <asp:Button ID="btnGroupOk" runat="server" Text="<%$Resources:OK%>" CssClass="btn btn-sm btn-info" OnClientClick="return HideGroupWarningModal();" />
+                                </div>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+
 
 <script type="text/javascript">
     function ShowWarningModal() {
-        setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+    };
+    function ShowGroupWarningModal() {
+        setTimeout(function () { $("#ViewGroupWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
     };
 
-    function HideWarningModal() {
-        $('#ViewWarningModal').modal('hide');
+        function HideWarningModal() {
+            $('#ViewWarningModal').modal('hide');
+            $('.modal-backdrop').hide();
+    };
+    function HideGroupWarningModal() {
+        $('#ViewGroupWarningModal').modal('hide');
         $('.modal-backdrop').hide();
     };
 </script>
