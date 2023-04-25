@@ -105,7 +105,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (GroupMasterId > 0)
                 {
-                    lblErrorMessage.Text = string.Empty;
+                    ResetControls();
                     GroupPatrons = new List<GroupPlayer>();
                     LoadPlayers();
                     if (!_objGroupPermission.GROUPMANAGEMENT || !IsRewardGroup)
@@ -285,6 +285,7 @@ namespace ATI.Loyalty.WebApp
                     if (result)
                     {
                         GroupPatrons.RemoveAt(rowIndex - 1);
+                        gvPlayers.SelectedIndex = -1;
                         lblErrorMessage.Text = Localize("PLAYER_DELETED_SUCCESSFULLY");
                         lblErrorMessage.ForeColor = System.Drawing.Color.Green;                        
                     }
@@ -325,7 +326,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             var groupPatronToUpdate = GroupPatrons.Where(x => x.UniversalPlayerID == patron.UniversalPlayerID).FirstOrDefault();
                             groupPatronToUpdate.Earner = patron.IsEarner.GetValueOrDefault();
-                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();                            
+                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();                             
                             lblErrorMessage.Text = Localize("SAVE_SUCCESSFULLY");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                         }
@@ -350,6 +351,16 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex.Message);
                 BindGridForPagination();
             }
+            HighlightSelectedRow();
+        }
+
+        private void HighlightSelectedRow()
+        {
+            if(gvPlayers.SelectedRow != null)
+            {
+                gvPlayers.SelectedRow.BackColor = ColorTranslator.FromHtml("#17a2b8");
+                gvPlayers.SelectedRow.ToolTip = string.Empty;
+            }            
         }
 
         private Patron GetPatronInstance()
@@ -430,13 +441,19 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex.Message);
             }
             return isChanged;
-        }        
+        }     
+        
+        private void ResetControls()
+        {
+            lblErrorMessage.Text = string.Empty;
+            gvPlayers.SelectedIndex = -1;
+        }
 
         protected void SearchBtn_Click(object sender, EventArgs e)
         {
             try
             {
-                lblErrorMessage.Text = string.Empty;
+                ResetControls();
                 List<GroupPlayer> players = GetPatronsFromServer(GetDistinctPlayerIdsToSearch());                                
                 GroupPatrons = players.DistinctBy(x => x.Id).ToList();
                 BindGridForPagination();
@@ -519,18 +536,8 @@ namespace ATI.Loyalty.WebApp
 
         protected void OnSelectedIndexChanged(object sender, EventArgs e)
         {
-            foreach (GridViewRow row in gvPlayers.Rows)
-            {
-                if (row.RowIndex == gvPlayers.SelectedIndex)
-                {
-                    row.BackColor = ColorTranslator.FromHtml("#17a2b8");
-                    row.ToolTip = string.Empty;
-                }
-                else
-                {
-                    row.BackColor = Color.White;
-                }
-            }
+            lblErrorMessage.Text = string.Empty;
+            HighlightSelectedRow();
 
             var rowIndex = gvPlayers.SelectedIndex;
             hdnRowIndex.Value = rowIndex.ToString();
@@ -547,6 +554,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void gvPlayers_PageIndexChanged(object sender, EventArgs e)
         {
+            ResetControls();
             int skip = 0;
             int pageCount = 0;
             int mod = GroupPatrons.Count % 10;
@@ -569,8 +577,7 @@ namespace ATI.Loyalty.WebApp
             else
             {
                 try
-                {
-                    lblErrorMessage.Text = string.Empty;
+                {                    
                     GetPatrons(GetDistinctPlayerIdsToSearch(), skip: skip);
                 }
                 catch (Exception ex)
@@ -589,7 +596,15 @@ namespace ATI.Loyalty.WebApp
             BindGridForPagination();
         }
 
-        #endregion
+        protected void gvPlayers_SelectedIndexChanging(object sender, GridViewSelectEventArgs e)
+        {
+            if (gvPlayers.SelectedRow != null)
+            {
+                gvPlayers.SelectedRow.BackColor = Color.White;
+            }
+        }
+
+        #endregion        
     }
 
 }

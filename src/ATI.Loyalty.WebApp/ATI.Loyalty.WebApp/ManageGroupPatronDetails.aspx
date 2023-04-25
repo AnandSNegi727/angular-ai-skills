@@ -44,7 +44,7 @@
                                                         <asp:GridView runat="server" ID="gvPlayers" ShowHeaderWhenEmpty="true" AutoGenerateColumns="false" AllowPaging="true"
                                                             PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="5"
                                                             DataKeyNames="Id" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" OnSelectedIndexChanged="OnSelectedIndexChanged"
-                                                            OnPageIndexChanging="gvPlayers_PageIndexChanging" OnRowDataBound="gvPlayers_RowDataBound" OnPageIndexChanged="gvPlayers_PageIndexChanged">
+                                                            OnPageIndexChanging="gvPlayers_PageIndexChanging" OnRowDataBound="gvPlayers_RowDataBound" OnPageIndexChanged="gvPlayers_PageIndexChanged" OnSelectedIndexChanging="gvPlayers_SelectedIndexChanging">
                                                             <EmptyDataTemplate>
                                                                 <div class="row">
                                                                     <div class="col text-center">
