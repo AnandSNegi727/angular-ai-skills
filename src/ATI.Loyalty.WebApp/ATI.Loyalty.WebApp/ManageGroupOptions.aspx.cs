@@ -194,8 +194,8 @@ namespace ATI.Loyalty.WebApp
             VenueName = 9,
             CateringDateTime = 10,
             NoOfGuests = 11,
-            TotalCost = 12,
-            CompAmopunt = 13,
+            CompAmopunt = 12,
+            TotalCost = 13,       
             IsActive = 14,
             Notes = 15,
             Action = 16
