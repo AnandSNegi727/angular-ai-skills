@@ -522,7 +522,7 @@ namespace ATI.Loyalty.WebApp
             string Suffix = suffix;
             if(suffix.Equals("N/A", StringComparison.OrdinalIgnoreCase) || suffix.Equals("None", StringComparison.OrdinalIgnoreCase))
             {
-                Suffix = suffix;
+                Suffix = string.Empty;
             }
             return Suffix;
         }
