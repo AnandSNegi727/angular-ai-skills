@@ -9,8 +9,8 @@
     <asp:GridView ID="uc_GridView" runat="server" AllowSorting="true" ShowHeaderWhenEmpty="true"
         AutoGenerateColumns="true" PageSize="6" PagerSettings-Visible="True" PagerSettings-Mode="Numeric"
         PagerSettings-PageButtonCount="5" Width="100%" Height="100%" AllowPaging="True"
-        GridLines="None" CssClass="table table-head-fixed text-nowrap" PagerStyle-CssClass="pagination-ys"
-        ForeColor="Black" OnSelectedIndexChanged="OnSelectedIndexChanged"
+        GridLines="None" CssClass="table table-head-fixed text-nowrap" ShowFooter="true" PagerStyle-CssClass="pagination-ys"
+        ForeColor="Black" OnSelectedIndexChanged="OnSelectedIndexChanged" 
         OnPageIndexChanging="cstmgdvw_PageIndexChanging" OnPageIndexChanged="uc_GridView_PageIndexChanged" OnRowDataBound="cstmgdvw_RowDataBound">
         <EmptyDataTemplate>
             <div class="text-center">

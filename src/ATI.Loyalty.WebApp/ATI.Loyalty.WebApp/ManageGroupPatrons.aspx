@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="ManageGroupPatrons.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageGroupPatrons" %>
 
-<%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="cpScripts" runat="server">
     <script type="text/javascript">
@@ -14,7 +14,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Group Patrons</h3>
+                    <h3 class="card-title"><%=Localize("MANAGE_GROUP_PATRONS") %></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -39,11 +39,11 @@
                                     <div class="card-body">
                                         <div class="row form-group">
                                             <div class="col-6 col-md-6">
-                                                <asp:Label ID="lblGroupName" runat="server" Text='Group Name'></asp:Label>
+                                                <asp:Label ID="lblGroupName" runat="server" Text='<%$Resources:GROUP_NAME %>'></asp:Label>
                                                 <asp:TextBox ID="txtGroupName" CssClass="form-control form-control-sm disabled" runat="server" Enabled="false" />
                                             </div>
                                             <div class="col-6 col-md-6">
-                                                <asp:Label ID="lblGroupType" runat="server" Text='Group Type'></asp:Label>
+                                                <asp:Label ID="lblGroupType" runat="server" Text='<%$Resources:GROUP_TYPE %>'></asp:Label>
                                                 <asp:TextBox ID="txtGroupType" CssClass="form-control form-control-sm" runat="server" Enabled="false" />
                                             </div>
                                         </div>
@@ -54,7 +54,7 @@
                                                     <div class="card-body" style="height: 250px">
                                                         <div class="row form-group ">
                                                             <div class="col col-md">
-                                                                <span class="font-weight-bold">Add Players</span>
+                                                                <span class="font-weight-bold"><%= Localize("ADD_PLAYERS") %></span>
                                                             </div>
                                                         </div>
 
@@ -77,93 +77,108 @@
                                                                 <label class="custom-file-label" for="uploadPatronFile" data-browse="Browse">Choose file</label>
                                                             </div>
                                                             <div class="col-1 col-md-1">
-                                                                <asp:LinkButton runat="server" ID="lbDownloadSampleXls" class="btn h-auto w-auto pull-right pt-1" ToolTip="Download Sample List" OnClick="LbDownloadSampleXls_Click">
+                                                                <asp:LinkButton runat="server" ID="lbDownloadSampleXls" class="btn h-auto w-auto pull-right pt-1" ToolTip='<%$Resources:DOWNLOAD_SAMPLE_LIST %>' OnClick="LbDownloadSampleXls_Click">
                                                                             <i class="fa fa-2x fa-download text-primary"></i>
                                                                 </asp:LinkButton>
                                                             </div>
 
                                                         </div>
 
-                                                        <div class="row form-group mt-2" id="divAddAndRemovePlayer" runat="server">
-                                                            <div class="col-3 col-md-3">
-                                                                <span>Add/Remove player</span>
-                                                            </div>
-                                                            <div class="col-4 col-md-4 ">
-                                                                <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="Player ID" />
-                                                            </div>
-                                                            <div class="col col-md">
-                                                                <asp:CheckBox runat="server" ID="chkRedeemer" Text="Redeemer" CssClass="mr-2" />
-                                                                <asp:CheckBox runat="server" ID="chkEarner" Text="Earner" CssClass="mr-2" />
-                                                            </div>
-                                                        </div>
+                                                        <asp:UpdatePanel ID="updTotalPatron" runat="server" UpdateMode="Conditional">
+                                                            <ContentTemplate>
+                                                                <div class="row form-group mt-2" id="divAddAndRemovePlayer" runat="server">
+                                                                    <div class="col-3 col-md-3">
+                                                                        <span><%= Localize("ADD_REMOVE_PLAYER") %></span>
+                                                                    </div>
+                                                                    <div class="col-4 col-md-4 ">
+                                                                        <asp:TextBox ID="txtPlayer" CssClass="form-control form-control-sm" runat="server" placeholder="<%$Resources:Global, PlayerID %>" />
+                                                                    </div>
+                                                                    <div class="col col-md">
+                                                                        <asp:CheckBox runat="server" ID="chkRedeemer" Text='<%$Resources:REDEEMER %>' CssClass="mr-2" />
+                                                                        <asp:CheckBox runat="server" ID="chkEarner" Text='<%$Resources:EARNER %>' CssClass="mr-2" />
+                                                                    </div>
+                                                                </div>
 
-                                                        <div class="row form-group">
-                                                            <div class="col-3 col-md-3">
-                                                                <span>Total Players</span>
-                                                            </div>
-                                                            <div class="col-4 col-md-4">
-                                                                <asp:TextBox ID="txtTotalPatrons" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
-                                                            </div>
-                                                        </div>
+                                                                <div class="row form-group">
+                                                                    <div class="col-3 col-md-3">
+                                                                        <span><%= Localize("TOTAL_PLAYERS") %></span>
+                                                                    </div>
+                                                                    <div class="col-4 col-md-4">
+                                                                        <asp:TextBox ID="txtTotalPatrons" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                                    </div>
+                                                                </div>
+                                                            </ContentTemplate>
+                                                        </asp:UpdatePanel>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-4 col-md-4" id="divEarnerRedemerDetails" runat="server">
-                                                <div class="card">
-                                                    <div class="card-body" style="height: 250px">
-                                                        <div class="row from-group form-group" id="divSetAllPlayer" runat="server">
-                                                            <div class="col-4 col-md-4">
-                                                                <span class="font-weight-bold">Set All Player as</span>
+
+                                            <asp:UpdatePanel ID="updEarnerRedeemer" runat="server" UpdateMode="Conditional" class="col-4 col-md-4">
+                                                <ContentTemplate>
+                                                    <div class="card">
+                                                        <div class="card-body" style="height: 250px">
+                                                            <div class="row from-group form-group" id="divSetAllPlayer" runat="server">
+                                                                <div class="col-4 col-md-4">
+                                                                    <span class="font-weight-bold"><%=Localize("SET_ALL_PLAYER_AS") %></span>
+                                                                </div>
+                                                                <div class="col col-md">
+                                                                    <asp:DropDownList ID="ddlPlayerAction" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerAction_SelectedIndexChanged">
+                                                                        <asp:ListItem Text="Select" Value="0" />
+                                                                        <asp:ListItem Text="Earner" Value="1" />
+                                                                        <asp:ListItem Text="Redeemer" Value="2" />
+                                                                        <asp:ListItem Text="Earner & Redeemer" Value="3" />
+                                                                    </asp:DropDownList>
+                                                                </div>
                                                             </div>
-                                                            <div class="col col-md">
-                                                                <asp:DropDownList ID="ddlPlayerAction" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerAction_SelectedIndexChanged">
-                                                                    <asp:ListItem Text="Select" Value="0" />
-                                                                    <asp:ListItem Text="Earner" Value="1" />
-                                                                    <asp:ListItem Text="Redeemer" Value="2" />
-                                                                    <asp:ListItem Text="Earner & Redeemer" Value="3" />
-                                                                </asp:DropDownList>
+
+
+                                                            <div class="form-group row">
+                                                                <div class="col-4 col-md-4">
+                                                                    <span><%=Localize("TOTAL_EARNERS") %></span>
+                                                                </div>
+                                                                <div class="col col-md">
+                                                                    <asp:TextBox ID="txtTotalEarners" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                                </div>
                                                             </div>
+
+                                                            <div class="form-group row">
+                                                                <div class="col-4 col-md-4">
+                                                                    <span><%= Localize("TOTAL_REDEEMERS") %></span>
+                                                                </div>
+                                                                <div class="col col-md">
+                                                                    <asp:TextBox ID="txtTotalRedeemers" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
+                                                                </div>
+                                                            </div>
+
                                                         </div>
+                                                    </div>
+                                                </ContentTemplate>
+                                                <Triggers>
+                                                </Triggers>
+                                            </asp:UpdatePanel>
+                                        </div>
 
 
-                                                        <div class="form-group row">
-                                                            <div class="col-4 col-md-4">
-                                                                <span>Total Earners</span>
-                                                            </div>
-                                                            <div class="col col-md">
-                                                                <asp:TextBox ID="txtTotalEarners" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="form-group row">
-                                                            <div class="col-4 col-md-4">
-                                                                <span>Total Redeemers</span>
-                                                            </div>
-                                                            <div class="col col-md">
-                                                                <asp:TextBox ID="txtTotalRedeemers" CssClass="form-control form-control-sm" runat="server" Enabled="false" Text="0" />
-                                                            </div>
-                                                        </div>
-
+                                        <asp:UpdatePanel ID="updMessage" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="row">
+                                                    <div class="col col-md text-center">
+                                                        <asp:Label ID="lblErrorMsg" runat="server" />
                                                     </div>
                                                 </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
 
-                                            </div>
-                                        </div>
 
-                                        <div class="row">
-                                            <div class="col col-md text-center">
-                                                <asp:Label ID="lblErrorMsg" runat="server" />
-                                            </div>
-                                        </div>
                                     </div>
 
 
                                     <div class="card-footer text-right">
-                                        <asp:LinkButton ID="LnkDownloadErros" runat="server" CssClass="btn btn-sm btn-danger" OnClick="LnkDownloadErros_Click" Text="Download Error Records"></asp:LinkButton>
-                                        <asp:Button ID="btnClearList" runat="server" Text="Clear List" CssClass="btn btn-sm btn-danger" OnClick="btnClearList_Click" />
-                                        <asp:Button ID="btnViewList" runat="server" Text="View/Update List" CssClass="btn btn-sm btn-primary" OnClick="btnViewList_Click" />
-                                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                        <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                        <asp:LinkButton ID="LnkDownloadErros" runat="server" CssClass="btn btn-sm btn-danger" OnClick="LnkDownloadErros_Click" Text='<%$Resources:DOWNLOAD_ERROR_RECORDS%>'></asp:LinkButton>
+                                        <asp:Button ID="btnClearList" runat="server" Text='<%$Resources:CLEAR_LIST%>' CssClass="btn btn-sm btn-danger" OnClick="btnClearList_Click" />
+                                        <asp:Button ID="btnViewList" runat="server" Text='<%$Resources:VIEW_LIST%>' CssClass="btn btn-sm btn-primary" OnClick="btnViewList_Click" />
+                                        <asp:Button ID="btnCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                        <asp:Button ID="btnSave" runat="server" Text="<%$Resources:Global, Save %>" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                     </div>
 
                                 </div>
@@ -172,6 +187,40 @@
                     </div>
                 </asp:Panel>
 
+            </div>
+        </div>
+    </div>
+
+
+    <div id="PatronViewWarningModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title"><%= Localize("LBL_MANAGE_GROUP") %></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="upWarningModal" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-center">
+                                    <span><%= Localize("MSG_WARNING") %> </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:Global, Cancel %>" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModalPatron();" />
+                                    <asp:Button ID="btnDialogOK" runat="server" Text="<%$Resources:Global, OK %>" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
+                                </div>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
             </div>
         </div>
     </div>
@@ -216,6 +265,15 @@
             }
         }
 
+        function ShowWarningModalPatron() {
+            $("#PatronViewWarningModal").modal({ backdrop: 'static', keyboard: false });
+            return false;
+        };
+
+        function HideWarningModalPatron() {
+            $('#PatronViewWarningModal').modal('hide');
+            $('.modal-backdrop').hide();
+        };
 
     </script>
 

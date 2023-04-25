@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -52,19 +52,19 @@ namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest
             _mergeTransactionDetail = new MergeTransactionDetail();
 
             _transactionUpdater = new Mock<ITransactionStatusUpdater>();
-            Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
+            UnityContainer.Unity.CheckRegistered<ITransactionStatusUpdater>(_transactionUpdater.Object);
 
             _unimergeServiceDAL = new Mock<IUniMergeServiceDAL>();
-            Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
-            Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.CheckRegistered<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
+            UnityContainer.Unity.RegisterInstance<IUniMergeServiceDAL>(_unimergeServiceDAL.Object);
 
             _logger = new Mock<ILogger>();
-            Unity.CheckRegistered<ILogger>(_logger.Object);
-            Unity.RegisterInstance<ILogger>(_logger.Object);
+            UnityContainer.Unity.CheckRegistered<ILogger>(_logger.Object);
+            UnityContainer.Unity.RegisterInstance<ILogger>(_logger.Object);
 
             _playerMergeS2SMessage151 = new Mock<IPlayerMergeS2SMessage151>();
-            Unity.CheckRegistered<IPlayerMergeS2SMessage151>(_playerMergeS2SMessage151.Object);
-            Unity.RegisterInstance<IPlayerMergeS2SMessage151>(_playerMergeS2SMessage151.Object);
+            UnityContainer.Unity.CheckRegistered<IPlayerMergeS2SMessage151>(_playerMergeS2SMessage151.Object);
+            UnityContainer.Unity.RegisterInstance<IPlayerMergeS2SMessage151>(_playerMergeS2SMessage151.Object);
         }
 
         #endregion

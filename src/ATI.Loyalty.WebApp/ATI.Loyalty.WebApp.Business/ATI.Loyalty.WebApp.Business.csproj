@@ -84,7 +84,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Command.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Command.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-149-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-158-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-30-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
@@ -96,13 +96,13 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.1.0.0-8-Daily\lib\net462\ATI.Loyalty.Common.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-65-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-70-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-120-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-141-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-9-Daily\lib\netstandard2.0\ATI.Loyalty.Utility.dll</HintPath>
@@ -644,7 +644,6 @@
     <Compile Include="Manager\ErrorLoggerManager.cs" />
     <Compile Include="Manager\ExpirationRulesAssosciateTransTypeManager.cs" />
     <Compile Include="Manager\ExpirationRulesBucketManager.cs" />
-    <Compile Include="Manager\ExpirationRuleTestManager.cs" />
     <Compile Include="Manager\MergeAccountInquiryManager.cs" />
     <Compile Include="Manager\MergeAccountManager.cs" />
     <Compile Include="Manager\SystemMessageManager.cs" />

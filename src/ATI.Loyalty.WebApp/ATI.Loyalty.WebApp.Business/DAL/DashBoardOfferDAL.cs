@@ -38,12 +38,17 @@ namespace ATI.Loyalty.WebApp.Business
         private const string OFFER_BLACKOUT_PARAM_NAME = "BlackOut";
         private const string OFFER_AMOUNT_PARAM_NAME = "Amount";
         private const string OFFER_PROPERTY_PARAM_NAME = "PropertyName";
+        private const string OFFER_PROPERTYS_PARAM_NAME = "PropertyNames";
+        private const string OFFER_CORPPROPS_PARAM_NAME = "CorpProps";
         private const string IS_KIOSK_PARAM_NAME = "IsKiosk";
         private const string TOP = "@Top";
         private const string SKIP = "@Skip";
         private const string STATUS_LIST = "StatusList";
         private const string IS_PRIVATE = "IsPrivate";
         private const string ExcludeKioskAndBonusing = "@ExcludeIsBonusAndKiosk";
+        private const string IS_ASSIGNED_FROM_GROUPSOPTION = "@IsAssignedFromGroupsOption";
+        private const string CAMPAIGN_CODE = "@CampaignCode";
+        private const string SELECTED_OFFER_MASTERID = "@SelectedOfferMasterId";
         private const string VALIDATE_FROM_DATE_PARM = "ValidFromDate";
         private const string VALIDATE_TO_DATE_PARM = "ValidToDate";
         private const string PLAYER_OFFER_ID_PARAM = "PlayerOfferID";
@@ -196,7 +201,8 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="propertyIDs">The property i ds.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
+        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int skip = 0, int top = 54, string offerName = null, 
+                                                     DateTime? validFrom = null, DateTime? validTo = null, string campaignCode = null, string selectedOfferIds = null, bool isAdvanceSearch = false)
         {
             List<MasterOffer> offers = new List<MasterOffer>();
             MasterOffer masterOffer;
@@ -221,8 +227,13 @@ namespace ATI.Loyalty.WebApp.Business
                     db.AddInParameter(dbCommand, VALIDATE_TO_DATE_PARM, DbType.DateTime, validTo.Value);
                 if (isPrivate != null)
                     db.AddInParameter(dbCommand, IS_PRIVATE, DbType.Boolean, isPrivate);
+                if (!string.IsNullOrWhiteSpace(campaignCode))
+                    db.AddInParameter(dbCommand, CAMPAIGN_CODE, DbType.String, campaignCode);
+                if (!string.IsNullOrWhiteSpace(selectedOfferIds))
+                    db.AddInParameter(dbCommand, SELECTED_OFFER_MASTERID, DbType.String, selectedOfferIds);
 
                 db.AddInParameter(dbCommand, ExcludeKioskAndBonusing, DbType.Boolean, true);
+                db.AddInParameter(dbCommand, IS_ASSIGNED_FROM_GROUPSOPTION, DbType.Boolean, isAdvanceSearch);
                 DataSet dsMasterOffers = db.ExecuteDataSet(dbCommand);
 
                 if (dsMasterOffers != null && dsMasterOffers.Tables.Count > 0)
@@ -240,6 +251,8 @@ namespace ATI.Loyalty.WebApp.Business
                         masterOffer.BlackOut = SafeDataUtil.SafeInt(offer[OFFER_BLACKOUT_PARAM_NAME]);
                         masterOffer.Amount = SafeDataUtil.SafeDecimal(offer[OFFER_AMOUNT_PARAM_NAME]);
                         masterOffer.PropertyName = SafeDataUtil.SafeString(offer[OFFER_PROPERTY_PARAM_NAME]);
+                        masterOffer.PropertyNames = SafeDataUtil.SafeString(offer[OFFER_PROPERTYS_PARAM_NAME]);
+                        masterOffer.CorpProps = SafeDataUtil.SafeString(offer[OFFER_CORPPROPS_PARAM_NAME]);
                         masterOffer.IsKiosk = SafeDataUtil.SafeBool(offer[IS_KIOSK_PARAM_NAME].ToString());
                         masterOffer.IsPrivate = SafeDataUtil.SafeBool(offer[IS_PRIVATE].ToString());
                         offers.Add(masterOffer);

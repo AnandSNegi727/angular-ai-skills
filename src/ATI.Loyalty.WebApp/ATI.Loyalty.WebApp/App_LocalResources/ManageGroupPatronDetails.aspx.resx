@@ -132,8 +132,8 @@
   <data name="NO_CHANGES_TO_SAVE" xml:space="preserve">
     <value>There are no changes to save.</value>
   </data>
-  <data name="DOWNLOAD_LIST" xml:space="preserve">
-    <value>Download List</value>
+  <data name="DOWNLOAD" xml:space="preserve">
+    <value>Download</value>
   </data>
   <data name="EARNER" xml:space="preserve">
     <value>Earner</value>
@@ -156,10 +156,25 @@
   <data name="SEARCH" xml:space="preserve">
     <value>Search</value>
   </data>
-  <data name="UNIVERSAL_ID" xml:space="preserve">
-    <value>Universal ID</value>
+  <data name="PLAYER_ID" xml:space="preserve">
+    <value>Player ID</value>
   </data>
   <data name="VIEW_LIST" xml:space="preserve">
     <value>View/Update List</value>
+  </data>
+  <data name="PLEASE_SELECT_A_PLAYER_TO_UPDATE" xml:space="preserve">
+    <value>Please select a player to update.</value>
+  </data>
+  <data name="SAVE_SUCCESSFULLY" xml:space="preserve">
+    <value>Player details saved successfully.</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DELETE" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="PLAYER_DELETED_SUCCESSFULLY" xml:space="preserve">
+    <value>Player deleted successfully from group. </value>
   </data>
 </root>

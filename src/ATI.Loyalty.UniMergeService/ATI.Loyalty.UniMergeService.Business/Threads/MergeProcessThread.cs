@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Container;
+﻿using UnityContainer = ATI.Loyalty.Common.Container;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.Shared.Interfaces;
 using System;
@@ -34,8 +34,8 @@ namespace OasisLoyalty.UniMergeService.Business.Threads
         {
             _config = config;
             _playerMod = playerMod;
-            _logger = Unity.Resolve<ILogger>();
-            _transactionSource = Unity.Resolve<ITransactionSource>();
+            _logger = UnityContainer.Unity.Resolve<ILogger>();
+            _transactionSource = UnityContainer.Unity.Resolve<ITransactionSource>();
         }
 
         /// <summary>

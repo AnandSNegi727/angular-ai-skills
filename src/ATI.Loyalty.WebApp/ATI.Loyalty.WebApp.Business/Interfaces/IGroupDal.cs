@@ -65,6 +65,6 @@ namespace BUSINESS.Interfaces
         // TODO : below methods will be moved to Backend API
         bool InsertBulkReference(Guid bulkId, int groupMasterId, short interfaceId, int userId);
 
-        IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId);
+        IEnumerable<BulkOperationResponse> GetBulkOperationDetails(int groupMasterId, int userId);
     }
 }

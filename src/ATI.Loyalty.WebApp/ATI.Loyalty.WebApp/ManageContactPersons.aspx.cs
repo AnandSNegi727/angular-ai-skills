@@ -83,16 +83,20 @@ namespace ATI.Loyalty.WebApp
             {
                 lblErrorMainMessage.Text = String.Empty;
                 int masterGroupId = 0;
-                if (Request.QueryString["grpId"] != null
-                       && int.TryParse(Request.QueryString["grpId"], out int groupId))
+                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+                if (masterGroup != null)
                 {
-                    masterGroupId = groupId;
+                    masterGroupId = masterGroup.GroupMasterID;
                 }
                 GetContactTypes();
                 BindExistingContactPersons(masterGroupId);
             }
         }
 
+        public bool IsGroupSaved()
+        {
+            return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
+        }
         private void GetContactTypes()
         {
             try
@@ -436,6 +440,12 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                int masterGroupId = 0;
+                var masterGroup = (ATI.Loyalty.Models.BO.Group.Group)Session["GroupInfo"];
+                if (masterGroup != null)
+                {
+                    masterGroupId = masterGroup.GroupMasterID;
+                }
                 if (ContactIdsToAdd?.Any() == true)
                 {
                     if (GroupContacts.Count + ContactIdsToAdd.Count > 4)
@@ -453,7 +463,7 @@ namespace ATI.Loyalty.WebApp
                             contactsToBeAdded.Add(contact.ContactID);
                         }
                         contactsToBeAdded.AddRange(ContactIdsToAdd);
-                        long result = ApiHelper.RestApiAccess.AddContactsToGroup(contactsToBeAdded, 1);
+                        long result = ApiHelper.RestApiAccess.AddContactsToGroup(contactsToBeAdded, masterGroupId);
                         if (result > 0)
                         {
                             GroupContacts.Clear();
@@ -466,12 +476,6 @@ namespace ATI.Loyalty.WebApp
                                         MasterContacts.Remove(MasterContacts?.FirstOrDefault(x => x.ContactID == id));
                                     }
                                 }
-                            }
-                            int masterGroupId = 0;
-                            if (Request.QueryString["grpId"] != null
-                       && int.TryParse(Request.QueryString["grpId"], out int groupId))
-                            {
-                                masterGroupId = groupId;
                             }
                             ScriptManager.RegisterStartupScript(this.Page, GetType(), "AddContactPerson", "HideModal('" + String.Empty + "');", true);
                             BindExistingContactPersons(masterGroupId);

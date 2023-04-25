@@ -1,16 +1,14 @@
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Transactions;
-using GiftPointsRedemptionClient.Enum;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using GiftPointsRedemptionClient.Enum;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using ATI.Loyalty.Common.Shared;
 
 namespace GiftPointsRedemptionClient.Common
 {

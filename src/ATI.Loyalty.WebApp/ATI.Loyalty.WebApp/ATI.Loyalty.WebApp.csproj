@@ -76,19 +76,19 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-74-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-149-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-158-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data2.1.0.0-30-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Data2.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-66-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-70-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.Common.Utility.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-120-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-141-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-23-Daily\lib\netstandard2.0\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -550,6 +550,7 @@
     <Content Include="App_LocalResources\SelectPrintCardNumber_Popup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_LocalResources\DiscountDetails.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
@@ -965,7 +966,6 @@
     <Content Include="Scripts\webapp.issue-comp.js" />
     <Content Include="SearchMasterEvent.aspx" />
     <Content Include="SecondaryInformationPopup.aspx" />
-    <Content Include="uc_ManageGroupRewardsTabs.ascx" />
     <Content Include="UserControls\App_LocalResources\uc_TripSummaryView.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -975,10 +975,13 @@
     <Content Include="UserControls\App_LocalResources\uc_TripDataPoints.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_ManageGroupRewardsTabs.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="UserControls\App_LocalResources\uc_GroupSearchView.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_CustomGridview.ascx.resx" />
     <Content Include="UserControls\App_LocalResources\uc_MasterOptions.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_AdvanceOfferSearch.ascx.resx" />
     <None Include="packages.config" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
     <None Include="Properties\PublishProfiles\PublishProfile.pubxml" />
@@ -3246,10 +3249,13 @@
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
     <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
+    <Content Include="UserControls\uc_CustomDataList.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
+    <Content Include="UserControls\uc_AdvanceOfferSearch.ascx" />
     <Content Include="UserControls\uc_GroupSearchView.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_ManageGroupRewardsTabs.ascx" />
     <Content Include="UserControls\uc_MasterOptions.ascx" />
     <Content Include="UserControls\uc_PlayerChart.ascx" />
     <Content Include="UserControls\uc_PlayerLTDTripSummary.ascx" />
@@ -5102,13 +5108,6 @@
     <Compile Include="ucTripHisotryUserSelectGraph.ascx.designer.cs">
       <DependentUpon>ucTripHisotryUserSelectGraph.ascx</DependentUpon>
     </Compile>
-    <Compile Include="uc_ManageGroupRewardsTabs.ascx.cs">
-      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="uc_ManageGroupRewardsTabs.ascx.designer.cs">
-      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UpdateContactInformationEmail_PopUp.aspx.cs">
       <DependentUpon>UpdateContactInformationEmail_PopUp.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5585,13 +5584,6 @@
     <Compile Include="EditGroupPermissions.aspx.designer.cs">
       <DependentUpon>EditGroupPermissions.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ExpirationRuleTestValidate.aspx.cs">
-      <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExpirationRuleTestValidate.aspx.designer.cs">
-      <DependentUpon>ExpirationRuleTestValidate.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -5693,13 +5685,6 @@
     <Compile Include="TierExpirationRuleRules.aspx.designer.cs">
       <DependentUpon>TierExpirationRuleRules.aspx</DependentUpon>
     </Compile>
-    <Compile Include="TierExpirationTestAndSave.aspx.cs">
-      <DependentUpon>TierExpirationTestAndSave.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="TierExpirationTestAndSave.aspx.designer.cs">
-      <DependentUpon>TierExpirationTestAndSave.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ConfigScreen.aspx.cs">
       <DependentUpon>ConfigScreen.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5768,6 +5753,20 @@
     <Compile Include="UserControls\uc_ComparisonPeriods.ascx.designer.cs">
       <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.cs">
+      <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_AdvanceOfferSearch.ascx.designer.cs">
+      <DependentUpon>uc_AdvanceOfferSearch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_CustomDataList.ascx.designer.cs">
+      <DependentUpon>uc_CustomDataList.ascx</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uc_GroupSearchView.ascx.cs">
       <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5788,6 +5787,13 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageGroupRewardsTabs.ascx.cs">
+      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageGroupRewardsTabs.ascx.designer.cs">
+      <DependentUpon>uc_ManageGroupRewardsTabs.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_MasterOptions.ascx.cs">
       <DependentUpon>uc_MasterOptions.ascx</DependentUpon>
@@ -6010,7 +6016,6 @@
     <Content Include="DashBoardTrips.aspx" />
     <Content Include="DisplaySoftwareVersions.aspx" />
     <Content Include="EditGroupPermissions.aspx" />
-    <Content Include="ExpirationRuleTestValidate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Home.aspx" />
     <Content Include="ig_res\Default\ig_calendar.css" />
@@ -7643,7 +7648,6 @@
     <Content Include="SelectPrinter_Popup.aspx" />
     <Content Include="TierExpirationRule.aspx" />
     <Content Include="TierExpirationRuleRules.aspx" />
-    <Content Include="TierExpirationTestAndSave.aspx" />
     <Content Include="ViewBucketBalances_Popup.aspx" />
     <Content Include="ViewTierInformation_Popup.aspx" />
   </ItemGroup>
@@ -8560,6 +8564,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\ManageGroupPatrons.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_LocalResources\GroupBalanceRundown.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
     <EmbeddedResource Include="Resources\Resource.resx">

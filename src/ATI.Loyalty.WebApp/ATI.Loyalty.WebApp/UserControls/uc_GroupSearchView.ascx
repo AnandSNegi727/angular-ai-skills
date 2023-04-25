@@ -107,7 +107,7 @@
                                         <asp:Label runat="server" Text="<%$Resources:StartDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="startDate">
                                             <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:StartDate %>" />
-                                            <span class="input-group-addon cal">
+                                            <span class="input-group-addon cal" id="spnPickerStartDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
@@ -116,13 +116,13 @@
                                         <asp:Label runat="server" Text="<%$Resources:EndDate %>" Visible="true" />
                                         <div class="input-group date datepicker" id="endDate">
                                             <asp:TextBox CssClass="form-control form-control-sm dateStyle w-auto h-auto" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:DateFormat_Placeholder %>" ToolTip="<%$Resources:EndDate %>" />
-                                            <span class="input-group-addon cal">
+                                            <span class="input-group-addon cal" id="spnPickerEndDate" runat="server">
                                                 <em class="fa fa-calendar p-2"></em>
                                             </span>
                                         </div>
                                     </div>
                                     <div class="col-2">
-                                        <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" />
+                                        <asp:Label runat="server" Text="<%$Resources:Status %>" Visible="true" ID="lblStatus"/>
                                         <asp:DropDownList ID="ddlStatuses" runat="server" CssClass="form-control form-control-sm" ToolTip="<%$Resources:Status %>">
                                             <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
                                             <asp:ListItem Value="1" Text="<%$Resources:Active %>"></asp:ListItem>
@@ -144,7 +144,8 @@
                                         <uc1:uc_CustomGridview ID="grid_GroupList" runat="server"
                                             OnPageIndexChanging="grid_GroupList_OnPageIndexChanging"
                                             OnCheckBoxClick="grid_GroupList_CheckBoxClick"
-                                            OnRowDataBound="grid_GroupList_RowDataBound" ActionVisible="false"
+                                            OnRowDataBound="grid_GroupList_RowDataBound" 
+                                            ActionVisible="false" CheckBoxVisible="false" 
                                             OnCheckedChanged="chkActive_CheckedChanged"
                                             OnSelectedIndexChanged="grid_GroupList_SelectedIndexChanged"
                                             OnPositiveClicking="grid_GroupList_ViewClicking"
@@ -153,7 +154,7 @@
                                             NegativeActionVisible="false"
                                             PositiveActionVisible="true"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
-                                            PageSize="10" CheckBoxVisible="false"
+                                            PageSize="10"
                                             ActionPositiveText="<%$Resources:View %>" 
                                              />
                                     </div>
@@ -282,5 +283,11 @@
     function SetMultiselectDropdown() {
         $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
         $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+    }
+
+    function OnCheckChanged(checkBox) {
+        var id = checkBox.children[0].id;
+        $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
+        ShowProgress();
     }
 </script>

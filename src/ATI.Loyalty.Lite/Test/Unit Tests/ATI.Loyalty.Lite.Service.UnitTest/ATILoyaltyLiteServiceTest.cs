@@ -843,6 +843,120 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.AreEqual(0,result);
         }
+        [TestMethod]
+        public void GetPlayerCompBonusBalance_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCompBonusBalance(It.IsAny<long>())).Returns(1);
+
+            //Act
+            var result = _sideCarService.GetPlayerCompBonusBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(1,result);
+        }
+        [TestMethod]
+        public void GetPlayerCompBonusBalance_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCompBonusBalance(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerCompBonusBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(0,result);
+        }
+        [TestMethod]
+        public void GetPlayerCompBaseBalance_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCompBaseBalance(It.IsAny<long>())).Returns(1);
+
+            //Act
+            var result = _sideCarService.GetPlayerCompBaseBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(1,result);
+        }
+        [TestMethod]
+        public void GetPlayerCompBaseBalance_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _dataAccessLayer.Setup(fake => fake.GetPlayerCompBaseBalance(It.IsAny<long>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerCompBaseBalance(playerID);
+
+            //Assert
+            Assert.AreEqual(0,result);
+        }
+        [TestMethod]
+        public void GetPlayerProfitabilityData_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            var res = new PlayerProfitabilityData();
+            _expenseRevenueDAL.Setup(fake => fake.GetPlayerProfitabilityData(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<long>>(), It.IsAny<bool>())).Returns(res);
+
+            //Act
+            var result = _sideCarService.GetPlayerProfitabilityData(playerID, string.Empty, DateTime.Now, DateTime.Now, DateTime.Now, 0, 0, new List<long>(), false);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+        [TestMethod]
+        public void GetPlayerProfitabilityData_Error()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            _expenseRevenueDAL.Setup(fake => fake.GetPlayerProfitabilityData(It.IsAny<long>(),It.IsAny<string>(),It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<long>>(), It.IsAny<bool>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.GetPlayerProfitabilityData(playerID,string.Empty,DateTime.Now, DateTime.Now, DateTime.Now, 0, 0, new List<long>(), false);
+
+            //Assert
+            Assert.IsNull(result);
+        }
+        [TestMethod]
+        public void CheckDuplicateEncoreID_Success()
+        {
+            //Set Up
+            var playerID = 2147483716;
+            var dt = new DataTable();
+            dt.Columns.Add("PlayerID", typeof(long));
+            dt.Columns.Add("EncoreID", typeof(string));
+            dt.Columns.Add("CardString", typeof(string));
+            dt.Rows.Add(playerID, "EncoreID", "CardString");
+            var res = new DataSet();
+            res.Tables.Add(dt);
+
+            _dataAccessLayer.Setup(fake => fake.CheckDuplicateEncoreID(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>())).Returns(res);
+
+            //Act
+            var result = _sideCarService.CheckDuplicateEncoreID(string.Empty, long.MinValue, string.Empty);
+
+            //Assert
+            Assert.AreEqual(1,result.Tables.Count);
+            Assert.IsNotNull(result.Tables[0]);
+            Assert.AreEqual(1,result.Tables[0].Rows.Count);
+        }
+        [TestMethod]
+        public void CheckDuplicateEncoreID_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.CheckDuplicateEncoreID(It.IsAny<string>(),It.IsAny<long>(),It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.CheckDuplicateEncoreID(string.Empty, long.MinValue, string.Empty);
+
+            //Assert
+            Assert.AreEqual(0,result.Tables.Count);
+        }
         /// <summary>
         /// Gets the event block details success.
         /// </summary>
@@ -2205,6 +2319,57 @@ namespace ATI.Loyalty.Test.Lite.Service
             // Assert
             _dataAccessLayer.Verify(x => x.PlayerCardSeedsGetAll(It.IsAny<long>()), Times.Once);
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
+        }
+        [TestMethod]
+        public void GetADDomain_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.getAllDomain()).Returns(new List<DomainInfo>() { new DomainInfo() });
+
+            //Act
+            var result = _sideCarService.getADDomain();
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Any());
+        }
+        [TestMethod]
+        public void GetADDomain_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.getAllDomain()).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.getADDomain();
+
+            //Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.Any());
+        }
+        [TestMethod]
+        public void ChangePassword_Success()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.ChangePassword(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns("Success");
+
+            //Act
+            var result = _sideCarService.ChangePassword("userName", "oldPassword", "newPassword", "configDetailCode");
+
+            //Assert
+            Assert.AreEqual("Success", result);
+            Assert.IsFalse(string.IsNullOrEmpty(result));
+        }
+        [TestMethod]
+        public void ChangePassword_Error()
+        {
+            //Set Up
+            _dataAccessLayer.Setup(fake => fake.ChangePassword(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Throws(new SystemException());
+
+            //Act
+            var result = _sideCarService.ChangePassword("userName", "oldPassword", "newPassword", "configDetailCode");
+
+            //Assert
+            Assert.IsTrue(string.IsNullOrEmpty(result));
         }
     }
 }

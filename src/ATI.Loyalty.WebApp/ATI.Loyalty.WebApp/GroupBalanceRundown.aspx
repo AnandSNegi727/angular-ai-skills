@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" ValidateRequest="false" AutoEventWireup="true" CodeBehind="GroupBalanceRundown.aspx.cs" Inherits="ATI.Loyalty.WebApp.GroupBalanceRundown" %>
-
-<%@ Register Src="~/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_ManageGroupRewardsTabs.ascx" TagPrefix="uc1" TagName="uc_ManageGroupTabs" %>
+<%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
 
 <asp:Content ID="GroupBalanceRundown" ContentPlaceHolderID="head" runat="server">
     <link href="Themes/custom.css" rel="stylesheet" type="text/css" />
@@ -96,12 +96,47 @@
                                             <div class="card-body">
                                                 <asp:Panel ID="pnlGroup" runat="server">
                                                     <div class="card-body" style="min-height: 450px;">
-                                                     
-                                                        <div class="row form-group">
-                                                            <div class="col-12 col-md-12 mt-3 text-center">
-                                                                <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
-                                                            </div>
+                                                     <div class="row">
+                                                        <div class="form-group col-3 col-md-3">
+                                                            <asp:Label ID="lblUniversalPlayerId" runat="server" Text='<%$Resources:UNIVERSALID%>'></asp:Label>                                                                
+                                                            <asp:TextBox ID="txtUniversalPlayerId" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
                                                         </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                            <asp:Label ID="lblTransactionType" runat="server" Text='<%$Resources:TRANSACTIONTYPE %>'></asp:Label>                                                                 
+                                                            <asp:DropDownList ID="ddlTransactionType" OnSelectedIndexChanged="ddlTransactionType_SelectedIndexChanged" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                                                        </div>
+                                                        <div class="form-group col-3 col-md-3 mt-3 pt-1">
+                                                            <asp:Button ID="btnSearch" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="btnSearch_Click" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row p-1">
+                                                        <div class="col GoLeft">
+                                                            <uc1:uc_CustomGridview ID="grid_GroupBalance" runat="server"
+                                                                 ActionVisible="false"                                                              
+                                                                EmptyDataText="<%$Resources:NOTRANSACTIONSFOUND %>"
+                                                                PageSize="10" CheckBoxVisible="false"                                                                    
+                                                                    />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-3 col-md-3">                                                            
+                                                            <asp:Label ID="lblGroupBucketView" runat="server" Text='<%$Resources:GROUPBUCKETVIEW %>'></asp:Label>                                                                 
+                                                            <asp:TextBox ID="txtGroupBucketView" CssClass="form-control form-control-sm" Enabled="false" runat="server" MaxLength="50"></asp:TextBox>
+                                                        </div>
+                                                        <div class="form-group col-3 col-md-3">
+                                                            <asp:Label ID="lblAdjustmentAmount" runat="server" Text='<%$Resources:AMOUNT %>'></asp:Label>                                                                 
+                                                            <asp:TextBox ID="txtAdjustmentAmount" CssClass="form-control form-control-sm" runat="server" MaxLength="50"></asp:TextBox>
+                                                        </div>
+                                                        <div class="form-group col-3 col-md-3 mt-3 pt-1">
+                                                            <asp:Button ID="btnAdjustGroupBalance" runat="server" Text="<%$Resources:ADJUSTGROUPBALANCE %>" CssClass="btn btn-sm btn-info" 
+                                                                OnClick="btnAdjustGroupBalance_Click" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row form-group">
+                                                        <div class="col-12 col-md-12 mt-3 text-center">
+                                                            <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
+                                                        </div>
+                                                    </div>
                                                     </div>
                                                 </asp:Panel>
                                             </div>                                          

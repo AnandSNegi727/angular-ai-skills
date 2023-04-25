@@ -841,7 +841,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// A list of domain details
         /// </returns>
-        public static List<ATI.Loyalty.Lite.Entity.DomainInfo> getAllDomain()
+        public List<ATI.Loyalty.Lite.Entity.DomainInfo> getAllDomain()
         {
             List<ATI.Loyalty.Lite.Entity.DomainInfo> objDomaininfo = new List<ATI.Loyalty.Lite.Entity.DomainInfo>();
 
@@ -1468,7 +1468,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// System.String.
         /// </returns>
-        public static string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode)
+        public string ChangePassword(string _Username, string _OldPassword, string _NewPassword, string _configdetailcode)
         {
             string msg = string.Empty;
             bool PasswordChanged = false;
@@ -16471,7 +16471,7 @@ namespace ATI.Loyalty.Lite.Business
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="CardString">The card string.</param>
         /// <returns></returns>
-        public static DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString)
+        public DataSet CheckDuplicateEncoreID(string EncoreID, long PlayerID, string CardString)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16721,7 +16721,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompBaseBalance(long playerID)
+        public decimal GetPlayerCompBaseBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -16752,7 +16752,7 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static decimal GetPlayerCompBonusBalance(long playerID)
+        public decimal GetPlayerCompBonusBalance(long playerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
