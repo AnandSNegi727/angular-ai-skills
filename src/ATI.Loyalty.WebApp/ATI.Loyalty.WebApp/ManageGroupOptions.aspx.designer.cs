@@ -240,13 +240,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Label lblOffersHeader;
 
         /// <summary>
-        /// lbOffers control.
+        /// uc_CustomDataListOffer control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lbOffers;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomDataList uc_CustomDataListOffer;
+
+        /// <summary>
+        /// btnAddOffer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddOffer;
 
         /// <summary>
         /// divPeriodicAward control.
@@ -796,6 +805,42 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblOthersNShowErrorMessage;
+
+        /// <summary>
+        /// updPnlOfferSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updPnlOfferSearch;
+
+        /// <summary>
+        /// uc_AdvanceOfferSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_AdvanceOfferSearch uc_AdvanceOfferSearch;
+
+        /// <summary>
+        /// btnCancelOfferSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancelOfferSearch;
+
+        /// <summary>
+        /// btnSelectOfferSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSelectOfferSearch;
 
         /// <summary>
         /// hdnRowIndex control.

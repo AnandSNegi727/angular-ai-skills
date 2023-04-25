@@ -39,14 +39,26 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <returns></returns>
         DataSet GetActiveOfferMaster(bool? isPrivate = null);
+
         /// <summary>
+        ///   /// <summary>
         /// Gets the not assigned offer.
         /// </summary>
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="PropertyIDs">The property i ds.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
+        /// <param name="isPrivate"></param>
+        /// <param name="top"></param>
+        /// <param name="skip"></param>
+        /// <param name="offerName"></param>
+        /// <param name="validFrom"></param>
+        /// <param name="validTo"></param>
+        /// <param name="campaignCode"></param>
+        /// <param name="selectedOfferIds"></param>
+        /// <param name="isAdvanceSearch"></param>
         /// <returns></returns>
-        List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int top, int skip, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null);
+        List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int top, int skip, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null, string campaignCode = null, string selectedOfferIds = null,  bool isAdvanceSearch = false);
+
         /// <summary>
         /// Gets the offer detail.
         /// </summary>
