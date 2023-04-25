@@ -23,6 +23,9 @@ using Entity.Enums;
 using Entity;
 using ATI.Loyalty.Models.BO.Group;
 using System.Runtime.InteropServices.WindowsRuntime;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using Ati.Buckets.Models.BO.Comp;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -90,6 +93,13 @@ namespace ATI.Loyalty.WebApp
                 return Convert.ToInt32(Session["LoginUserId"]);
             }
         }
+        private Group GroupInfo
+        {
+            get
+            {
+                return (Group)Session["GroupInfo"];
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -100,13 +110,25 @@ namespace ATI.Loyalty.WebApp
 
             if (groupPermission != null && (groupPermission.GROUPMANAGEMENT || groupPermission.VIEWGROUPMANAGEMENT))
             {
-
-                BindTransactionTypes();
-                List<GroupBalance> groupTransactions = GetBalanceFromAPI();
-                List<GroupBalanceUIModel> updatedGroupTransactions= TransformGroupTransactions(groupTransactions);
-                BindCustomGrid(DBUtil.ListToDataTable<GroupBalanceUIModel>(updatedGroupTransactions));
+                
                 if(!IsPostBack)
                 {
+                    long? groupRewardBenefitId = 0;
+                    IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(GroupInfo.GroupMasterID);
+                    IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+
+                    var rewardBenefit = benefits?.FirstOrDefault(b => b.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.InvariantCultureIgnoreCase));
+                    if (rewardBenefit != null)
+                    {
+                        groupRewardBenefitId = selectedBenfits.Where(b => b.BenefitID == rewardBenefit.BenefitID)?.FirstOrDefault()?.OtherBenefitTypeID;
+                        var bucketViews = BucketApiHandler.ApiAccess.GetAllBucketViews(true);
+                        txtGroupBucketView.Text= bucketViews.Where(x=>x.Id == groupRewardBenefitId)?.FirstOrDefault().DisplayName;
+                    }
+
+                    BindTransactionTypes();
+                    List<GroupBalance> groupTransactions = GetBalanceFromAPI();
+                    List<GroupBalanceUIModel> updatedGroupTransactions = TransformGroupTransactions(groupTransactions);
+                    BindCustomGrid(DBUtil.ListToDataTable<GroupBalanceUIModel>(updatedGroupTransactions));
                     HandleRedirectFromFunctionAuthorization();
                 }
                 
@@ -477,7 +499,7 @@ namespace ATI.Loyalty.WebApp
                 PasswordUsed = Convert.ToBoolean(FormDAL.longornull(Session["AuthPassword"])),
                 ReasonID = FormDAL.longornull(Session["AuthReason"]),
                 UserIp = Request.UserHostAddress,
-                OverrideTypeId = Convert.ToInt64(OverRideType.AdjustBucketBalance),
+                OverrideTypeId = Convert.ToInt64(OverRideType.AdjustCorporateRewardBalance),
                 PropertyGroupList = propertyId.ToString(),
                 DefaultPropertyId = propertyId,
                 PlayerGroupID = 389000
@@ -550,7 +572,7 @@ namespace ATI.Loyalty.WebApp
 
         private long GetGroupAdjustmentPlayerId()
         {
-            
+            throw new  NotImplementedException();
         }
 
         protected void ddlTransactionType_SelectedIndexChanged(object sender, EventArgs e)
