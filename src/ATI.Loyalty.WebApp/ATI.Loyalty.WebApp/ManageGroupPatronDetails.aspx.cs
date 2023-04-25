@@ -290,7 +290,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
-                        if(errorMessage.IsNullOrEmpty())
+                        if(!errorMessage.IsNullOrEmpty())
                         {
                             ShowMessage(false, errorMessage);
                         }
@@ -331,7 +331,7 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            if (errorMessage.IsNullOrEmpty())
+                            if (!errorMessage.IsNullOrEmpty())
                             {
                                 ShowMessage(false, errorMessage);
                             }
