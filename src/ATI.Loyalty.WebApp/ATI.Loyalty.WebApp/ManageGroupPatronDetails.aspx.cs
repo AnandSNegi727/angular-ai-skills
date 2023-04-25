@@ -338,8 +338,7 @@ namespace ATI.Loyalty.WebApp
                             else
                             {
                                 ShowMessage(false, Localize("MSG_ERROR_UPDATING_PLAYER"));
-                            }
-                            ShowMessage(false, Localize("MSG_ERROR_REMOVE_PLAYER"));
+                            }                            
                         }
                     }
                 }
