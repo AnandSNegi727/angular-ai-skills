@@ -166,7 +166,7 @@
     <value>Please select a player to update.</value>
   </data>
   <data name="SAVE_SUCCESSFULLY" xml:space="preserve">
-    <value>Player details saved successfully.</value>
+    <value>Player details saved successfully in group.</value>
   </data>
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
@@ -175,9 +175,9 @@
     <value>Delete</value>
   </data>
   <data name="PLAYER_DELETED_SUCCESSFULLY" xml:space="preserve">
-    <value>Player deleted successfully from group. </value>
+    <value>Player removed successfully from group. </value>
   </data>
   <data name="INFORMATION_FOR_SEARCH" xml:space="preserve">
-    <value>Please input player ids comma seperated for search.</value>
+    <value>Please enter player id comma separated to search.</value>
   </data>
 </root>
