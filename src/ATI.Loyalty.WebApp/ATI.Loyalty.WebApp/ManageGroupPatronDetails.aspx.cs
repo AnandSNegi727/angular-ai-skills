@@ -34,7 +34,7 @@ namespace ATI.Loyalty.WebApp
         private const string GROUP_LIST = "GroupList";
         private const string YES = "Y";
         private const string NO = "N";
-        private const string GROUP_LIST_PAGE_INDEX = "GroupListPageIndex";
+        private const string GROUP_LIST_PAGE_INDEX = "GroupListPageIndex";        
         private GroupPermissionInfo _objGroupPermission = null;        
 
         enum RowIndex { ID = 0, UniversalPlayerID = 1, PlayerName = 2, Earner = 3, Redeemer = 4, Action = 5 }
@@ -257,14 +257,7 @@ namespace ATI.Loyalty.WebApp
             }
             GroupPatrons = GroupPatrons.DistinctBy(x => x.Id).ToList();
             return players;
-        }
-
-        protected void gvPlayers_PageIndexChanging(object sender, GridViewPageEventArgs e)
-        {
-            gvPlayers.PageIndex = e.NewPageIndex;
-            PageIndex = e.NewPageIndex;
-            BindGridForPagination();
-        }
+        }        
 
         protected void btnBack_Click(object sender, EventArgs e)
         {
@@ -286,17 +279,28 @@ namespace ATI.Loyalty.WebApp
                 if (GroupPatrons?.Any() == true)
                 {
                     var deletedGroupContact = GroupPatrons[rowIndex - 1];
-                    string errorMessage = string.Empty;
+                    string errorMessage = string.Empty;                    
                     var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, deletedGroupContact.UniversalPlayerID, out errorMessage);
                     //Put the data                
                     if (result)
                     {
                         GroupPatrons.RemoveAt(rowIndex - 1);
                         lblErrorMessage.Text = Localize("PLAYER_DELETED_SUCCESSFULLY");
-                        lblErrorMessage.ForeColor = System.Drawing.Color.Green;
-                        BindGridForPagination();
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Green;                        
+                    }
+                    else
+                    {
+                        if(errorMessage.IsNullOrEmpty())
+                        {
+                            ShowMessage(false, errorMessage);
+                        }
+                        else
+                        {
+                            ShowMessage(false, Localize("MSG_ERROR_REMOVE_PLAYER"));
+                        }                        
                     }
                 }
+                BindGridForPagination();
             }
             catch(Exception ex)
             {
@@ -304,26 +308,7 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex.Message);
                 BindGridForPagination();
             }            
-        }
-
-        protected void OnSelectedIndexChanged(object sender, EventArgs e)
-        {
-            foreach (GridViewRow row in gvPlayers.Rows)
-            {
-                if (row.RowIndex == gvPlayers.SelectedIndex)
-                {
-                    row.BackColor = ColorTranslator.FromHtml("#17a2b8");
-                    row.ToolTip = string.Empty;
-                }
-                else
-                {
-                    row.BackColor = Color.White;
-                }
-            }
-                        
-            var rowIndex = gvPlayers.SelectedIndex;            
-            hdnRowIndex.Value = rowIndex.ToString();
-        }
+        }        
 
         protected void SaveBtn_Click(object sender, EventArgs e)
         {
@@ -343,6 +328,18 @@ namespace ATI.Loyalty.WebApp
                             groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();                            
                             lblErrorMessage.Text = Localize("SAVE_SUCCESSFULLY");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        }
+                        else
+                        {
+                            if (errorMessage.IsNullOrEmpty())
+                            {
+                                ShowMessage(false, errorMessage);
+                            }
+                            else
+                            {
+                                ShowMessage(false, Localize("MSG_ERROR_UPDATING_PLAYER"));
+                            }
+                            ShowMessage(false, Localize("MSG_ERROR_REMOVE_PLAYER"));
                         }
                     }
                 }
@@ -378,7 +375,7 @@ namespace ATI.Loyalty.WebApp
             lblErrorMessage.Text = string.Empty;
             lblErrorMessage.Text = msg;
             lblErrorMessage.ForeColor = isSuccess ? System.Drawing.Color.Green : System.Drawing.Color.Red;            
-        }
+        }       
 
         private bool ValidateControl()
         {
@@ -399,7 +396,7 @@ namespace ATI.Loyalty.WebApp
             return result;
         }
 
-        public bool IsGroupPatronDetailsUnChanged()
+        private bool IsGroupPatronDetailsUnChanged()
         {
             bool isChanged = false;
             try
@@ -434,80 +431,7 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex.Message);
             }
             return isChanged;
-        }
-
-        protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                if (!_objGroupPermission.GROUPMANAGEMENT)
-                {
-                    e.Row.Cells[(int)RowIndex.Earner].Enabled = false;
-                    e.Row.Cells[(int)RowIndex.Redeemer].Enabled = false;
-                    e.Row.Cells[(int)RowIndex.Action].Enabled = false;
-                }
-
-                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvPlayers, "Select$" + e.Row.RowIndex);
-
-                if (e.Row.RowIndex == -1)
-                {
-                    return;
-                }
-            }
-            else if (e.Row.RowType == DataControlRowType.Header)
-            {
-                LinkButton lnDownload = (LinkButton)e.Row.FindControl("lnkDownload");
-                lnDownload.Visible = true;
-                if (lnDownload != null && lnDownload.Visible)
-                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
-            }            
-        }
-
-        protected override void Render(HtmlTextWriter writer)
-        {
-            foreach (GridViewRow row in gvPlayers.Rows)
-            {
-                this.Page.ClientScript.RegisterForEventValidation(gvPlayers.UniqueID.ToString(), "Select$" + row.RowIndex);
-            }
-            base.Render(writer);
-        }
-
-        protected void gvPlayers_PageIndexChanged(object sender, EventArgs e)
-        {
-            int skip = 0;
-            int pageCount = 0;
-            int mod = GroupPatrons.Count % 10;
-            if (mod == 0)
-            {
-                pageCount = Convert.ToInt32(GroupPatrons.Count / 10);
-            }
-            else
-            {
-                pageCount = Convert.ToInt32(GroupPatrons.Count / 10) + 1;
-            }
-            if (PageIndex + 1 == pageCount)
-            {
-                skip = gvPlayers.PageSize * pageCount * ((PageIndex + 1) / pageCount);
-            }
-            if (skip == 0)
-            {
-                BindGridForPagination();
-            }
-            else
-            {
-                try
-                {
-                    lblErrorMessage.Text = string.Empty;
-                    GetPatrons(GetDistinctPlayerIdsToSearch(), skip: skip);                    
-                }
-                catch(Exception ex)
-                {
-                    ShowMessage(false, Globalize("GenericError"));
-                    LoggingManager.WriteError(ex.Message);
-                }
-                BindGridForPagination();
-            }
-        }
+        }        
 
         protected void SearchBtn_Click(object sender, EventArgs e)
         {
@@ -564,6 +488,109 @@ namespace ATI.Loyalty.WebApp
             }
             return players;
         }
+
+        #region Grid event methods
+
+        protected void gvPlayers_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                if (!_objGroupPermission.GROUPMANAGEMENT)
+                {
+                    e.Row.Cells[(int)RowIndex.Earner].Enabled = false;
+                    e.Row.Cells[(int)RowIndex.Redeemer].Enabled = false;
+                    e.Row.Cells[(int)RowIndex.Action].Enabled = false;
+                }
+
+                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvPlayers, "Select$" + e.Row.RowIndex);
+
+                if (e.Row.RowIndex == -1)
+                {
+                    return;
+                }
+            }
+            else if (e.Row.RowType == DataControlRowType.Header)
+            {
+                LinkButton lnDownload = (LinkButton)e.Row.FindControl("lnkDownload");
+                lnDownload.Visible = true;
+                if (lnDownload != null && lnDownload.Visible)
+                    ScriptManager.GetCurrent(this.Page).RegisterPostBackControl(lnDownload);
+            }
+        }
+
+        protected void OnSelectedIndexChanged(object sender, EventArgs e)
+        {
+            foreach (GridViewRow row in gvPlayers.Rows)
+            {
+                if (row.RowIndex == gvPlayers.SelectedIndex)
+                {
+                    row.BackColor = ColorTranslator.FromHtml("#17a2b8");
+                    row.ToolTip = string.Empty;
+                }
+                else
+                {
+                    row.BackColor = Color.White;
+                }
+            }
+
+            var rowIndex = gvPlayers.SelectedIndex;
+            hdnRowIndex.Value = rowIndex.ToString();
+        }
+
+        protected override void Render(HtmlTextWriter writer)
+        {
+            foreach (GridViewRow row in gvPlayers.Rows)
+            {
+                this.Page.ClientScript.RegisterForEventValidation(gvPlayers.UniqueID.ToString(), "Select$" + row.RowIndex);
+            }
+            base.Render(writer);
+        }
+
+        protected void gvPlayers_PageIndexChanged(object sender, EventArgs e)
+        {
+            int skip = 0;
+            int pageCount = 0;
+            int mod = GroupPatrons.Count % 10;
+            if (mod == 0)
+            {
+                pageCount = Convert.ToInt32(GroupPatrons.Count / 10);
+            }
+            else
+            {
+                pageCount = Convert.ToInt32(GroupPatrons.Count / 10) + 1;
+            }
+            if (PageIndex + 1 == pageCount)
+            {
+                skip = gvPlayers.PageSize * pageCount * ((PageIndex + 1) / pageCount);
+            }
+            if (skip == 0)
+            {
+                BindGridForPagination();
+            }
+            else
+            {
+                try
+                {
+                    lblErrorMessage.Text = string.Empty;
+                    GetPatrons(GetDistinctPlayerIdsToSearch(), skip: skip);
+                }
+                catch (Exception ex)
+                {
+                    ShowMessage(false, Globalize("GenericError"));
+                    LoggingManager.WriteError(ex.Message);
+                }
+                BindGridForPagination();
+            }
+        }
+
+        protected void gvPlayers_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvPlayers.PageIndex = e.NewPageIndex;
+            PageIndex = e.NewPageIndex;
+            BindGridForPagination();
+        }
+
+        #endregion
     }
 
 }

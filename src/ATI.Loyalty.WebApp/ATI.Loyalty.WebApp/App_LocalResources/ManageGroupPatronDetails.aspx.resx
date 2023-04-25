@@ -180,4 +180,10 @@
   <data name="INFORMATION_FOR_SEARCH" xml:space="preserve">
     <value>Please enter player id comma separated to search.</value>
   </data>
+  <data name="MSG_ERROR_REMOVE_PLAYER" xml:space="preserve">
+    <value>An error occured while removing player from Group.</value>
+  </data>
+  <data name="MSG_ERROR_UPDATING_PLAYER" xml:space="preserve">
+    <value>An error occured while updating player in Group.</value>
+  </data>
 </root>
