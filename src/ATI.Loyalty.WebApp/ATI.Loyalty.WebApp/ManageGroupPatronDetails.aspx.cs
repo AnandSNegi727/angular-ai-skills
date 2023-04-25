@@ -226,7 +226,7 @@ namespace ATI.Loyalty.WebApp
 
         private List<GroupPlayer> GetPatrons(string PlayerIds = "", int top = 50, int skip = 0)
         {
-            List<GroupPlayer> players = GetPatronsFromServer(top:top, skip: skip);           
+            List<GroupPlayer> players = GetPatronsFromServer(PlayerIds, top: top, skip: skip);           
             if (GroupPatrons?.Any() == true)
             {
                 GroupPatrons.AddRange(players);
@@ -479,7 +479,7 @@ namespace ATI.Loyalty.WebApp
                 try
                 {
                     lblErrorMessage.Text = string.Empty;
-                    GetPatrons(skip: skip);                    
+                    GetPatrons(GetDistinctPlayerIdsToSearch(), skip: skip);                    
                 }
                 catch(Exception ex)
                 {
