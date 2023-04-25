@@ -53,6 +53,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                LoggingManager.WriteDebug($"Page_Load :: DiscountDetails :: Page Load called ");
                 _objGetSessionInfo = new SessionInfo();
                 if (Session["UserSessionData"] == null)
                 {
@@ -71,6 +72,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (!IsPostBack)
                 {
+                    LoggingManager.WriteDebug($"Page_Load :: DiscountDetails :: Not Postback");
                     ResetControls(false);
                     if (_objGroupPermission != null && !_objGroupPermission.REVENUECENTERGROUPDISCMAPEDIT)
                     {
@@ -80,6 +82,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
+                    LoggingManager.WriteDebug($"Page_Load :: DiscountDetails :: Postback");
                     uc_GroupSearchView.StartDate = txtStartDate.Text;
                     uc_GroupSearchView.EndDate = txtEndDate.Text;
                 }
@@ -149,9 +152,11 @@ namespace ATI.Loyalty.WebApp
             uc_GroupSearchView.StartDate = txtStartDate.Text;
             uc_GroupSearchView.EndDate = txtEndDate.Text;
             uc_GroupSearchView.GroupMasterIds = new List<int>();
+            LoggingManager.WriteDebug($"PopulateCriteriaFeilds :: DiscountDetails :: Refreshing Grid view {txtStartDate.Text} {txtEndDate.Text}");
             uc_GroupSearchView.btnSearchResult_Click(null, null);
             DiscountManager mgr = new DiscountManager();
             DataTable dt = mgr.GetDiscountCriteriaByDiscountID(DiscountID);
+            LoggingManager.WriteDebug($"PopulateCriteriaFeilds :: DiscountDetails :: Discount criteria fetched");
             ct = (from DataRow row in dt.Rows
 
                   select new Criteria
@@ -165,6 +170,7 @@ namespace ATI.Loyalty.WebApp
             Repeater1.DataBind();
 
             ViewState["ControlVal"] = ct;
+            LoggingManager.WriteDebug($"PopulateCriteriaFeilds :: DiscountDetails :: Going for repeater bind");
         }
 
         /// <summary>
@@ -1141,6 +1147,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void lstDiscounts_SelectedIndexChanged(object sender, EventArgs e)
         {
+            LoggingManager.WriteDebug($"lstDiscounts_SelectedIndexChanged :: DiscountDetails :: SelectedIndex called");
             if (lstDiscounts.SelectedValue != null && lstDiscounts.SelectedValue != "0")
             {
                 DisplayDiscounts(Convert.ToInt64(lstDiscounts.SelectedValue));
@@ -1324,7 +1331,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (e.Item.ItemType == ListItemType.AlternatingItem || e.Item.ItemType == ListItemType.Item)
             {
-
+                LoggingManager.WriteDebug($"Repeater1_ItemDataBound :: DiscountDetails :: Repeater bind started");
                 TextBox TextBox1 = (TextBox)e.Item.FindControl("CriteriaValue");
                 DropDownList CheckBox1 = (DropDownList)e.Item.FindControl("cboCriteria");
                 TextBox1.Visible = false;

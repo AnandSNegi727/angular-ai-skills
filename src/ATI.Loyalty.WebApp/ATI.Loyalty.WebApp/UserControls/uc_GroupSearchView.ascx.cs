@@ -71,6 +71,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void LoadGroupSearch()
         {
+            LoggingManager.WriteDebug($"LoadGroupSearch :: uc_GroupSearchView :: Loading search criteria pagesize {PageSize} startdate {StartDate} end date {EndDate} groupmasterid " +
+                $"{string.Join("," ,this.GroupMasterIds)}");
             grid_GroupList.CheckBoxVisible = CheckBoxVisible;
             grid_GroupList.PageSize = PageSize;
             if (DisableStartDate)
@@ -418,6 +420,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GroupTypeIDs = this.GetUIGroupTypes(),
                 GroupMasterIDs = groupMasterIds
             };
+            LoggingManager.WriteDebug($"GetUIGroups :: uc_GroupSearchView :: Get Groups for filter start date {txtStartDate.Text} end date {txtEndDate.Text} groupmasterid {groupMasterIds} top {top} skip {skip}");
             var groupsData = ApiHelper.RestApiAccess.GetGroups(groupFilter).ToList<Group>();
             groups = groupsData.Select(x => new Groups.GroupModel
             {
@@ -435,7 +438,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private bool GetIncludeExpiredGroups()
         {
-            return this.IsPostBack;
+            return (GetUIStatuses().HasValue) ? !GetUIStatuses().HasValue : true;
         }
 
         private bool? GetUIStatuses()
