@@ -91,8 +91,8 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
             try
             {
-                string survivorUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId).Trim();
-                string victimUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId).Trim();
+                string survivorUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId)?.Trim();
+                string victimUniversalid = _unimergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId)?.Trim();
 
                 resultMergeStopCode = _unimergeServiceDAL.MergeStopCode(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
                 resultMergePlayerInfo = _unimergeServiceDAL.MergePlayerInfo(_data.MergeActionId, _data.MergeEnquirySessionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
