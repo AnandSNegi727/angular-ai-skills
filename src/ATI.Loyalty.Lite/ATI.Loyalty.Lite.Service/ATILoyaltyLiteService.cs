@@ -40,6 +40,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Net;
 using System.Data;
 using System.Linq;
 using System.ServiceModel;
@@ -60,6 +61,7 @@ using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using ATI.Loyalty.Common.Data2.Helper;
 using UnityContainer = ATI.Loyalty.Common.Container.Unity;
+using System.ServiceModel.Channels;
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -275,7 +277,7 @@ namespace ATI.Loyalty.Lite.Service
             sessionUserId = 0;
             try
             {
-                string ip = NetworkSubnetHelper.GetClientIpAddressAtWcfServer();
+                string ip = GetClientIpAddressAtWcfServer();
                 if (!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(password) && !string.IsNullOrEmpty(domainName) && !string.IsNullOrWhiteSpace(ip))
                 {
                     result = ATILoyaltyLiteDataAccess.userAuthentication(userName, password, domainName, out objprops, out objFunctions, out adGroups, out PWDExpInDays, out isRestrictTransaction, ip);
@@ -301,8 +303,13 @@ namespace ATI.Loyalty.Lite.Service
             }
 
             return result;
-
-
+        }
+        public static string GetClientIpAddressAtWcfServer()
+        {
+            OperationContext context = OperationContext.Current;
+            MessageProperties prop = context.IncomingMessageProperties;
+            System.ServiceModel.Channels.RemoteEndpointMessageProperty endpoint = prop[System.ServiceModel.Channels.RemoteEndpointMessageProperty.Name] as System.ServiceModel.Channels.RemoteEndpointMessageProperty;
+            return endpoint.Address == "::1" ? Convert.ToString(IPAddress.Loopback) : endpoint.Address;
         }
 
         /// <summary>
@@ -10396,14 +10403,14 @@ namespace ATI.Loyalty.Lite.Service
                 var universalHost = _configurationBLL.GetAllHost(isUniverse: true);
                 allActiveProperties?.RemoveAll(x => universalHost.Any(y => y.PropertyID.Equals(x.PropertyID)));
                 allActiveProperties?.OrderBy(x => x.PropertyName).ToList<UC_X_Property>().ForEach(p =>
-                  {
-                      result.Add(new PopupProperty()
-                      {
-                          PropertyId = p.PropertyID,
-                          PropertyName = p.PropertyName,
-                          PBTPromoMethod = p.PBTPromoMethod
-                      });
-                  });
+                {
+                    result.Add(new PopupProperty()
+                    {
+                        PropertyId = p.PropertyID,
+                        PropertyName = p.PropertyName,
+                        PBTPromoMethod = p.PBTPromoMethod
+                    });
+                });
             }
             catch (Exception ex)
             {
