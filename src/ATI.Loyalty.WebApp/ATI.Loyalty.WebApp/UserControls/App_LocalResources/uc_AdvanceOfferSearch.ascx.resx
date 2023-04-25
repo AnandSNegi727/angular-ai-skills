@@ -123,20 +123,11 @@
   <data name="All" xml:space="preserve">
     <value>All</value>
   </data>
-  <data name="AllGroupTypesSelected" xml:space="preserve">
-    <value>All Group Types</value>
-  </data>
-  <data name="AllStatusesSelected" xml:space="preserve">
-    <value>All Statuses</value>
-  </data>
   <data name="Amount" xml:space="preserve">
     <value>Amount</value>
   </data>
   <data name="CampaignCode" xml:space="preserve">
     <value>Campaign Code</value>
-  </data>
-  <data name="ContactName" xml:space="preserve">
-    <value>Contact Name</value>
   </data>
   <data name="DateFormat_Placeholder" xml:space="preserve">
     <value>MM/DD/YYYY</value>
@@ -158,12 +149,6 @@
   </data>
   <data name="No" xml:space="preserve">
     <value>No</value>
-  </data>
-  <data name="NoneSelectedGroupTypes" xml:space="preserve">
-    <value>----Select Group Type----</value>
-  </data>
-  <data name="NoneSelectedStatuses" xml:space="preserve">
-    <value>----Select Status----</value>
   </data>
   <data name="NoOfferFound" xml:space="preserve">
     <value>No Offer found</value>
@@ -191,9 +176,6 @@
   </data>
   <data name="Search" xml:space="preserve">
     <value>Search</value>
-  </data>
-  <data name="Status" xml:space="preserve">
-    <value>Status</value>
   </data>
   <data name="To" xml:space="preserve">
     <value>To</value>
