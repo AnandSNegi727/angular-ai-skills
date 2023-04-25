@@ -2,6 +2,7 @@
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -64,7 +65,26 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private bool IsRewardGroup => (Request.QueryString["isreward"] != null && Request.QueryString["isreward"] == "true");
+        private bool IsRewardGroup
+        {
+            get
+            {
+                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(GroupMasterId);
+                IEnumerable<GroupMasterBenefits> masterbenefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+                foreach (var selectedBenefit in selectedBenfits)
+                {
+                    var benefit = masterbenefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
+                    if (benefit != null)
+                    {
+                        if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
+                        {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+        }
 
         #endregion
 
@@ -320,8 +340,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             var groupPatronToUpdate = GroupPatrons.Where(x => x.UniversalPlayerID == patron.UniversalPlayerID).FirstOrDefault();
                             groupPatronToUpdate.Earner = patron.IsEarner.GetValueOrDefault();
-                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();
-                            gvPlayers.SelectedIndex = -1;
+                            groupPatronToUpdate.Redeemer = patron.IsRedeemer.GetValueOrDefault();                            
                             lblErrorMessage.Text = Localize("SAVE_SUCCESSFULLY");
                             lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                         }

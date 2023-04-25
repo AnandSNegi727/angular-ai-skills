@@ -27,7 +27,7 @@
                                                 <div class="row">
                                                     <div class="form-group col-3 col-md-3">
                                                         <asp:Label ID="lblPlayerSearch" runat="server" Text='<%$Resources:PLAYER_ID %>'></asp:Label>
-                                                        <asp:TextBox ID="txtPlayerSearch" CssClass="form-control form-control-sm disabled" runat="server" onkeypress="return allowOnlyAlphaNumeric(this,event)" />
+                                                        <asp:TextBox ID="txtPlayerSearch" CssClass="form-control form-control-sm disabled" runat="server" onkeypress="return allowOnlyAlphaNumericAndComma(this,event)" />
                                                     </div>
                                                     <div class="col-3 col-md-3" style="padding-top: 23px;">
                                                         <asp:Button ID="SearchBtn" runat="server" Text="<%$Resources:SEARCH %>" CssClass="btn btn-sm btn-info" OnClick="SearchBtn_Click" />
@@ -131,23 +131,9 @@
     <script src="JS/bootstrap-datepicker.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
     <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
-    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
-    <link href="CSS/manage-group.css" rel="stylesheet" />
-
-    <script type="text/javascript">
-        function allowOnlyAlphaNumeric(object, e) {
-            var regex = new RegExp("^[a-zA-Z0-9,]*$");
-            var str = String.fromCharCode(!e.charCode ? e.which : e.charCode);
-            if (regex.test(str)) {
-                return true;
-            }
-            if (object.text == "") {
-                return true;
-            }
-            e.preventDefault();
-            return false;
-        }
-    </script>
+    <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>    
+    <link href="CSS/manage-group.css" rel="stylesheet" />  
+    <script src="JS/utility.js" type="text/javascript"></script>
 
 </asp:Content>
 
