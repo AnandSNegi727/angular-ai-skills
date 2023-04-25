@@ -11,7 +11,7 @@
              xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              xmlns:converter="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              xmlns:shared="clr-namespace:ATI.Loyalty.Common.Shared;assembly=ATI.Loyalty.Common.Shared"
-             xmlns:commonConverters="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:commonConverters="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              Height="auto" Width="auto" Loaded="UserControl_Loaded" Background="Transparent"   BorderThickness="0" BorderBrush="Transparent" Unloaded="UserControl_Unloaded">
     <UserControl.Resources>
         <converter:AppModeToVisibilityConverter x:Key="appModeToVisibilityConverter" />
