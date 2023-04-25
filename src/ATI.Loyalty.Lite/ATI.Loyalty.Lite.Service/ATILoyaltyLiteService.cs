@@ -40,6 +40,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Net;
 using System.Data;
 using System.Linq;
 using System.ServiceModel;
@@ -58,6 +59,9 @@ using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
+using ATI.Loyalty.Common.Data2.Helper;
+using UnityContainer = ATI.Loyalty.Common.Container.Unity;
+using System.ServiceModel.Channels;
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -182,6 +186,8 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         public ATILoyaltyLiteService()
         {
+            if (!UnityContainer.IsRegistered<IRepositoryHelper>())
+                UnityContainer.RegisterInstance<IRepositoryHelper>(new RepositoryHelper(System.Configuration.ConfigurationManager.ConnectionStrings[GlobalConstants.PennDB].ConnectionString));
             _dataAccessLayer = new ATILoyaltyLiteDataAccess();
             _expirationDAL = new ExpirationDAL(GlobalConstants.PennDB);
             _expenseRevenueDAL = new ExpenseRevenueDAL(GlobalConstants.PennDB);
@@ -271,7 +277,7 @@ namespace ATI.Loyalty.Lite.Service
             sessionUserId = 0;
             try
             {
-                string ip = NetworkSubnetHelper.GetClientIpAddressAtWcfServer();
+                string ip = GetClientIpAddressAtWcfServer();
                 if (!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(password) && !string.IsNullOrEmpty(domainName) && !string.IsNullOrWhiteSpace(ip))
                 {
                     result = ATILoyaltyLiteDataAccess.userAuthentication(userName, password, domainName, out objprops, out objFunctions, out adGroups, out PWDExpInDays, out isRestrictTransaction, ip);
@@ -297,8 +303,13 @@ namespace ATI.Loyalty.Lite.Service
             }
 
             return result;
-
-
+        }
+        public static string GetClientIpAddressAtWcfServer()
+        {
+            OperationContext context = OperationContext.Current;
+            MessageProperties prop = context.IncomingMessageProperties;
+            System.ServiceModel.Channels.RemoteEndpointMessageProperty endpoint = prop[System.ServiceModel.Channels.RemoteEndpointMessageProperty.Name] as System.ServiceModel.Channels.RemoteEndpointMessageProperty;
+            return endpoint.Address == "::1" ? Convert.ToString(IPAddress.Loopback) : endpoint.Address;
         }
 
         /// <summary>
@@ -2798,7 +2809,7 @@ namespace ATI.Loyalty.Lite.Service
 
             try
             {
-                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);                
+                allActiveOffers = ATILoyaltyLiteDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate, skip: skip, top: top);
             }
             catch (Exception ex)
             {
@@ -7410,7 +7421,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet returnValue = new DataSet();
             try
             {
-                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey,propertyId);
+                returnValue = ATILoyaltyLiteDataAccess.GetScanDataByKey(ScanDataKey, propertyId);
             }
             catch (Exception ex)
             {
@@ -10392,14 +10403,14 @@ namespace ATI.Loyalty.Lite.Service
                 var universalHost = _configurationBLL.GetAllHost(isUniverse: true);
                 allActiveProperties?.RemoveAll(x => universalHost.Any(y => y.PropertyID.Equals(x.PropertyID)));
                 allActiveProperties?.OrderBy(x => x.PropertyName).ToList<UC_X_Property>().ForEach(p =>
-                  {
-                      result.Add(new PopupProperty()
-                      {
-                          PropertyId = p.PropertyID,
-                          PropertyName = p.PropertyName,
-                          PBTPromoMethod = p.PBTPromoMethod
-                      });
-                  });
+                {
+                    result.Add(new PopupProperty()
+                    {
+                        PropertyId = p.PropertyID,
+                        PropertyName = p.PropertyName,
+                        PBTPromoMethod = p.PBTPromoMethod
+                    });
+                });
             }
             catch (Exception ex)
             {
@@ -10896,7 +10907,7 @@ namespace ATI.Loyalty.Lite.Service
             DataSet ds = new DataSet();
             try
             {
-                ds = _dataAccessLayer.PlayerOfferBulkUpdate(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);   
+                ds = _dataAccessLayer.PlayerOfferBulkUpdate(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource, ipAddress, comment, reasonId, overrideTypeId);
             }
             catch (Exception ex)
             {

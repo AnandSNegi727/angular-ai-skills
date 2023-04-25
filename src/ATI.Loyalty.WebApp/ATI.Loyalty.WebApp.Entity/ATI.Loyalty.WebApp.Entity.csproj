@@ -413,7 +413,7 @@
     <Compile Include="ManageEarnedExchangeEntity.cs" />
     <Compile Include="ManageExternalCampaignResult.cs" />
     <Compile Include="EVTMasterEventSearchCriteria.cs" />
-    <Compile Include="SearchOffer.cs" />
+	<Compile Include="SearchOffer.cs" />
     <Compile Include="MasterOffer.cs" />
     <Compile Include="NewMasterEvent.cs" />
     <Compile Include="MobileDeviceEntity.cs" />

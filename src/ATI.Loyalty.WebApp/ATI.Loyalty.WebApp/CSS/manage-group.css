@@ -27,8 +27,33 @@
 .text-left {
     text-align: left !important;
 }
-.btn-circle.btn-sm {
+
+btn-circle.btn-sm {
     border-radius: 15px;
     font-size: 6px !important;
     text-align: center;
+}
+.ratingrowalign {
+    font-style: italic !important;
+    padding-left: 40px !important;
+}
+.btn-datalist-delete {
+    line-height: 0.3 !important;
+    padding: 0.275rem 0.275rem !important;
+    margin-top: -10px !important;
+}
+.div-datalist {
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.div-datalist-item {
+    color: white;
+    background-color: #17a2b8;
+    border-radius: 3px;
+    padding: 2px;
+    height: 25px;
+    margin: 2px;
+    white-space: nowrap;
+    overflow: hidden;
 }

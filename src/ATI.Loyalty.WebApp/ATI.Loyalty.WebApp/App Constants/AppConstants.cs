@@ -199,6 +199,8 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string OtherRatingType = "Other";
         public const string CardSpendRatingType = "CardSpend";
         public const string Parimutuel = "Parimutuel";
+        public const string Hotel = "Hotel";
+        public const string Retail = "Retail";
         public const string RaceAndSports = "Race and Sports";
     
         public const int DetailViewMaxLastTripAllowed = 999;

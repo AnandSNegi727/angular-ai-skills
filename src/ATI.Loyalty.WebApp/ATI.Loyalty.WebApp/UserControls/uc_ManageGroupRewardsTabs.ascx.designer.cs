@@ -59,6 +59,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.LinkButton btnGroupBalanceRundown;
 
         /// <summary>
+        /// btnGroupGamingStatistics control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnGroupGamingStatistics;
+
+        /// <summary>
         /// upWarningModal control.
         /// </summary>
         /// <remarks>

@@ -123,6 +123,9 @@
   <data name="ADDUPDATE" xml:space="preserve">
     <value>Add/Update</value>
   </data>
+  <data name="ADD_CHANGE_OFFER" xml:space="preserve">
+    <value>Add/Change Offer</value>
+  </data>
   <data name="AWARDS" xml:space="preserve">
     <value>Awards</value>
   </data>
@@ -231,6 +234,9 @@
   <data name="OFFERS" xml:space="preserve">
     <value>Offers</value>
   </data>
+  <data name="OFFER_SEARCH" xml:space="preserve">
+    <value>Offer Search</value>
+  </data>
   <data name="PERIODICAWARD" xml:space="preserve">
     <value>Periodic Award</value>
   </data>
@@ -245,6 +251,9 @@
   </data>
   <data name="SAVE_MESSAGE" xml:space="preserve">
     <value>Group benefits saved successfully</value>
+  </data>
+  <data name="SELECT" xml:space="preserve">
+    <value>Select</value>
   </data>
   <data name="TIME" xml:space="preserve">
     <value>Time</value>

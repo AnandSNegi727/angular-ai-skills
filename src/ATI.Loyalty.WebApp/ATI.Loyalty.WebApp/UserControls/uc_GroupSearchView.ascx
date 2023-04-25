@@ -155,7 +155,8 @@
                                             PositiveActionVisible="true"
                                             EmptyDataText="<%$Resources:NoGroupsFound %>"
                                             PageSize="10"
-                                            ActionPositiveText="<%$Resources:View %>" 
+                                            ActionPositiveText="<%$Resources:View %>"
+                                            ShowFooter ="false"
                                              />
                                     </div>
                                 </div>

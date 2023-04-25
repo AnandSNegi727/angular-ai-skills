@@ -153,11 +153,11 @@
                                                                             <div class="col-7">
                                                                                 <ucCDLOffer:uc_CustomDataListOffer runat="server" id="uc_CustomDataListOffer" 
                                                                                     DeleteVisible="true" 
-                                                                                    RepeatColumns="5"
+                                                                                    RepeatColumns="4"
                                                                                     OnDeleting="uc_CustomDataListOffer_Deleting"/>
                                                                             </div>
                                                                             <div class="col-2">
-                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Text="Add/Change Offer" OnClick="btnAddOffer_Click" />
+                                                                                <asp:Button ID="btnAddOffer" BorderStyle="None" CssClass="btn btn-sm btn-info" runat="server" Text='<%$Resources:ADD_CHANGE_OFFER%>' OnClick="btnAddOffer_Click" />
                                                                             </div>
                                                                         </div>
 
@@ -473,7 +473,7 @@
                                             </div>
                                             <div class="col-md-4 col-sm-4 text-left">
                                                 <asp:Label runat="server" Text='<%$Resources:NOOFGUESTS%>' Visible="true" />
-                                                <asp:TextBox ID="txtOtherNoOfGuests" MaxLength="6" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                                                <asp:TextBox ID="txtOtherNoOfGuests" MaxLength="6" Style="margin-top:4px;" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="row p-1">
@@ -528,7 +528,7 @@
         <div class="modal-dialog">
             <div class="modal-content" style="width:900px !important">
                 <div class="modal-header bg-info">
-                    <h4 class="modal-title">Offer Search</h4>
+                    <h4 class="modal-title"><%=Localize("OFFER_SEARCH") %></h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -546,7 +546,7 @@
                             <div class="row">
                             <div class="col-12 text-right">
                                <asp:Button ID="btnCancelOfferSearch" OnClick="btnCancelOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:CANCEL%>" ToolTip="<%$Resources:CANCEL%>" />
-                               <asp:Button ID="btnSelectOfferSearch" Class="btn btn-secondary" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="Select" ToolTip="Select" />
+                               <asp:Button ID="btnSelectOfferSearch" Class="btn btn-secondary" OnClick="btnSelectOfferSearch_Click" runat="server" CssClass="btn btn-sm btn-info" Font-Size="Small" Text="<%$Resources:SELECT%>" ToolTip="<%$Resources:SELECT%>" />
                             </div>
                         </div>
                         </div>
