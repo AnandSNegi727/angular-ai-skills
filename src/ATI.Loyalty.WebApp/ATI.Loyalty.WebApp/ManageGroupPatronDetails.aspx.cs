@@ -54,7 +54,7 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                int groupMasterId = 1;
+                int groupMasterId = 0;
                 var group = (Group)Session["GroupInfo"];
                 if (group != null)
                 {
